@@ -1,0 +1,102 @@
+[gd_scene load_steps=14 format=3 uid="uid://dhxydeefipbdj"]
+
+[ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_8k32d"]
+[ext_resource type="Script" uid="uid://bxma4rw106cob" path="res://Balls/p_stat_marker.gd" id="2_0k4cg"]
+[ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://TIMER.gd" id="3_4rbgo"]
+[ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="4_dh0ea"]
+[ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_8sfp1"]
+[ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="6_lbak1"]
+[ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="7_5vtv2"]
+[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="10_23ga0"]
+[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="11_y6bsw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(520, 1132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(736.00006, 362)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
+font_size = 45
+font_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_8k32d")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(49, 697)
+rotation = -1.5707964
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_7dm0k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-107, 188)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(883, 298.625)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(450, -208)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(329.99997, 710)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+z_index = -10
+offset_left = 153.33545
+offset_top = -27.076372
+offset_right = 622.4852
+offset_bottom = 528.85815
+color = Color(0.74138474, 0.7413847, 0.74138457, 1)
+
+[node name="BStatMarker" type="Marker2D" parent="."]
+position = Vector2(23, 562)
+script = ExtResource("2_0k4cg")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 269.0
+offset_top = 11.0
+offset_right = 326.0
+offset_bottom = 80.0
+text = "99"
+label_settings = SubResource("LabelSettings_7mycd")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_4rbgo")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(300, 400)
+script = ExtResource("4_dh0ea")
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D"]
+z_index = 9
+position = Vector2(4, -95)
+texture = ExtResource("5_8sfp1")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-185, 57)
+stream = ExtResource("6_lbak1")
+
+[node name="MapCenter" type="Marker2D" parent="."]
+position = Vector2(307, 308)
+script = ExtResource("7_5vtv2")
+
+[node name="PaprikaBall" parent="." instance=ExtResource("10_23ga0")]
+position = Vector2(466, 258)
+
+[node name="PaprikaBall2" parent="." instance=ExtResource("10_23ga0")]
+position = Vector2(427, 425)
+
+[node name="PaprikaBall3" parent="." instance=ExtResource("10_23ga0")]
+position = Vector2(465, 133)
+
+[node name="JaneBall" parent="." instance=ExtResource("11_y6bsw")]
+position = Vector2(155, 298)

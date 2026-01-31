@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://slgqs2t3kpxh"]
+
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/weapon_hitbox.gd" id="1_4lsrq"]
+
+[node name="WeaponHitbox" type="Area2D"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_4lsrq")

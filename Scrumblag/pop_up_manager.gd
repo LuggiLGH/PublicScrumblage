@@ -1,0 +1,32 @@
+extends Node2D
+
+@onready var damage_number_scene=load("res://pop_up_effect.tscn")
+@onready var image_scene=load("res://pop_up_image.tscn")
+
+func damage_number(amount: int, world_pos: Vector2, type :String= ""):
+	world_pos.y-=30
+	var text_pop = damage_number_scene.instantiate()
+	text_pop.global_position = world_pos
+	add_child(text_pop)
+	
+	text_pop.set_text(str(amount))
+	if type=="CRIT":
+		text_pop.modulate= Color.ORANGE
+		text_pop.scale=Vector2(1,1)*1.5
+		text_pop.fade_scale=1.3
+	elif type =="REDUCED":
+		text_pop.modulate= Color.SKY_BLUE
+		text_pop.scale=Vector2(1,1)*0.8
+		text_pop.fade_scale=1.3
+	
+	text_pop.animate()
+
+func emote_effect(ball:BallBodyBase,resource,offset:float=80):
+	var image_pop = image_scene.instantiate()
+	image_pop.set_image(resource)
+	image_pop.set_offset(offset)
+	
+	ball.add_child(image_pop)
+	image_pop.position=Vector2.ZERO
+	image_pop.emote()
+	

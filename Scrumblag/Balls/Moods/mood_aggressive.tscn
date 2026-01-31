@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://vtu8ejttgl1p"]
+
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="1_uux6k"]
+
+[node name="Aggressive" type="Node2D"]
+script = ExtResource("1_uux6k")
+trigger_chance = 0.3

@@ -1,0 +1,64 @@
+extends Node
+@onready var ball = $".."
+@onready var meter_manager = $"../MeterManager"
+@onready var contact_damager = $"../ContactDamager"
+@onready var health_manager = $"../HealthManager"
+var max_p=24
+var paprikalist=[]
+var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn")
+
+func _ready():
+	paprikalist.append(ball)
+	EventManager._successfully_damaged_.connect(gain.unbind(2))
+	meter_manager.meter_full.connect(duplicate_power)
+	tree_exiting.connect(clear_clones)
+	ball.bounce_wall.connect(bounce_gain)
+	EventManager.critter.connect(crit_effect)
+
+func bounce_gain():
+	meter_manager.gain_meter(5)
+	
+func bounce_gain_mini():
+	
+	meter_manager.gain_meter(2)
+	
+func gain(attacker):
+	if attacker==ball:
+		meter_manager.gain_meter(35)
+	elif paprikalist.has(attacker):
+		meter_manager.gain_meter(20)
+		
+
+func crit_effect(critter:BallBodyBase):
+	if critter==ball:
+		meter_manager.gain_meter(100)
+		
+func duplicate_power():
+	if paprikalist.size()>=max_p:
+		return
+	meter_manager.clear_meter()
+	
+	var clone:BallBodyBase = clone_resource.instantiate()
+	clone.position=ball.position
+	clone.add_team(ball.team)
+	paprikalist.append(clone)
+	clone.last_movement_vector=ball.get_velocity().normalized()
+	contact_damager.ignore_list=paprikalist
+	clone.get_node("HealthManager").health=health_manager.health
+	clone.tree_exiting.connect(remove_clone.bind(clone))
+	clone.set_velocity(ball.get_velocity().normalized())
+	clone.bounce_wall.connect(bounce_gain_mini)
+	for i in paprikalist:
+		i.get_node("ContactDamager").ignore_list=paprikalist
+	
+	if ball.freezed==true:
+		clone.hitstop_effect(true)
+	
+	ball.get_parent().call_deferred("add_child",clone)
+		
+func remove_clone(clone):
+	paprikalist.erase(clone)
+
+func clear_clones():
+	for i in paprikalist:
+		i.queue_free()

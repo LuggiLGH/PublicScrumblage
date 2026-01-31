@@ -1,0 +1,44 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Scrumblage"
+run/main_scene="uid://c310ngh8sk36s"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+HitstopManager="*res://hitstop_manager.gd"
+EventManager="*res://Event_Manager.gd"
+PopUpManager="*res://pop_up_manager.tscn"
+Global="*res://Global.gd"
+SoundQueue="*res://SoundQueue.tscn"
+
+[display]
+
+window/size/viewport_width=1200
+window/size/viewport_height=1400
+window/size/window_width_override=900
+window/size/window_height_override=1050
+window/stretch/mode="viewport"
+
+[layer_names]
+
+2d_physics/layer_1="BoundaryRigid"
+2d_physics/layer_2="layer2"
+2d_physics/layer_5="BallRigid"
+2d_physics/layer_6="WeaponDetect"
+2d_physics/layer_13="HittableByWeapons"
+
+[physics]
+
+2d/default_gravity=653.3339999999998

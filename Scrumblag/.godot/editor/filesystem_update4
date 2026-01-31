@@ -1,0 +1,13 @@
+res://SoundQueue.tscn
+res://Balls/Fighters/Kordell/ball_kordell.tres
+res://sound_queue.gd
+res://Balls/Fighters/Beta/ball_beta.tscn
+res://Balls/hit_flipper.gd
+res://Balls/Fighters/Hiro/ball_hiro.tscn
+res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn
+res://Balls/Fighters/Jane/ball_jane.tscn
+res://Balls/Fighters/Ball.gd
+res://main.tscn
+res://health_manager.gd
+res://default_bus_layout.tres
+res://Balls/Fighters/Mandalyn/mandalyn_script.gd

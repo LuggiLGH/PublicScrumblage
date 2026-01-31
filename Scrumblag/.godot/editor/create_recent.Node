@@ -1,0 +1,14 @@
+ColorRect
+Node
+Node2D
+Marker2D
+Label
+Sprite2D
+AudioStreamPlayer2D
+AudioStreamPlayer2D      - Matches the "sound" keyword.
+Camera2D
+TextureRect
+Control
+TextureProgressBar
+AnimationPlayer
+CollisionShape2D
