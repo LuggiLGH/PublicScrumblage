@@ -1,0 +1,107 @@
+[gd_scene load_steps=16 format=3 uid="uid://7u2bgsyl5c52"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_uvjfo"]
+[ext_resource type="Script" uid="uid://bl0tnlbbj1bpc" path="res://Balls/Fighters/Vee/vee_script.gd" id="2_x2qs7"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_tf6wp"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_y1l3w"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_61g3e"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="6_8e4o0"]
+[ext_resource type="Texture2D" uid="uid://byq0np5hvywdg" path="res://Balls/Fighters/Vee/veescrumble1.png" id="6_uvjfo"]
+[ext_resource type="Texture2D" uid="uid://d2r0gvwwlbrq3" path="res://Balls/Fighters/Vee/veescrumble2.png" id="7_x2qs7"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="9_y3p7l"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="10_j7bam"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_n7cwa"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_idre6"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_uvjfo"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[node name="VeeBall" type="RigidBody2D"]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_uvjfo")
+
+[node name="VeeScript" type="Node" parent="."]
+script = ExtResource("2_x2qs7")
+
+[node name="ContactDamager" type="Node" parent="." node_paths=PackedStringArray("ball")]
+script = ExtResource("3_tf6wp")
+ball = NodePath("..")
+contact_damage = 2
+knockback = 35.0
+self_knockback = 25.0
+crit_chance = 0.05
+crit_multiplier = 1.5
+
+[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
+script = ExtResource("4_y1l3w")
+ball = NodePath("..")
+
+[node name="Visuals" type="Node2D" parent="."]
+script = ExtResource("5_61g3e")
+
+[node name="AnimationPlayer" parent="Visuals" node_paths=PackedStringArray("ball") instance=ExtResource("6_8e4o0")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="Visuals"]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_uvjfo")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals"]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_x2qs7")
+
+[node name="HealthLabel2" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("9_y3p7l")]
+offset_left = -62.0
+offset_top = 47.0
+offset_right = 61.0
+offset_bottom = 116.0
+health_component = NodePath("../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("10_j7bam")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="."]
+script = ExtResource("11_n7cwa")
+
+[node name="StatsUI" type="Node" parent="."]
+
+[node name="BallStatDisplay" parent="StatsUI" node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("12_idre6")]
+offset_left = -123.0
+offset_top = 126.0
+offset_right = -83.0
+offset_bottom = 166.0
+health_manager = NodePath("../../HealthManager")
+meter_manager = NodePath("../../MeterManager")
+
+[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
+texture = ExtResource("6_uvjfo")
+
+[node name="Aggressive" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("12_uvjfo")]
+ball = NodePath("..")
+trigger_chance = 0.5
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="StatsUI/BallStatDisplay"]

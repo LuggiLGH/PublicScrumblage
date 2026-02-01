@@ -17,6 +17,7 @@ func _ready():
 	$"../ContactDamager".ignore_list.append(fist_ball)
 	EventManager.critter.connect(crit_effect)
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
+	preset()
 	await get_tree().process_frame
 	deactivate_fist()
 
@@ -59,29 +60,26 @@ func fist():
 		activate_fist()
 		
 	
+func preset():
+	fist_ball.global_position=ball.global_position
+	fist_ball.visible=true
+	fist_active=true
+	fist_ball.set_deferred("freeze",false)
+	
+	$"../FistBall/FistBall/CollisionShape2D".set_deferred("disabled",false)
+	
+	$"../Rotater/WeaponHolder/WeaponHitbox/CollisionShape2D2".set_deferred("disabled",true)
+	$"../Rotater".visible=false
+	$"../FistBall/FistBall/Visuals/Default".visible=true
 
 func activate_fist():
 	#$"../FistBall/FistBall".set_collision_layer_value(5,false)
 	#$"../FistBall/FistBall".set_collision_mask_value(5,false)
 	#$"../ContactDamager".enabled=true
 	update_scale()
-	var velo=540.0+stacks*15
+	var velo=420.0+stacks*15
 	
-	var group = get_tree().get_nodes_in_group("Balls")
-	group.erase(ball)
-	var dir = Vector2.RIGHT.rotated($"../Rotater".rotation)
-	
-	if !group.size()==0:
-		var closest=group.front()
-		if group.size()>=1:
-				
-			for i in group:
-				if i.team!=ball.team and i!=closest and i.global_position.distance_to(closest.global_position)<ball.global_position.distance_to(closest.global_position):
-					closest=i
-					
-		var future_pos = closest.global_position+closest.get_velocity()*0.15
-		
-		dir = ball.global_position.direction_to(future_pos)
+	var dir =Global.dir_closest_ball(ball, Vector2.RIGHT.rotated($"../Rotater".rotation))
 	
 
 	fist_ball.global_position=ball.global_position
@@ -106,7 +104,7 @@ func activate_fist():
 	#$"../FistBall/FistBall".set_collision_mask_value(5,true)
 	
 func scale_val():
-	return min(1.65,1+0.65*(stacks/10.0))
+	return min(1.45,1+0.45*(stacks/10.0))
 
 func update_scale():
 	$"../Rotater/WeaponHolder/WeaponHitbox/HitFlipper".damage=max(int(stacks),1)

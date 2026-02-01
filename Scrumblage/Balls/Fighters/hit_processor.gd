@@ -3,65 +3,71 @@ extends Node
 @export var immune:bool=false
 @export var crit_immune:bool=false
 @export var ball:BallBodyBase
-@export var health_manager:HealthManager
 @export var hitstop:float=0.15
 @export var critstop:float=0.5
 @export var damage_scale:float=1.0
-
 
 signal damaged
 
 func hit_reg(data):
 	if immune:
 		return
-	var victim=data["VICTIM"]
-	var attacker=data["ATTACKER"]
-	var dir = data["DIRECTION"]
-	var knockback = data["KNOCKBACK"]
-	var self_knockback = data["SELF_KNOCKBACK"]
-	var crit_chance = data["CRIT_CHANCE"]
-	var crit_multiplier = data["CRIT_MULTIPLIER"]
-	var dmg = data["DAMAGE"]
+	var victim=data.get("VICTIM",null)
+	var attacker=data.get("ATTACKER",null)
+	var dir = data.get("DIRECTION",null)
+	var knockback = data.get("KNOCKBACK",null)
+	var self_knockback = data.get("SELF_KNOCKBACK",null)
+	var crit_chance = data.get("CRIT_CHANCE",0.0)
+	var crit_multiplier = data.get("CRIT_MULTIPLIER",null)
+	var dmg = data.get("DAMAGE",null)
 	var val_hitstop = data.get("HITSTOP_OVERRIDE",hitstop)
-	var type = data["TYPE"]
+	var type = data.get("TYPE",null)
+	var sfx = data.get("SFX","res://Sounds/damage-minecraft-sound-fx.wav")
+	
 	if victim==ball:
-		ball.set_velocity( dir* (ball.get_velocity().length()+knockback))
+		if dir!=null and knockback!=null:
+			ball.set_velocity( dir* (ball.get_velocity().length()+knockback))
 		ball.got_hit.emit()
 		HitstopManager.set_histop(val_hitstop)
 		var critted=false
-		if randf()<crit_chance and crit_immune==false:
-			critted=true
-			EventManager.critted.emit(ball)
-			EventManager.critter.emit(attacker)
-			dmg=int(max(ceil(float(dmg)*crit_multiplier),1))
-			ball.set_velocity(ball.get_velocity().normalized())
-			PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
-			HitstopManager.set_histop(critstop)
-		else:
-			if damage_scale<1.0:	
-				var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
-				if reduced_dmg<dmg:
-					
-					PopUpManager.damage_number(reduced_dmg, ball.global_position,"REDUCED")
-				else:
-					PopUpManager.damage_number(dmg, ball.global_position)
+		##Check if it crits
+		if crit_chance!=null:
+			##If it crits
+			if randf()<crit_chance and crit_immune==false:
+				critted=true
+				EventManager.critted.emit(ball)
+				if attacker!=null:
+					EventManager.critter.emit(attacker)
+				if dmg!=null and crit_multiplier!=null:
+					dmg=int(max(ceil(float(dmg)*crit_multiplier),1))
+				
+				ball.set_velocity(ball.get_velocity().normalized())
+				if dmg!=null:
+					PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
+				HitstopManager.set_histop(critstop)
 			else:
-				PopUpManager.damage_number(dmg, ball.global_position)
-			
-		EventManager._successfully_damaged_.emit(attacker,victim,type)
-		damaged.emit(dmg,critted)
+				##If it doesnt crit check if it does damage
+				if dmg!=null:
+					if damage_scale<1.0:
+						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
+						if reduced_dmg<dmg:
+							
+							PopUpManager.damage_number(reduced_dmg, ball.global_position,"REDUCED")
+						else:
+							PopUpManager.damage_number(dmg, ball.global_position)
+					else:
+						PopUpManager.damage_number(dmg, ball.global_position)
+		if attacker!=null and victim!=null and type!=null:
+			EventManager._successfully_damaged_.emit(attacker,victim,type)
+		if dmg!=null:
+			if sfx!="NA":
+				SoundQueue.play(sfx,1,0.2)
+			damaged.emit(dmg,critted)
 	elif attacker==ball:
-		if self_knockback>0.0:
-			ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
-
+		if self_knockback!=null and dir!=null:
+			if self_knockback>0.0:
+				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
 
 
 func _enter_tree():
 	EventManager.hit.connect(hit_reg)
-	damaged.connect(health_manager.hurt)
-	health_manager.health_changed.connect(check_dead)
-	
-	
-func check_dead(health):
-	if health<=0:
-		ball.queue_free()

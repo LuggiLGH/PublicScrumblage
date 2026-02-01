@@ -10,7 +10,8 @@ func _ready():
 	EventManager.critted.connect(crit_visual)
 
 func hurt_visual():
-	queue("Hurt")
+	play("Hurt")
+	
 	hurttime=Time.get_ticks_usec()
 	var tracktime=hurttime
 	v_bod.add_quake(1.0)

@@ -4,6 +4,7 @@
 
 [sub_resource type="Animation" id="Animation_2p62v"]
 resource_name = "Default"
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -31,6 +32,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_6kke0"]
 resource_name = "Hurt"
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -114,10 +116,8 @@ _data = {
 &"RESET": SubResource("Animation_14jqa")
 }
 
-[node name="AnimationPlayer" type="AnimationPlayer" node_paths=PackedStringArray("ball")]
-root_node = NodePath("../../CollisionShape2D")
+[node name="AnimationPlayer" type="AnimationPlayer"]
 libraries = {
 &"": SubResource("AnimationLibrary_dporx")
 }
 script = ExtResource("1_dga6p")
-ball = NodePath("")

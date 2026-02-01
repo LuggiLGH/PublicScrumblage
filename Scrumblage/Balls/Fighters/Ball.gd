@@ -4,9 +4,10 @@ signal bounce
 signal bounce_wall
 signal bounce_ball
 
+@export var group:String="Balls"
 @export var velocity:float =500.0
 
-var freezed=false
+var freezed=true
 var prefreeze_l_velocity:Vector2
 var prefreeze_gravity:float
 
@@ -21,13 +22,15 @@ signal hitstop
 signal starter
 signal got_hit
 signal set_team
+signal defeated
 
 func _enter_tree():
-	EventManager.round_start.connect(start)
-	add_to_group("Balls")
+	EventManager.round_start.connect(start_match)
+	add_to_group(group)
 	
 	HitstopManager.set_stop.connect(hitstop_effect)
 	bounce.connect(speed_bounce_boost)
+	defeated.connect(queue_free)
 
 
 func add_team(tname):
@@ -82,16 +85,18 @@ func hitstop_effect(truefalse):
 
 
 
-func start():
+func start_match():
+	hitstop_effect(false)
 	starter.emit()
 	set_velocity((Vector2(randf()-0.5,randf()-0.5).normalized()*velocity))
 
 
 func _on_body_entered(body):
-	#print(linear_velocity)
 	bounce.emit()
 	SoundQueue.play("res://Sounds/chopwoodz-bounce.wav",1.0,0.15)
 	if body is StaticBody2D:
 		bounce_wall.emit()
+		
 	if body is BallBodyBase:
+			
 		bounce_ball.emit(body)

@@ -1,11 +1,11 @@
 extends Node2D
 
 
-@export var hit_flipper:Node
+@export var rotater:Node2D
 
 
 func _ready():
-	hit_flipper.angulize.connect(flip)
+	rotater.angulize.connect(flip)
 	
 	
 func flip(dir):

@@ -5,9 +5,9 @@
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="8_4c57u"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="8_kek77"]
-[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="9_kek77"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -36,16 +36,15 @@ color = Color(0.06622238, 0.26831514, 0.43191305, 1)
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 position = Vector2(98, 1384)
 rotation = -1.5707964
-collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(-20, 376)
+position = Vector2(16, 376)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(1766, 597.25)
+position = Vector2(1780, 597.25)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -61,21 +60,21 @@ debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
 z_index = -10
-offset_left = 499.768
-offset_top = -54.152
-offset_right = 1244.97
+offset_left = 536.02325
+offset_top = -54.152008
+offset_right = 1260.4989
 offset_bottom = 1057.718
 color = Color(0.37216756, 0.5960349, 0.8083295, 1)
 
 [node name="BStatMarker" type="Marker2D" parent="."]
-position = Vector2(46, 926)
+position = Vector2(46, 883)
 script = ExtResource("2_0xm2m")
 
 [node name="Label" type="Label" parent="."]
 offset_left = 513.0
-offset_top = 2.0
+offset_top = -5.0
 offset_right = 695.0
-offset_bottom = 135.0
+offset_bottom = 128.0
 text = "99"
 label_settings = SubResource("LabelSettings_7mycd")
 horizontal_alignment = 1
@@ -83,12 +82,12 @@ vertical_alignment = 1
 script = ExtResource("3_h2yge")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(600, 700)
+position = Vector2(600, 600)
 script = ExtResource("5_lquwl")
 
 [node name="Sprite2D" type="Sprite2D" parent="Camera2D"]
 z_index = 9
-position = Vector2(8, -202)
+position = Vector2(8, -103)
 scale = Vector2(2, 2)
 texture = ExtResource("5_272bh")
 
@@ -101,7 +100,7 @@ position = Vector2(600, 517)
 script = ExtResource("8_5vw27")
 
 [node name="HiroBall" parent="." instance=ExtResource("8_kek77")]
-position = Vector2(876, 466)
+position = Vector2(243, 507)
 
-[node name="MandalynBall" parent="." instance=ExtResource("9_kek77")]
-position = Vector2(227, 565)
+[node name="VeeBall" parent="." instance=ExtResource("8_4c57u")]
+position = Vector2(891, 498)

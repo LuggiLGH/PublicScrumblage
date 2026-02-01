@@ -20,7 +20,7 @@ func bounce_gain():
 	
 func bounce_gain_mini():
 	
-	meter_manager.gain_meter(2)
+	meter_manager.gain_meter(1)
 	
 func gain(attacker):
 	if attacker==ball:
@@ -51,8 +51,7 @@ func duplicate_power():
 	for i in paprikalist:
 		i.get_node("ContactDamager").ignore_list=paprikalist
 	
-	if ball.freezed==true:
-		clone.hitstop_effect(true)
+	clone.hitstop_effect(ball.freezed)
 	
 	ball.get_parent().call_deferred("add_child",clone)
 		

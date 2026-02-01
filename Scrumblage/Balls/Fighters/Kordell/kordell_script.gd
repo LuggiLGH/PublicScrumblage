@@ -25,7 +25,7 @@ func got_crit(critted):
 
 
 func halt(dmg,critted):
-	stack=max(0,stack-int(dmg*1.5))
+	stack=max(0,stack-int(dmg))
 	#stack=0.0
 	update_scale()
 
@@ -37,13 +37,15 @@ func gain_speed():
 	
 func impact(impacted:BallBodyBase):
 	if impacted.team!=ball.team and active==false:
+		if active==false:
+			meter_manager.gain_meter(10)
 		stack=min(4,stack)
 		update_scale()
 
 func update_scale():
-	contact_damager.contact_damage=2+23*pow(scale_val(),2)
+	contact_damager.contact_damage=3+21*pow(scale_val(),2.0)
 	ball.velocity=400+stack*65
-	contact_damager.crit_chance=0.05+0.1*pow(scale_val(),2)
+	contact_damager.crit_chance=0.175*pow(scale_val(),2.0)
 
 func scale_val():
 	return (float(stack)/float(max_stack) )
@@ -54,10 +56,11 @@ func activate():
 		
 		stack=min(max_stack,max(4,stack+3))
 		update_scale()
-		ball.set_velocity(ball.get_velocity().normalized()*(ball.velocity+100))
+		ball.set_velocity(ball.get_velocity().normalized()*(ball.velocity+180))
 		active=true
 		$"../HitProcessor".immune=true
 		ball.set_collision_layer_value(6,false)
+		ball.set_collision_layer_value(7,false)
 		ball.set_modulate(Color.BLUE)
 
 
@@ -65,19 +68,20 @@ func end():
 	$"../HitProcessor".immune=false
 	active=false
 	ball.set_collision_layer_value(6,true)
+	ball.set_collision_layer_value(7,true)
 	ball.set_modulate(Color("ffffff"))
 	
 
 func _physics_process(delta):
 	if active:
-		meter_manager.lose_meter(1.25)
+		meter_manager.lose_meter(1.35)
 		if meter_manager.meter<=0:
 			end()
 			active=false
 		
-	if stack>3:
+	if stack>4:
 		time+=1
-		if time>1 and ball.linear_velocity.length()>700:
+		if time>0 and ball.linear_velocity.length()>700:
 			time=0.0
 			
 			
@@ -92,9 +96,11 @@ func _physics_process(delta):
 
 			if active:
 				visual.set_modulate(Color.DODGER_BLUE)
-				
-			tween.tween_property(visual, "modulate:a", 0.0, 0.5*pow(scale_val(),2))
-			tween.parallel().tween_property(visual, "scale", Vector2(0.3, 0.3), 0.5*pow(scale_val(),2))
+			visual.modulate.a=0.9
+			
+			
+			tween.tween_property(visual, "modulate:a", 0.0, 0.4*pow(scale_val(),2))
+			tween.parallel().tween_property(visual, "scale", Vector2(0.3, 0.3), 0.4*pow(scale_val(),2))
 
 			tween.finished.connect(visual.queue_free)
 		

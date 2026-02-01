@@ -11,6 +11,7 @@ extends Node
 
 var stealthed=false
 var stealthed_duration=0.0
+var invisistab=0.0
 
 func _ready():
 	meter_manager.meter_full.connect(stealth_activate)
@@ -24,6 +25,7 @@ func stealth_activate():
 		stealthed=true
 		$"../HitProcessor".immune=true
 		jane_ball.set_collision_layer_value(6,false)
+		jane_ball.set_collision_layer_value(7,false)
 		jane_ball.set_modulate(Color("ffffff70"))
 		$"..".velocity=570
 		hit_flipper.crit_chance=1.0
@@ -37,6 +39,7 @@ func stealth_end():
 	$"../HitProcessor".immune=false
 	stealthed=false
 	jane_ball.set_collision_layer_value(6,true)
+	jane_ball.set_collision_layer_value(7,true)
 	jane_ball.set_modulate(Color("ffffff"))
 	$"..".velocity=400
 	hit_flipper.crit_chance=0.0

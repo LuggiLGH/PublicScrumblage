@@ -35,5 +35,5 @@ func emote():
 	emote_tween.parallel().tween_property(emote_node, "modulate:a", 0.0, 0.12)
 
 	await emote_tween.finished
-	emote_node.queue_free()
+	queue_free()
 	

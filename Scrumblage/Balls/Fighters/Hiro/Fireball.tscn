@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://d331qnf2pl7b6"]
+
+[ext_resource type="Texture2D" uid="uid://cdmdifsup06tk" path="res://Balls/Fighters/Hiro/Fireball.png" id="1_2untn"]
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_d2ti1"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="1_pe4xr"]
+[ext_resource type="Script" uid="uid://6rr6yeb14mw7" path="res://Balls/Fighters/Hiro/Fireball.gd" id="2_6em01"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_av7es"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_6em01"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
+radius = 39.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 38.0
+
+[node name="Fireball" type="RigidBody2D"]
+collision_layer = 0
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_d2ti1")
+group = "Projectile"
+velocity = 1400.0
+bounce_speed_boost = 0.0
+normalizer_rate = 50.0
+
+[node name="FireballScript" type="Node" parent="."]
+script = ExtResource("2_6em01")
+
+[node name="HitProcessor" type="Node" parent="."]
+script = ExtResource("2_av7es")
+
+[node name="FireHitbox" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("1_pe4xr")]
+collision_layer = 0
+collision_mask = 64
+ball = NodePath("..")
+type = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="FireHitbox"]
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("1_2untn")
+
+[node name="FireballHitProjectile" type="Node" parent="FireHitbox" node_paths=PackedStringArray("ball")]
+script = ExtResource("6_6em01")
+ball = NodePath("../..")
+damage = 1
+knockback = 0.0
+self_knockback = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FireHitbox"]
+shape = SubResource("CircleShape2D_6em01")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_75wk7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="FireHitbox" to="FireHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="FireHitbox" to="FireHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="FireHitbox" to="FireHitbox" method="_on_body_exited"]

@@ -8,7 +8,9 @@ var level = 1
 @onready var rotater = $"../Rotater"
 @onready var hit_processor = $"../HitProcessor"
 
-
+var f_res=load("res://Balls/Fighters/Hiro/Fireball.tscn")
+var counter:float=0.0
+var fb_dmg=2
 func _ready():
 	EventManager._successfully_damaged_.connect(big_gain.unbind(2))
 	ball.bounce.connect(mini_gain)
@@ -33,7 +35,7 @@ func level_scaler()->float:
 	return scale
 	
 func mini_gain():
-	meter_manager.gain_meter(2*level_scaler())
+	meter_manager.gain_meter(2.5*level_scaler())
 	
 func mid_gain(area):
 	meter_manager.gain_meter(7.5*level_scaler())
@@ -42,7 +44,27 @@ func mid_gain(area):
 func big_gain(attacker):
 	if attacker==ball:
 		meter_manager.gain_meter(25*level_scaler())
+
+func fhit():
+	meter_manager.gain_meter(35*level_scaler())
 	
+func _physics_process(delta):
+	if ball.freezed==true:
+		return
+	counter+=delta
+	if counter>8:
+		counter=0.0
+		
+		var dir =Global.dir_closest_ball(ball, Vector2.RIGHT.rotated($"../Rotater".rotation))
+		var newf = f_res.instantiate()
+		ball.get_parent().add_child(newf)
+		var fs=newf.get_node("FireballScript")
+		fs.fb_dmg=fb_dmg
+		fs.connected.connect(fhit)
+		newf.hitstop_effect(ball.freezed)
+		newf.team=ball.team
+		newf.set_velocity(dir*500)
+		newf.global_position=ball.global_position
 	
 func level_up():
 	if level<3:
@@ -52,6 +74,7 @@ func level_up():
 		if level==2:
 			$"../Rotater/WeaponHolder".scale=Vector2(1.35,1.35)
 			hit_flipper.damage=9
+			fb_dmg=4
 			ball.velocity=550
 			ball.bounce_speed_boost=310
 			rotater.rotation_rate=3.5
@@ -60,12 +83,13 @@ func level_up():
 		if level==3:
 			$"../Rotater/WeaponHolder".scale=Vector2(2,2)
 			hit_flipper.damage=12
+			fb_dmg=6
 			ball.velocity=550
 			ball.bounce_speed_boost=400
 			rotater.rotation_rate=2
 			rotater.bounce_spin_boost=9
-			rotater.normalizer_rate=13
-			hit_flipper.cleave=true
+			rotater.normalizer_rate=15
+			rotater.cleave=true
 			hit_flipper.self_knockback=0.0
 			hit_flipper.crit_chance=0.15
 			$"../Aggressive".trigger_chance=0.5
