@@ -1,21 +1,17 @@
 extends Node
 @onready var jane_ball = $".."
 @onready var meter_manager = $"../MeterManager"
-@onready var hit_flipper = $"../Rotater/WeaponHolder/WeaponVisual/WeaponHitbox/HitFlipper"
-
-@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponVisual/WeaponHitbox"
-
-@onready var rotater = $"../Rotater"
 @onready var sneaky = $"../Sneaky"
-
+var stat_controller:StatController
 
 var stealthed=false
 var stealthed_duration=0.0
 var invisistab=0.0
 
 func _ready():
+	stat_controller=jane_ball.stat_controller
 	meter_manager.meter_full.connect(stealth_activate)
-	EventManager._successfully_damaged_.connect(stab.unbind(2))
+	EventManager._successfully_damaged_.connect(stab)
 	meter_manager.meter_empty.connect(stealth_end)
 	
 	
@@ -23,29 +19,32 @@ func stealth_activate():
 	if stealthed==false:
 		stealthed_duration=0.0
 		stealthed=true
-		$"../HitProcessor".immune=true
+		stat_controller.set_base_stat("HitProcessor.immune",true)
 		jane_ball.set_collision_layer_value(6,false)
 		jane_ball.set_collision_layer_value(7,false)
 		jane_ball.set_modulate(Color("ffffff70"))
-		$"..".velocity=570
-		hit_flipper.crit_chance=1.0
+		stat_controller.set_base_stat("Ball.velocity",570)
+		stat_controller.set_base_stat("HitboxDamager.crit_chance",1.0)
+		
 		sneaky.aggress=true
-		sneaky.trigger_chance=0.35
-		rotater.rotation_rate=5
+		stat_controller.set_base_stat("Mood.trigger_chance",0.35)
+		stat_controller.set_base_stat("Rotater.rotation_rate",5)
 		
 
 
 func stealth_end():
-	$"../HitProcessor".immune=false
+	stat_controller.set_base_stat("HitProcessor.immune",false)
 	stealthed=false
+	
 	jane_ball.set_collision_layer_value(6,true)
 	jane_ball.set_collision_layer_value(7,true)
 	jane_ball.set_modulate(Color("ffffff"))
-	$"..".velocity=400
-	hit_flipper.crit_chance=0.0
+	stat_controller.set_base_stat("Ball.velocity",400)
+	stat_controller.set_base_stat("HitboxDamager.crit_chance",0.0)
+	
 	sneaky.aggress=false
-	sneaky.trigger_chance=0.15
-	rotater.rotation_rate=9
+	stat_controller.set_base_stat("Mood.trigger_chance",0.15)
+	stat_controller.set_base_stat("Rotater.rotation_rate",9)
 	
 
 func _physics_process(delta):
@@ -56,7 +55,8 @@ func _physics_process(delta):
 		meter_manager.lose_meter(0.175+0.025*stealthed_duration)
 		
 
-func stab(attacker):
+func stab(data):
+	var attacker=data["ATTACKER"]
 	if attacker!=jane_ball:
 		return
 	meter_manager.gain_meter(35)

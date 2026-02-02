@@ -6,10 +6,12 @@ var fb_dmg=1
 var burning = load("res://Balls/Effects/burning.tscn")
 
 func _ready():
-	EventManager._successfully_damaged_.connect(flame_apply.unbind(1))
+	EventManager._successfully_damaged_.connect(flame_apply)
 	health_manager.health_changed.connect(update_scale)
 	
-func flame_apply(attacker,victim):
+func flame_apply(data):
+	var attacker=data["ATTACKER"]
+	var victim = data["VICTIM"]
 	if attacker==ball:
 		var bu = StatusEffectManager.create_effect(victim,burning)
 		bu.burn(victim,fb_dmg)

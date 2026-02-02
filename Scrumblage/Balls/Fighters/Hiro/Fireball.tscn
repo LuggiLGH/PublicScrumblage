@@ -28,19 +28,20 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_d2ti1")
 group = "Projectile"
-velocity = 1400.0
+velocity = 1000.0
 bounce_speed_boost = 0.0
 normalizer_rate = 50.0
 
 [node name="FireballScript" type="Node" parent="."]
 script = ExtResource("2_6em01")
 
-[node name="HitProcessor" type="Node" parent="."]
+[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
 script = ExtResource("2_av7es")
+ball = NodePath("..")
 
 [node name="FireHitbox" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("1_pe4xr")]
 collision_layer = 0
-collision_mask = 64
+collision_mask = 96
 ball = NodePath("..")
 type = 1
 
@@ -59,7 +60,7 @@ self_knockback = 0.0
 shape = SubResource("CircleShape2D_6em01")
 debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_75wk7")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

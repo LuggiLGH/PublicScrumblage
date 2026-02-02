@@ -1,6 +1,5 @@
 extends Mood
 
-@export var rotater:Rotater
 var trigger_time
 
 @onready var resource = load("res://Assets/image (1).png")
@@ -17,6 +16,5 @@ func behaviour():
 		return
 	var speed = ball.get_velocity().length() + 45
 	ball.set_velocity( Vector2.RIGHT.rotated(randf() * TAU) * speed)
-	if rotater:
-		rotater.spin_bounce_boost()
+
 	PopUpManager.emote_effect(ball,resource,effect_offset)

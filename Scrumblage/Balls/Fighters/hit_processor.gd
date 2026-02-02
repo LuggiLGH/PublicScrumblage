@@ -6,8 +6,31 @@ extends Node
 @export var hitstop:float=0.15
 @export var critstop:float=0.5
 @export var damage_scale:float=1.0
-
+var stat_controller:StatController
 signal damaged
+
+func _ready():
+	stat_controller=ball.stat_controller
+	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("HitProcessor.immune",immune)
+	stat_controller.set_base_stat("HitProcessor.crit_immune",crit_immune)
+	stat_controller.set_base_stat("HitProcessor.hitstop",hitstop)
+	stat_controller.set_base_stat("HitProcessor.critstop",critstop)
+	stat_controller.set_base_stat("HitProcessor.damage_scale",damage_scale)
+	
+func update_stats(stat_name,new_val):
+	match stat_name:
+		"HitProcessor.immune":
+			immune=new_val
+		"HitProcessor.crit_immune":
+			crit_immune=new_val
+		"HitProcessor.hitstop":
+			hitstop=new_val
+		"HitProcessor.critstop":
+			critstop=new_val
+		"HitProcessor.damage_scale":
+			damage_scale=new_val
+	
 
 func hit_reg(data):
 	if immune:
@@ -58,7 +81,9 @@ func hit_reg(data):
 					else:
 						PopUpManager.damage_number(dmg, ball.global_position)
 		if attacker!=null and victim!=null and type!=null:
-			EventManager._successfully_damaged_.emit(attacker,victim,type)
+			var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted}
+			
+			EventManager._successfully_damaged_.emit(success_data)
 		if dmg!=null:
 			if sfx!="NA":
 				SoundQueue.play(sfx,1,0.2)

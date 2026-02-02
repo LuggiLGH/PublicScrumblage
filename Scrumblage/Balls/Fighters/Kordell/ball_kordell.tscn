@@ -46,7 +46,6 @@ contact_damage = 2
 knockback = 35.0
 self_knockback = 25.0
 crit_chance = 0.05
-crit_multiplier = 1.5
 
 [node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
 script = ExtResource("4_npafu")

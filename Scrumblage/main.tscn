@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
-[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="8_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="7_272bh"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="8_kek77"]
 
@@ -99,8 +99,8 @@ stream = ExtResource("5_7mycd")
 position = Vector2(600, 517)
 script = ExtResource("8_5vw27")
 
-[node name="HiroBall" parent="." instance=ExtResource("8_kek77")]
-position = Vector2(243, 507)
+[node name="ThongBall" parent="." instance=ExtResource("7_272bh")]
+position = Vector2(894, 485)
 
-[node name="VeeBall" parent="." instance=ExtResource("8_4c57u")]
-position = Vector2(891, 498)
+[node name="HiroBall" parent="." instance=ExtResource("8_kek77")]
+position = Vector2(146, 451)

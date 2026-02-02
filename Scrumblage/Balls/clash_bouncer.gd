@@ -3,12 +3,22 @@ class_name ClashBouncer
 @onready var hitbox:Hitbox = get_parent()
 @export var ball:BallBodyBase
 @export var disable=false
+var stat_controller:StatController
 signal clash
 
 func _ready():
 	hitbox.hit_weapon.connect(clash_bounce)
+	stat_controller=ball.stat_controller
+	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("ClashBouncer.disable",disable)
 	
 
+func update_stats(stat_name,new_val):
+	match stat_name:
+		"ClashBouncer.disable":
+			disable=new_val
+			
+			
 func clash_bounce(weapon_hitbox):
 	if disable:
 		return

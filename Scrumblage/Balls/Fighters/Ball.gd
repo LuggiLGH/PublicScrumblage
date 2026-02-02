@@ -3,7 +3,8 @@ class_name BallBodyBase
 signal bounce
 signal bounce_wall
 signal bounce_ball
-
+signal touch_weapon
+var stat_controller:StatController
 @export var group:String="Balls"
 @export var velocity:float =500.0
 
@@ -24,14 +25,45 @@ signal got_hit
 signal set_team
 signal defeated
 
+@onready var collision = get_node("CollisionShape2D")
+var sc_r=preload("res://Balls/stat_controller.tscn")
+
+
 func _enter_tree():
+	
+	var sc=sc_r.instantiate()
+	add_child(sc)
+	stat_controller=sc
+	
 	EventManager.round_start.connect(start_match)
 	add_to_group(group)
 	
 	HitstopManager.set_stop.connect(hitstop_effect)
 	bounce.connect(speed_bounce_boost)
 	defeated.connect(queue_free)
-
+	
+	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("Ball.velocity",velocity)
+	stat_controller.set_base_stat("Ball.bounce_speed_boost",bounce_speed_boost)
+	stat_controller.set_base_stat("Ball.normalizer_rate",normalizer_rate)
+	
+func _ready():
+	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)
+	stat_controller.set_base_stat("Ball.collision_scale",collision.scale)
+	
+func update_stats(stat_name,new_val):
+	match stat_name:
+		"Ball.velocity":
+			velocity=new_val
+		"Ball.bounce_speed_boost":
+			bounce_speed_boost=new_val
+		"Ball.normalizer_rate":
+			normalizer_rate=new_val
+		"Ball.collision_disabled":
+			collision.set_deferred("disabled",new_val)
+		"Ball.collision_scale":
+			collision.set_deferred("scale",new_val)
+	
 
 func add_team(tname):
 	team=tname
@@ -53,6 +85,7 @@ func set_velocity(val):
 		prefreeze_l_velocity=val
 	else:
 		linear_velocity=val
+		prefreeze_l_velocity=linear_velocity
 
 func _physics_process(delta):
 	if linear_velocity==Vector2.ZERO:

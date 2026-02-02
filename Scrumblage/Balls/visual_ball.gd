@@ -1,13 +1,22 @@
 extends Node2D
 class_name VisualBody
 @export var max_offset :float= 12.0   
-
+@onready var ball=get_parent()
 var quake := 0.0
 var original_position: Vector2
+var stat_controller:StatController
 
 func _ready():
+	stat_controller=ball.stat_controller
 	original_position = position
+	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("Visuals.scale",scale)
 
+func update_stats(stat_name,new_val):
+	match stat_name:
+		"Visuals.scale":
+			scale=new_val
+			
 func add_quake(amount: float):
 	quake = max(quake, amount)
 

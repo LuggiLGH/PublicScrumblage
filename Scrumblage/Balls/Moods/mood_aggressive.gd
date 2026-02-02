@@ -1,5 +1,4 @@
 extends Mood
-@export var rotater:Rotater
 var trigger_time
 func _ready():
 	trigger_behaviour.connect(behaviour)
@@ -26,7 +25,7 @@ func behaviour():
 	
 		var future_pos = closest.global_position+closest.get_velocity()*0.15
 		ball.set_velocity(ball.global_position.direction_to(future_pos)*(ball.get_velocity().length()+45))
-		if rotater:
-			rotater.spin_bounce_boost()
+
+			
 		
 		PopUpManager.emote_effect(ball,resource,effect_offset)

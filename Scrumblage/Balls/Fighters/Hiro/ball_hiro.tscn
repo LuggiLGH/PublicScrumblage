@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cu4laqyyr3nqr"]
+[gd_scene load_steps=25 format=3 uid="uid://cu4laqyyr3nqr"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gtbaa"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="2_46b07"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bmepasabiyrn3" path="res://Balls/Fighters/Hiro/Hiro_Clack2.png" id="9_8tmth"]
 [ext_resource type="Script" uid="uid://4blmjite511v" path="res://weapon_visual.gd" id="10_51jbf"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="11_ab7o1"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_wbdh0"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="12_ukl1q"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="15_qfl7y"]
 [ext_resource type="Texture2D" uid="uid://vorlqay01uib" path="res://Balls/Fighters/Hiro/Hiro_ClackSword.png" id="15_wbdh0"]
@@ -86,22 +87,25 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer", "mood_trigger")]
 script = ExtResource("2_46b07")
 ball = NodePath("..")
 hitbox_damager = NodePath("WeaponHolder/WeaponHitbox/HitFlipper")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 4.5
+mood_trigger = NodePath("../Aggressive")
 
-[node name="WeaponHolder" type="Node2D" parent="Rotater"]
+[node name="WeaponHolder" type="Node2D" parent="Rotater" node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
+script = ExtResource("11_wbdh0")
+ball = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder" node_paths=PackedStringArray("ball") instance=ExtResource("2_o2byl")]
 position = Vector2(51.04, 0)
 collision_mask = 32
 ball = NodePath("../../..")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_s2kti")
 
@@ -132,8 +136,7 @@ rotation = 1.5707964
 scale = Vector2(0.065, 0.065)
 texture = ExtResource("16_8tmth")
 
-[node name="Aggressive" parent="." node_paths=PackedStringArray("rotater", "ball") instance=ExtResource("15_qfl7y")]
-rotater = NodePath("../Rotater")
+[node name="Aggressive" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("15_qfl7y")]
 ball = NodePath("..")
 
 [node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]

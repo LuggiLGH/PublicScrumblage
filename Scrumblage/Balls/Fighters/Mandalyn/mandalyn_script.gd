@@ -3,13 +3,15 @@ extends Node
 @onready var meter_manager = $"../MeterManager"
 @onready var health_manager = $"../HealthManager"
 @onready var fist_ball = $"../FistBall/FistBall"
-@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponHitbox"
+
+var stat_controller:StatController
 
 var stacks:int=1
 var fist_active=false
 var distance_check=false
 
 func _ready():
+	stat_controller=ball.stat_controller
 	ball.set_team.connect(align_team)
 	ball.bounce.connect(gain)
 	meter_manager.meter_full.connect(fist)
@@ -31,10 +33,13 @@ func crit_effect(critter:BallBodyBase):
 func gain():
 	meter_manager.gain_meter(15)
 	
-func hit_increase(a,d,type):
-	if a==ball and type=="WEAPON" and fist_active==false:
+func hit_increase(data):
+	var attacker=data["ATTACKER"]
+	var victim = data["VICTIM"]
+	var type = data["TYPE"]
+	if attacker==ball and type=="WEAPON" and fist_active==false:
 		increase_stack()
-	if a==fist_ball:
+	if attacker==fist_ball:
 		decrease_stack()
 
 func increase_stack():
@@ -66,10 +71,12 @@ func preset():
 	fist_active=true
 	fist_ball.set_deferred("freeze",false)
 	
-	$"../FistBall/FistBall/CollisionShape2D".set_deferred("disabled",false)
 	
-	$"../Rotater/WeaponHolder/WeaponHitbox/CollisionShape2D2".set_deferred("disabled",true)
-	$"../Rotater".visible=false
+	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",false)
+	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+	
+	stat_controller.set_base_stat("Rotater.visible",false)
+	
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 
 func activate_fist():
@@ -88,10 +95,10 @@ func activate_fist():
 	fist_ball.set_deferred("freeze",false)
 	fist_ball.set_velocity(dir*velo)
 	
-	$"../FistBall/FistBall/CollisionShape2D".set_deferred("disabled",false)
+	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",false)
+	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
 	
-	$"../Rotater/WeaponHolder/WeaponHitbox/CollisionShape2D2".set_deferred("disabled",true)
-	$"../Rotater".visible=false
+	stat_controller.set_base_stat("Rotater.visible",false)
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 	
 	distance_check=false
@@ -107,20 +114,23 @@ func scale_val():
 	return min(1.45,1+0.45*(stacks/10.0))
 
 func update_scale():
-	$"../Rotater/WeaponHolder/WeaponHitbox/HitFlipper".damage=max(int(stacks),1)
-	$"../Rotater".rotation_rate=3.0-1.5*(stacks/10.0)
+	
+	stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
+	stat_controller.set_base_stat("Rotater.rotation_rate",3.0-1.5*(stacks/10.0))
 	
 	var velo=500.0+stacks*25
-	$"../FistBall/FistBall/WeaponHitbox/HitFlipper".damage=max(int(stacks*2),1)
-	$"../FistBall/FistBall/WeaponHitbox/HitFlipper".knockback=300+stacks*15
-	fist_ball.velocity=velo
+	fist_ball.stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks*2),1))
+	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
+	fist_ball.stat_controller.set_base_stat("Ball.velocity",velo)
 	
-	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon".scale = Vector2(0.46,0.46)*scale_val()
-	$"../FistBall/FistBall/Visuals".scale=Vector2(1,1)*scale_val()
-	$"../FistBall/FistBall/CollisionShape2D".scale=Vector2(1,1)*scale_val()
-	$"../FistBall/FistBall/WeaponHitbox".scale=Vector2(1,1)*scale_val()
+	stat_controller.set_base_stat("FloatWeapon.scale",Vector2(0.46,0.46)*scale_val())
+	fist_ball.stat_controller.set_base_stat("Visuals.scale",Vector2(1,1)*scale_val())
 	
-	$"../Rotater/WeaponHolder".scale=Vector2(1,1)*scale_val()
+	fist_ball.stat_controller.set_base_stat("Hitbox.collision_scale",Vector2(1,1)*scale_val())
+	
+	
+	stat_controller.set_base_stat("Rotater.scale",Vector2(1,1)*scale_val())
+	
 	
 func deactivate_fist():
 	update_scale()
@@ -131,13 +141,15 @@ func deactivate_fist():
 	fist_ball.set_deferred("global_position",Vector2(9999,9999))
 	#fist_ball.visible=false
 	fist_active=false
-	fist_ball.velocity=0
+	fist_ball.stat_controller.set_base_stat("Ball.velocity",0)
 	fist_ball.set_velocity(Vector2(0,1))
-	$"../FistBall/FistBall/CollisionShape2D".set_deferred("disabled",true)
 
-	$"../Rotater".visible=true
+	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+	stat_controller.set_base_stat("Rotater.visible",true)
 	$"../Rotater".rotation=dir.angle()
-	$"../Rotater/WeaponHolder/WeaponHitbox/CollisionShape2D2".set_deferred("disabled",false)
+	
+	
+	stat_controller.set_base_stat("Hitbox.collision_disabled",false)
 	meter_manager.clear_meter()
 	
 	

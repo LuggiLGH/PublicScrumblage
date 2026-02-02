@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmxrpcaug7l1j"]
+
+[ext_resource type="Script" uid="uid://cqqsnso17dptr" path="res://Balls/stat_controller.gd" id="1_uxx2d"]
+
+[node name="StatController" type="Node"]
+script = ExtResource("1_uxx2d")

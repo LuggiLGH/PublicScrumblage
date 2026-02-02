@@ -1,6 +1,7 @@
 extends Node2D
 class_name Rotater
 @export var ball:BallBodyBase
+var stat_controller:StatController
 @export var hitbox_damager:HitboxDamager
 @export var clash_bouncer:ClashBouncer
 @export var rotation_rate:float = 3.5
@@ -9,16 +10,46 @@ var prefreeze_a_velocity:float
 
 @export var normalizer_rate:float = 11.0
 @export var bounce_spin_boost :float = 6
+@export var flipper_min:float = 1.0
 @export var cleave :bool = false
+@export var mood_trigger:Mood
 
 signal angulize
 
 func _enter_tree():
+	if mood_trigger:
+		mood_trigger.trigger_behaviour.connect(spin_bounce_boost)
 	hitbox_damager.hit.connect(cleave_check)
 	clash_bouncer.clash.connect(flipper)
 	ball.bounce.connect(spin_bounce_boost)
 	ball.hitstop.connect(hitstop_effect)
 	ball.starter.connect(start)
+	stat_controller=ball.stat_controller
+	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("Rotater.rotation_rate",rotation_rate)
+	stat_controller.set_base_stat("Rotater.normalizer_rate",normalizer_rate)
+	stat_controller.set_base_stat("Rotater.bounce_spin_boost",bounce_spin_boost)
+	stat_controller.set_base_stat("Rotater.cleave",cleave)
+	stat_controller.set_base_stat("Rotater.visible",visible)
+	stat_controller.set_base_stat("Rotater.scale",scale)
+	stat_controller.set_base_stat("Rotater.flipper_min",flipper_min)
+
+func update_stats(stat_name,new_val):
+	match stat_name:
+		"Rotater.rotation_rate":
+			rotation_rate=new_val
+		"Rotater.normalizer_rate":
+			normalizer_rate=new_val
+		"Rotater.bounce_spin_boost":
+			bounce_spin_boost=new_val
+		"Rotater.cleave":
+			cleave=new_val
+		"Rotater.visible":
+			visible=new_val
+		"Rotater.scale":
+			scale=new_val
+		"Rotater.flipper_min":
+			flipper_min=new_val
 	
 func cleave_check():
 	if cleave:
@@ -26,19 +57,22 @@ func cleave_check():
 	flipper()
 	
 func flipper():
-	angular_velocity *=-1.0
+	set_a_velocity(-sign(get_a_velocity())*max(abs(get_a_velocity()),flipper_min))
 	angulize.emit(sign(angular_velocity))
 	
 func start():
-	angular_velocity=rotation_rate
+	set_a_velocity(rotation_rate)
 	
 func _physics_process(delta):
+	if angular_velocity==0.0:
+		return
+	prefreeze_a_velocity=angular_velocity
 	rotation_degrees+=angular_velocity
-	angular_velocity = move_toward(angular_velocity, sign(angular_velocity)*rotation_rate, normalizer_rate*delta)
+	angular_velocity=(move_toward(angular_velocity, sign(angular_velocity)*rotation_rate, normalizer_rate*delta))
 	
 func spin_bounce_boost():
-	var dir = sign(angular_velocity)
-	angular_velocity = dir * (rotation_rate+bounce_spin_boost)
+	var dir = sign(get_a_velocity())
+	set_a_velocity(dir * (rotation_rate+bounce_spin_boost))
 	
 func hitstop_effect(truefalse):
 	if truefalse:
@@ -46,3 +80,17 @@ func hitstop_effect(truefalse):
 		angular_velocity = 0.0
 	elif !truefalse:
 		angular_velocity = prefreeze_a_velocity
+
+
+
+func get_a_velocity():
+	if ball.freezed:
+		return prefreeze_a_velocity
+	else:
+		return angular_velocity
+
+func set_a_velocity(val):
+	if ball.freezed:
+		prefreeze_a_velocity=val
+	else:
+		angular_velocity=val

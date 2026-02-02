@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://b8e4liwo3m1qj"]
+[gd_scene load_steps=24 format=3 uid="uid://b8e4liwo3m1qj"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_m7f54"]
 [ext_resource type="Script" uid="uid://bd5lvuyrttebu" path="res://Balls/Fighters/Jane/jane_script.gd" id="2_5c7iw"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cfaf88c8bxsuk" path="res://Assets/angry-emoji.png" id="9_x6xpw"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="10_cpyx8"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_5rliu"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_w4mf4"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="12_20ry3"]
 [ext_resource type="Script" uid="uid://4blmjite511v" path="res://weapon_visual.gd" id="13_15nqe"]
 [ext_resource type="Texture2D" uid="uid://bjj4u5jc78otq" path="res://Assets/jane_knife.png" id="13_sv1jp"]
@@ -86,16 +87,19 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer", "mood_trigger")]
 script = ExtResource("10_cpyx8")
 ball = NodePath("..")
-hitbox_damager = NodePath("WeaponHolder/WeaponVisual/WeaponHitbox/HitFlipper")
+hitbox_damager = NodePath("WeaponHolder/WeaponVisual/WeaponHitbox/HitboxDamager")
 clash_bouncer = NodePath("WeaponHolder/WeaponVisual/WeaponHitbox/ClashBouncer")
 rotation_rate = 5.0
 normalizer_rate = 12.0
+mood_trigger = NodePath("../Sneaky")
 
-[node name="WeaponHolder" type="Node2D" parent="Rotater"]
+[node name="WeaponHolder" type="Node2D" parent="Rotater" node_paths=PackedStringArray("ball")]
 position = Vector2(76.56, 0)
+script = ExtResource("11_w4mf4")
+ball = NodePath("../..")
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder" node_paths=PackedStringArray("rotater")]
 position = Vector2(48.72, 0)
@@ -112,16 +116,16 @@ rotation = 0.33982408
 scale = Vector2(0.56, 0.698)
 texture = ExtResource("13_sv1jp")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponVisual/WeaponHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponVisual/WeaponHitbox"]
 position = Vector2(-14.562775, 10.263046)
 rotation = 1.9326662
 shape = SubResource("RectangleShape2D_2rswg")
 debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
 
-[node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponVisual/WeaponHitbox" node_paths=PackedStringArray("ball")]
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponVisual/WeaponHitbox" node_paths=PackedStringArray("ball")]
 script = ExtResource("12_20ry3")
 ball = NodePath("../../../../..")
-damage = 5
+damage = 7
 self_knockback = 110.0
 crit_chance = 0.0
 crit_multiplier = 3.0
@@ -130,8 +134,7 @@ crit_multiplier = 3.0
 script = ExtResource("15_bpdr3")
 ball = NodePath("../../../../..")
 
-[node name="Sneaky" parent="." node_paths=PackedStringArray("rotater", "ball") instance=ExtResource("17_w4mf4")]
-rotater = NodePath("../Rotater")
+[node name="Sneaky" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("17_w4mf4")]
 ball = NodePath("..")
 trigger_chance = 0.15
 

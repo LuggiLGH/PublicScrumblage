@@ -9,7 +9,7 @@ var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn"
 
 func _ready():
 	paprikalist.append(ball)
-	EventManager._successfully_damaged_.connect(gain.unbind(2))
+	EventManager._successfully_damaged_.connect(gain)
 	meter_manager.meter_full.connect(duplicate_power)
 	tree_exiting.connect(clear_clones)
 	ball.bounce_wall.connect(bounce_gain)
@@ -22,7 +22,9 @@ func bounce_gain_mini():
 	
 	meter_manager.gain_meter(1)
 	
-func gain(attacker):
+func gain(data):
+	var attacker=data["ATTACKER"]
+	var victim = data["VICTIM"]
 	if attacker==ball:
 		meter_manager.gain_meter(35)
 	elif paprikalist.has(attacker):

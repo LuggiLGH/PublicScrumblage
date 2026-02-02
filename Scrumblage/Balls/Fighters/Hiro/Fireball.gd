@@ -7,11 +7,19 @@ var fb_dmg=2
 var burning = load("res://Balls/Effects/burning.tscn")
 
 func _ready():
-	EventManager._successfully_damaged_.connect(hit_check.unbind(1))
+	EventManager._successfully_damaged_.connect(hit_check)
 	fireball.bounce.connect(delete)
+	fire_hitbox.hit_hitbox_emit.connect(hit_weapon)
 	
+	
+func hit_weapon(weap):
+	if weap.ball.team!=fireball.team:
+		delete()
 
-func hit_check(attacker,victim):
+func hit_check(data):
+	
+	var attacker=data["ATTACKER"]
+	var victim = data["VICTIM"]
 	if attacker==fireball:
 		var burning = StatusEffectManager.create_effect(victim,burning)
 		connected.emit()

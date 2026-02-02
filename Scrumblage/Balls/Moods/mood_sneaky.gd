@@ -1,5 +1,4 @@
 extends Mood
-@export var rotater:Rotater
 @export var aggress:bool=false
 var trigger_time
 
@@ -33,7 +32,6 @@ func behaviour():
 		if !aggress:
 			dir*=-1
 		ball.set_velocity(dir*(ball.get_velocity().length()+45))
-		if rotater:
-			rotater.spin_bounce_boost()
+
 		
 		PopUpManager.emote_effect(ball,resource,effect_offset)

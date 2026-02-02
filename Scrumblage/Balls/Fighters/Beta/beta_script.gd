@@ -1,21 +1,21 @@
 extends Node
 @onready var beta_ball = $".."
 @onready var meter_manager = $"../MeterManager"
-@onready var rotater = $"../Rotater"
-@onready var visuals = $"../Visuals"
 @onready var aggressive = $"../Aggressive"
-@onready var collision_shape_2d = $"../CollisionShape2D"
-@onready var hit_processor = $"../HitProcessor"
-@onready var hit_flipper = $"../Rotater/WeaponHolder2/WeaponHitbox/HitFlipper"
 
+var stat_controller:StatController
 
 var active=false
 func _ready():
-	EventManager._successfully_damaged_.connect(meter_gain.unbind(2))
+	stat_controller=beta_ball.stat_controller
+	EventManager._successfully_damaged_.connect(meter_gain)
 	beta_ball.bounce.connect(bounce)
 	meter_manager.meter_full.connect(ability)
 
-func meter_gain(attacker):
+func meter_gain(data):
+	
+	var attacker=data["ATTACKER"]
+	var victim = data["VICTIM"]
 	if attacker==beta_ball and active==false:
 		meter_manager.gain_meter(12.5-10*pow(scaler(),1.3))
 		update_scale()
@@ -27,14 +27,17 @@ func bounce():
 		
 func update_scale():
 	var scl=0.5
-	rotater.scale=Vector2(1,1)*(1+0.4*scaler())
-	visuals.scale=Vector2(1,1)*(1+scl*scaler())
+	stat_controller.set_base_stat("Rotater.scale",Vector2(1,1)*(1+0.4*scaler()))
+	stat_controller.set_base_stat("Visuals.scale",Vector2(1,1)*(1+scl*scaler()))
 	aggressive.effect_offset=80*(1+scl*scaler())
-	collision_shape_2d.scale=Vector2(1,1)*(1+scl*scaler())
-	hit_processor.damage_scale=1.0-0.8*scaler()
-	hit_flipper.damage=4
+	stat_controller.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
+	stat_controller.set_base_stat("HitProcessor.damage_scale",1.0-0.8*scaler())
+
 	if active:
-		hit_flipper.damage=8
+		stat_controller.set_base_stat("HitboxDamager.damage",8)
+	else:
+		
+		stat_controller.set_base_stat("HitboxDamager.damage",4)
 		
 
 func scaler():
@@ -43,29 +46,31 @@ func scaler():
 func ability():
 	if active==false:
 		active=true
-		$"../ContactDamage".enabled=true
-		rotater.cleave=true
-		rotater.rotation_rate=8
-		rotater.bounce_spin_boost=0.0
-		beta_ball.velocity=550
-		hit_flipper.crit_chance=0.15
-		hit_flipper.self_knockback=0.0
-		$"../Aggressive".trigger_chance=0.0
-		$"../Rotater/WeaponHolder2/WeaponHitbox/ClashBouncer".disable=true
+		stat_controller.set_base_stat("ContactDamage.enabled",true)
+		
+		stat_controller.set_base_stat("Rotater.cleave",true)
+		stat_controller.set_base_stat("Rotater.rotation_rate",10)
+		stat_controller.set_base_stat("Rotater.bounce_spin_boost",0.0)
+		stat_controller.set_base_stat("Ball.velocity",550)
+		stat_controller.set_base_stat("HitboxDamager.crit_chance",0.15)
+		stat_controller.set_base_stat("Ball.self_knockback",0.0)
+		
+		stat_controller.set_base_stat("Mood.trigger_chance",0.0)
+		stat_controller.set_base_stat("ClashBouncer.disable",true)
 		
 		
 func ability_end():
-	$"../ContactDamage".enabled=false
-	hit_flipper.damage=3
-	rotater.cleave=false
-	rotater.rotation_rate=0.8
-	rotater.bounce_spin_boost=6.0
-	hit_flipper.crit_chance=0.05
-	beta_ball.velocity=300
-	hit_flipper.self_knockback=35.0
+	stat_controller.set_base_stat("ContactDamage.enabled",false)
+	stat_controller.set_base_stat("Rotater.cleave",true)
+	stat_controller.set_base_stat("Rotater.rotation_rate",0.8)
+	stat_controller.set_base_stat("Rotater.bounce_spin_boost",6.0)
+	stat_controller.set_base_stat("HitboxDamager.crit_chance",0.05)
+	stat_controller.set_base_stat("Ball.velocity",300)
+	stat_controller.set_base_stat("Ball.self_knockback",35.0)
 	active=false
-	$"../Aggressive".trigger_chance=0.3
-	$"../Rotater/WeaponHolder2/WeaponHitbox/ClashBouncer".disable=false
+	
+	stat_controller.set_base_stat("Mood.trigger_chance",0.3)
+	stat_controller.set_base_stat("ClashBouncer.disable",false)
 
 
 func _physics_process(delta):
