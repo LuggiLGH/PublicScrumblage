@@ -6,7 +6,6 @@ signal hit_projectile
 signal hit_hitbox_emit
 signal hit_ball_emit
 
-
 var ignore_list=[]
 var ignore_tick={}
 
@@ -14,7 +13,7 @@ var ignore_tick={}
 var stat_controller:StatController
 
 ##Use to prevent multihit grazing
-@export var tick_wait=4.0
+@export var tick_wait=6.0
 @export var type:types = types.WEAPON
 
 @onready var collision_list = []

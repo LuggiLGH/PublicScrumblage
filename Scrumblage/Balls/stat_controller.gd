@@ -11,25 +11,26 @@ enum ModType { ADD, MUL }
 class Modifier:
 	var type : int
 	var value : float
-	var source : Object
+	var id : String
 
-	func _init(_type, _value, _source):
+	func _init(_type, _value, _id):
 		type = _type
 		value = _value
-		source = _source
+		id = _id
 
-func add_modifier(stat: String, type: int, value: float, source: Object):
+func add_modifier(stat: String, type: int, value: float, id: String):
 	if not modifiers.has(stat):
 		modifiers[stat] = []
 
-	modifiers[stat].append(Modifier.new(type, value, source))
+	modifiers[stat].append(Modifier.new(type, value, id))
 	recalculate(stat)
 
-func remove_modifiers_from_source(source: Object):
+
+func remove_modifier(id: String):
 	for stat in modifiers.keys():
 		var arr = modifiers[stat]
 		for i in range(arr.size() - 1, -1, -1):
-			if arr[i].source == source:
+			if arr[i].id == id:
 				arr.remove_at(i)
 		recalculate(stat)
 

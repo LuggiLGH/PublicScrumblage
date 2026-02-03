@@ -28,9 +28,12 @@ signal defeated
 @onready var collision = get_node("CollisionShape2D")
 var sc_r=preload("res://Balls/stat_controller.tscn")
 
-
+func critted(ball):
+	if ball==self:
+		set_velocity(get_velocity().normalized())
+		
 func _enter_tree():
-	
+	EventManager.critted.connect(critted)
 	var sc=sc_r.instantiate()
 	add_child(sc)
 	stat_controller=sc
@@ -63,6 +66,14 @@ func update_stats(stat_name,new_val):
 			collision.set_deferred("disabled",new_val)
 		"Ball.collision_scale":
 			collision.set_deferred("scale",new_val)
+		"Ball.linear_velocity":
+			if freezed:
+				last_movement_vector=new_val
+				prefreeze_l_velocity=new_val
+			else:
+				linear_velocity=new_val
+				prefreeze_l_velocity=linear_velocity
+			
 	
 
 func add_team(tname):
@@ -80,12 +91,7 @@ func get_velocity():
 		return linear_velocity
 
 func set_velocity(val):
-	if freezed:
-		last_movement_vector=val
-		prefreeze_l_velocity=val
-	else:
-		linear_velocity=val
-		prefreeze_l_velocity=linear_velocity
+	stat_controller.set_base_stat("Ball.linear_velocity",val)
 
 func _physics_process(delta):
 	if linear_velocity==Vector2.ZERO:

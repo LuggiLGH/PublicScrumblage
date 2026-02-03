@@ -36,10 +36,10 @@ func level_scaler()->float:
 	return scale
 	
 func mini_gain():
-	meter_manager.gain_meter(2.5*level_scaler())
+	meter_manager.gain_meter(2*level_scaler())
 	
 func mid_gain(area):
-	meter_manager.gain_meter(7.5*level_scaler())
+	meter_manager.gain_meter(6*level_scaler())
 	
 		
 func big_gain(data):
@@ -73,10 +73,10 @@ func _physics_process(delta):
 func level_up():
 	if level<3:
 		level+=1
-		meter_manager.clear_meter()
 		lv.text="LV:"+str(level)
 		if level==2:
 			fb_dmg=4
+			meter_manager.clear_meter()
 			stat_controller.set_base_stat("WeaponHolder.scale",Vector2(1.35,1.35))
 			stat_controller.set_base_stat("HitboxDamager.damage",9)
 			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.075)
@@ -94,7 +94,7 @@ func level_up():
 			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.15)
 		
 			stat_controller.set_base_stat("Ball.velocity",550)
-			stat_controller.set_base_stat("Ball.bounce_speed_boost",400)
+			stat_controller.set_base_stat("Ball.bounce_speed_boost",375)
 			stat_controller.set_base_stat("Rotater.bounce_spin_boost",8)
 			stat_controller.set_base_stat("Rotater.rotation_rate",2)
 			stat_controller.set_base_stat("Rotater.normalizer_rate",11)

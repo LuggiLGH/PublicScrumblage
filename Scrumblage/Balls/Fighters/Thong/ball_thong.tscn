@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dlj6ws72us1jt" path="res://Balls/Fighters/Thong/trident.png" id="15_mc603"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_4037b"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_awm7j"]
+[ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="19_mc603"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_yi2te"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -26,13 +27,8 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_84qb3"]
-size = Vector2(91.76811, 33.716866)
-
-[sub_resource type="LabelSettings" id="LabelSettings_ab7o1"]
-font_size = 35
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="CircleShape2D" id="CircleShape2D_84qb3"]
+radius = 43.011627
 
 [node name="ThongBall" type="RigidBody2D"]
 collision_layer = 112
@@ -47,7 +43,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_qrwmo")
-bounce_speed_boost = 240.0
+bounce_speed_boost = 200.0
+normalizer_rate = 12.0
 
 [node name="ThongScript" type="Node" parent="."]
 script = ExtResource("2_84qb3")
@@ -84,15 +81,16 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer", "mood_trigger")]
 script = ExtResource("9_c5tsb")
 ball = NodePath("..")
 hitbox_damager = NodePath("WeaponHolder/WeaponHitbox/HitboxDamager")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 1.2
 normalizer_rate = 5.0
-bounce_spin_boost = 3.5
+bounce_spin_boost = 2.7
 flipper_min = 11.0
+mood_trigger = NodePath("../Cautious")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -112,7 +110,7 @@ ball = NodePath("../../../..")
 script = ExtResource("13_u5lsm")
 ball = NodePath("../../../..")
 knockback = 100.0
-self_knockback = 50.0
+self_knockback = 100.0
 crit_multiplier = 1.0
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("rotater")]
@@ -121,15 +119,20 @@ script = ExtResource("14_3qfgm")
 rotater = NodePath("../../..")
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual"]
-position = Vector2(6.9599686, -34)
-rotation = 0.23215067
-scale = Vector2(0.65, 0.65)
+position = Vector2(-1.0400391, -39)
+rotation = 0.24542987
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("15_mc603")
+
+[node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual"]
+visible = false
+position = Vector2(-1.0400391, -1)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("15_mc603")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
-position = Vector2(182.38016, 8.824703)
-rotation = 1.8119254
-shape = SubResource("RectangleShape2D_84qb3")
+position = Vector2(139.95999, 0)
+shape = SubResource("CircleShape2D_84qb3")
 
 [node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_4037b")
@@ -162,21 +165,9 @@ metadata/_edit_use_anchors_ = true
 texture = ExtResource("6_kco4o")
 metadata/_edit_use_anchors_ = true
 
-[node name="LV" type="Label" parent="StatsUI/BallStatDisplay"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.05
-anchor_top = 1.675
-anchor_right = 1.175
-anchor_bottom = 3.975
-offset_left = -8.0
-offset_top = -5.0
-offset_right = 44.0
-offset_bottom = 44.0
-text = "LV.1
-"
-label_settings = SubResource("LabelSettings_ab7o1")
-metadata/_edit_use_anchors_ = true
+[node name="Cautious" type="Node2D" parent="." node_paths=PackedStringArray("ball")]
+script = ExtResource("19_mc603")
+ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponHitbox" method="_on_hiro_ball_body_exited"]

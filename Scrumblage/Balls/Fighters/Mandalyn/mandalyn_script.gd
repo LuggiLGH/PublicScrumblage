@@ -129,7 +129,7 @@ func update_scale():
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_scale",Vector2(1,1)*scale_val())
 	
 	
-	stat_controller.set_base_stat("Rotater.scale",Vector2(1,1)*scale_val())
+	stat_controller.set_base_stat("WeaponHolder.scale",Vector2(1,1)*scale_val())
 	
 	
 func deactivate_fist():

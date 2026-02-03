@@ -54,7 +54,7 @@ func impact(data):
 func update_scale():
 	stat_controller.set_base_stat("ContactDamager.contact_damage",3+21*pow(scale_val(),2.3))
 	stat_controller.set_base_stat("ContactDamager.crit_chance",0.175*pow(scale_val(),2.0))
-	print(stat_controller.base_stats)
+	#print(stat_controller.base_stats)
 	stat_controller.set_base_stat("Ball.velocity",400+stack*65)
 
 func scale_val():

@@ -48,7 +48,6 @@ func duplicate_power():
 	contact_damager.ignore_list=paprikalist
 	clone.get_node("HealthManager").health=health_manager.health
 	clone.tree_exiting.connect(remove_clone.bind(clone))
-	clone.set_velocity(ball.get_velocity().normalized())
 	clone.bounce_wall.connect(bounce_gain_mini)
 	for i in paprikalist:
 		i.get_node("ContactDamager").ignore_list=paprikalist
@@ -56,6 +55,10 @@ func duplicate_power():
 	clone.hitstop_effect(ball.freezed)
 	
 	ball.get_parent().call_deferred("add_child",clone)
+	
+	await ball.ready
+	
+	clone.set_velocity(ball.get_velocity().normalized())
 		
 func remove_clone(clone):
 	paprikalist.erase(clone)

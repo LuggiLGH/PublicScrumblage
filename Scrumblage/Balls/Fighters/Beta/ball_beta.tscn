@@ -13,9 +13,9 @@
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_q1d0l"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_7eicf"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_wy745"]
+[ext_resource type="Texture2D" uid="uid://buh3llrwrgy3g" path="res://Balls/Fighters/Beta/betafist.png" id="14_8h1ie"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="14_ftm18"]
 [ext_resource type="Script" uid="uid://4blmjite511v" path="res://weapon_visual.gd" id="14_k3jed"]
-[ext_resource type="Texture2D" uid="uid://c5t21ji3mgr8k" path="res://Assets/fist.png" id="14_s8yl7"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_calm.gd" id="15_8h1ie"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_wyore"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_u2d12"]
@@ -29,7 +29,7 @@ bounce = 1.0
 radius = 86.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2kti"]
-radius = 33.510742
+radius = 27.632912
 height = 101.156715
 
 [node name="BetaBall" type="RigidBody2D"]
@@ -119,9 +119,10 @@ rotater = NodePath("../../..")
 [node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual"]
 rotation = -1.8600918
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("14_s8yl7")
+texture = ExtResource("14_8h1ie")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
+position = Vector2(-6, 0)
 rotation = -0.26179934
 shape = SubResource("CapsuleShape2D_s2kti")
 
@@ -153,9 +154,10 @@ rotater = NodePath("../../..")
 [node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder2/WeaponHitbox/WeaponVisual"]
 rotation = 1.2810717
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("14_s8yl7")
+texture = ExtResource("14_8h1ie")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder2/WeaponHitbox"]
+position = Vector2(6, 0)
 rotation = -0.26179934
 shape = SubResource("CapsuleShape2D_s2kti")
 

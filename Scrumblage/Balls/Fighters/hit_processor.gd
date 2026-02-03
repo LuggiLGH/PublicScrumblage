@@ -64,14 +64,13 @@ func hit_reg(data):
 				if dmg!=null and crit_multiplier!=null:
 					dmg=int(max(ceil(float(dmg)*crit_multiplier),1))
 				
-				ball.set_velocity(ball.get_velocity().normalized())
 				if dmg!=null:
 					PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
 				HitstopManager.set_histop(critstop)
 			else:
 				##If it doesnt crit check if it does damage
 				if dmg!=null:
-					if damage_scale<1.0:
+					if damage_scale<1.0 and type!="STATUS_EFFECT":
 						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
 						if reduced_dmg<dmg:
 							
@@ -86,8 +85,10 @@ func hit_reg(data):
 			EventManager._successfully_damaged_.emit(success_data)
 		if dmg!=null:
 			if sfx!="NA":
-				SoundQueue.play(sfx,1,0.2)
+				SoundQueue.play(sfx,1,1)
 			damaged.emit(dmg,critted)
+			
+	##If we hit someone
 	elif attacker==ball:
 		if self_knockback!=null and dir!=null:
 			if self_knockback>0.0:

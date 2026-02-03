@@ -16,7 +16,14 @@ var prefreeze_a_velocity:float
 
 signal angulize
 
+func critted(cball):
+	if cball==ball:
+		set_a_velocity(sign(get_a_velocity()))
+		
+	
 func _enter_tree():
+	EventManager.critted.connect(critted)
+	
 	if mood_trigger:
 		mood_trigger.trigger_behaviour.connect(spin_bounce_boost)
 	hitbox_damager.hit.connect(cleave_check)
@@ -36,6 +43,11 @@ func _enter_tree():
 
 func update_stats(stat_name,new_val):
 	match stat_name:
+		"Rotater.angular_velocity":
+			if ball.freezed:
+				prefreeze_a_velocity=new_val
+			else:
+				angular_velocity=new_val
 		"Rotater.rotation_rate":
 			rotation_rate=new_val
 		"Rotater.normalizer_rate":
@@ -43,6 +55,7 @@ func update_stats(stat_name,new_val):
 		"Rotater.bounce_spin_boost":
 			bounce_spin_boost=new_val
 		"Rotater.cleave":
+			#print(new_val)
 			cleave=new_val
 		"Rotater.visible":
 			visible=new_val
@@ -58,6 +71,7 @@ func cleave_check():
 	
 func flipper():
 	set_a_velocity(-sign(get_a_velocity())*max(abs(get_a_velocity()),flipper_min))
+	
 	angulize.emit(sign(angular_velocity))
 	
 func start():
@@ -66,9 +80,10 @@ func start():
 func _physics_process(delta):
 	if angular_velocity==0.0:
 		return
-	prefreeze_a_velocity=angular_velocity
 	rotation_degrees+=angular_velocity
-	angular_velocity=(move_toward(angular_velocity, sign(angular_velocity)*rotation_rate, normalizer_rate*delta))
+	var newa=(move_toward(angular_velocity, sign(angular_velocity)*rotation_rate, normalizer_rate*delta))
+	
+	stat_controller.set_base_stat("Rotater.angular_velocity",newa)
 	
 func spin_bounce_boost():
 	var dir = sign(get_a_velocity())
@@ -90,7 +105,5 @@ func get_a_velocity():
 		return angular_velocity
 
 func set_a_velocity(val):
-	if ball.freezed:
-		prefreeze_a_velocity=val
-	else:
-		angular_velocity=val
+	stat_controller.set_base_stat("Rotater.angular_velocity",val)
+	

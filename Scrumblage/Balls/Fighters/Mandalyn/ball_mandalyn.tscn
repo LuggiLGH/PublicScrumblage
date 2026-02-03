@@ -335,9 +335,8 @@ immune = true
 crit_immune = true
 ball = NodePath("..")
 
-[node name="Calm" type="Node2D" parent="." node_paths=PackedStringArray("rotater", "ball")]
+[node name="Calm" type="Node2D" parent="." node_paths=PackedStringArray("ball")]
 script = ExtResource("22_ylutg")
-rotater = NodePath("../Rotater")
 ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

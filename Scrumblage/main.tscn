@@ -100,7 +100,7 @@ position = Vector2(600, 517)
 script = ExtResource("8_5vw27")
 
 [node name="ThongBall" parent="." instance=ExtResource("7_272bh")]
-position = Vector2(894, 485)
+position = Vector2(872, 517)
 
 [node name="HiroBall" parent="." instance=ExtResource("8_kek77")]
-position = Vector2(146, 451)
+position = Vector2(226, 488)

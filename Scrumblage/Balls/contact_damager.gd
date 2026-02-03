@@ -9,6 +9,10 @@ extends Node
 @export var hitstop_override:float=-1.0
 var ignore_list=[]
 
+var ignore_tick={}
+##Use to prevent multihit grazing
+@export var tick_wait=6.0
+
 var stat_controller:StatController
 func _enter_tree():
 	ball.bounce_ball.connect(direct_hit)
@@ -45,9 +49,10 @@ func update_stats(stat_name,new_val):
 func direct_hit(body:BallBodyBase):
 	if body.team==ball.team:
 		return
-	if ignore_list.has(body) or !enabled:
+	if ignore_list.has(body) or !enabled or ignore_tick.get(body,0.0)>0.0:
 		return
 	
+	ignore_tick[body]=tick_wait
 	var dir = (ball.global_position.direction_to(body.global_position)).normalized()
 	var dealt_damage=contact_damage
 	
@@ -64,3 +69,12 @@ func direct_hit(body:BallBodyBase):
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
 	EventManager.hit.emit(data_dict)
 	
+
+func _physics_process(delta):
+	if ball.freezed:
+		return
+	for i in ignore_tick.keys():
+		ignore_tick[i]=ignore_tick[i]-1
+		if ignore_tick[i]<=0:
+			ignore_tick.erase(i)
+			
