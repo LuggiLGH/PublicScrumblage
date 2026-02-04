@@ -1,0 +1,183 @@
+extends Node
+@onready var ball = $".."
+@onready var rotater = $"../Rotater"
+
+var counter=0.0
+var shot_count=3
+var bullet_res = load("res://Balls/Fighters/01/01Bullet.tscn")
+var sc:StatController
+var rot_lock=null
+var active=false
+var lazering=false
+@onready var lazer_collision = $"../Rotater/LazerArea/CollisionShape2D"
+@onready var lazer_area = $"../Rotater/LazerArea"
+
+
+func _ready():
+	ball.bounce.connect(bounce_meter)
+	meter_manager.meter_full.connect(lazer)
+	sc=ball.stat_controller
+	EventManager._successfully_damaged_.connect(gun_hit)
+	$"../Rotater/WeaponHolder/WeaponHitbox/ClashBouncer".clash.connect(clash_inc)
+
+func clash_inc():
+	if rot_lock!=null:
+		return
+	set_shot_count(shot_count+1)
+	
+func gun_hit(data):
+	var attacker = data.get("ATTACKER",null)
+	var id = data.get("ID",null)
+	var crit = data.get("CRIT",false)
+	if attacker==ball:
+		if id == "melee":
+			print("melee")
+			var inc = 2
+			if crit:
+				inc = 4
+			set_shot_count(shot_count+inc)
+		if id == "LAZER":
+			meter_manager.lose_meter(10)
+		
+
+func lazer():
+	if active:
+		return
+	active=true
+	var dir = Global.dir_closest_ball(ball)
+	if dir == Vector2.ZERO:
+		dir = Vector2.RIGHT.rotated(rotater.rotation)
+	rot_lock = dir.angle()
+	
+	sc.add_modifier("Rotater.angular_velocity",1,0.01,"LAZERLOCK")
+	sc.set_base_stat("Rotater.rotation_rate",0.01)
+	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
+	sc.set_base_stat("Ball.velocity",0.01)
+	sc.set_base_stat("Mood.disabled",true)
+	counter=0.0
+	lazer_scale = 0.0
+	await get_tree().create_timer(2.2).timeout
+	
+	lazer_collision.disabled=false
+	lazering=true
+	var tween := create_tween()
+	tween.tween_property(self, "lazer_scale", 0.1, 0.15)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN)
+
+	tween.tween_property(self, "lazer_scale", 1.2, 0.08)\
+		.set_trans(Tween.TRANS_EXPO)\
+		.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(self, "lazer_scale", 1.0, 0.05)
+	await tween.finished
+	ball.set_velocity(-dir*200)
+		
+	
+
+func lazer_end():
+	rot_lock=null
+	set_shot_count(3)
+	sc.remove_modifier("LAZERLOCK")
+	counter=0.0
+	lazering=false
+	lazer_collision.disabled=true
+	var retract_tween := create_tween()
+	sc.set_base_stat("Rotater.rotation_rate",2)
+	sc.set_base_stat("Rotater.bounce_spin_boost",4.0)
+	sc.set_base_stat("Ball.velocity",500)
+	sc.set_base_stat("Mood.disabled",false)
+	retract_tween.tween_property(self, "lazer_scale", 0.0, 0.12)\
+		.set_trans(Tween.TRANS_EXPO)\
+		.set_ease(Tween.EASE_IN)
+	await retract_tween.finished
+	lazer_area.scale.y=0.0
+	active=false
+
+var lazer_scale = 0.0
+@export var base_width := 0.8
+@export var amplitude := 0.2
+@export var speed := 28.0
+@onready var meter_manager = $"../MeterManager"
+
+
+func _physics_process(delta):
+	if ball.freezed==true:
+		return
+	
+	if active:
+		var t := Time.get_ticks_msec() / 1000.0
+		var width = base_width + sin(t * speed) * amplitude
+		width = width * lazer_scale
+		lazer_area.scale.y=width
+		
+		var zapped = lazer_area.get_overlapping_bodies()
+		for i in zapped:
+			
+			lazer_area._on_body_entered(i)
+		if lazering:
+			meter_manager.lose_meter(0.65)
+			if meter_manager.meter<=0:
+				lazer_end()
+		
+	counter+=delta
+	if counter>4.25 and active==false:
+		shoot()
+	
+	if rot_lock!=null:
+		rotater.rotation = lerp_angle(rotater.rotation,rot_lock , 0.08)
+
+func bullet_connect(bullet):
+	if active:
+		return
+	if bullet.team==ball.team:
+		meter_manager.gain_meter(12.5)
+
+func bounce_meter():
+	if active:
+		return
+	meter_manager.gain_meter(2.5)
+
+func shoot():
+	var dir = Global.dir_closest_ball(ball)
+	if dir == Vector2.ZERO:
+		dir = Vector2.RIGHT.rotated(rotater.rotation)
+	rot_lock = dir.angle()
+	sc.set_base_stat("Rotater.rotation_rate",0.01)
+	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
+	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
+		
+	counter=0.0
+	await get_tree().create_timer(0.4).timeout
+	
+	var shoot_amounts=shot_count
+	for i in range(shoot_amounts):
+		if !ball:
+			return
+		shoot_bullet()
+		await get_tree().create_timer(0.2-(0.25*scale_val())).timeout
+		
+	rot_lock=null
+		
+	sc.set_base_stat("Rotater.rotation_rate",2)
+	sc.set_base_stat("Rotater.bounce_spin_boost",4.0)
+
+func set_shot_count(val):
+	shot_count=max(3,val)
+	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Node2D/Count".text=str(shot_count)
+	
+func scale_val():
+	return pow((min(float(shot_count),20)/20.0),2)
+
+func shoot_bullet():
+	set_shot_count(shot_count-1)
+	var dir =Vector2.RIGHT.rotated(rotater.rotation)
+	var newb = bullet_res.instantiate()
+	ball.get_parent().add_child(newb)
+	newb.hitstop_effect(ball.freezed)
+	newb.team=ball.team
+	newb.set_velocity(dir*1450)
+	newb.global_position=$"../Rotater/WeaponHolder/WeaponHitbox".global_position
+	
+	var script=newb.get_node("BulletScript")
+	script.connected.connect(bullet_connect.bind(newb))

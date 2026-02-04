@@ -2,21 +2,29 @@ extends Node
 
 
 var center :Vector2
-
-func dir_closest_ball(ball,dir):
+func dir_closest_ball(ball,smart=false):
 	var group = get_tree().get_nodes_in_group("Balls")
 	group.erase(ball)
-	
-	if !group.size()==0:
-		var closest=group.front()
-		if group.size()>=1:
-				
-			for i in group:
-				if i.team!=ball.team and i!=closest and i.global_position.distance_to(closest.global_position)<ball.global_position.distance_to(closest.global_position):
-					closest=i
-					
-		var future_pos = closest.global_position+closest.get_velocity()*0.15
-		
-		dir = ball.global_position.direction_to(future_pos)
-	return dir
-	
+
+	if group.is_empty():
+		return Vector2.ZERO
+
+	var closest = null
+	var closest_dist = INF
+
+	for b in group:
+		if b.team == ball.team:
+			continue
+
+		var d = ball.global_position.distance_to(b.global_position)
+		if d < closest_dist:
+			closest_dist = d
+			closest = b
+
+	if closest == null:
+		return Vector2.ZERO
+
+	var future_pos = closest.global_position
+	if smart:
+		future_pos += closest.get_velocity() * 0.15
+	return ball.global_position.direction_to(future_pos)

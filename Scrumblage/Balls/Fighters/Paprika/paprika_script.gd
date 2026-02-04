@@ -28,7 +28,7 @@ func gain(data):
 	if attacker==ball:
 		meter_manager.gain_meter(35)
 	elif paprikalist.has(attacker):
-		meter_manager.gain_meter(20)
+		meter_manager.gain_meter(15)
 		
 
 func crit_effect(critter:BallBodyBase):
@@ -42,7 +42,7 @@ func duplicate_power():
 	
 	var clone:BallBodyBase = clone_resource.instantiate()
 	clone.position=ball.position
-	clone.add_team(ball.team)
+	clone.set_team(ball.team)
 	paprikalist.append(clone)
 	clone.last_movement_vector=ball.get_velocity().normalized()
 	contact_damager.ignore_list=paprikalist
@@ -56,9 +56,8 @@ func duplicate_power():
 	
 	ball.get_parent().call_deferred("add_child",clone)
 	
-	await ball.ready
-	
-	clone.set_velocity(ball.get_velocity().normalized())
+	await clone.ready
+	clone.set_velocity(ball.get_velocity())
 		
 func remove_clone(clone):
 	paprikalist.erase(clone)

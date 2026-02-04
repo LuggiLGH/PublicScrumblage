@@ -46,6 +46,7 @@ func hit_reg(data):
 	var val_hitstop = data.get("HITSTOP_OVERRIDE",hitstop)
 	var type = data.get("TYPE",null)
 	var sfx = data.get("SFX","res://Sounds/damage-minecraft-sound-fx.wav")
+	var id = data.get("ID","")
 	
 	if victim==ball:
 		if dir!=null and knockback!=null:
@@ -80,7 +81,7 @@ func hit_reg(data):
 					else:
 						PopUpManager.damage_number(dmg, ball.global_position)
 		if attacker!=null and victim!=null and type!=null:
-			var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted}
+			var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id}
 			
 			EventManager._successfully_damaged_.emit(success_data)
 		if dmg!=null:

@@ -10,9 +10,11 @@ var stacks:int=1
 var fist_active=false
 var distance_check=false
 
+var magnistrength = 0.01
+
 func _ready():
 	stat_controller=ball.stat_controller
-	ball.set_team.connect(align_team)
+	ball.team_setted.connect(align_team)
 	ball.bounce.connect(gain)
 	meter_manager.meter_full.connect(fist)
 	EventManager._successfully_damaged_.connect(hit_increase)
@@ -24,14 +26,15 @@ func _ready():
 	deactivate_fist()
 
 func align_team(tname):
-	fist_ball.add_team(tname)
+	fist_ball.set_team(tname)
 
 func crit_effect(critter:BallBodyBase):
 	if critter==ball:
 		increase_stack()
 	
 func gain():
-	meter_manager.gain_meter(15)
+	if fist_active==false:
+		meter_manager.gain_meter(15)
 	
 func hit_increase(data):
 	var attacker=data["ATTACKER"]
@@ -88,7 +91,6 @@ func activate_fist():
 	
 	var dir =Global.dir_closest_ball(ball, Vector2.RIGHT.rotated($"../Rotater".rotation))
 	
-
 	fist_ball.global_position=ball.global_position
 	fist_ball.visible=true
 	fist_active=true
@@ -107,6 +109,7 @@ func activate_fist():
 	while fist_ball.global_position.distance_to(ball.global_position) <= 65.0:
 		await get_tree().process_frame
 	distance_check=true
+	
 	#$"../FistBall/FistBall".set_collision_layer_value(5,true)
 	#$"../FistBall/FistBall".set_collision_mask_value(5,true)
 	
@@ -118,7 +121,7 @@ func update_scale():
 	stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
 	stat_controller.set_base_stat("Rotater.rotation_rate",3.0-1.5*(stacks/10.0))
 	
-	var velo=500.0+stacks*25
+	var velo=600.0+stacks*35
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks*2),1))
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
 	fist_ball.stat_controller.set_base_stat("Ball.velocity",velo)
@@ -133,6 +136,7 @@ func update_scale():
 	
 	
 func deactivate_fist():
+	magnistrength=0.01
 	update_scale()
 	#$"../ContactDamager".enabled=false
 	var dir = ball.global_position.direction_to(fist_ball.global_position)
@@ -154,13 +158,24 @@ func deactivate_fist():
 	
 	
 	
-	
+func _physics_process(delta):
+	if fist_active:
+		if meter_manager.meter>0.0:
+			meter_manager.lose_meter(0.5)
+		else:
+			magnistrength+=0.001
+			var dir_to_mand = fist_ball.global_position.direction_to(ball.global_position)
+			var lerped_angle= lerp_angle(fist_ball.get_velocity().normalized().angle(),dir_to_mand.angle(),magnistrength)
+			
+			fist_ball.set_velocity(Vector2.from_angle(lerped_angle) * fist_ball.get_velocity().length())
+			
 	
 	
 
 
 func _on_weapon_hitbox_body_entered(body):
-	
+	if meter_manager.meter>0:
+		return
 	if body==ball and distance_check==true:
 		deactivate_fist()
 	pass # Replace with function body.

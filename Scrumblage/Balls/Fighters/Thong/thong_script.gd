@@ -21,28 +21,31 @@ func _ready():
 func clash_gain():
 	if active:
 		return
-	meter_manager.gain_meter(7.5)
+	meter_manager.gain_meter(12.5)
 
 func hit_check(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
+		var electro_status = StatusEffectManager.create_effect(victim,electro)
+		var str=3
+		if critcheck:
+			str=9
+		electro_status.electrocute(victim,str)
+		
 		if !active:
-			var electro_status = StatusEffectManager.create_effect(victim,electro)
-			var str=3
-			if critcheck:
-				str=9
-			electro_status.electrocute(victim,str)
-			
 			meter_manager.gain_meter(35)
 			if meter_manager.meter>=meter_manager.max_meter:
 				charge()
 		else:
-			var electro_status = StatusEffectManager.create_effect(victim,electro)
-			electro_status.electrocute(victim,12)
+			await get_tree().create_timer(0.5).timeout
+			if !ball or !active:
+				return
 			meter_manager.lose_meter(100)
 			charge_end()
+			
+		
 			
 func charge():
 	if active==true or triggered==true:
@@ -50,6 +53,8 @@ func charge():
 	triggered=true
 	sc.set_base_stat("Mood.trigger_chance",0)
 	await get_tree().create_timer(0.8).timeout
+	if !ball:
+		return
 	active=true
 	weapon.visible=false
 	weapon_2.visible=true
@@ -92,7 +97,7 @@ func _physics_process(delta):
 	if active and ball.freezed==false:
 		var val = ball.get_velocity().angle()
 		
-		rotater.rotation = lerp_angle(rotater.rotation, val, 0.135)
+		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
 		meter_manager.lose_meter(0.8)
 		if meter_manager.meter<=0:

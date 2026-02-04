@@ -13,17 +13,20 @@ var ignore_tick={}
 var stat_controller:StatController
 
 ##Use to prevent multihit grazing
-@export var tick_wait=6.0
-@export var type:types = types.WEAPON
+@export var tick_wait:int=6
+@export var type:String = "WEAPON"
+@export var id:String = ""
 
 @onready var collision_list = []
-enum types{ WEAPON , PROJECTILE }
+@export var sync_stats:bool=true
 
 func _ready():
 	for i in get_children():
 		if i.name.begins_with("CollisionShape2D"):
 			collision_list.append(i)
 	ignore_list.append(ball)
+	if !sync_stats:
+		return
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat("Hitbox.monitoring",monitoring)
@@ -55,12 +58,12 @@ func _physics_process(delta):
 
 func _on_area_entered(area):
 	if area is Hitbox and !ignore_tick.keys().has(area) and !ignore_list.has(area):
-		if area.type==types.WEAPON:
+		if area.type=="WEAPON":
 			ignore_tick[area]=tick_wait
 			hit_weapon.emit(area)
 			hit_hitbox_emit.emit(area)
 			
-		if area.type==types.PROJECTILE:
+		if area.type=="PROJECTILE":
 			ignore_tick[area]=tick_wait
 			hit_projectile.emit(area)
 			hit_hitbox_emit.emit(area)

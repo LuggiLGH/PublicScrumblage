@@ -4,6 +4,7 @@ var level = 1
 @onready var ball = $".."
 @onready var meter_manager = $"../MeterManager"
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponHitbox"
+@onready var rotater = $"../Rotater"
 
 @onready var hit_processor = $"../HitProcessor"
 var stat_controller:StatController
@@ -49,8 +50,10 @@ func big_gain(data):
 	if attacker==ball:
 		meter_manager.gain_meter(25*level_scaler())
 
-func fhit():
-	meter_manager.gain_meter(35*level_scaler())
+##Fireball hit
+func fhit(fball):
+	if fball.team==ball.team:
+		meter_manager.gain_meter(35*level_scaler())
 	
 func _physics_process(delta):
 	if ball.freezed==true:
@@ -59,12 +62,14 @@ func _physics_process(delta):
 	if counter>8:
 		counter=0.0
 		
-		var dir =Global.dir_closest_ball(ball, Vector2.RIGHT.rotated($"../Rotater".rotation))
+		var dir = Global.dir_closest_ball(ball)
+		if dir == Vector2.ZERO:
+			dir = Vector2.RIGHT.rotated(rotater.rotation)
 		var newf = f_res.instantiate()
 		ball.get_parent().add_child(newf)
 		var fs=newf.get_node("FireballScript")
 		fs.fb_dmg=fb_dmg
-		fs.connected.connect(fhit)
+		fs.connected.connect(fhit.bind(newf))
 		newf.hitstop_effect(ball.freezed)
 		newf.team=ball.team
 		newf.set_velocity(dir*550)
@@ -83,11 +88,12 @@ func level_up():
 		
 			stat_controller.set_base_stat("Ball.velocity",550)
 			stat_controller.set_base_stat("Ball.bounce_speed_boost",310)
+			stat_controller.set_base_stat("Rotater.bounce_spin_boost",6)
 			stat_controller.set_base_stat("Rotater.rotation_rate",3.5)
 
 			
 		if level==3:
-			stat_controller.set_base_stat("WeaponHolder.scale",Vector2(2,2))
+			stat_controller.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
 			stat_controller.set_base_stat("HitboxDamager.damage",12)
 			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.075)
 			stat_controller.set_base_stat("HitboxDamager.self_knockback",0.0)

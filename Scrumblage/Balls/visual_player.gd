@@ -16,6 +16,8 @@ func hurt_visual():
 	var tracktime=hurttime
 	v_bod.add_quake(1.0)
 	await get_tree().create_timer(0.4).timeout
+	if !ball:
+		return
 	if tracktime!=hurttime:
 		return
 	play("Default")

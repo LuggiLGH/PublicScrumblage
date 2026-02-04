@@ -22,7 +22,7 @@ var last_movement_vector=Vector2(1,0)
 signal hitstop
 signal starter
 signal got_hit
-signal set_team
+signal team_setted
 signal defeated
 
 @onready var collision = get_node("CollisionShape2D")
@@ -76,9 +76,9 @@ func update_stats(stat_name,new_val):
 			
 	
 
-func add_team(tname):
+func set_team(tname):
 	team=tname
-	set_team.emit(tname)
+	team_setted.emit(tname)
 	
 func speed_bounce_boost():
 	set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
@@ -132,7 +132,7 @@ func start_match():
 
 func _on_body_entered(body):
 	bounce.emit()
-	SoundQueue.play("res://Sounds/chopwoodz-bounce.wav",1.0,0.15)
+	SoundQueue.play("res://Sounds/chopwoodz-bounce.wav",1.0,0.2)
 	if body is StaticBody2D:
 		bounce_wall.emit()
 		

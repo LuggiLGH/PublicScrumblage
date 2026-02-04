@@ -13,6 +13,7 @@ var prefreeze_a_velocity:float
 @export var flipper_min:float = 1.0
 @export var cleave :bool = false
 @export var mood_trigger:Mood
+@export var aiming:bool=false
 
 signal angulize
 
@@ -80,11 +81,19 @@ func start():
 func _physics_process(delta):
 	if angular_velocity==0.0:
 		return
-	rotation_degrees+=angular_velocity
+	
+	if aiming:
+		var dir = Global.dir_closest_ball(ball)
+		if dir == Vector2.ZERO:
+			dir = Vector2.RIGHT.rotated(rotation)
+		rotation = lerp_angle(rotation, dir.angle(), 0.3)
+	else:
+		rotation_degrees+=angular_velocity
 	var newa=(move_toward(angular_velocity, sign(angular_velocity)*rotation_rate, normalizer_rate*delta))
 	
 	stat_controller.set_base_stat("Rotater.angular_velocity",newa)
 	
+		
 func spin_bounce_boost():
 	var dir = sign(get_a_velocity())
 	set_a_velocity(dir * (rotation_rate+bounce_spin_boost))

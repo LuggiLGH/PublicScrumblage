@@ -1,11 +1,12 @@
+PointLight2D
+ColorRect
 Node2D
 Node
-GPUParticles2D
-ColorRect
 CollisionShape2D
+Area2D
+GPUParticles2D
 RigidBody2D
 Sprite2D
-Area2D
 Marker2D
 Label
 AudioStreamPlayer2D

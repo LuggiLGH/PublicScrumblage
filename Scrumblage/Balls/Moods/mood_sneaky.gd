@@ -13,6 +13,8 @@ func behaviour():
 	trigger_time=Time.get_ticks_usec()
 	var tracktime=trigger_time
 	await get_tree().create_timer(0.4+0.2*randf()).timeout
+	if !ball:
+		return
 	if tracktime!=trigger_time:
 		return
 	var closest

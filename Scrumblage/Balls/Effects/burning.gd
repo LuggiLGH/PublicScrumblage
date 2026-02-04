@@ -9,6 +9,8 @@ func burn(ball,strength:int):
 		queue_free()
 	
 	await get_tree().create_timer(0.75).timeout
+	if !ball:
+		return
 	EventManager.hit.emit({"VICTIM":ball,"TYPE":"STATUS_EFFECT","DAMAGE":1,"HITSTOP_OVERRIDE":0.01,"SFX":"res://Sounds/lighter.wav"})
 	if gpu_particles_2d.emitting!=true:
 		gpu_particles_2d.emitting=true

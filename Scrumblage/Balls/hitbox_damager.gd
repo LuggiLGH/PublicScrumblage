@@ -57,7 +57,8 @@ func direct_hit(body:BallBodyBase):
 		"SELF_KNOCKBACK":self_knockback,
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":crit_multiplier,
-		"TYPE":"WEAPON"}
+		"TYPE":hitbox.type,
+		"ID":hitbox.id}
 	if hitstop_override !=-1:
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
 		

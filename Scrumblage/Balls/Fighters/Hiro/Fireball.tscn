@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://d331qnf2pl7b6"]
+[gd_scene load_steps=11 format=3 uid="uid://d331qnf2pl7b6"]
 
 [ext_resource type="Texture2D" uid="uid://cdmdifsup06tk" path="res://Balls/Fighters/Hiro/Fireball.png" id="1_2untn"]
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_d2ti1"]
@@ -6,18 +6,20 @@
 [ext_resource type="Script" uid="uid://6rr6yeb14mw7" path="res://Balls/Fighters/Hiro/Fireball.gd" id="2_6em01"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_av7es"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_6em01"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="7_75wk7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
-radius = 39.0
+radius = 45.01111
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
-radius = 38.0
+radius = 44.011364
 
 [node name="Fireball" type="RigidBody2D"]
-collision_layer = 0
+collision_layer = 2
+collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_d2ti1")
 gravity_scale = 0.0
 can_sleep = false
@@ -28,7 +30,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_d2ti1")
 group = "Projectile"
-velocity = 850.0
+velocity = 800.0
 bounce_speed_boost = 0.0
 normalizer_rate = 50.0
 
@@ -43,10 +45,10 @@ ball = NodePath("..")
 collision_layer = 0
 collision_mask = 96
 ball = NodePath("..")
-type = 1
+type = "PROJECTILE"
 
 [node name="Sprite2D" type="Sprite2D" parent="FireHitbox"]
-scale = Vector2(0.38, 0.38)
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("1_2untn")
 
 [node name="FireballHitProjectile" type="Node" parent="FireHitbox" node_paths=PackedStringArray("ball")]
@@ -60,6 +62,10 @@ crit_chance = 0.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FireHitbox"]
 shape = SubResource("CircleShape2D_6em01")
 debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="FireHitbox" node_paths=PackedStringArray("ball")]
+script = ExtResource("7_75wk7")
+ball = NodePath("../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_75wk7")

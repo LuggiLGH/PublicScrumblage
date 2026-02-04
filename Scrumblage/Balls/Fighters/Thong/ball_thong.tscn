@@ -109,9 +109,10 @@ ball = NodePath("../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("ball")]
 script = ExtResource("13_u5lsm")
 ball = NodePath("../../../..")
+damage = 4
 knockback = 100.0
 self_knockback = 100.0
-crit_multiplier = 1.0
+crit_multiplier = 1.5
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("rotater")]
 position = Vector2(-1, 0)

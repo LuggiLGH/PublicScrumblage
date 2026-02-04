@@ -1,13 +1,14 @@
-[gd_scene load_steps=13 format=3 uid="uid://c310ngh8sk36s"]
+[gd_scene load_steps=16 format=3 uid="uid://c310ngh8sk36s"]
 
+[ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
 [ext_resource type="Script" uid="uid://bxma4rw106cob" path="res://Balls/p_stat_marker.gd" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://TIMER.gd" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
-[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="8_4c57u"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="8_kek77"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="9_kek77"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -19,6 +20,12 @@ size = Vector2(1040, 2264)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 size = Vector2(992, 724)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
+size = Vector2(221, 2264)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
+size = Vector2(2180, 241.99992)
+
 [sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
 font_size = 80
 font_color = Color(0, 0, 0, 1)
@@ -26,6 +33,7 @@ font_color = Color(0, 0, 0, 1)
 [node name="Main" type="Node2D"]
 
 [node name="ColorRect" type="ColorRect" parent="."]
+light_mask = 0
 z_index = -10
 offset_left = -23.0
 offset_top = -27.076372
@@ -33,7 +41,17 @@ offset_right = 1267.97
 offset_bottom = 1775.0756
 color = Color(0.06622238, 0.26831514, 0.43191305, 1)
 
+[node name="ColorRect2" type="ColorRect" parent="."]
+light_mask = 0
+z_index = -10
+offset_left = 44.0
+offset_top = 124.0
+offset_right = 1156.0
+offset_bottom = 848.0
+color = Color(0.37216756, 0.5960349, 0.8083295, 1)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
+visible = false
 position = Vector2(98, 1384)
 rotation = -1.5707964
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
@@ -58,13 +76,33 @@ position = Vector2(900, 1420)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
-z_index = -10
-offset_left = 536.02325
-offset_top = -54.152008
-offset_right = 1260.4989
-offset_bottom = 1057.718
-color = Color(0.37216756, 0.5960349, 0.8083295, 1)
+[node name="Deleter" type="Area2D" parent="."]
+visible = false
+position = Vector2(98, 1384)
+rotation = -1.5707964
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_kek77")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Deleter"]
+position = Vector2(-165.00002, 564)
+shape = SubResource("RectangleShape2D_4c57u")
+debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Deleter"]
+position = Vector2(1860, 564.00006)
+shape = SubResource("RectangleShape2D_4c57u")
+debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Deleter"]
+position = Vector2(760, -528)
+shape = SubResource("RectangleShape2D_efxa6")
+debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Deleter"]
+position = Vector2(759.9999, 1706)
+shape = SubResource("RectangleShape2D_efxa6")
+debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="BStatMarker" type="Marker2D" parent="."]
 position = Vector2(46, 883)
@@ -99,8 +137,11 @@ stream = ExtResource("5_7mycd")
 position = Vector2(600, 517)
 script = ExtResource("8_5vw27")
 
-[node name="ThongBall" parent="." instance=ExtResource("7_272bh")]
-position = Vector2(872, 517)
+[node name="01Ball" parent="." instance=ExtResource("8_4c57u")]
+position = Vector2(865, 399)
 
-[node name="HiroBall" parent="." instance=ExtResource("8_kek77")]
-position = Vector2(226, 488)
+[node name="HiroBall" parent="." instance=ExtResource("9_kek77")]
+position = Vector2(287, 449)
+
+[connection signal="area_entered" from="Deleter" to="Deleter" method="_on_area_entered"]
+[connection signal="body_entered" from="Deleter" to="Deleter" method="_on_body_entered"]

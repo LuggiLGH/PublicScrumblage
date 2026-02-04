@@ -1,6 +1,6 @@
 extends Node2D
 class_name Mood
-
+@export var disabled:bool=false
 @export var ball:BallBodyBase
 @export var trigger_chance:float=0.2
 @export var effect_offset:float=80
@@ -15,13 +15,16 @@ func _enter_tree():
 	stat_controller.stat_changed.connect(update_stats)
 	
 	stat_controller.set_base_stat("Mood.trigger_chance",trigger_chance)
+	stat_controller.set_base_stat("Mood.disabled",disabled)
 
 func update_stats(stat_name,new_val):
 	match stat_name:
+		"Mood.disabled":
+			disabled=new_val
 		"Mood.trigger_chance":
 			trigger_chance=new_val
 	
 func bounce_modify():
-	if randf()<trigger_chance:
+	if randf()<trigger_chance and disabled==false:
 		trigger_behaviour.emit()
 		

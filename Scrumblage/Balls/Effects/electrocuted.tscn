@@ -1,9 +1,15 @@
-[gd_scene load_steps=7 format=3 uid="uid://bqg1gwhhmy62p"]
+[gd_scene load_steps=8 format=3 uid="uid://bqg1gwhhmy62p"]
 
 [ext_resource type="Script" uid="uid://daamkaq7wocud" path="res://Balls/Effects/electrocuted.gd" id="1_vtgyl"]
 [ext_resource type="Texture2D" uid="uid://cu5a5f11pdy4i" path="res://Balls/Effects/Lightning.png" id="2_axulh"]
 
+[sub_resource type="Curve" id="Curve_vtgyl"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="CurveTexture" id="CurveTexture_axulh"]
+curve = SubResource("Curve_vtgyl")
 
 [sub_resource type="Curve" id="Curve_ej023"]
 _data = [Vector2(0, 0.6094705), 0.0, 1.153386, 0, 0, Vector2(0.19325843, 0.9335605), -1.126308, -1.126308, 0, 0, Vector2(0.45393258, 0), -10.315468, 0.0, 0, 0]
