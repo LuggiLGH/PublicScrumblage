@@ -8,6 +8,7 @@ var stat_controller:StatController
 var e_time:int
 signal trigger_behaviour
 signal emote_signal
+var tick_check=0.0
 
 func _enter_tree():
 	ball.bounce_wall.connect(bounce_modify)
@@ -23,8 +24,12 @@ func update_stats(stat_name,new_val):
 			disabled=new_val
 		"Mood.trigger_chance":
 			trigger_chance=new_val
-	
+
+func _physics_process(delta):
+	tick_check=min(60,tick_check+1)
+
 func bounce_modify():
-	if randf()<trigger_chance and disabled==false:
+	if randf()<trigger_chance and disabled==false and tick_check ==60:
 		trigger_behaviour.emit()
+		tick_check=0.0
 		

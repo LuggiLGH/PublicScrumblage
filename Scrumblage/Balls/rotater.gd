@@ -2,7 +2,7 @@ extends Node2D
 class_name Rotater
 @export var ball:BallBodyBase
 var stat_controller:StatController
-@export var hitbox_damager:HitboxDamager
+@export var hitbox:Hitbox
 @export var clash_bouncer:ClashBouncer
 @export var rotation_rate:float = 3.5
 var angular_velocity:float
@@ -27,7 +27,8 @@ func _enter_tree():
 	
 	if mood_trigger:
 		mood_trigger.trigger_behaviour.connect(spin_bounce_boost)
-	hitbox_damager.hit.connect(cleave_check)
+	if hitbox:
+		hitbox.hit_ball.connect(cleave_check)
 	clash_bouncer.clash.connect(flipper)
 	ball.bounce.connect(spin_bounce_boost)
 	ball.hitstop.connect(hitstop_effect)
@@ -65,8 +66,11 @@ func update_stats(stat_name,new_val):
 		"Rotater.flipper_min":
 			flipper_min=new_val
 	
-func cleave_check():
-	if cleave:
+func cleave_check(body):
+	if body.team==ball.team:
+		return
+	
+	if cleave or body.auto_cleave:
 		return
 	flipper()
 	

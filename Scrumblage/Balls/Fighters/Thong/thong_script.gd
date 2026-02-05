@@ -4,7 +4,6 @@ extends Node
 var sc:StatController
 var active = false
 var triggered=false
-var electro = load("res://Balls/Effects/electrocuted.tscn")
 @onready var weapon = $"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon"
 @onready var weapon_2 = $"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon2"
 @onready var rotater = $"../Rotater"
@@ -28,7 +27,7 @@ func hit_check(data):
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
-		var electro_status = StatusEffectManager.create_effect(victim,electro)
+		var electro_status = StatusEffectManager.create_effect(victim,"ELECTRO")
 		var str=3
 		if critcheck:
 			str=9

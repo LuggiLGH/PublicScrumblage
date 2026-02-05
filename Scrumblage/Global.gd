@@ -3,12 +3,11 @@ extends Node
 
 var center :Vector2
 func dir_closest_ball(ball,smart=false):
-	var group = get_tree().get_nodes_in_group("Balls")
+	var group = get_tree().get_nodes_in_group("Main")
 	group.erase(ball)
 
 	if group.is_empty():
 		return Vector2.ZERO
-
 	var closest = null
 	var closest_dist = INF
 
@@ -28,3 +27,11 @@ func dir_closest_ball(ball,smart=false):
 	if smart:
 		future_pos += closest.get_velocity() * 0.15
 	return ball.global_position.direction_to(future_pos)
+
+func get_random_direction() -> Vector2:
+	var dir = Vector2(
+		randf_range(-1.0, 1.0),
+		randf_range(-1.0, 1.0)
+	)
+	
+	return dir.normalized()

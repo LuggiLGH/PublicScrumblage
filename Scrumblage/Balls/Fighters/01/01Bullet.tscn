@@ -31,7 +31,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_v62of")
 group = "Projectile"
-velocity = 750.0
+velocity = 900.0
 bounce_speed_boost = 0.0
 normalizer_rate = 30.0
 

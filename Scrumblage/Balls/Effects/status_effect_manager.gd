@@ -1,8 +1,14 @@
 extends Node
 
+var effect_list = {
+	
+	"BURNING":preload("res://Balls/Effects/burning.tscn"),
+	"ELECTRO":preload("res://Balls/Effects/electrocuted.tscn"),
+	"HEALING":preload("res://Balls/Effects/healing.tscn")
+}
 
-func create_effect(effected,resource):
-	var effect = resource.instantiate()
+func create_effect(effected,type):
+	var effect = effect_list[type].instantiate()
 	add_child(effect)
 	effected.defeated.connect(effect.queue_free)
 	return effect

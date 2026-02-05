@@ -90,10 +90,10 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("9_h7n7g")
 ball = NodePath("..")
-hitbox_damager = NodePath("WeaponHolder/WeaponHitbox/HitboxDamager")
+hitbox = NodePath("WeaponHolder/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 2.0
 normalizer_rate = 9.0
@@ -109,10 +109,10 @@ ball = NodePath("../..")
 tick_wait = 4
 type = ""
 id = "LAZER"
-sync_stats = false
+stat_name = "LazerHitbox"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/LazerArea"]
-position = Vector2(701, 0)
+position = Vector2(727, 0)
 scale = Vector2(1, 1.0637126)
 shape = SubResource("RectangleShape2D_n1ox0")
 disabled = true
@@ -121,12 +121,12 @@ debug_color = Color(0.75711375, 0.36090076, 0.71403307, 0.41960785)
 [node name="HitboxDamager" type="Node" parent="Rotater/LazerArea" node_paths=PackedStringArray("ball")]
 script = ExtResource("13_blq6g")
 ball = NodePath("../../..")
-damage = 5
+damage = 4
 knockback = 35.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
-hitstop_override = 0.01
+stat_name = "LazerDamager"
 
 [node name="ColorRect2" type="ColorRect" parent="Rotater/LazerArea"]
 light_mask = 0

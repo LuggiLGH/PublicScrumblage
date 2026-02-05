@@ -1,15 +1,14 @@
+Label
+CollisionShape2D
+Area2D
 PointLight2D
 ColorRect
 Node2D
 Node
-CollisionShape2D
-Area2D
 GPUParticles2D
 RigidBody2D
 Sprite2D
 Marker2D
-Label
 AudioStreamPlayer2D
 AudioStreamPlayer2D      - Matches the "sound" keyword.
 Camera2D
-TextureRect

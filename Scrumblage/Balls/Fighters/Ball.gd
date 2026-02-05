@@ -5,7 +5,7 @@ signal bounce_wall
 signal bounce_ball
 signal touch_weapon
 var stat_controller:StatController
-@export var group:String="Balls"
+@export var group:String="Main"
 @export var velocity:float =500.0
 
 var freezed=true
@@ -17,6 +17,7 @@ var team = str(randf())
 @export var bounce_speed_boost :float = 300.0
 @export var normalizer_rate:float = 20.0
 
+@export var auto_cleave:bool=false
 var last_movement_vector=Vector2(1,0)
 
 signal hitstop
@@ -24,6 +25,7 @@ signal starter
 signal got_hit
 signal team_setted
 signal defeated
+signal data_transfer
 
 @onready var collision = get_node("CollisionShape2D")
 var sc_r=preload("res://Balls/stat_controller.tscn")
@@ -31,12 +33,15 @@ var sc_r=preload("res://Balls/stat_controller.tscn")
 func critted(ball):
 	if ball==self:
 		set_velocity(get_velocity().normalized())
-		
-func _enter_tree():
-	EventManager.critted.connect(critted)
+
+func _init():
+	
 	var sc=sc_r.instantiate()
 	add_child(sc)
 	stat_controller=sc
+
+func _enter_tree():
+	EventManager.critted.connect(critted)
 	
 	EventManager.round_start.connect(start_match)
 	add_to_group(group)

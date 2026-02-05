@@ -7,6 +7,7 @@ class_name HealthManager
 signal health_lost
 signal health_changed
 signal zero_health
+var stat_controller:StatController
 
 	
 func _ready():
@@ -14,14 +15,29 @@ func _ready():
 	health_changed.connect(check_dead)
 	
 	hitprocessor.damaged.connect(hurt)
+	stat_controller=ball.stat_controller
+	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("HealthManager.health",health)
 	
+func update_stats(stat_name,new_val):
+	match stat_name:
+		"HealthManager.health":
+			health=new_val
+			health_lost.emit(health)
+			health_changed.emit(health)
+		
 func hurt(dmg,critted):
-	health=max(health-dmg,0)
+	stat_controller.set_base_stat("HealthManager.health",max(health-dmg,0))
 	health_lost.emit(health)
 	health_changed.emit(health)
 
-
-
+func set_health(val):
+	stat_controller.set_base_stat("HealthManager.health",val)
+	
+	
+func increase_health(val):
+	
+	stat_controller.set_base_stat("HealthManager.health",min(health+val))
 	
 	
 func check_dead(health):

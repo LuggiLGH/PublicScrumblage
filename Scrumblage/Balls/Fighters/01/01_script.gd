@@ -24,35 +24,38 @@ func clash_inc():
 	if rot_lock!=null:
 		return
 	set_shot_count(shot_count+1)
-	
+
+var lazer_hit=false
 func gun_hit(data):
 	var attacker = data.get("ATTACKER",null)
 	var id = data.get("ID",null)
 	var crit = data.get("CRIT",false)
 	if attacker==ball:
 		if id == "melee":
-			print("melee")
 			var inc = 2
 			if crit:
 				inc = 4
 			set_shot_count(shot_count+inc)
 		if id == "LAZER":
-			meter_manager.lose_meter(10)
+			if !lazer_hit:
+				lazer_hit=true
+				meter_manager.lose_meter(10)
 		
 
 func lazer():
 	if active:
 		return
 	active=true
+	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Node2D/Count".visible=false
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
 	rot_lock = dir.angle()
 	
 	sc.add_modifier("Rotater.angular_velocity",1,0.01,"LAZERLOCK")
-	sc.set_base_stat("Rotater.rotation_rate",0.01)
+	sc.set_base_stat("Rotater.rotation_rate",0.1)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
-	sc.set_base_stat("Ball.velocity",0.01)
+	sc.set_base_stat("Ball.velocity",25)
 	sc.set_base_stat("Mood.disabled",true)
 	counter=0.0
 	lazer_scale = 0.0
@@ -71,12 +74,13 @@ func lazer():
 
 	tween.tween_property(self, "lazer_scale", 1.0, 0.05)
 	await tween.finished
-	ball.set_velocity(-dir*200)
+	ball.set_velocity((ball.get_velocity()-dir*950))
 		
 	
 
 func lazer_end():
 	rot_lock=null
+	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Node2D/Count".visible=true
 	set_shot_count(3)
 	sc.remove_modifier("LAZERLOCK")
 	counter=0.0
@@ -116,6 +120,7 @@ func _physics_process(delta):
 			
 			lazer_area._on_body_entered(i)
 		if lazering:
+			
 			meter_manager.lose_meter(0.65)
 			if meter_manager.meter<=0:
 				lazer_end()
@@ -126,6 +131,7 @@ func _physics_process(delta):
 	
 	if rot_lock!=null:
 		rotater.rotation = lerp_angle(rotater.rotation,rot_lock , 0.08)
+	lazer_hit=false
 
 func bullet_connect(bullet):
 	if active:
@@ -139,6 +145,8 @@ func bounce_meter():
 	meter_manager.gain_meter(2.5)
 
 func shoot():
+	if active==true:
+		return
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
@@ -148,7 +156,7 @@ func shoot():
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 		
 	counter=0.0
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.35).timeout
 	
 	var shoot_amounts=shot_count
 	for i in range(shoot_amounts):
@@ -176,7 +184,7 @@ func shoot_bullet():
 	ball.get_parent().add_child(newb)
 	newb.hitstop_effect(ball.freezed)
 	newb.team=ball.team
-	newb.set_velocity(dir*1450)
+	newb.set_velocity(dir*1250)
 	newb.global_position=$"../Rotater/WeaponHolder/WeaponHitbox".global_position
 	
 	var script=newb.get_node("BulletScript")

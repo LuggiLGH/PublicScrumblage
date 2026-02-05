@@ -10,6 +10,7 @@ class_name HitboxDamager
 @export var hitstop_override:float=-1.0
 var stat_controller:StatController
 
+@export var stat_name:String="HitboxDamager"
 signal hit
 signal crit
 
@@ -18,28 +19,27 @@ func _ready():
 	hitbox.hit_ball.connect(direct_hit)
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
-	stat_controller.set_base_stat("HitboxDamager.damage",damage)
-	stat_controller.set_base_stat("HitboxDamager.knockback",knockback)
-	stat_controller.set_base_stat("HitboxDamager.self_knockback",self_knockback)
-	stat_controller.set_base_stat("HitboxDamager.crit_chance",crit_chance)
-	stat_controller.set_base_stat("HitboxDamager.crit_multiplier",crit_multiplier)
-	stat_controller.set_base_stat("HitboxDamager.hitstop_override",hitstop_override)
+	stat_controller.set_base_stat(stat_name+".damage",damage)
+	stat_controller.set_base_stat(stat_name+".knockback",knockback)
+	stat_controller.set_base_stat(stat_name+".self_knockback",self_knockback)
+	stat_controller.set_base_stat(stat_name+".crit_chance",crit_chance)
+	stat_controller.set_base_stat(stat_name+".crit_multiplier",crit_multiplier)
+	stat_controller.set_base_stat(stat_name+".hitstop_override",hitstop_override)
 
 
-func update_stats(stat_name,new_val):
-	match stat_name:
-		"HitboxDamager.damage":
-			damage=new_val
-		"HitboxDamager.knockback":
-			knockback=new_val
-		"HitboxDamager.self_knockback":
-			self_knockback=new_val
-		"HitboxDamager.crit_chance":
-			crit_chance=new_val
-		"HitboxDamager.crit_multiplier":
-			crit_multiplier=new_val
-		"HitboxDamager.hitstop_override":
-			hitstop_override=new_val
+func update_stats(stat_id,new_val):
+	if stat_id==stat_name+".damage":
+		damage=new_val
+	elif stat_id==stat_name+".knockback":
+		knockback=new_val
+	elif stat_id==stat_name+".self_knockback":
+		self_knockback=new_val
+	elif stat_id==stat_name+".crit_chance":
+		crit_chance=new_val
+	elif stat_id==stat_name+".crit_multiplier":
+		crit_multiplier=new_val
+	elif stat_id==stat_name+".hitstop_override":
+		hitstop_override=new_val
 
 
 func direct_hit(body:BallBodyBase):

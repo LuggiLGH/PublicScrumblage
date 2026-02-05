@@ -18,35 +18,32 @@ var stat_controller:StatController
 @export var id:String = ""
 
 @onready var collision_list = []
-@export var sync_stats:bool=true
+@export var stat_name:String="Hitbox"
 
 func _ready():
 	for i in get_children():
 		if i.name.begins_with("CollisionShape2D"):
 			collision_list.append(i)
 	ignore_list.append(ball)
-	if !sync_stats:
-		return
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
-	stat_controller.set_base_stat("Hitbox.monitoring",monitoring)
-	stat_controller.set_base_stat("Hitbox.monitorable",monitorable)
+	stat_controller.set_base_stat(stat_name+".monitoring",monitoring)
+	stat_controller.set_base_stat(stat_name+".monitorable",monitorable)
 
-	stat_controller.set_base_stat("Hitbox.collision_disabled",collision_list[0].disabled)
-	stat_controller.set_base_stat("Hitbox.collision_scale",collision_list[0].scale)
+	stat_controller.set_base_stat(stat_name+".collision_disabled",collision_list[0].disabled)
+	stat_controller.set_base_stat(stat_name+".collision_scale",collision_list[0].scale)
 
-func update_stats(stat_name,new_val):
-	match stat_name:
-		"Hitbox.monitoring":
-			set_deferred("monitoring",new_val)
-		"Hitbox.monitorable":
-			set_deferred("monitorable",new_val)
-		"Hitbox.collision_disabled":
-			for collision in collision_list:
-				collision.set_deferred("disabled",new_val)
-		"Hitbox.collision_scale":
-			for collision in collision_list:
-				collision.set_deferred("scale",new_val)
+func update_stats(stat_id,new_val):
+	if stat_id == stat_name+".monitoring":
+		set_deferred("monitoring",new_val)
+	elif stat_id == stat_name+".monitorable":
+		set_deferred("monitorable",new_val)
+	elif stat_id == stat_name+".collision_disabled":
+		for collision in collision_list:
+			collision.set_deferred("disabled",new_val)
+	elif stat_id == stat_name+".collision_scale":
+		for collision in collision_list:
+			collision.set_deferred("scale",new_val)
 			
 func _physics_process(delta):
 	if ball.freezed:

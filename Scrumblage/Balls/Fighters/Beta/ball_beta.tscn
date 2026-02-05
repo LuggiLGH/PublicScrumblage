@@ -91,10 +91,9 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "clash_bouncer")]
 script = ExtResource("11_1bxey")
 ball = NodePath("..")
-hitbox_damager = NodePath("WeaponHolder/WeaponHitbox/HitFlipper")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 0.8
 normalizer_rate = 20.0
@@ -121,6 +120,18 @@ rotation = -1.8600918
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("14_8h1ie")
 
+[node name="Weapon3" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual"]
+position = Vector2(256, -1.8795898e-05)
+rotation = 1.2810717
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_8h1ie")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
+position = Vector2(262, -1.8795898e-05)
+rotation = -0.26179934
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_s2kti")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
 position = Vector2(-6, 0)
 rotation = -0.26179934
@@ -132,41 +143,6 @@ ball = NodePath("../../../..")
 damage = 4
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("ball")]
-script = ExtResource("14_ftm18")
-ball = NodePath("../../../..")
-
-[node name="WeaponHolder2" type="Node2D" parent="Rotater" node_paths=PackedStringArray("ball")]
-position = Vector2(-87, 0)
-rotation = 3.1415927
-script = ExtResource("11_q1d0l")
-ball = NodePath("../..")
-
-[node name="WeaponHitbox" parent="Rotater/WeaponHolder2" node_paths=PackedStringArray("ball") instance=ExtResource("12_7eicf")]
-position = Vector2(41, 0)
-collision_mask = 32
-ball = NodePath("../../..")
-
-[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder2/WeaponHitbox" node_paths=PackedStringArray("rotater")]
-position = Vector2(0, -8.7422904e-08)
-script = ExtResource("14_k3jed")
-rotater = NodePath("../../..")
-
-[node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder2/WeaponHitbox/WeaponVisual"]
-rotation = 1.2810717
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("14_8h1ie")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder2/WeaponHitbox"]
-position = Vector2(6, 0)
-rotation = -0.26179934
-shape = SubResource("CapsuleShape2D_s2kti")
-
-[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder2/WeaponHitbox" node_paths=PackedStringArray("ball")]
-script = ExtResource("13_wy745")
-ball = NodePath("../../../..")
-damage = 4
-
-[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder2/WeaponHitbox" node_paths=PackedStringArray("ball")]
 script = ExtResource("14_ftm18")
 ball = NodePath("../../../..")
 
@@ -200,9 +176,5 @@ texture = ExtResource("7_q1d0l")
 [connection signal="area_exited" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_area_exited"]
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_body_exited"]
-[connection signal="area_entered" from="Rotater/WeaponHolder2/WeaponHitbox" to="Rotater/WeaponHolder2/WeaponHitbox" method="_on_area_entered"]
-[connection signal="area_exited" from="Rotater/WeaponHolder2/WeaponHitbox" to="Rotater/WeaponHolder2/WeaponHitbox" method="_on_area_exited"]
-[connection signal="body_entered" from="Rotater/WeaponHolder2/WeaponHitbox" to="Rotater/WeaponHolder2/WeaponHitbox" method="_on_body_entered"]
-[connection signal="body_exited" from="Rotater/WeaponHolder2/WeaponHitbox" to="Rotater/WeaponHolder2/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="StatsUI/BallStatDisplay"]

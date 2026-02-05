@@ -87,10 +87,10 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer", "mood_trigger")]
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
 script = ExtResource("2_46b07")
 ball = NodePath("..")
-hitbox_damager = NodePath("WeaponHolder/WeaponHitbox/HitFlipper")
+hitbox = NodePath("WeaponHolder/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 4.5
 bounce_spin_boost = 3.5

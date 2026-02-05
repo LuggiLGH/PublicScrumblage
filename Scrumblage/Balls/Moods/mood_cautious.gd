@@ -12,22 +12,13 @@ func behaviour():
 		return
 	if tracktime!=trigger_time:
 		return
-	var closest
-	var group = get_tree().get_nodes_in_group("Balls")
-	group.erase(ball)
-	if group.size()==0:
+	
+	
+	var dir = Global.dir_closest_ball(ball)
+	PopUpManager.emote_effect(ball,resource,effect_offset)
+	if dir == Vector2.ZERO:
 		return
 		
-	closest=group.front()
-	if group.size()>=1:
-			
-		for i in group:
-			if i.team!=ball.team and i!=closest and i.global_position.distance_to(closest.global_position)<ball.global_position.distance_to(closest.global_position):
-				closest=i
+	ball.set_velocity(-dir*(ball.get_velocity().length()+45))
 	
-		var future_pos = closest.global_position+closest.get_velocity()*0.15
-		ball.set_velocity(-ball.global_position.direction_to(future_pos)*(ball.get_velocity().length()+45))
-
-			
-		
-		PopUpManager.emote_effect(ball,resource,effect_offset)
+	
