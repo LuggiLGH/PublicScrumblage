@@ -38,21 +38,20 @@ func hit_check(data):
 			if meter_manager.meter>=meter_manager.max_meter:
 				charge()
 		else:
-			await get_tree().create_timer(0.5).timeout
-			if !ball or !active:
+			await get_tree().create_timer(0.35).timeout
+			if !active or !Global.can_act(ball):
 				return
 			meter_manager.lose_meter(100)
 			charge_end()
 			
 		
-			
 func charge():
 	if active==true or triggered==true:
 		return
 	triggered=true
 	sc.set_base_stat("Mood.trigger_chance",0)
 	await get_tree().create_timer(0.8).timeout
-	if !ball:
+	if !Global.can_act(ball):
 		return
 	active=true
 	weapon.visible=false

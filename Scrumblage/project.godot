@@ -28,8 +28,8 @@ StatusEffectManager="*res://Balls/Effects/status_effect_manager.gd"
 
 window/size/viewport_width=1200
 window/size/viewport_height=1200
-window/size/window_width_override=1000
-window/size/window_height_override=1000
+window/size/window_width_override=600
+window/size/window_height_override=600
 window/stretch/mode="viewport"
 
 [layer_names]

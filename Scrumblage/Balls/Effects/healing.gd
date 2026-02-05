@@ -9,7 +9,7 @@ func heal(ball,strength:int):
 		queue_free()
 	
 	await get_tree().create_timer(0.5).timeout
-	if !ball:
+	if !is_instance_valid(ball):
 		return
 	var sc :StatController=ball.stat_controller
 	if gpu_particles_2d.emitting!=true:

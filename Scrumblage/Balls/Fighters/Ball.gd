@@ -5,6 +5,7 @@ signal bounce_wall
 signal bounce_ball
 signal touch_weapon
 var stat_controller:StatController
+@export var enabled:bool=true
 @export var group:String="Main"
 @export var velocity:float =500.0
 
@@ -51,9 +52,11 @@ func _enter_tree():
 	defeated.connect(queue_free)
 	
 	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("Global.Enabled",enabled)
 	stat_controller.set_base_stat("Ball.velocity",velocity)
 	stat_controller.set_base_stat("Ball.bounce_speed_boost",bounce_speed_boost)
 	stat_controller.set_base_stat("Ball.normalizer_rate",normalizer_rate)
+	stat_controller.set_base_stat("Ball.gravity_scale",gravity_scale)
 	
 func _ready():
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)
@@ -61,6 +64,12 @@ func _ready():
 	
 func update_stats(stat_name,new_val):
 	match stat_name:
+		"Global.Enabled":
+			set_deferred("freeze",!new_val)
+			if new_val:
+				set_deferred("process_mode",Node.PROCESS_MODE_INHERIT)
+			else:
+				set_deferred("process_mode",Node.PROCESS_MODE_DISABLED)
 		"Ball.velocity":
 			velocity=new_val
 		"Ball.bounce_speed_boost":
@@ -71,6 +80,8 @@ func update_stats(stat_name,new_val):
 			collision.set_deferred("disabled",new_val)
 		"Ball.collision_scale":
 			collision.set_deferred("scale",new_val)
+		"Ball.gravity_scale":
+			gravity_scale=new_val
 		"Ball.linear_velocity":
 			if freezed:
 				last_movement_vector=new_val
@@ -139,7 +150,7 @@ func _on_body_entered(body):
 	bounce.emit()
 	SoundQueue.play("res://Sounds/chopwoodz-bounce.wav",1.0,0.2)
 	if body is StaticBody2D:
-		bounce_wall.emit()
+		bounce_wall.emit(body)
 		
 	if body is BallBodyBase:
 			

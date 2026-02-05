@@ -24,7 +24,7 @@ func stuncheck(data):
 
 func electrocute(ball:BallBodyBase,strength:int):
 	await get_tree().create_timer(1.65).timeout
-	if !ball:
+	if !is_instance_valid(ball):
 		return
 	pot_bol=ball
 	pot_str=strength
@@ -33,7 +33,7 @@ func electrocute(ball:BallBodyBase,strength:int):
 	
 	
 	await get_tree().create_timer(0.2+0.05*strength).timeout
-	if !ball:
+	if !is_instance_valid(ball):
 		return
 	ball.stat_controller.remove_modifier("STUNSTOP")
 	queue_free()

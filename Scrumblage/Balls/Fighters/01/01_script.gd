@@ -12,7 +12,6 @@ var lazering=false
 @onready var lazer_collision = $"../Rotater/LazerArea/CollisionShape2D"
 @onready var lazer_area = $"../Rotater/LazerArea"
 
-
 func _ready():
 	ball.bounce.connect(bounce_meter)
 	meter_manager.meter_full.connect(lazer)
@@ -60,6 +59,10 @@ func lazer():
 	counter=0.0
 	lazer_scale = 0.0
 	await get_tree().create_timer(2.2).timeout
+	
+	if !Global.can_act(ball):
+		lazer_end()
+		return
 	
 	lazer_collision.disabled=false
 	lazering=true
@@ -109,6 +112,7 @@ func _physics_process(delta):
 	if ball.freezed==true:
 		return
 	
+	
 	if active:
 		var t := Time.get_ticks_msec() / 1000.0
 		var width = base_width + sin(t * speed) * amplitude
@@ -156,17 +160,23 @@ func shoot():
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 		
 	counter=0.0
-	await get_tree().create_timer(0.35).timeout
+	await get_tree().create_timer(0.25).timeout
 	
+	if !Global.can_act(ball):
+		shoot_end()
+		return
+			
 	var shoot_amounts=shot_count
 	for i in range(shoot_amounts):
-		if !ball:
-			return
 		shoot_bullet()
 		await get_tree().create_timer(0.2-(0.25*scale_val())).timeout
+		if !Global.can_act(ball):
+			shoot_end()
+			return
+	shoot_end()
 		
+func shoot_end():
 	rot_lock=null
-		
 	sc.set_base_stat("Rotater.rotation_rate",2)
 	sc.set_base_stat("Rotater.bounce_spin_boost",4.0)
 

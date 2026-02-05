@@ -18,7 +18,7 @@ class Modifier:
 		value = _value
 		id = _id
 
-func add_modifier(stat: String, type: int, value: float, id: String):
+func add_modifier(stat: String, type: int, value, id: String):
 	if not modifiers.has(stat):
 		modifiers[stat] = []
 

@@ -8,7 +8,7 @@ var burning = load("res://Balls/Effects/burning.tscn")
 
 func _ready():
 	EventManager._successfully_damaged_.connect(hit_check)
-	ball.bounce_wall.connect(bounced)
+	ball.bounce_wall.connect(bounced.unbind(1))
 	
 func bounced():
 	ball.set_collision_mask_value(1,false)

@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="9_4c57u"]
-[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="14_82xsv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -51,29 +51,35 @@ offset_bottom = 848.0
 color = Color(0.37216756, 0.5960349, 0.8083295, 1)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
-visible = false
 position = Vector2(98, 1384)
 rotation = -1.5707964
+collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(16, 376)
-shape = SubResource("RectangleShape2D_7dm0k")
-debug_color = Color(0, 0.6, 0.69803923, 0)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="Cieling" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(1780, 597.25)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="LeftWall" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(900, -416)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="RightWayy" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(900, 1420)
 shape = SubResource("RectangleShape2D_ig7tw")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(98, 1384)
+rotation = -1.5707964
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_7dm0k")
+
+[node name="Ground" type="CollisionShape2D" parent="Ground"]
+position = Vector2(16, 376)
+shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="Deleter" type="Area2D" parent="."]
@@ -137,11 +143,11 @@ stream = ExtResource("5_7mycd")
 position = Vector2(600, 517)
 script = ExtResource("8_5vw27")
 
-[node name="ThongBall" parent="." instance=ExtResource("9_kek77")]
-position = Vector2(824, 452)
+[node name="VeeBall" parent="." instance=ExtResource("9_kek77")]
+position = Vector2(286, 494)
 
-[node name="01Ball" parent="." instance=ExtResource("9_4c57u")]
-position = Vector2(207, 416)
+[node name="MandalynBall" parent="." instance=ExtResource("14_82xsv")]
+position = Vector2(886, 508)
 
 [connection signal="area_entered" from="Deleter" to="Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Deleter" to="Deleter" method="_on_body_entered"]

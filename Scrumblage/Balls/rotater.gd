@@ -29,7 +29,8 @@ func _enter_tree():
 		mood_trigger.trigger_behaviour.connect(spin_bounce_boost)
 	if hitbox:
 		hitbox.hit_ball.connect(cleave_check)
-	clash_bouncer.clash.connect(flipper)
+	if clash_bouncer:
+		clash_bouncer.clash.connect(flipper)
 	ball.bounce.connect(spin_bounce_boost)
 	ball.hitstop.connect(hitstop_effect)
 	ball.starter.connect(start)
@@ -100,7 +101,7 @@ func _physics_process(delta):
 		
 func spin_bounce_boost():
 	var dir = sign(get_a_velocity())
-	set_a_velocity(dir * (rotation_rate+bounce_spin_boost))
+	set_a_velocity(dir * max(abs(get_a_velocity()),rotation_rate+bounce_spin_boost))
 	
 func hitstop_effect(truefalse):
 	if truefalse:

@@ -1,6 +1,6 @@
 extends Node
 @onready var ball = $".."
-@onready var meter_manager = $"../MeterManager"
+@onready var meter_manager:MeterManager = $"../MeterManager"
 @onready var health_manager = $"../HealthManager"
 @onready var fist_ball = $"../FistBall/FistBall"
 
@@ -13,17 +13,24 @@ var distance_check=false
 var magnistrength = 0.01
 
 func _ready():
+	meter_manager.meter_full.connect(fist)
 	stat_controller=ball.stat_controller
 	ball.team_setted.connect(align_team)
 	ball.bounce.connect(gain)
-	meter_manager.meter_full.connect(fist)
 	EventManager._successfully_damaged_.connect(hit_increase)
-	$"../ContactDamager".ignore_list.append(fist_ball)
 	EventManager.critter.connect(crit_effect)
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
 	preset()
 	await get_tree().process_frame
 	deactivate_fist()
+
+#
+	#stat_controller.stat_changed.connect(check)
+#func check(stat_name,new_val):
+	#match stat_name:
+		#"Global.enabled":
+			#fist_ball.visible=fist_active and new_val
+				#
 
 func align_team(tname):
 	fist_ball.set_team(tname)
@@ -33,7 +40,7 @@ func crit_effect(critter:BallBodyBase):
 		increase_stack()
 	
 func gain():
-	if fist_active==false:
+	if fist_check==false:
 		meter_manager.gain_meter(15)
 	
 func hit_increase(data):
@@ -64,14 +71,16 @@ func decrease_stack():
 	
 	
 func fist():
-	if fist_active==false:
+	if fist_check==false:
 		activate_fist()
 		
-	
+var fist_check=false
+
 func preset():
 	fist_ball.global_position=ball.global_position
 	fist_ball.visible=true
 	fist_active=true
+	fist_check=false
 	fist_ball.set_deferred("freeze",false)
 	
 	
@@ -87,13 +96,18 @@ func activate_fist():
 	#$"../FistBall/FistBall".set_collision_mask_value(5,false)
 	#$"../ContactDamager".enabled=true
 	update_scale()
+	fist_check=true
 	var velo=420.0+stacks*15
 	
 	var dir =Global.dir_closest_ball(ball, Vector2.RIGHT.rotated($"../Rotater".rotation))
 	
+	await get_tree().create_timer(0.25).timeout
+	
+	fist_active=true
+	if !Global.can_act(ball):
+		deactivate_fist()
 	fist_ball.global_position=ball.global_position
 	fist_ball.visible=true
-	fist_active=true
 	fist_ball.set_deferred("freeze",false)
 	fist_ball.set_velocity(dir*velo)
 	
@@ -138,6 +152,7 @@ func update_scale():
 func deactivate_fist():
 	magnistrength=0.01
 	update_scale()
+	fist_active=false
 	#$"../ContactDamager".enabled=false
 	var dir = ball.global_position.direction_to(fist_ball.global_position)
 	
@@ -161,8 +176,12 @@ func deactivate_fist():
 func _physics_process(delta):
 	if fist_active:
 		if meter_manager.meter>0.0:
-			meter_manager.lose_meter(0.5)
+			meter_manager.lose_meter(0.65)
 		else:
+			var bodies = $"../FistBall/FistBall/WeaponHitbox".get_overlapping_bodies()
+			if bodies.has(ball):
+				print("deactivate")
+				deactivate_fist()
 			magnistrength+=0.001
 			var dir_to_mand = fist_ball.global_position.direction_to(ball.global_position)
 			var lerped_angle= lerp_angle(fist_ball.get_velocity().normalized().angle(),dir_to_mand.angle(),magnistrength)
@@ -171,11 +190,3 @@ func _physics_process(delta):
 			
 	
 	
-
-
-func _on_weapon_hitbox_body_entered(body):
-	if meter_manager.meter>0:
-		return
-	if body==ball and distance_check==true:
-		deactivate_fist()
-	pass # Replace with function body.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bbksgp84t2x71"]
+[gd_scene load_steps=31 format=3 uid="uid://bbksgp84t2x71"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xisyj"]
 [ext_resource type="Script" uid="uid://bhxp0iaos4e3j" path="res://Balls/Fighters/Mandalyn/mandalyn_script.gd" id="2_11d31"]
@@ -19,7 +19,6 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="16_dg16k"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_vyu38"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ml0ku"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="21_ml0ku"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_calm.gd" id="22_ylutg"]
 [ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Fighters/Paprika/HealthClone.gd" id="23_ylutg"]
 
@@ -145,11 +144,6 @@ script = ExtResource("1_xisyj")
 [node name="MandalynScript" type="Node" parent="."]
 script = ExtResource("2_11d31")
 
-[node name="ContactDamager" type="Node" parent="." node_paths=PackedStringArray("ball")]
-script = ExtResource("21_ml0ku")
-ball = NodePath("..")
-contact_damage = 3
-
 [node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
 script = ExtResource("4_ylutg")
 ball = NodePath("..")
@@ -161,7 +155,6 @@ script = ExtResource("6_b13ln")
 ball = NodePath("../..")
 
 [node name="Default" type="Sprite2D" parent="Visuals"]
-visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("8_ml0ku")
 
@@ -188,10 +181,9 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox_damager", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "clash_bouncer")]
 script = ExtResource("10_7j21e")
 ball = NodePath("..")
-hitbox_damager = NodePath("WeaponHolder/WeaponHitbox/HitFlipper")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 3.0
 normalizer_rate = 13.0
@@ -210,6 +202,7 @@ ball = NodePath("../../..")
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual" node_paths=PackedStringArray("ball")]
+process_mode = 3
 top_level = true
 position = Vector2(131, -39)
 scale = Vector2(0.46, 0.46)
@@ -274,6 +267,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_xisyj")
+group = "Projectile"
 
 [node name="Visuals" type="Node2D" parent="FistBall/FistBall"]
 script = ExtResource("6_b13ln")

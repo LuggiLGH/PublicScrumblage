@@ -12,7 +12,7 @@ func _ready():
 	EventManager._successfully_damaged_.connect(gain)
 	meter_manager.meter_full.connect(duplicate_power)
 	tree_exiting.connect(clear_clones)
-	ball.bounce_wall.connect(bounce_gain)
+	ball.bounce_wall.connect(bounce_gain.unbind(1))
 	EventManager.critter.connect(crit_effect)
 
 func bounce_gain():
@@ -47,7 +47,7 @@ func duplicate_power():
 	clone.last_movement_vector=ball.get_velocity().normalized()
 	contact_damager.ignore_list=paprikalist
 	clone.tree_exiting.connect(remove_clone.bind(clone))
-	clone.bounce_wall.connect(bounce_gain_mini)
+	clone.bounce_wall.connect(bounce_gain_mini.unbind(1))
 	for i in paprikalist:
 		i.get_node("ContactDamager").ignore_list=paprikalist
 	

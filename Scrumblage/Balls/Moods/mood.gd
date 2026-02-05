@@ -11,7 +11,7 @@ signal emote_signal
 var tick_check=0.0
 
 func _enter_tree():
-	ball.bounce_wall.connect(bounce_modify)
+	ball.bounce_wall.connect(bounce_modify.unbind(1))
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 	

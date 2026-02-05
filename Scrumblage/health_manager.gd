@@ -7,6 +7,7 @@ class_name HealthManager
 signal health_lost
 signal health_changed
 signal zero_health
+signal set_enable
 var stat_controller:StatController
 
 	

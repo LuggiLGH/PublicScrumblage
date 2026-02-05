@@ -2,6 +2,13 @@ extends Node
 
 
 var center :Vector2
+
+func can_act(ball:BallBodyBase):
+	if !is_instance_valid(ball):
+		return false
+	return ball.enabled
+		
+
 func dir_closest_ball(ball,smart=false):
 	var group = get_tree().get_nodes_in_group("Main")
 	group.erase(ball)
