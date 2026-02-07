@@ -31,7 +31,6 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_36h63")
-group = "Minion"
 velocity = 650.0
 bounce_speed_boost = 350.0
 auto_cleave = true
@@ -56,7 +55,6 @@ script = ExtResource("5_0ah0o")
 ball = NodePath("../..")
 
 [node name="Default" type="Sprite2D" parent="Visuals"]
-visible = false
 scale = Vector2(0.58, 0.58)
 texture = ExtResource("6_oid28")
 

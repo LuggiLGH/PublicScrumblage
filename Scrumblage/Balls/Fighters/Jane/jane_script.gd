@@ -57,6 +57,9 @@ func _physics_process(delta):
 
 func stab(data):
 	var attacker=data["ATTACKER"]
+	var victim=data["VICTIM"]
 	if attacker!=jane_ball:
+		return
+	if victim.group!="Main":
 		return
 	meter_manager.gain_meter(35)

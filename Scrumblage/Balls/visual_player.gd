@@ -15,7 +15,8 @@ func hurt_visual():
 	hurttime=Time.get_ticks_usec()
 	var tracktime=hurttime
 	v_bod.add_quake(1.0)
-	await get_tree().create_timer(0.4).timeout
+	
+	await STimer.delay(0.4)
 	if !is_instance_valid(ball):
 		return
 	if tracktime!=hurttime:

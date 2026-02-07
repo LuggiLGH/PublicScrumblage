@@ -25,6 +25,9 @@ func bounce_gain_mini():
 func gain(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
+	
+	if victim.group!="Main":
+		return
 	if attacker==ball:
 		meter_manager.gain_meter(35)
 	elif paprikalist.has(attacker):

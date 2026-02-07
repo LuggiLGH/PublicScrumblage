@@ -14,6 +14,7 @@ var prefreeze_a_velocity:float
 @export var cleave :bool = false
 @export var mood_trigger:Mood
 @export var aiming:bool=false
+@export var aim_speed:float=0.1
 
 signal angulize
 
@@ -33,7 +34,7 @@ func _enter_tree():
 		clash_bouncer.clash.connect(flipper)
 	ball.bounce.connect(spin_bounce_boost)
 	ball.hitstop.connect(hitstop_effect)
-	ball.starter.connect(start)
+	#ball.starter.connect(start)
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat("Rotater.rotation_rate",rotation_rate)
@@ -58,7 +59,6 @@ func update_stats(stat_name,new_val):
 		"Rotater.bounce_spin_boost":
 			bounce_spin_boost=new_val
 		"Rotater.cleave":
-			#print(new_val)
 			cleave=new_val
 		"Rotater.visible":
 			visible=new_val
@@ -80,18 +80,18 @@ func flipper():
 	
 	angulize.emit(sign(angular_velocity))
 	
-func start():
+func _ready():
 	set_a_velocity(rotation_rate)
 	
 func _physics_process(delta):
-	if angular_velocity==0.0:
+	if ball.freezed:
 		return
 	
 	if aiming:
 		var dir = Global.dir_closest_ball(ball)
 		if dir == Vector2.ZERO:
 			dir = Vector2.RIGHT.rotated(rotation)
-		rotation = lerp_angle(rotation, dir.angle(), 0.3)
+		rotation = lerp_angle(rotation, dir.angle(), aim_speed)
 	else:
 		rotation_degrees+=angular_velocity
 	var newa=(move_toward(angular_velocity, sign(angular_velocity)*rotation_rate, normalizer_rate*delta))
@@ -105,6 +105,8 @@ func spin_bounce_boost():
 	
 func hitstop_effect(truefalse):
 	if truefalse:
+		if angular_velocity==0.0:
+			angular_velocity=rotation_rate
 		prefreeze_a_velocity=angular_velocity
 		angular_velocity = 0.0
 	elif !truefalse:

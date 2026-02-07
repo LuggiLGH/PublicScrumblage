@@ -17,6 +17,8 @@ func meter_gain(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==beta_ball and active==false:
+		if victim.group!="Main":
+			return
 		meter_manager.gain_meter(12-9*pow(scaler(),1.3))
 		update_scale()
 		
@@ -52,7 +54,7 @@ func ability():
 		stat_controller.set_base_stat("Rotater.rotation_rate",10)
 		stat_controller.set_base_stat("Rotater.bounce_spin_boost",0.0)
 		stat_controller.set_base_stat("Ball.velocity",550)
-		stat_controller.set_base_stat("HitboxDamager.crit_chance",0.15)
+		stat_controller.set_base_stat("HitboxDamager.crit_chance",0.25)
 		stat_controller.set_base_stat("Ball.self_knockback",0.0)
 		stat_controller.set_base_stat("HitboxDamager.knockback",10.0)
 		stat_controller.set_base_stat("HitboxDamager.self_knockback",10.0)
@@ -78,7 +80,7 @@ func ability_end():
 
 
 func _physics_process(delta):
-	if active:
+	if active and !beta_ball.freezed:
 		meter_manager.lose_meter(0.165)
 		update_scale()
 		if meter_manager.meter==0.0:

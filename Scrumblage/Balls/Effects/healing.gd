@@ -1,14 +1,18 @@
-extends Node
+extends StatusEffect
 var delay=1.0
 var baller=null
-@onready var gpu_particles_2d = $GPUParticles2D
+@export var gpu_particles_2d :GPUParticles2D
 
+func set_target(ball,value):
+	super(ball,value)
+	heal(ball,value)
+	
 func heal(ball,strength:int):
 	baller=ball
 	if strength<=0:
 		queue_free()
 	
-	await get_tree().create_timer(0.5).timeout
+	await STimer.delay(0.5)
 	if !is_instance_valid(ball):
 		return
 	var sc :StatController=ball.stat_controller

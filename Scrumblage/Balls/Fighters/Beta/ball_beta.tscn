@@ -70,7 +70,6 @@ script = ExtResource("6_bivcb")
 ball = NodePath("../..")
 
 [node name="Default" type="Sprite2D" parent="Visuals"]
-visible = false
 scale = Vector2(0.67, 0.67)
 texture = ExtResource("7_q1d0l")
 

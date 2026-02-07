@@ -1,21 +1,26 @@
-[gd_scene load_steps=20 format=3 uid="uid://7u2bgsyl5c52"]
+[gd_scene load_steps=29 format=3 uid="uid://7u2bgsyl5c52"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_uvjfo"]
 [ext_resource type="Script" uid="uid://bl0tnlbbj1bpc" path="res://Balls/Fighters/Vee/vee_script.gd" id="2_x2qs7"]
-[ext_resource type="Texture2D" uid="uid://c7rr4ucwu57t3" path="res://Balls/Fighters/Vee/veearms.png" id="3_61g3e"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_tf6wp"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="3_y1l3w"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_y1l3w"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_61g3e"]
+[ext_resource type="Texture2D" uid="uid://8l8lhucsntmh" path="res://Balls/Fighters/Vee/scrumveearm.png" id="5_j7bam"]
 [ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="6_8e4o0"]
 [ext_resource type="Texture2D" uid="uid://byq0np5hvywdg" path="res://Balls/Fighters/Vee/veescrumble1.png" id="6_uvjfo"]
 [ext_resource type="Texture2D" uid="uid://d2r0gvwwlbrq3" path="res://Balls/Fighters/Vee/veescrumble2.png" id="7_x2qs7"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_tf6wp"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="9_y3p7l"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="10_j7bam"]
+[ext_resource type="Texture2D" uid="uid://djg3clqrnxixo" path="res://Balls/Fighters/Vee/scrumveecounter.png" id="11_idre6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_n7cwa"]
+[ext_resource type="Texture2D" uid="uid://dilapj1benihd" path="res://Balls/Fighters/Vee/grabhand.png" id="12_8e4o0"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_idre6"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_uvjfo"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="13_2vimc"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_y3p7l"]
+[ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="20_y3p7l"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -24,8 +29,72 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_tf6wp"]
 radius = 194.12625
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_j7bam"]
+radius = 58.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
+
+[sub_resource type="Animation" id="Animation_j7bam"]
+resource_name = "Boom"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-5.9604645e-08, 0.041666627, 0.08333328, 0.12499994, 0.16666663, 0.20833331, 0.24999994, 0.29166663, 0.3333333, 0.375, 0.41666663, 0.4583333, 0.5, 0.5416667, 0.5833333, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15, 16, 0, 1, 2, 3, 4, 5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_n7cwa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_idre6"]
+_data = {
+&"Boom": SubResource("Animation_j7bam"),
+&"RESET": SubResource("Animation_n7cwa")
+}
 
 [node name="VeeBall" type="RigidBody2D"]
 collision_layer = 112
@@ -41,21 +110,11 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_uvjfo")
 velocity = 420.0
-bounce_speed_boost = 460.0
+bounce_speed_boost = 360.0
 normalizer_rate = 28.0
 
 [node name="VeeScript" type="Node" parent="."]
 script = ExtResource("2_x2qs7")
-
-[node name="CounterArms" type="Sprite2D" parent="."]
-z_index = 1
-scale = Vector2(0.52, 0.52)
-texture = ExtResource("3_61g3e")
-
-[node name="DottedLines" type="Sprite2D" parent="."]
-modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_y1l3w")
 
 [node name="DangerZone" type="Area2D" parent="."]
 collision_layer = 0
@@ -77,6 +136,18 @@ crit_chance = 0.065
 script = ExtResource("4_y1l3w")
 ball = NodePath("..")
 
+[node name="CounterArms" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-50, 34)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("5_j7bam")
+
+[node name="DottedLines" type="Sprite2D" parent="CounterArms"]
+modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
+position = Vector2(96.15385, -63.46154)
+scale = Vector2(0.9615385, 0.9615385)
+texture = ExtResource("3_y1l3w")
+
 [node name="Visuals" type="Node2D" parent="."]
 script = ExtResource("5_61g3e")
 
@@ -93,17 +164,51 @@ position = Vector2(1.2154696, 0.9999999)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("7_x2qs7")
 
+[node name="Counter" type="Sprite2D" parent="Visuals"]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_idre6")
+
 [node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball")]
 script = ExtResource("9_tf6wp")
 ball = NodePath("..")
 rotation_rate = 0.01
 normalizer_rate = 19.0
 bounce_spin_boost = 0.0
+cleave = true
 
 [node name="GrappleTransform" type="RemoteTransform2D" parent="Rotater"]
 position = Vector2(135, 0)
 update_rotation = false
 update_scale = false
+
+[node name="GrabHand" type="Sprite2D" parent="Rotater/GrappleTransform"]
+visible = false
+z_index = 1
+position = Vector2(5, 5)
+rotation = 1.5707964
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("12_8e4o0")
+
+[node name="WeaponHitbox" parent="Rotater" node_paths=PackedStringArray("ball") instance=ExtResource("13_2vimc")]
+position = Vector2(135, 0)
+collision_mask = 32
+ball = NodePath("../..")
+
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHitbox"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHitbox"]
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_j7bam")
+debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
+
+[node name="HitFlipper" type="Node" parent="Rotater/WeaponHitbox" node_paths=PackedStringArray("ball")]
+script = ExtResource("14_y3p7l")
+ball = NodePath("../../..")
+damage = 4
+self_knockback = 0.0
+hitstop_override = 0.0
 
 [node name="HealthLabel2" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("9_y3p7l")]
 offset_left = -62.0
@@ -139,6 +244,26 @@ texture = ExtResource("6_uvjfo")
 ball = NodePath("..")
 trigger_chance = 0.5
 
+[node name="Boom2" type="Node2D" parent="."]
+top_level = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Boom2"]
+visible = false
+scale = Vector2(2, 2)
+texture = ExtResource("20_y3p7l")
+hframes = 9
+vframes = 2
+frame = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Boom2"]
+libraries = {
+&"": SubResource("AnimationLibrary_idre6")
+}
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Rotater/WeaponHitbox" to="Rotater/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHitbox" to="Rotater/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHitbox" to="Rotater/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHitbox" to="Rotater/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="StatsUI/BallStatDisplay"]

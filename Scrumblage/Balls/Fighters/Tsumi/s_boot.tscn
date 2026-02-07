@@ -1,0 +1,82 @@
+[gd_scene load_steps=11 format=3 uid="uid://bgm24e8py5nfa"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_yyhax"]
+[ext_resource type="Script" uid="uid://y1c0ph6qbkda" path="res://Balls/Fighters/Tsumi/boot_script.gd" id="2_mrdjp"]
+[ext_resource type="Texture2D" uid="uid://ctugogdwfos4u" path="res://Balls/Fighters/Tsumi/Boot.png" id="6_o7pb0"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_jckxu"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_xtqkb"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="14_iql66"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="15_4jfxy"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0fh8n"]
+radius = 40.012497
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_atvjf"]
+radius = 45.01111
+
+[node name="SBoot" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_yyhax")
+velocity = 360.0
+bounce_speed_boost = 240.0
+auto_cleave = true
+
+[node name="BootScript" type="Node" parent="."]
+script = ExtResource("2_mrdjp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_0fh8n")
+
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+script = ExtResource("9_jckxu")
+ball = NodePath("..")
+hitbox = NodePath("FireHitbox")
+clash_bouncer = NodePath("FireHitbox/ClashBouncer")
+cleave = true
+
+[node name="FireHitbox" parent="Rotater" node_paths=PackedStringArray("ball") instance=ExtResource("11_xtqkb")]
+collision_layer = 0
+collision_mask = 96
+ball = NodePath("../..")
+type = "PROJECTILE"
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotater/FireHitbox"]
+position = Vector2(-3.000002, -12.999999)
+rotation = 1.1390297
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_o7pb0")
+
+[node name="FireballHitProjectile" type="Node" parent="Rotater/FireHitbox" node_paths=PackedStringArray("ball")]
+script = ExtResource("15_4jfxy")
+ball = NodePath("../../..")
+damage = 1
+knockback = 0.0
+self_knockback = 0.0
+crit_chance = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/FireHitbox"]
+shape = SubResource("CircleShape2D_atvjf")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="Rotater/FireHitbox" node_paths=PackedStringArray("ball")]
+script = ExtResource("14_iql66")
+ball = NodePath("../../..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Rotater/FireHitbox" to="Rotater/FireHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Rotater/FireHitbox" to="Rotater/FireHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/FireHitbox" to="Rotater/FireHitbox" method="_on_body_exited"]

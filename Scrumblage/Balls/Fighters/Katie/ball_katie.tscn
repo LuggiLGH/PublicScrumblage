@@ -1,0 +1,167 @@
+[gd_scene load_steps=22 format=3 uid="uid://cd36jj20l11hn"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_1ypq2"]
+[ext_resource type="Script" uid="uid://7ts6wxvj62ry" path="res://Balls/Fighters/Katie/katie_script.gd" id="2_f665h"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_6bexx"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_2ijnq"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_0g2xy"]
+[ext_resource type="Texture2D" uid="uid://tyhxcrf7pkpa" path="res://Balls/Fighters/Katie/Katie.png" id="6_qaflo"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_mcpr4"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_scuxh"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_7eidy"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_d2pf8"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="12_7e6m6"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_uq4i4"]
+[ext_resource type="Script" uid="uid://4blmjite511v" path="res://weapon_visual.gd" id="14_27fb2"]
+[ext_resource type="Texture2D" uid="uid://caxowqqrmvfw6" path="res://Balls/Fighters/Katie/Wrench.png" id="15_odj6c"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_fksql"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_calm.gd" id="18_t0m3m"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_74kkg"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_vndsj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f665h"]
+radius = 24.5
+
+[node name="KatieBall" type="RigidBody2D"]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_1ypq2")
+velocity = 420.0
+bounce_speed_boost = 240.0
+
+[node name="KatieScript" type="Node" parent="."]
+script = ExtResource("2_f665h")
+
+[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
+script = ExtResource("3_6bexx")
+ball = NodePath("..")
+
+[node name="Visuals" type="Node2D" parent="."]
+script = ExtResource("4_2ijnq")
+
+[node name="AnimationPlayer" parent="Visuals" node_paths=PackedStringArray("ball") instance=ExtResource("5_0g2xy")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="Visuals"]
+scale = Vector2(1.95, 1.95)
+texture = ExtResource("6_qaflo")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals"]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+scale = Vector2(1.95, 1.95)
+texture = ExtResource("6_qaflo")
+
+[node name="HealthLabel" parent="Visuals" node_paths=PackedStringArray("health_component") instance=ExtResource("8_mcpr4")]
+offset_left = -43.0
+offset_top = 43.0
+offset_right = 43.0
+offset_bottom = 112.0
+health_component = NodePath("../../HealthManager")
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
+script = ExtResource("9_scuxh")
+ball = NodePath("..")
+hitbox = NodePath("WeaponHolder/WeaponHitbox")
+clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
+rotation_rate = 4.0
+normalizer_rate = 10.0
+bounce_spin_boost = 5.5
+mood_trigger = NodePath("../Calm")
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater" node_paths=PackedStringArray("ball")]
+position = Vector2(76, 0)
+script = ExtResource("10_7eidy")
+ball = NodePath("../..")
+
+[node name="WeaponHitbox" parent="Rotater/WeaponHolder" node_paths=PackedStringArray("ball") instance=ExtResource("11_d2pf8")]
+position = Vector2(62.04001, 0)
+collision_mask = 32
+ball = NodePath("../../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
+position = Vector2(21.46, 0)
+shape = SubResource("CircleShape2D_f665h")
+
+[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("ball")]
+script = ExtResource("12_7e6m6")
+ball = NodePath("../../../..")
+
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("ball")]
+script = ExtResource("13_uq4i4")
+ball = NodePath("../../../..")
+
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("rotater")]
+position = Vector2(-1, 0)
+script = ExtResource("14_27fb2")
+rotater = NodePath("../../..")
+
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual"]
+position = Vector2(-19.00003, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("15_odj6c")
+
+[node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("18_fksql")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="."]
+script = ExtResource("19_74kkg")
+
+[node name="StatsUI" type="Node" parent="."]
+
+[node name="BallStatDisplay" parent="StatsUI" node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("20_vndsj")]
+offset_left = -123.0
+offset_top = 101.0
+offset_right = -83.0
+offset_bottom = 141.0
+health_manager = NodePath("../../HealthManager")
+meter_manager = NodePath("../../MeterManager")
+metadata/_edit_use_anchors_ = true
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay" index="0"]
+metadata/_edit_use_anchors_ = true
+
+[node name="HealthLabel" parent="StatsUI/BallStatDisplay" index="1"]
+metadata/_edit_use_anchors_ = true
+
+[node name="Meterbar" parent="StatsUI/BallStatDisplay" index="2"]
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
+texture = ExtResource("6_qaflo")
+metadata/_edit_use_anchors_ = true
+
+[node name="Calm" type="Node2D" parent="." node_paths=PackedStringArray("ball")]
+script = ExtResource("18_t0m3m")
+ball = NodePath("..")
+trigger_chance = 0.3
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponHitbox" method="_on_hiro_ball_body_exited"]
+[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_body_exited"]
+
+[editable path="StatsUI/BallStatDisplay"]

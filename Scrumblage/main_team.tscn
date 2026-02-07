@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_8k32d"]
 [ext_resource type="Script" uid="uid://bxma4rw106cob" path="res://Balls/p_stat_marker.gd" id="2_0k4cg"]
-[ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://TIMER.gd" id="3_4rbgo"]
+[ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_4rbgo"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="4_dh0ea"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_8sfp1"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="6_lbak1"]

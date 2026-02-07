@@ -15,7 +15,6 @@ var fb_dmg=2
 func _ready():
 	stat_controller=ball.stat_controller
 	EventManager._successfully_damaged_.connect(big_gain)
-	ball.bounce.connect(mini_gain)
 	weapon_hitbox.hit_weapon.connect(mid_gain)
 	meter_manager.meter_full.connect(level_up)
 	hit_processor.damaged.connect(dmg_gain.unbind(1))
@@ -23,7 +22,7 @@ func _ready():
 	
 func crit_effect(critter:BallBodyBase):
 	if critter==ball:
-		meter_manager.gain_meter(25*level_scaler())
+		meter_manager.gain_meter(30*level_scaler())
 		
 	
 func dmg_gain(dmg):
@@ -36,11 +35,9 @@ func level_scaler()->float:
 		
 	return scale
 	
-func mini_gain():
-	meter_manager.gain_meter(2*level_scaler())
 	
 func mid_gain(area):
-	meter_manager.gain_meter(6*level_scaler())
+	meter_manager.gain_meter(7.5*level_scaler())
 	
 		
 func big_gain(data):
@@ -48,17 +45,20 @@ func big_gain(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:
-		meter_manager.gain_meter(25*level_scaler())
+		if victim.group!="Main":
+			return
+		meter_manager.gain_meter(30*level_scaler())
 
 ##Fireball hit
 func fhit(fball):
 	if fball.team==ball.team:
-		meter_manager.gain_meter(35*level_scaler())
+		meter_manager.gain_meter(40*level_scaler())
 	
 func _physics_process(delta):
 	if ball.freezed==true:
 		return
 	counter+=delta
+	
 	if counter>8:
 		counter=0.0
 		
@@ -83,7 +83,7 @@ func level_up():
 			fb_dmg=4
 			meter_manager.clear_meter()
 			stat_controller.set_base_stat("WeaponHolder.scale",Vector2(1.35,1.35))
-			stat_controller.set_base_stat("HitboxDamager.damage",9)
+			stat_controller.set_base_stat("HitboxDamager.damage",7)
 			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.075)
 		
 			stat_controller.set_base_stat("Ball.velocity",550)
@@ -94,7 +94,7 @@ func level_up():
 			
 		if level==3:
 			stat_controller.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
-			stat_controller.set_base_stat("HitboxDamager.damage",12)
+			stat_controller.set_base_stat("HitboxDamager.damage",10)
 			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.075)
 			stat_controller.set_base_stat("HitboxDamager.self_knockback",0.0)
 			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.15)

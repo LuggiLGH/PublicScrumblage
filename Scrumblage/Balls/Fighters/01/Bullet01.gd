@@ -17,8 +17,10 @@ func hit_check(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:
-		connected.emit()
 		delete()
+		if victim.tags.get("CANTBUILDMETER",false):
+			return
+		connected.emit()
 		
 
 func delete():

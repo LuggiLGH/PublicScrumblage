@@ -23,13 +23,14 @@ PopUpManager="*res://pop_up_manager.tscn"
 Global="*res://Global.gd"
 SoundQueue="*res://SoundQueue.tscn"
 StatusEffectManager="*res://Balls/Effects/status_effect_manager.gd"
+STimer="*res://timer.gd"
 
 [display]
 
 window/size/viewport_width=1200
 window/size/viewport_height=1200
-window/size/window_width_override=600
-window/size/window_height_override=600
+window/size/window_width_override=800
+window/size/window_height_override=800
 window/stretch/mode="viewport"
 
 [layer_names]

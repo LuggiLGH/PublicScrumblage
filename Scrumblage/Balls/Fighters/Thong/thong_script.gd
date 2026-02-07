@@ -1,6 +1,6 @@
 extends Node
 @onready var ball = $".."
-@onready var meter_manager = $"../MeterManager"
+@onready var meter_manager:MeterManager = $"../MeterManager"
 var sc:StatController
 var active = false
 var triggered=false
@@ -16,29 +16,30 @@ func _ready():
 	EventManager._successfully_damaged_.connect(hit_check)
 	weapon_hitbox.hit_weapon.connect(clash_gain.unbind(1))
 	sc=ball.stat_controller
+	meter_manager.meter_full.connect(charge)
 
 func clash_gain():
 	if active:
 		return
-	meter_manager.gain_meter(12.5)
+	meter_manager.gain_meter(7.5)
 
 func hit_check(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
-		var electro_status = StatusEffectManager.create_effect(victim,"ELECTRO")
 		var str=3
 		if critcheck:
 			str=9
-		electro_status.electrocute(victim,str)
+		StatusEffectManager.create_effect(victim,"ELECTRO",str)
 		
 		if !active:
-			meter_manager.gain_meter(35)
-			if meter_manager.meter>=meter_manager.max_meter:
-				charge()
+			
+			if victim.group!="Main":
+				return
+			meter_manager.gain_meter(20)
 		else:
-			await get_tree().create_timer(0.35).timeout
+			await STimer.delay(0.35)
 			if !active or !Global.can_act(ball):
 				return
 			meter_manager.lose_meter(100)
@@ -50,7 +51,7 @@ func charge():
 		return
 	triggered=true
 	sc.set_base_stat("Mood.trigger_chance",0)
-	await get_tree().create_timer(0.8).timeout
+	await STimer.delay(0.8)
 	if !Global.can_act(ball):
 		return
 	active=true
@@ -92,16 +93,20 @@ func charge_end():
 
 
 func _physics_process(delta):
-	if active and ball.freezed==false:
+	if ball.freezed==true:
+		return
+	if active:
 		var val = ball.get_velocity().angle()
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(0.8)
+		meter_manager.lose_meter(1)
 		if meter_manager.meter<=0:
 			charge_end()
 			
+	else:
 		
+		meter_manager.gain_meter(5*delta) 
 
 	
 	

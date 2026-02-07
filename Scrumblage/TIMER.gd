@@ -1,15 +1,10 @@
-extends Label
-var time:float=99
-var start=false
+extends Node
+class_name GlobalTimer
+var timerling = preload("res://timerling.gd")
 
-func _ready():
-	EventManager.round_start.connect(start_timer)
-
-func start_timer():
-	start=true
-
-func _process(delta):
-	if !start:
-		return
-	time-=delta
-	text=str(int(round(time)))
+func delay(seconds: float) -> void:
+	var new_timer = timerling.new()
+	new_timer.goal_time=seconds
+	add_child(new_timer)
+	await new_timer.tree_exited
+	return

@@ -50,9 +50,10 @@ func impact(data):
 	if attacker!=ball:
 		return
 	if victim.team!=ball.team:
-		meter_manager.gain_meter(15)
-		#set_stack(min(5,stack))
-		set_stack(stack-1)
+		
+		if victim.group=="Main":
+			meter_manager.gain_meter(15)
+			set_stack(min(5,stack))
 		update_scale()
 
 func set_stack(val):
@@ -66,7 +67,7 @@ func update_scale():
 	else:
 		stat_controller.set_base_stat("ContactDamager.crit_chance",0.065)
 		$"../StatsUI/BallStatDisplay/BLABEL".text="Bounciness: "+str(scale_val()*100)+"%"
-	stat_controller.set_base_stat("ContactDamager.contact_damage",3+17*pow(scale_val(),2.3))
+	stat_controller.set_base_stat("ContactDamager.contact_damage",2+18*pow(scale_val(),2))
 	stat_controller.set_base_stat("Ball.velocity",400+stack*65)
 
 func scale_val():

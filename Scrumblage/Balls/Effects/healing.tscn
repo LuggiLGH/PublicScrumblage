@@ -27,8 +27,9 @@ scale_min = 0.099999994
 scale_max = 0.29999998
 color_ramp = SubResource("GradientTexture1D_lclf6")
 
-[node name="Healing" type="Node"]
+[node name="Healing" type="Node" node_paths=PackedStringArray("gpu_particles_2d")]
 script = ExtResource("1_8u1yy")
+gpu_particles_2d = NodePath("GPUParticles2D")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
 amount = 2

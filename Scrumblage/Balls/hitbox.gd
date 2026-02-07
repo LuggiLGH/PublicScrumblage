@@ -8,7 +8,6 @@ signal hit_ball_emit
 
 var ignore_list=[]
 var ignore_tick={}
-
 @export var ball:BallBodyBase
 var stat_controller:StatController
 
@@ -17,10 +16,10 @@ var stat_controller:StatController
 @export var type:String = "WEAPON"
 @export var id:String = ""
 
-@onready var collision_list = []
+var collision_list = []
 @export var stat_name:String="Hitbox"
 
-func _ready():
+func _enter_tree():
 	for i in get_children():
 		if i.name.begins_with("CollisionShape2D"):
 			collision_list.append(i)

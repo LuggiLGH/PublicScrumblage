@@ -64,7 +64,6 @@ script = ExtResource("5_uvkot")
 ball = NodePath("../..")
 
 [node name="Default" type="Sprite2D" parent="Visuals"]
-visible = false
 texture = ExtResource("7_785y2")
 
 [node name="Hurt" type="Sprite2D" parent="Visuals"]

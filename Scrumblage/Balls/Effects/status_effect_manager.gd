@@ -7,8 +7,9 @@ var effect_list = {
 	"HEALING":preload("res://Balls/Effects/healing.tscn")
 }
 
-func create_effect(effected,type):
-	var effect = effect_list[type].instantiate()
+func create_effect(effected,type,strength:float):
+	var effect:StatusEffect = effect_list[type].instantiate()
 	add_child(effect)
 	effected.defeated.connect(effect.queue_free)
+	effect.set_target(effected,strength)
 	return effect

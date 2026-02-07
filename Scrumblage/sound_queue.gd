@@ -31,6 +31,7 @@ func play(sound_path, pitch = 1.0, volume = 1.0):
 func recent_sound(sound_path):
 	recent.append(sound_path)
 	await get_tree().create_timer(0.02, true, false, true).timeout
+	
 	recent.erase(sound_path)
 
 func _process(_delta):

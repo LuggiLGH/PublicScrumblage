@@ -10,7 +10,7 @@ func can_act(ball:BallBodyBase):
 		
 
 func dir_closest_ball(ball,smart=false):
-	var group = get_tree().get_nodes_in_group("Main")
+	var group = get_tree().get_nodes_in_group("Main").duplicate()
 	group.erase(ball)
 
 	if group.is_empty():

@@ -181,13 +181,15 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("10_7j21e")
 ball = NodePath("..")
+hitbox = NodePath("WeaponHolder/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 3.0
 normalizer_rate = 13.0
 bounce_spin_boost = 7.0
+cleave = true
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" node_paths=PackedStringArray("ball")]
 position = Vector2(71.92, 0)
@@ -267,7 +269,9 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_xisyj")
-group = "Projectile"
+tags = {
+"GROUP": "Projectile"
+}
 
 [node name="Visuals" type="Node2D" parent="FistBall/FistBall"]
 script = ExtResource("6_b13ln")

@@ -41,13 +41,15 @@ func crit_effect(critter:BallBodyBase):
 	
 func gain():
 	if fist_check==false:
-		meter_manager.gain_meter(15)
+		meter_manager.gain_meter(10)
 	
 func hit_increase(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
 	if attacker==ball and type=="WEAPON" and fist_active==false:
+		if victim.group!="Main":
+			return
 		increase_stack()
 	if attacker==fist_ball:
 		decrease_stack()
@@ -80,7 +82,7 @@ func preset():
 	fist_ball.global_position=ball.global_position
 	fist_ball.visible=true
 	fist_active=true
-	fist_check=false
+	fist_check=true
 	fist_ball.set_deferred("freeze",false)
 	
 	
@@ -101,8 +103,7 @@ func activate_fist():
 	
 	var dir =Global.dir_closest_ball(ball, Vector2.RIGHT.rotated($"../Rotater".rotation))
 	
-	await get_tree().create_timer(0.25).timeout
-	
+	await STimer.delay(0.25)
 	fist_active=true
 	if !Global.can_act(ball):
 		deactivate_fist()
@@ -153,6 +154,7 @@ func deactivate_fist():
 	magnistrength=0.01
 	update_scale()
 	fist_active=false
+	fist_check=false
 	#$"../ContactDamager".enabled=false
 	var dir = ball.global_position.direction_to(fist_ball.global_position)
 	
@@ -180,7 +182,6 @@ func _physics_process(delta):
 		else:
 			var bodies = $"../FistBall/FistBall/WeaponHitbox".get_overlapping_bodies()
 			if bodies.has(ball):
-				print("deactivate")
 				deactivate_fist()
 			magnistrength+=0.001
 			var dir_to_mand = fist_ball.global_position.direction_to(ball.global_position)

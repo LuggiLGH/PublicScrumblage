@@ -12,8 +12,9 @@ var lazering=false
 @onready var lazer_collision = $"../Rotater/LazerArea/CollisionShape2D"
 @onready var lazer_area = $"../Rotater/LazerArea"
 
+
+
 func _ready():
-	ball.bounce.connect(bounce_meter)
 	meter_manager.meter_full.connect(lazer)
 	sc=ball.stat_controller
 	EventManager._successfully_damaged_.connect(gun_hit)
@@ -58,7 +59,7 @@ func lazer():
 	sc.set_base_stat("Mood.disabled",true)
 	counter=0.0
 	lazer_scale = 0.0
-	await get_tree().create_timer(2.2).timeout
+	await STimer.delay(2.2)
 	
 	if !Global.can_act(ball):
 		lazer_end()
@@ -77,7 +78,7 @@ func lazer():
 
 	tween.tween_property(self, "lazer_scale", 1.0, 0.05)
 	await tween.finished
-	ball.set_velocity((ball.get_velocity()-dir*950))
+	ball.set_velocity((ball.get_velocity()-Vector2.RIGHT.rotated(rotater.rotation)*850))
 		
 	
 
@@ -112,7 +113,6 @@ func _physics_process(delta):
 	if ball.freezed==true:
 		return
 	
-	
 	if active:
 		var t := Time.get_ticks_msec() / 1000.0
 		var width = base_width + sin(t * speed) * amplitude
@@ -128,25 +128,26 @@ func _physics_process(delta):
 			meter_manager.lose_meter(0.65)
 			if meter_manager.meter<=0:
 				lazer_end()
-		
+	
+	
+	meter_manager.gain_meter(3.5*delta) 
+	
 	counter+=delta
 	if counter>4.25 and active==false:
 		shoot()
 	
 	if rot_lock!=null:
 		rotater.rotation = lerp_angle(rotater.rotation,rot_lock , 0.08)
+		if lazering:
+			var dir = -Vector2.RIGHT.rotated(rotater.rotation)
+			ball.add_velocity(dir*50)
 	lazer_hit=false
 
 func bullet_connect(bullet):
 	if active:
 		return
 	if bullet.team==ball.team:
-		meter_manager.gain_meter(12.5)
-
-func bounce_meter():
-	if active:
-		return
-	meter_manager.gain_meter(2.5)
+		meter_manager.gain_meter(7.5)
 
 func shoot():
 	if active==true:
@@ -160,7 +161,7 @@ func shoot():
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 		
 	counter=0.0
-	await get_tree().create_timer(0.25).timeout
+	await STimer.delay(0.2)
 	
 	if !Global.can_act(ball):
 		shoot_end()
@@ -169,7 +170,7 @@ func shoot():
 	var shoot_amounts=shot_count
 	for i in range(shoot_amounts):
 		shoot_bullet()
-		await get_tree().create_timer(0.2-(0.25*scale_val())).timeout
+		await STimer.delay(0.2-(0.25*scale_val()))
 		if !Global.can_act(ball):
 			shoot_end()
 			return

@@ -3,9 +3,10 @@ extends Node
 @export var immune:bool=false
 @export var crit_immune:bool=false
 @export var ball:BallBodyBase
-@export var hitstop:float=0.15
+@export var hitstop:float=0.125
 @export var critstop:float=0.5
 @export var damage_scale:float=1.0
+@export var knockback_scale:float=1.0
 var stat_controller:StatController
 signal damaged
 
@@ -17,6 +18,7 @@ func _ready():
 	stat_controller.set_base_stat("HitProcessor.hitstop",hitstop)
 	stat_controller.set_base_stat("HitProcessor.critstop",critstop)
 	stat_controller.set_base_stat("HitProcessor.damage_scale",damage_scale)
+	stat_controller.set_base_stat("HitProcessor.knockback_scale",knockback_scale)
 	
 func update_stats(stat_name,new_val):
 	match stat_name:
@@ -30,6 +32,8 @@ func update_stats(stat_name,new_val):
 			critstop=new_val
 		"HitProcessor.damage_scale":
 			damage_scale=new_val
+		"HitProcessor.knockback_scale":
+			knockback_scale=new_val
 	
 
 func hit_reg(data):
@@ -92,8 +96,8 @@ func hit_reg(data):
 	##If we hit someone
 	elif attacker==ball:
 		if self_knockback!=null and dir!=null:
-			if self_knockback>0.0:
-				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
+			if self_knockback>0.0 and knockback_scale!=0.0:
+				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback*knockback_scale))
 
 
 func _enter_tree():

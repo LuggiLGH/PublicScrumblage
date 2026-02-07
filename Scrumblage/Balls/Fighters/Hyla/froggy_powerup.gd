@@ -17,6 +17,5 @@ func _on_area_2d_body_entered(body):
 				return
 			body.data_transfer.emit(data)
 			body.set_velocity(body.get_velocity().normalized()*(body.get_velocity().length()+275))
-			var heal=StatusEffectManager.create_effect(body,"HEALING")
-			heal.heal(body,5)
+			StatusEffectManager.create_effect(body,"HEALING",5)
 			queue_free()

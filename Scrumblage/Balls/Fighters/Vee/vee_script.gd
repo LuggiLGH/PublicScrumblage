@@ -7,6 +7,8 @@ var stat_controller:StatController
 @onready var aggressive = $"../Aggressive"
 @onready var danger_zone = $"../DangerZone"
 @onready var counter_arms = $"../CounterArms"
+@onready var counter_face = $"../Visuals/Counter"
+
 @onready var meter_manager = $"../MeterManager"
 
 var fb_dmg=1
@@ -15,17 +17,20 @@ var countering=false
 
 func _ready():
 	counter_arms.visible=false
+	counter_face.visible=false
 	EventManager._successfully_damaged_.connect(hit_process)
 	health_manager.health_changed.connect(update_scale)
 	ball.bounce_wall.connect(slam_check)
 	stat_controller=ball.stat_controller
 	ball.tree_exiting.connect(free_grabbed)
+	
+	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
 
 var target_cooldown:float=rand_val()
 var cooldown:float=0.0
 
 func rand_val():
-	return 2.5+6.0*randf()
+	return 2+5.0*randf()
 
 func _physics_process(delta):
 	if ball.freezed:
@@ -43,20 +48,26 @@ func counter():
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		return
-	ball.set_velocity(dir*(ball.get_velocity().length()+45))
+	ball.set_velocity(dir*(ball.get_velocity().length()))
 	
 	meter_manager.gain_meter(20)
 	countering=true
-	stat_controller.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
+	#stat_controller.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
 	counter_arms.visible=true
-	stat_controller.set_base_stat("HitProcessor.damage_scale",0.35)
-	await get_tree().create_timer(1.2).timeout
-	stat_controller.set_base_stat("HitProcessor.damage_scale",1)
-	counter_arms.visible=false
-	countering=false
-	stat_controller.remove_modifier("VeeCountering")
-	cooldown=0.0
-	target_cooldown=rand_val()
+	counter_face.visible=true
+	stat_controller.set_base_stat("HitProcessor.damage_scale",0.1)
+	await STimer.delay(0.725)
+	uncounter()
+	
+func uncounter():
+	if countering==true:
+		stat_controller.set_base_stat("HitProcessor.damage_scale",1)
+		counter_arms.visible=false
+		counter_face.visible=false
+		countering=false
+		#stat_controller.remove_modifier("VeeCountering")
+		cooldown=0.0
+		target_cooldown=rand_val()
 
 
 func hit_process(data):
@@ -64,8 +75,7 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	if health_manager.health>0:
 		if attacker==ball:
-			var bu = StatusEffectManager.create_effect(victim,"BURNING")
-			bu.burn(victim,fb_dmg)
+			StatusEffectManager.create_effect(victim,"BURNING",fb_dmg)
 			#if countering and attacker.group=="Main":
 				#if danger_zone.get_overlapping_bodies().has(victim):
 					#grapple(victim)
@@ -73,13 +83,15 @@ func hit_process(data):
 		if victim==ball and countering:
 			if attacker is BallBodyBase:
 				for thing in danger_zone.get_overlapping_bodies():
-					if thing.team==attacker.team and thing.group=="Main":
+					if thing.team==attacker.team:
 						grapple(thing)
 						return
 
 func grapple(victim):
 	if grappling!=null:
 		return
+	uncounter()
+	$"../Rotater/GrappleTransform/GrabHand".visible=true
 	grappling=victim
 	grappling.tree_exiting.connect(clear_grapple)
 	var b_state_controller:StatController=victim.stat_controller
@@ -88,56 +100,78 @@ func grapple(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
 	rotater.rotation=dir.angle()
 	rotater.angular_velocity=25
+	rotater.prefreeze_a_velocity=25
 	stat_controller.set_base_stat("HitProcessor.immune",true)
 	stat_controller.set_base_stat("ContactDamager.enabled",false)
 	stat_controller.set_base_stat("Ball.gravity_scale",1.65)
 	stat_controller.set_base_stat("Mood.disabled",true)
-	
+	ball.collision_mask(5,false)
 	await get_tree().physics_frame
-	var jump_dir = (ball.get_velocity().normalized()+Vector2.UP)/2.0
-	ball.set_velocity(jump_dir*ball.get_velocity()+Vector2.UP*(750+500*(meter_manager.meter/100.0)))
+	
+	stat_controller.set_base_stat("Hitbox.collision_disabled",false)
+	var jump_dir = (ball.get_velocity().normalized()+Vector2.UP*2.0)/3.0
+	ball.set_velocity(jump_dir*(850+500*(meter_manager.meter/100.0)))
 	
 func free_grabbed():
 	if grappling!=null:
+		ball.collision_mask(5,true)
+		stat_controller.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
 		grappling.stat_controller.remove_modifier("VeeGrapple")
 
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null:
 		grappling.tree_exiting.disconnect(clear_grapple)
-		
-		var dir = ball.global_position.direction_to(grappling.global_position)
+		$"../Boom2".global_position=ball.global_position
+		$"../Boom2/AnimationPlayer".play("Boom")
+		SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
 		free_grabbed()
+		var bodies = danger_zone.get_overlapping_bodies()
+		bodies.erase(ball)
+		bodies.erase(grappling)
+		grapple_damage(grappling)
 		
-		var data_dict={"DAMAGE":5+int(10*pow(meter_manager.meter/100.0,1.5)),
-		"ATTACKER":ball,
-		"VICTIM":grappling,
-		"KNOCKBACK":1200,
-		"DIRECTION":dir,
-		"SELF_KNOCKBACK":ball.get_velocity().length(),
-		"CRIT_CHANCE":1.0,
-		"CRIT_MULTIPLIER":2,
-		"TYPE":"EXPLOSION"}
-		
-		var bu = StatusEffectManager.create_effect(grappling,"BURNING")
-		bu.burn(grappling,fb_dmg*2)
-		EventManager.hit.emit(data_dict)
+		for i in bodies:
+			if !i is BallBodyBase:
+				continue
+			if i.team==ball.team:
+				continue
+			grapple_damage(i)
 		
 		clear_grapple()
-		
+
+func grapple_damage(victim):
+	var dir = ball.global_position.direction_to(victim.global_position)
+	var data_dict={"DAMAGE":6+int(9*pow(meter_manager.meter/100.0,1.5)),
+				"ATTACKER":ball,
+				"VICTIM":victim,
+				"KNOCKBACK":1200,
+				"DIRECTION":dir,
+				"SELF_KNOCKBACK":ball.get_velocity().length(),
+				"CRIT_CHANCE":1.0,
+				"CRIT_MULTIPLIER":2,
+				"TYPE":"EXPLOSION"}
+				
+	
+	StatusEffectManager.create_effect(victim,"BURNING",fb_dmg)
+	EventManager.hit.emit(data_dict)
+
 func clear_grapple():
 	stat_controller.set_base_stat("Ball.gravity_scale",0.0)
 	grappling=null
 	countering=false
 	stat_controller.set_base_stat("Mood.disabled",false)
 	await get_tree().physics_frame
-	stat_controller.set_base_stat("ContactDamager.enabled",true)
-	stat_controller.set_base_stat("HitProcessor.immune",false)
 	meter_manager.clear_meter()
+	$"../Rotater/GrappleTransform/GrabHand".visible=false
+	
+	await STimer.delay(0.12)
+	stat_controller.set_base_stat("HitProcessor.immune",false)
+	stat_controller.set_base_stat("ContactDamager.enabled",true)
 
 
 func update_scale(value):
-	fb_dmg=int(1+5*health_scale())
+	fb_dmg=int(1+4*health_scale())
 
 func health_scale():
 	return 1.0-(health_manager.health/100.0)

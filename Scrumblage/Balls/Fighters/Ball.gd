@@ -36,7 +36,7 @@ func critted(ball):
 		set_velocity(get_velocity().normalized())
 
 func _init():
-	
+	prefreeze_l_velocity=velocity*Vector2(randf()-0.5,randf()-0.5).normalized()
 	var sc=sc_r.instantiate()
 	add_child(sc)
 	stat_controller=sc
@@ -50,7 +50,6 @@ func _enter_tree():
 	HitstopManager.set_stop.connect(hitstop_effect)
 	bounce.connect(speed_bounce_boost)
 	defeated.connect(queue_free)
-	
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat("Global.Enabled",enabled)
 	stat_controller.set_base_stat("Ball.velocity",velocity)
@@ -84,13 +83,12 @@ func update_stats(stat_name,new_val):
 			gravity_scale=new_val
 		"Ball.linear_velocity":
 			if freezed:
-				last_movement_vector=new_val
+				#last_movement_vector=new_val
 				prefreeze_l_velocity=new_val
 			else:
 				linear_velocity=new_val
 				prefreeze_l_velocity=linear_velocity
 			
-	
 
 func set_team(tname):
 	team=tname
@@ -108,6 +106,9 @@ func get_velocity():
 
 func set_velocity(val):
 	stat_controller.set_base_stat("Ball.linear_velocity",val)
+
+func add_velocity(val):
+	stat_controller.set_base_stat("Ball.linear_velocity",get_velocity()+val)
 
 func _physics_process(delta):
 	if linear_velocity==Vector2.ZERO:
@@ -127,16 +128,15 @@ func hitstop_effect(truefalse):
 	if truefalse and freezed==false:
 		hitstop.emit(true)
 		freezed=true
-		prefreeze_l_velocity=linear_velocity
+		set_velocity(prefreeze_l_velocity)
 		linear_velocity = Vector2.ZERO
 		#gravity_scale = 0.0
 	elif !truefalse and freezed==true:
 		hitstop.emit(false)
 		freezed=false
-		linear_velocity = prefreeze_l_velocity
+		set_velocity(prefreeze_l_velocity)
 		#gravity_scale = prefreeze_gravity
 		
-
 
 
 

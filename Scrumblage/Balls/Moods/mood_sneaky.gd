@@ -12,7 +12,7 @@ func _ready():
 func behaviour():
 	trigger_time=Time.get_ticks_usec()
 	var tracktime=trigger_time
-	await get_tree().create_timer(0.3+0.3*randf()).timeout
+	await STimer.delay(0.3+0.3*randf())
 	if !Global.can_act(ball):
 		return
 	if tracktime!=trigger_time:
