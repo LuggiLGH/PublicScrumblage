@@ -3,7 +3,7 @@ var level = 1
 @onready var lv = $"../StatsUI/BallStatDisplay/LV"
 @onready var ball = $".."
 @onready var meter_manager = $"../MeterManager"
-@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponHitbox"
+@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var rotater = $"../Rotater"
 
 @onready var hit_processor = $"../HitProcessor"
@@ -20,9 +20,10 @@ func _ready():
 	hit_processor.damaged.connect(dmg_gain.unbind(1))
 	EventManager.critter.connect(crit_effect)
 	
+	
 func crit_effect(critter:BallBodyBase):
 	if critter==ball:
-		meter_manager.gain_meter(30*level_scaler())
+		meter_manager.gain_meter(35*level_scaler())
 		
 	
 func dmg_gain(dmg):
@@ -37,7 +38,7 @@ func level_scaler()->float:
 	
 	
 func mid_gain(area):
-	meter_manager.gain_meter(7.5*level_scaler())
+	meter_manager.gain_meter(10*level_scaler())
 	
 		
 func big_gain(data):
@@ -47,12 +48,12 @@ func big_gain(data):
 	if attacker==ball:
 		if victim.group!="Main":
 			return
-		meter_manager.gain_meter(30*level_scaler())
+		meter_manager.gain_meter(35*level_scaler())
 
 ##Fireball hit
 func fhit(fball):
 	if fball.team==ball.team:
-		meter_manager.gain_meter(40*level_scaler())
+		meter_manager.gain_meter(50*level_scaler())
 	
 func _physics_process(delta):
 	if ball.freezed==true:
@@ -108,6 +109,6 @@ func level_up():
 			
 			stat_controller.set_base_stat("Mood.trigger_chance",0.4)
 			fb_dmg=6
-			$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon".visible=false
-			$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/WeaponMax".visible=true
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible=true
 	

@@ -105,7 +105,7 @@ func grapple(victim):
 	stat_controller.set_base_stat("ContactDamager.enabled",false)
 	stat_controller.set_base_stat("Ball.gravity_scale",1.65)
 	stat_controller.set_base_stat("Mood.disabled",true)
-	ball.collision_mask(5,false)
+	ball.set_collision_mask_value(5,false)
 	await get_tree().physics_frame
 	
 	stat_controller.set_base_stat("Hitbox.collision_disabled",false)
@@ -114,7 +114,7 @@ func grapple(victim):
 	
 func free_grabbed():
 	if grappling!=null:
-		ball.collision_mask(5,true)
+		ball.set_collision_mask_value(5,true)
 		stat_controller.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
 		grappling.stat_controller.remove_modifier("VeeGrapple")

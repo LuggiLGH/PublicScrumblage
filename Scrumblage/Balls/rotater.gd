@@ -77,11 +77,14 @@ func cleave_check(body):
 	
 func flipper():
 	set_a_velocity(-sign(get_a_velocity())*max(abs(get_a_velocity()),flipper_min))
-	
 	angulize.emit(sign(angular_velocity))
 	
 func _ready():
 	set_a_velocity(rotation_rate)
+	rotation_degrees=randf()*360
+	await get_tree().physics_frame
+	if randf()>0.5:
+		angular_velocity=-angular_velocity
 	
 func _physics_process(delta):
 	if ball.freezed:

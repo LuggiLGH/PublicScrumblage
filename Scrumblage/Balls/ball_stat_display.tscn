@@ -1,11 +1,19 @@
-[gd_scene load_steps=5 format=3 uid="uid://cy2eniqmvljtd"]
+[gd_scene format=3 uid="uid://cy2eniqmvljtd"]
 
 [ext_resource type="Script" uid="uid://cflklnmh6xyd" path="res://Balls/player_stat_display.gd" id="1_ylipr"]
 [ext_resource type="Texture2D" uid="uid://ccl75mln754qd" path="res://Assets/mbar.png" id="2_8j3cl"]
 [ext_resource type="Texture2D" uid="uid://bfmt6rfvrdbms" path="res://Assets/hbar.png" id="3_4hbh5"]
 [ext_resource type="Texture2D" uid="uid://dlbvkn6bn0xx2" path="res://Assets/jane.png" id="4_jklxh"]
 
-[node name="BallStatDisplay" type="Control" node_paths=PackedStringArray("healthbar", "meterbar", "health_label")]
+[sub_resource type="LabelSettings" id="LabelSettings_ylipr"]
+font_size = 42
+stacked_outline_count = 1
+stacked_shadow_count = 1
+stacked_shadow_0/offset = Vector2(-2, 2)
+stacked_shadow_0/outline_size = 5
+
+[node name="BallStatDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("healthbar", "meterbar", "health_label")]
+z_index = -2
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -13,43 +21,67 @@ offset_bottom = 40.0
 script = ExtResource("1_ylipr")
 healthbar = NodePath("Healthbar")
 meterbar = NodePath("Meterbar")
-health_label = NodePath("HealthLabel")
+health_label = NodePath("Healthbar/HealthLabel")
 
-[node name="Healthbar" type="TextureProgressBar" parent="."]
+[node name="Healthbar" type="TextureProgressBar" parent="." unique_id=1875357996]
 layout_mode = 0
-offset_left = 98.0
-offset_top = 12.0
-offset_right = 538.0
-offset_bottom = 54.0
+offset_left = 76.0
+offset_top = 13.0
+offset_right = 531.0
+offset_bottom = 99.0
 value = 100.0
 texture_under = ExtResource("3_4hbh5")
 texture_progress = ExtResource("3_4hbh5")
-tint_progress = Color(0.19415265, 0.5806028, 0.37789947, 1)
+tint_under = Color(0.77, 0.100099996, 0.2787398, 1)
+tint_progress = Color(0, 0.72, 0.54, 1)
 
-[node name="HealthLabel" type="Label" parent="."]
+[node name="HealthLabel" type="Label" parent="Healthbar" unique_id=1229604741]
 layout_mode = 0
-offset_left = 102.0
-offset_top = 10.0
-offset_right = 206.0
-offset_bottom = 56.0
-text = "Health"
+offset_left = 7.0
+offset_top = 11.0
+offset_right = 129.0
+offset_bottom = 69.0
+text = "100"
+label_settings = SubResource("LabelSettings_ylipr")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Meterbar" type="TextureProgressBar" parent="."]
+[node name="Meterbar" type="TextureProgressBar" parent="." unique_id=368834551]
+z_index = -1
 layout_mode = 0
-offset_left = 98.0
-offset_top = 70.0
-offset_right = 538.0
-offset_bottom = 82.0
+offset_left = 174.0
+offset_top = 55.0
+offset_right = 528.0
+offset_bottom = 91.0
 texture_under = ExtResource("2_8j3cl")
 texture_progress = ExtResource("2_8j3cl")
-tint_progress = Color(0.3670696, 0.81974477, 0.9315643, 1)
+tint_under = Color(0.8293216, 0.9114435, 0.9115726, 1)
+tint_progress = Color(0.08548313, 0.81983453, 0.80986327, 1)
 
-[node name="Sprite2D" type="TextureRect" parent="."]
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=1728433949]
 layout_mode = 0
-offset_left = -8.0
-offset_top = -4.0
-offset_right = 92.0
-offset_bottom = 96.0
-pivot_offset = Vector2(35, 18.5)
+offset_left = -10.0
+offset_top = -1.0
+offset_right = 100.0
+offset_bottom = 109.0
+pivot_offset = Vector2(55, 55)
 texture = ExtResource("4_jklxh")
 expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1246166535]
+z_index = -3
+layout_mode = 0
+offset_left = -15.0
+offset_top = -9.0
+offset_right = 543.0
+offset_bottom = 117.0
+color = Color(0.69803923, 0.8, 0.8, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=974955279]
+z_index = -4
+layout_mode = 0
+offset_left = -15.0
+offset_top = 111.0
+offset_right = 543.0
+offset_bottom = 360.0
+color = Color(0.5921569, 0.69803923, 0.7176471, 1)

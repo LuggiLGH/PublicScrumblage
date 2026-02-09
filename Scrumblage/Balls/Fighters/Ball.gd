@@ -11,6 +11,7 @@ var stat_controller:StatController
 
 var freezed=true
 var prefreeze_l_velocity:Vector2
+var prefreeze_a_velocity:float
 var prefreeze_gravity:float
 
 var team = str(randf())
@@ -20,6 +21,7 @@ var team = str(randf())
 
 @export var auto_cleave:bool=false
 var last_movement_vector=Vector2(1,0)
+@export var bounce_sfx:String="res://Sounds/chopwoodz-bounce.wav"
 
 signal hitstop
 signal starter
@@ -130,11 +132,14 @@ func hitstop_effect(truefalse):
 		freezed=true
 		set_velocity(prefreeze_l_velocity)
 		linear_velocity = Vector2.ZERO
+		prefreeze_a_velocity=angular_velocity
+		angular_velocity=0.0
 		#gravity_scale = 0.0
 	elif !truefalse and freezed==true:
 		hitstop.emit(false)
 		freezed=false
 		set_velocity(prefreeze_l_velocity)
+		angular_velocity=prefreeze_a_velocity
 		#gravity_scale = prefreeze_gravity
 		
 
@@ -148,7 +153,8 @@ func start_match():
 
 func _on_body_entered(body):
 	bounce.emit()
-	SoundQueue.play("res://Sounds/chopwoodz-bounce.wav",1.0,0.2)
+	if bounce_sfx!="":
+		SoundQueue.play(bounce_sfx,1.0,0.2)
 	if body is StaticBody2D:
 		bounce_wall.emit(body)
 		

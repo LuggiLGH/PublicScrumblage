@@ -7,6 +7,7 @@ extends Node
 @export var critstop:float=0.5
 @export var damage_scale:float=1.0
 @export var knockback_scale:float=1.0
+@export var hurt_sfx:String="res://Sounds/damage-minecraft-sound-fx.wav"
 var stat_controller:StatController
 signal damaged
 
@@ -49,7 +50,7 @@ func hit_reg(data):
 	var dmg = data.get("DAMAGE",null)
 	var val_hitstop = data.get("HITSTOP_OVERRIDE",hitstop)
 	var type = data.get("TYPE",null)
-	var sfx = data.get("SFX","res://Sounds/damage-minecraft-sound-fx.wav")
+	var sfx = data.get("SFX",hurt_sfx)
 	var id = data.get("ID","")
 	
 	if victim==ball:

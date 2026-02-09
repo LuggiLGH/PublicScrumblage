@@ -27,7 +27,7 @@ func stealth_activate():
 		stat_controller.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
-		stat_controller.set_base_stat("Mood.trigger_chance",0.35)
+		stat_controller.set_base_stat("Mood.trigger_chance",0.3)
 		stat_controller.set_base_stat("Rotater.rotation_rate",5)
 		
 
@@ -53,7 +53,8 @@ func _physics_process(delta):
 		#print(stealthed_duration)
 		#print(0.15+0.02*stealthed_duration)
 		meter_manager.lose_meter(0.175+0.025*stealthed_duration)
-		
+	else:
+		meter_manager.gain_meter(2*delta) 
 
 func stab(data):
 	var attacker=data["ATTACKER"]
@@ -62,4 +63,4 @@ func stab(data):
 		return
 	if victim.group!="Main":
 		return
-	meter_manager.gain_meter(35)
+	meter_manager.gain_meter(30)

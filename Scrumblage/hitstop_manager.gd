@@ -4,7 +4,13 @@ signal set_stop
 var timer:float
 var hitstopped=true
 
-
+func _ready():
+	EventManager.round_start.connect(rs)
+	
+func rs():
+	hitstopped=false
+	set_stop.emit(false)
+	
 func set_histop(val:float):
 	timer=max(timer,val)
 	if timer==0:

@@ -8,12 +8,20 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Scrumblage"
 run/main_scene="uid://c310ngh8sk36s"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://clf1gtuywbh1s"
 
 [autoload]
 
@@ -28,7 +36,7 @@ STimer="*res://timer.gd"
 [display]
 
 window/size/viewport_width=1200
-window/size/viewport_height=1200
+window/size/viewport_height=1300
 window/size/window_width_override=800
 window/size/window_height_override=800
 window/stretch/mode="viewport"
@@ -39,6 +47,7 @@ window/stretch/mode="viewport"
 2d_render/layer_2="Layer2"
 2d_physics/layer_1="BoundaryDetect"
 2d_physics/layer_2="Deleter"
+2d_physics/layer_3="BulletRigid"
 2d_physics/layer_5="BallRigid"
 2d_physics/layer_6="WeaponDetect"
 2d_physics/layer_7="ProjectileDetect"

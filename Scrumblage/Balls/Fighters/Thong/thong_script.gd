@@ -4,11 +4,11 @@ extends Node
 var sc:StatController
 var active = false
 var triggered=false
-@onready var weapon = $"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon"
-@onready var weapon_2 = $"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon2"
+@onready var weapon = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon"
+@onready var weapon_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon2"
 @onready var rotater = $"../Rotater"
-@onready var hitbox_damager = $"../Rotater/WeaponHolder/WeaponHitbox/HitboxDamager"
-@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponHitbox"
+@onready var hitbox_damager = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager"
+@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 
 
 

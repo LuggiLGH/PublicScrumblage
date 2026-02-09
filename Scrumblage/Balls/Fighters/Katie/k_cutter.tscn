@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dv83j5ao3ptmp"]
+[gd_scene format=3 uid="uid://dv83j5ao3ptmp"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_1xth8"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_20xh2"]
@@ -12,7 +12,6 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="10_pc2l7"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_2hun6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_bo0qj"]
-[ext_resource type="Script" uid="uid://4blmjite511v" path="res://weapon_visual.gd" id="14_pc2l7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]
 friction = 0.0
@@ -23,7 +22,7 @@ radius = 55.0
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_vv4oh"]
 b = Vector2(0, 100)
 
-[node name="KatieCutter" type="RigidBody2D"]
+[node name="KatieCutter" type="RigidBody2D" unique_id=2124472312]
 collision_layer = 112
 physics_material_override = SubResource("PhysicsMaterial_j2hm2")
 gravity_scale = 0.0
@@ -41,28 +40,28 @@ velocity = 0.0
 bounce_speed_boost = 0.0
 normalizer_rate = 80.0
 
-[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="HitProcessor" type="Node" parent="." unique_id=1540307419 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_20xh2")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="."]
+[node name="Visuals" type="Node2D" parent="." unique_id=100410170]
 script = ExtResource("4_p1pah")
 
-[node name="AnimationPlayer" parent="Visuals" node_paths=PackedStringArray("ball") instance=ExtResource("5_vv4oh")]
+[node name="AnimationPlayer" parent="Visuals" unique_id=1580615548 node_paths=PackedStringArray("ball") instance=ExtResource("5_vv4oh")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals"]
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=1415943584]
 rotation = 3.0799298
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("6_boejm")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals"]
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=1973586794]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("6_boejm")
 
-[node name="HealthLabel" parent="Visuals" node_paths=PackedStringArray("health_component") instance=ExtResource("7_2hun6")]
+[node name="HealthLabel" parent="Visuals" unique_id=460541456 node_paths=PackedStringArray("health_component") instance=ExtResource("7_2hun6")]
 offset_left = -43.0
 offset_top = -31.0
 offset_right = 43.0
@@ -70,49 +69,60 @@ offset_bottom = 38.0
 health_component = NodePath("../../HealthManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1044906787]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]
+[node name="HealthManager" type="Node2D" parent="." unique_id=1351753698 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_pc2l7")
 hitprocessor = NodePath("../HitProcessor")
 health = 30
 max_health = 30
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball", "hitbox")]
+[node name="Rotater" type="Node2D" parent="." unique_id=473800862 node_paths=PackedStringArray("ball", "hitbox")]
 script = ExtResource("8_t6tig")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponHitbox")
-rotation_rate = 5.5
 bounce_spin_boost = 0.0
 cleave = true
 
-[node name="WeaponHolder" type="Node2D" parent="Rotater" node_paths=PackedStringArray("ball")]
-position = Vector2(76, 0)
+[node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=706607030 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_boejm")
 ball = NodePath("../..")
 
-[node name="WeaponHitbox" parent="Rotater/WeaponHolder" node_paths=PackedStringArray("ball") instance=ExtResource("11_2hun6")]
-position = Vector2(62.04001, 0)
+[node name="WeaponHitbox" parent="Rotater/WeaponHolder" unique_id=771278246 node_paths=PackedStringArray("ball") instance=ExtResource("11_2hun6")]
+collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../..")
 
-[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("ball")]
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=1005858534 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_bo0qj")
 ball = NodePath("../../../..")
+crit_chance = 0.0
 
-[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" node_paths=PackedStringArray("rotater")]
-position = Vector2(-1, 0)
-script = ExtResource("14_pc2l7")
-rotater = NodePath("../../..")
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=1243466876]
+position = Vector2(102, 0)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual"]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual" unique_id=327320265]
 position = Vector2(-2.7200146, -1.3125)
 scale = Vector2(0.42351356, 0.12717392)
 texture = ExtResource("9_bo0qj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox"]
-position = Vector2(35.95999, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=8861562]
+position = Vector2(138.95999, 0)
+rotation = 1.5707964
+shape = SubResource("SegmentShape2D_vv4oh")
+
+[node name="WeaponVisual2" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=1375127761]
+position = Vector2(-95, 0)
+
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual2" unique_id=575924371]
+position = Vector2(-2.7200146, -1.3125)
+rotation = 3.1415927
+scale = Vector2(0.42351356, 0.12717392)
+texture = ExtResource("9_bo0qj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=120079735]
+position = Vector2(-58.04001, 0)
 rotation = 1.5707964
 shape = SubResource("SegmentShape2D_vv4oh")
 

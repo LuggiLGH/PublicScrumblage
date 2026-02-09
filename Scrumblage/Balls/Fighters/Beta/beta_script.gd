@@ -57,7 +57,7 @@ func ability():
 		stat_controller.set_base_stat("HitboxDamager.crit_chance",0.25)
 		stat_controller.set_base_stat("Ball.self_knockback",0.0)
 		stat_controller.set_base_stat("HitboxDamager.knockback",10.0)
-		stat_controller.set_base_stat("HitboxDamager.self_knockback",10.0)
+		stat_controller.set_base_stat("HitboxDamager.self_knockback",0.0)
 		
 		stat_controller.set_base_stat("Mood.trigger_chance",0.0)
 		stat_controller.set_base_stat("ClashBouncer.disable",true)

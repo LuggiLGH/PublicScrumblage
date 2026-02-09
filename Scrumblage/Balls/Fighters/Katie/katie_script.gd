@@ -1,7 +1,7 @@
 extends Node
 @onready var ball = $".."
 @onready var meter_manager = $"../MeterManager"
-@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponHitbox"
+@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var rotater = $"../Rotater"
 
 var turret_types:Dictionary = {"Shooter":preload("res://Balls/Fighters/Katie/k_turret.tscn"),
@@ -25,7 +25,7 @@ func clear_turrets():
 func hit_turret(target:BallBodyBase):
 	if target.group=="Turret" and target.team==ball.team:
 		if target.stat_controller.get_stat("HealthManager.health")< target.stat_controller.get_stat("HealthManager.max_health"):
-			target.stat_controller.set_base_stat("HealthManager.health",target.stat_controller.get_stat("HealthManager.health")+15)
+			target.stat_controller.set_base_stat("HealthManager.health",target.stat_controller.get_stat("HealthManager.health")+10)
 			rotater.flipper()
 			var dir = (target.global_position.direction_to(ball.global_position)).normalized()
 

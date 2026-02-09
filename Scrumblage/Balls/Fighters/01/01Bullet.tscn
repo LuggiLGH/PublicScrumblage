@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://d3winivmbvfhm"]
+[gd_scene format=3 uid="uid://d3winivmbvfhm"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_v62of"]
 [ext_resource type="Script" uid="uid://bce3kf2vdryh0" path="res://Balls/Fighters/01/Bullet01.gd" id="2_ok6m1"]
@@ -17,10 +17,10 @@ radius = 33.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
 radius = 31.016125
 
-[node name="01Bullet" type="RigidBody2D"]
+[node name="01Bullet" type="RigidBody2D" unique_id=1936899489]
 z_index = -1
-collision_layer = 0
-collision_mask = 0
+collision_layer = 2
+collision_mask = 4
 physics_material_override = SubResource("PhysicsMaterial_d2ti1")
 gravity_scale = 0.0
 can_sleep = false
@@ -31,42 +31,42 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_v62of")
 group = "Projectile"
-velocity = 900.0
+velocity = 1400.0
 bounce_speed_boost = 0.0
 normalizer_rate = 30.0
 
-[node name="BulletScript" type="Node" parent="."]
+[node name="BulletScript" type="Node" parent="." unique_id=12117130]
 script = ExtResource("2_ok6m1")
 
-[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_b48wt")
 ball = NodePath("..")
 
-[node name="BulletHitbox" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("4_hovgp")]
+[node name="BulletHitbox" parent="." unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("4_hovgp")]
 collision_layer = 2
-collision_mask = 96
+collision_mask = 64
 ball = NodePath("..")
 type = "PROJECTILE"
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletHitbox"]
+[node name="Sprite2D" type="Sprite2D" parent="BulletHitbox" unique_id=209735902]
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_ok6m1")
 
-[node name="FireballHitProjectile" type="Node" parent="BulletHitbox" node_paths=PackedStringArray("ball")]
+[node name="FireballHitProjectile" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_6wejk")
 ball = NodePath("../..")
 self_knockback = 0.0
 crit_chance = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
 shape = SubResource("CircleShape2D_d0mkl")
 debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
 
-[node name="ClashBouncer" type="Node" parent="BulletHitbox" node_paths=PackedStringArray("ball")]
+[node name="ClashBouncer" type="Node" parent="BulletHitbox" unique_id=968759462 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_d0mkl")
 ball = NodePath("../..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
 shape = SubResource("CircleShape2D_75wk7")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

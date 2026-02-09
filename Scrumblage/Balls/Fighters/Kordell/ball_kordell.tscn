@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://ywyejmpvdqiu"]
+[gd_scene format=3 uid="uid://ywyejmpvdqiu"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_sdwlo"]
 [ext_resource type="Script" uid="uid://d2ks8jl2xu38w" path="res://Balls/Fighters/Kordell/kordell_script.gd" id="2_8wffo"]
@@ -20,7 +20,7 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
-[node name="KordellBall" type="RigidBody2D"]
+[node name="KordellBall" type="RigidBody2D" unique_id=319659747]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
@@ -36,56 +36,55 @@ script = ExtResource("1_sdwlo")
 velocity = 400.0
 normalizer_rate = 30.0
 
-[node name="KordellScript" type="Node" parent="."]
+[node name="KordellScript" type="Node" parent="." unique_id=138770294]
 script = ExtResource("2_8wffo")
 
-[node name="ContactDamager" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_smxn7")
 ball = NodePath("..")
-contact_damage = 2
+contact_damage = 4
 knockback = 35.0
 self_knockback = 25.0
 crit_chance = 0.05
 
-[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="HitProcessor" type="Node" parent="." unique_id=521663310 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_npafu")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="."]
+[node name="Visuals" type="Node2D" parent="." unique_id=1266076515]
 script = ExtResource("5_k5xqe")
 
-[node name="AnimationPlayer" parent="Visuals" node_paths=PackedStringArray("ball") instance=ExtResource("6_ap3q7")]
+[node name="AnimationPlayer" parent="Visuals" unique_id=1712893494 node_paths=PackedStringArray("ball") instance=ExtResource("6_ap3q7")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals"]
-visible = false
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=378491331]
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("7_g78o3")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals"]
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=1907316697]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("8_mbdeo")
 
-[node name="HealthLabel2" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("9_4hhmk")]
+[node name="HealthLabel2" parent="." unique_id=16450204 node_paths=PackedStringArray("health_component") instance=ExtResource("9_4hhmk")]
 offset_right = 61.0
 offset_bottom = 85.0
 health_component = NodePath("../HealthManager")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=154154748]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]
+[node name="HealthManager" type="Node2D" parent="." unique_id=287564671 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_2rdh1")
 hitprocessor = NodePath("../HitProcessor")
 
-[node name="MeterManager" type="Node" parent="."]
+[node name="MeterManager" type="Node" parent="." unique_id=1489338769]
 script = ExtResource("11_dfwhn")
 
-[node name="StatsUI" type="Node" parent="."]
+[node name="StatsUI" type="Node" parent="." unique_id=725571851]
 
-[node name="BallStatDisplay" parent="StatsUI" node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("12_acdci")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=410816553 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("12_acdci")]
 offset_left = -123.0
 offset_top = 126.0
 offset_right = -83.0
