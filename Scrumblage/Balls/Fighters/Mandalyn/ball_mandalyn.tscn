@@ -266,6 +266,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_xisyj")
+group = ""
 
 [node name="Visuals" type="Node2D" parent="FistBall/FistBall" unique_id=197788608]
 script = ExtResource("6_b13ln")

@@ -5,21 +5,26 @@ var baller=null
 
 func set_target(ball,value):
 	super(ball,value)
-	heal(ball,value)
+	counter=value
+	heal(ball)
+	if gpu_particles_2d.emitting!=true:
+		gpu_particles_2d.emitting=true
+
+func update(value):
+	counter +=value
 	
-func heal(ball,strength:int):
+func heal(ball):
 	baller=ball
-	if strength<=0:
+	if counter<=0:
 		queue_free()
 	
 	await STimer.delay(0.5)
 	if !is_instance_valid(ball):
 		return
 	var sc :StatController=ball.stat_controller
-	if gpu_particles_2d.emitting!=true:
-		gpu_particles_2d.emitting=true
 	sc.set_base_stat("HealthManager.health",sc.get_stat("HealthManager.health")+1)
-	heal(ball,strength-1)
+	counter-=1
+	heal(ball)
 	
 func _process(delta):
 	if baller!=null:

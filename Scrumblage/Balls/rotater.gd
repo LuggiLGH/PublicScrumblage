@@ -4,6 +4,8 @@ class_name Rotater
 var stat_controller:StatController
 @export var hitbox:Hitbox
 @export var clash_bouncer:ClashBouncer
+
+@export var locked:bool=false
 @export var rotation_rate:float = 3.5
 var angular_velocity:float
 var prefreeze_a_velocity:float
@@ -37,6 +39,7 @@ func _enter_tree():
 	#ball.starter.connect(start)
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("Rotater.locked",locked)
 	stat_controller.set_base_stat("Rotater.rotation_rate",rotation_rate)
 	stat_controller.set_base_stat("Rotater.normalizer_rate",normalizer_rate)
 	stat_controller.set_base_stat("Rotater.bounce_spin_boost",bounce_spin_boost)
@@ -54,6 +57,9 @@ func update_stats(stat_name,new_val):
 				angular_velocity=new_val
 		"Rotater.rotation_rate":
 			rotation_rate=new_val
+		
+		"Rotater.locked":
+			locked=new_val
 		"Rotater.normalizer_rate":
 			normalizer_rate=new_val
 		"Rotater.bounce_spin_boost":
@@ -89,7 +95,8 @@ func _ready():
 func _physics_process(delta):
 	if ball.freezed:
 		return
-	
+	if locked:
+		return
 	if aiming:
 		var dir = Global.dir_closest_ball(ball)
 		if dir == Vector2.ZERO:
@@ -124,5 +131,7 @@ func get_a_velocity():
 		return angular_velocity
 
 func set_a_velocity(val):
+	if locked:
+		return
 	stat_controller.set_base_stat("Rotater.angular_velocity",val)
 	

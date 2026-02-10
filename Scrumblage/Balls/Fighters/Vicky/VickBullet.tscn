@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dul50h8mejjay"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_bui5x"]
+[ext_resource type="Script" uid="uid://dg7fld7jnj7wm" path="res://Balls/Fighters/Vicky/v_bullet_script.gd" id="2_3rq38"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_a4gtr"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="4_jt4xn"]
 [ext_resource type="Texture2D" uid="uid://c25nsl7ahina6" path="res://Assets/326-3268104_clip-art-black-and-white-download-cannon-ball-clipart-circle.png" id="5_oyseo"]
@@ -30,11 +31,12 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_bui5x")
 group = "Projectile"
-velocity = 1600.0
+velocity = 800.0
 bounce_speed_boost = 0.0
 normalizer_rate = 50.0
 
 [node name="VBulletScript" type="Node" parent="." unique_id=12117130]
+script = ExtResource("2_3rq38")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_a4gtr")

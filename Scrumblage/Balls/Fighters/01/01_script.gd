@@ -39,7 +39,7 @@ func gun_hit(data):
 		if id == "LAZER":
 			if !lazer_hit:
 				lazer_hit=true
-				meter_manager.lose_meter(10)
+				meter_manager.lose_meter(8)
 		
 
 func lazer():
@@ -52,13 +52,15 @@ func lazer():
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
 	rot_lock = dir.angle()
 	
-	sc.add_modifier("Rotater.angular_velocity",1,0.01,"LAZERLOCK")
+	sc.add_modifier("Rotater.locked",1,true,"LAZERLOCK")
 	sc.set_base_stat("Rotater.rotation_rate",0.1)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Ball.velocity",25)
 	sc.set_base_stat("Mood.disabled",true)
 	counter=0.0
 	lazer_scale = 0.0
+	
+	Global.rotate_to(rotater,rot_lock,0.8)
 	await STimer.delay(2.2)
 	
 	if !Global.can_act(ball):
@@ -80,7 +82,7 @@ func lazer():
 
 	tween.tween_property(self, "lazer_scale", 1.0, 0.05)
 	await tween.finished
-	ball.set_velocity((ball.get_velocity()-Vector2.RIGHT.rotated(rotater.rotation)*850))
+	ball.set_velocity((ball.get_velocity()-Vector2.RIGHT.rotated(rotater.rotation)*2000))
 		
 	
 
@@ -128,7 +130,7 @@ func _physics_process(delta):
 			lazer_area._on_body_entered(i)
 		if lazering:
 			
-			meter_manager.lose_meter(0.65)
+			meter_manager.lose_meter(0.7)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
@@ -141,12 +143,9 @@ func _physics_process(delta):
 	if counter>4.25 and active==false:
 		shoot()
 	
-	if rot_lock!=null:
-		rotater.rotation = lerp_angle(rotater.rotation,rot_lock , 0.2)
-		
 	if lazering:
 		var dir = -Vector2.RIGHT.rotated(rotater.rotation)
-		ball.add_velocity(dir*20)
+		ball.add_velocity(dir*25)
 
 	lazer_hit=false
 
@@ -167,11 +166,14 @@ func shoot():
 	if sign(sc.get_stat("Rotater.angular_velocity"))!=sign(diff):
 		rotater.flipper()
 		
+	
+	sc.set_base_stat("Rotater.locked",true)
 	sc.set_base_stat("Rotater.rotation_rate",0.01)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 		
 	counter=0.0
+	Global.rotate_to(rotater,rot_lock,0.1)
 	await STimer.delay(0.1)
 	
 	if !Global.can_act(ball):
@@ -181,13 +183,15 @@ func shoot():
 	var shoot_amounts=shot_count
 	for i in range(shoot_amounts):
 		shoot_bullet()
-		await STimer.delay(0.165)
+		await STimer.delay(0.2)
 		if !Global.can_act(ball):
 			shoot_end()
 			return
 	shoot_end()
 		
 func shoot_end():
+	
+	sc.set_base_stat("Rotater.locked",false)
 	rot_lock=null
 	sc.set_base_stat("Rotater.rotation_rate",2)
 	sc.set_base_stat("Rotater.bounce_spin_boost",4.0)

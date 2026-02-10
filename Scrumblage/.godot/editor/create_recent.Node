@@ -1,14 +1,14 @@
+Sprite2D
+Node2D
 ShapeCast2D
 RayCast2D
 Line2D
 Node
 ColorRect
-Node2D
 Label
 RichTextLabel
 TextureRect
 Control
-Sprite2D
 Marker2D
 AudioStreamPlayer2D
 AnimationPlayer

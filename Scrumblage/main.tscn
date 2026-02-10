@@ -9,8 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="10_4c57u"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="10_efxa6"]
+[ext_resource type="PackedScene" uid="uid://8vxssifl7dlr" path="res://Balls/Fighters/Scarlett/ball_scarlett.tscn" id="10_efxa6"]
+[ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="11_efxa6"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -156,11 +156,11 @@ texture = ExtResource("5_272bh")
 position = Vector2(-116, 84.07637)
 stream = ExtResource("5_7mycd")
 
-[node name="HiroBall" parent="." unique_id=1629520744 instance=ExtResource("10_efxa6")]
-position = Vector2(337, 477)
+[node name="ScarlettBall" parent="." unique_id=1629520744 instance=ExtResource("10_efxa6")]
+position = Vector2(409, 495)
 
-[node name="JaneBall" parent="." unique_id=417938260 instance=ExtResource("10_4c57u")]
-position = Vector2(954, 480)
+[node name="01Ball" parent="." unique_id=1588355393 instance=ExtResource("11_efxa6")]
+position = Vector2(969, 492)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

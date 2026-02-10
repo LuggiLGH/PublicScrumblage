@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bqg1gwhhmy62p"]
+[gd_scene format=3 uid="uid://bqg1gwhhmy62p"]
 
 [ext_resource type="Script" uid="uid://daamkaq7wocud" path="res://Balls/Effects/electrocuted.gd" id="1_vtgyl"]
 [ext_resource type="Texture2D" uid="uid://cu5a5f11pdy4i" path="res://Balls/Effects/Lightning.png" id="2_axulh"]
@@ -38,11 +38,11 @@ scale_min = 0.099999994
 scale_max = 0.29999998
 scale_curve = SubResource("CurveTexture_nhl54")
 
-[node name="Electrocuted" type="Node" node_paths=PackedStringArray("gpu_particles_2d")]
+[node name="Electrocuted" type="Node" unique_id=1455675050 node_paths=PackedStringArray("gpu_particles_2d")]
 script = ExtResource("1_vtgyl")
 gpu_particles_2d = NodePath("GPUParticles2D")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1993217312]
 emitting = false
 amount = 3
 texture = ExtResource("2_axulh")

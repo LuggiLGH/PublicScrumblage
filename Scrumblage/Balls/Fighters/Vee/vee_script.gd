@@ -77,7 +77,7 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	if health_manager.health>0:
 		if attacker==ball:
-			StatusEffectManager.create_effect(victim,"BURNING",fb_dmg)
+			StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
 			#if countering and attacker.group=="Main":
 				#if danger_zone.get_overlapping_bodies().has(victim):
 					#grapple(victim)
@@ -170,7 +170,7 @@ func grapple_damage(victim):
 				"TYPE":"EXPLOSION"}
 				
 	
-	StatusEffectManager.create_effect(victim,"BURNING",fb_dmg)
+	StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
 	EventManager.hit.emit(data_dict)
 
 func clear_grapple():

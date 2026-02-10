@@ -15,4 +15,4 @@ func heal():
 	var bodies = healing_zone.get_overlapping_bodies()
 	for i in bodies:
 		if i.team == ball.team and i.group=="Main":
-			StatusEffectManager.create_effect(i,"HEALING",1)
+			StatusEffectManager.set_effect(i,"HEALING",1)

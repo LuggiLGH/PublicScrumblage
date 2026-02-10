@@ -38,7 +38,7 @@ func hit_check(data):
 					charge_hit_list.append(victim)
 			else:
 				str=6
-		StatusEffectManager.create_effect(victim,"ELECTRO",str)
+		StatusEffectManager.set_effect(victim,"ELECTRO",str)
 		
 		if !active:
 			
@@ -92,7 +92,7 @@ func charge_end():
 	weapon_2.visible=false
 	sc.set_base_stat("Ball.velocity",500)
 	sc.set_base_stat("Rotater.rotation_rate",1)
-	sc.set_base_stat("Rotater.normalizer_rate",8.5)
+	sc.set_base_stat("Rotater.normalizer_rate",7)
 	sc.set_base_stat("Rotater.bounce_spin_boost",2.7)
 	sc.set_base_stat("Rotater.flipper_min",10)
 	sc.set_base_stat("Rotater.cleave",false)

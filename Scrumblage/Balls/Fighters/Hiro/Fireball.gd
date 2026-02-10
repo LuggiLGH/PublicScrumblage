@@ -15,7 +15,7 @@ func hit_check(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==fireball:
-		StatusEffectManager.create_effect(victim,"BURNING",fb_dmg)
+		StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
 		delete()
 		if victim.group!="Main":
 			return

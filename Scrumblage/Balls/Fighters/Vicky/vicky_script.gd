@@ -25,15 +25,12 @@ func _physics_process(delta):
 		counter=0.0
 		shoot()
 	
-	if rot_lock!=null:
-		rotater.rotation = lerp_angle(rotater.rotation,rot_lock , 0.12)
-
 		
 		
 func reload():
 	reload_anim.visible=true
 	reloading=true
-	await STimer.delay(4.2)
+	await STimer.delay(4.6)
 	reload_anim.visible=false
 	reloading=false
 	update_ammo(4)
@@ -68,6 +65,7 @@ func shoot():
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 
+	Global.rotate_to(rotater,rot_lock,0.2)
 	await STimer.delay(0.2)
 	
 	if !Global.can_act(ball):
@@ -76,10 +74,10 @@ func shoot():
 		
 	update_ammo(ammo-1)
 	shoot_bullet(0.0)
-	shoot_bullet(0.03+randf()*0.01)
-	shoot_bullet(-0.03-randf()*0.01)
-	shoot_bullet(0.175+randf()*0.02)
-	shoot_bullet(-0.175-randf()*0.02)
+	shoot_bullet(0.07+randf()*0.01)
+	shoot_bullet(-0.07-randf()*0.01)
+	shoot_bullet(0.18+randf()*0.02)
+	shoot_bullet(-0.18-randf()*0.02)
 	await STimer.delay(0.05)
 	shoot_end()
 		
@@ -93,7 +91,7 @@ func shoot_bullet(rot_offset):
 	ball.get_parent().add_child(newb)
 	newb.hitstop_effect(ball.freezed)
 	newb.team=ball.team
-	newb.set_velocity(dir*(2000-500*randf()))
+	newb.set_velocity(dir*(1800-500*randf()))
 	newb.global_position=shootpoint.global_position
 	
 	#var script=newb.get_node("BulletScript")

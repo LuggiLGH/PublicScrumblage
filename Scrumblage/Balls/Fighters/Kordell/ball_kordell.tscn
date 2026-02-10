@@ -22,7 +22,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1v6kp"]
-radius = 40.0
+radius = 50.0
 
 [node name="KordellBall" type="RigidBody2D" unique_id=319659747]
 collision_layer = 112

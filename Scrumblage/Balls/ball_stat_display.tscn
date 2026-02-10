@@ -10,11 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="7_t2r4s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
-font_size = 36
+font_size = 38
 font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_t2r4s"]
-font_size = 32
+line_spacing = 2.0
+font_size = 34
 font_color = Color(0.90639853, 0.9514076, 0.9512939, 1)
 
 [node name="BallStatDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("healthbar", "meterbar", "health_label")]
@@ -37,9 +38,9 @@ offset_bottom = 101.0
 
 [node name="Healthbar" type="TextureProgressBar" parent="BattleBar" unique_id=1875357996]
 layout_mode = 0
-offset_left = 76.0
+offset_left = 81.0
 offset_top = 11.0
-offset_right = 531.0
+offset_right = 536.0
 offset_bottom = 97.0
 value = 100.0
 texture_under = ExtResource("3_4hbh5")
@@ -61,9 +62,9 @@ vertical_alignment = 1
 [node name="Meterbar" type="TextureProgressBar" parent="BattleBar" unique_id=368834551]
 z_index = -1
 layout_mode = 0
-offset_left = 174.0
+offset_left = 179.0
 offset_top = 53.0
-offset_right = 528.0
+offset_right = 533.0
 offset_bottom = 89.0
 texture_under = ExtResource("2_8j3cl")
 texture_progress = ExtResource("2_8j3cl")
@@ -72,10 +73,10 @@ tint_progress = Color(0.08548313, 0.81983453, 0.80986327, 1)
 
 [node name="Icon" type="TextureRect" parent="BattleBar" unique_id=1728433949]
 layout_mode = 0
-offset_left = -10.0
-offset_top = -3.0
-offset_right = 100.0
-offset_bottom = 107.0
+offset_left = -22.0
+offset_top = -14.0
+offset_right = 108.0
+offset_bottom = 116.0
 pivot_offset = Vector2(55, 55)
 texture = ExtResource("4_jklxh")
 expand_mode = 1
@@ -91,10 +92,10 @@ texture = ExtResource("6_t2r4s")
 
 [node name="MoodRect" type="TextureRect" parent="BattleBar" unique_id=871189492]
 layout_mode = 0
-offset_left = 513.0
-offset_top = 59.0
-offset_right = 578.0
-offset_bottom = 124.0
+offset_left = 519.0
+offset_top = 46.0
+offset_right = 594.0
+offset_bottom = 121.0
 texture = ExtResource("5_8j3cl")
 expand_mode = 1
 
@@ -108,17 +109,19 @@ texture = ExtResource("7_t2r4s")
 
 [node name="Name" type="Label" parent="." unique_id=1921250255]
 layout_mode = 0
-offset_left = 13.0
-offset_right = 418.0
-offset_bottom = 58.0
+offset_left = 11.0
+offset_top = -6.0
+offset_right = 640.0
+offset_bottom = 52.0
 text = "Lorem Ipsum Name"
 label_settings = SubResource("LabelSettings_fvh37")
+vertical_alignment = 2
 
 [node name="Description" type="Label" parent="." unique_id=794553254]
 layout_mode = 0
-offset_left = 12.0
+offset_left = 13.0
 offset_top = 183.0
-offset_right = 606.0
+offset_right = 607.0
 offset_bottom = 406.0
 text = "Power descriptions and stuff yadd  
 asdnaljdjsajdajldlnalnsnl

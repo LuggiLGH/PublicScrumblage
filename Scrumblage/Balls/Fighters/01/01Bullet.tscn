@@ -31,7 +31,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_v62of")
 group = "Projectile"
-velocity = 1400.0
+velocity = 1700.0
 bounce_speed_boost = 0.0
 normalizer_rate = 30.0
 
@@ -55,7 +55,6 @@ texture = ExtResource("5_ok6m1")
 [node name="FireballHitProjectile" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_6wejk")
 ball = NodePath("../..")
-damage = 4
 self_knockback = 0.0
 crit_chance = 0.0
 

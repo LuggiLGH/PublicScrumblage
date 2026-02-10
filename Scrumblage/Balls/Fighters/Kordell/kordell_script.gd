@@ -38,14 +38,14 @@ func impact(data):
 			update_scale()
 			print(id)
 			if id == "BLITZ":
-				meter_manager.meter=92.5
+				meter_manager.meter=90
 		
 
 func update_scale():
 	#stat_controller.set_base_stat("ContactDamager.contact_damage",3+21*pow(scale_val(),2.3))
 	#stat_controller.set_base_stat("ContactDamager.crit_chance",0.175*pow(scale_val(),2.0))
 	#print(stat_controller.base_stats)
-	stat_controller.set_base_stat("Ball.velocity",1000.0+2000.0*scale_val())
+	stat_controller.set_base_stat("Ball.velocity",1000.0+2250.0*pow(scale_val(),1.5))
 
 func scale_val():
 	return pow(min(1.0,float(meter_manager.meter)/float(meter_manager.max_meter) ),1.5)
@@ -64,7 +64,7 @@ func _physics_process(delta):
 		return
 	
 	
-	meter_manager.gain_meter(7.5*delta)
+	meter_manager.gain_meter(9.5*delta)
 	update_scale()
 	
 	time+=1
@@ -136,7 +136,7 @@ func bloop_line():
 
 	var tween = create_tween()
 
-	tween.tween_property(line, "width", 40.0, 0.08)\
+	tween.tween_property(line, "width", 52.0, 0.08)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_OUT)
 

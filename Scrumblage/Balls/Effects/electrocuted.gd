@@ -3,6 +3,7 @@ var delay=1.0
 var baller=null
 var pot_bol=null
 var pot_str
+var ongoing_stuns=0
 @export var gpu_particles_2d:GPUParticles2D 
 
 func _init():
@@ -12,6 +13,9 @@ func _init():
 func set_target(ball,value):
 	super(ball,value)
 	electrocute(ball,value)
+
+func update(value):
+	electrocute(pot_bol,value)
 	
 func stuncheck(data):
 	if data.get("ATTACKER")==self:
@@ -28,19 +32,21 @@ func stuncheck(data):
 		baller.stat_controller.add_modifier("Rotater.angular_velocity",1,0.01,"STUNSTOP")
 
 func electrocute(ball:BallBodyBase,strength:int):
+	ongoing_stuns+=1
+	pot_bol=ball
 	await STimer.delay(1.65)
 	if !is_instance_valid(ball):
 		return
-	pot_bol=ball
 	pot_str=strength
 	EventManager.hit.emit({"ATTACKER":self,"VICTIM":ball,"HITSTOP_OVERRIDE":0.01,"TYPE":"STATUS_EFFECT","DAMAGE":strength,"SFX":"res://Sounds/civilian-stun-gun-taser-zap_F_major.wav"})
-
 	
 	await STimer.delay(0.2+0.05*strength)
 	if !is_instance_valid(ball):
 		return
 	ball.stat_controller.remove_modifier("STUNSTOP")
-	queue_free()
+	ongoing_stuns-=1
+	if ongoing_stuns<=0:
+		queue_free()
 	
 func _process(delta):
 	if baller!=null:
