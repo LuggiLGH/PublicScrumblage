@@ -44,7 +44,7 @@ func hit_meter(data):
 			return
 		if victim.group!="Main":
 			return
-		meter_manager.gain_meter(12.5)
+		#meter_manager.gain_meter(12.5)
 	return
 
 func remove_turret(turret):
@@ -84,7 +84,7 @@ func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
 		return
 	wave_pattern+=delta*25
-	meter_manager.gain_meter(6.5*delta) 
+	meter_manager.gain_meter(6.65*delta) 
 	toggle_timer+=delta
 	
 	var wait=5.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://5mqxgsx8xa27"]
+[gd_scene format=3 uid="uid://5mqxgsx8xa27"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gr73w"]
 [ext_resource type="Script" uid="uid://dm1xbr6n45ovq" path="res://Balls/Fighters/Hyla/hyla_script.gd" id="2_785y2"]
@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_canaa"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_vkgdt"]
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="13_1eiln"]
+[ext_resource type="Texture2D" uid="uid://cx6fnwt3flkyx" path="res://Assets/image (1).png" id="13_hvkxw"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="13_uwum2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -21,10 +23,7 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_785y2"]
-font_size = 30
-
-[node name="HylaBall" type="RigidBody2D"]
+[node name="HylaBall" type="RigidBody2D" unique_id=1317985932]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
@@ -41,57 +40,57 @@ velocity = 400.0
 bounce_speed_boost = 400.0
 normalizer_rate = 30.0
 
-[node name="HylaScript" type="Node" parent="."]
+[node name="HylaScript" type="Node" parent="." unique_id=2043515332]
 script = ExtResource("2_785y2")
 
-[node name="ContactDamager" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="ContactDamager" type="Node" parent="." unique_id=478034966 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_ywp4f")
 ball = NodePath("..")
-contact_damage = 2
+contact_damage = 3
 knockback = 35.0
 self_knockback = 25.0
 crit_chance = 0.065
 crit_multiplier = 1.5
 
-[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="HitProcessor" type="Node" parent="." unique_id=1469251012 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_chdcs")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="."]
+[node name="Visuals" type="Node2D" parent="." unique_id=58495848]
 script = ExtResource("5_uvkot")
 
-[node name="AnimationPlayer" parent="Visuals" node_paths=PackedStringArray("ball") instance=ExtResource("6_wxgfj")]
+[node name="AnimationPlayer" parent="Visuals" unique_id=1887473942 node_paths=PackedStringArray("ball") instance=ExtResource("6_wxgfj")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals"]
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=1221288099]
 texture = ExtResource("7_785y2")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals"]
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=384881846]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("8_k6xwh")
 
-[node name="HealthLabel2" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("9_f1dfx")]
+[node name="HealthLabel2" parent="." unique_id=1924421757 node_paths=PackedStringArray("health_component") instance=ExtResource("9_f1dfx")]
 offset_left = -44.0
 offset_top = 50.0
 offset_right = 42.0
 offset_bottom = 119.0
 health_component = NodePath("../HealthManager")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2106193541]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]
+[node name="HealthManager" type="Node2D" parent="." unique_id=393489742 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_lo4dr")
 hitprocessor = NodePath("../HitProcessor")
 
-[node name="MeterManager" type="Node" parent="."]
+[node name="MeterManager" type="Node" parent="." unique_id=1062856562]
 script = ExtResource("11_canaa")
 
-[node name="StatsUI" type="Node" parent="."]
+[node name="StatsUI" type="Node" parent="." unique_id=311618007]
 
-[node name="BallStatDisplay" parent="StatsUI" node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("12_vkgdt")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=1114430992 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("12_vkgdt")]
 offset_left = -123.0
 offset_top = 126.0
 offset_right = -83.0
@@ -99,19 +98,31 @@ offset_bottom = 166.0
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1114430992, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("7_785y2")
 
-[node name="BLABEL" type="Label" parent="StatsUI/BallStatDisplay"]
-layout_mode = 0
-offset_left = -2.0
-offset_top = 100.0
-offset_right = 197.0
-offset_bottom = 142.0
-text = "BOUNCINESS:"
-label_settings = SubResource("LabelSettings_785y2")
+[node name="MoodRect" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1114430992, 846234039) index="4" unique_id=871189492]
+texture = ExtResource("13_hvkxw")
 
-[node name="Silly" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("13_1eiln")]
+[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+text = "HYLA THE FROG GIRL"
+
+[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
+text = "Subject gains and loses speed from bouncing and taking damage. 
+Has the ability to spawn frogs that drop powerups.
+DANGEROUS AT HIGH VELOCITIES."
+
+[node name="BLABEL" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1863047145]
+layout_mode = 0
+offset_left = -70.0
+offset_top = 49.0
+offset_right = 129.0
+offset_bottom = 118.0
+text = "100%"
+label_settings = ExtResource("13_uwum2")
+horizontal_alignment = 1
+
+[node name="Silly" parent="." unique_id=1240543813 node_paths=PackedStringArray("ball") instance=ExtResource("13_1eiln")]
 ball = NodePath("..")
 trigger_chance = 0.125
 

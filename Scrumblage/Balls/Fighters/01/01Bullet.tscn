@@ -55,6 +55,7 @@ texture = ExtResource("5_ok6m1")
 [node name="FireballHitProjectile" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_6wejk")
 ball = NodePath("../..")
+damage = 4
 self_knockback = 0.0
 crit_chance = 0.0
 

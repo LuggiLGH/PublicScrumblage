@@ -20,7 +20,7 @@ func emote():
 	emote_node.scale = Vector2(0.6, 0.6)
 	emote_node.modulate.a = 0.0
 
-	emote_tween = get_tree().create_tween()
+	emote_tween = create_tween()
 	emote_tween.set_trans(Tween.TRANS_BACK)
 	emote_tween.set_ease(Tween.EASE_OUT)
 

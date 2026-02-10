@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="10_2rdh1"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_dfwhn"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_acdci"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_3akcr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -19,6 +20,9 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1v6kp"]
+radius = 40.0
 
 [node name="KordellBall" type="RigidBody2D" unique_id=319659747]
 collision_layer = 112
@@ -33,19 +37,10 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_sdwlo")
-velocity = 400.0
-normalizer_rate = 30.0
+velocity = 900.0
 
 [node name="KordellScript" type="Node" parent="." unique_id=138770294]
 script = ExtResource("2_8wffo")
-
-[node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
-script = ExtResource("3_smxn7")
-ball = NodePath("..")
-contact_damage = 4
-knockback = 35.0
-self_knockback = 25.0
-crit_chance = 0.05
 
 [node name="HitProcessor" type="Node" parent="." unique_id=521663310 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_npafu")
@@ -92,8 +87,30 @@ offset_bottom = 166.0
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
-texture = ExtResource("7_g78o3")
+[node name="ContactDamager" type="Node" parent="StatsUI" unique_id=641726657 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_smxn7")
+ball = NodePath("../..")
+contact_damage = 4
+knockback = 35.0
+self_knockback = 25.0
+
+[node name="Ability" type="Node" parent="." unique_id=443599600]
+
+[node name="RayCast2D" type="RayCast2D" parent="Ability" unique_id=2097695064]
+exclude_parent = false
+target_position = Vector2(50, 50)
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="Ability" unique_id=366971310]
+shape = SubResource("CircleShape2D_1v6kp")
+collision_mask = 32
+
+[node name="Line2D" type="Line2D" parent="Ability" unique_id=1066124658]
+position = Vector2(192, -26)
+points = PackedVector2Array(0, 100, 0, 0)
+default_color = Color(0, 0.54666674, 0.8, 1)
+
+[node name="Aggressive" parent="." unique_id=1980691133 node_paths=PackedStringArray("ball") instance=ExtResource("13_3akcr")]
+ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

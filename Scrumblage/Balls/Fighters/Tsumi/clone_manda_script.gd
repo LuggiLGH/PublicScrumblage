@@ -3,7 +3,7 @@ extends Node
 @onready var meter_manager:MeterManager = $"../MeterManager"
 @onready var health_manager = $"../HealthManager"
 @export var fist_ball:BallBodyBase
-@onready var rotater = $Rotater
+@onready var rotater = $"..$Rotater"
 
 var stat_controller:StatController
 

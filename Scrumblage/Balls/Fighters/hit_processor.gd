@@ -85,7 +85,8 @@ func hit_reg(data):
 							PopUpManager.damage_number(dmg, ball.global_position)
 					else:
 						PopUpManager.damage_number(dmg, ball.global_position)
-		if attacker!=null and victim!=null and type!=null:
+	
+		if attacker!=null and victim!=null:
 			var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id}
 			
 			EventManager._successfully_damaged_.emit(success_data)

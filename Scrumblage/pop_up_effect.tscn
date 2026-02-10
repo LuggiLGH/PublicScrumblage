@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://dhryw5oxa6qrc"]
+[gd_scene format=3 uid="uid://dhryw5oxa6qrc"]
 
 [ext_resource type="Script" uid="uid://cuuokpqeq81wg" path="res://pop_up_effect.gd" id="1_8o1mx"]
 
@@ -6,10 +6,11 @@
 font_size = 44
 outline_color = Color(0, 0, 0, 1)
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=982151814]
+process_mode = 3
 script = ExtResource("1_8o1mx")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1158800306]
 z_index = 6
 offset_left = -40.0
 offset_top = -35.0

@@ -148,37 +148,37 @@ health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay" index="0" unique_id=1875357996]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="0" unique_id=1875357996]
 metadata/_edit_use_anchors_ = true
 
-[node name="Meterbar" parent="StatsUI/BallStatDisplay" index="1" unique_id=368834551]
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
 
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="2" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("5_pii7p")
 metadata/_edit_use_anchors_ = true
 
 [node name="Ammo" type="Node2D" parent="StatsUI/BallStatDisplay" unique_id=2137133700]
-position = Vector2(-7, 17)
+position = Vector2(4, 77)
 
 [node name="1" type="Sprite2D" parent="StatsUI/BallStatDisplay/Ammo" unique_id=1311722913]
 position = Vector2(0, -5)
-scale = Vector2(0.24, 0.18)
+scale = Vector2(0.3, 0.225)
 texture = ExtResource("18_pii7p")
 
 [node name="2" type="Sprite2D" parent="StatsUI/BallStatDisplay/Ammo" unique_id=1267470593]
-position = Vector2(17, -5)
-scale = Vector2(0.24, 0.18)
+position = Vector2(21, -5)
+scale = Vector2(0.3, 0.225)
 texture = ExtResource("18_pii7p")
 
 [node name="3" type="Sprite2D" parent="StatsUI/BallStatDisplay/Ammo" unique_id=796821472]
-position = Vector2(34, -5)
-scale = Vector2(0.24, 0.18)
+position = Vector2(42, -5)
+scale = Vector2(0.3, 0.225)
 texture = ExtResource("18_pii7p")
 
 [node name="4" type="Sprite2D" parent="StatsUI/BallStatDisplay/Ammo" unique_id=321947007]
-position = Vector2(51, -5)
-scale = Vector2(0.24, 0.18)
+position = Vector2(63, -5)
+scale = Vector2(0.3, 0.225)
 texture = ExtResource("18_pii7p")
 
 [node name="Reload" type="Sprite2D" parent="StatsUI/BallStatDisplay" unique_id=660444427]

@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://6rm1v14t7rd4" path="res://Balls/Fighters/Tsumi/tsumi_script.gd" id="2_n4k4t"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_30qay"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_k4gb6"]
-[ext_resource type="Texture2D" uid="uid://c3lmxethg7pep" path="res://Balls/Fighters/Tsumi/Tsumi.png" id="5_eb3uy"]
 [ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_fq21e"]
+[ext_resource type="Texture2D" uid="uid://7b12qxsbvuar" path="res://Balls/Fighters/Tsumi/TsumiBattleCircle.png" id="6_5ewtr"]
+[ext_resource type="Texture2D" uid="uid://vo1tnhs6ulho" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleHurt.png" id="7_aqo68"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="8_lul0e"]
 [ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Fighters/Paprika/HealthClone.gd" id="9_1t3yv"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="10_dxpuj"]
@@ -61,14 +62,14 @@ script = ExtResource("4_k4gb6")
 ball = NodePath("../..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=1521680007]
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("5_eb3uy")
+scale = Vector2(0.235, 0.235)
+texture = ExtResource("6_5ewtr")
 
 [node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2043787072]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("5_eb3uy")
+scale = Vector2(0.235, 0.235)
+texture = ExtResource("7_aqo68")
 
 [node name="HealthLabel" type="Label" parent="Visuals" unique_id=620961074 node_paths=PackedStringArray("health_component")]
 z_index = 3
@@ -160,9 +161,6 @@ script = ExtResource("18_qulqa")
 [node name="BallStatDisplay" parent="StatsUI" unique_id=824293210 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("19_d5bkh")]
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
-
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
-texture = ExtResource("5_eb3uy")
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1209992987 node_paths=PackedStringArray("ball")]
 script = ExtResource("18_eb3uy")

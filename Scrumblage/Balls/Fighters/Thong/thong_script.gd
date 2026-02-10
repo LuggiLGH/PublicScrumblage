@@ -21,25 +21,32 @@ func _ready():
 func clash_gain():
 	if active:
 		return
-	meter_manager.gain_meter(7.5)
+	#meter_manager.gain_meter(7.5)
+
+var charge_hit_list=[]
 
 func hit_check(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
-		var str=3
+		var str=2
 		if critcheck:
-			str=9
+			if active:
+				if !charge_hit_list.has(victim):
+					str=9
+					charge_hit_list.append(victim)
+			else:
+				str=6
 		StatusEffectManager.create_effect(victim,"ELECTRO",str)
 		
 		if !active:
 			
 			if victim.group!="Main":
 				return
-			meter_manager.gain_meter(20)
+			#meter_manager.gain_meter(10)
 		else:
-			await STimer.delay(0.35)
+			await STimer.delay(0.3)
 			if !active or !Global.can_act(ball):
 				return
 			meter_manager.lose_meter(100)
@@ -49,11 +56,14 @@ func hit_check(data):
 func charge():
 	if active==true or triggered==true:
 		return
+	charge_hit_list.clear()
 	triggered=true
 	sc.set_base_stat("Mood.trigger_chance",0)
 	await STimer.delay(0.8)
 	if !Global.can_act(ball):
 		return
+		
+	sc.set_base_stat("HitProcessor.immune",true)
 	active=true
 	weapon.visible=false
 	weapon_2.visible=true
@@ -75,15 +85,16 @@ func charge():
 	
 func charge_end():
 	$"../Rotater/WeaponHolder".position=Vector2(76,0)
+	sc.set_base_stat("HitProcessor.immune",false)
 	triggered=false
 	active=false
 	weapon.visible=true
 	weapon_2.visible=false
 	sc.set_base_stat("Ball.velocity",500)
-	sc.set_base_stat("Rotater.rotation_rate",1.2)
-	sc.set_base_stat("Rotater.normalizer_rate",5)
+	sc.set_base_stat("Rotater.rotation_rate",1)
+	sc.set_base_stat("Rotater.normalizer_rate",8.5)
 	sc.set_base_stat("Rotater.bounce_spin_boost",2.7)
-	sc.set_base_stat("Rotater.flipper_min",11.5)
+	sc.set_base_stat("Rotater.flipper_min",10)
 	sc.set_base_stat("Rotater.cleave",false)
 	sc.set_base_stat("ClashBouncer.disable",false)
 	sc.set_base_stat("HitboxDamager.self_knockback",100.0)
@@ -106,7 +117,7 @@ func _physics_process(delta):
 			
 	else:
 		
-		meter_manager.gain_meter(5*delta) 
+		meter_manager.gain_meter(5.25*delta) 
 
 	
 	

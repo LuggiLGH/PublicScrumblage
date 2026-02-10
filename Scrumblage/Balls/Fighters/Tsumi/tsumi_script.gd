@@ -7,10 +7,8 @@ var spawn_pool = {
 	("res://Balls/Fighters/Tsumi/s_boot.tscn"):{"SIZE":1,"CHANCE":10,"RES":preload("res://Balls/Fighters/Tsumi/s_boot.tscn")},
 	("res://Balls/Fighters/Tsumi/s_dworg.tscn"):{"SIZE":2,"CHANCE":15,"RES":preload("res://Balls/Fighters/Tsumi/s_dworg.tscn")},
 	("res://Balls/Fighters/Tsumi/ball_tablet.tscn"):{"SINGLE":true,"SIZE":3,"CHANCE":50,"RES":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn")},
-	
-	("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":25,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
-	
 }
+##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
 
 var summon_cd=8
 var timer=0.0

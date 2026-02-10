@@ -23,11 +23,11 @@ func stealth_activate():
 		jane_ball.set_collision_layer_value(6,false)
 		jane_ball.set_collision_layer_value(7,false)
 		jane_ball.set_modulate(Color("ffffff70"))
-		stat_controller.set_base_stat("Ball.velocity",570)
+		stat_controller.set_base_stat("Ball.velocity",600)
 		stat_controller.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
-		stat_controller.set_base_stat("Mood.trigger_chance",0.3)
+		stat_controller.set_base_stat("Mood.trigger_chance",0.35)
 		stat_controller.set_base_stat("Rotater.rotation_rate",5)
 		
 
@@ -39,7 +39,7 @@ func stealth_end():
 	jane_ball.set_collision_layer_value(6,true)
 	jane_ball.set_collision_layer_value(7,true)
 	jane_ball.set_modulate(Color("ffffff"))
-	stat_controller.set_base_stat("Ball.velocity",400)
+	stat_controller.set_base_stat("Ball.velocity",500)
 	stat_controller.set_base_stat("HitboxDamager.crit_chance",0.0)
 	
 	sneaky.aggress=false

@@ -21,6 +21,21 @@ func _ready():
 	stat_controller.set_base_stat("HealthManager.health",health)
 	stat_controller.set_base_stat("HealthManager.max_health",max_health)
 	
+	EventManager.round_end.connect(decay_destruct)
+
+func decay_destruct():
+	var group_nodes = get_tree().get_nodes_in_group("Main")
+	var check_array = []
+	for i in group_nodes:
+		if i.team!=ball.team:
+			check_array.append(i)
+	if check_array.size()<=0:
+		return
+	await get_tree().create_timer(0.03).timeout
+	set_health(health-1)
+	decay_destruct()
+		
+
 func update_stats(stat_name,new_val):
 	match stat_name:
 		"HealthManager.health":

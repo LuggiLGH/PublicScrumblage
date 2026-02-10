@@ -1,7 +1,7 @@
 extends Marker2D
 
 var offseter:float=150.0
-var hor_offseter:float = 580
+var hor_offseter:float = 640
 
 func _ready():
 	var counter:int=0

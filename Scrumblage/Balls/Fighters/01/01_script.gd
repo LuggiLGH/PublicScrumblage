@@ -142,12 +142,12 @@ func _physics_process(delta):
 		shoot()
 	
 	if rot_lock!=null:
-		rotater.rotation = lerp_angle(rotater.rotation,rot_lock , 0.1)
+		rotater.rotation = lerp_angle(rotater.rotation,rot_lock , 0.2)
 		
 	if lazering:
 		var dir = -Vector2.RIGHT.rotated(rotater.rotation)
 		ball.add_velocity(dir*20)
-		print("adding")
+
 	lazer_hit=false
 
 func bullet_connect(bullet):

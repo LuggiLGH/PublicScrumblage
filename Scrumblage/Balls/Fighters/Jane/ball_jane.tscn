@@ -126,7 +126,7 @@ debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" unique_id=1214245365 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_20ry3")
 ball = NodePath("../../../../../..")
-damage = 6
+damage = 5
 self_knockback = 110.0
 crit_chance = 0.0
 crit_multiplier = 3.0

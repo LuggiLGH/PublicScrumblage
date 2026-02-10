@@ -85,10 +85,10 @@ script = ExtResource("9_c5tsb")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
-rotation_rate = 1.2
-normalizer_rate = 5.0
+rotation_rate = 1.0
+normalizer_rate = 8.5
 bounce_spin_boost = 2.7
-flipper_min = 11.0
+flipper_min = 10.0
 mood_trigger = NodePath("../Cautious")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1504887870 node_paths=PackedStringArray("ball")]
@@ -114,7 +114,7 @@ script = ExtResource("13_u5lsm")
 ball = NodePath("../../../../..")
 knockback = 100.0
 self_knockback = 100.0
-crit_multiplier = 1.5
+crit_multiplier = 1.0
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1878178012]
 position = Vector2(-1, 0)
@@ -153,16 +153,13 @@ health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay" index="0"]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="0" unique_id=1875357996]
 metadata/_edit_use_anchors_ = true
 
-[node name="HealthLabel" parent="StatsUI/BallStatDisplay" index="1"]
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="1" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
 
-[node name="Meterbar" parent="StatsUI/BallStatDisplay" index="2"]
-metadata/_edit_use_anchors_ = true
-
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("6_kco4o")
 metadata/_edit_use_anchors_ = true
 

@@ -251,9 +251,6 @@ script = ExtResource("17_vyu38")
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
-texture = ExtResource("8_ml0ku")
-
 [node name="FistBall" type="Node" parent="." unique_id=1695342565]
 
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]
@@ -320,6 +317,7 @@ damage = 4
 [node name="ClashBouncer" type="Node" parent="FistBall/FistBall/WeaponHitbox" unique_id=1105650484 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_ml0ku")
 ball = NodePath("../..")
+disable = true
 
 [node name="HitProcessor" type="Node" parent="FistBall/FistBall" unique_id=1787017578 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_ylutg")

@@ -5,9 +5,6 @@ func _ready():
 	EventManager.critted.connect(critshake)
 	original_position = position
 	EventManager.match_end.connect(critshake)
-	await get_tree().create_timer(3).timeout
-	EventManager.round_start.emit()
-	
 	
 func critshake(thing):
 	add_quake(1.0)

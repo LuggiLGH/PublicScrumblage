@@ -97,6 +97,8 @@ ball = NodePath("../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=1005858534 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_bo0qj")
 ball = NodePath("../../../..")
+knockback = 0.0
+self_knockback = 0.0
 crit_chance = 0.0
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=1243466876]

@@ -1,9 +1,4 @@
 extends Node2D
-
-
+@export var time_scale=1.0
 func _ready():
-	$PaprikaBall.set_team("T")
-	$PaprikaBall2.set_team("T")
-	$PaprikaBall3.set_team("T")
-	$JaneBall.set_team("X")
-	
+	Engine.time_scale=time_scale

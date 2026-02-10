@@ -159,15 +159,21 @@ health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay" index="0" unique_id=1875357996]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="0" unique_id=1875357996]
 metadata/_edit_use_anchors_ = true
 
-[node name="Meterbar" parent="StatsUI/BallStatDisplay" index="1" unique_id=368834551]
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="1" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
 
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="2" unique_id=1728433949]
+[node name="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("8_wbdh0")
 metadata/_edit_use_anchors_ = true
+
+[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+text = "Hiro the Hero"
+
+[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
+text = "Level up "
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1700896742]
 layout_mode = 1

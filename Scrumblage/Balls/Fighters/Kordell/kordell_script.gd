@@ -12,47 +12,48 @@ var stat_controller:StatController
 var time:float=0.0
 
 func _ready():
+	zip_data["ATTACKER"]=ball
 	stat_controller=ball.stat_controller
 	#EventManager.critted.connect(got_crit)
 	#ball.bounce.connect(gain_speed)
 	EventManager._successfully_damaged_.connect(impact)
 	#hit_processor.damaged.connect(halt)
 	meter_manager.meter_full.connect(activate)
-	ball.bounce.connect(bounce_gain)
+	#ball.bounce.connect(bounce_gain)
 	#
 #func got_crit(critted):
 	#if critted==ball:
 		#stack=0
 
-func bounce_gain():
-	meter_manager.gain_meter(2.5)
-	update_scale()
 
 	
 func impact(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
+	var id = data["ID"]
 	if attacker!=ball:
 		return
 	if victim.team!=ball.team:
-		#if active==false:
-			#meter_manager.gain_meter(10)
-			#stack=min(5,stack)
+		if victim.group =="Main":
+			update_scale()
+			print(id)
+			if id == "BLITZ":
+				meter_manager.meter=92.5
 		
-		update_scale()
 
 func update_scale():
 	#stat_controller.set_base_stat("ContactDamager.contact_damage",3+21*pow(scale_val(),2.3))
 	#stat_controller.set_base_stat("ContactDamager.crit_chance",0.175*pow(scale_val(),2.0))
 	#print(stat_controller.base_stats)
-	stat_controller.set_base_stat("Ball.velocity",400+2500*scale_val())
+	stat_controller.set_base_stat("Ball.velocity",1000.0+2000.0*scale_val())
 
 func scale_val():
-	return max(1.0,float(meter_manager.meter)*1.3/float(meter_manager.max_meter) )
+	return pow(min(1.0,float(meter_manager.meter)/float(meter_manager.max_meter) ),1.5)
 
 
 func activate():
-	return
+	meter_manager.clear_meter()
+	pre_calc_path()
 
 func end():
 	return
@@ -61,6 +62,10 @@ func end():
 func _physics_process(delta):
 	if ball.freezed:
 		return
+	
+	
+	meter_manager.gain_meter(7.5*delta)
+	update_scale()
 	
 	time+=1
 	if time>0 and ball.linear_velocity.length()>700:
@@ -83,4 +88,108 @@ func _physics_process(delta):
 
 		tween.finished.connect(visual.queue_free)
 		
+@onready var cast = $"../Ability/RayCast2D"
+@onready var line = $"../Ability/Line2D"
+
+var point_paths = []
+var zip_targets = []
+var exit_position
+var exit_direction
+@onready var scast = $"../Ability/ShapeCast2D"
+var zip_data = {"ID":"BLITZ","TYPE":"BLITZ","CRIT_CHANCE":1.0,"CRIT_MULTIPLIER":2.0,"DAMAGE":4,"HITSTOP_OVERRIDE":0.45}
+var blitz_count:int = 5
+
+func pre_calc_path():
+	point_paths.clear()
+	zip_targets.clear()
+	calc_loop(ball.global_position,ball.get_velocity().normalized(),blitz_count)
+
+	#var start = point_paths.pop_front()
+	#line.global_position=start
+	#print(point_paths)
+	line.clear_points()
+	for p in point_paths:
+		line.add_point(line.to_local(p))
+	ball.global_position=exit_position
+	ball.set_velocity(exit_direction*ball.get_velocity().length())
+	bloop_line()
+	SoundQueue.play("res://Sounds/blitz.wav",1,1)
+	HitstopManager.set_histop(0.3)
+	
+	var hit_check=false
+	for i in zip_targets:
+		var data = zip_data.duplicate()
+		data["VICTIM"]=i
+		if i.group=="Main":
+			hit_check=true
+		else:
+			data["CRIT_CHANCE"]=0.0
+			data["DAMAGE"]=zip_data["DAMAGE"]*2
+		EventManager.hit.emit(data)
 		
+		
+		
+	
+func bloop_line():
+	line.visible = true
+	line.width = 0
+
+	var tween = create_tween()
+
+	tween.tween_property(line, "width", 40.0, 0.08)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(line, "width", 2.0, 0.12)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN)
+
+	tween.tween_property(line, "modulate:a", 0.0, 0.2)
+
+	tween.tween_callback(func():
+		line.visible = false
+		line.modulate.a = 1.0)
+	
+func calc_loop(position,direction,count):
+	point_paths.append(position)
+	cast.global_position = position
+	scast.global_position=position
+	
+	set_cast(direction)
+	cast.force_raycast_update()
+	scast.force_shapecast_update()
+	
+	var point=cast.get_collision_point()
+	point = point+point.direction_to(Global.center)
+	
+	var normal = cast.get_collision_normal()
+	normal = Vector2(round(normal.x),round(normal.y))
+	
+	for i in range(scast.get_collision_count()):
+		var collided = scast.get_collider(i)
+		if !(collided is BallBodyBase):
+			continue
+		if collided.team==ball.team:
+			continue
+		if !zip_targets.has(collided):
+			zip_targets.append(collided)
+	
+	var new_dir
+	if normal.x!=0.0:
+		new_dir = Vector2(-direction.x,direction.y)
+	else:
+		new_dir = Vector2(direction.x,-direction.y)
+	
+	count-=1
+	if count>=0:
+		calc_loop(point,new_dir,count)
+		return
+	exit_position = (position + point) /2.0
+	exit_direction=direction
+	point_paths.append(exit_position)
+	
+
+func set_cast(dir):
+	cast.target_position = dir * 1500
+	scast.target_position = dir*1500
+	return

@@ -23,6 +23,7 @@ func _ready():
 	hit_processor.damaged.connect(halt)
 	meter_manager.meter_full.connect(activate)
 	froggy_list.append(ball)
+	update_scale()
 	
 	
 func powerup_boost(data):
@@ -37,6 +38,7 @@ func got_crit(critted):
 
 
 func halt(dmg,critted):
+	await get_tree().process_frame
 	set_stack(stack-int(dmg*2))
 
 func gain_speed():
@@ -54,6 +56,7 @@ func impact(data):
 		if victim.group=="Main":
 			meter_manager.gain_meter(15)
 			set_stack(min(5,stack))
+			
 		update_scale()
 
 func set_stack(val):
@@ -63,11 +66,11 @@ func set_stack(val):
 func update_scale():
 	if stack==max_stack:
 		stat_controller.set_base_stat("ContactDamager.crit_chance",1.0)
-		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX BOUNCINESS"
+		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX"
 	else:
 		stat_controller.set_base_stat("ContactDamager.crit_chance",0.065)
-		$"../StatsUI/BallStatDisplay/BLABEL".text="Bounciness: "+str(scale_val()*100)+"%"
-	stat_controller.set_base_stat("ContactDamager.contact_damage",2+18*pow(scale_val(),2))
+		$"../StatsUI/BallStatDisplay/BLABEL".text=str(scale_val()*100)+"%"
+	stat_controller.set_base_stat("ContactDamager.contact_damage",3+17*pow(scale_val(),1.5))
 	stat_controller.set_base_stat("Ball.velocity",400+stack*65)
 
 func scale_val():

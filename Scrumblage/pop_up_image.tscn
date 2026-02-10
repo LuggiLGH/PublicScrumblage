@@ -1,13 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://bysxgnn8rbabg"]
+[gd_scene format=3 uid="uid://bysxgnn8rbabg"]
 
 [ext_resource type="Script" uid="uid://cyo7eypbvc0mf" path="res://pop_up_image.gd" id="1_gdh1c"]
 [ext_resource type="Texture2D" uid="uid://cx6fnwt3flkyx" path="res://Assets/image (1).png" id="2_1766p"]
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("emote_node")]
+[node name="Node2D" type="Node2D" unique_id=80247183 node_paths=PackedStringArray("emote_node")]
+process_mode = 3
 script = ExtResource("1_gdh1c")
 emote_node = NodePath("Sprite2D")
 
-[node name="Sprite2D" type="TextureRect" parent="."]
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=1393988022]
 z_index = 5
 custom_minimum_size = Vector2(50, 50)
 offset_left = -50.0

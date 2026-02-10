@@ -16,7 +16,7 @@ func _ready():
 	EventManager.critter.connect(crit_effect)
 
 func bounce_gain():
-	meter_manager.gain_meter(4)
+	meter_manager.gain_meter(3)
 	
 func bounce_gain_mini():
 	

@@ -10,7 +10,6 @@ func _ready():
 
 func hit_check(data):
 	var attacker=data["ATTACKER"]
-	print(attacker)
 	var victim = data["VICTIM"]
 	if attacker==ball:
 		ball.queue_free()

@@ -23,11 +23,11 @@ func _ready():
 	
 func crit_effect(critter:BallBodyBase):
 	if critter==ball:
-		meter_manager.gain_meter(35*level_scaler())
+		meter_manager.gain_meter(40*level_scaler())
 		
 	
 func dmg_gain(dmg):
-	meter_manager.gain_meter(dmg*2*level_scaler())
+	meter_manager.gain_meter(dmg*level_scaler())
 	
 func level_scaler()->float:
 	var scale=1.0
@@ -38,7 +38,7 @@ func level_scaler()->float:
 	
 	
 func mid_gain(area):
-	meter_manager.gain_meter(10*level_scaler())
+	meter_manager.gain_meter(15*level_scaler())
 	
 		
 func big_gain(data):
@@ -48,12 +48,12 @@ func big_gain(data):
 	if attacker==ball:
 		if victim.group!="Main":
 			return
-		meter_manager.gain_meter(35*level_scaler())
+		meter_manager.gain_meter(40*level_scaler())
 
 ##Fireball hit
 func fhit(fball):
 	if fball.team==ball.team:
-		meter_manager.gain_meter(50*level_scaler())
+		meter_manager.gain_meter(60*level_scaler())
 	
 func _physics_process(delta):
 	if ball.freezed==true:
