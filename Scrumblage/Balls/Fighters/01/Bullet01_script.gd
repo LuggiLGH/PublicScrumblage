@@ -1,21 +1,21 @@
-extends Node
-@onready var fireball = $".."
-@onready var hit_processor = $"../HitProcessor"
-@onready var fire_hitbox = $"../FireHitbox"
+extends BehaviourScript
+@onready var hitbox = $"../BulletHitbox"
 signal connected
 var fb_dmg=2
+var burning = load("res://Balls/Effects/burning.tscn")
 
 func _ready():
+	super()
 	EventManager._successfully_damaged_.connect(hit_check)
-
+	ball.bounce_wall.connect(bounced.unbind(1))
 	
-	
+func bounced():
+	ball.set_collision_mask_value(1,false)
 
 func hit_check(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
-	if attacker==fireball:
-		StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
+	if attacker==ball:
 		delete()
 		if victim.group!="Main":
 			return
@@ -23,4 +23,4 @@ func hit_check(data):
 		
 
 func delete():
-	fireball.queue_free()
+	ball.queue_free()

@@ -1,11 +1,9 @@
-extends Node
-@onready var ball = $".."
+extends BehaviourScript
 @onready var meter_manager:MeterManager = $"../MeterManager"
 @onready var health_manager = $"../HealthManager"
 @onready var fist_ball = $"../FistBall/FistBall"
 @onready var rotater = $"../Rotater"
 
-var stat_controller:StatController
 
 var stacks:int=1
 var fist_active=false
@@ -14,8 +12,9 @@ var distance_check=false
 var magnistrength = 0.01
 
 func _ready():
+	super()
 	meter_manager.meter_full.connect(fist)
-	stat_controller=ball.stat_controller
+	sc=ball.stat_controller
 	ball.team_setted.connect(align_team)
 	EventManager._successfully_damaged_.connect(hit_increase)
 	EventManager.critter.connect(crit_effect)
@@ -25,7 +24,7 @@ func _ready():
 	deactivate_fist()
 
 #
-	#stat_controller.stat_changed.connect(check)
+	#sc.stat_changed.connect(check)
 #func check(stat_name,new_val):
 	#match stat_name:
 		#"Global.enabled":
@@ -81,9 +80,9 @@ func preset():
 	
 	
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",false)
-	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+	sc.set_base_stat("Hitbox.collision_disabled",true)
 	
-	stat_controller.set_base_stat("Rotater.visible",false)
+	sc.set_base_stat("Rotater.visible",false)
 	
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 
@@ -110,9 +109,9 @@ func activate_fist():
 	fist_ball.set_velocity(dir * velo)
 	
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",false)
-	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+	sc.set_base_stat("Hitbox.collision_disabled",true)
 	
-	stat_controller.set_base_stat("Rotater.visible",false)
+	sc.set_base_stat("Rotater.visible",false)
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 	
 	distance_check=false
@@ -130,21 +129,21 @@ func scale_val():
 
 func update_scale():
 	
-	stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
-	stat_controller.set_base_stat("Rotater.rotation_rate",3.0-1.5*(stacks/10.0))
+	sc.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
+	sc.set_base_stat("Rotater.rotation_rate",3.0-1.5*(stacks/10.0))
 	
 	var velo=600.0+stacks*35
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
 	fist_ball.stat_controller.set_base_stat("Ball.velocity",velo)
 	
-	stat_controller.set_base_stat("FloatWeapon.scale",Vector2(0.46,0.46)*scale_val())
+	sc.set_base_stat("FloatWeapon.scale",Vector2(0.46,0.46)*scale_val())
 	
 	fist_ball.stat_controller.set_base_stat("Visuals.scale",Vector2(1,1)*scale_val())
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_scale",Vector2(1,1)*scale_val())
 	
 	
-	stat_controller.set_base_stat("WeaponHolder.scale",Vector2(1,1)*scale_val())
+	sc.set_base_stat("WeaponHolder.scale",Vector2(1,1)*scale_val())
 	
 	
 func deactivate_fist():
@@ -163,11 +162,11 @@ func deactivate_fist():
 	fist_ball.set_velocity(Vector2(0,1))
 
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",true)
-	stat_controller.set_base_stat("Rotater.visible",true)
+	sc.set_base_stat("Rotater.visible",true)
 	$"../Rotater".rotation=dir.angle()
 	
 	
-	stat_controller.set_base_stat("Hitbox.collision_disabled",false)
+	sc.set_base_stat("Hitbox.collision_disabled",false)
 	meter_manager.clear_meter()
 	
 	

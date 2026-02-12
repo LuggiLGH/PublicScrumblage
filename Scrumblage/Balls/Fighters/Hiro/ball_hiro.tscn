@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_qfl7y"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_wbdh0"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="20_qfl7y"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="21_8tmth"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -31,11 +32,6 @@ radius = 70.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2kti"]
 radius = 30.16
 height = 106.08
-
-[sub_resource type="LabelSettings" id="LabelSettings_qfl7y"]
-font_size = 38
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
 
 [node name="HiroBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -54,6 +50,7 @@ bounce_speed_boost = 240.0
 
 [node name="HiroScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_nbph8")
+behaviour_active = false
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_fsfqs")
@@ -150,45 +147,36 @@ script = ExtResource("12_ukl1q")
 
 [node name="StatsUI" type="Node" parent="." unique_id=137483384]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=508223044 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("18_qfl7y")]
-offset_left = -123.0
-offset_top = 101.0
-offset_right = -83.0
-offset_bottom = 141.0
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("18_qfl7y")]
+offset_left = 44.0
+offset_top = 143.0
+offset_right = 84.0
+offset_bottom = 183.0
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
-metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="0" unique_id=1875357996]
-metadata/_edit_use_anchors_ = true
-
-[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="1" unique_id=368834551]
-metadata/_edit_use_anchors_ = true
-
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="2" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("8_wbdh0")
-metadata/_edit_use_anchors_ = true
 
 [node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
-text = "Hiro the Hero"
+text = "HIRO THE HIRO"
 
 [node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
-text = "Level up "
+text = "Intrepid hero who levels-up from combat.
+Not much else to note, there isn't much going on in there."
 
-[node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1700896742]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.1
-anchor_top = 1.825
-anchor_right = 1.125
-anchor_bottom = 2.05
-offset_left = -8.0
-offset_top = -5.0
-offset_right = 44.0
-offset_bottom = 44.0
-text = "LV.1"
-label_settings = SubResource("LabelSettings_qfl7y")
-metadata/_edit_use_anchors_ = true
+[node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=775494507]
+z_index = 3
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = -16.0
+offset_top = 39.0
+offset_right = 84.0
+offset_bottom = 108.0
+text = "LV:1"
+label_settings = ExtResource("21_8tmth")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

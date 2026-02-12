@@ -1,11 +1,10 @@
-extends Node
-@onready var ball = $".."
+extends BehaviourScript
 @onready var rotater = $"../Rotater"
 
 var counter=0.0
 var shot_count=3
 var bullet_res = load("res://Balls/Fighters/01/01Bullet.tscn")
-var sc:StatController
+
 var rot_lock=null
 var active=false
 var lazering=false
@@ -15,6 +14,7 @@ var lazering=false
 
 
 func _ready():
+	super()
 	lazer_area.visible=false
 	sc=ball.stat_controller
 	EventManager._successfully_damaged_.connect(gun_hit)
@@ -39,7 +39,7 @@ func gun_hit(data):
 		if id == "LAZER":
 			if !lazer_hit:
 				lazer_hit=true
-				meter_manager.lose_meter(8)
+				meter_manager.lose_meter(10)
 		
 
 func lazer():
@@ -137,7 +137,7 @@ func _physics_process(delta):
 		if meter_manager.meter==meter_manager.max_meter and lazering==false and rot_lock==null:
 			lazer()
 	
-	meter_manager.gain_meter(3.5*delta) 
+	meter_manager.gain_meter(3*delta) 
 	
 	counter+=delta
 	if counter>4.25 and active==false:

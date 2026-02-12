@@ -78,6 +78,7 @@ func hit_reg(data):
 				if dmg!=null:
 					if damage_scale<1.0 and type!="STATUS_EFFECT":
 						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
+						dmg=reduced_dmg
 						if reduced_dmg<dmg:
 							
 							PopUpManager.damage_number(reduced_dmg, ball.global_position,"REDUCED")
@@ -85,10 +86,11 @@ func hit_reg(data):
 							PopUpManager.damage_number(dmg, ball.global_position)
 					else:
 						PopUpManager.damage_number(dmg, ball.global_position)
-	
+						
 		if attacker!=null and victim!=null:
 			var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id}
-			
+			if dmg!=null:
+				success_data["DAMAGE"]=dmg
 			EventManager._successfully_damaged_.emit(success_data)
 		if dmg!=null:
 			if sfx!="NA":

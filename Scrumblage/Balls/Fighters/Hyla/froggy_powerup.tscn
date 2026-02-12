@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dgguufp1xgmr1"]
+[gd_scene format=3 uid="uid://dgguufp1xgmr1"]
 
 [ext_resource type="Script" uid="uid://do4rv1m55l4hp" path="res://Balls/Fighters/Hyla/froggy_powerup.gd" id="1_jojf8"]
 [ext_resource type="Texture2D" uid="uid://ddud2tkb11vw2" path="res://Balls/Fighters/Hyla/Froggies.png" id="2_ygwmi"]

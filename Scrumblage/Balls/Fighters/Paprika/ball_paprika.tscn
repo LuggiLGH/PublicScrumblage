@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bgx4bvmpl1aei"]
+[gd_scene format=3 uid="uid://bgx4bvmpl1aei"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_3yvrn"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_7lxn6"]
@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_ui84x"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_ugupf"]
 [ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="6_7lxn6"]
-[ext_resource type="Texture2D" uid="uid://dc22kypt02qy0" path="res://Assets/12083370.png" id="6_8offi"]
-[ext_resource type="Texture2D" uid="uid://cfaf88c8bxsuk" path="res://Assets/angry-emoji.png" id="7_vfr7l"]
+[ext_resource type="Texture2D" uid="uid://bcpt2dagutkhm" path="res://Balls/Fighters/Paprika/PaprikaMain.png" id="7_8offi"]
+[ext_resource type="Texture2D" uid="uid://dk7gq57t50l71" path="res://Balls/Fighters/Paprika/Paprikaow.png" id="8_7lxn6"]
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="11_8offi"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7lxn6"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="14_uh680"]
@@ -22,7 +22,7 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
-[node name="PaprikaBall" type="RigidBody2D"]
+[node name="PaprikaBall" type="RigidBody2D" unique_id=232331502]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
@@ -36,43 +36,42 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_3yvrn")
 
-[node name="PaprikaScript" type="Node" parent="."]
+[node name="PaprikaScript" type="Node" parent="." unique_id=2124890197]
 script = ExtResource("2_n4in7")
 
-[node name="ContactDamager" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="ContactDamager" type="Node" parent="." unique_id=1981688970 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_7lxn6")
 ball = NodePath("..")
 contact_damage = 5
 self_knockback = 50.0
 crit_chance = 0.05
 
-[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="HitProcessor" type="Node" parent="." unique_id=894113468 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_ui84x")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="."]
+[node name="Visuals" type="Node2D" parent="." unique_id=1783173689]
 script = ExtResource("4_ugupf")
 
-[node name="AnimationPlayer" parent="Visuals" node_paths=PackedStringArray("ball") instance=ExtResource("6_7lxn6")]
+[node name="AnimationPlayer" parent="Visuals" unique_id=2110398331 node_paths=PackedStringArray("ball") instance=ExtResource("6_7lxn6")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals"]
-visible = false
-scale = Vector2(0.696, 0.696)
-texture = ExtResource("6_8offi")
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=1223810826]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_8offi")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals"]
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=69451122]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("7_vfr7l")
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_7lxn6")
 
-[node name="HealthLabel" type="Label" parent="Visuals" node_paths=PackedStringArray("health_component")]
+[node name="HealthLabel" type="Label" parent="Visuals" unique_id=1252852155 node_paths=PackedStringArray("health_component")]
 z_index = 3
-offset_left = -20.0
-offset_top = 16.0
-offset_right = 23.0
-offset_bottom = 51.0
+offset_left = -36.0
+offset_top = 52.0
+offset_right = 36.0
+offset_bottom = 110.0
 text = "100"
 label_settings = ExtResource("16_n51o8")
 horizontal_alignment = 1
@@ -80,27 +79,24 @@ vertical_alignment = 1
 script = ExtResource("17_g83gx")
 health_component = NodePath("../../HealthManager")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=268283115]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Silly" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("11_8offi")]
+[node name="Silly" parent="." unique_id=1098927386 node_paths=PackedStringArray("ball") instance=ExtResource("11_8offi")]
 ball = NodePath("..")
 
-[node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]
+[node name="HealthManager" type="Node2D" parent="." unique_id=1226374414 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("14_uh680")
 hitprocessor = NodePath("../HitProcessor")
 
-[node name="MeterManager" type="Node" parent="."]
+[node name="MeterManager" type="Node" parent="." unique_id=1898651565]
 script = ExtResource("15_8c18o")
 
-[node name="StatsUI" type="Node" parent="."]
+[node name="StatsUI" type="Node" parent="." unique_id=1388657312]
 
-[node name="BallStatDisplay" parent="StatsUI" node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("13_7lxn6")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=1675542345 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("13_7lxn6")]
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
-
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
-texture = ExtResource("6_8offi")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

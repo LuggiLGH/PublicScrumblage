@@ -1,11 +1,9 @@
-extends Node
-@export var ball :BallBodyBase
+extends BehaviourScript
 @onready var meter_manager:MeterManager = $"../MeterManager"
 @onready var health_manager = $"../HealthManager"
 @export var fist_ball:BallBodyBase
 @onready var rotater = $"..$Rotater"
 
-var stat_controller:StatController
 
 var stacks:int=3
 var fist_active=false
@@ -17,15 +15,15 @@ func _enter_tree():
 	ball.team_setted.connect(align_team)
 	
 func _ready():
+	super()
 	meter_manager.meter_full.connect(fist)
-	stat_controller=ball.stat_controller
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
 	preset()
 	await get_tree().process_frame
 	deactivate_fist()
 
 #
-	#stat_controller.stat_changed.connect(check)
+	#sc.stat_changed.connect(check)
 #func check(stat_name,new_val):
 	#match stat_name:
 		#"Global.enabled":
@@ -52,9 +50,9 @@ func preset():
 	
 	
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",false)
-	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+	sc.set_base_stat("Hitbox.collision_disabled",true)
 	
-	stat_controller.set_base_stat("Rotater.visible",false)
+	sc.set_base_stat("Rotater.visible",false)
 	
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 
@@ -77,9 +75,9 @@ func activate_fist():
 	fist_ball.set_velocity(dir * velo)
 	
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",false)
-	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+	sc.set_base_stat("Hitbox.collision_disabled",true)
 	
-	stat_controller.set_base_stat("Rotater.visible",false)
+	sc.set_base_stat("Rotater.visible",false)
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 	
 	distance_check=false
@@ -109,11 +107,11 @@ func deactivate_fist():
 	fist_ball.set_velocity(Vector2(0,1))
 
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",true)
-	stat_controller.set_base_stat("Rotater.visible",true)
+	sc.set_base_stat("Rotater.visible",true)
 	$"../Rotater".rotation=dir.angle()
 	
 	
-	stat_controller.set_base_stat("Hitbox.collision_disabled",false)
+	sc.set_base_stat("Hitbox.collision_disabled",false)
 	meter_manager.clear_meter()
 	
 	

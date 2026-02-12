@@ -1,10 +1,10 @@
-extends Node
-@onready var ball = $".."
+extends BehaviourScript
 @onready var hit_processor = $"../HitProcessor"
 @onready var hitbox = $"../BulletHitbox"
 signal connected
 #var bounce_count=2
 func _ready():
+	super()
 	EventManager._successfully_damaged_.connect(hit_check)
 	#ball.bounce_wall.connect(bounced.unbind(1))
 	#

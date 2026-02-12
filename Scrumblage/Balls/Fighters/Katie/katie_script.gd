@@ -1,5 +1,4 @@
-extends Node
-@onready var ball = $".."
+extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var rotater = $"../Rotater"
@@ -12,6 +11,8 @@ var turret_types:Dictionary = {"Shooter":preload("res://Balls/Fighters/Katie/k_t
 var my_turrets:Array = []
 
 func _ready():
+	super()
+	
 	EventManager._successfully_damaged_.connect(hit_meter)
 	meter_manager.meter_full.connect(ability)
 	weapon_hitbox.hit_ball.connect(hit_turret)
@@ -78,7 +79,12 @@ func ability():
 	clone.last_movement_vector=rand_dir
 	clone.tree_exiting.connect(remove_turret.bind(clone))
 	clone.hitstop_effect(ball.freezed)
-	ball.get_parent().call_deferred("add_child",clone)
+	#ball.get_parent().call_deferred("add_child",clone)
+	ball.get_parent().add_child(clone)
+	clone.get_node("TurretScript").katie=ball
+
+func scrap_meter():
+	meter_manager.gain_meter(30) 
 
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:

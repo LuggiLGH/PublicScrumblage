@@ -1,22 +1,21 @@
-extends Node
+extends BehaviourScript
 
-@onready var ball = $".."
 @onready var contact_damager = $"../ContactDamager"
 @onready var hit_processor = $"../HitProcessor"
 @onready var health_manager = $"../HealthManager"
 @onready var visuals = $"../Visuals"
 @onready var meter_manager = $"../MeterManager"
 
-var stat_controller:StatController
 
 var froggy_resource = load("res://Balls/Fighters/Hyla/ball_froggy.tscn")
 var stack:int=0
 var max_stack=20
 var time:float=0.0
 var froggy_list = []
+
 func _ready():
+	BehaviourScript
 	ball.data_transfer.connect(powerup_boost)
-	stat_controller=ball.stat_controller
 	EventManager.critted.connect(got_crit)
 	ball.bounce.connect(gain_speed)
 	EventManager._successfully_damaged_.connect(impact)
@@ -65,13 +64,13 @@ func set_stack(val):
 
 func update_scale():
 	if stack==max_stack:
-		stat_controller.set_base_stat("ContactDamager.crit_chance",1.0)
+		sc.set_base_stat("ContactDamager.crit_chance",1.0)
 		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX"
 	else:
-		stat_controller.set_base_stat("ContactDamager.crit_chance",0.065)
+		sc.set_base_stat("ContactDamager.crit_chance",0.065)
 		$"../StatsUI/BallStatDisplay/BLABEL".text=str(scale_val()*100)+"%"
-	stat_controller.set_base_stat("ContactDamager.contact_damage",3+17*pow(scale_val(),1.5))
-	stat_controller.set_base_stat("Ball.velocity",400+stack*65)
+	sc.set_base_stat("ContactDamager.contact_damage",3+17*pow(scale_val(),1.5))
+	sc.set_base_stat("Ball.velocity",400+stack*65)
 
 func scale_val():
 	return (float(stack)/float(max_stack) )

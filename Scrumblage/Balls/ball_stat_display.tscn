@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="7_t2r4s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
-font_size = 38
+font_size = 36
 font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_t2r4s"]
@@ -32,9 +32,9 @@ health_label = NodePath("BattleBar/Healthbar/HealthLabel")
 [node name="BattleBar" type="Control" parent="." unique_id=846234039]
 anchors_preset = 0
 offset_left = 17.0
-offset_top = 61.0
+offset_top = 64.0
 offset_right = 57.0
-offset_bottom = 101.0
+offset_bottom = 104.0
 
 [node name="Healthbar" type="TextureProgressBar" parent="BattleBar" unique_id=1875357996]
 layout_mode = 0
@@ -50,9 +50,9 @@ tint_progress = Color(0, 0.72, 0.54, 1)
 
 [node name="HealthLabel" type="Label" parent="BattleBar/Healthbar" unique_id=1229604741]
 layout_mode = 0
-offset_left = 7.0
+offset_left = 12.0
 offset_top = 11.0
-offset_right = 129.0
+offset_right = 134.0
 offset_bottom = 69.0
 text = "100"
 label_settings = ExtResource("3_jklxh")
@@ -92,9 +92,9 @@ texture = ExtResource("6_t2r4s")
 
 [node name="MoodRect" type="TextureRect" parent="BattleBar" unique_id=871189492]
 layout_mode = 0
-offset_left = 519.0
+offset_left = 498.0
 offset_top = 46.0
-offset_right = 594.0
+offset_right = 573.0
 offset_bottom = 121.0
 texture = ExtResource("5_8j3cl")
 expand_mode = 1

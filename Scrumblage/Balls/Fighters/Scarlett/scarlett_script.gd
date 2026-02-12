@@ -1,17 +1,17 @@
-extends Node
+extends BehaviourScript
 @onready var gun_sprite = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Gun"
 @onready var knife_sprite = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Knife"
-@onready var ball:BallBodyBase = get_parent()
+
 @onready var rotater = $"../Rotater"
 @onready var meter_manager:MeterManager = $"../MeterManager"
 
 var bullet_res = load("res://Balls/Fighters/Scarlett/ScarletBullet.tscn")
 
-var sc:StatController
 var mode="GUN"
 var counter:float=0.0
 
 func _ready():
+	super()
 	#lazer_area.visible=false
 	ball.bounce.connect(bounced)
 	sc=ball.stat_controller
@@ -71,21 +71,23 @@ func dash():
 	
 	sc.set_base_stat("Rotater.locked",true)
 		
-	Global.rotate_to(rotater,rot_lock,0.15)
+	Global.rotate_to(rotater,rot_lock,0.12)
 	ball.set_velocity(ball.get_velocity().normalized())
-	await STimer.delay(0.15)
+	await STimer.delay(0.12)
 	
 	if !Global.can_act(ball):
 		sc.set_base_stat("Rotater.locked",false)
 		return
 		
-	ball.set_velocity(dir*(1400))
+	ball.set_velocity(dir*(1800))
 	
+	sc.set_base_stat("HitboxDamager.damage",8)
 	weapon_hitbox.id="SCARSTAB"
 	dashing=true
 	await STimer.delay(0.4)
 	dashing=false
 	
+	sc.set_base_stat("HitboxDamager.damage",5)
 	weapon_hitbox.id=""
 	sc.set_base_stat("Rotater.locked",false)
 	

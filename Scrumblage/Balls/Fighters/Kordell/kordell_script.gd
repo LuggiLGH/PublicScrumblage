@@ -1,19 +1,18 @@
-extends Node
+extends BehaviourScript
 
-@onready var ball = $".."
 @onready var contact_damager = $"../ContactDamager"
 @onready var hit_processor = $"../HitProcessor"
 @onready var health_manager = $"../HealthManager"
 @onready var visuals = $"../Visuals"
 @onready var meter_manager = $"../MeterManager"
 
-var stat_controller:StatController
 
 var time:float=0.0
 
 func _ready():
+	super()
 	zip_data["ATTACKER"]=ball
-	stat_controller=ball.stat_controller
+	sc=ball.stat_controller
 	#EventManager.critted.connect(got_crit)
 	#ball.bounce.connect(gain_speed)
 	EventManager._successfully_damaged_.connect(impact)
@@ -42,10 +41,10 @@ func impact(data):
 		
 
 func update_scale():
-	#stat_controller.set_base_stat("ContactDamager.contact_damage",3+21*pow(scale_val(),2.3))
-	#stat_controller.set_base_stat("ContactDamager.crit_chance",0.175*pow(scale_val(),2.0))
-	#print(stat_controller.base_stats)
-	stat_controller.set_base_stat("Ball.velocity",1000.0+2250.0*pow(scale_val(),1.5))
+	#sc.set_base_stat("ContactDamager.contact_damage",3+21*pow(scale_val(),2.3))
+	#sc.set_base_stat("ContactDamager.crit_chance",0.175*pow(scale_val(),2.0))
+	#print(sc.base_stats)
+	sc.set_base_stat("Ball.velocity",1000.0+2250.0*pow(scale_val(),1.5))
 
 func scale_val():
 	return pow(min(1.0,float(meter_manager.meter)/float(meter_manager.max_meter) ),1.5)

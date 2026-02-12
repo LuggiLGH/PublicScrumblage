@@ -1,9 +1,7 @@
-extends Node
+extends BehaviourScript
 @onready var health_manager = $"../HealthManager"
-@onready var ball = $".."
 @onready var grapple_transform = $"../Rotater/GrappleTransform"
 @onready var rotater = $"../Rotater"
-var stat_controller:StatController
 @onready var aggressive = $"../Aggressive"
 @onready var danger_zone = $"../DangerZone"
 @onready var counter_arms = $"../CounterArms"
@@ -16,15 +14,15 @@ var grappling:BallBodyBase=null
 var countering=false
 
 func _ready():
+	super()
 	counter_arms.visible=false
 	counter_face.visible=false
 	EventManager._successfully_damaged_.connect(hit_process)
 	health_manager.health_changed.connect(update_scale)
 	ball.bounce_wall.connect(slam_check)
-	stat_controller=ball.stat_controller
 	ball.tree_exiting.connect(grab_died)
 	
-	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+	sc.set_base_stat("Hitbox.collision_disabled",true)
 
 var target_cooldown:float=rand_val()
 var cooldown:float=0.0
@@ -50,24 +48,24 @@ func counter():
 		return
 	ball.set_velocity(dir*(ball.get_velocity().length()))
 	
-	stat_controller.add_modifier("Ball.velocity",1,0.65,"VeeCounter")
+	sc.add_modifier("Ball.velocity",1,0.65,"VeeCounter")
 	meter_manager.gain_meter(20)
 	countering=true
-	#stat_controller.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
+	#sc.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
 	counter_arms.visible=true
 	counter_face.visible=true
-	stat_controller.set_base_stat("HitProcessor.damage_scale",0.1)
+	sc.set_base_stat("HitProcessor.damage_scale",0.1)
 	await STimer.delay(0.7)
 	uncounter()
 	
 func uncounter():
 	if countering==true:
-		stat_controller.remove_modifier("VeeCounter")
-		stat_controller.set_base_stat("HitProcessor.damage_scale",1)
+		sc.remove_modifier("VeeCounter")
+		sc.set_base_stat("HitProcessor.damage_scale",1)
 		counter_arms.visible=false
 		counter_face.visible=false
 		countering=false
-		#stat_controller.remove_modifier("VeeCountering")
+		#sc.remove_modifier("VeeCountering")
 		cooldown=0.0
 		target_cooldown=rand_val()
 
@@ -103,23 +101,23 @@ func grapple(victim):
 	rotater.rotation=dir.angle()
 	rotater.angular_velocity=25
 	rotater.prefreeze_a_velocity=25
-	stat_controller.set_base_stat("HitProcessor.immune",true)
-	stat_controller.set_base_stat("ContactDamager.enabled",false)
-	stat_controller.set_base_stat("Ball.gravity_scale",1.65)
-	stat_controller.set_base_stat("Mood.disabled",true)
+	sc.set_base_stat("HitProcessor.immune",true)
+	sc.set_base_stat("ContactDamager.enabled",false)
+	sc.set_base_stat("Ball.gravity_scale",1.65)
+	sc.set_base_stat("Mood.disabled",true)
 	ball.set_collision_mask_value(5,false)
 	await get_tree().physics_frame
 	
-	stat_controller.set_base_stat("Hitbox.collision_disabled",false)
+	sc.set_base_stat("Hitbox.collision_disabled",false)
 	var jump_dir = (ball.get_velocity().normalized()+Vector2.UP*2.0)/3.0
 	ball.set_velocity(jump_dir*(850+500*(meter_manager.meter/100.0)))
 	
 func free_grabbed():
 	if grappling!=null:
 		ball.set_collision_mask_value(5,true)
-		stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+		sc.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
-		grappling.stat_controller.remove_modifier("VeeGrapple")
+		grappling.sc.remove_modifier("VeeGrapple")
 
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null:
@@ -143,19 +141,20 @@ func slam_check(wall):
 		clear_grapple()
 		
 func grab_died():
+	free_grabbed()
 	ball.set_collision_mask_value(5,true)
-	stat_controller.set_base_stat("Hitbox.collision_disabled",true)
+	sc.set_base_stat("Hitbox.collision_disabled",true)
 	grapple_transform.remote_path=NodePath()
-	stat_controller.set_base_stat("Ball.gravity_scale",0.0)
+	sc.set_base_stat("Ball.gravity_scale",0.0)
 	grappling=null
 	countering=false
-	stat_controller.set_base_stat("Mood.disabled",false)
+	sc.set_base_stat("Mood.disabled",false)
 	
 	meter_manager.clear_meter()
 	$"../Rotater/GrappleTransform/GrabHand".visible=false
 	
-	stat_controller.set_base_stat("HitProcessor.immune",false)
-	stat_controller.set_base_stat("ContactDamager.enabled",true)
+	sc.set_base_stat("HitProcessor.immune",false)
+	sc.set_base_stat("ContactDamager.enabled",true)
 	
 func grapple_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
@@ -174,17 +173,17 @@ func grapple_damage(victim):
 	EventManager.hit.emit(data_dict)
 
 func clear_grapple():
-	stat_controller.set_base_stat("Ball.gravity_scale",0.0)
+	sc.set_base_stat("Ball.gravity_scale",0.0)
 	grappling=null
 	countering=false
-	stat_controller.set_base_stat("Mood.disabled",false)
+	sc.set_base_stat("Mood.disabled",false)
 	await get_tree().physics_frame
 	meter_manager.clear_meter()
 	$"../Rotater/GrappleTransform/GrabHand".visible=false
 	
 	await STimer.delay(0.12)
-	stat_controller.set_base_stat("HitProcessor.immune",false)
-	stat_controller.set_base_stat("ContactDamager.enabled",true)
+	sc.set_base_stat("HitProcessor.immune",false)
+	sc.set_base_stat("ContactDamager.enabled",true)
 
 
 func update_scale(value):

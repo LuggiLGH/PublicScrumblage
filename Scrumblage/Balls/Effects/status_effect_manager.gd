@@ -6,6 +6,7 @@ var effect_list = {
 	"BURNING":preload("res://Balls/Effects/burning.tscn"),
 	"ELECTRO":preload("res://Balls/Effects/electrocuted.tscn"),
 	"HEALING":preload("res://Balls/Effects/healing.tscn"),
+	"SLEEPING":preload("res://Balls/Effects/sleeping.tscn"),
 	"MARKEDFORDEATH":preload("res://Balls/Effects/MFD/marked_for_death.tscn")
 }
 

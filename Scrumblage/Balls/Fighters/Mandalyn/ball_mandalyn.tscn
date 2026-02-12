@@ -251,6 +251,12 @@ script = ExtResource("17_vyu38")
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1981925345, 846234039) index="2" unique_id=1728433949]
+texture = ExtResource("8_ml0ku")
+
+[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+text = "MANDALYN THE FIST"
+
 [node name="FistBall" type="Node" parent="." unique_id=1695342565]
 
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]

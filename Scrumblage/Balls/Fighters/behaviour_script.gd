@@ -1,0 +1,23 @@
+extends Node
+class_name BehaviourScript
+var sc :StatController
+@onready var ball = get_parent()
+@export var behaviour_active = true
+
+
+func _ready():
+	sc=ball.stat_controller
+	sc.stat_changed.connect(update_stats)
+	sc.set_base_stat("BehaviourScript.behaviour_active",true)
+
+
+
+	
+func update_stats(stat_name,new_val):
+	match stat_name:
+		"BehaviourScript.behaviour_active":
+			behaviour_active=new_val
+			if new_val==true:
+				process_mode=Node.PROCESS_MODE_INHERIT
+			else:
+				process_mode=Node.PROCESS_MODE_DISABLED

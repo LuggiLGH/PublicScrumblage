@@ -1,19 +1,18 @@
-extends Node
+extends BehaviourScript
 var level = 1
 @onready var lv = $"../StatsUI/BallStatDisplay/LV"
-@onready var ball = $".."
 @onready var meter_manager = $"../MeterManager"
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var rotater = $"../Rotater"
 
 @onready var hit_processor = $"../HitProcessor"
-var stat_controller:StatController
 
 var f_res=load("res://Balls/Fighters/Hiro/Fireball.tscn")
 var counter:float=0.0
 var fb_dmg=2
 func _ready():
-	stat_controller=ball.stat_controller
+	super()
+	sc=ball.stat_controller
 	EventManager._successfully_damaged_.connect(big_gain)
 	weapon_hitbox.hit_weapon.connect(mid_gain)
 	meter_manager.meter_full.connect(level_up)
@@ -83,31 +82,31 @@ func level_up():
 		if level==2:
 			fb_dmg=4
 			meter_manager.clear_meter()
-			stat_controller.set_base_stat("WeaponHolder.scale",Vector2(1.35,1.35))
-			stat_controller.set_base_stat("HitboxDamager.damage",7)
-			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.075)
+			sc.set_base_stat("WeaponHolder.scale",Vector2(1.35,1.35))
+			sc.set_base_stat("HitboxDamager.damage",7)
+			sc.set_base_stat("HitboxDamager.crit_chance",0.075)
 		
-			stat_controller.set_base_stat("Ball.velocity",550)
-			stat_controller.set_base_stat("Ball.bounce_speed_boost",310)
-			stat_controller.set_base_stat("Rotater.bounce_spin_boost",6)
-			stat_controller.set_base_stat("Rotater.rotation_rate",3.5)
+			sc.set_base_stat("Ball.velocity",550)
+			sc.set_base_stat("Ball.bounce_speed_boost",310)
+			sc.set_base_stat("Rotater.bounce_spin_boost",6)
+			sc.set_base_stat("Rotater.rotation_rate",3.5)
 
 			
 		if level==3:
-			stat_controller.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
-			stat_controller.set_base_stat("HitboxDamager.damage",10)
-			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.075)
-			stat_controller.set_base_stat("HitboxDamager.self_knockback",0.0)
-			stat_controller.set_base_stat("HitboxDamager.crit_chance",0.15)
+			sc.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
+			sc.set_base_stat("HitboxDamager.damage",10)
+			sc.set_base_stat("HitboxDamager.crit_chance",0.075)
+			sc.set_base_stat("HitboxDamager.self_knockback",0.0)
+			sc.set_base_stat("HitboxDamager.crit_chance",0.15)
 		
-			stat_controller.set_base_stat("Ball.velocity",550)
-			stat_controller.set_base_stat("Ball.bounce_speed_boost",375)
-			stat_controller.set_base_stat("Rotater.bounce_spin_boost",8)
-			stat_controller.set_base_stat("Rotater.rotation_rate",2)
-			stat_controller.set_base_stat("Rotater.normalizer_rate",11)
-			stat_controller.set_base_stat("Rotater.cleave",true)
+			sc.set_base_stat("Ball.velocity",550)
+			sc.set_base_stat("Ball.bounce_speed_boost",375)
+			sc.set_base_stat("Rotater.bounce_spin_boost",8)
+			sc.set_base_stat("Rotater.rotation_rate",2)
+			sc.set_base_stat("Rotater.normalizer_rate",11)
+			sc.set_base_stat("Rotater.cleave",true)
 			
-			stat_controller.set_base_stat("Mood.trigger_chance",0.4)
+			sc.set_base_stat("Mood.trigger_chance",0.4)
 			fb_dmg=6
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible=true

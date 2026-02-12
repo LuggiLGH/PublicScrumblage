@@ -1,6 +1,7 @@
 extends Node2D
 class_name HealthManager
 @onready var ball=get_parent()
+@export var defeat_when_0:bool=true
 @export var hitprocessor:Node
 @export var health:int=100
 @export var max_health:int=100
@@ -56,9 +57,17 @@ func set_health(val):
 	
 func increase_health(val):
 	
-	stat_controller.set_base_stat("HealthManager.health",min(health+val))
+	stat_controller.set_base_stat("HealthManager.health",health+val)
+
+
+func decrease_health(val):
+	stat_controller.set_base_stat("HealthManager.health",health-val)
 	
 	
 func check_dead(health):
 	if health<=0:
-		ball.defeated.emit()
+		if defeat_when_0==true:
+			ball.defeated.emit()
+		
+		zero_health.emit()
+			

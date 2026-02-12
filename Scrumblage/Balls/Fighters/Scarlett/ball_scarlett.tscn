@@ -179,7 +179,7 @@ offset_left = 9.0
 offset_top = 0.0
 offset_right = 536.0
 offset_bottom = 53.0
-text = "Nightingale The Daydreamer"
+text = "NIGHTINGALE THE DAYDREAMER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
 text = "Skilled assassin that quick-swaps between a gun and knife.

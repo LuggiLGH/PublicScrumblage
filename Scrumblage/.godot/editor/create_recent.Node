@@ -1,9 +1,10 @@
+AnimatableBody2D
+Node
 Sprite2D
 Node2D
 ShapeCast2D
 RayCast2D
 Line2D
-Node
 ColorRect
 Label
 RichTextLabel

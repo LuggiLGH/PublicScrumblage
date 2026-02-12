@@ -1,7 +1,5 @@
-extends Node
-@onready var ball = $".."
+extends BehaviourScript
 @onready var meter_manager:MeterManager = $"../MeterManager"
-var sc:StatController
 var active = false
 var triggered=false
 @onready var weapon = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon"
@@ -10,9 +8,8 @@ var triggered=false
 @onready var hitbox_damager = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager"
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 
-
-
 func _ready():
+	super()
 	EventManager._successfully_damaged_.connect(hit_check)
 	weapon_hitbox.hit_weapon.connect(clash_gain.unbind(1))
 	sc=ball.stat_controller

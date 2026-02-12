@@ -1,8 +1,6 @@
-extends Node
-@onready var ball = $".."
+extends BehaviourScript
 @onready var rotater = $"../Rotater"
 var rot_lock=null
-var sc:StatController
 @onready var meter_manager = $"../MeterManager"
 @onready var shootpoint = $"../Rotater/WeaponHolder/WeaponFlipper/Shootpoint"
 
@@ -10,7 +8,7 @@ var bullet_res = load("res://Balls/Fighters/Vicky/VickBullet.tscn")
 var counter:float=0.0
 var rand_wait:float=0.75+randf()*2.5
 func _ready():
-	sc=ball.stat_controller
+	super()
 
 func _physics_process(delta):
 	if ball.freezed==true:

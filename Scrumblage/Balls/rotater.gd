@@ -34,7 +34,7 @@ func _enter_tree():
 		hitbox.hit_ball.connect(cleave_check)
 	if clash_bouncer:
 		clash_bouncer.clash.connect(flipper)
-	ball.bounce.connect(spin_bounce_boost)
+	ball.bounce_wall.connect(spin_bounce_boost.unbind(1))
 	ball.hitstop.connect(hitstop_effect)
 	#ball.starter.connect(start)
 	stat_controller=ball.stat_controller

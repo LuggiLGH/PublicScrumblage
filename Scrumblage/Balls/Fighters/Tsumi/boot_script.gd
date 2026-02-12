@@ -1,8 +1,8 @@
-extends Node
-@onready var ball = $".."
+extends BehaviourScript
 #
 #var bounce_count=5
 func _ready():
+	super()
 	EventManager._successfully_damaged_.connect(hit_check)
 
 	

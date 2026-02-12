@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cdmdifsup06tk" path="res://Balls/Fighters/Hiro/Fireball.png" id="1_2untn"]
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_d2ti1"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="1_pe4xr"]
-[ext_resource type="Script" uid="uid://6rr6yeb14mw7" path="res://Balls/Fighters/Hiro/Fireball.gd" id="2_6em01"]
+[ext_resource type="Script" uid="uid://6rr6yeb14mw7" path="res://Balls/Fighters/Hiro/Fireball_script.gd" id="2_6em01"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_av7es"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_6em01"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="7_75wk7"]

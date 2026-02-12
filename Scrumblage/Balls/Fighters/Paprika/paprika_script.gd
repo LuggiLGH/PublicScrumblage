@@ -1,5 +1,4 @@
-extends Node
-@onready var ball = $".."
+extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var contact_damager = $"../ContactDamager"
 @onready var health_manager = $"../HealthManager"
@@ -8,6 +7,7 @@ var paprikalist=[]
 var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn")
 
 func _ready():
+	super()
 	paprikalist.append(ball)
 	EventManager._successfully_damaged_.connect(gain)
 	meter_manager.meter_full.connect(duplicate_power)

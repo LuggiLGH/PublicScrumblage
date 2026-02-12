@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dv83j5ao3ptmp"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_1xth8"]
+[ext_resource type="Script" uid="uid://qfsbqq5xcnmq" path="res://Balls/Fighters/Katie/cutter_script.gd" id="2_p1pah"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_20xh2"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_p1pah"]
 [ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_vv4oh"]
@@ -39,6 +40,9 @@ group = "Turret"
 velocity = 0.0
 bounce_speed_boost = 0.0
 normalizer_rate = 80.0
+
+[node name="TurretScript" type="Node" parent="." unique_id=40028709]
+script = ExtResource("2_p1pah")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1540307419 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_20xh2")

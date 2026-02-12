@@ -1,5 +1,4 @@
-extends Node
-@onready var ball=$".."
+extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var rotater = $"../Rotater"
 var active:bool=false
@@ -20,6 +19,7 @@ var my_stuff = {}
 
 		
 func _ready():
+	super()
 	EventManager._successfully_damaged_.connect(hit_thing)
 	meter_manager.meter_full.connect(summon_stuff)
 	ball.tree_exiting.connect(clear_summons)

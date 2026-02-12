@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://drtnvflbdv07e"]
+[gd_scene format=3 uid="uid://drtnvflbdv07e"]
 
 [ext_resource type="Script" uid="uid://dgrxd32thigr3" path="res://Balls/Effects/burning.gd" id="1_snnav"]
 [ext_resource type="Texture2D" uid="uid://cbncwc5qwk13j" path="res://Balls/Effects/Flame.png" id="2_ej023"]

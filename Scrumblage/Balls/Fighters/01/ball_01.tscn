@@ -96,7 +96,6 @@ bounce_spin_boost = 4.0
 
 [node name="LazerArea" type="Area2D" parent="Rotater" unique_id=1396294631 node_paths=PackedStringArray("ball")]
 position = Vector2(150, 0)
-scale = Vector2(1, 0.01)
 collision_layer = 0
 collision_mask = 64
 script = ExtResource("9_ngm6x")
@@ -107,8 +106,8 @@ id = "LAZER"
 stat_name = "LazerHitbox"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/LazerArea" unique_id=376407214]
-position = Vector2(727, 0)
-scale = Vector2(1, 1.0637126)
+position = Vector2(775, -0.035888672)
+scale = Vector2(1, 1.2237129)
 shape = SubResource("RectangleShape2D_n1ox0")
 disabled = true
 debug_color = Color(0.75711375, 0.36090076, 0.71403307, 0.41960785)
@@ -125,11 +124,11 @@ stat_name = "LazerDamager"
 
 [node name="ColorRect2" type="ColorRect" parent="Rotater/LazerArea" unique_id=1713261909]
 light_mask = 0
-offset_left = 18.0
-offset_top = -125.0
-offset_right = 1384.0
-offset_bottom = 125.0
-scale = Vector2(1, 1.0637126)
+offset_left = 66.0
+offset_top = -125.03589
+offset_right = 1432.0
+offset_bottom = 124.96411
+scale = Vector2(1, 1.2237129)
 pivot_offset = Vector2(683, 125)
 color = Color(0.22348815, 0.83637875, 0.855265, 1)
 
@@ -144,8 +143,8 @@ pivot_offset = Vector2(683, 125)
 color = Color(0.7962705, 0.9978631, 0.95161635, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="Rotater/LazerArea" unique_id=1989491909]
-position = Vector2(715.5, 8.702278e-06)
-scale = Vector2(3.0615382, 3.093023)
+position = Vector2(762, 1.5258789e-05)
+scale = Vector2(3.0615382, 3.5581398)
 blend_mode = 1
 texture = ExtResource("11_q0ri8")
 

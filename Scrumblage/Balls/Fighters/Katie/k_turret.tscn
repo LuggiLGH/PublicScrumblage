@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cogdjw4dthvjl"]
+[gd_scene format=3 uid="uid://cogdjw4dthvjl"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_61b6k"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_1efcj"]
@@ -17,7 +17,7 @@ friction = 0.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 55.0
 
-[node name="KatieTurret" type="RigidBody2D"]
+[node name="KatieTurret" type="RigidBody2D" unique_id=2006505664]
 collision_layer = 112
 physics_material_override = SubResource("PhysicsMaterial_j2hm2")
 gravity_scale = 0.0
@@ -35,31 +35,31 @@ velocity = 0.0
 bounce_speed_boost = 0.0
 normalizer_rate = 80.0
 
-[node name="TurretScript" type="Node" parent="."]
+[node name="TurretScript" type="Node" parent="." unique_id=1252769792]
 script = ExtResource("2_yuftw")
 
-[node name="HitProcessor" type="Node" parent="." node_paths=PackedStringArray("ball")]
+[node name="HitProcessor" type="Node" parent="." unique_id=984206705 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_1efcj")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="."]
+[node name="Visuals" type="Node2D" parent="." unique_id=535327745]
 script = ExtResource("3_3en03")
 
-[node name="AnimationPlayer" parent="Visuals" node_paths=PackedStringArray("ball") instance=ExtResource("4_4chd0")]
+[node name="AnimationPlayer" parent="Visuals" unique_id=1942830446 node_paths=PackedStringArray("ball") instance=ExtResource("4_4chd0")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals"]
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=413607620]
 rotation = 3.0799298
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("5_xldik")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals"]
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=203109992]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("5_xldik")
 
-[node name="HealthLabel" parent="Visuals" node_paths=PackedStringArray("health_component") instance=ExtResource("6_h6hc1")]
+[node name="HealthLabel" parent="Visuals" unique_id=868745682 node_paths=PackedStringArray("health_component") instance=ExtResource("6_h6hc1")]
 offset_left = -43.0
 offset_top = -31.0
 offset_right = 43.0
@@ -67,10 +67,10 @@ offset_bottom = 38.0
 health_component = NodePath("../../HealthManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32999246]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." node_paths=PackedStringArray("ball")]
+[node name="Rotater" type="Node2D" parent="." unique_id=1064591816 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_xb6xl")
 ball = NodePath("..")
 rotation_rate = 4.5
@@ -78,15 +78,15 @@ bounce_spin_boost = 0.0
 aiming = true
 aim_speed = 0.017
 
-[node name="WeaponVisual" type="Node2D" parent="Rotater"]
+[node name="WeaponVisual" type="Node2D" parent="Rotater" unique_id=804581582]
 position = Vector2(126.04, 0)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponVisual"]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponVisual" unique_id=1779449690]
 position = Vector2(-1.5258789e-05, 0)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("13_y0bex")
 
-[node name="HealthManager" type="Node2D" parent="." node_paths=PackedStringArray("hitprocessor")]
+[node name="HealthManager" type="Node2D" parent="." unique_id=612188754 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("14_g8lmv")
 hitprocessor = NodePath("../HitProcessor")
 health = 25
