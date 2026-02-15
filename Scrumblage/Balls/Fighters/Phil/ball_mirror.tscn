@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dwswik4fdmrat"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_lx858"]
+[ext_resource type="Script" uid="uid://4tjcbhxtonai" path="res://Balls/Fighters/Phil/phil_mirror_script.gd" id="2_bevgd"]
+[ext_resource type="Script" uid="uid://dyan8qtqdkxmx" path="res://Balls/Effects/Orbiter.gd" id="3_7bqp5"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="5_w5gnr"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_4hkw6"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="7_vxtdr"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="8_cxk5f"]
+[ext_resource type="Texture2D" uid="uid://bj10woy1yqsh3" path="res://Balls/Fighters/Phil/PhilMirror.png" id="9_y2qjc"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="10_g86qi"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="11_6bqbs"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bevgd"]
+radius = 51.088158
+
+[node name="PhilMirrorBall" type="RigidBody2D" unique_id=1403036725]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+linear_damp = 0.5
+angular_damp_mode = 1
+script = ExtResource("1_lx858")
+group = "Mirror"
+velocity = 0.01
+normalizer_rate = 15.0
+
+[node name="PhilMirrorScript" type="Node" parent="." unique_id=815719418]
+script = ExtResource("2_bevgd")
+
+[node name="ShieldOrbiter" type="Node2D" parent="." unique_id=1279070742]
+script = ExtResource("3_7bqp5")
+orbit_radius = 160.0
+
+[node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_w5gnr")
+ball = NodePath("..")
+contact_damage = 2
+knockback = 35.0
+self_knockback = 25.0
+crit_chance = 0.065
+
+[node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_4hkw6")
+ball = NodePath("..")
+damage_scale = 0.01
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1439285025]
+script = ExtResource("7_vxtdr")
+
+[node name="AnimationPlayer" parent="Visuals" unique_id=159858464 node_paths=PackedStringArray("ball") instance=ExtResource("8_cxk5f")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=192046388]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("9_y2qjc")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=43949070]
+visible = false
+position = Vector2(0.21546973, 0)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("9_y2qjc")
+
+[node name="HealthLabel2" parent="." unique_id=1128609305 node_paths=PackedStringArray("health_component") instance=ExtResource("10_g86qi")]
+offset_left = -62.0
+offset_top = 20.0
+offset_right = 61.0
+offset_bottom = 89.0
+text = "3"
+health_component = NodePath("../HealthManager")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("11_6bqbs")
+hitprocessor = NodePath("../HitProcessor")
+health = 3
+max_health = 3
+
+[node name="ShieldOrbiter2" type="Node2D" parent="." unique_id=1972423396]
+script = ExtResource("3_7bqp5")
+orbit_radius = 160.0
+
+[node name="Icon" type="TextureRect" parent="." unique_id=621617056]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.75, 0.75)
+pivot_offset = Vector2(40, 40)
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2001604041]
+shape = SubResource("CircleShape2D_bevgd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

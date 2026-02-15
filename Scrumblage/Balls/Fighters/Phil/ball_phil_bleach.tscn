@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bsahuwlkgp4gx"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_677oa"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_4bgls"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_0bb82"]
+[ext_resource type="Script" uid="uid://c11u2y5nynsy3" path="res://Balls/Fighters/Phil/BleachBallScript.gd" id="5_2l1uc"]
+[ext_resource type="Texture2D" uid="uid://o08t61x8je3g" path="res://Balls/Fighters/Phil/bleach.png" id="5_jivgf"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="6_jivgf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[node name="PhilBleachBall" type="RigidBody2D" unique_id=1403036725]
+collision_layer = 0
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_677oa")
+group = "Projectile"
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1439285025]
+script = ExtResource("4_4bgls")
+
+[node name="AnimationPlayer" parent="Visuals" unique_id=159858464 node_paths=PackedStringArray("ball") instance=ExtResource("5_0bb82")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=192046388]
+position = Vector2(0, -9)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_jivgf")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=43949070]
+visible = false
+position = Vector2(0.21546973, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_jivgf")
+
+[node name="SCRIPT" type="Node" parent="." unique_id=995227804]
+script = ExtResource("5_2l1uc")
+
+[node name="StrLabel" type="Label" parent="." unique_id=1944546798]
+z_index = 3
+offset_left = -62.0
+offset_top = -32.0
+offset_right = 61.0
+offset_bottom = 37.0
+text = "1"
+label_settings = ExtResource("6_jivgf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1901370119]
+polygon = PackedVector2Array(-19, -57, -20, -36, -27, -28, -39, 29, -35, 37, 27, 38, 42, 12, 32, -10, 9, -27, 3, -55)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

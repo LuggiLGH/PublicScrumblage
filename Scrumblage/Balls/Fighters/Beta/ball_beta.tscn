@@ -26,7 +26,7 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
-radius = 86.0
+radius = 92.00543
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2kti"]
 radius = 27.632912
@@ -70,13 +70,13 @@ script = ExtResource("6_bivcb")
 ball = NodePath("../..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=756198455]
-scale = Vector2(0.67, 0.67)
+scale = Vector2(0.72, 0.72)
 texture = ExtResource("7_q1d0l")
 
 [node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=159694850]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.67, 0.67)
+scale = Vector2(0.72, 0.72)
 texture = ExtResource("8_s8yl7")
 
 [node name="HealthLabel" parent="Visuals" unique_id=2012957825 node_paths=PackedStringArray("health_component") instance=ExtResource("10_uy8vq")]
@@ -168,9 +168,6 @@ offset_right = 290.0
 offset_bottom = 39.0
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
-
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
-texture = ExtResource("7_q1d0l")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]

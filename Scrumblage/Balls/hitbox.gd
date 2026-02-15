@@ -23,14 +23,15 @@ func _enter_tree():
 	for i in get_children():
 		if i.name.begins_with("CollisionShape2D"):
 			collision_list.append(i)
-	ignore_list.append(ball)
-	stat_controller=ball.stat_controller
-	stat_controller.stat_changed.connect(update_stats)
-	stat_controller.set_base_stat(stat_name+".monitoring",monitoring)
-	stat_controller.set_base_stat(stat_name+".monitorable",monitorable)
+	if ball!=null:
+		ignore_list.append(ball)
+		stat_controller=ball.stat_controller
+		stat_controller.stat_changed.connect(update_stats)
+		stat_controller.set_base_stat(stat_name+".monitoring",monitoring)
+		stat_controller.set_base_stat(stat_name+".monitorable",monitorable)
 
-	stat_controller.set_base_stat(stat_name+".collision_disabled",collision_list[0].disabled)
-	stat_controller.set_base_stat(stat_name+".collision_scale",collision_list[0].scale)
+		stat_controller.set_base_stat(stat_name+".collision_disabled",collision_list[0].disabled)
+		stat_controller.set_base_stat(stat_name+".collision_scale",collision_list[0].scale)
 
 func update_stats(stat_id,new_val):
 	if stat_id == stat_name+".monitoring":

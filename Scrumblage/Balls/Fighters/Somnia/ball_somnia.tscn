@@ -13,8 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_2fe56"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="13_tb0m5"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_thykl"]
-[ext_resource type="Texture2D" uid="uid://vorlqay01uib" path="res://Balls/Fighters/Hiro/Hiro_ClackSword.png" id="15_ccufi"]
-[ext_resource type="Texture2D" uid="uid://bkdfbtjspssit" path="res://Balls/Fighters/Hiro/Hiro_ClackSwordAlt.png" id="16_arxe3"]
+[ext_resource type="Texture2D" uid="uid://cmytjosqsbgtf" path="res://Balls/Fighters/Somnia/SomniaBat.png" id="14_wirdt"]
+[ext_resource type="Texture2D" uid="uid://brt0cm7h13sqk" path="res://Balls/Fighters/Somnia/VisionCone.png" id="15_ak8ts"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_wcjkg"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_jpg85"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_ym6lq"]
@@ -27,9 +27,8 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2kti"]
-radius = 30.16
-height = 106.08
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ak8ts"]
+size = Vector2(31.950613, 100.69989)
 
 [sub_resource type="LabelSettings" id="LabelSettings_qfl7y"]
 font_size = 38
@@ -85,13 +84,30 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
+[node name="VisionRotater" type="Node2D" parent="." unique_id=34708902]
+scale = Vector2(7, 3)
+
+[node name="PointLight2D" type="PointLight2D" parent="VisionRotater" unique_id=639722101]
+position = Vector2(75.5, 0)
+color = Color(0.08415843, 0.27874264, 0.20616633, 1)
+blend_mode = 1
+range_item_cull_mask = 33
+texture = ExtResource("15_ak8ts")
+
+[node name="Area2D" type="Area2D" parent="VisionRotater" unique_id=392973005]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionRotater/Area2D" unique_id=359488784]
+position = Vector2(16, 0)
+polygon = PackedVector2Array(124, 73, 123, -74, -10, 0)
+
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
 script = ExtResource("9_clyp3")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
-rotation_rate = 4.5
-bounce_spin_boost = 3.5
+rotation_rate = 3.0
+normalizer_rate = 12.5
+bounce_spin_boost = 8.0
 mood_trigger = NodePath("../Aggressive")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
@@ -104,38 +120,43 @@ script = ExtResource("11_girf3")
 rotater = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("12_2fe56")]
-position = Vector2(51.04, 0)
+position = Vector2(40, -35)
+rotation = -0.33943784
 collision_mask = 32
 ball = NodePath("../../../..")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_s2kti")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_tb0m5")
 ball = NodePath("../../../../..")
+projectile_deflect = true
 
-[node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_thykl")
 ball = NodePath("../../../../..")
-damage = 4
+damage = 5
+knockback = 200.0
+dhit_default = false
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
-position = Vector2(-1.5258789e-05, 0)
-rotation = 1.5707964
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("15_ccufi")
+position = Vector2(-9.115219, 3.3540952)
+rotation = -0.21377532
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("14_wirdt")
 
-[node name="WeaponMax" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1379706026]
+[node name="WeaponGlow" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1379706026]
 visible = false
-position = Vector2(-0.040000916, 0)
-rotation = 1.5707964
-scale = Vector2(0.065, 0.065)
-texture = ExtResource("16_arxe3")
+position = Vector2(-9.155205, 3.3540952)
+rotation = -0.21377532
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("14_wirdt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
+position = Vector2(59.330025, -11.912015)
+rotation = 1.3581679
+shape = SubResource("RectangleShape2D_ak8ts")
 
 [node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("17_wcjkg")]
 ball = NodePath("..")

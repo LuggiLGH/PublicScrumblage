@@ -13,7 +13,7 @@ var round_time:float=99.0
 var round_ongoing=false
 
 func _ready():
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(3).timeout
 	EventManager.round_start.emit()
 	start_round()
 

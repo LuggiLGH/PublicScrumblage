@@ -45,6 +45,7 @@ window/stretch/mode="viewport"
 
 2d_render/layer_1="Players"
 2d_render/layer_2="Layer2"
+2d_render/layer_6="Area"
 2d_physics/layer_1="BoundaryDetect"
 2d_physics/layer_2="Deleter"
 2d_physics/layer_3="BulletRigid"

@@ -28,16 +28,38 @@ var target_cooldown:float=rand_val()
 var cooldown:float=0.0
 
 func rand_val():
-	return 4.0+5.0*randf()
+	return 3.0+5.0*randf()
 
 func _physics_process(delta):
 	if ball.freezed:
 		return
-	if countering or grappling!=null:
+	if countering:
 		return
+	if grappling!=null:
+		var visual=$"../Visuals/Default".duplicate()
+		get_parent().get_parent().add_child(visual)
+		visual.z_index=-1
+		visual.position=ball.global_position
+				
+		var tween=get_tree().create_tween()
+		tween.set_trans(Tween.TRANS_QUAD)
+		tween.set_ease(Tween.EASE_OUT)
+
+		visual.modulate.a=0.9
+		tween.tween_property(visual, "modulate:a", 0.0, 0.3)
+		tween.parallel().tween_property(visual, "scale", Vector2(0.3, 0.3), 0.3)
+
+		tween.finished.connect(visual.queue_free)
+		return
+		
 	cooldown+=delta
 	if cooldown>target_cooldown and countering==false:
 		counter()
+	
+	
+	
+	
+		
 	
 func counter():
 	if !Global.can_act(ball):
@@ -106,7 +128,6 @@ func grapple(victim):
 	sc.set_base_stat("Ball.gravity_scale",1.65)
 	sc.set_base_stat("Mood.disabled",true)
 	ball.set_collision_mask_value(5,false)
-	await get_tree().physics_frame
 	
 	sc.set_base_stat("Hitbox.collision_disabled",false)
 	var jump_dir = (ball.get_velocity().normalized()+Vector2.UP*2.0)/3.0
@@ -117,7 +138,7 @@ func free_grabbed():
 		ball.set_collision_mask_value(5,true)
 		sc.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
-		grappling.sc.remove_modifier("VeeGrapple")
+		grappling.stat_controller.remove_modifier("VeeGrapple")
 
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null:
@@ -156,6 +177,7 @@ func grab_died():
 	sc.set_base_stat("HitProcessor.immune",false)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	
+	
 func grapple_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
 	var data_dict={"DAMAGE":6+int(9*pow(meter_manager.meter/100.0,1.5)),
@@ -184,6 +206,7 @@ func clear_grapple():
 	await STimer.delay(0.12)
 	sc.set_base_stat("HitProcessor.immune",false)
 	sc.set_base_stat("ContactDamager.enabled",true)
+	sc.set_base_stat("Hitbox.collision_disabled",true)
 
 
 func update_scale(value):

@@ -1,6 +1,6 @@
-extends Sprite2D
+extends Node
 
-
+@export var anti_rotate_target : Node
 
 func _process(delta):
-	rotation = -get_parent().rotation
+	anti_rotate_target.rotation = -anti_rotate_target.get_parent().rotation

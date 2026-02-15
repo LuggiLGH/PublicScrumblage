@@ -76,7 +76,7 @@ func hit_reg(data):
 			else:
 				##If it doesnt crit check if it does damage
 				if dmg!=null:
-					if damage_scale<1.0 and type!="STATUS_EFFECT":
+					if damage_scale<1.0:
 						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
 						dmg=reduced_dmg
 						if reduced_dmg<dmg:

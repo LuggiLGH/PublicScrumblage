@@ -20,7 +20,7 @@ func bounce_gain():
 	
 func bounce_gain_mini():
 	
-	meter_manager.gain_meter(0.5)
+	meter_manager.gain_meter(1)
 	
 func gain(data):
 	var attacker=data["ATTACKER"]
@@ -58,7 +58,8 @@ func duplicate_power():
 	ball.get_parent().call_deferred("add_child",clone)
 	
 	await clone.ready
-	clone.get_node("HealthManager").set_health(health_manager.health)
+	clone.get_node("HealthManager").max_health=(max(1,int(health_manager.health/2.0)))
+	clone.get_node("HealthManager").set_health(max(1,int(health_manager.health/2.0)))
 	clone.set_velocity(ball.get_velocity())
 		
 func remove_clone(clone):

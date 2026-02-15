@@ -52,7 +52,7 @@ func remove_status(ball:BallBodyBase,type:String):
 		return
 	status.queue_free()
 
-func _remove_thing(ball:BallBodyBase,type:String):
+func _remove_thing(ball,type:String):
 	var e_list:Dictionary = effected.get(ball,{})
 	if e_list.size()==0:
 		return

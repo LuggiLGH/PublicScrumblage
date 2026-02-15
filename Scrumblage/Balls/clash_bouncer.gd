@@ -11,11 +11,12 @@ signal clash
 
 func _ready():
 	hitbox.hit_weapon.connect(clash_bounce)
-	stat_controller=ball.stat_controller
-	stat_controller.stat_changed.connect(update_stats)
-	stat_controller.set_base_stat("ClashBouncer.disable",disable)
-	stat_controller.set_base_stat("ClashBouncer.ignore_clash",ignore_clash)
-	stat_controller.set_base_stat("ClashBouncer.projectile_deflect",projectile_deflect)
+	if ball!=null:
+		stat_controller=ball.stat_controller
+		stat_controller.stat_changed.connect(update_stats)
+		stat_controller.set_base_stat("ClashBouncer.disable",disable)
+		stat_controller.set_base_stat("ClashBouncer.ignore_clash",ignore_clash)
+		stat_controller.set_base_stat("ClashBouncer.projectile_deflect",projectile_deflect)
 	
 
 func update_stats(stat_name,new_val):

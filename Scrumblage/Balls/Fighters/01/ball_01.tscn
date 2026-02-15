@@ -49,6 +49,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_q4vue")
+velocity = 420.0
 bounce_speed_boost = 240.0
 
 [node name="01Script" type="Node" parent="." unique_id=454580055]

@@ -1,5 +1,4 @@
 extends BehaviourScript
-@onready var ball = $".."
 @onready var meter_manager = $"../MeterManager"
 @onready var aggressive = $"../Aggressive"
 
@@ -28,8 +27,8 @@ func bounce():
 		update_scale()
 		
 func update_scale():
-	var scl=0.5
-	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+0.4*scaler()))
+	var scl=0.4
+	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+0.3*scaler()))
 	sc.set_base_stat("Visuals.scale",Vector2(1,1)*(1+scl*scaler()))
 	aggressive.effect_offset=80*(1+scl*scaler())
 	sc.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
@@ -81,7 +80,7 @@ func ability_end():
 
 func _physics_process(delta):
 	if active and !ball.freezed:
-		meter_manager.lose_meter(0.185)
+		meter_manager.lose_meter(0.2)
 		update_scale()
 		if meter_manager.meter==0.0:
 			ability_end()

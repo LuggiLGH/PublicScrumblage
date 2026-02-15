@@ -3,11 +3,11 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var health_manager = $"../HealthManager"
 
-var swingval :float= 7.6
+var swingval :float= 7.8
 var counter:float=0.0
 var dmg:int=10
 var knockbak_amount = 250
-var swing_boost=0
+var swing_boost=1
 var boost_amount=0.8
 var alive=true
 var drain_counter=0.0
@@ -30,11 +30,11 @@ func hit(data):
 		if victim.group!="Main":
 			return
 		if alive:
-			meter_manager.gain_meter(damage*(1.5))
+			meter_manager.gain_meter(damage*(1))
 			update_sword()
 
 func update_sword():
-	weapon_holder.scale=Vector2(1,1)*(0.35+(0.4*meter_scale()))
+	weapon_holder.scale=Vector2(1,1)*(0.3+(0.45*meter_scale()))
 	dmg=8+(8*meter_manager.meter/float(meter_manager.max_meter))
 	sc.set_base_stat("Ball.velocity",420-200*meter_scale())
 	sc.set_base_stat("HitboxDamager.knockback",300+200*meter_scale())
@@ -71,10 +71,12 @@ func _physics_process(delta):
 	weapon.modulate = lerp(Color.WHITE,Color.RED,swing_scale())
 	if ball.freezed==true:
 		return
+		
+	meter_manager.gain_meter(0.5*delta)
 	
 	if !alive:
 		drain_counter+=delta
-		if drain_counter>0.075:
+		if drain_counter>0.08:
 			health_manager.decrease_health(1)
 			drain_counter=0.0
 	

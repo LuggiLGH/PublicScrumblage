@@ -24,7 +24,9 @@ func _ready():
 	
 	EventManager.round_end.connect(decay_destruct)
 
+var decay_val=0
 func decay_destruct():
+	decay_val+=1
 	var group_nodes = get_tree().get_nodes_in_group("Main")
 	var check_array = []
 	for i in group_nodes:
@@ -32,10 +34,10 @@ func decay_destruct():
 			check_array.append(i)
 	if check_array.size()<=0:
 		return
-	await get_tree().create_timer(0.03).timeout
+	await get_tree().create_timer(max(0.05,0.7-decay_val*0.075)).timeout
 	set_health(health-1)
 	decay_destruct()
-		
+	
 
 func update_stats(stat_name,new_val):
 	match stat_name:
@@ -47,6 +49,9 @@ func update_stats(stat_name,new_val):
 			max_health=new_val
 		
 func hurt(dmg,critted):
+	if stat_controller.get_stat("Global.Enabled")==false:
+		return
+	
 	stat_controller.set_base_stat("HealthManager.health",max(health-dmg,0))
 	health_lost.emit(health)
 	health_changed.emit(health)

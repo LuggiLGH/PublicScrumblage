@@ -3,7 +3,7 @@ extends BehaviourScript
 @onready var sneaky = $"../Sneaky"
 
 var stealthed=false
-var stealthed_duration=0.0
+var stealthed_mod=0.0
 var invisistab=0.0
 
 func _ready():
@@ -15,18 +15,18 @@ func _ready():
 	
 func stealth_activate():
 	if stealthed==false:
-		stealthed_duration=0.0
+		stealthed_mod=0.0
 		stealthed=true
 		sc.set_base_stat("HitProcessor.immune",true)
 		ball.set_collision_layer_value(6,false)
 		ball.set_collision_layer_value(7,false)
 		ball.set_modulate(Color("ffffff70"))
-		sc.set_base_stat("Ball.velocity",750)
+		sc.set_base_stat("Ball.velocity",650)
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
 		sc.set_base_stat("Mood.trigger_chance",0.35)
-		sc.set_base_stat("Rotater.rotation_rate",5)
+		sc.set_base_stat("Rotater.rotation_rate",4.5)
 		
 
 
@@ -47,10 +47,10 @@ func stealth_end():
 
 func _physics_process(delta):
 	if stealthed:
-		stealthed_duration+=delta
+		#stealthed_duration+=delta
 		#print(stealthed_duration)
 		#print(0.15+0.02*stealthed_duration)
-		meter_manager.lose_meter(0.2+0.025*stealthed_duration)
+		meter_manager.lose_meter(0.2+0.1*stealthed_mod)
 	else:
 		meter_manager.gain_meter(2*delta) 
 
@@ -62,3 +62,5 @@ func stab(data):
 	if victim.group!="Main":
 		return
 	meter_manager.gain_meter(30)
+	if stealthed:
+		stealthed_mod+=1

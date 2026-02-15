@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cdqq2f7ltnppr"]
+[gd_scene format=3 uid="uid://cdqq2f7ltnppr"]
 
 [ext_resource type="Script" uid="uid://rsmqoladvl74" path="res://Balls/Effects/healing.gd" id="1_8u1yy"]
 [ext_resource type="Texture2D" uid="uid://q0bn5ky55lp6" path="res://Balls/Effects/Heal.png" id="2_8u1yy"]
@@ -27,11 +27,11 @@ scale_min = 0.099999994
 scale_max = 0.29999998
 color_ramp = SubResource("GradientTexture1D_lclf6")
 
-[node name="Healing" type="Node" node_paths=PackedStringArray("gpu_particles_2d")]
+[node name="Healing" type="Node" unique_id=892349433 node_paths=PackedStringArray("gpu_particles_2d")]
 script = ExtResource("1_8u1yy")
 gpu_particles_2d = NodePath("GPUParticles2D")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1581679018]
 amount = 2
 texture = ExtResource("2_8u1yy")
 lifetime = 0.4

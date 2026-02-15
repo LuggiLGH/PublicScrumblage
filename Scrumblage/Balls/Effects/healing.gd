@@ -1,24 +1,28 @@
 extends StatusEffect
 var delay=1.0
 var baller=null
+var tick_delay=0.5
 @export var gpu_particles_2d :GPUParticles2D
 
 func set_target(ball,value):
 	super(ball,value)
 	counter=value
+	tick_delay = 1.5/float(counter)
 	heal(ball)
 	if gpu_particles_2d.emitting!=true:
 		gpu_particles_2d.emitting=true
+		
 
 func update(value):
 	counter +=value
+	tick_delay = 1.5/float(counter)
 	
 func heal(ball):
 	baller=ball
 	if counter<=0:
 		queue_free()
 	
-	await STimer.delay(0.5)
+	await STimer.delay(tick_delay)
 	if !is_instance_valid(ball):
 		return
 	var sc :StatController=ball.stat_controller

@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="11_efxa6"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="10_efxa6"]
+[ext_resource type="PackedScene" uid="uid://db48jhwuboowx" path="res://Balls/Fighters/Okina/ball_okina.tscn" id="11_dg77c"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -54,7 +55,7 @@ offset_bottom = 838.92365
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 
 [node name="StageBackground" type="TextureRect" parent="Arena" unique_id=73240295]
-light_mask = 0
+light_mask = 32
 z_index = -5
 offset_left = 40.0
 offset_top = 122.92363
@@ -146,6 +147,7 @@ position = Vector2(669, 677.07635)
 script = ExtResource("5_lquwl")
 
 [node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=2066804197]
+light_mask = 0
 z_index = 9
 position = Vector2(2, -176)
 scale = Vector2(2, 2)
@@ -155,8 +157,11 @@ texture = ExtResource("5_272bh")
 position = Vector2(-116, 84.07637)
 stream = ExtResource("5_7mycd")
 
-[node name="SomniaBall" parent="." unique_id=1629520744 instance=ExtResource("11_efxa6")]
-position = Vector2(317, 508)
+[node name="BetaBall" parent="." unique_id=1651906983 instance=ExtResource("10_efxa6")]
+position = Vector2(-603, 553)
+
+[node name="OkinaBall" parent="." unique_id=1629520744 instance=ExtResource("11_dg77c")]
+position = Vector2(1037, 470)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

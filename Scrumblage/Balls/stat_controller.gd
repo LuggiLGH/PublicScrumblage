@@ -6,11 +6,11 @@ var base_stats := {}
 var modifiers := {}
 var final_stats := {} 
 
-enum ModType { ADD, MUL }
+enum ModType { ADD, MUL , OVERRIDE}
 
 class Modifier:
 	var type : int
-	var value : float
+	var value 
 	var id : String
 
 	func _init(_type, _value, _id):
@@ -51,6 +51,10 @@ func recalculate(stat: String):
 						add += mod.value
 					ModType.MUL:
 						mul *= mod.value
+						
+					ModType.OVERRIDE:
+						
+						mul = mod.value
 			
 		var final_value = (base + add) * mul
 		if typeof(base) == TYPE_INT:
@@ -72,5 +76,5 @@ func set_base_stat(stat, value):
 	base_stats[stat] = value
 	recalculate(stat)
 
-func get_stat(stat: String) -> float:
-	return final_stats.get(stat, base_stats.get(stat, 0.0))
+func get_stat(stat: String):
+	return final_stats.get(stat, base_stats.get(stat))

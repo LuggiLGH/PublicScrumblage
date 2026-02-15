@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://cnry6umasfeh5"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_4skmn"]
+[ext_resource type="Script" uid="uid://dyan8qtqdkxmx" path="res://Balls/Effects/Orbiter.gd" id="2_3xi2y"]
+[ext_resource type="Texture2D" uid="uid://cshaeh3rsgqsk" path="res://Balls/Fighters/Phil/shield.png" id="2_7rj7f"]
+[ext_resource type="Texture2D" uid="uid://g2bv656cksuf" path="res://Balls/Fighters/Phil/philthinking.png" id="2_o3i0t"]
+[ext_resource type="Script" uid="uid://dl1vrhyngax44" path="res://Balls/Fighters/Phil/phil_script.gd" id="2_tm0tn"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_uly0g"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_7xr27"]
+[ext_resource type="Texture2D" uid="uid://oojdxebvmvvi" path="res://Balls/Fighters/Phil/Phil.png" id="6_orr1p"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="7_omcqu"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="8_12wsi"]
+[ext_resource type="Texture2D" uid="uid://cw1a4vkpdbw6k" path="res://Balls/Fighters/Phil/PhilOw.png" id="10_jnfyr"]
+[ext_resource type="Texture2D" uid="uid://cigxptdere5gn" path="res://Balls/Fighters/Phil/PhilWise.png" id="11_meupe"]
+[ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="11_tm0tn"]
+[ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="12_orr1p"]
+[ext_resource type="Texture2D" uid="uid://cqw467od6pyjl" path="res://Balls/Fighters/Phil/bowling.png" id="15_rem26"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="16_do1su"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="16_jnfyr"]
+[ext_resource type="Texture2D" uid="uid://o08t61x8je3g" path="res://Balls/Fighters/Phil/bleach.png" id="16_pj186"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_j11p3"]
+[ext_resource type="Texture2D" uid="uid://bli6gsp38hb3o" path="res://Balls/Fighters/Phil/traffic.png" id="18_jnfyr"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_yndsc"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ykrum"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[node name="PhilBall" type="RigidBody2D" unique_id=1403036725]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_4skmn")
+velocity = 420.0
+bounce_speed_boost = 360.0
+normalizer_rate = 28.0
+
+[node name="PhilScript" type="Node" parent="." unique_id=815719418]
+script = ExtResource("2_tm0tn")
+
+[node name="ShieldOrbiter" type="Node2D" parent="." unique_id=1279070742]
+script = ExtResource("2_3xi2y")
+orbit_radius = 160.0
+
+[node name="Thinking" type="Sprite2D" parent="." unique_id=634331351]
+visible = false
+z_index = 2
+position = Vector2(0, -129)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_o3i0t")
+
+[node name="Icon" type="TextureRect" parent="Thinking" unique_id=621617056]
+offset_left = -40.0
+offset_top = -53.333313
+offset_right = 40.0
+offset_bottom = 26.666687
+pivot_offset = Vector2(40, 40)
+expand_mode = 1
+
+[node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_uly0g")
+ball = NodePath("..")
+contact_damage = 4
+knockback = 35.0
+self_knockback = 25.0
+crit_chance = 0.065
+
+[node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_7xr27")
+ball = NodePath("..")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1439285025]
+script = ExtResource("7_omcqu")
+
+[node name="AnimationPlayer" parent="Visuals" unique_id=159858464 node_paths=PackedStringArray("ball") instance=ExtResource("8_12wsi")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=192046388]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_orr1p")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=43949070]
+visible = false
+position = Vector2(0.21546973, 0)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("10_jnfyr")
+
+[node name="Pondering" type="Sprite2D" parent="Visuals" unique_id=656393294]
+visible = false
+position = Vector2(0.21546973, 0)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_meupe")
+
+[node name="HealthLabel2" parent="." unique_id=1128609305 node_paths=PackedStringArray("health_component") instance=ExtResource("16_do1su")]
+offset_left = -62.0
+offset_top = 47.0
+offset_right = 61.0
+offset_bottom = 116.0
+health_component = NodePath("../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("17_j11p3")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="." unique_id=2056518451]
+script = ExtResource("18_yndsc")
+
+[node name="StatsUI" type="Node" parent="." unique_id=2135162914]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=2045748137 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("19_ykrum")]
+offset_left = -123.0
+offset_top = 126.0
+offset_right = -83.0
+offset_bottom = 166.0
+health_manager = NodePath("../../HealthManager")
+meter_manager = NodePath("../../MeterManager")
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="2" unique_id=1728433949]
+texture = ExtResource("6_orr1p")
+
+[node name="Folder" parent="StatsUI/BallStatDisplay" index="1" unique_id=281327603]
+texture = ExtResource("11_tm0tn")
+
+[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+offset_right = 774.0
+scale = Vector2(0.68, 1)
+text = "PHIL AND SHIRT THE WARDROBE WARRIORS"
+
+[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
+offset_left = 65.0
+offset_right = 600.0
+text = "Phil's got a couple brand new plans, but Shirt's not so sure..."
+
+[node name="Bowling" type="TextureRect" parent="StatsUI/BallStatDisplay" unique_id=1837004926]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 170.0
+offset_right = 58.0
+offset_bottom = 235.0
+texture = ExtResource("15_rem26")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="StatsUI/BallStatDisplay/Bowling" unique_id=1931247594]
+z_index = 3
+layout_mode = 0
+offset_left = -29.0
+offset_top = -2.0
+offset_right = 94.0
+offset_bottom = 67.0
+text = "0"
+label_settings = ExtResource("16_jnfyr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bleach" type="TextureRect" parent="StatsUI/BallStatDisplay" unique_id=659670575]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 233.0
+offset_right = 58.0
+offset_bottom = 298.0
+texture = ExtResource("16_pj186")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="StatsUI/BallStatDisplay/Bleach" unique_id=2026920562]
+z_index = 3
+layout_mode = 0
+offset_left = -29.0
+offset_top = -1.0
+offset_right = 94.0
+offset_bottom = 68.0
+text = "0"
+label_settings = ExtResource("16_jnfyr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shield" type="TextureRect" parent="StatsUI/BallStatDisplay" unique_id=1355471788]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 296.0
+offset_right = 58.0
+offset_bottom = 361.0
+texture = ExtResource("2_7rj7f")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="StatsUI/BallStatDisplay/Shield" unique_id=561826028]
+z_index = 3
+layout_mode = 0
+offset_left = -29.0
+offset_top = -3.0
+offset_right = 94.0
+offset_bottom = 66.0
+text = "0"
+label_settings = ExtResource("16_jnfyr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Traffic" type="TextureRect" parent="StatsUI/BallStatDisplay" unique_id=2023618538]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 359.0
+offset_right = 58.0
+offset_bottom = 424.0
+texture = ExtResource("18_jnfyr")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="StatsUI/BallStatDisplay/Traffic" unique_id=1821024351]
+z_index = 3
+layout_mode = 0
+offset_left = -29.0
+offset_top = -6.0
+offset_right = 94.0
+offset_bottom = 63.0
+text = "0"
+label_settings = ExtResource("16_jnfyr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Silly" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
+script = ExtResource("12_orr1p")
+ball = NodePath("..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="StatsUI/BallStatDisplay"]

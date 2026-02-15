@@ -14,7 +14,7 @@ var time:float=0.0
 var froggy_list = []
 
 func _ready():
-	BehaviourScript
+	super()
 	ball.data_transfer.connect(powerup_boost)
 	EventManager.critted.connect(got_crit)
 	ball.bounce.connect(gain_speed)

@@ -28,7 +28,7 @@ script = ExtResource("1_1jwck")
 gpu_particles_2d = NodePath("GPUParticles2D")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=505507254]
-amount = 5
+amount = 4
 texture = ExtResource("2_1jwck")
 lifetime = 0.8
 randomness = 0.1

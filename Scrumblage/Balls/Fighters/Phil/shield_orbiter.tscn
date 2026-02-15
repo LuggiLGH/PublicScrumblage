@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cxikwnmmxv83v"]
+
+[ext_resource type="Texture2D" uid="uid://cshaeh3rsgqsk" path="res://Balls/Fighters/Phil/shield.png" id="1_kk2wi"]
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_mv40s"]
+[ext_resource type="Script" uid="uid://dnr5sjumah302" path="res://Balls/Effects/AntiRotateOrbiter.gd" id="2_jrbnt"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="3_p7jmu"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="6_it6ho"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="6_qlj35"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="7_jjrai"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="7_p7jmu"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="8_irdia"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mv40s"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mv40s"]
+radius = 49.25444
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6f1o7"]
+radius = 41.0
+
+[node name="Shield" type="RigidBody2D" unique_id=598568445]
+collision_layer = 112
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_mv40s")
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_mv40s")
+freeze_physics = true
+group = "Shield"
+velocity = 0.0
+bounce_speed_boost = 0.0
+metadata/_custom_type_script = "uid://ckpfcnw0bipfi"
+
+[node name="WeaponHitbox" parent="." unique_id=940235122 node_paths=PackedStringArray("ball") instance=ExtResource("3_p7jmu")]
+collision_mask = 32
+ball = NodePath("..")
+
+[node name="WeaponVisual" type="Node2D" parent="WeaponHitbox" unique_id=1736979833]
+
+[node name="Shield" type="Sprite2D" parent="WeaponHitbox/WeaponVisual" unique_id=1654260402]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_kk2wi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHitbox" unique_id=617658811]
+shape = SubResource("CircleShape2D_mv40s")
+debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="WeaponHitbox" unique_id=668897668 node_paths=PackedStringArray("ball")]
+script = ExtResource("7_jjrai")
+ball = NodePath("../..")
+ignore_clash = true
+projectile_deflect = true
+
+[node name="HitboxDamager" type="Node" parent="WeaponHitbox" unique_id=1947223672 node_paths=PackedStringArray("ball")]
+script = ExtResource("8_irdia")
+ball = NodePath("../..")
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337829247]
+shape = SubResource("CircleShape2D_6f1o7")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=892827039 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("6_qlj35")
+hitprocessor = NodePath("../HitProcessor")
+health = 1
+max_health = 1
+
+[node name="HitProcessor" type="Node" parent="." unique_id=1376070325 node_paths=PackedStringArray("ball")]
+script = ExtResource("7_p7jmu")
+ball = NodePath("..")
+
+[node name="Node" type="Node" parent="." unique_id=927493486 node_paths=PackedStringArray("anti_rotate_target")]
+script = ExtResource("2_jrbnt")
+anti_rotate_target = NodePath("..")
+
+[node name="StrLabel" type="Label" parent="." unique_id=438396751]
+z_index = 3
+offset_left = -62.0
+offset_top = -32.0
+offset_right = 61.0
+offset_bottom = 37.0
+text = "1"
+label_settings = ExtResource("6_it6ho")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="WeaponHitbox" to="WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="WeaponHitbox" to="WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="WeaponHitbox" to="WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="WeaponHitbox" to="WeaponHitbox" method="_on_body_exited"]

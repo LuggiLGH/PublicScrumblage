@@ -18,7 +18,7 @@ func update(value):
 	
 func add_skulls(value):
 	for i in range(value):
-		orbit_effect.add_orbit_sprite(icon.instantiate())
+		orbit_effect.add_orbit_thing(icon.instantiate())
 
 
 func _process(delta):

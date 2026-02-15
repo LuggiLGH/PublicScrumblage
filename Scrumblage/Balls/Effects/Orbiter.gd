@@ -6,13 +6,17 @@ extends Node2D
 var things: Array[Node2D] = []
 var angle_offset: float = 0.0
 
-func add_orbit_sprite(thing):
+func add_orbit_thing(thing):
 	add_child(thing)
+	thing.tree_exiting.connect(remove_thing.bind(thing))
 
 	things.append(thing)
 
 	update_spacing()
 
+func remove_thing(thing):
+	things.erase(thing)
+	
 func update_spacing():
 	var count = things.size()
 	if count == 0:
@@ -21,10 +25,7 @@ func update_spacing():
 	for i in range(count):
 		var angle = (TAU * i) / count
 
-		things[i].position = Vector2(
-			cos(angle),
-			sin(angle)
-		) * orbit_radius
+		things[i].position = Vector2(cos(angle),sin(angle)) * orbit_radius
 
 func _process(delta):
 	rotation += rotation_speed * delta

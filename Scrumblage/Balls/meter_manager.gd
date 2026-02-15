@@ -6,11 +6,22 @@ var meter=0
 signal meter_change
 signal meter_full
 signal meter_empty
+var meter_disabled=false
+
+func _ready():
+	EventManager.round_end.connect(disable_meter)
+
+func disable_meter():
+	meter_disabled=true
 
 func gain_meter(val):
+	if meter_disabled:
+		return
 	set_meter(meter+val)
 
 func set_meter(val):
+	if meter_disabled:
+		return
 	meter=max(min(val,max_meter),0)
 	meter_change.emit(meter)
 	
@@ -21,8 +32,12 @@ func set_meter(val):
 		meter_empty.emit()
 
 func clear_meter():
+	if meter_disabled:
+		return
 	set_meter(0.0)
 
 func lose_meter(val):
+	if meter_disabled:
+		return
 	set_meter(meter-val)
 	

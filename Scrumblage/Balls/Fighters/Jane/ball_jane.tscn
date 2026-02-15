@@ -91,7 +91,7 @@ script = ExtResource("10_cpyx8")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox/ClashBouncer")
-rotation_rate = 5.0
+rotation_rate = 4.5
 bounce_spin_boost = 7.0
 mood_trigger = NodePath("../Sneaky")
 

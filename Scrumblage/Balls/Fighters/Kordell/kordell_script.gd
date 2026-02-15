@@ -34,10 +34,13 @@ func impact(data):
 		return
 	if victim.team!=ball.team:
 		if victim.group =="Main":
-			update_scale()
-			print(id)
 			if id == "BLITZ":
 				meter_manager.meter=90
+			else:
+				
+				meter_manager.gain_meter(1.5)
+			
+			update_scale()
 		
 
 func update_scale():
@@ -63,7 +66,7 @@ func _physics_process(delta):
 		return
 	
 	
-	meter_manager.gain_meter(9.5*delta)
+	meter_manager.gain_meter(8*delta)
 	update_scale()
 	
 	time+=1

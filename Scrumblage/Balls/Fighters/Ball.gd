@@ -6,6 +6,7 @@ signal bounce_ball
 signal touch_weapon
 var stat_controller:StatController
 @export var enabled:bool=true
+@export var freeze_physics:bool=false
 @export var group:String="Main"
 @export var velocity:float =500.0
 
@@ -66,7 +67,10 @@ func _ready():
 func update_stats(stat_name,new_val):
 	match stat_name:
 		"Global.Enabled":
-			set_deferred("freeze",!new_val)
+			if freeze_physics==false:
+				set_deferred("freeze",!new_val)
+			else:
+				set_deferred("freeze",true)
 			if new_val:
 				set_deferred("process_mode",Node.PROCESS_MODE_INHERIT)
 			else:

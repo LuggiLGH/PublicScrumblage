@@ -114,6 +114,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=2077913699 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_uq4i4")
 ball = NodePath("../../../../..")
+damage = 2
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1582419570]
 position = Vector2(-1, 0)
@@ -139,19 +140,6 @@ offset_right = -83.0
 offset_bottom = 141.0
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
-metadata/_edit_use_anchors_ = true
-
-[node name="Healthbar" parent="StatsUI/BallStatDisplay" index="0"]
-metadata/_edit_use_anchors_ = true
-
-[node name="HealthLabel" parent="StatsUI/BallStatDisplay" index="1"]
-metadata/_edit_use_anchors_ = true
-
-[node name="Meterbar" parent="StatsUI/BallStatDisplay" index="2"]
-metadata/_edit_use_anchors_ = true
-
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay" index="3"]
-texture = ExtResource("6_qaflo")
 metadata/_edit_use_anchors_ = true
 
 [node name="Calm" type="Node2D" parent="." unique_id=1185308695 node_paths=PackedStringArray("ball")]
