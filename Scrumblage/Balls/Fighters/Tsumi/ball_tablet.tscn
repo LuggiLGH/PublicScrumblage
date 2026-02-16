@@ -40,7 +40,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_s0ffr")
-group = "Minion"
+groups = Array[String](["Minion", "Robot"])
 velocity = 580.0
 bounce_speed_boost = 360.0
 

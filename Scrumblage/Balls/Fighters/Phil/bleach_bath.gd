@@ -4,12 +4,12 @@ var timer:float=0.0
 var strength = 1
 var str
 func _ready():
-	await STimer.delay(5.0)
+	await STimer.delay(4.0)
 	queue_free()
 
 func _physics_process(delta):
 	timer+=delta
-	if timer>0.35:
+	if timer>0.5:
 		timer=0.0
 		heal()
 
@@ -20,6 +20,7 @@ func heal():
 		if !i is BallBodyBase:
 			continue
 		if i.team == team:
-			StatusEffectManager.set_effect(i,"HEALING",max(1,int(str*0.35)))
+			if i.is_in_group("Main"):
+				StatusEffectManager.set_effect(i,"HEALING",max(1,int(str*0.35)))
 		else:
-			StatusEffectManager.set_effect(i,"BURNING",max(1,int(str*0.35)))
+			StatusEffectManager.set_effect(i,"TOXIC",max(1,int(str*0.35)))

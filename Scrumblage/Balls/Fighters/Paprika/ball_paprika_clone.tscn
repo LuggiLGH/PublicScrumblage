@@ -32,7 +32,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_8ig4o")
-group = "Turret"
+groups = Array[String](["Minion"])
 
 [node name="ContactDamager" type="Node" parent="." unique_id=325447552 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_2rq7d")

@@ -17,7 +17,7 @@ func hit_check(data):
 	if attacker==ball:
 		StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
 		delete()
-		if victim.group!="Main":
+		if !victim.is_in_group("Main"):
 			return
 		connected.emit()
 		

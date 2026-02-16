@@ -195,6 +195,12 @@ text = "Hiro the Hero"
 [node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
 text = "Level up "
 
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" parent_id_path=PackedInt32Array(508223044, 2081690940) index="0" unique_id=1997730014]
+offset_left = -272.0
+offset_top = -322.0
+offset_right = 278.0
+offset_bottom = 378.0
+
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1700896742]
 layout_mode = 1
 anchors_preset = -1

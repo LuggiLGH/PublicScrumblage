@@ -53,6 +53,7 @@ script = ExtResource("2_tm0tn")
 [node name="ShieldOrbiter" type="Node2D" parent="." unique_id=1279070742]
 script = ExtResource("2_3xi2y")
 orbit_radius = 160.0
+rotation_speed = 2.0
 
 [node name="Thinking" type="Sprite2D" parent="." unique_id=634331351]
 visible = false

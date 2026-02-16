@@ -43,7 +43,7 @@ func hit_increase(data):
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
 	if attacker==ball and type=="WEAPON" and fist_active==false:
-		if victim.group!="Main":
+		if !victim.is_in_group("Main"):
 			return
 		increase_stack()
 	if attacker==fist_ball:

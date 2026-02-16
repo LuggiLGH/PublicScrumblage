@@ -13,7 +13,7 @@ func _on_area_2d_body_entered(body):
 		return
 	if body is BallBodyBase:
 		if body.team==team:
-			if body.group!="Main":
+			if !body.is_in_group("Main"):
 				return
 			body.data_transfer.emit(data)
 			body.set_velocity(body.get_velocity().normalized()*(body.get_velocity().length()+275))

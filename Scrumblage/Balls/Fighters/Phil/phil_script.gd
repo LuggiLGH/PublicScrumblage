@@ -67,8 +67,8 @@ func remove_mirror(mirr):
 func hit_success(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
-	if attacker==ball and victim.group=="Main":
-		meter_manager.gain_meter(20)
+	if attacker==ball and victim.is_in_group("Main"):
+		meter_manager.gain_meter(12.5)
 	
 func add_shield():
 	item_pool[pool_position]["STR"]+=1
@@ -110,18 +110,21 @@ func done_think():
 	##Shield Move
 	if item_pool[pool_position]["ID"]!="SHIELD":
 		spawn_thing(ball)
-		await STimer.delay(mirror_delay)
+		await get_tree().physics_frame
 		mirror_spawns()
+		finished_pondering.emit()
 	elif pool_position==3:
 		add_shield()
-		await STimer.delay(mirror_delay)
+		await get_tree().physics_frame
 		mirror_shield()
-	finished_pondering.emit()
+		finished_pondering.emit()
 	
 var mirror_delay = 1.0
 func _process(delta):
 	if ball.freezed:
 		return
+	
+	meter_manager.gain_meter(4*delta) 
 	
 	if pondering:
 		ponder_counter+=delta
@@ -131,11 +134,10 @@ func _process(delta):
 		return
 	
 	counter+=delta
-	if counter>3.85:
+	if counter>4:
 		counter=0.0
 		ponder()
 	
-	meter_manager.gain_meter(2*delta) 
 
 func ponder():
 	sc.set_base_stat("Mood.trigger_chance",0.0)
@@ -143,7 +145,7 @@ func ponder():
 	pondering=true
 	
 	pool_position=randi_range(0,3)
-	#pool_position=3
+	#pool_position=2
 	
 	pondering_icon.emit(item_pool[pool_position]["ICON"])
 	think()
@@ -166,11 +168,8 @@ func spawn_thing(spawner):
 	clone.hitstop_effect(ball.freezed)
 	#ball.get_parent().call_deferred("add_child",clone)
 	ball.get_parent().add_child(clone)
-	await get_tree().physics_frame
-	clone.set_velocity(rand_dir*700)
-	
-	
 	clone.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
+	
 	match item_pool[pool_position]["ID"]:
 		"BLEACH":
 			clone.get_node("SCRIPT").str=item_pool[pool_position]["STR"]
@@ -181,6 +180,10 @@ func spawn_thing(spawner):
 		"BOWLING":
 			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
 	update_numbers()
+	await get_tree().physics_frame
+	clone.set_velocity(rand_dir*700)
+	
+	
 	
 
 func mirror_spawns():

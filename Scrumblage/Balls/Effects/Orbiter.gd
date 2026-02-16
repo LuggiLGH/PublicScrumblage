@@ -28,4 +28,6 @@ func update_spacing():
 		things[i].position = Vector2(cos(angle),sin(angle)) * orbit_radius
 
 func _process(delta):
+	if HitstopManager.hitstopped:
+		return
 	rotation += rotation_speed * delta

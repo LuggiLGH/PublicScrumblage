@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://ba5h82jbk1nmx" path="res://Assets/Angry.png" id="5_8j3cl"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="6_t2r4s"]
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="7_t2r4s"]
+[ext_resource type="Script" uid="uid://ius8p7a0fle7" path="res://splashart.gd" id="9_v81r7"]
+[ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Balls/Fighters/Mandalyn/name_mandalyn.wav" id="10_xnscd"]
+[ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="11_iwjtb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
 font_size = 36
@@ -129,3 +132,21 @@ asdlasdandlnaslnlnalsndnlasklnd
 asbkdajkdjnasjnalsdklaklmsmkdmkl"
 label_settings = SubResource("LabelSettings_t2r4s")
 autowrap_mode = 3
+
+[node name="VsSplash" type="Node" parent="." unique_id=2023632038]
+
+[node name="SPLASHART" type="Control" parent="VsSplash" unique_id=2081690940]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("9_v81r7")
+name_sound = ExtResource("10_xnscd")
+
+[node name="TextureRect" type="TextureRect" parent="VsSplash/SPLASHART" unique_id=1997730014]
+layout_mode = 0
+offset_left = -500.0
+offset_top = -375.0
+offset_right = 500.0
+offset_bottom = 1025.0
+texture = ExtResource("11_iwjtb")
+expand_mode = 4
+stretch_mode = 4

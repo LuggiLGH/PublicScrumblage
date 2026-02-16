@@ -141,11 +141,10 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_3ehy6")
-group = "Minion"
+groups = Array[String](["Minion"])
 
-[node name="MandalynScript" type="Node" parent="." unique_id=1366621914 node_paths=PackedStringArray("ball", "fist_ball")]
+[node name="MandalynScript" type="Node" parent="." unique_id=1366621914 node_paths=PackedStringArray("fist_ball")]
 script = ExtResource("2_5k0dw")
-ball = NodePath("..")
 fist_ball = NodePath("../FistBall/FistBall")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=94343719 node_paths=PackedStringArray("ball")]

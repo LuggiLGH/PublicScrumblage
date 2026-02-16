@@ -27,7 +27,7 @@ func hit(data):
 	var victim = data["VICTIM"]
 	var damage = data["DAMAGE"]
 	if attacker==ball:
-		if victim.group!="Main":
+		if !victim.is_in_group("Main"):
 			return
 		if alive:
 			meter_manager.gain_meter(damage*(1))

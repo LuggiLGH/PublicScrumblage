@@ -8,16 +8,15 @@ signal critter
 
 signal round_start
 signal round_end
+signal won
 
 var round_time:float=99.0
 var round_ongoing=false
 
-func _ready():
-	await get_tree().create_timer(3).timeout
-	EventManager.round_start.emit()
-	start_round()
 
 func start_round():
+	
+	EventManager.round_start.emit()
 	round_ongoing=true
 	round_time=99.0
 

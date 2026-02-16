@@ -34,7 +34,7 @@ func decay_destruct():
 			check_array.append(i)
 	if check_array.size()<=0:
 		return
-	await get_tree().create_timer(max(0.05,0.7-decay_val*0.075)).timeout
+	await get_tree().create_timer(max(0.05,0.25-decay_val*0.0075)).timeout
 	set_health(health-1)
 	decay_destruct()
 	

@@ -39,7 +39,7 @@ func hit_check(data):
 		
 		if !active:
 			
-			if victim.group!="Main":
+			if !victim.is_in_group("Main"):
 				return
 			#meter_manager.gain_meter(10)
 		else:

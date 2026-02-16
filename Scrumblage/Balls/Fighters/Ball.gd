@@ -7,7 +7,7 @@ signal touch_weapon
 var stat_controller:StatController
 @export var enabled:bool=true
 @export var freeze_physics:bool=false
-@export var group:String="Main"
+@export var groups:Array[String]=["Main"]
 @export var velocity:float =500.0
 
 var freezed=true
@@ -48,7 +48,8 @@ func _enter_tree():
 	EventManager.critted.connect(critted)
 	
 	EventManager.round_start.connect(start_match)
-	add_to_group(group)
+	for group in groups:
+		add_to_group(group)
 	
 	HitstopManager.set_stop.connect(hitstop_effect)
 	bounce.connect(speed_bounce_boost)
@@ -88,6 +89,12 @@ func update_stats(stat_name,new_val):
 		"Ball.gravity_scale":
 			gravity_scale=new_val
 		"Ball.linear_velocity":
+			if name=="PhilMirrorBall":
+				print("PMB")
+				print(prefreeze_l_velocity)
+				print(linear_velocity)
+				print(new_val)
+			
 			if freezed:
 				#last_movement_vector=new_val
 				prefreeze_l_velocity=new_val
@@ -101,6 +108,9 @@ func set_team(tname):
 	team_setted.emit(tname)
 	
 func speed_bounce_boost():
+	
+	if name=="PhilMirrorBall":
+		print("Bounce")
 	set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
 
 
@@ -119,7 +129,7 @@ func add_velocity(val):
 func _physics_process(delta):
 	if linear_velocity==Vector2.ZERO:
 		return
-	last_movement_vector=linear_velocity
+	prefreeze_l_velocity=linear_velocity
 	
 	var target_vel = linear_velocity.normalized() * velocity
 	var diff = target_vel - linear_velocity
@@ -134,6 +144,8 @@ func hitstop_effect(truefalse):
 	if truefalse and freezed==false:
 		hitstop.emit(true)
 		freezed=true
+		if name=="PhilMirrorBall":
+			print("Hitstop")
 		set_velocity(prefreeze_l_velocity)
 		linear_velocity = Vector2.ZERO
 		prefreeze_a_velocity=angular_velocity
@@ -142,6 +154,8 @@ func hitstop_effect(truefalse):
 	elif !truefalse and freezed==true:
 		hitstop.emit(false)
 		freezed=false
+		if name=="PhilMirrorBall":
+			print("Hitstop2")
 		set_velocity(prefreeze_l_velocity)
 		angular_velocity=prefreeze_a_velocity
 		#gravity_scale = prefreeze_gravity

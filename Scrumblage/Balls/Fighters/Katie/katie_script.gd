@@ -24,7 +24,7 @@ func clear_turrets():
 		i.queue_free()
 
 func hit_turret(target:BallBodyBase):
-	if target.group=="Turret" and target.team==ball.team:
+	if target.is_in_group("Robot") and target.team==ball.team:
 		if target.stat_controller.get_stat("HealthManager.health")< target.stat_controller.get_stat("HealthManager.max_health"):
 			target.stat_controller.set_base_stat("HealthManager.health",target.stat_controller.get_stat("HealthManager.health")+10)
 			rotater.flipper()
@@ -43,7 +43,7 @@ func hit_meter(data):
 	if attacker==ball:
 		if victim==null:
 			return
-		if victim.group!="Main":
+		if !victim.is_in_group("Main"):
 			return
 		#meter_manager.gain_meter(12.5)
 	return
@@ -79,12 +79,13 @@ func ability():
 	clone.last_movement_vector=rand_dir
 	clone.tree_exiting.connect(remove_turret.bind(clone))
 	clone.hitstop_effect(ball.freezed)
-	#ball.get_parent().call_deferred("add_child",clone)
-	ball.get_parent().add_child(clone)
+	ball.get_parent().call_deferred("add_child",clone)
+	#ball.get_parent().add_child(clone)
+	await clone.ready
 	clone.get_node("TurretScript").katie=ball
 
 func scrap_meter():
-	meter_manager.gain_meter(30) 
+	meter_manager.gain_meter(35) 
 
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:

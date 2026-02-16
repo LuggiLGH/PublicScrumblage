@@ -33,7 +33,7 @@ func impact(data):
 	if attacker!=ball:
 		return
 	if victim.team!=ball.team:
-		if victim.group =="Main":
+		if victim.is_in_group("Main"):
 			if id == "BLITZ":
 				meter_manager.meter=90
 			else:
@@ -122,7 +122,7 @@ func pre_calc_path():
 	for i in zip_targets:
 		var data = zip_data.duplicate()
 		data["VICTIM"]=i
-		if i.group=="Main":
+		if i.is_in_group("Main"):
 			hit_check=true
 		else:
 			data["CRIT_CHANCE"]=0.0

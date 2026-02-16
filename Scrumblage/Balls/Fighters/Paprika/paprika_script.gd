@@ -26,7 +26,7 @@ func gain(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	
-	if victim.group!="Main":
+	if !victim.is_in_group("Main"):
 		return
 	if attacker==ball:
 		meter_manager.gain_meter(25)

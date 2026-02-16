@@ -4,6 +4,7 @@ extends Node
 
 var effect_list = {
 	"BURNING":preload("res://Balls/Effects/burning.tscn"),
+	"TOXIC":preload("res://Balls/Effects/toxic.tscn"),
 	"ELECTRO":preload("res://Balls/Effects/electrocuted.tscn"),
 	"HEALING":preload("res://Balls/Effects/healing.tscn"),
 	"SLEEPING":preload("res://Balls/Effects/sleeping.tscn"),

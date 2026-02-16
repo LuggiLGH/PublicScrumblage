@@ -33,7 +33,7 @@ angular_velocity = 0.87266463
 angular_damp_mode = 1
 constant_torque = 50.0
 script = ExtResource("1_lkgbg")
-group = "Minion"
+groups = Array[String](["Minion"])
 bounce_speed_boost = 400.0
 bounce_sfx = ""
 

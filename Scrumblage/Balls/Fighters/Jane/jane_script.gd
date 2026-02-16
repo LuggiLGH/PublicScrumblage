@@ -59,7 +59,7 @@ func stab(data):
 	var victim=data["VICTIM"]
 	if attacker!=ball:
 		return
-	if victim.group!="Main":
+	if !victim.is_in_group("Main"):
 		return
 	meter_manager.gain_meter(30)
 	if stealthed:

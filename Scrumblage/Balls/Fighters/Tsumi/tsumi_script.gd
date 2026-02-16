@@ -34,7 +34,7 @@ func hit_thing(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	if attacker==ball:
-		if victim.group=="Main":
+		if victim.is_in_group("Main"):
 			#if !active:
 			set_count(count+1)
 	return

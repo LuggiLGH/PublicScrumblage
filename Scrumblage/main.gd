@@ -1,4 +1,89 @@
 extends Node2D
-@export var time_scale=1.0
+
+@export var ball1_res:Resource
+@export var ball2_res:Resource
+@onready var spawnpos_1 = $Spawnpos1
+@onready var spawnpos_2 = $Spawnpos2
+@onready var b_stat_marker = $BStatMarker
+@onready var vs_spawn_1 = $VS/VsSpawn1
+@onready var vs_spawn_2 = $VS/VsSpawn2
+
+var offseter:float=150.0
+var hor_offseter:float = 640
+
 func _ready():
-	Engine.time_scale=time_scale
+	if ball1_res:
+		var b1=ball1_res.instantiate()
+		b1.global_position=spawnpos_1.global_position
+		add_child(b1)
+	if ball2_res:
+		var b2=ball2_res.instantiate()
+		b2.global_position=spawnpos_2.global_position
+		add_child(b2)
+	
+	var counter:int=0
+	for i in get_tree().get_nodes_in_group("BStats"):
+		i.position=b_stat_marker.position+Vector2(counter%2*hor_offseter,floor(counter/2)*offseter)
+		counter+=1
+	
+	var arts =get_tree().get_nodes_in_group("SplashArt")
+	
+	$VS/Left/SplashName.text=arts[0].name_text
+	$VS/Right/SplashName.text=arts[1].name_text
+	
+	arts[0].reparent(flame_left)
+	arts[1].reparent(flame_right)
+	arts[0].rotation=-flame_left.rotation
+	arts[1].rotation=-flame_right.rotation
+	arts[0].global_position=vs_spawn_1.global_position
+	arts[1].global_position=vs_spawn_2.global_position
+	
+	await get_tree().create_timer(0.5).timeout
+	sound_names(arts[0].name_sound,arts[1].name_sound)
+	
+	await get_tree().create_timer(0.7).timeout
+	slide_out_and_back($VS/Left,$VS/Left.global_position+Vector2(-700,0))
+	slide_out_and_back($VS/Right,$VS/Right.global_position+Vector2(700,0))
+	
+	await get_tree().create_timer(2).timeout
+	sliding=true
+	
+	await get_tree().create_timer(0.55).timeout
+	sliding=false
+	await get_tree().create_timer(3).timeout
+	
+	EventManager.start_round()
+	
+const VERSUS = preload("uid://ckm5fu7oe6brp")
+var sliding=false
+
+func _process(delta):
+	if !sliding:
+		return
+	$Camera2D.add_quake(3)
+
+func slide_out_and_back(node, a: Vector2) -> void:
+	node.visible = true
+
+	var tween = get_tree().create_tween()
+	tween.tween_interval(2.3)
+	tween.tween_property(node, "global_position", a, 0.65).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	tween.tween_callback(func(): node.visible = false)
+
+func sound_names(s1,s2):
+	audio_stream_player.stream=s1
+	audio_stream_player.play()
+	await get_tree().create_timer(1).timeout
+	
+	audio_stream_player.stream=VERSUS
+	audio_stream_player.play()
+	
+	await get_tree().create_timer(0.8).timeout
+	
+	audio_stream_player.stream=s2
+	audio_stream_player.play()
+	
+@onready var audio_stream_player = $VS/AudioStreamPlayer
+
+@onready var flame_left = $VS/Left/FlameLeft
+@onready var flame_right = $VS/Right/FlameRight

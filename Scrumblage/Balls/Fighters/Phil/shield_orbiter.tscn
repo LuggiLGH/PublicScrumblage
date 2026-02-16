@@ -18,10 +18,10 @@ bounce = 1.0
 radius = 49.25444
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6f1o7"]
-radius = 41.0
+radius = 49.010204
 
 [node name="Shield" type="RigidBody2D" unique_id=598568445]
-collision_layer = 112
+collision_layer = 48
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_mv40s")
 gravity_scale = 0.0
@@ -30,7 +30,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_mv40s")
 freeze_physics = true
-group = "Shield"
+groups = Array[String](["Orbiter"])
 velocity = 0.0
 bounce_speed_boost = 0.0
 metadata/_custom_type_script = "uid://ckpfcnw0bipfi"
@@ -42,7 +42,7 @@ ball = NodePath("..")
 [node name="WeaponVisual" type="Node2D" parent="WeaponHitbox" unique_id=1736979833]
 
 [node name="Shield" type="Sprite2D" parent="WeaponHitbox/WeaponVisual" unique_id=1654260402]
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("1_kk2wi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHitbox" unique_id=617658811]

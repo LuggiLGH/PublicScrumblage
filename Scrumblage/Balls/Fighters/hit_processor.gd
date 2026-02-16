@@ -101,6 +101,7 @@ func hit_reg(data):
 	elif attacker==ball:
 		if self_knockback!=null and dir!=null:
 			if self_knockback>0.0 and knockback_scale!=0.0:
+		
 				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback*knockback_scale))
 
 

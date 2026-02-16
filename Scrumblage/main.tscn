@@ -3,14 +3,17 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="Script" uid="uid://bxma4rw106cob" path="res://Balls/p_stat_marker.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="2_efxa6"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="10_efxa6"]
-[ext_resource type="PackedScene" uid="uid://db48jhwuboowx" path="res://Balls/Fighters/Okina/ball_okina.tscn" id="11_dg77c"]
+[ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://ctv1h2ph2jvwf" path="res://Assets/VS.png" id="11_ycdy4"]
+[ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://flame_vs_looper.gd" id="12_dg77c"]
+[ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -34,6 +37,8 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
+ball1_res = ExtResource("2_4c57u")
+ball2_res = ExtResource("2_efxa6")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -75,7 +80,7 @@ shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="LeftWall" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1248243036]
-position = Vector2(-484, -285.00006)
+position = Vector2(-483, -285.00006)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -127,10 +132,6 @@ position = Vector2(759.9999, 1706)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
-[node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
-position = Vector2(42, 892.07635)
-script = ExtResource("2_0xm2m")
-
 [node name="Timer" type="Label" parent="." unique_id=1077334379]
 offset_left = 578.0
 offset_top = 37.07637
@@ -157,11 +158,94 @@ texture = ExtResource("5_272bh")
 position = Vector2(-116, 84.07637)
 stream = ExtResource("5_7mycd")
 
-[node name="BetaBall" parent="." unique_id=1651906983 instance=ExtResource("10_efxa6")]
-position = Vector2(-603, 553)
+[node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
+position = Vector2(279, 466)
 
-[node name="OkinaBall" parent="." unique_id=1629520744 instance=ExtResource("11_dg77c")]
-position = Vector2(1037, 470)
+[node name="Spawnpos2" type="Marker2D" parent="." unique_id=1654661731]
+position = Vector2(1060, 466)
+
+[node name="VS" type="Control" parent="." unique_id=1889778736]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_top = 188.0
+offset_bottom = 188.0
+
+[node name="VsSpawn1" type="Marker2D" parent="VS" unique_id=1758759911]
+position = Vector2(301, 364)
+
+[node name="VsSpawn2" type="Marker2D" parent="VS" unique_id=1024288539]
+position = Vector2(1025, 224)
+
+[node name="Left" type="Node2D" parent="VS" unique_id=1674172686]
+
+[node name="FlameLeft" type="ColorRect" parent="VS/Left" unique_id=397014866]
+clip_children = 1
+offset_left = -239.0
+offset_top = -543.0
+offset_right = 840.0
+offset_bottom = 1281.0
+rotation = 0.18041053
+
+[node name="Sprite2D" type="Sprite2D" parent="VS/Left/FlameLeft" unique_id=1573219939]
+z_index = 12
+position = Vector2(1076.6443, 842.48755)
+rotation = -0.18041053
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("11_ycdy4")
+
+[node name="Flame" type="Sprite2D" parent="VS/Left/FlameLeft" unique_id=181457423]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(1076.6443, 842.4875)
+rotation = -0.18041053
+scale = Vector2(3, 3.6810813)
+texture = ExtResource("11_efxa6")
+hframes = 4
+vframes = 5
+script = ExtResource("12_dg77c")
+
+[node name="SplashName" type="Label" parent="VS/Left" unique_id=1741781691]
+offset_left = 12.0
+offset_top = -119.0
+offset_right = 728.0
+offset_bottom = 11.0
+text = "MANDALYN"
+label_settings = ExtResource("14_w48qg")
+horizontal_alignment = 1
+
+[node name="Right" type="Node2D" parent="VS" unique_id=952523888]
+
+[node name="FlameRight" type="ColorRect" parent="VS/Right" unique_id=2044048258]
+clip_children = 1
+offset_left = 856.99994
+offset_top = -542.99994
+offset_right = 1936.0
+offset_bottom = 1281.0
+rotation = 0.18041053
+
+[node name="Flame" type="Sprite2D" parent="VS/Right/FlameRight" unique_id=1800994451]
+modulate = Color(0, 0.5666666, 1, 1)
+position = Vector2(-1.567688, 1039.1465)
+rotation = -0.18041053
+scale = Vector2(3, 3.6810818)
+texture = ExtResource("11_efxa6")
+hframes = 4
+vframes = 5
+script = ExtResource("12_dg77c")
+
+[node name="SplashName" type="Label" parent="VS/Right" unique_id=482404452]
+offset_left = 571.0
+offset_top = 965.0
+offset_right = 1291.0
+offset_bottom = 1095.0
+text = "MANDALYN"
+label_settings = ExtResource("14_w48qg")
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="VS" unique_id=346391025]
+
+[node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
+position = Vector2(42, 892.07635)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

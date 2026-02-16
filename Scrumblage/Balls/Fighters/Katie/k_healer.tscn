@@ -17,7 +17,7 @@ friction = 0.0
 radius = 55.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tahpy"]
-radius = 252.3886
+radius = 307.0065
 
 [node name="KatieHealer" type="RigidBody2D" unique_id=753854148]
 collision_layer = 112
@@ -32,7 +32,7 @@ linear_damp_mode = 1
 linear_damp = 100.0
 angular_damp_mode = 1
 script = ExtResource("1_6pxrk")
-group = "Turret"
+groups = Array[String](["Turret", "Robot"])
 velocity = 0.0
 bounce_speed_boost = 0.0
 normalizer_rate = 80.0
@@ -80,7 +80,7 @@ max_health = 20
 
 [node name="DottedLines" type="Sprite2D" parent="." unique_id=524354069]
 modulate = Color(2.2140146e-06, 0.59673566, 0.4882775, 0.36078432)
-scale = Vector2(0.65, 0.65)
+scale = Vector2(0.79, 0.79)
 texture = ExtResource("9_vnr8g")
 
 [node name="HealingZone" type="Area2D" parent="." unique_id=877113499]

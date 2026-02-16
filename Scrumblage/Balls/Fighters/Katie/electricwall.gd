@@ -50,7 +50,7 @@ func _on_body_entered(body):
 			return
 		var dir = get_knockback_dir(t1.global_position,t2.global_position,body.global_position)
 
-		var data_dict={"DAMAGE":2,
+		var data_dict={"DAMAGE":3,
 			"VICTIM":body,
 			"KNOCKBACK":100,
 			"DIRECTION":dir,
