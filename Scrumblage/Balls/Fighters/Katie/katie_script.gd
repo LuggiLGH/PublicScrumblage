@@ -33,7 +33,7 @@ func hit_turret(target:BallBodyBase):
 			ball.set_velocity(dir*ball.get_velocity().length())
 			SoundQueue.play("res://Sounds/Tf2 SFX Wrench.wav",1.0,0.5)
 	
-			HitstopManager.set_histop(0.15)
+			HitstopManager.set_histop(0.1)
 
 func hit_meter(data):
 	var attacker = data.get("ATTACKER",null)

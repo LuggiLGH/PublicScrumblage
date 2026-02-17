@@ -6,7 +6,6 @@ extends BehaviourScript
 @onready var visuals = $"../Visuals"
 @onready var meter_manager = $"../MeterManager"
 
-
 var time:float=0.0
 
 func _ready():
@@ -35,10 +34,12 @@ func impact(data):
 	if victim.team!=ball.team:
 		if victim.is_in_group("Main"):
 			if id == "BLITZ":
-				meter_manager.meter=90
+				meter_manager.meter=80
+				in_a_row+=1
+				hit_confirm=true
 			else:
 				
-				meter_manager.gain_meter(1.5)
+				meter_manager.gain_meter(7.5)
 			
 			update_scale()
 		
@@ -66,7 +67,7 @@ func _physics_process(delta):
 		return
 	
 	
-	meter_manager.gain_meter(8*delta)
+	meter_manager.gain_meter(10*delta)
 	update_scale()
 	
 	time+=1
@@ -98,13 +99,15 @@ var zip_targets = []
 var exit_position
 var exit_direction
 @onready var scast = $"../Ability/ShapeCast2D"
-var zip_data = {"ID":"BLITZ","TYPE":"BLITZ","CRIT_CHANCE":1.0,"CRIT_MULTIPLIER":2.0,"DAMAGE":4,"HITSTOP_OVERRIDE":0.45}
-var blitz_count:int = 5
+var zip_data = {"ID":"BLITZ","TYPE":"BLITZ","CRIT_CHANCE":1.0,"CRIT_MULTIPLIER":1.5,"DAMAGE":4,"HITSTOP_OVERRIDE":0.45}
+var blitz_count:int = 6
+var in_a_row=0
+var hit_confirm=false
 
 func pre_calc_path():
 	point_paths.clear()
 	zip_targets.clear()
-	calc_loop(ball.global_position,ball.get_velocity().normalized(),blitz_count)
+	calc_loop(ball.global_position,ball.get_velocity().normalized(),max(4,blitz_count))
 
 	#var start = point_paths.pop_front()
 	#line.global_position=start
@@ -117,7 +120,7 @@ func pre_calc_path():
 	bloop_line()
 	SoundQueue.play("res://Sounds/blitz.wav",1,1)
 	HitstopManager.set_histop(0.3)
-	
+	hit_confirm=false
 	var hit_check=false
 	for i in zip_targets:
 		var data = zip_data.duplicate()
@@ -126,9 +129,13 @@ func pre_calc_path():
 			hit_check=true
 		else:
 			data["CRIT_CHANCE"]=0.0
-			data["DAMAGE"]=zip_data["DAMAGE"]*2
+			data["DAMAGE"]=4
 		EventManager.hit.emit(data)
-		
+	
+	await STimer.delay(0.01)
+	if hit_check==false or hit_confirm==false:
+		in_a_row=0
+	print(in_a_row)
 		
 		
 	
@@ -138,7 +145,7 @@ func bloop_line():
 
 	var tween = create_tween()
 
-	tween.tween_property(line, "width", 52.0, 0.08)\
+	tween.tween_property(line, "width", 55.0, 0.08)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_OUT)
 
@@ -160,6 +167,7 @@ func calc_loop(position,direction,count):
 	set_cast(direction)
 	cast.force_raycast_update()
 	scast.force_shapecast_update()
+
 	
 	var point=cast.get_collision_point()
 	point = point+point.direction_to(Global.center)

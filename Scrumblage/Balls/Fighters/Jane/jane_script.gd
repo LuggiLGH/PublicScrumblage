@@ -21,12 +21,12 @@ func stealth_activate():
 		ball.set_collision_layer_value(6,false)
 		ball.set_collision_layer_value(7,false)
 		ball.set_modulate(Color("ffffff70"))
-		sc.set_base_stat("Ball.velocity",650)
+		sc.set_base_stat("Ball.velocity",820)
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
 		sc.set_base_stat("Mood.trigger_chance",0.35)
-		sc.set_base_stat("Rotater.rotation_rate",4.5)
+		sc.set_base_stat("Rotater.rotation_rate",11)
 		
 
 
@@ -37,11 +37,11 @@ func stealth_end():
 	ball.set_collision_layer_value(6,true)
 	ball.set_collision_layer_value(7,true)
 	ball.set_modulate(Color("ffffff"))
-	sc.set_base_stat("Ball.velocity",500)
+	sc.set_base_stat("Ball.velocity",650)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
 	
 	sneaky.aggress=false
-	sc.set_base_stat("Mood.trigger_chance",0.15)
+	sc.set_base_stat("Mood.trigger_chance",0.1)
 	sc.set_base_stat("Rotater.rotation_rate",8)
 	
 
@@ -50,7 +50,7 @@ func _physics_process(delta):
 		#stealthed_duration+=delta
 		#print(stealthed_duration)
 		#print(0.15+0.02*stealthed_duration)
-		meter_manager.lose_meter(0.2+0.1*stealthed_mod)
+		meter_manager.lose_meter(0.35)
 	else:
 		meter_manager.gain_meter(2*delta) 
 

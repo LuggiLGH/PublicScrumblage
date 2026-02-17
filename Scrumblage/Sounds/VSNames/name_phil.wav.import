@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dcghvlqja8mrg"
-path="res://.godot/imported/name_phil.wav-fc25eec4879f19c31e1250492a06a465.sample"
+path="res://.godot/imported/name_phil.wav-d2cb5716c4aba8d68e25e6cf59e4d299.sample"
 
 [deps]
 
-source_file="res://Balls/Fighters/Phil/name_phil.wav"
-dest_files=["res://.godot/imported/name_phil.wav-fc25eec4879f19c31e1250492a06a465.sample"]
+source_file="res://Sounds/VSNames/name_phil.wav"
+dest_files=["res://.godot/imported/name_phil.wav-d2cb5716c4aba8d68e25e6cf59e4d299.sample"]
 
 [params]
 

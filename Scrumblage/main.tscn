@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_4c57u"]
-[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="2_efxa6"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_vivmo"]
+[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
@@ -12,7 +12,9 @@
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
 [ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://ctv1h2ph2jvwf" path="res://Assets/VS.png" id="11_ycdy4"]
+[ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://noiselight.gd" id="12_2cqfq"]
 [ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://flame_vs_looper.gd" id="12_dg77c"]
+[ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="14_vivmo"]
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
@@ -35,10 +37,29 @@ size = Vector2(2180, 241.99992)
 font_size = 84
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="Gradient" id="Gradient_vivmo"]
+colors = PackedColorArray(0.5322423, 0.5322424, 0.5322422, 1, 0.7919991, 0.79199916, 0.7919991, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2cqfq"]
+frequency = 0.007
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2cqfq"]
+noise = SubResource("FastNoiseLite_2cqfq")
+color_ramp = SubResource("Gradient_vivmo")
+
+[sub_resource type="Gradient" id="Gradient_2cqfq"]
+offsets = PackedFloat32Array(0, 0.5164609, 0.8168724, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.20048258, 0.20048258, 0.20048258, 1, 0.54115224, 0.54115224, 0.54115224, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yaehf"]
+gradient = SubResource("Gradient_2cqfq")
+fill_from = Vector2(0.45982906, 0)
+fill_to = Vector2(0.47350428, 1)
+
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_4c57u")
-ball2_res = ExtResource("2_efxa6")
+ball1_res = ExtResource("2_vivmo")
+ball2_res = ExtResource("3_2cqfq")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -143,26 +164,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_h2yge")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
-position = Vector2(669, 677.07635)
-script = ExtResource("5_lquwl")
-
-[node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=2066804197]
-light_mask = 0
-z_index = 9
-position = Vector2(2, -176)
-scale = Vector2(2, 2)
-texture = ExtResource("5_272bh")
-
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=759360852]
 position = Vector2(-116, 84.07637)
 stream = ExtResource("5_7mycd")
 
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
-position = Vector2(279, 466)
+position = Vector2(311, 466)
 
 [node name="Spawnpos2" type="Marker2D" parent="." unique_id=1654661731]
-position = Vector2(1060, 466)
+position = Vector2(1027, 466)
 
 [node name="VS" type="Control" parent="." unique_id=1889778736]
 z_index = 10
@@ -171,11 +181,11 @@ anchors_preset = 0
 offset_top = 188.0
 offset_bottom = 188.0
 
-[node name="VsSpawn1" type="Marker2D" parent="VS" unique_id=1758759911]
-position = Vector2(301, 364)
+[node name="VsSpawn1" type="Marker2D" parent="VS" unique_id=133232436]
+position = Vector2(312, 267)
 
 [node name="VsSpawn2" type="Marker2D" parent="VS" unique_id=1024288539]
-position = Vector2(1025, 224)
+position = Vector2(1014, 267)
 
 [node name="Left" type="Node2D" parent="VS" unique_id=1674172686]
 
@@ -204,11 +214,36 @@ hframes = 4
 vframes = 5
 script = ExtResource("12_dg77c")
 
+[node name="NoiseLight" type="PointLight2D" parent="VS/Left/FlameLeft" unique_id=1383006981]
+light_mask = 1024
+position = Vector2(627.2278, 864.5926)
+scale = Vector2(1.7599533, 3.2155328)
+color = Color(0.85, 0.663, 0.70351666, 1)
+energy = 2.0
+blend_mode = 2
+range_item_cull_mask = 1024
+texture = SubResource("NoiseTexture2D_2cqfq")
+script = ExtResource("12_2cqfq")
+
+[node name="PointLight2D" type="PointLight2D" parent="VS/Left/FlameLeft" unique_id=1194172095]
+position = Vector2(622.99207, 1037.1908)
+scale = Vector2(13.9654875, 27.533302)
+color = Color(0.9999997, 0.16648796, 0.23776194, 1)
+range_item_cull_mask = 1025
+texture = SubResource("GradientTexture2D_yaehf")
+
+[node name="AlignmentChart" parent="VS/Left" unique_id=1935891313 instance=ExtResource("14_vivmo")]
+offset_left = 218.00008
+offset_top = 894.0
+offset_right = 258.00006
+offset_bottom = 934.0
+scale = Vector2(1.1, 1.1)
+
 [node name="SplashName" type="Label" parent="VS/Left" unique_id=1741781691]
-offset_left = 12.0
-offset_top = -119.0
-offset_right = 728.0
-offset_bottom = 11.0
+offset_left = -36.0
+offset_top = -144.0
+offset_right = 680.0
+offset_bottom = -14.0
 text = "MANDALYN"
 label_settings = ExtResource("14_w48qg")
 horizontal_alignment = 1
@@ -233,11 +268,36 @@ hframes = 4
 vframes = 5
 script = ExtResource("12_dg77c")
 
+[node name="NoiseLight" type="PointLight2D" parent="VS/Right/FlameRight" unique_id=2075883027]
+light_mask = 1024
+position = Vector2(450.78113, 911.0063)
+scale = Vector2(1.7599533, 3.215533)
+color = Color(0.74, 0.805, 1, 1)
+energy = 2.0
+blend_mode = 2
+range_item_cull_mask = 1024
+texture = SubResource("NoiseTexture2D_2cqfq")
+script = ExtResource("12_2cqfq")
+
+[node name="PointLight2D" type="PointLight2D" parent="VS/Right/FlameRight" unique_id=1557493633]
+light_mask = 1024
+position = Vector2(446.54553, 1083.6045)
+scale = Vector2(13.965487, 27.533304)
+color = Color(0.004681678, 0.50590795, 0.7754403, 1)
+texture = SubResource("GradientTexture2D_yaehf")
+
+[node name="AlignmentChart" parent="VS/Right" unique_id=1137917898 instance=ExtResource("14_vivmo")]
+offset_left = 1081.0001
+offset_top = 894.0
+offset_right = 1121.0001
+offset_bottom = 934.0
+scale = Vector2(1.1, 1.1)
+
 [node name="SplashName" type="Label" parent="VS/Right" unique_id=482404452]
-offset_left = 571.0
-offset_top = 965.0
-offset_right = 1291.0
-offset_bottom = 1095.0
+offset_left = 616.0
+offset_top = -143.0
+offset_right = 1336.0
+offset_bottom = -13.0
 text = "MANDALYN"
 label_settings = ExtResource("14_w48qg")
 horizontal_alignment = 1
@@ -246,6 +306,18 @@ horizontal_alignment = 1
 
 [node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
 position = Vector2(42, 892.07635)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
+z_index = 12
+position = Vector2(650, 650)
+script = ExtResource("5_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=2066804197]
+light_mask = 0
+z_index = 9
+position = Vector2(2, -176)
+scale = Vector2(2, 2)
+texture = ExtResource("5_272bh")
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

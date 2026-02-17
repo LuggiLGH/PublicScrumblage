@@ -19,6 +19,8 @@
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="16_jnfyr"]
 [ext_resource type="Texture2D" uid="uid://o08t61x8je3g" path="res://Balls/Fighters/Phil/bleach.png" id="16_pj186"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_j11p3"]
+[ext_resource type="AudioStream" uid="uid://dcghvlqja8mrg" path="res://Sounds/VSNames/name_phil.wav" id="17_xo3yp"]
+[ext_resource type="Texture2D" uid="uid://83nh7gn7svqm" path="res://Balls/Fighters/Phil/VSPhil.png" id="18_d1dow"]
 [ext_resource type="Texture2D" uid="uid://bli6gsp38hb3o" path="res://Balls/Fighters/Phil/traffic.png" id="18_jnfyr"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_yndsc"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ykrum"]
@@ -43,8 +45,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4skmn")
-velocity = 420.0
-bounce_speed_boost = 360.0
+velocity = 500.0
 normalizer_rate = 28.0
 
 [node name="PhilScript" type="Node" parent="." unique_id=815719418]
@@ -146,6 +147,14 @@ text = "PHIL AND SHIRT THE WARDROBE WARRIORS"
 offset_left = 65.0
 offset_right = 600.0
 text = "Phil's got a couple brand new plans, but Shirt's not so sure..."
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("17_xo3yp")
+name_text = "Phil"
+grid_value = Vector2(0.65, -0.75)
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+texture = ExtResource("18_d1dow")
 
 [node name="Bowling" type="TextureRect" parent="StatsUI/BallStatDisplay" unique_id=1837004926]
 layout_mode = 0

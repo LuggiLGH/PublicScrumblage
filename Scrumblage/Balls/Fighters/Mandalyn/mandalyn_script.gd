@@ -13,8 +13,9 @@ var magnistrength = 0.01
 
 func _ready():
 	super()
+	
+	sc.set_base_stat("ContactDamager.enabled",false)
 	meter_manager.meter_full.connect(fist)
-	sc=ball.stat_controller
 	ball.team_setted.connect(align_team)
 	EventManager._successfully_damaged_.connect(hit_increase)
 	EventManager.critter.connect(crit_effect)
@@ -35,6 +36,7 @@ func align_team(tname):
 	fist_ball.set_team(tname)
 
 func crit_effect(critter:BallBodyBase):
+	return
 	if critter==ball:
 		increase_stack()
 	
@@ -46,8 +48,8 @@ func hit_increase(data):
 		if !victim.is_in_group("Main"):
 			return
 		increase_stack()
-	if attacker==fist_ball:
-		decrease_stack()
+	if attacker==fist_ball  and fist_active==true:
+		increase_stack()
 
 func increase_stack():
 		
@@ -90,9 +92,11 @@ func activate_fist():
 	#$"../FistBall/FistBall".set_collision_layer_value(5,false)
 	#$"../FistBall/FistBall".set_collision_mask_value(5,false)
 	#$"../ContactDamager".enabled=true
+	
+	sc.set_base_stat("ContactDamager.enabled",true)
 	update_scale()
 	fist_check=true
-	var velo=420.0+stacks*15
+	var velo=200
 	
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
@@ -135,18 +139,20 @@ func update_scale():
 	var velo=600.0+stacks*35
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
-	fist_ball.stat_controller.set_base_stat("Ball.velocity",velo)
+	#fist_ball.stat_controller.set_base_stat("Ball.velocity",velo)
 	
-	sc.set_base_stat("FloatWeapon.scale",Vector2(0.46,0.46)*scale_val())
+	#sc.set_base_stat("FloatWeapon.scale",Vector2(0.46,0.46)*scale_val())
 	
-	fist_ball.stat_controller.set_base_stat("Visuals.scale",Vector2(1,1)*scale_val())
-	fist_ball.stat_controller.set_base_stat("Hitbox.collision_scale",Vector2(1,1)*scale_val())
+	#fist_ball.stat_controller.set_base_stat("Visuals.scale",Vector2(1,1)*scale_val())
+	#fist_ball.stat_controller.set_base_stat("Hitbox.collision_scale",Vector2(1,1)*scale_val())
 	
 	
-	sc.set_base_stat("WeaponHolder.scale",Vector2(1,1)*scale_val())
+	#sc.set_base_stat("WeaponHolder.scale",Vector2(1,1)*scale_val())
 	
 	
 func deactivate_fist():
+	
+	sc.set_base_stat("ContactDamager.enabled",false)
 	magnistrength=0.01
 	update_scale()
 	fist_active=false
@@ -158,7 +164,7 @@ func deactivate_fist():
 	fist_ball.set_deferred("global_position",Vector2(9999,9999))
 	#fist_ball.visible=false
 	fist_active=false
-	fist_ball.stat_controller.set_base_stat("Ball.velocity",0)
+	#fist_ball.stat_controller.set_base_stat("Ball.velocity",0)
 	fist_ball.set_velocity(Vector2(0,1))
 
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",true)
@@ -188,7 +194,7 @@ func _physics_process(delta):
 			fist_ball.set_velocity(Vector2.from_angle(lerped_angle) * fist_ball.get_velocity().length())
 	
 	else:
-		meter_manager.gain_meter(12.5*delta) 
+		meter_manager.gain_meter(7.5*delta) 
 		fist_ball.visible=false
 		fist_ball.global_position = ball.global_position
 	

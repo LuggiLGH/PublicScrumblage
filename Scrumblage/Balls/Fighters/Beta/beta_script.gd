@@ -28,7 +28,7 @@ func bounce():
 		
 func update_scale():
 	var scl=0.4
-	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+0.3*scaler()))
+	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+0.2*scaler()))
 	sc.set_base_stat("Visuals.scale",Vector2(1,1)*(1+scl*scaler()))
 	aggressive.effect_offset=80*(1+scl*scaler())
 	sc.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
@@ -52,8 +52,8 @@ func ability():
 		sc.set_base_stat("Rotater.cleave",true)
 		sc.set_base_stat("Rotater.rotation_rate",10)
 		sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
-		sc.set_base_stat("Ball.velocity",550)
-		sc.set_base_stat("HitboxDamager.crit_chance",0.25)
+		sc.set_base_stat("Ball.velocity",750)
+		sc.set_base_stat("HitboxDamager.crit_chance",0.2)
 		sc.set_base_stat("Ball.self_knockback",0.0)
 		sc.set_base_stat("HitboxDamager.knockback",10.0)
 		sc.set_base_stat("HitboxDamager.self_knockback",0.0)
@@ -68,7 +68,7 @@ func ability_end():
 	sc.set_base_stat("Rotater.rotation_rate",0.8)
 	sc.set_base_stat("Rotater.bounce_spin_boost",6.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.05)
-	sc.set_base_stat("Ball.velocity",300)
+	sc.set_base_stat("Ball.velocity",360)
 	sc.set_base_stat("Ball.self_knockback",35.0)
 	sc.set_base_stat("HitboxDamager.knockback",70.0)
 	sc.set_base_stat("HitboxDamager.self_knockback",35.0)

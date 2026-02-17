@@ -27,7 +27,7 @@ func hit_check(data):
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
-		var str=2
+		var str=3
 		if critcheck:
 			if active:
 				if !charge_hit_list.has(victim):
@@ -72,8 +72,9 @@ func charge():
 	sc.set_base_stat("Rotater.flipper_min",0.0)
 	sc.set_base_stat("ClashBouncer.disable",true)
 	sc.set_base_stat("Rotater.cleave",true)
+	sc.set_base_stat("HitboxDamager.damage",6.0)
 	sc.set_base_stat("HitboxDamager.knockback",400.0)
-	sc.set_base_stat("HitboxDamager.self_knockback",0.0)
+	sc.set_base_stat("HitboxDamager.self_knockback",500.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",1)
 	
 	ball.set_velocity(Vector2.RIGHT.rotated(rotater.rotation) * ball.get_velocity().length())
@@ -94,7 +95,8 @@ func charge_end():
 	sc.set_base_stat("Rotater.flipper_min",10)
 	sc.set_base_stat("Rotater.cleave",false)
 	sc.set_base_stat("ClashBouncer.disable",false)
-	sc.set_base_stat("HitboxDamager.self_knockback",100.0)
+	sc.set_base_stat("HitboxDamager.damage",3.0)
+	sc.set_base_stat("HitboxDamager.self_knockback",150.0)
 	sc.set_base_stat("HitboxDamager.knockback",100.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.065)
 	sc.set_base_stat("Mood.trigger_chance",0.2)
@@ -108,7 +110,7 @@ func _physics_process(delta):
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(1)
+		meter_manager.lose_meter(40*delta)
 		if meter_manager.meter<=0:
 			charge_end()
 			

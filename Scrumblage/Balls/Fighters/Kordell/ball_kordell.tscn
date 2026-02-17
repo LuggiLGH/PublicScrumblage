@@ -22,7 +22,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1v6kp"]
-radius = 50.0
+radius = 55.0
 
 [node name="KordellBall" type="RigidBody2D" unique_id=319659747]
 collision_layer = 112
@@ -38,6 +38,13 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_sdwlo")
 velocity = 900.0
+
+[node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_smxn7")
+ball = NodePath("..")
+contact_damage = 4
+knockback = 35.0
+self_knockback = 25.0
 
 [node name="KordellScript" type="Node" parent="." unique_id=138770294]
 script = ExtResource("2_8wffo")
@@ -87,12 +94,11 @@ offset_bottom = 166.0
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 
-[node name="ContactDamager" type="Node" parent="StatsUI" unique_id=641726657 node_paths=PackedStringArray("ball")]
-script = ExtResource("3_smxn7")
-ball = NodePath("../..")
-contact_damage = 4
-knockback = 35.0
-self_knockback = 25.0
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(410816553, 2023632038) index="0" unique_id=2081690940]
+offset_left = 1345.0
+offset_top = 210.0
+offset_right = 1345.0
+offset_bottom = 210.0
 
 [node name="Ability" type="Node" parent="." unique_id=443599600]
 
@@ -102,7 +108,7 @@ target_position = Vector2(50, 50)
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="Ability" unique_id=366971310]
 shape = SubResource("CircleShape2D_1v6kp")
-collision_mask = 32
+collision_mask = 96
 
 [node name="Line2D" type="Line2D" parent="Ability" unique_id=1066124658]
 position = Vector2(192, -26)

@@ -28,8 +28,8 @@ func _ready():
 	
 	var arts =get_tree().get_nodes_in_group("SplashArt")
 	
-	$VS/Left/SplashName.text=arts[0].name_text
-	$VS/Right/SplashName.text=arts[1].name_text
+	$VS/Left/SplashName.text=arts[0].name_text.to_upper()
+	$VS/Right/SplashName.text=arts[1].name_text.to_upper()
 	
 	arts[0].reparent(flame_left)
 	arts[1].reparent(flame_right)
@@ -38,8 +38,15 @@ func _ready():
 	arts[0].global_position=vs_spawn_1.global_position
 	arts[1].global_position=vs_spawn_2.global_position
 	
-	await get_tree().create_timer(0.5).timeout
+	
+	await get_tree().create_timer(0.2).timeout
+	SoundQueue.play("res://Sounds/SSBINTRO.mp3",0.8,0.5)
+	
+	await get_tree().create_timer(0.9).timeout
 	sound_names(arts[0].name_sound,arts[1].name_sound)
+	
+	$VS/Left/AlignmentChart.visual_effect(arts[0].grid_value)
+	$VS/Right/AlignmentChart.visual_effect(arts[1].grid_value)
 	
 	await get_tree().create_timer(0.7).timeout
 	slide_out_and_back($VS/Left,$VS/Left.global_position+Vector2(-700,0))
@@ -48,9 +55,11 @@ func _ready():
 	await get_tree().create_timer(2).timeout
 	sliding=true
 	
+	SoundQueue.play("res://Sounds/short-riser_125bpm.wav",0.8,0.8)
 	await get_tree().create_timer(0.55).timeout
 	sliding=false
-	await get_tree().create_timer(3).timeout
+	MusicManager.play_music(load("res://Music/hit it.mp3"),1.0,true)
+	await get_tree().create_timer(1.65).timeout
 	
 	EventManager.start_round()
 	

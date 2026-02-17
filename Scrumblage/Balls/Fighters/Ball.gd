@@ -8,7 +8,7 @@ var stat_controller:StatController
 @export var enabled:bool=true
 @export var freeze_physics:bool=false
 @export var groups:Array[String]=["Main"]
-@export var velocity:float =500.0
+@export var velocity:float =700.0
 
 var freezed=true
 var prefreeze_l_velocity:Vector2
@@ -17,8 +17,8 @@ var prefreeze_gravity:float
 
 var team = str(randf())
 
-@export var bounce_speed_boost :float = 300.0
-@export var normalizer_rate:float = 20.0
+@export var bounce_speed_boost :float = 400.0
+@export var normalizer_rate:float = 30.0
 
 @export var auto_cleave:bool=false
 var last_movement_vector=Vector2(1,0)
@@ -89,11 +89,6 @@ func update_stats(stat_name,new_val):
 		"Ball.gravity_scale":
 			gravity_scale=new_val
 		"Ball.linear_velocity":
-			if name=="PhilMirrorBall":
-				print("PMB")
-				print(prefreeze_l_velocity)
-				print(linear_velocity)
-				print(new_val)
 			
 			if freezed:
 				#last_movement_vector=new_val
@@ -108,9 +103,6 @@ func set_team(tname):
 	team_setted.emit(tname)
 	
 func speed_bounce_boost():
-	
-	if name=="PhilMirrorBall":
-		print("Bounce")
 	set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
 
 
@@ -144,8 +136,6 @@ func hitstop_effect(truefalse):
 	if truefalse and freezed==false:
 		hitstop.emit(true)
 		freezed=true
-		if name=="PhilMirrorBall":
-			print("Hitstop")
 		set_velocity(prefreeze_l_velocity)
 		linear_velocity = Vector2.ZERO
 		prefreeze_a_velocity=angular_velocity
@@ -154,8 +144,6 @@ func hitstop_effect(truefalse):
 	elif !truefalse and freezed==true:
 		hitstop.emit(false)
 		freezed=false
-		if name=="PhilMirrorBall":
-			print("Hitstop2")
 		set_velocity(prefreeze_l_velocity)
 		angular_velocity=prefreeze_a_velocity
 		#gravity_scale = prefreeze_gravity

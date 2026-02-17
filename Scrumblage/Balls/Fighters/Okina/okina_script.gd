@@ -36,7 +36,7 @@ func hit(data):
 func update_sword():
 	weapon_holder.scale=Vector2(1,1)*(0.3+(0.45*meter_scale()))
 	dmg=8+(8*meter_manager.meter/float(meter_manager.max_meter))
-	sc.set_base_stat("Ball.velocity",420-200*meter_scale())
+	sc.set_base_stat("Ball.velocity",620-200*meter_scale())
 	sc.set_base_stat("HitboxDamager.knockback",300+200*meter_scale())
 	#sc.set_base_stat("Rotater.bounce_spin_boost",7-6.9*(meter_manager.meter/float(meter_manager.max_meter)))
 
@@ -51,7 +51,7 @@ func diecheck():
 		health_manager.defeat_when_0=true
 		
 		
-		sc.set_base_stat("Ball.velocity",500)
+		sc.set_base_stat("Ball.velocity",700)
 		sc.set_base_stat("Mood.trigger_chance",0.5)
 		swing_boost=boost_amount
 		$"../Visuals".modulate=Color.GREEN
@@ -72,7 +72,7 @@ func _physics_process(delta):
 	if ball.freezed==true:
 		return
 		
-	meter_manager.gain_meter(0.5*delta)
+	meter_manager.gain_meter(0.65*delta)
 	
 	if !alive:
 		drain_counter+=delta

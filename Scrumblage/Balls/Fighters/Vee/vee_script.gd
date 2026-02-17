@@ -130,8 +130,9 @@ func grapple(victim):
 	ball.set_collision_mask_value(5,false)
 	
 	sc.set_base_stat("Hitbox.collision_disabled",false)
+	await get_tree().physics_frame
 	var jump_dir = (ball.get_velocity().normalized()+Vector2.UP*2.0)/3.0
-	ball.set_velocity(jump_dir*(850+500*(meter_manager.meter/100.0)))
+	ball.set_velocity(jump_dir*(950+400*(meter_manager.meter/100.0)))
 	
 func free_grabbed():
 	if grappling!=null:

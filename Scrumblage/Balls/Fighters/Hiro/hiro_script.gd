@@ -37,6 +37,7 @@ func level_scaler()->float:
 	
 	
 func mid_gain(area):
+	return
 	meter_manager.gain_meter(15*level_scaler())
 	
 		
@@ -86,8 +87,7 @@ func level_up():
 			sc.set_base_stat("HitboxDamager.damage",7)
 			sc.set_base_stat("HitboxDamager.crit_chance",0.075)
 		
-			sc.set_base_stat("Ball.velocity",550)
-			sc.set_base_stat("Ball.bounce_speed_boost",310)
+			sc.set_base_stat("Ball.bounce_speed_boost",380)
 			sc.set_base_stat("Rotater.bounce_spin_boost",6)
 			sc.set_base_stat("Rotater.rotation_rate",3.5)
 
@@ -99,8 +99,7 @@ func level_up():
 			sc.set_base_stat("HitboxDamager.self_knockback",0.0)
 			sc.set_base_stat("HitboxDamager.crit_chance",0.15)
 		
-			sc.set_base_stat("Ball.velocity",550)
-			sc.set_base_stat("Ball.bounce_speed_boost",375)
+			sc.set_base_stat("Ball.bounce_speed_boost",420)
 			sc.set_base_stat("Rotater.bounce_spin_boost",8)
 			sc.set_base_stat("Rotater.rotation_rate",2)
 			sc.set_base_stat("Rotater.normalizer_rate",11)

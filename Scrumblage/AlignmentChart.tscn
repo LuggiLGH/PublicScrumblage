@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cakacyvyvp0t8"]
+
+[ext_resource type="Texture2D" uid="uid://bpausigd8vnbt" path="res://Assets/Star.png" id="1_77xy1"]
+[ext_resource type="Texture2D" uid="uid://bv8844c5el3gl" path="res://Assets/Chart.png" id="1_1234a"]
+[ext_resource type="Script" uid="uid://06qpkkwk81r" path="res://alignment_chart.gd" id="1_ncb5h"]
+[ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="2_w73hh"]
+[ext_resource type="Script" uid="uid://dg8woi5iirmfs" path="res://star_point.gd" id="3_385y6"]
+[ext_resource type="Script" uid="uid://b15sryoh8yccy" path="res://alignment_chart_visual.gd" id="3_w73hh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v40yh"]
+line_spacing = -12.0
+font_size = 30
+outline_size = 4
+
+[node name="AlignmentChart" type="Control" unique_id=1935891313 node_paths=PackedStringArray("star_point")]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ncb5h")
+star_point = NodePath("StarPoint")
+
+[node name="Chart" type="TextureRect" parent="." unique_id=858608945 node_paths=PackedStringArray("star_point")]
+modulate = Color(0.95115846, 0.8370207, 0.021992197, 1)
+z_index = 1
+layout_mode = 0
+offset_left = -131.0
+offset_top = -132.0
+offset_right = 133.0
+offset_bottom = 132.0
+texture = ExtResource("1_1234a")
+expand_mode = 1
+script = ExtResource("3_w73hh")
+star_point = NodePath("../StarPoint")
+grid_value = Vector2(0.530303, -0.75)
+
+[node name="Octogon" type="TextureRect" parent="Chart" unique_id=1976510263]
+self_modulate = Color(0.15, 0.15, 0.15, 0.7254902)
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -185.0
+offset_right = 185.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_w73hh")
+expand_mode = 1
+
+[node name="STABILITY" type="Label" parent="." unique_id=1411069510]
+layout_mode = 0
+offset_left = -237.0
+offset_top = -100.0
+offset_right = -75.0
+offset_bottom = 262.0
+text = "S
+T
+A
+B
+L
+E"
+label_settings = SubResource("LabelSettings_v40yh")
+horizontal_alignment = 1
+
+[node name="CHAOS" type="Label" parent="." unique_id=831338025]
+layout_mode = 0
+offset_left = 76.0
+offset_top = -116.0
+offset_right = 238.0
+offset_bottom = 182.0
+text = "C
+H
+A
+O
+T
+I
+C"
+label_settings = SubResource("LabelSettings_v40yh")
+horizontal_alignment = 1
+
+[node name="Scaler" type="Label" parent="." unique_id=1396805152]
+layout_mode = 0
+offset_left = -79.0
+offset_top = -179.0
+offset_right = 83.0
+offset_bottom = -137.0
+text = "SCALING"
+label_settings = SubResource("LabelSettings_v40yh")
+horizontal_alignment = 1
+
+[node name="Executor" type="Label" parent="." unique_id=662815704]
+layout_mode = 0
+offset_left = -106.0
+offset_top = 135.0
+offset_right = 106.0
+offset_bottom = 177.0
+text = "EXECUTION"
+label_settings = SubResource("LabelSettings_v40yh")
+horizontal_alignment = 1
+
+[node name="StarPoint" type="Control" parent="." unique_id=2127130666]
+z_index = 1
+anchors_preset = 0
+offset_left = 70.0
+offset_top = -99.0
+offset_right = 110.0
+offset_bottom = -59.0
+script = ExtResource("3_385y6")
+grid_value = Vector2(0.530303, -0.75)
+disable_rand_move = false
+
+[node name="TextureRect" type="TextureRect" parent="StarPoint" unique_id=900444360]
+layout_mode = 0
+offset_left = -19.0
+offset_top = -19.0
+offset_right = 17.845573
+offset_bottom = 16.0
+texture = ExtResource("1_77xy1")
+expand_mode = 1

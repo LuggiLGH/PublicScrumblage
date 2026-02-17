@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xisyj"]
 [ext_resource type="Script" uid="uid://bhxp0iaos4e3j" path="res://Balls/Fighters/Mandalyn/mandalyn_script.gd" id="2_11d31"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_ehu76"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_ylutg"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="6_b13ln"]
 [ext_resource type="Texture2D" uid="uid://b77e8nk760c1c" path="res://Balls/Fighters/Mandalyn/mandalyn.png" id="8_ml0ku"]
@@ -30,7 +31,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ylutg"]
-radius = 58.0
+radius = 75.0
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
 friction = 0.0
@@ -125,7 +126,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
-radius = 57.0
+radius = 75.0
 
 [node name="MandalynBall" type="RigidBody2D" unique_id=220243503]
 collision_layer = 112
@@ -140,6 +141,12 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_xisyj")
+velocity = 500.0
+
+[node name="ContactDamager" type="Node" parent="." unique_id=751867904 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_ehu76")
+enabled = false
+ball = NodePath("..")
 
 [node name="MandalynScript" type="Node" parent="." unique_id=1366621914]
 script = ExtResource("2_11d31")
@@ -186,9 +193,9 @@ script = ExtResource("10_7j21e")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
-rotation_rate = 3.0
-normalizer_rate = 13.0
-bounce_spin_boost = 7.0
+rotation_rate = 1.0
+normalizer_rate = 8.0
+bounce_spin_boost = 5.0
 cleave = true
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=742756955 node_paths=PackedStringArray("ball")]
@@ -197,7 +204,7 @@ script = ExtResource("14_b13ln")
 ball = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder" unique_id=436307943 node_paths=PackedStringArray("ball") instance=ExtResource("11_vto5e")]
-position = Vector2(56.32, 0)
+position = Vector2(74.08001, 0)
 collision_mask = 32
 ball = NodePath("../../..")
 
@@ -206,8 +213,8 @@ ball = NodePath("../../..")
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual" unique_id=1638252001 node_paths=PackedStringArray("ball")]
 process_mode = 3
 top_level = true
-position = Vector2(131, -39)
-scale = Vector2(0.46, 0.46)
+position = Vector2(146, 0)
+scale = Vector2(0.585, 0.585)
 texture = ExtResource("15_ylutg")
 script = ExtResource("12_x70q4")
 ball = NodePath("../../../../..")
@@ -257,7 +264,11 @@ texture = ExtResource("8_ml0ku")
 [node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
 text = "MANDALYN THE FIST"
 
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1981925345, 2023632038) index="0" unique_id=2081690940]
+grid_value = Vector2(0.11363637, -0.31060606)
+
 [node name="FistBall" type="Node" parent="." unique_id=1695342565]
+process_mode = 1
 
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]
 position = Vector2(357, -115)
@@ -283,7 +294,7 @@ libraries/ = SubResource("AnimationLibrary_qqalu")
 
 [node name="Default" type="Sprite2D" parent="FistBall/FistBall/Visuals" unique_id=1577767828]
 visible = false
-scale = Vector2(0.46, 0.46)
+scale = Vector2(0.585, 0.585)
 texture = ExtResource("15_ylutg")
 
 [node name="Count" type="Label" parent="FistBall/FistBall/Visuals/Default" unique_id=1892380328]
@@ -325,6 +336,8 @@ damage = 4
 script = ExtResource("15_ml0ku")
 ball = NodePath("../..")
 disable = true
+ignore_clash = true
+projectile_deflect = true
 
 [node name="HitProcessor" type="Node" parent="FistBall/FistBall" unique_id=1787017578 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_ylutg")

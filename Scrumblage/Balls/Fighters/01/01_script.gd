@@ -130,7 +130,7 @@ func _physics_process(delta):
 			lazer_area._on_body_entered(i)
 		if lazering:
 			
-			meter_manager.lose_meter(0.7)
+			#meter_manager.lose_meter(0.7)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
