@@ -20,7 +20,7 @@ band_db/1000_hz = -13.3
 band_db/3200_hz = -5.3
 
 [resource]
-bus/0/volume_db = -2.1547394
+bus/0/volume_db = 0.6227608
 bus/0/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
 bus/0/effect/0/enabled = true
 bus/0/effect/1/effect = SubResource("AudioEffectLowPassFilter_j3pel")
@@ -29,7 +29,7 @@ bus/1/name = &"Music"
 bus/1/solo = false
 bus/1/mute = false
 bus/1/bypass_fx = false
-bus/1/volume_db = -10.431676
+bus/1/volume_db = -3.0360987
 bus/1/send = &"Master"
 bus/1/effect/0/effect = SubResource("AudioEffectEQ_j3pel")
 bus/1/effect/0/enabled = true

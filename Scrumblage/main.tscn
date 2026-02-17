@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_vivmo"]
-[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="3_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
@@ -58,7 +58,7 @@ fill_to = Vector2(0.47350428, 1)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_vivmo")
+ball1_res = ExtResource("2_2cqfq")
 ball2_res = ExtResource("3_2cqfq")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
@@ -206,7 +206,7 @@ texture = ExtResource("11_ycdy4")
 
 [node name="Flame" type="Sprite2D" parent="VS/Left/FlameLeft" unique_id=181457423]
 modulate = Color(1, 0, 0, 1)
-position = Vector2(1076.6443, 842.4875)
+position = Vector2(1073.1218, 826.74713)
 rotation = -0.18041053
 scale = Vector2(3, 3.6810813)
 texture = ExtResource("11_efxa6")
@@ -260,7 +260,7 @@ rotation = 0.18041053
 
 [node name="Flame" type="Sprite2D" parent="VS/Right/FlameRight" unique_id=1800994451]
 modulate = Color(0, 0.5666666, 1, 1)
-position = Vector2(-1.567688, 1039.1465)
+position = Vector2(-5.0904236, 1023.4062)
 rotation = -0.18041053
 scale = Vector2(3, 3.6810818)
 texture = ExtResource("11_efxa6")

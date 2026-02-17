@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="11_8offi"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7lxn6"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="14_uh680"]
+[ext_resource type="AudioStream" uid="uid://dfx5smx6uc2g5" path="res://Sounds/VSNames/name_paprika.wav" id="15_7lxn6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_8c18o"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="16_n51o8"]
 [ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Fighters/Paprika/HealthClone.gd" id="17_g83gx"]
@@ -35,6 +36,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_3yvrn")
+velocity = 500.0
 
 [node name="PaprikaScript" type="Node" parent="." unique_id=2124890197]
 script = ExtResource("2_n4in7")
@@ -97,6 +99,11 @@ script = ExtResource("15_8c18o")
 [node name="BallStatDisplay" parent="StatsUI" unique_id=1675542345 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("13_7lxn6")]
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1675542345, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("15_7lxn6")
+name_text = "Paprika"
+grid_value = Vector2(-1, -1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

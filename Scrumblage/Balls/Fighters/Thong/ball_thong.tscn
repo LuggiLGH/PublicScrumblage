@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://dlj6ws72us1jt" path="res://Balls/Fighters/Thong/trident.png" id="15_mc603"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_4037b"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_awm7j"]
+[ext_resource type="AudioStream" uid="uid://d13cycrfci2kj" path="res://Sounds/VSNames/name_thong.wav" id="19_awwtl"]
+[ext_resource type="Texture2D" uid="uid://dip0ywa657yky" path="res://Balls/Fighters/Thong/VSThong.png" id="19_kco4o"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="19_mc603"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_yi2te"]
 
@@ -163,6 +165,14 @@ metadata/_edit_use_anchors_ = true
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("6_kco4o")
 metadata/_edit_use_anchors_ = true
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1948559442, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("19_awwtl")
+name_text = "Thong"
+grid_value = Vector2(-0.3181818, 0.6969697)
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+texture = ExtResource("19_kco4o")
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1424438275 node_paths=PackedStringArray("ball")]
 script = ExtResource("19_mc603")

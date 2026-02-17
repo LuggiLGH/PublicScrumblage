@@ -29,9 +29,9 @@ func gain(data):
 	if !victim.is_in_group("Main"):
 		return
 	if attacker==ball:
-		meter_manager.gain_meter(25)
+		meter_manager.gain_meter(30)
 	elif paprikalist.has(attacker):
-		meter_manager.gain_meter(12.5)
+		meter_manager.gain_meter(10)
 		
 
 func crit_effect(critter:BallBodyBase):

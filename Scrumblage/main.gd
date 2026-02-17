@@ -12,6 +12,7 @@ var offseter:float=150.0
 var hor_offseter:float = 640
 
 func _ready():
+	
 	if ball1_res:
 		var b1=ball1_res.instantiate()
 		b1.global_position=spawnpos_1.global_position
@@ -40,15 +41,17 @@ func _ready():
 	
 	
 	await get_tree().create_timer(0.2).timeout
-	SoundQueue.play("res://Sounds/SSBINTRO.mp3",0.8,0.5)
 	
-	await get_tree().create_timer(0.9).timeout
+	$Camera2D.add_quake(1.8)
+	SoundQueue.play("res://Sounds/SSBINTRO.mp3",0.76,0.6)
+	
+	await get_tree().create_timer(1.16).timeout
 	sound_names(arts[0].name_sound,arts[1].name_sound)
 	
 	$VS/Left/AlignmentChart.visual_effect(arts[0].grid_value)
 	$VS/Right/AlignmentChart.visual_effect(arts[1].grid_value)
 	
-	await get_tree().create_timer(0.7).timeout
+	await get_tree().create_timer(0.825).timeout
 	slide_out_and_back($VS/Left,$VS/Left.global_position+Vector2(-700,0))
 	slide_out_and_back($VS/Right,$VS/Right.global_position+Vector2(700,0))
 	

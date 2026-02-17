@@ -43,7 +43,7 @@ func hit_check(data):
 				return
 			#meter_manager.gain_meter(10)
 		else:
-			await STimer.delay(0.3)
+			await STimer.delay(0.5)
 			if !active or !Global.can_act(ball):
 				return
 			meter_manager.lose_meter(100)

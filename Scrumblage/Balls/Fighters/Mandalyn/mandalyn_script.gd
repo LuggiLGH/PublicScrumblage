@@ -36,7 +36,6 @@ func align_team(tname):
 	fist_ball.set_team(tname)
 
 func crit_effect(critter:BallBodyBase):
-	return
 	if critter==ball:
 		increase_stack()
 	
@@ -44,9 +43,9 @@ func hit_increase(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
-	if attacker==ball and type=="WEAPON" and fist_active==false:
-		if !victim.is_in_group("Main"):
+	if !victim.is_in_group("Main"):
 			return
+	if attacker==ball and type=="WEAPON" and fist_active==false:
 		increase_stack()
 	if attacker==fist_ball  and fist_active==true:
 		increase_stack()
@@ -98,9 +97,8 @@ func activate_fist():
 	fist_check=true
 	var velo=200
 	
-	var dir = Global.dir_closest_ball(ball)
-	if dir == Vector2.ZERO:
-		dir = Vector2.RIGHT.rotated(rotater.rotation)
+	
+	var dir = Vector2.RIGHT.rotated(rotater.rotation)
 	
 	await STimer.delay(0.35)
 	fist_active=true
@@ -151,7 +149,6 @@ func update_scale():
 	
 	
 func deactivate_fist():
-	
 	sc.set_base_stat("ContactDamager.enabled",false)
 	magnistrength=0.01
 	update_scale()
@@ -175,6 +172,7 @@ func deactivate_fist():
 	sc.set_base_stat("Hitbox.collision_disabled",false)
 	meter_manager.clear_meter()
 	
+	rotater.spin_bounce_boost()
 	
 	
 func _physics_process(delta):
@@ -182,12 +180,12 @@ func _physics_process(delta):
 		return
 	if fist_active:
 		if meter_manager.meter>0.0:
-			meter_manager.lose_meter(0.6)
+			meter_manager.lose_meter(0.5)
 		else:
 			var bodies = $"../FistBall/FistBall/WeaponHitbox".get_overlapping_bodies()
 			if bodies.has(ball):
 				deactivate_fist()
-			magnistrength+=0.0005
+			magnistrength+=0.0006
 			var dir_to_mand = fist_ball.global_position.direction_to(ball.global_position)
 			var lerped_angle= lerp_angle(fist_ball.get_velocity().normalized().angle(),dir_to_mand.angle(),magnistrength)
 			

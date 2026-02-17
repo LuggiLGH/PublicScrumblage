@@ -284,6 +284,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_xisyj")
 groups = Array[String](["Projectile"])
+normalizer_rate = 70.0
 
 [node name="Visuals" type="Node2D" parent="FistBall/FistBall" unique_id=197788608]
 script = ExtResource("6_b13ln")
@@ -335,8 +336,6 @@ damage = 4
 [node name="ClashBouncer" type="Node" parent="FistBall/FistBall/WeaponHitbox" unique_id=1105650484 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_ml0ku")
 ball = NodePath("../..")
-disable = true
-ignore_clash = true
 projectile_deflect = true
 
 [node name="HitProcessor" type="Node" parent="FistBall/FistBall" unique_id=1787017578 node_paths=PackedStringArray("ball")]
