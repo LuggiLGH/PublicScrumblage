@@ -181,7 +181,7 @@ func spawn_thing(spawner):
 			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
 	update_numbers()
 	await get_tree().physics_frame
-	clone.set_velocity(rand_dir*700)
+	clone.set_velocity(rand_dir*650)
 	
 	
 	

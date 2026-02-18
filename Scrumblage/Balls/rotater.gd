@@ -34,7 +34,7 @@ func _enter_tree():
 		hitbox.hit_ball.connect(cleave_check)
 	if clash_bouncer:
 		clash_bouncer.clash.connect(flipper)
-	ball.bounce_wall.connect(spin_bounce_boost.unbind(1))
+	ball.bounce.connect(spin_bounce_boost)
 	ball.hitstop.connect(hitstop_effect)
 	#ball.starter.connect(start)
 	stat_controller=ball.stat_controller
@@ -107,6 +107,7 @@ func _physics_process(delta):
 	var newa=(move_toward(angular_velocity, sign(angular_velocity)*rotation_rate, normalizer_rate*delta))
 	
 	stat_controller.set_base_stat("Rotater.angular_velocity",newa)
+
 	
 		
 func spin_bounce_boost():

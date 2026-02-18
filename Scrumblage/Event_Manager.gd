@@ -13,9 +13,7 @@ signal won
 var round_time:float=99.0
 var round_ongoing=false
 
-
 func start_round():
-	
 	EventManager.round_start.emit()
 	round_ongoing=true
 	round_time=99.0

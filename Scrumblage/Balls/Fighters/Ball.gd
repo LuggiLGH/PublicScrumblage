@@ -8,7 +8,7 @@ var stat_controller:StatController
 @export var enabled:bool=true
 @export var freeze_physics:bool=false
 @export var groups:Array[String]=["Main"]
-@export var velocity:float =700.0
+@export var velocity:float =650.0
 
 var freezed=true
 var prefreeze_l_velocity:Vector2
@@ -147,8 +147,6 @@ func hitstop_effect(truefalse):
 		set_velocity(prefreeze_l_velocity)
 		angular_velocity=prefreeze_a_velocity
 		#gravity_scale = prefreeze_gravity
-		
-
 
 
 func start_match():

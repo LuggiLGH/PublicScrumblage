@@ -51,7 +51,7 @@ func diecheck():
 		health_manager.defeat_when_0=true
 		
 		
-		sc.set_base_stat("Ball.velocity",700)
+		sc.set_base_stat("Ball.velocity",650)
 		sc.set_base_stat("Mood.trigger_chance",0.5)
 		swing_boost=boost_amount
 		$"../Visuals".modulate=Color.GREEN

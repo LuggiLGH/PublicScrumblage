@@ -29,7 +29,7 @@ func gain(data):
 	if !victim.is_in_group("Main"):
 		return
 	if attacker==ball:
-		meter_manager.gain_meter(30)
+		meter_manager.gain_meter(25)
 	elif paprikalist.has(attacker):
 		meter_manager.gain_meter(10)
 		

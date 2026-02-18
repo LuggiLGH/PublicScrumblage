@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
 [ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_2cqfq"]
-[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="3_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://b08v8ohf02d0w" path="res://Balls/Fighters/Hong/ball_hong.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
@@ -229,7 +229,7 @@ script = ExtResource("12_2cqfq")
 position = Vector2(622.99207, 1037.1908)
 scale = Vector2(13.9654875, 27.533302)
 color = Color(0.9999997, 0.16648796, 0.23776194, 1)
-range_item_cull_mask = 1025
+range_item_cull_mask = 1024
 texture = SubResource("GradientTexture2D_yaehf")
 
 [node name="AlignmentChart" parent="VS/Left" unique_id=1935891313 instance=ExtResource("14_vivmo")]
@@ -284,6 +284,7 @@ light_mask = 1024
 position = Vector2(446.54553, 1083.6045)
 scale = Vector2(13.965487, 27.533304)
 color = Color(0.004681678, 0.50590795, 0.7754403, 1)
+range_item_cull_mask = 1024
 texture = SubResource("GradientTexture2D_yaehf")
 
 [node name="AlignmentChart" parent="VS/Right" unique_id=1137917898 instance=ExtResource("14_vivmo")]

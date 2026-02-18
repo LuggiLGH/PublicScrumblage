@@ -18,6 +18,8 @@ func drop_powerup():
 	#ball.get_parent().add_child(pu)
 	
 func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
 	timer+=delta
 	if timer>0.65:
 		timer=0.0

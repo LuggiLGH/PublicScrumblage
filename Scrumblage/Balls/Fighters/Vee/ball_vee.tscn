@@ -253,6 +253,10 @@ name_text = "Vee"
 grid_value = Vector2(0.36, 0.242)
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -482.0
+offset_top = -433.0
+offset_right = 518.0
+offset_bottom = 967.0
 texture = ExtResource("21_idre6")
 
 [node name="Aggressive" parent="." unique_id=288242969 node_paths=PackedStringArray("ball") instance=ExtResource("12_uvjfo")]

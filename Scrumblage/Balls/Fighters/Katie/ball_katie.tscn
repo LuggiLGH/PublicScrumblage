@@ -42,7 +42,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_1ypq2")
-velocity = 420.0
+velocity = 500.0
 bounce_speed_boost = 240.0
 
 [node name="KatieScript" type="Node" parent="." unique_id=121643000]

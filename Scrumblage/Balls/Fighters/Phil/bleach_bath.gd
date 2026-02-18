@@ -8,6 +8,8 @@ func _ready():
 	queue_free()
 
 func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
 	timer+=delta
 	if timer>0.5:
 		timer=0.0
