@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="2_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://b08v8ohf02d0w" path="res://Balls/Fighters/Hong/ball_hong.tscn" id="2_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
