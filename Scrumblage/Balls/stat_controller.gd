@@ -35,10 +35,11 @@ func remove_modifier(id: String):
 		recalculate(stat)
 
 func recalculate(stat: String):
-	var base = base_stats.get(stat, 0.0)
+	var base = base_stats.get(stat, null)
 	var add = 0.0
 	var mul = 1.0
-	
+	if base==null:
+		return
 	if typeof(base) == TYPE_INT or typeof(base) == TYPE_FLOAT  or typeof(base) == TYPE_VECTOR2:
 		if typeof(base) == TYPE_VECTOR2:
 			add = Vector2(0,0)
@@ -55,7 +56,7 @@ func recalculate(stat: String):
 					ModType.OVERRIDE:
 						
 						mul = mod.value
-			
+		
 		var final_value = (base + add) * mul
 		if typeof(base) == TYPE_INT:
 			final_value=int(final_value)

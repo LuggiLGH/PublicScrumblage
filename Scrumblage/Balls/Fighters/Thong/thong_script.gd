@@ -110,7 +110,7 @@ func _physics_process(delta):
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(40*delta)
+		meter_manager.lose_meter(35*delta)
 		if meter_manager.meter<=0:
 			charge_end()
 			

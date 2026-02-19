@@ -10,6 +10,7 @@ signal round_start
 signal round_end
 signal won
 
+
 var round_time:float=99.0
 var round_ongoing=false
 
@@ -17,7 +18,15 @@ func start_round():
 	EventManager.round_start.emit()
 	round_ongoing=true
 	round_time=99.0
-
+	
+func something_died():
+	if !round_ongoing:
+		return
+	await get_tree().physics_frame
+	if get_tree().get_nodes_in_group("Main").size()<=1:
+		won.emit()
+		round_ongoing=false
+	
 func _process(delta):
 	if !round_ongoing:
 		return

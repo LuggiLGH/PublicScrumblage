@@ -31,6 +31,10 @@ func gain_progress(value):
 	bump_tween.tween_property(holder,"scale",Vector2(1,1)*1.3,0.08)
 	bump_tween.tween_property(holder,"scale",Vector2(1,1),0.16)
 
+func hurted(val):
+	combo_extend=0.0
+	lose_progress(val)
+
 func lose_progress(value):
 	progress-=value
 	if progress<=0.0:
@@ -109,7 +113,7 @@ func _physics_process(delta):
 		combo_extend=max(0.0,combo_extend-delta)
 		return
 	
-	lose_progress((1+25*pow(current_rank/5.0,1.6))*delta)
+	lose_progress((1+25*pow(current_rank/5.0,1.75))*delta)
 
 func _process(delta):
 	

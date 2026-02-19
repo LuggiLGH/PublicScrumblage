@@ -194,7 +194,7 @@ hitbox = NodePath("WeaponHolder/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 1.0
 normalizer_rate = 8.0
-bounce_spin_boost = 5.0
+bounce_spin_boost = 4.0
 cleave = true
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=742756955 node_paths=PackedStringArray("ball")]

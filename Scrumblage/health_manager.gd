@@ -9,6 +9,7 @@ signal health_lost
 signal health_changed
 signal zero_health
 signal set_enable
+signal damaged
 var stat_controller:StatController
 
 	
@@ -51,8 +52,8 @@ func update_stats(stat_name,new_val):
 func hurt(dmg,critted):
 	if stat_controller.get_stat("Global.Enabled")==false:
 		return
-	
 	stat_controller.set_base_stat("HealthManager.health",max(health-dmg,0))
+	damaged.emit(dmg)
 	health_lost.emit(health)
 	health_changed.emit(health)
 

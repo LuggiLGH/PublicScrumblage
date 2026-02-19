@@ -1,11 +1,11 @@
 extends BehaviourScript
 @onready var health_manager = $"../HealthManager"
 var counter=0.0
-var wait_time=2.65
+var wait_time=2.25
 @onready var odachi_area:Area2D = $"../Rotater/OdachiSwing"
 @onready var rotater = $"../Rotater2"
 @onready var slam_swing = $"../Rotater/SlamSwing"
-@onready var drill_cut = $"../Rotater/DrillCut"
+@onready var drill_cut = $"../Rotater2/WeaponHolder/WeaponFlipper/DrillCut"
 @onready var spear_swing = $"../Rotater/SpearSwing"
 
 var slam_resource = load("res://Balls/Fighters/Hong/slam_spawner.tscn")
@@ -19,6 +19,7 @@ var spear_min_dist=400
 @onready var meter_manager = $"../MeterManager"
 
 func _ready():
+	health_manager.damaged.connect(hurted)
 	drill_damage=$HongTool.drill_damage
 	kanobo_damage=$HongTool.kanobo_damage
 	odachi_damage=$HongTool.odachi_damage
@@ -28,6 +29,13 @@ func _ready():
 	meter_manager.meter_full.connect(install_meter)
 	success()
 
+
+func hurted(dmg):
+	var effects = StatusEffectManager.get_effects(ball)
+	var eff = effects.get("COMBO",null)
+	if eff!=null:
+		eff.hurted(dmg)
+	
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -35,9 +43,10 @@ func hit_process(data):
 	var type = data["TYPE"]
 	var ratio=7.0
 	
-	var big_gain=40
-	var drill_gain=15
-	var hit_gain=25
+	var big_gain=50
+	var drill_gain=20
+	var hit_gain=30
+	
 	var big_meter_gain=7
 	var mid_meter_gain=3
 	
@@ -93,12 +102,13 @@ func _physics_process(delta):
 		drill_tick(delta)
 	
 	
-	counter+=delta+delta*(bonus_crit()*2.0)
+	#counter+=delta+(delta*(bonus_crit()*1.5))
+	counter+=delta
 	
 	update_visuals()
 	
 	if install:
-		counter+=delta
+		counter+=delta*1
 		meter_manager.lose_meter(20*delta)
 		if meter_manager.meter<=0.0:
 			install=false
@@ -117,8 +127,7 @@ func _physics_process(delta):
 	
 func update_visuals():
 	var val = min(1,max(0.0,tta_scale()-0.5)/0.5)
-	print(tta_scale())
-	$"../Rotater/WeaponVisuals".modulate.a=pow(tta_scale(),2.5)
+	$"../Rotater/WeaponVisuals".modulate.a=pow(val,2.5)
 	
 	
 	#if !install:
@@ -139,13 +148,14 @@ func drill_move():
 	
 	sc.add_modifier("HitProcessor.immune",2,true,"HONGDRILL")
 	sc.add_modifier("Rotater.rotation_rate",1,0.25,"HONGDRILL")
+	rotater.set_a_velocity(rotater.get_a_velocity()/5.0)
 	rotater.rotation=Global.dir_closest_ball(ball).angle()
 	drill_check=false
 	drill_cut.visible=true
 	var dir = Vector2.RIGHT.rotated(rotater.rotation)
 	sc.set_base_stat("Ball.linear_velocity",ball.get_velocity().length()*dir)
 	ball.add_velocity(dir*505)
-	await STimer.delay(0.5)
+	await STimer.delay(0.65)
 	drilling=false
 	drill_check=false
 	drill_cut.visible=false
@@ -181,11 +191,15 @@ func drill_tick(delta):
 			EventManager.hit.emit(data_dict_clone)
 
 func install_meter():
+	if install==true:
+		return
 	install=true
+	$"../Rotater2".rotation_rate*=2.5
 	sc.add_modifier("Ball.velocity",0,200,"HONGINSTALL")
 	ball.modulate=(Color(0.423, 0.423, 0.423, 1.0))
 	
 	await STimer.delay(0.5)
+	$"../Rotater2".rotation_rate/=2.5
 	drill_move()
 
 func spear_attack():

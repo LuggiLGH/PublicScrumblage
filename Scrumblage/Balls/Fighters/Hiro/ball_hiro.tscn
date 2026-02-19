@@ -156,7 +156,7 @@ offset_bottom = 183.0
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_wbdh0")
 
 [node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
@@ -169,7 +169,7 @@ Not much else to note, there isn't much going on in there."
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("21_g66e7")
 name_text = "Hiro"
-grid_value = Vector2(-0.667, -0.5)
+grid_value = Vector2(-0.75, -0.5)
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=775494507]
 z_index = 3

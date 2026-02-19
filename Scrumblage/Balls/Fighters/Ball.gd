@@ -35,6 +35,7 @@ signal data_transfer
 var sc_r=preload("res://Balls/stat_controller.tscn")
 
 func critted(ball):
+	return
 	if ball==self:
 		set_velocity(get_velocity().normalized())
 
@@ -43,10 +44,11 @@ func _init():
 	var sc=sc_r.instantiate()
 	add_child(sc)
 	stat_controller=sc
+	
 
 func _enter_tree():
 	EventManager.critted.connect(critted)
-	
+	tree_exiting.connect(EventManager.something_died)
 	EventManager.round_start.connect(start_match)
 	for group in groups:
 		add_to_group(group)

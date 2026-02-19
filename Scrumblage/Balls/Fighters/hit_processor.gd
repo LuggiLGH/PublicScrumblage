@@ -47,7 +47,7 @@ func hit_reg(data):
 	var self_knockback = data.get("SELF_KNOCKBACK",null)
 	var crit_chance = data.get("CRIT_CHANCE",0.0)
 	var crit_multiplier = data.get("CRIT_MULTIPLIER",null)
-	var dmg = data.get("DAMAGE",null)
+	var dmg = data.get("DAMAGE",0.0)
 	var val_hitstop = data.get("HITSTOP_OVERRIDE",hitstop)
 	var type = data.get("TYPE",null)
 	var sfx = data.get("SFX",hurt_sfx)
@@ -67,15 +67,15 @@ func hit_reg(data):
 				EventManager.critted.emit(ball)
 				if attacker!=null:
 					EventManager.critter.emit(attacker)
-				if dmg!=null and crit_multiplier!=null:
+				if dmg!=0.0 and crit_multiplier!=null:
 					dmg=int(max(ceil(float(dmg)*crit_multiplier),1))
 				
-				if dmg!=null:
+				if dmg!=0.0:
 					PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
 				HitstopManager.set_histop(critstop)
 			else:
 				##If it doesnt crit check if it does damage
-				if dmg!=null:
+				if dmg!=0.0:
 					if damage_scale<1.0:
 						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
 						dmg=reduced_dmg
@@ -88,11 +88,10 @@ func hit_reg(data):
 						PopUpManager.damage_number(dmg, ball.global_position)
 						
 		if attacker!=null and victim!=null:
-			var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id}
-			if dmg!=null:
-				success_data["DAMAGE"]=dmg
+			var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg}
+	
 			EventManager._successfully_damaged_.emit(success_data)
-		if dmg!=null:
+		if dmg!=0.0:
 			if sfx!="NA":
 				SoundQueue.play(sfx,1,1)
 			damaged.emit(dmg,critted)

@@ -8,19 +8,76 @@ extends Node2D
 @onready var vs_spawn_1 = $VS/VsSpawn1
 @onready var vs_spawn_2 = $VS/VsSpawn2
 
+const VERSUS = preload("uid://ckm5fu7oe6brp")
+var sliding=false
+const TTS_WINS = preload("uid://d0xydcb1x07ug")
+
 var offseter:float=150.0
 var hor_offseter:float = 640
 
-func _ready():
+var p1:Dictionary={}
+var p2:Dictionary={}
+
+var offsetter = 1000
+const TIE = preload("uid://bw808d18mlm0")
+
+func winner_display():
+	$VS/Left/FlameLeft/VS.visible=false
+	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav",1,0.7)
+	await get_tree().create_timer(1.65).timeout
+	SoundQueue.play("res://Sounds/children-yay-sfx.wav",1,0.7)
+	var nodes = get_tree().get_nodes_in_group("Main")
+	if nodes.size()<=0:
+		return
+	var delay = 0.85
+	var winner = nodes.front()
+	$Winner.visible=true
+	$Winner.modulate.a=0.0
+	var wtween = get_tree().create_tween()
+	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	
+	if winner == p1["BALL"]:
+		$VS/Left.visible=true
+		var tween = get_tree().create_tween()
+		tween.tween_property($VS/Left, "global_position", $VS/Left.global_position+Vector2(offsetter,0), delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		
+		await get_tree().create_timer(1.65).timeout
+		winner_audio(p1)
+		
+	elif winner == p2["BALL"]:
+		$VS/Right.visible=true
+		var tween = get_tree().create_tween()
+		tween.tween_property($VS/Right, "global_position", $VS/Right.global_position+Vector2(-offsetter,0), delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		
+		await get_tree().create_timer(1.65).timeout
+		winner_audio(p2)
+	
+	else:
+		$Winner/Label.text="TIE"
+		audio_stream_player.stream=TIE
+		audio_stream_player.play()
+	
+func winner_audio(p):
+	audio_stream_player.stream=p["SFX_NAME"]
+	audio_stream_player.play()
+	await get_tree().create_timer(1).timeout
+	audio_stream_player.stream=TTS_WINS
+	audio_stream_player.play()
+
+
+func _ready():
+	$Winner.visible=false
+	EventManager.won.connect(winner_display)
 	if ball1_res:
 		var b1=ball1_res.instantiate()
 		b1.global_position=spawnpos_1.global_position
 		add_child(b1)
+		p1["BALL"]=b1
 	if ball2_res:
 		var b2=ball2_res.instantiate()
 		b2.global_position=spawnpos_2.global_position
 		add_child(b2)
+		p2["BALL"]=b2
 	
 	var counter:int=0
 	for i in get_tree().get_nodes_in_group("BStats"):
@@ -46,14 +103,16 @@ func _ready():
 	SoundQueue.play("res://Sounds/SSBINTRO.mp3",0.76,0.6)
 	
 	await get_tree().create_timer(1.16).timeout
+	p1["SFX_NAME"]=arts[0].name_sound
+	p2["SFX_NAME"]=arts[0].name_sound
 	sound_names(arts[0].name_sound,arts[1].name_sound)
 	
 	$VS/Left/AlignmentChart.visual_effect(arts[0].grid_value)
 	$VS/Right/AlignmentChart.visual_effect(arts[1].grid_value)
 	
 	await get_tree().create_timer(0.825).timeout
-	slide_out_and_back($VS/Left,$VS/Left.global_position+Vector2(-700,0))
-	slide_out_and_back($VS/Right,$VS/Right.global_position+Vector2(700,0))
+	slide_out_and_back($VS/Left,$VS/Left.global_position+Vector2(-offsetter,0))
+	slide_out_and_back($VS/Right,$VS/Right.global_position+Vector2(offsetter,0))
 	
 	await get_tree().create_timer(2).timeout
 	sliding=true
@@ -66,8 +125,6 @@ func _ready():
 	
 	EventManager.start_round()
 	
-const VERSUS = preload("uid://ckm5fu7oe6brp")
-var sliding=false
 
 func _process(delta):
 	if !sliding:

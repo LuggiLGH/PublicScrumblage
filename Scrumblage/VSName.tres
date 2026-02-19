@@ -1,6 +1,8 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://lbv7hjxy3002"]
 
 [resource]
-font_size = 95
-font_color = Color(0, 0, 0, 1)
-outline_size = 10
+line_spacing = -30.0
+font_size = 90
+outline_size = 15
+stacked_outline_count = 1
+stacked_outline_0/size = 36

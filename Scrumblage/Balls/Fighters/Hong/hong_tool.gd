@@ -12,9 +12,9 @@ extends Node
 
 @export_category("Damage")
 @export var drill_damage=2
-@export var kanobo_damage=5
-@export var odachi_damage=5
-@export var spear_damage=5
+@export var kanobo_damage=4
+@export var odachi_damage=4
+@export var spear_damage=4
 
 
 
