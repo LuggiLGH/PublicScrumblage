@@ -52,7 +52,7 @@ func impact(data):
 		return
 	if victim.team!=ball.team:
 		
-		if victim.group=="Main":
+		if victim.is_in_group("Main"):
 			meter_manager.gain_meter(15)
 			set_stack(min(5,stack))
 			

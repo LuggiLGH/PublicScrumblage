@@ -116,11 +116,12 @@ debug_color = Color(0.75711375, 0.36090076, 0.71403307, 0.41960785)
 [node name="HitboxDamager" type="Node" parent="Rotater/LazerArea" unique_id=718191579 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_blq6g")
 ball = NodePath("../../..")
-damage = 4
-knockback = 75.0
+damage = 1
+knockback = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
+hitstop_override = 0.02
 stat_name = "LazerDamager"
 
 [node name="ColorRect2" type="ColorRect" parent="Rotater/LazerArea" unique_id=1713261909]
@@ -223,13 +224,13 @@ health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="0" unique_id=1875357996]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=1875357996]
 metadata/_edit_use_anchors_ = true
 
-[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=368834551]
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="2" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="2" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("5_5l0mj")
 metadata/_edit_use_anchors_ = true
 

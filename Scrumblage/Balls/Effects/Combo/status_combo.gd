@@ -113,7 +113,7 @@ func _physics_process(delta):
 		combo_extend=max(0.0,combo_extend-delta)
 		return
 	
-	lose_progress((1+25*pow(current_rank/5.0,1.75))*delta)
+	lose_progress((0.5+25*pow(current_rank/5.0,2.2))*delta)
 
 func _process(delta):
 	

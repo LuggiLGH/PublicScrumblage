@@ -7,10 +7,10 @@
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_am3v5"]
 [ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_wptey"]
 [ext_resource type="Texture2D" uid="uid://dt128e3jgwbyo" path="res://Balls/Fighters/Hong/odachisheathed.png" id="6_ph3u6"]
+[ext_resource type="Texture2D" uid="uid://dqufhqg0gxe3y" path="res://Balls/Fighters/Hong/hong_naginata.png" id="7_511fm"]
 [ext_resource type="Texture2D" uid="uid://cvl84nn30tgp4" path="res://Balls/Fighters/Hong/HongKanobo.png" id="7_jhloy"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_2ey5y"]
 [ext_resource type="Texture2D" uid="uid://dk8l3jksx36p4" path="res://Balls/Fighters/Hong/Hong.png" id="8_awuvj"]
-[ext_resource type="Texture2D" uid="uid://b8ra83xxdvcbo" path="res://Balls/Fighters/Hong/spear.png" id="8_cgni5"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_n0d36"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_opkln"]
 [ext_resource type="Texture2D" uid="uid://bkmn0iwgy23kn" path="res://Balls/Fighters/Hong/HongOw.png" id="12_4b6f1"]
@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="22_511fm"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="22_nt172"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_calm.gd" id="26_1tf1u"]
+[ext_resource type="Texture2D" uid="uid://bcpkxm6scquic" path="res://Balls/Fighters/Hong/HONG_VSART.png" id="31_511fm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -70,13 +71,12 @@ script = ExtResource("2_kdp5l")
 
 [node name="HongTool" type="Node" parent="HongScript" unique_id=1216476726]
 script = ExtResource("3_ph3u6")
-c_rank = 4
-c_multiplier = 2.2800000000000002
-c_crit_rate = 0.25600000000000006
-c_drill_damage = 4.5600000000000005
-c_kanobo_damage = 9.120000000000001
-c_odachi_damage = 9.120000000000001
-c_spear_damage = 9.120000000000001
+c_multiplier = 1.092
+c_crit_rate = 0.004000000000000001
+c_drill_damage = 2.184
+c_kanobo_damage = 4.368
+c_odachi_damage = 4.368
+c_spear_damage = 4.368
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_g2d6p")
@@ -98,9 +98,9 @@ texture = ExtResource("6_ph3u6")
 [node name="Spear" type="Sprite2D" parent="Visuals/Weapons" unique_id=808181862]
 visible = false
 position = Vector2(8.334336, 1.8811941)
-rotation = -0.13677461
-scale = Vector2(0.42, 0.42)
-texture = ExtResource("8_cgni5")
+rotation = 1.6204215
+scale = Vector2(-0.42, 0.42)
+texture = ExtResource("7_511fm")
 
 [node name="Kanobo" type="Sprite2D" parent="Visuals/Weapons" unique_id=1189611978]
 visible = false
@@ -138,8 +138,9 @@ script = ExtResource("9_n0d36")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
-rotation_rate = 4.0
-mood_trigger = NodePath("../Calm")
+rotation_rate = 6.5
+normalizer_rate = 15.0
+mood_trigger = NodePath("../Aggressive")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater2" unique_id=85041874 node_paths=PackedStringArray("ball")]
 script = ExtResource("19_hs6kp")
@@ -167,6 +168,8 @@ scale = Vector2(2, 1.365)
 texture = ExtResource("15_ph3u6")
 
 [node name="WeaponHitbox" parent="Rotater2/WeaponHolder/WeaponFlipper" unique_id=1198524803 node_paths=PackedStringArray("ball") instance=ExtResource("20_ro0go")]
+position = Vector2(21, 17)
+rotation = -0.15481701
 collision_mask = 32
 ball = NodePath("../../../..")
 
@@ -183,14 +186,13 @@ damage = 2
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=65185364]
-position = Vector2(99.834404, 12.893368)
-rotation = 0.89001536
+position = Vector2(99.834404, 0.89336777)
+rotation = 1.5707964
 scale = Vector2(-0.5, 0.5)
 texture = ExtResource("20_1tf1u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=113561460]
-position = Vector2(124.73074, -8.757551)
-rotation = -0.67382354
+position = Vector2(130.73074, 0.2424488)
 shape = SubResource("RectangleShape2D_1tf1u")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=1684946506 node_paths=PackedStringArray("ball")]
@@ -213,7 +215,7 @@ collision_mask = 96
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rotater/OdachiSwing" unique_id=1132312593]
 position = Vector2(41.000015, 0)
-scale = Vector2(0.211, 0.31)
+scale = Vector2(0.211, 0.27)
 polygon = PackedVector2Array(-230, 0, 779.4117, -1516.6665, 1371.951, -1353.6586, 1926.829, -1089.4309, 2378.0483, -609.7561, 2542.6826, -4.0650406, 2396.3413, 512.1951, 1884.1461, 987.8049, 1207.317, 1378.0487, 700.98035, 1539.9999)
 
 [node name="SpearSwing" type="Area2D" parent="Rotater" unique_id=934165164]
@@ -250,14 +252,14 @@ texture = ExtResource("13_jhloy")
 
 [node name="Slash" type="Sprite2D" parent="Rotater/WeaponVisuals" unique_id=856170387]
 position = Vector2(289.8125, 5)
-scale = Vector2(1.790916, 1.75)
+scale = Vector2(1.791, 1.5)
 texture = ExtResource("14_ro0go")
 
 [node name="Donut" type="Sprite2D" parent="Rotater/WeaponVisuals" unique_id=1320826175]
 scale = Vector2(3, 3)
 texture = ExtResource("17_ro0go")
 
-[node name="Calm" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
+[node name="Aggressive" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
 script = ExtResource("26_1tf1u")
 ball = NodePath("..")
 trigger_chance = 0.3
@@ -290,9 +292,20 @@ text = "Intrepid hero who levels-up from combat.
 Not much else to note, there isn't much going on in there."
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
+offset_left = 1332.0
+offset_top = 5.0
+offset_right = 1332.0
+offset_bottom = 5.0
 name_sound = ExtResource("21_iacc6")
 name_text = "Hong"
 grid_value = Vector2(0.007575758, 0.3560606)
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -501.0
+offset_top = -262.0
+offset_right = 499.0
+offset_bottom = 1138.0
+texture = ExtResource("31_511fm")
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=775494507]
 z_index = 3

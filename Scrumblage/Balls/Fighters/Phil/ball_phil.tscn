@@ -45,8 +45,6 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4skmn")
-velocity = 500.0
-normalizer_rate = 28.0
 
 [node name="PhilScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_tm0tn")
@@ -132,7 +130,7 @@ offset_bottom = 166.0
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="2" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_orr1p")
 
 [node name="Folder" parent="StatsUI/BallStatDisplay" index="1" unique_id=281327603]

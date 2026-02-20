@@ -3,7 +3,7 @@ class_name HealthManager
 @onready var ball=get_parent()
 @export var defeat_when_0:bool=true
 @export var hitprocessor:Node
-@export var health:int=100
+var health:int=100
 @export var max_health:int=100
 signal health_lost
 signal health_changed
@@ -14,6 +14,7 @@ var stat_controller:StatController
 
 	
 func _ready():
+	health=max_health
 	health_changed.emit(health)
 	health_changed.connect(check_dead)
 	

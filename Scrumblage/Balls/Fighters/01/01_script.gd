@@ -39,7 +39,7 @@ func gun_hit(data):
 		if id == "LAZER":
 			if !lazer_hit:
 				lazer_hit=true
-				meter_manager.lose_meter(10)
+				#meter_manager.lose_meter(10)
 		
 
 func lazer():
@@ -113,9 +113,9 @@ var lazer_scale = 0.0
 @export var speed := 28.0
 @onready var meter_manager = $"../MeterManager"
 
-
+var lazer_tick=0.0
 func _physics_process(delta):
-	if ball.freezed==true:
+	if HitstopManager.hitstopped:
 		return
 	
 	if active:
@@ -123,29 +123,30 @@ func _physics_process(delta):
 		var width = base_width + sin(t * speed) * amplitude
 		width = width * lazer_scale
 		lazer_area.scale.y=width
-		
-		var zapped = lazer_area.get_overlapping_bodies()
-		for i in zapped:
+		lazer_tick+=delta
+		if lazer_tick>0.1:
+			lazer_tick=0.0
+			var zapped = lazer_area.get_overlapping_bodies()
+			for i in zapped:
+				lazer_area._on_body_entered(i)
 			
-			lazer_area._on_body_entered(i)
 		if lazering:
-			
-			#meter_manager.lose_meter(0.7)
+			meter_manager.lose_meter(30*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
 		if meter_manager.meter==meter_manager.max_meter and lazering==false and rot_lock==null:
 			lazer()
 	
-	meter_manager.gain_meter(3*delta) 
-	
-	counter+=delta
-	if counter>4.25 and active==false:
-		shoot()
+	if !active:
+		meter_manager.gain_meter(3*delta) 
+		counter+=delta
+		if counter>4.25:
+			shoot()
 	
 	if lazering:
 		var dir = -Vector2.RIGHT.rotated(rotater.rotation)
-		ball.add_velocity(dir*25)
+		ball.add_velocity(dir*15)
 
 	lazer_hit=false
 

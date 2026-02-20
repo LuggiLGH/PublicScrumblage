@@ -86,9 +86,6 @@ script = ExtResource("9_r56ly")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
-rotation_rate = 1.5
-normalizer_rate = 16.0
-bounce_spin_boost = 12.0
 flipper_min = 8.0
 mood_trigger = NodePath("../Calm")
 
@@ -134,8 +131,7 @@ damage = 4
 [node name="HealthManager" type="Node2D" parent="." unique_id=2028030198 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("16_7aa02")
 hitprocessor = NodePath("../HitProcessor")
-health = 75
-max_health = 75
+max_health = 50
 
 [node name="Calm" type="Node2D" parent="." unique_id=1209992987 node_paths=PackedStringArray("ball")]
 script = ExtResource("16_kkq2m")

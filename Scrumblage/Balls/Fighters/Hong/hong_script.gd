@@ -45,7 +45,7 @@ func hit_process(data):
 	
 	var big_gain=50
 	var drill_gain=20
-	var hit_gain=30
+	var hit_gain=20
 	
 	var big_meter_gain=7
 	var mid_meter_gain=3
@@ -113,7 +113,10 @@ func _physics_process(delta):
 		if meter_manager.meter<=0.0:
 			install=false
 			sc.remove_modifier("HONGINSTALL")
+			
+			sc.set_base_stat("Mood.trigger_chance",0.3)
 			ball.modulate=(Color(1.0, 1.0, 1.0, 1.0))
+			$"../Rotater".rotation_rate/=2.5
 		
 	if counter>wait_time:
 		match weapon_index:
@@ -194,13 +197,13 @@ func install_meter():
 	if install==true:
 		return
 	install=true
-	$"../Rotater2".rotation_rate*=2.5
+	$"../Rotater".rotation_rate*=2.5
 	sc.add_modifier("Ball.velocity",0,200,"HONGINSTALL")
+	sc.set_base_stat("Mood.trigger_chance",0.5)
 	ball.modulate=(Color(0.423, 0.423, 0.423, 1.0))
 	
 	await STimer.delay(0.5)
-	$"../Rotater2".rotation_rate/=2.5
-	drill_move()
+	#drill_move()
 
 func spear_attack():
 	spear_swing.visible=true

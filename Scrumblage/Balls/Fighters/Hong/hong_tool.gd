@@ -21,7 +21,7 @@ extends Node
 func bonus_calc(rank):
 	var bonus_damage=1.0
 	
-	bonus_damage += 2 * pow(rank/5.0,2)
+	bonus_damage += 2.3 * pow(rank/5.0,2)
 	return((bonus_damage))
 
 func bonus_crit(rank):

@@ -23,7 +23,7 @@ func meter_gain(data):
 		
 func bounce():
 	if active==false:
-		meter_manager.gain_meter(2.2)
+		meter_manager.gain_meter(2.5)
 		update_scale()
 		
 func update_scale():
@@ -32,7 +32,7 @@ func update_scale():
 	sc.set_base_stat("Visuals.scale",Vector2(1,1)*(1+scl*scaler()))
 	aggressive.effect_offset=80*(1+scl*scaler())
 	sc.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
-	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.8*scaler())
+	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.5*scaler())
 
 	if active:
 		sc.set_base_stat("HitboxDamager.damage",8)
