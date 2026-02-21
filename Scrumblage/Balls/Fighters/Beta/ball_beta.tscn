@@ -26,7 +26,7 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
-radius = 92.00543
+radius = 92.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2kti"]
 radius = 27.632912
@@ -150,7 +150,6 @@ ball = NodePath("../../../../..")
 [node name="Aggressive" type="Node2D" parent="." unique_id=1242787689 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_8h1ie")
 ball = NodePath("..")
-trigger_chance = 0.3
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("17_wyore")

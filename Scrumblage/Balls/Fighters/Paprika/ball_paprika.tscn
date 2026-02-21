@@ -44,9 +44,9 @@ script = ExtResource("2_n4in7")
 [node name="ContactDamager" type="Node" parent="." unique_id=1981688970 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_7lxn6")
 ball = NodePath("..")
-contact_damage = 4
+contact_damage = 3
 self_knockback = 50.0
-crit_chance = 0.05
+crit_chance = 0.065
 
 [node name="HitProcessor" type="Node" parent="." unique_id=894113468 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_ui84x")
@@ -99,6 +99,9 @@ script = ExtResource("15_8c18o")
 [node name="BallStatDisplay" parent="StatsUI" unique_id=1675542345 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("13_7lxn6")]
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
+
+[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+text = "PAPRIKA THE HIVEMIND"
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1675542345, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("15_7lxn6")

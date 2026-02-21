@@ -1,8 +1,8 @@
 extends BehaviourScript
 @onready var meter_manager:MeterManager = $"../MeterManager"
 @onready var health_manager = $"../HealthManager"
-@export var fist_ball:BallBodyBase
-@onready var rotater = $"..$Rotater"
+@onready var fist_ball = $"../FistBall/FistBall"
+@onready var rotater = $"../Rotater"
 
 
 var stacks:int=3
@@ -11,12 +11,12 @@ var distance_check=false
 
 var magnistrength = 0.01
 
-func _enter_tree():
-	ball.team_setted.connect(align_team)
-	
 func _ready():
 	super()
+	
+	sc.set_base_stat("ContactDamager.enabled",false)
 	meter_manager.meter_full.connect(fist)
+	ball.team_setted.connect(align_team)
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
 	preset()
 	await get_tree().process_frame
@@ -34,7 +34,8 @@ func align_team(tname):
 	fist_ball.set_team(tname)
 
 	
-
+	
+	
 func fist():
 	if fist_check==false:
 		activate_fist()
@@ -57,14 +58,19 @@ func preset():
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 
 func activate_fist():
+	#$"../FistBall/FistBall".set_collision_layer_value(5,false)
+	#$"../FistBall/FistBall".set_collision_mask_value(5,false)
+	#$"../ContactDamager".enabled=true
+	
+	sc.set_base_stat("ContactDamager.enabled",true)
+	update_scale()
 	fist_check=true
-	var velo=420.0+stacks*15
+	var velo=200
 	
-	var dir = Global.dir_closest_ball(ball)
-	if dir == Vector2.ZERO:
-		dir = Vector2.RIGHT.rotated(rotater.rotation)
 	
-	await STimer.delay(0.25)
+	var dir = Vector2.RIGHT.rotated(rotater.rotation)
+	
+	await STimer.delay(0.35)
 	fist_active=true
 	if !Global.can_act(ball):
 		deactivate_fist()
@@ -90,11 +96,32 @@ func activate_fist():
 	#$"../FistBall/FistBall".set_collision_layer_value(5,true)
 	#$"../FistBall/FistBall".set_collision_mask_value(5,true)
 	
+func scale_val():
+	return min(1.45,1+0.45*(stacks/12.5))
+
+func update_scale():
 	
+	sc.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
+	sc.set_base_stat("Rotater.rotation_rate",3.0-1.5*(stacks/10.0))
+	
+	var velo=600.0+stacks*35
+	fist_ball.stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
+	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
+	#fist_ball.stat_controller.set_base_stat("Ball.velocity",velo)
+	
+	#sc.set_base_stat("FloatWeapon.scale",Vector2(0.46,0.46)*scale_val())
+	
+	#fist_ball.stat_controller.set_base_stat("Visuals.scale",Vector2(1,1)*scale_val())
+	#fist_ball.stat_controller.set_base_stat("Hitbox.collision_scale",Vector2(1,1)*scale_val())
+	
+	
+	#sc.set_base_stat("WeaponHolder.scale",Vector2(1,1)*scale_val())
 	
 	
 func deactivate_fist():
+	sc.set_base_stat("ContactDamager.enabled",false)
 	magnistrength=0.01
+	update_scale()
 	fist_active=false
 	fist_check=false
 	#$"../ContactDamager".enabled=false
@@ -104,6 +131,7 @@ func deactivate_fist():
 	fist_ball.set_deferred("global_position",Vector2(9999,9999))
 	#fist_ball.visible=false
 	fist_active=false
+	#fist_ball.stat_controller.set_base_stat("Ball.velocity",0)
 	fist_ball.set_velocity(Vector2(0,1))
 
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",true)
@@ -114,6 +142,7 @@ func deactivate_fist():
 	sc.set_base_stat("Hitbox.collision_disabled",false)
 	meter_manager.clear_meter()
 	
+	rotater.spin_bounce_boost()
 	
 	
 func _physics_process(delta):
@@ -121,19 +150,19 @@ func _physics_process(delta):
 		return
 	if fist_active:
 		if meter_manager.meter>0.0:
-			meter_manager.lose_meter(0.7)
+			meter_manager.lose_meter(0.75)
 		else:
 			var bodies = $"../FistBall/FistBall/WeaponHitbox".get_overlapping_bodies()
 			if bodies.has(ball):
 				deactivate_fist()
-			magnistrength+=0.002
+			magnistrength+=0.0006
 			var dir_to_mand = fist_ball.global_position.direction_to(ball.global_position)
 			var lerped_angle= lerp_angle(fist_ball.get_velocity().normalized().angle(),dir_to_mand.angle(),magnistrength)
 			
 			fist_ball.set_velocity(Vector2.from_angle(lerped_angle) * fist_ball.get_velocity().length())
 	
 	else:
-		meter_manager.gain_meter(25*delta) 
+		meter_manager.gain_meter(20*delta) 
 		fist_ball.visible=false
 		fist_ball.global_position = ball.global_position
 	

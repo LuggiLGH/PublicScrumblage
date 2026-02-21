@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_e1wti"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_fm3nw"]
 [ext_resource type="Texture2D" uid="uid://cvxnn2y42r68" path="res://Balls/Fighters/Tsumi/Sketch.png" id="11_n4k4t"]
-[ext_resource type="Script" uid="uid://c4qs3kvbsn05s" path="res://Balls/seekparent.gd" id="12_eb3uy"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_sre75"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="15_ufsib"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_kep4w"]
@@ -21,6 +20,8 @@
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="18_eb3uy"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_qulqa"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_d5bkh"]
+[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="21_aqo68"]
+[ext_resource type="AudioStream" uid="uid://clyuv7r4u70tf" path="res://Sounds/VSNames/name_tsumi.wav" id="22_pf3nm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -45,6 +46,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_prg5t")
+velocity = 500.0
+bounce_speed_boost = 320.0
 
 [node name="TsumiScript" type="Node" parent="." unique_id=295797837]
 script = ExtResource("2_n4k4t")
@@ -86,14 +89,13 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1211308868]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=950431180 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=950431180 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
 script = ExtResource("10_dxpuj")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
-rotation_rate = 5.0
-normalizer_rate = 20.0
-bounce_spin_boost = 4.0
+rotation_rate = 4.0
+mood_trigger = NodePath("../Cautious")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1515657571 node_paths=PackedStringArray("ball")]
 position = Vector2(71.92, 0)
@@ -118,24 +120,6 @@ rotation = 1.587204
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("11_n4k4t")
 
-[node name="Node2D" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon" unique_id=628119735]
-process_mode = 3
-top_level = true
-script = ExtResource("12_eb3uy")
-
-[node name="Count" type="Label" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon/Node2D" unique_id=1772829874]
-process_mode = 3
-z_index = 1
-offset_left = -50.0
-offset_top = -35.0
-offset_right = 49.999992
-offset_bottom = 35.0
-pivot_offset = Vector2(50, 35)
-text = "1"
-label_settings = ExtResource("8_lul0e")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=221019905]
 position = Vector2(-2.9999924, 0)
 rotation = 1.5707964
@@ -149,9 +133,9 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=565489254 node_paths=PackedStringArray("ball")]
 script = ExtResource("16_kep4w")
 ball = NodePath("../../../../..")
-damage = 2
-knockback = 20.0
-self_knockback = 100.0
+damage = 1
+self_knockback = 150.0
+crit_multiplier = 1.0
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2028030198 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("17_ihayh")
@@ -165,6 +149,30 @@ script = ExtResource("18_qulqa")
 [node name="BallStatDisplay" parent="StatsUI" unique_id=824293210 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("19_d5bkh")]
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("6_5ewtr")
+
+[node name="Count" type="Label" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=1196784314]
+process_mode = 3
+z_index = 1
+layout_mode = 0
+offset_left = 243.0
+offset_top = 48.0
+offset_right = 343.0
+offset_bottom = 118.0
+pivot_offset = Vector2(50, 35)
+text = "Sketch Rate:"
+label_settings = ExtResource("21_aqo68")
+vertical_alignment = 1
+
+[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+text = "TSUMI & SKETCH"
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(824293210, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("22_pf3nm")
+name_text = "Tsumi"
+grid_value = Vector2(0, -0.8)
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1209992987 node_paths=PackedStringArray("ball")]
 script = ExtResource("18_eb3uy")

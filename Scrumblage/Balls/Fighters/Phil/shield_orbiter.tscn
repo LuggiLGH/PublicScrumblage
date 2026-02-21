@@ -59,6 +59,7 @@ projectile_deflect = true
 script = ExtResource("8_irdia")
 ball = NodePath("../..")
 damage = 1
+crit_chance = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337829247]
 shape = SubResource("CircleShape2D_6f1o7")
@@ -66,7 +67,6 @@ shape = SubResource("CircleShape2D_6f1o7")
 [node name="HealthManager" type="Node2D" parent="." unique_id=892827039 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("6_qlj35")
 hitprocessor = NodePath("../HitProcessor")
-health = 1
 max_health = 1
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1376070325 node_paths=PackedStringArray("ball")]

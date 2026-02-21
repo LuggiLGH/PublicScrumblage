@@ -97,7 +97,7 @@ func level_up():
 			sc.set_base_stat("HitboxDamager.damage",10)
 			sc.set_base_stat("HitboxDamager.crit_chance",0.075)
 			sc.set_base_stat("HitboxDamager.self_knockback",0.0)
-			sc.set_base_stat("HitboxDamager.crit_chance",0.15)
+			sc.set_base_stat("HitboxDamager.crit_chance",0.12)
 		
 			sc.set_base_stat("Ball.bounce_speed_boost",420)
 			sc.set_base_stat("Rotater.bounce_spin_boost",8)
@@ -105,7 +105,7 @@ func level_up():
 			sc.set_base_stat("Rotater.normalizer_rate",11)
 			sc.set_base_stat("Rotater.cleave",true)
 			
-			sc.set_base_stat("Mood.trigger_chance",0.4)
+			sc.set_base_stat("Mood.trigger_chance",0.3)
 			fb_dmg=6
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible=true

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csm7rkb1yndi"
-path="res://.godot/imported/detergentspill.png-08ef3d348d70fc8917a4260fdd5ab541.ctex"
+uid="uid://d4ghksiuped7c"
+path="res://.godot/imported/Clone_Hiro_ClackSwordAlt.png-979afc37b80eef0bb800d8b84af05144.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Phil/detergentspill.png"
-dest_files=["res://.godot/imported/detergentspill.png-08ef3d348d70fc8917a4260fdd5ab541.ctex"]
+source_file="res://Balls/Fighters/Tsumi/Clone_Hiro_ClackSwordAlt.png"
+dest_files=["res://.godot/imported/Clone_Hiro_ClackSwordAlt.png-979afc37b80eef0bb800d8b84af05144.ctex"]
 
 [params]
 

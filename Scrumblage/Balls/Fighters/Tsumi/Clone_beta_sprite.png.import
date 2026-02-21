@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3lmxethg7pep"
-path="res://.godot/imported/Tsumi.png-137dae2044be8bf26a05865820b529ea.ctex"
+uid="uid://bkc6jyq36dawm"
+path="res://.godot/imported/Clone_beta_sprite.png-6244285cd37f0b3e6bf1c561dbbdc767.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Tsumi/Tsumi.png"
-dest_files=["res://.godot/imported/Tsumi.png-137dae2044be8bf26a05865820b529ea.ctex"]
+source_file="res://Balls/Fighters/Tsumi/Clone_beta_sprite.png"
+dest_files=["res://.godot/imported/Clone_beta_sprite.png-6244285cd37f0b3e6bf1c561dbbdc767.ctex"]
 
 [params]
 

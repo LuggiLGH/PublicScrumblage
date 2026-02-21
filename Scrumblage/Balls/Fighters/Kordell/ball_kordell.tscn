@@ -42,7 +42,7 @@ velocity = 900.0
 [node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_smxn7")
 ball = NodePath("..")
-contact_damage = 4
+contact_damage = 5
 knockback = 35.0
 self_knockback = 25.0
 

@@ -5,7 +5,7 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 
 
-var stacks:int=1
+var stacks:int=3
 var fist_active=false
 var distance_check=false
 

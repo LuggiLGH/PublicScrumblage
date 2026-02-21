@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="3_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://b778wxqdi2emx" path="res://Balls/Fighters/Tsumi/ball_tsumi.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_yaehf"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
@@ -63,7 +63,7 @@ outline_size = 15
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
 ball1_res = ExtResource("3_2cqfq")
-ball2_res = ExtResource("3_yaehf")
+ball2_res = ExtResource("2_2cqfq")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -73,7 +73,7 @@ offset_bottom = 1802.152
 color = Color(0.08340659, 0.15797052, 0.18096778, 1)
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
-position = Vector2(69, 27.07637)
+position = Vector2(55, 27.07637)
 
 [node name="StageBorder2" type="ColorRect" parent="Arena" unique_id=170767445]
 light_mask = 0
@@ -172,6 +172,9 @@ script = ExtResource("3_h2yge")
 position = Vector2(-116, 84.07637)
 stream = ExtResource("5_7mycd")
 
+[node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
+position = Vector2(32, 892.07635)
+
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
 position = Vector2(311, 466)
 
@@ -230,7 +233,7 @@ texture = SubResource("NoiseTexture2D_2cqfq")
 script = ExtResource("12_2cqfq")
 
 [node name="PointLight2D" type="PointLight2D" parent="VS/Left/FlameLeft" unique_id=1194172095]
-position = Vector2(622.99207, 1037.1908)
+position = Vector2(631.8462, 1036.3718)
 scale = Vector2(13.9654875, 27.533302)
 color = Color(0.9999997, 0.16648796, 0.23776194, 1)
 range_item_cull_mask = 1024
@@ -329,9 +332,6 @@ offset_bottom = 194.0
 text = "WINNER"
 label_settings = SubResource("LabelSettings_2cqfq")
 horizontal_alignment = 1
-
-[node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
-position = Vector2(42, 892.07635)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12

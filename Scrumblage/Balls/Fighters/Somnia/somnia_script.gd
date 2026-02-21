@@ -79,7 +79,7 @@ func _physics_process(delta):
 		return
 		
 	counter+=delta
-	if counter>5:
+	if counter>6:
 		flash()
 		counter=0.0
 	

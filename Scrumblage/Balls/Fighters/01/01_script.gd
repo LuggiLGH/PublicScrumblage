@@ -28,6 +28,7 @@ func clash_inc():
 var lazer_hit=false
 func gun_hit(data):
 	var attacker = data.get("ATTACKER",null)
+	var victim = data.get("VICTIM",null)
 	var id = data.get("ID",null)
 	var crit = data.get("CRIT",false)
 	if attacker==ball:
@@ -39,6 +40,7 @@ func gun_hit(data):
 		if id == "LAZER":
 			if !lazer_hit:
 				lazer_hit=true
+				StatusEffectManager.set_effect(victim,"BURNING",2)
 				#meter_manager.lose_meter(10)
 		
 
@@ -124,14 +126,14 @@ func _physics_process(delta):
 		width = width * lazer_scale
 		lazer_area.scale.y=width
 		lazer_tick+=delta
-		if lazer_tick>0.1:
+		if lazer_tick>0.25:
 			lazer_tick=0.0
 			var zapped = lazer_area.get_overlapping_bodies()
 			for i in zapped:
 				lazer_area._on_body_entered(i)
 			
 		if lazering:
-			meter_manager.lose_meter(30*delta)
+			meter_manager.lose_meter(40*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
@@ -139,14 +141,14 @@ func _physics_process(delta):
 			lazer()
 	
 	if !active:
-		meter_manager.gain_meter(3*delta) 
+		meter_manager.gain_meter(4.5*delta) 
 		counter+=delta
 		if counter>4.25:
 			shoot()
 	
 	if lazering:
 		var dir = -Vector2.RIGHT.rotated(rotater.rotation)
-		ball.add_velocity(dir*15)
+		ball.add_velocity(dir*20)
 
 	lazer_hit=false
 
@@ -154,7 +156,7 @@ func bullet_connect(bullet):
 	if active:
 		return
 	if bullet.team==ball.team:
-		meter_manager.gain_meter(7.5)
+		meter_manager.gain_meter(6.5)
 
 func shoot():
 	if active==true:

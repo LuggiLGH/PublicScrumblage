@@ -52,7 +52,6 @@ func hit_reg(data):
 	var type = data.get("TYPE",null)
 	var sfx = data.get("SFX",hurt_sfx)
 	var id = data.get("ID","")
-	
 	if victim==ball:
 		if dir!=null and knockback!=null:
 			ball.set_velocity( dir* (ball.get_velocity().length()+knockback))
@@ -87,10 +86,9 @@ func hit_reg(data):
 					else:
 						PopUpManager.damage_number(dmg, ball.global_position)
 						
-		if attacker!=null and victim!=null:
-			var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg}
+		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg}
 	
-			EventManager._successfully_damaged_.emit(success_data)
+		EventManager._successfully_damaged_.emit(success_data)
 		if dmg!=0.0:
 			if sfx!="NA":
 				SoundQueue.play(sfx,1,1)

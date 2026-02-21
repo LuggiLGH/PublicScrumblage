@@ -20,10 +20,11 @@ func burn(ball):
 	if counter<=0:
 		queue_free()
 	
-	await STimer.delay(0.75)
+	await STimer.delay(0.65)
 	if !is_instance_valid(ball):
 		return
-	EventManager.hit.emit({"VICTIM":ball,"TYPE":"STATUS_EFFECT","DAMAGE":1,"HITSTOP_OVERRIDE":0.01,"SFX":"res://Sounds/lighter.wav"})
+	EventManager.hit.emit({"VICTIM":ball,"TYPE":"STATUS_EFFECT","DAMAGE":1,"HITSTOP_OVERRIDE":0.01,"SFX":"res://Sounds/lighter.wav",
+	"ID":"STATUS_BURNING"})
 	counter-=1
 	burn(ball)
 	

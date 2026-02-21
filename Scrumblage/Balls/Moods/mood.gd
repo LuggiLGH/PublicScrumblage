@@ -2,7 +2,7 @@ extends Node2D
 class_name Mood
 @export var disabled:bool=false
 @export var ball:BallBodyBase
-@export var trigger_chance:float=0.2
+@export var trigger_chance:float=0.25
 @export var effect_offset:float=80
 var stat_controller:StatController
 var e_time:int
@@ -11,7 +11,7 @@ signal emote_signal
 var tick_check=0.0
 
 func _enter_tree():
-	ball.bounce_wall.connect(bounce_modify.unbind(1))
+	ball.bounce.connect(bounce_modify)
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 	

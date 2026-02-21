@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_n0d36"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_opkln"]
 [ext_resource type="Texture2D" uid="uid://bkmn0iwgy23kn" path="res://Balls/Fighters/Hong/HongOw.png" id="12_4b6f1"]
-[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Balls/Fighters/Phil/detergentspill.png" id="13_jhloy"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="13_jhloy"]
 [ext_resource type="Texture2D" uid="uid://b44h6ugsvdy86" path="res://Balls/Effects/Combo/ArrowAim.png" id="13_o202d"]
 [ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/simple_rotater.gd" id="13_ro0go"]
 [ext_resource type="Texture2D" uid="uid://b8q24b3k18njv" path="res://Balls/Fighters/Hong/Sweep.png" id="14_ro0go"]

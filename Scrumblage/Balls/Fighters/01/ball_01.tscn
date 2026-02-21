@@ -10,8 +10,8 @@
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_h7n7g"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="9_ngm6x"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_vosdl"]
+[ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="11_1qnd6"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_ggajd"]
-[ext_resource type="Texture2D" uid="uid://bfmt6rfvrdbms" path="res://Assets/hbar.png" id="11_q0ri8"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="12_tq48m"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="13_1qnd6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_blq6g"]
@@ -93,7 +93,7 @@ hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 2.6
 normalizer_rate = 9.0
-bounce_spin_boost = 4.0
+bounce_spin_boost = 7.0
 
 [node name="LazerArea" type="Area2D" parent="Rotater" unique_id=1396294631 node_paths=PackedStringArray("ball")]
 position = Vector2(150, 0)
@@ -145,10 +145,10 @@ pivot_offset = Vector2(683, 125)
 color = Color(0.7962705, 0.9978631, 0.95161635, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="Rotater/LazerArea" unique_id=1989491909]
-position = Vector2(762, 1.5258789e-05)
-scale = Vector2(3.0615382, 3.5581398)
+position = Vector2(761.5, -2.2649765e-05)
+scale = Vector2(10.867187, 2.390625)
 blend_mode = 1
-texture = ExtResource("11_q0ri8")
+texture = ExtResource("11_1qnd6")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1323214935 node_paths=PackedStringArray("ball")]
 position = Vector2(69, 0)

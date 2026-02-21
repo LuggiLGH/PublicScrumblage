@@ -134,7 +134,7 @@ func _process(delta):
 		return
 	
 	counter+=delta
-	if counter>4:
+	if counter>3.75:
 		counter=0.0
 		ponder()
 	

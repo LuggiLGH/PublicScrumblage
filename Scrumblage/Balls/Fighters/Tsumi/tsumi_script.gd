@@ -3,9 +3,10 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 var active:bool=false
 var spawn_pool = {
-	1:preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
-	2:preload("res://Balls/Fighters/Hiro/ball_hiro.tscn"),
-	3:preload("res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn"),
+	"Tablet":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
+	"Mandalyn":preload("res://Balls/Fighters/Tsumi/clone_mandalyn.tscn"),
+	"Hiro":preload("res://Balls/Fighters/Tsumi/clone_hiro.tscn"),
+	"Beta":preload("res://Balls/Fighters/Tsumi/clone_beta.tscn"),
 }
 ##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
 
@@ -13,9 +14,9 @@ var summon_cd=8
 var timer=0.0
 var count:int=1
 var base_count:int=1
-@onready var count_label = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon/Node2D/Count"
-var my_stuff = []
-
+@onready var count_label = $"../StatsUI/BallStatDisplay/BattleBar/Icon/Count"
+var my_stuff = {}
+var stuff_time = {}
 
 		
 func _ready():
@@ -24,11 +25,11 @@ func _ready():
 	meter_manager.meter_full.connect(summon_stuff)
 	ball.tree_exiting.connect(clear_summons)
 	EventManager.critter.connect(crit)
+	set_count(1)
 
 func crit(critter):
-	return
 	if critter==ball:
-		set_count(count+1)
+		set_count(count+3)
 		
 
 func hit_thing(data):
@@ -38,12 +39,13 @@ func hit_thing(data):
 		if victim.is_in_group("Main"):
 			#if !active:
 			set_count(count+1)
+			meter_manager.gain_meter(5)
 			
 	return
 	
 func set_count(val):
 	count=val
-	count_label.text=str(count)
+	count_label.text="Sketch Speed:"+str(count)
 	
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
@@ -55,7 +57,7 @@ func _physics_process(delta):
 			#base_count+=1
 			#set_count(base_count)
 	else:
-		meter_manager.gain_meter(10*delta) 
+		meter_manager.gain_meter((6+(count*0.4))*delta) 
 	
 	
 
@@ -64,18 +66,31 @@ func _physics_process(delta):
 		#summon_stuff()
 		#timer=0.0
 func clear_summons():
-	for i in my_stuff:
-		i.queue_free()
+	for i in my_stuff.keys():
+		if my_stuff.get(i,null)!=null:
+			my_stuff[i].queue_free()
+			my_stuff[i]=null
 	#active=false
 	
 var spawn_value:float=0.0
 func summon_stuff():
-	clear_summons()
+	#clear_summons()
 	#if active==true:
 		#return
+		
+	set_count(count+4)
 	meter_manager.clear_meter()
 	#active=true
 	#spawn_value=count
+	if my_stuff.size()>=3:
+		var oldest =""
+		for i in stuff_time.keys():
+			if oldest=="":
+				oldest = i
+			elif stuff_time[oldest]>stuff_time[i]:
+				oldest=i
+			
+	
 	summon_thing()
 	
 	#set_count(count+1)
@@ -110,23 +125,29 @@ func summon_stuff():
 			#index-=spawn_pool_copy[i]["CHANCE"]
 func get_resource():
 	var res
-	for i in spawn_pool.keys():
-		if count>=i:
-			res=spawn_pool[i]
-		else:
-			return res
-	return res
+	var keys = spawn_pool.keys()
+	for i in my_stuff.keys():
+		if my_stuff.get(i,null)!=null:
+			keys.erase(i)
+			
+	if keys.size()==0:
+		return "NULL"
+		
+	return keys.pick_random()
 	
 	
 func summon_thing():
-	var resource = get_resource()
-	var clone:BallBodyBase = resource.instantiate()
+	var key = get_resource()
+	if key=="NULL":
+		return
+	var clone:BallBodyBase = spawn_pool[key].instantiate()
 	clone.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual".global_position
 	
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
 	clone.global_position+=dir*55
 	
-	my_stuff.append(clone)
+	my_stuff[key]=(clone)
+	stuff_time[key]=Time.get_ticks_msec()
 	ball.get_parent().call_deferred("add_child",clone)
 	
 	clone.set_team(ball.team)
@@ -139,3 +160,5 @@ func summon_thing():
 	
 func remove_stuff(thing):
 	my_stuff.erase(thing)
+	stuff_time.erase(thing)
+	

@@ -104,7 +104,7 @@ func _ready():
 	
 	await get_tree().create_timer(1.16).timeout
 	p1["SFX_NAME"]=arts[0].name_sound
-	p2["SFX_NAME"]=arts[0].name_sound
+	p2["SFX_NAME"]=arts[1].name_sound
 	sound_names(arts[0].name_sound,arts[1].name_sound)
 	
 	$VS/Left/AlignmentChart.visual_effect(arts[0].grid_value)

@@ -38,7 +38,8 @@ script = ExtResource("2_fluvl")
 ball = NodePath("..")
 knockback = 35.0
 self_knockback = 25.0
-crit_chance = 0.065
+crit_chance = 0.001
+crit_multiplier = 999.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_rgeji")
@@ -78,7 +79,6 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("8_i8o0h")
 hitprocessor = NodePath("../HitProcessor")
-health = 1
 max_health = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
