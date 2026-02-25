@@ -89,7 +89,6 @@ texture = ExtResource("13_y0bex")
 [node name="HealthManager" type="Node2D" parent="." unique_id=612188754 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("14_g8lmv")
 hitprocessor = NodePath("../HitProcessor")
-health = 20
 max_health = 20
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

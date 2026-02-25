@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_qulqa"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_d5bkh"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="21_aqo68"]
+[ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_pf3nm"]
 [ext_resource type="AudioStream" uid="uid://clyuv7r4u70tf" path="res://Sounds/VSNames/name_tsumi.wav" id="22_pf3nm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -133,7 +134,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=565489254 node_paths=PackedStringArray("ball")]
 script = ExtResource("16_kep4w")
 ball = NodePath("../../../../..")
-damage = 1
+damage = 2
 self_knockback = 150.0
 crit_multiplier = 1.0
 
@@ -150,7 +151,7 @@ script = ExtResource("18_qulqa")
 health_manager = NodePath("../../HealthManager")
 meter_manager = NodePath("../../MeterManager")
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("6_5ewtr")
 
 [node name="Count" type="Label" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=1196784314]
@@ -166,8 +167,11 @@ text = "Sketch Rate:"
 label_settings = ExtResource("21_aqo68")
 vertical_alignment = 1
 
+[node name="Folder" parent="StatsUI/BallStatDisplay" index="1" unique_id=281327603]
+texture = ExtResource("21_pf3nm")
+
 [node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
-text = "TSUMI & SKETCH"
+text = "TSUMI & SKETCH THE ARTISTS"
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(824293210, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("22_pf3nm")

@@ -57,6 +57,7 @@ crit_chance = 0.065
 script = ExtResource("6_4hkw6")
 ball = NodePath("..")
 damage_scale = 0.01
+mute_numbers = true
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1439285025]
 script = ExtResource("7_vxtdr")
@@ -86,7 +87,6 @@ health_component = NodePath("../HealthManager")
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("11_6bqbs")
 hitprocessor = NodePath("../HitProcessor")
-health = 3
 max_health = 3
 
 [node name="ShieldOrbiter2" type="Node2D" parent="." unique_id=1972423396]

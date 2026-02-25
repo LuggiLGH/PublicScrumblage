@@ -27,10 +27,13 @@ func hit(data):
 	var victim = data["VICTIM"]
 	var damage = data["DAMAGE"]
 	if attacker==ball:
-		if !victim.is_in_group("Main"):
+		if victim.is_in_group("AntiMeter"):
 			return
+		var mod=1.0
+		if !victim.is_in_group("Main"):
+			mod=Global.ALT_SCALE
 		if alive:
-			meter_manager.gain_meter(damage*(1))
+			meter_manager.gain_meter(damage*mod)
 			update_sword()
 
 func update_sword():

@@ -50,6 +50,9 @@ func hit_process(data):
 	var big_meter_gain=7
 	var mid_meter_gain=3
 	
+	if victim.is_in_group("AntiMeter"):
+		return
+		
 	if attacker==ball and victim.is_in_group("Main"):
 		if type=="WEAPON":
 			if id=="ODACHI":
@@ -72,19 +75,23 @@ func hit_process(data):
 				meter_manager.gain_meter((mid_meter_gain)*bonus_calc())
 				
 	if attacker==ball and !victim.is_in_group("Main"):
-		var scaler = 1/4
+		var scaler = Global.ALT_SCALE
 		if type=="WEAPON":
 			if id=="ODACHI":
 				StatusEffectManager.set_effect(ball,"COMBO",big_gain*scaler)
+				meter_manager.gain_meter((big_meter_gain*scaler)*bonus_calc())
 				
 			elif id=="SLAM":
 				StatusEffectManager.set_effect(ball,"COMBO",big_gain*scaler)
+				meter_manager.gain_meter((big_meter_gain*scaler)*bonus_calc())
 			elif id=="SPEAR":
 				StatusEffectManager.set_effect(ball,"COMBO",big_gain*scaler)
+				meter_manager.gain_meter((big_meter_gain*scaler)*bonus_calc())
 			elif id=="DRILL":
 				StatusEffectManager.set_effect(ball,"COMBO",drill_gain*scaler)
 			else:
 				StatusEffectManager.set_effect(ball,"COMBO",hit_gain*scaler)
+				meter_manager.gain_meter((mid_meter_gain*scaler)*bonus_calc())
 		
 
 var rand_add:float=0.0

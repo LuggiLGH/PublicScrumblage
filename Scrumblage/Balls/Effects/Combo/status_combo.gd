@@ -102,8 +102,8 @@ func set_target(ball,value):
 
 func update(value):
 	gain_progress(value)
+	return self
 	
-
 func _physics_process(delta):
 	if baller==null:
 		return

@@ -3,11 +3,12 @@ extends Node
 @export var immune:bool=false
 @export var crit_immune:bool=false
 @export var ball:BallBodyBase
-@export var hitstop:float=0.125
-@export var critstop:float=0.5
+@export var hitstop:float=0.11
+@export var critstop:float=0.4
 @export var damage_scale:float=1.0
 @export var knockback_scale:float=1.0
 @export var hurt_sfx:String="res://Sounds/damage-minecraft-sound-fx.wav"
+@export var mute_numbers:bool=false
 var stat_controller:StatController
 signal damaged
 
@@ -69,7 +70,7 @@ func hit_reg(data):
 				if dmg!=0.0 and crit_multiplier!=null:
 					dmg=int(max(ceil(float(dmg)*crit_multiplier),1))
 				
-				if dmg!=0.0:
+				if dmg!=0.0 and !mute_numbers:
 					PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
 				HitstopManager.set_histop(critstop)
 			else:
@@ -79,12 +80,24 @@ func hit_reg(data):
 						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
 						dmg=reduced_dmg
 						if reduced_dmg<dmg:
-							
-							PopUpManager.damage_number(reduced_dmg, ball.global_position,"REDUCED")
+							if !mute_numbers:
+								PopUpManager.damage_number(reduced_dmg, ball.global_position,"REDUCED")
 						else:
-							PopUpManager.damage_number(dmg, ball.global_position)
+							if !mute_numbers:
+								PopUpManager.damage_number(dmg, ball.global_position)
+					elif damage_scale>1.0:
+						var multiplied_dmg=int(max(round(float(dmg)*damage_scale),1))
+						dmg=multiplied_dmg
+						if multiplied_dmg>dmg:
+							
+							if !mute_numbers:
+								PopUpManager.damage_number(multiplied_dmg, ball.global_position,"AMPLIFIED")
+						else:
+							if !mute_numbers:
+								PopUpManager.damage_number(dmg, ball.global_position)
 					else:
-						PopUpManager.damage_number(dmg, ball.global_position)
+						if !mute_numbers:
+							PopUpManager.damage_number(dmg, ball.global_position)
 						
 		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg}
 	
@@ -98,7 +111,7 @@ func hit_reg(data):
 	elif attacker==ball:
 		if self_knockback!=null and dir!=null:
 			if self_knockback>0.0 and knockback_scale!=0.0:
-		
+				await get_tree().physics_frame
 				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback*knockback_scale))
 
 

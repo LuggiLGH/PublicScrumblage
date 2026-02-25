@@ -50,12 +50,17 @@ func impact(data):
 	var victim = data["VICTIM"]
 	if attacker!=ball:
 		return
+	
+	if victim.is_in_group("AntiMeter"):
+		return
 	if victim.team!=ball.team:
 		
 		if victim.is_in_group("Main"):
 			meter_manager.gain_meter(15)
 			set_stack(min(5,stack))
-			
+		else:
+			meter_manager.gain_meter(15*Global.ALT_SCALE)
+			set_stack(min(8,stack))
 		update_scale()
 
 func set_stack(val):

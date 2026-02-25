@@ -15,10 +15,12 @@ func hit_check(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:
-		delete()
-		if !victim.is_in_group("Main"):
+		
+		if victim.is_in_group("AntiMeter"):
 			return
 		connected.emit()
+		
+		delete()
 		
 
 func delete():

@@ -15,7 +15,7 @@ var crushed
 
 func _ready():
 	super()
-	hitbox_damager.hit.connect(hitted)
+	EventManager._successfully_damaged_.connect(hitted)
 	meter_manager.set_meter(100)
 	ball.bounce.connect(gain_windup)
 	hit_processor.damaged.connect(slow_down.unbind(1))
@@ -29,7 +29,7 @@ func check_crush(val):
 		
 func slow_down(dmg):
 	if jump_cooldown<=0.0:
-		windup=max(0,windup-dmg*3.5)
+		windup=max(0,windup-dmg*5)
 
 func gain_windup():
 	
@@ -90,8 +90,19 @@ func jump():
 	tween.set_ease(Tween.EASE_IN)
 	tween.tween_property($"../ThrusterPivot/Thruster","modulate:a",0.0,thruster_a_d)
 
-func hitted():
-	windup=0.0
+func hitted(data):
+	var attacker = data.get("ATTACKER",null)
+	var victim = data.get("VICTIM",null)
+	var id = data.get("ID",null)
+	var crit = data.get("CRIT",false)
+	
+	if victim.is_in_group("AntiMeter"):
+		return
+	if attacker==ball:
+		if victim.is_in_group("Main"):
+			windup=0.0
+		else:
+			windup=windup*0.6
 	
 func crush():
 	if crushed:

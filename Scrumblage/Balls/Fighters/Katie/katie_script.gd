@@ -40,12 +40,6 @@ func hit_meter(data):
 	var victim = data.get("VICTIM",null)
 	var id = data.get("ID",null)
 	var crit = data.get("CRIT",false)
-	if attacker==ball:
-		if victim==null:
-			return
-		if !victim.is_in_group("Main"):
-			return
-		#meter_manager.gain_meter(12.5)
 	return
 
 func remove_turret(turret):
@@ -76,7 +70,7 @@ func ability():
 		
 	my_turrets.append(clone)
 	clone.set_team(ball.team)
-	clone.last_movement_vector=rand_dir
+	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_turret.bind(clone))
 	clone.hitstop_effect(ball.freezed)
 	ball.get_parent().call_deferred("add_child",clone)

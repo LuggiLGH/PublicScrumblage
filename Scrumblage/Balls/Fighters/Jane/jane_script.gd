@@ -57,10 +57,17 @@ func _physics_process(delta):
 func stab(data):
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
+	var stab_gain=30
 	if attacker!=ball:
 		return
-	if !victim.is_in_group("Main"):
+	
+	if victim.is_in_group("AntiMeter"):
 		return
-	meter_manager.gain_meter(30)
-	if stealthed:
-		stealthed_mod+=1
+	if !victim.is_in_group("Main"):
+		meter_manager.gain_meter(stab_gain*Global.ALT_SCALE)
+		if stealthed:
+			stealthed_mod+=1*Global.ALT_SCALE
+	else:
+		meter_manager.gain_meter(stab_gain)
+		if stealthed:
+			stealthed_mod+=1

@@ -12,8 +12,8 @@ var spawn_pool = {
 
 var summon_cd=8
 var timer=0.0
-var count:int=1
-var base_count:int=1
+var count:float=1
+var base_count:float=1
 @onready var count_label = $"../StatsUI/BallStatDisplay/BattleBar/Icon/Count"
 var my_stuff = {}
 var stuff_time = {}
@@ -35,17 +35,25 @@ func crit(critter):
 func hit_thing(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
+	var meter_gain=5
+	if victim.is_in_group("AntiMeter"):
+		return
+		
 	if attacker==ball:
 		if victim.is_in_group("Main"):
 			#if !active:
 			set_count(count+1)
-			meter_manager.gain_meter(5)
+			meter_manager.gain_meter(meter_gain)
+		else:
+			set_count(count+1*Global.ALT_SCALE)
+			meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
+			
 			
 	return
 	
 func set_count(val):
 	count=val
-	count_label.text="Sketch Speed:"+str(count)
+	count_label.text="Sketch Speed:"+str(int(count))
 	
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
@@ -57,7 +65,7 @@ func _physics_process(delta):
 			#base_count+=1
 			#set_count(base_count)
 	else:
-		meter_manager.gain_meter((6+(count*0.4))*delta) 
+		meter_manager.gain_meter((6+(count*0.45))*delta) 
 	
 	
 
@@ -155,7 +163,6 @@ func summon_thing():
 	clone.hitstop_effect(ball.freezed)
 	await clone.ready
 	
-	clone.set_team(ball.team)
 	clone.set_velocity(dir*clone.velocity)
 	
 func remove_stuff(thing):

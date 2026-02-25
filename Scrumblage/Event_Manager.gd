@@ -5,6 +5,7 @@ signal _successfully_damaged_
 signal critted
 signal match_end
 signal critter
+signal status_effected
 
 signal round_start
 signal round_end

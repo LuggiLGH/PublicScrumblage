@@ -105,7 +105,7 @@ func hit_process(data):
 		if victim==ball and countering:
 			if attacker is BallBodyBase:
 				for thing in danger_zone.get_overlapping_bodies():
-					if thing.team==attacker.team:
+					if thing.team==attacker.team and !thing.is_in_group("AntiGrapple"):
 						grapple(thing)
 						return
 

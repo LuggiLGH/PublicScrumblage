@@ -16,8 +16,6 @@ func meter_gain(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball and active==false:
-		if !victim.is_in_group("Main"):
-			return
 		#meter_manager.gain_meter(12-9*pow(scaler(),1.3))
 		update_scale()
 		

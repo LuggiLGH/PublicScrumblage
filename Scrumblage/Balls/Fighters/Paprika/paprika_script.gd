@@ -2,7 +2,7 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var contact_damager = $"../ContactDamager"
 @onready var health_manager = $"../HealthManager"
-var max_p=24
+var max_p=8
 var paprikalist=[]
 var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn")
 
@@ -19,19 +19,22 @@ func bounce_gain():
 	meter_manager.gain_meter(3)
 	
 func bounce_gain_mini():
-	
 	meter_manager.gain_meter(1)
 	
 func gain(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	
-	if !victim.is_in_group("Main"):
+	if victim.is_in_group("AntiMeter"):
 		return
+	var val:int
 	if attacker==ball:
-		meter_manager.gain_meter(25)
+		val=25
 	elif paprikalist.has(attacker):
-		meter_manager.gain_meter(10)
+		val=10
+	if !victim.is_in_group("Main"):
+		val=val*Global.ALT_SCALE
+	meter_manager.gain_meter(val)
 		
 
 func crit_effect(critter:BallBodyBase):
@@ -47,7 +50,7 @@ func duplicate_power():
 	clone.position=ball.position
 	clone.set_team(ball.team)
 	paprikalist.append(clone)
-	clone.last_movement_vector=ball.get_velocity().normalized()
+	clone.prefreeze_l_velocity=ball.get_velocity().normalized()
 	contact_damager.ignore_list=paprikalist
 	clone.tree_exiting.connect(remove_clone.bind(clone))
 	clone.bounce_wall.connect(bounce_gain_mini.unbind(1))

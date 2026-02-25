@@ -67,6 +67,7 @@ func direct_hit(body:BallBodyBase):
 		"TYPE":"CONTACT"}
 	if hitstop_override !=-1:
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
+	await get_tree().physics_frame
 	EventManager.hit.emit(data_dict)
 	
 

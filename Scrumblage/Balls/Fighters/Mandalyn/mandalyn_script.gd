@@ -5,7 +5,7 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 
 
-var stacks:int=3
+var stacks:float=3
 var fist_active=false
 var distance_check=false
 
@@ -16,11 +16,12 @@ func _ready():
 	
 	sc.set_base_stat("ContactDamager.enabled",false)
 	meter_manager.meter_full.connect(fist)
-	ball.team_setted.connect(align_team)
 	EventManager._successfully_damaged_.connect(hit_increase)
 	EventManager.critter.connect(crit_effect)
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
 	preset()
+	fist_ball.set_team(ball.team)
+	
 	await get_tree().process_frame
 	deactivate_fist()
 
@@ -32,28 +33,31 @@ func _ready():
 			#fist_ball.visible=fist_active and new_val
 				#
 
-func align_team(tname):
-	fist_ball.set_team(tname)
 
 func crit_effect(critter:BallBodyBase):
 	if critter==ball:
-		increase_stack()
+		increase_stack(1)
 	
 func hit_increase(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
+	
+	if victim.is_in_group("AntiMeter"):
+		return
+	var val=1.0
 	if !victim.is_in_group("Main"):
-			return
+		val=val*Global.ALT_SCALE
+		
 	if attacker==ball and type=="WEAPON" and fist_active==false:
-		increase_stack()
+		increase_stack(val)
 	if attacker==fist_ball  and fist_active==true:
-		increase_stack()
+		increase_stack(val)
 
-func increase_stack():
+func increase_stack(val):
 		
 	#meter_manager.lose_meter(30)
-	stacks+=1
+	stacks+=val
 	update_scale()
 	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(int(stacks))
 	$"../FistBall/FistBall/Visuals/Default/Count".text=str(stacks)

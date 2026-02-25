@@ -21,7 +21,7 @@ var team = str(randf())
 @export var normalizer_rate:float = 30.0
 
 @export var auto_cleave:bool=false
-var last_movement_vector=Vector2(1,0)
+@export var bouncable:bool=true
 @export var bounce_sfx:String="res://Sounds/chopwoodz-bounce.wav"
 
 signal hitstop
@@ -57,29 +57,40 @@ func _enter_tree():
 	bounce.connect(speed_bounce_boost)
 	defeated.connect(queue_free)
 	stat_controller.stat_changed.connect(update_stats)
-	stat_controller.set_base_stat("Global.Enabled",enabled)
 	stat_controller.set_base_stat("Ball.velocity",velocity)
 	stat_controller.set_base_stat("Ball.bounce_speed_boost",bounce_speed_boost)
 	stat_controller.set_base_stat("Ball.normalizer_rate",normalizer_rate)
 	stat_controller.set_base_stat("Ball.gravity_scale",gravity_scale)
+	stat_controller.set_base_stat("Global.Enabled",enabled)
 	
 func _ready():
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)
 	stat_controller.set_base_stat("Ball.collision_scale",collision.scale)
+	stat_controller.set_base_stat("Ball.mass",mass)
+	stat_controller.set_base_stat("Ball.freeze",freeze or freeze_physics)
 	
+	hitstop_effect(HitstopManager.hitstopped)
+
+
+
+
 func update_stats(stat_name,new_val):
 	match stat_name:
 		"Global.Enabled":
-			if freeze_physics==false:
-				set_deferred("freeze",!new_val)
-			else:
-				set_deferred("freeze",true)
+			stat_controller.set_base_stat("Ball.freeze",!new_val)
 			if new_val:
 				set_deferred("process_mode",Node.PROCESS_MODE_INHERIT)
 			else:
 				set_deferred("process_mode",Node.PROCESS_MODE_DISABLED)
 		"Ball.velocity":
 			velocity=new_val
+		"Ball.freeze":
+			await get_tree().physics_frame
+			
+			if freeze_physics==false:
+				freeze=new_val
+			else:
+				freeze=true
 		"Ball.bounce_speed_boost":
 			bounce_speed_boost=new_val
 		"Ball.normalizer_rate":
@@ -98,13 +109,15 @@ func update_stats(stat_name,new_val):
 			else:
 				linear_velocity=new_val
 				prefreeze_l_velocity=linear_velocity
-			
+		"Ball.mass":
+			mass=new_val
 
 func set_team(tname):
 	team=tname
 	team_setted.emit(tname)
 	
 func speed_bounce_boost():
+	
 	set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
 
 
@@ -158,12 +171,24 @@ func start_match():
 
 
 func _on_body_entered(body):
-	bounce.emit()
-	if bounce_sfx!="":
-		SoundQueue.play(bounce_sfx,1.0,0.2)
+	
+		
 	if body is StaticBody2D:
 		bounce_wall.emit(body)
+		bounce.emit()
+		bounce_sound()
 		
 	if body is BallBodyBase:
-			
 		bounce_ball.emit(body)
+		if !body.bouncable:
+			return
+		bounce.emit()
+		bounce_sound()
+
+func bounce_sound():
+	
+	if bounce_sfx!="":
+		SoundQueue.play(bounce_sfx,1.0,0.2)
+		
+func _on_area_2d_area_entered(area):
+	pass # Replace with function body.

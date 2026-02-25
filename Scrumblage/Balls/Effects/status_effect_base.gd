@@ -2,8 +2,10 @@ extends Node
 class_name StatusEffect
 var counter = 0
 
-func update(value):
+func update(value)->StatusEffect:
 	counter=value
+	return self
+	
 
 func set_target(ball,value):
 	ball.tree_exiting.connect(queue_free)

@@ -1,15 +1,15 @@
 extends Node
 
-
-
 var effect_list = {
-	"BURNING":preload("res://Balls/Effects/burning.tscn"),
-	"TOXIC":preload("res://Balls/Effects/toxic.tscn"),
-	"ELECTRO":preload("res://Balls/Effects/electrocuted.tscn"),
-	"HEALING":preload("res://Balls/Effects/healing.tscn"),
-	"SLEEPING":preload("res://Balls/Effects/sleeping.tscn"),
+	"BURNING":preload("res://Balls/Effects/Burning/burning.tscn"),
+	"TOXIC":preload("res://Balls/Effects/Toxic/toxic.tscn"),
+	"ELECTRO":preload("res://Balls/Effects/Electrocute/electrocuted.tscn"),
+	"HEALING":preload("res://Balls/Effects/Healing/healing.tscn"),
+	"SLEEPING":preload("res://Balls/Effects/Sleeping/sleeping.tscn"),
 	"MARKEDFORDEATH":preload("res://Balls/Effects/MFD/marked_for_death.tscn"),
-	"COMBO":preload("res://Balls/Effects/Combo/combo.tscn")
+	"COMBO":preload("res://Balls/Effects/Combo/combo.tscn"),
+	"PETRIFY":preload("res://Balls/Effects/Petrify/petrify.tscn"),
+	"SPOOKED":preload("res://Balls/Effects/Spooked/spooked.tscn")
 }
 
 var effected = {
@@ -29,9 +29,11 @@ func set_effect(ball:BallBodyBase,type:String,strength:float):
 	var _effects = get_effects(ball)
 	var _efct = _effects.get(type,null)
 	if _efct == null:
-		_create_effect(ball,type,strength)
+		EventManager.status_effected.emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength})
+		return _create_effect(ball,type,strength)
 	else:
-		_efct.update(strength)
+		EventManager.status_effected.emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength})
+		return _efct.update(strength)
 
 func _create_effect(ball:BallBodyBase,type:String,strength:float):
 	var effect:StatusEffect = effect_list[type].instantiate()
@@ -59,5 +61,6 @@ func _remove_thing(ball,type:String):
 	if e_list.size()==0:
 		return
 	e_list.erase(type)
+	EventManager.status_effected.emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":-1})
 	return
 	

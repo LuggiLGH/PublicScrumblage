@@ -93,7 +93,7 @@ hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 2.6
 normalizer_rate = 9.0
-bounce_spin_boost = 7.0
+bounce_spin_boost = 8.5
 
 [node name="LazerArea" type="Area2D" parent="Rotater" unique_id=1396294631 node_paths=PackedStringArray("ball")]
 position = Vector2(150, 0)

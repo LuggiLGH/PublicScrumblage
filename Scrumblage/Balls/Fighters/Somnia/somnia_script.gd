@@ -82,16 +82,21 @@ func _physics_process(delta):
 	if counter>6:
 		flash()
 		counter=0.0
-	
+	var meter_gain:float=10.0
 	if flashing>0.0:
 		flashing-=delta
 		for i in vision_area.get_overlapping_bodies():
 			if i is BallBodyBase:
+				
+				if i.is_in_group("AntiMeter"):
+					continue
 				if i.team!=ball.team and !slept.has(i):
 					slept.append(i)
 					StatusEffectManager.set_effect(i,"SLEEPING",sleep_strength)
 					if i.is_in_group("Main"):
-						meter_manager.gain_meter(10)
+						meter_manager.gain_meter(meter_gain)
+					else:
+						meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
 	
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:

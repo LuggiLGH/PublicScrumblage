@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dj8vatfn6fvpx"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_cctp2"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_recs1"]
+[ext_resource type="Script" uid="uid://bi4h427totsxj" path="res://Balls/Fighters/SkidPump/gingy_script.gd" id="3_77ifn"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_yyc8a"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_uotmy"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_8xeur"]
+[ext_resource type="Texture2D" uid="uid://c0kcehalanac6" path="res://Balls/Fighters/SkidPump/Monster!.png" id="7_77ifn"]
+[ext_resource type="Shape2D" uid="uid://d1vuuclyuchnx" path="res://Balls/Fighters/SkidPump/g_coll.tres" id="8_tmopn"]
+[ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="16_yoqe7"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_0km1t"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_8evln"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[node name="GingyBall" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_cctp2")
+groups = Array[String](["Minion"])
+velocity = 500.0
+bounce_speed_boost = 800.0
+normalizer_rate = 20.0
+
+[node name="ContactDamager" type="Node" parent="." unique_id=175683334 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_recs1")
+ball = NodePath("..")
+contact_damage = 5
+knockback = 400.0
+crit_chance = 0.15
+
+[node name="GingyScript" type="Node" parent="." unique_id=802057626]
+script = ExtResource("3_77ifn")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_yyc8a")
+ball = NodePath("..")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
+script = ExtResource("4_uotmy")
+
+[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_8xeur")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
+texture = ExtResource("7_77ifn")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2042561764]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+texture = ExtResource("7_77ifn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+shape = ExtResource("8_tmopn")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("17_0km1t")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 999
+
+[node name="Candygram" type="Area2D" parent="." unique_id=1312001077]
+collision_layer = 0
+collision_mask = 2048
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Candygram" unique_id=2078645497]
+shape = ExtResource("8_tmopn")
+
+[node name="MeterManager" type="Node" parent="." unique_id=848923183]
+script = ExtResource("18_8evln")
+
+[node name="Silly" type="Node2D" parent="." unique_id=1492904732 node_paths=PackedStringArray("ball")]
+script = ExtResource("16_yoqe7")
+ball = NodePath("..")
+trigger_chance = 0.7
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Candygram" to="GingyScript" method="_on_candygram_body_entered"]

@@ -12,14 +12,16 @@ func _ready():
 	
 
 func hit_check(data):
+	var fireball_meter:float=50
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:
 		StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
 		delete()
 		if !victim.is_in_group("Main"):
+			connected.emit(fireball_meter*Global.ALT_SCALE)
 			return
-		connected.emit()
+		connected.emit(fireball_meter)
 		
 
 func delete():

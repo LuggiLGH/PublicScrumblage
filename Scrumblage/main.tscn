@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_2cqfq"]
-[ext_resource type="PackedScene" uid="uid://b778wxqdi2emx" path="res://Balls/Fighters/Tsumi/ball_tsumi.tscn" id="3_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://b778wxqdi2emx" path="res://Balls/Fighters/Tsumi/ball_tsumi.tscn" id="2_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://b08v8ohf02d0w" path="res://Balls/Fighters/Hong/ball_hong.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
@@ -62,8 +62,8 @@ outline_size = 15
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("3_2cqfq")
-ball2_res = ExtResource("2_2cqfq")
+ball1_res = ExtResource("2_2cqfq")
+ball2_res = ExtResource("3_2cqfq")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -176,12 +176,13 @@ stream = ExtResource("5_7mycd")
 position = Vector2(32, 892.07635)
 
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
-position = Vector2(311, 466)
+position = Vector2(325, 495)
 
 [node name="Spawnpos2" type="Marker2D" parent="." unique_id=1654661731]
-position = Vector2(1027, 466)
+position = Vector2(984, 495)
 
 [node name="VS" type="Control" parent="." unique_id=1889778736]
+visible = false
 z_index = 8
 layout_mode = 3
 anchors_preset = 0
@@ -248,9 +249,9 @@ scale = Vector2(1.1, 1.1)
 
 [node name="SplashName" type="Label" parent="VS/Left" unique_id=1741781691]
 offset_left = 26.0
-offset_top = -178.0
+offset_top = -191.0
 offset_right = 77.0
-offset_bottom = 723.0
+offset_bottom = 710.0
 text = "MANDALYN"
 label_settings = ExtResource("14_w48qg")
 horizontal_alignment = 1
@@ -304,9 +305,9 @@ scale = Vector2(1.1, 1.1)
 
 [node name="SplashName" type="Label" parent="VS/Right" unique_id=482404452]
 offset_left = 1231.0
-offset_top = -177.0
+offset_top = -190.0
 offset_right = 1271.0
-offset_bottom = 724.0
+offset_bottom = 711.0
 text = "MANDALYN"
 label_settings = ExtResource("14_w48qg")
 horizontal_alignment = 1
@@ -344,6 +345,21 @@ z_index = 9
 position = Vector2(2, -176)
 scale = Vector2(2, 2)
 texture = ExtResource("5_272bh")
+
+[node name="Label" type="Label" parent="." unique_id=1550201357]
+offset_left = 1569.0
+offset_top = 213.0
+offset_right = 1609.0
+offset_bottom = 236.0
+text = "FINISHED:
+Mandalyn
+Vee
+Hong
+Hiro needs vs screen
+Thong needs vs screen"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1046662155]
+position = Vector2(912.668, 704.4554)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

@@ -52,7 +52,7 @@ func mirror_move():
 	clone.global_position+=rand_dir*35
 	mirror_list.append(clone)
 	clone.set_team(ball.team)
-	clone.last_movement_vector=rand_dir
+	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_mirror.bind(clone))
 	clone.hitstop_effect(ball.freezed)
 	ball.get_parent().call_deferred("add_child",clone)
@@ -67,8 +67,14 @@ func remove_mirror(mirr):
 func hit_success(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
-	if attacker==ball and victim.is_in_group("Main"):
-		meter_manager.gain_meter(12.5)
+	var meter_gain=12.5
+	if victim.is_in_group("AntiMeter"):
+		return
+	if attacker==ball:
+		if victim.is_in_group("Main"):
+			meter_manager.gain_meter(meter_gain)
+		else:
+			meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
 	
 func add_shield():
 	item_pool[pool_position]["STR"]+=1
@@ -163,7 +169,7 @@ func spawn_thing(spawner):
 	clone.global_position+=rand_dir*35
 	spawned_stuff.append(clone)
 	clone.set_team(ball.team)
-	clone.last_movement_vector=rand_dir
+	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_stuff.bind(clone))
 	clone.hitstop_effect(ball.freezed)
 	#ball.get_parent().call_deferred("add_child",clone)

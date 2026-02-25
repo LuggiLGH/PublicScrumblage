@@ -54,6 +54,7 @@ window/stretch/mode="viewport"
 2d_physics/layer_5="BallRigid"
 2d_physics/layer_6="WeaponDetect"
 2d_physics/layer_7="ProjectileDetect"
+2d_physics/layer_12="SecondaryRigid"
 2d_physics/layer_13="HittableByWeapons"
 
 [physics]

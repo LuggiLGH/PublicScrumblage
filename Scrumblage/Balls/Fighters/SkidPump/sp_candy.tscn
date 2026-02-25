@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://tkc8pbh00p7g"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ancvm"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_5yb8c"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_cagld"]
+[ext_resource type="Texture2D" uid="uid://b5vkh4byuwnu" path="res://Balls/Fighters/SkidPump/sp_candy_asset.png" id="6_2w3uv"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="6_6gpqt"]
+[ext_resource type="Script" uid="uid://dnr5sjumah302" path="res://Balls/Effects/AntiRotateOrbiter.gd" id="6_ni758"]
+[ext_resource type="Script" uid="uid://33snu8q4hl36" path="res://Balls/Fighters/SkidPump/candy_collect.gd" id="7_fkpbd"]
+[ext_resource type="LabelSettings" uid="uid://bqldsemudjwcs" path="res://OutlineInvertFont.tres" id="7_ni758"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="8_2w3uv"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="9_41hpc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4rn8q"]
+radius = 15.217811
+height = 67.07316
+
+[node name="CandyElement" type="RigidBody2D" unique_id=1331701237]
+z_index = -1
+collision_layer = 2080
+collision_mask = 2065
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+angular_damp = 0.7
+script = ExtResource("1_ancvm")
+groups = Array[String](["Prop", "SPCandy", "AntiGrapple", "AntiPetrify", "AntiMeter"])
+velocity = 575.0
+bounce_speed_boost = 0.0
+auto_cleave = true
+bouncable = false
+bounce_sfx = ""
+
+[node name="CandyCollect" type="Node" parent="." unique_id=1453799489]
+script = ExtResource("7_fkpbd")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1534594018]
+script = ExtResource("4_5yb8c")
+
+[node name="AnimationPlayer" parent="Visuals" unique_id=841415651 node_paths=PackedStringArray("ball") instance=ExtResource("5_cagld")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=1521680007]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_2w3uv")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=1659474996]
+visible = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_2w3uv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1211308868]
+rotation = 1.12343
+shape = SubResource("CapsuleShape2D_4rn8q")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1249649893 node_paths=PackedStringArray("anti_rotate_target")]
+script = ExtResource("6_ni758")
+anti_rotate_target = NodePath(".")
+
+[node name="HealthLabel2" parent="Pivot" unique_id=164893889 node_paths=PackedStringArray("health_component") instance=ExtResource("6_6gpqt")]
+visible = false
+offset_left = -60.0
+offset_top = -35.0
+offset_right = 63.0
+offset_bottom = 34.0
+text = "3"
+label_settings = ExtResource("7_ni758")
+health_component = NodePath("../../HealthManager")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1660910690 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("8_2w3uv")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 1
+
+[node name="HitProcessor" type="Node" parent="." unique_id=2040798649 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_41hpc")
+crit_immune = true
+ball = NodePath("..")
+hitstop = 0.0
+critstop = 0.25
+damage_scale = 0.01
+hurt_sfx = ""
+mute_numbers = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

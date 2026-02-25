@@ -30,7 +30,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_mv40s")
 freeze_physics = true
-groups = Array[String](["Orbiter"])
+groups = Array[String](["Orbiter", "AntiGrapple", "AntiPetrify", "AntiMeter"])
 velocity = 0.0
 bounce_speed_boost = 0.0
 metadata/_custom_type_script = "uid://ckpfcnw0bipfi"
@@ -71,7 +71,9 @@ max_health = 1
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1376070325 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_p7jmu")
+crit_immune = true
 ball = NodePath("..")
+mute_numbers = true
 
 [node name="Node" type="Node" parent="." unique_id=927493486 node_paths=PackedStringArray("anti_rotate_target")]
 script = ExtResource("2_jrbnt")

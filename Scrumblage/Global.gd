@@ -1,5 +1,5 @@
 extends Node
-
+const ALT_SCALE:float=0.2
 
 var center :Vector2
 
@@ -33,8 +33,8 @@ func dir_closest_ball(ball,smart=false):
 	var closest = null
 	var closest_dist = INF
 
-	for b in group:
-		if b.team == ball.team:
+	for b:BallBodyBase in group:
+		if b.team == ball.team or b.is_in_group("Petrified") or b.enabled==false:
 			continue
 
 		var d = ball.global_position.distance_to(b.global_position)
@@ -49,6 +49,15 @@ func dir_closest_ball(ball,smart=false):
 	if smart:
 		future_pos += closest.get_velocity() * 0.15
 	return ball.global_position.direction_to(future_pos)
+
+func array_unique(array: Array) -> Array:
+	var unique: Array = []
+
+	for item in array:
+		if not unique.has(item):
+			unique.append(item)
+
+	return unique
 
 func get_random_direction() -> Vector2:
 	var dir = Vector2(

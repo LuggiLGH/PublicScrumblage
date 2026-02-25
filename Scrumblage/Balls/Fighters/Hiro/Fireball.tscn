@@ -32,7 +32,6 @@ script = ExtResource("1_d2ti1")
 groups = Array[String](["Projectile"])
 velocity = 800.0
 bounce_speed_boost = 0.0
-normalizer_rate = 50.0
 
 [node name="FireballScript" type="Node" parent="." unique_id=1793087243]
 script = ExtResource("2_6em01")

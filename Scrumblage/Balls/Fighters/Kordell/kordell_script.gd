@@ -34,12 +34,18 @@ func impact(data):
 	var victim = data["VICTIM"]
 	if victim.team == ball.team:
 		return
+	
+	if victim.is_in_group("AntiMeter"):
+		return
+		
 	if victim.is_in_group("Main"):
 		meter_manager.meter = 85
 		in_a_row += 1
 		hit_confirm = true
 	else:
-		return
+		meter_manager.meter = max(35,meter_manager.meter)
+		in_a_row += 1
+		hit_confirm = true
 	update_scale()
 
 func update_scale():

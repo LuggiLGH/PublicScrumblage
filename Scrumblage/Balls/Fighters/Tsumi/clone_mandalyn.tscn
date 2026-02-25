@@ -25,6 +25,9 @@
 friction = 0.0
 bounce = 1.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_y3m5i"]
+radius = 70.0
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
 friction = 0.0
 bounce = 1.0
@@ -123,9 +126,6 @@ radius = 75.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_ylutg"]
 radius = 75.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_y3m5i"]
-radius = 70.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_4jjih"]
 radius = 75.0
 
@@ -150,6 +150,9 @@ script = ExtResource("2_5k0dw")
 [node name="HitProcessor" type="Node" parent="." unique_id=94343719 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_08jss")
 ball = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1296655213]
+shape = SubResource("CircleShape2D_y3m5i")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=869844508]
 script = ExtResource("4_kablb")
@@ -269,9 +272,6 @@ ball = NodePath("..")
 [node name="Aggressive" type="Node2D" parent="." unique_id=1072487154 node_paths=PackedStringArray("ball")]
 script = ExtResource("17_4jjih")
 ball = NodePath("..")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1296655213]
-shape = SubResource("CircleShape2D_y3m5i")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=640266919 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("10_x53g3")

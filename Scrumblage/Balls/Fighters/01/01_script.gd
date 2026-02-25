@@ -19,6 +19,26 @@ func _ready():
 	sc=ball.stat_controller
 	EventManager._successfully_damaged_.connect(gun_hit)
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer".clash.connect(clash_inc)
+	EventManager.status_effected.connect(status_lazer)
+	
+	
+func status_lazer(data):
+	var victim = data["VICTIM"]
+	var type = data["EFFECT"]
+	var strength = data["STRENGTH"]
+	if victim==ball:
+		print(data)
+		if strength != -1:
+			if type =="SLEEPING" or type == "PETRIFY":
+				lazer_area.visible=false
+				$"../Rotater/LazerArea/CollisionShape2D".disabled=true
+		else:
+			
+			if type =="SLEEPING" or type == "PETRIFY":
+				lazer_area.visible=lazering
+				
+				$"../Rotater/LazerArea/CollisionShape2D".disabled=!lazering
+
 
 func clash_inc():
 	if rot_lock!=null:
@@ -26,6 +46,7 @@ func clash_inc():
 	set_shot_count(shot_count+1)
 
 var lazer_hit=false
+
 func gun_hit(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
@@ -126,7 +147,7 @@ func _physics_process(delta):
 		width = width * lazer_scale
 		lazer_area.scale.y=width
 		lazer_tick+=delta
-		if lazer_tick>0.25:
+		if lazer_tick>0.25 and behaviour_active:
 			lazer_tick=0.0
 			var zapped = lazer_area.get_overlapping_bodies()
 			for i in zapped:
@@ -152,7 +173,7 @@ func _physics_process(delta):
 
 	lazer_hit=false
 
-func bullet_connect(bullet):
+func bullet_connect(amt:float,bullet):
 	if active:
 		return
 	if bullet.team==ball.team:

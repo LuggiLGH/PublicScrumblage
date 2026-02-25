@@ -2,8 +2,7 @@ extends BehaviourScript
 @onready var hitbox = $"../BulletHitbox"
 signal connected
 var fb_dmg=2
-var burning = load("res://Balls/Effects/burning.tscn")
-
+var meter_gain :float = 6.5
 func _ready():
 	super()
 	EventManager._successfully_damaged_.connect(hit_check)
@@ -18,8 +17,11 @@ func hit_check(data):
 	if attacker==ball:
 		delete()
 		if !victim.is_in_group("Main"):
+			if !victim.is_in_group("AntiMeter"):
+				connected.emit(meter_gain*Global.ALT_SCALE)
+				
 			return
-		connected.emit()
+		connected.emit(meter_gain)
 		
 
 func delete():

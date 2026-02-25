@@ -122,7 +122,7 @@ position = Vector2(-1, 0)
 [node name="WeaponMax" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1379706026]
 position = Vector2(-0.040000916, 0)
 rotation = 1.5707964
-scale = Vector2(0.065, 0.065)
+scale = Vector2(0.2, 0.2)
 texture = ExtResource("14_jkj5f")
 
 [node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("17_fp1uo")]

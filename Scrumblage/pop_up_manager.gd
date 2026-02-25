@@ -11,14 +11,17 @@ func damage_number(amount: int, world_pos: Vector2, type :String= ""):
 	
 	text_pop.set_text(str(amount))
 	if type=="CRIT":
-		text_pop.modulate= Color.ORANGE
+		text_pop.modulate= Color.RED
 		text_pop.scale=Vector2(1,1)*1.5
 		text_pop.fade_scale=1.3
 	elif type =="REDUCED":
 		text_pop.modulate= Color.SKY_BLUE
 		text_pop.scale=Vector2(1,1)*0.8
 		text_pop.fade_scale=1.3
-	
+	elif type == "AMPLIFIED":
+		text_pop.modulate= Color.ORANGE
+		text_pop.scale=Vector2(1,1)*0.8
+		text_pop.fade_scale=1.3
 	text_pop.animate()
 
 func emote_effect(ball:BallBodyBase,resource,offset:float=80):
