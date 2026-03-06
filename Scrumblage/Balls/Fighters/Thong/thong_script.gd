@@ -14,6 +14,26 @@ func _ready():
 	weapon_hitbox.hit_weapon.connect(clash_gain.unbind(1))
 	sc=ball.stat_controller
 	meter_manager.meter_full.connect(charge)
+	EventManager.status_effected.connect(status_handle)
+	
+	
+func status_handle(data):
+	var victim = data["VICTIM"]
+	var type = data["EFFECT"]
+	var strength = data["STRENGTH"]
+	if victim==ball:
+
+		if strength != -1:
+			if type =="SLEEPING":
+				print("HIHIHIHI")
+				sc.set_base_stat("HitProcessor.immune",false)
+		else:
+			
+			if type =="SLEEPING":
+				sc.set_base_stat("HitProcessor.immune",active)
+				
+
+
 
 func clash_gain():
 	if active:
@@ -44,7 +64,7 @@ func hit_check(data):
 		if !active:
 			return
 		elif victim.is_in_group("Main"):
-			await STimer.delay(0.5)
+			await STimer.delay(0.6)
 			if !active or !Global.can_act(ball):
 				return
 			meter_manager.lose_meter(100)
@@ -57,15 +77,23 @@ func charge():
 	charge_hit_list.clear()
 	triggered=true
 	sc.set_base_stat("Mood.trigger_chance",0)
-	await STimer.delay(0.8)
+	await STimer.delay(0.4)
+	SoundQueue.play("res://Sounds/acceleration-sfx_G_minor.wav")
+	await STimer.delay(0.4)
+	
 	if !Global.can_act(ball):
 		return
 		
+	
+	ball.set_velocity(Vector2.RIGHT.rotated(rotater.rotation) * ball.get_velocity().length())
+	charge_start()
+	
+func charge_start():
+	$"../Rotater/WeaponHolder".position=Vector2(20,0)
 	sc.set_base_stat("HitProcessor.immune",true)
 	active=true
 	weapon.visible=false
 	weapon_2.visible=true
-	$"../Rotater/WeaponHolder".position=Vector2(20,0)
 	sc.set_base_stat("Ball.velocity",1050)
 	sc.set_base_stat("Rotater.rotation_rate",0.01)
 	sc.set_base_stat("Rotater.normalizer_rate",100)
@@ -77,8 +105,6 @@ func charge():
 	sc.set_base_stat("HitboxDamager.knockback",400.0)
 	sc.set_base_stat("HitboxDamager.self_knockback",500.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",1)
-	
-	ball.set_velocity(Vector2.RIGHT.rotated(rotater.rotation) * ball.get_velocity().length())
 	
 	
 	

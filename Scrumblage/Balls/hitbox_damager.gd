@@ -8,6 +8,8 @@ class_name HitboxDamager
 @export var crit_chance:float=0.065
 @export var crit_multiplier:float=2.0
 @export var hitstop_override:float=-1.0
+
+@export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 var stat_controller:StatController
 
 @export var stat_name:String="HitboxDamager"
@@ -60,7 +62,8 @@ func direct_hit(body:BallBodyBase):
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":crit_multiplier,
 		"TYPE":hitbox.type,
-		"ID":hitbox.id}
+		"ID":hitbox.id,
+		"SFX":hurt_sfx}
 	if hitstop_override !=-1:
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
 		

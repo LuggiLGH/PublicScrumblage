@@ -11,7 +11,7 @@ func _ready():
 	
 func critshake(thing):
 	add_quake(1.0)
-	$"../AudioStreamPlayer2D".play()
+	SoundQueue.play("res://Sounds/critical-punch-sound-effect.ogg")
 	
 @export var max_offset :float= 12.0   
 

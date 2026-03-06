@@ -90,7 +90,7 @@ hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 1.0
 normalizer_rate = 7.0
-bounce_spin_boost = 2.7
+bounce_spin_boost = 2.4
 flipper_min = 10.0
 mood_trigger = NodePath("../Cautious")
 
@@ -167,10 +167,20 @@ metadata/_edit_use_anchors_ = true
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1948559442, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("19_awwtl")
 name_text = "Thong"
-grid_value = Vector2(-0.3181818, 0.6969697)
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 texture = ExtResource("19_kco4o")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.13557014, 0.24021837, 0.9027884, 1)
+grid_value = Vector2(-0.34848484, 0.6969697)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="5" unique_id=2127130666]
+offset_left = -46.0
+offset_top = 92.0
+offset_right = -6.0
+offset_bottom = 132.0
+grid_value = Vector2(-0.34848484, 0.6969697)
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1424438275 node_paths=PackedStringArray("ball")]
 script = ExtResource("19_mc603")
@@ -184,3 +194,4 @@ ball = NodePath("..")
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

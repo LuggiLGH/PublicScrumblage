@@ -7,6 +7,8 @@ extends Node
 @export var crit_chance:float=0.0
 @export var crit_multiplier:float=2.0
 @export var hitstop_override:float=-1.0
+
+@export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 var ignore_list=[]
 
 var ignore_tick={}
@@ -64,7 +66,8 @@ func direct_hit(body:BallBodyBase):
 		"SELF_KNOCKBACK":self_knockback,
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":crit_multiplier,
-		"TYPE":"CONTACT"}
+		"TYPE":"CONTACT",
+		"SFX":hurt_sfx}
 	if hitstop_override !=-1:
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
 	await get_tree().physics_frame

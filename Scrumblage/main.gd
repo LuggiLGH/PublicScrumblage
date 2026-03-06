@@ -13,7 +13,7 @@ var sliding=false
 const TTS_WINS = preload("uid://d0xydcb1x07ug")
 
 var offseter:float=150.0
-var hor_offseter:float = 640
+var hor_offseter:float = 652
 
 var p1:Dictionary={}
 var p2:Dictionary={}

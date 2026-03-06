@@ -207,7 +207,7 @@ func _on_body_entered(body):
 func bounce_sound():
 	
 	if bounce_sfx!="":
-		SoundQueue.play(bounce_sfx,1.0,0.2)
+		SoundQueue.play(bounce_sfx,1.0,0.35)
 		
 func _on_area_2d_area_entered(area):
 	pass # Replace with function body.

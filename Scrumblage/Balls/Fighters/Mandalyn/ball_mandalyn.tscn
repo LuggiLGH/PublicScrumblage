@@ -295,7 +295,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_xisyj")
 enabled = false
-groups = Array[String](["Fist"])
+groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 760.0
 normalizer_rate = 70.0
 

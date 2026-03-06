@@ -7,9 +7,32 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_av7es"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_6em01"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="7_75wk7"]
+[ext_resource type="Texture2D" uid="uid://cbncwc5qwk13j" path="res://Balls/Effects/Burning/Flame.png" id="8_x17le"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
+
+[sub_resource type="Curve" id="Curve_hmfmn"]
+_data = [Vector2(0, 0.6094705), 0.0, 1.153386, 0, 0, Vector2(0.25745258, 0.8874746), 0.75123286, 0.75123286, 0, 0, Vector2(0.71815723, 0.6756619), -0.3537783, -0.3537783, 0, 0, Vector2(1, 0), -3.357332, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_nhl54"]
+curve = SubResource("Curve_hmfmn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0n3pp"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 25.0
+initial_velocity_min = 450.0
+initial_velocity_max = 500.0
+angular_velocity_min = -10.000016
+angular_velocity_max = 9.999984
+gravity = Vector3(0, 98, 0)
+linear_accel_min = -200.0
+linear_accel_max = -2.2351742e-06
+scale_min = 0.29999998
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_nhl54")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
 radius = 45.01111
@@ -30,8 +53,19 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_d2ti1")
 groups = Array[String](["Projectile"])
-velocity = 950.0
+velocity = 420.0
 bounce_speed_boost = 0.0
+normalizer_rate = 20.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1564694052]
+z_index = -1
+amount = 2
+texture = ExtResource("8_x17le")
+lifetime = 0.4
+explosiveness = 0.2
+randomness = 0.2
+visibility_rect = Rect2(-110, -220, 220, 300)
+process_material = SubResource("ParticleProcessMaterial_0n3pp")
 
 [node name="FireballScript" type="Node" parent="." unique_id=1793087243]
 script = ExtResource("2_6em01")

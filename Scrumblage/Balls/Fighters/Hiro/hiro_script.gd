@@ -46,12 +46,13 @@ func big_gain(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:
-		if !victim.is_in_group("Main"):
-			
-			if !victim.is_in_group("AntiInteract"):
-				meter_manager.gain_meter(big_gain_meter*Global.ALT_SCALE*level_scaler())
+		if victim.is_in_group("AntiInteract"):
 			return
-		meter_manager.gain_meter(big_gain_meter*level_scaler())
+		if !victim.is_in_group("Main"):
+			meter_manager.gain_meter(big_gain_meter*Global.ALT_SCALE*level_scaler())
+			
+		else:
+			meter_manager.gain_meter(big_gain_meter*level_scaler())
 
 ##Fireball hit
 func fhit(amt:float,fball):
@@ -76,7 +77,7 @@ func _physics_process(delta):
 		fs.connected.connect(fhit.bind(newf))
 		newf.hitstop_effect(ball.freezed)
 		newf.team=ball.team
-		newf.set_velocity(dir*550)
+		newf.set_velocity(dir*800)
 		newf.global_position=ball.global_position
 	
 func level_up():

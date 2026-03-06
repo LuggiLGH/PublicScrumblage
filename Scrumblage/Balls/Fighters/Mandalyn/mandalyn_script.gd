@@ -187,19 +187,19 @@ func _physics_process(delta):
 		return
 	if fist_active:
 		if meter_manager.meter>0.0:
-			meter_manager.lose_meter(14.5*delta)
+			meter_manager.lose_meter(28*delta)
 		else:
 			var bodies = $"../FistBall/FistBall/WeaponHitbox".get_overlapping_bodies()
 			if bodies.has(ball):
 				deactivate_fist()
-			magnistrength+=0.0006
+			magnistrength+=0.0007
 			var dir_to_mand = fist_ball.global_position.direction_to(ball.global_position)
 			var lerped_angle= lerp_angle(fist_ball.get_velocity().normalized().angle(),dir_to_mand.angle(),magnistrength)
 			
 			fist_ball.set_velocity(Vector2.from_angle(lerped_angle) * fist_ball.get_velocity().length())
 	
 	else:
-		meter_manager.gain_meter(7.5*delta) 
+		meter_manager.gain_meter(8*delta) 
 		fist_ball.visible=false
 		fist_ball.global_position = ball.global_position
 	

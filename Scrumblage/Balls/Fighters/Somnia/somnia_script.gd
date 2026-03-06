@@ -68,15 +68,20 @@ func sleep_val():
 	
 	var ratio = float(meter_manager.meter) / meter_manager.max_meter
 	return lerp(0.3, 5.0, clamp(ratio, 0.0, 1))
-	
+
+var gain_m=5
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critted = data["CRIT"]
-	if health_manager.health>0:
-		if attacker==ball:
-			if critted and StatusEffectManager.get_effects(victim).has("SLEEPING"):
-				return
+	if attacker==ball:
+		if victim.is_in_group("AntiInteract"):
+			return
+		if victim.is_in_group("Main"):
+			meter_manager.gain_meter(gain_m)
+			
+		else:
+			meter_manager.gain_meter(gain_m*Global.ALT_SCALE)
 
 var sleep_gain:float=0.5
 
@@ -84,7 +89,7 @@ func _physics_process(delta):
 	if ball.freezed:
 		return
 	
-	meter_manager.gain_meter(18*delta)
+	meter_manager.gain_meter(10*delta)
 	if meter_manager.meter>=meter_manager.max_meter:
 		flash()
 		meter_manager.clear_meter()

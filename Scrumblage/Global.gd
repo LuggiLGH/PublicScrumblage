@@ -1,5 +1,5 @@
 extends Node
-const ALT_SCALE:float=0.2
+const ALT_SCALE:float=0.25
 signal s_move
 var center :Vector2
 

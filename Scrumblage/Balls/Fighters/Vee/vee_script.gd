@@ -190,7 +190,8 @@ func grapple_damage(victim):
 				"SELF_KNOCKBACK":ball.get_velocity().length(),
 				"CRIT_CHANCE":1.0,
 				"CRIT_MULTIPLIER":2,
-				"TYPE":"EXPLOSION"}
+				"TYPE":"EXPLOSION",
+				"SFX":""}
 				
 	
 	StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)

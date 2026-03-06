@@ -2,7 +2,7 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var contact_damager = $"../ContactDamager"
 @onready var health_manager = $"../HealthManager"
-var max_p=8
+var max_p=15
 var paprikalist=[]
 var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn")
 
@@ -16,7 +16,7 @@ func _ready():
 	EventManager.critter.connect(crit_effect)
 
 func bounce_gain():
-	meter_manager.gain_meter(3)
+	meter_manager.gain_meter(4)
 	
 func bounce_gain_mini():
 	meter_manager.gain_meter(1)

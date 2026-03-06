@@ -36,8 +36,9 @@ func clash_bounce(weapon_hitbox):
 	var enemy_ball = weapon_hitbox.ball
 	if enemy_ball.team==ball.team:
 		return
-	if ball.is_in_group("Deflectable"):
-		ball.set_team(enemy_ball.team)
+	if ball.is_in_group("Projectile"):
+		if !ball.is_in_group("AntiDeflect"):
+			ball.set_team(enemy_ball.team)
 		
 	if ignore_clash:
 		return

@@ -7,7 +7,7 @@ class_name HitProcessor
 @export var critstop:float=0.45
 @export var damage_scale:float=1.0
 @export var knockback_scale:float=1.0
-@export var hurt_sfx:String="res://Sounds/damage-minecraft-sound-fx.wav"
+@export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 @export var mute_numbers:bool=false
 var stat_controller:StatController
 signal damaged
@@ -28,6 +28,7 @@ func _ready():
 func lock_health():
 	health_lock=true
 var health_lock=false
+
 func update_stats(stat_name,new_val):
 	match stat_name:
 		"HitProcessor.immune":
@@ -113,8 +114,8 @@ func hit_reg(data):
 	
 		EventManager._successfully_damaged_.emit(success_data)
 		if dmg!=0.0:
-			if sfx!="NA":
-				SoundQueue.play(sfx,1,1)
+			if sfx!="" and !critted:
+				SoundQueue.play(sfx,1+0.2*(randf()-0.5),1)
 			damaged.emit(dmg,critted)
 			
 	##If we hit someone
