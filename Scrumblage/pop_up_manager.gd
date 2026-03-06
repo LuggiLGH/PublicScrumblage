@@ -23,6 +23,7 @@ func damage_number(amount: int, world_pos: Vector2, type :String= ""):
 		text_pop.scale=Vector2(1,1)*0.8
 		text_pop.fade_scale=1.3
 	text_pop.animate()
+	return text_pop
 
 func emote_effect(ball:BallBodyBase,resource,offset:float=80):
 	var image_pop = image_scene.instantiate()
@@ -32,4 +33,11 @@ func emote_effect(ball:BallBodyBase,resource,offset:float=80):
 	ball.add_child(image_pop)
 	image_pop.position=Vector2.ZERO
 	image_pop.emote()
+	return image_pop
+	
+func image_effect(resource):
+	var image_pop = image_scene.instantiate()
+	image_pop.set_image(resource)
+	image_pop.emote()
+	return image_pop
 	

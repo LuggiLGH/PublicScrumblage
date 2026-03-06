@@ -44,6 +44,7 @@ func _init():
 	var sc=sc_r.instantiate()
 	add_child(sc)
 	stat_controller=sc
+	custom_integrator=true
 	
 
 func _enter_tree():
@@ -70,7 +71,8 @@ func _ready():
 	stat_controller.set_base_stat("Ball.freeze",freeze or freeze_physics)
 	
 	hitstop_effect(HitstopManager.hitstopped)
-
+	readied.emit()
+signal readied
 
 
 
@@ -117,8 +119,8 @@ func set_team(tname):
 	team_setted.emit(tname)
 	
 func speed_bounce_boost():
-	
-	set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
+	if gravity_scale==0.0:
+		set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
 
 
 func get_velocity():
@@ -134,18 +136,35 @@ func add_velocity(val):
 	stat_controller.set_base_stat("Ball.linear_velocity",get_velocity()+val)
 
 func _physics_process(delta):
-	if linear_velocity==Vector2.ZERO:
-		return
-	prefreeze_l_velocity=linear_velocity
-	
 	var target_vel = linear_velocity.normalized() * velocity
 	var diff = target_vel - linear_velocity
 	var strength = (diff.length()/15.0) * normalizer_rate
+
+func _integrate_forces(state: PhysicsDirectBodyState2D):
+
+	if linear_velocity==Vector2.ZERO:
+		return
+		
+	var vel = state.linear_velocity
+
 	
-	linear_velocity = linear_velocity.move_toward(
-		target_vel,
-		strength * delta
-	)
+	if state.total_gravity != Vector2.ZERO:
+		vel += state.total_gravity * state.step
+	if gravity_scale==0.0:
+		var current_speed = vel.length()
+
+		if current_speed > 0.0:
+			var new_speed = move_toward(
+				current_speed,
+				velocity,
+				normalizer_rate*20 * state.step
+			)
+
+			vel = vel.normalized() * new_speed
+
+	state.linear_velocity = vel
+	prefreeze_l_velocity=state.linear_velocity 
+
 
 func hitstop_effect(truefalse):
 	if truefalse and freezed==false:

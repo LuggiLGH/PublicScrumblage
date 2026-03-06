@@ -37,6 +37,9 @@ func set_effect(ball:BallBodyBase,type:String,strength:float):
 
 func _create_effect(ball:BallBodyBase,type:String,strength:float):
 	var effect:StatusEffect = effect_list[type].instantiate()
+	if effect.check_apply(ball)==false:
+		return null
+	
 	add_child(effect)
 	ball.defeated.connect(effect.queue_free)
 	effect.tree_exiting.connect(_remove_thing.bind(ball,type))

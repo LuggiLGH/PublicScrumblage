@@ -33,7 +33,7 @@ func hit(data):
 			var mfd = effects["MARKEDFORDEATH"]
 			var strength = mfd.counter
 			mfd.delete()
-			print(strength)
+		
 			EventManager.hit.emit({"VICTIM":victim,
 			"TYPE":"STATUS_EFFECT","CRIT_CHANCE":1.0,"CRIT_MULTIPLIER":2.0,"DAMAGE":5*strength,"HITSTOP_OVERRIDE":0.01,"SFX":"res://Sounds/church-bell_C_major.wav"})
 			HitstopManager.set_histop(0.2)

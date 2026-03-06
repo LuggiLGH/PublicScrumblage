@@ -7,6 +7,9 @@ func update(value)->StatusEffect:
 	return self
 	
 
+func check_apply(ball)->bool:
+	return true
+
 func set_target(ball,value):
 	ball.tree_exiting.connect(queue_free)
 

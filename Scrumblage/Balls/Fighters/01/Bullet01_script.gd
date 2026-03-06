@@ -17,7 +17,7 @@ func hit_check(data):
 	if attacker==ball:
 		delete()
 		if !victim.is_in_group("Main"):
-			if !victim.is_in_group("AntiMeter"):
+			if !victim.is_in_group("AntiInteract"):
 				connected.emit(meter_gain*Global.ALT_SCALE)
 				
 			return

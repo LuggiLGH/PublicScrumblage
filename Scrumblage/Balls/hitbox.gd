@@ -16,6 +16,7 @@ var stat_controller:StatController
 @export var type:String = "WEAPON"
 @export var id:String = ""
 
+
 var collision_list = []
 @export var stat_name:String="Hitbox"
 

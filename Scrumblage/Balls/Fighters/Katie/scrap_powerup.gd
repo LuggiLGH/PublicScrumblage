@@ -14,6 +14,5 @@ func _on_area_2d_body_entered(body):
 		return
 	if body is BallBodyBase:
 		if body==katie:
-			print(katie)
 			katie.get_node("KatieScript").scrap_meter()
 			queue_free()

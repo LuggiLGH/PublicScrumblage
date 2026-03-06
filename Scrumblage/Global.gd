@@ -1,7 +1,13 @@
 extends Node
 const ALT_SCALE:float=0.2
-
+signal s_move
 var center :Vector2
+
+func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraphic.png"),special_name:String="res://Sounds/SpecialNames/Special_Hiro.wav"):
+	SoundQueue.play("res://Sounds/synth-stab-battle.wav")
+	s_move.emit(ball.global_position)
+	await get_tree().create_timer(0.65)
+	SoundQueue.play(special_name)
 
 func rotate_to(rotater:Rotater,target_angle: float, duration: float):
 	var start_angle = rotater.rotation
@@ -34,7 +40,7 @@ func dir_closest_ball(ball,smart=false):
 	var closest_dist = INF
 
 	for b:BallBodyBase in group:
-		if b.team == ball.team or b.is_in_group("Petrified") or b.enabled==false:
+		if b.team == ball.team or b.is_in_group("Invisible")or b.is_in_group("Petrified") or b.enabled==false:
 			continue
 
 		var d = ball.global_position.distance_to(b.global_position)

@@ -51,7 +51,7 @@ func _physics_process(delta):
 	if crushed:
 		windup=max(windup,35)
 		meter_manager.meter=100
-		jump_cooldown+=delta*3
+		jump_cooldown+=delta*2
 		
 	jump_cooldown+=delta
 	if jump_cooldown>=7.0 and meter_manager.meter>=thrust_cost:
@@ -96,7 +96,7 @@ func hitted(data):
 	var id = data.get("ID",null)
 	var crit = data.get("CRIT",false)
 	
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker==ball:
 		if victim.is_in_group("Main"):

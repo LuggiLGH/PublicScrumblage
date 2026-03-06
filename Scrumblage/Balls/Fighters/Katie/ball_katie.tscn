@@ -42,7 +42,6 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_1ypq2")
-velocity = 500.0
 bounce_speed_boost = 240.0
 
 [node name="KatieScript" type="Node" parent="." unique_id=121643000]
@@ -133,13 +132,11 @@ script = ExtResource("19_74kkg")
 
 [node name="StatsUI" type="Node" parent="." unique_id=497472768]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=250334219 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("20_vndsj")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=250334219 instance=ExtResource("20_vndsj")]
 offset_left = -123.0
 offset_top = 101.0
 offset_right = -83.0
 offset_bottom = 141.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
 metadata/_edit_use_anchors_ = true
 
 [node name="Calm" type="Node2D" parent="." unique_id=1185308695 node_paths=PackedStringArray("ball")]

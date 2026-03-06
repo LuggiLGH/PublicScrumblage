@@ -35,7 +35,7 @@ func impact(data):
 	if victim.team == ball.team:
 		return
 	
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 		
 	if victim.is_in_group("Main"):

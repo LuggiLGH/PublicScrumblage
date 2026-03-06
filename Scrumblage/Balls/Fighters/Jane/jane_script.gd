@@ -15,6 +15,7 @@ func _ready():
 	
 func stealth_activate():
 	if stealthed==false:
+		ball.add_to_group("Invisible")
 		stealthed_mod=0.0
 		stealthed=true
 		sc.set_base_stat("HitProcessor.immune",true)
@@ -31,6 +32,8 @@ func stealth_activate():
 
 
 func stealth_end():
+	ball.remove_from_group("Invisible")
+	
 	sc.set_base_stat("HitProcessor.immune",false)
 	stealthed=false
 	
@@ -50,7 +53,7 @@ func _physics_process(delta):
 		#stealthed_duration+=delta
 		#print(stealthed_duration)
 		#print(0.15+0.02*stealthed_duration)
-		meter_manager.lose_meter(0.35)
+		meter_manager.lose_meter(0.4)
 	else:
 		meter_manager.gain_meter(2*delta) 
 
@@ -61,7 +64,7 @@ func stab(data):
 	if attacker!=ball:
 		return
 	
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 	if !victim.is_in_group("Main"):
 		meter_manager.gain_meter(stab_gain*Global.ALT_SCALE)

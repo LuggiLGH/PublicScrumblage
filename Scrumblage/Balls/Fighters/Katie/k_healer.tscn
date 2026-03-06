@@ -32,7 +32,7 @@ linear_damp_mode = 1
 linear_damp = 100.0
 angular_damp_mode = 1
 script = ExtResource("1_6pxrk")
-groups = Array[String](["Turret", "Robot"])
+groups = Array[String](["Turret", "Robot", "AntiSleep"])
 velocity = 0.0
 bounce_speed_boost = 0.0
 normalizer_rate = 80.0
@@ -75,7 +75,6 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1913695471 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("7_u1eqa")
 hitprocessor = NodePath("../HitProcessor")
-health = 20
 max_health = 20
 
 [node name="DottedLines" type="Sprite2D" parent="." unique_id=524354069]

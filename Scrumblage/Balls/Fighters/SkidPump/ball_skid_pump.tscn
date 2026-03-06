@@ -153,9 +153,7 @@ script = ExtResource("19_oijes")
 
 [node name="StatsUI" type="Node" parent="." unique_id=137483384]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("20_bj086")]
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("20_bj086")]
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("6_eee67")

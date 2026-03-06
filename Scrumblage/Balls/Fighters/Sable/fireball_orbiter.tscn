@@ -14,13 +14,13 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mv40s"]
-radius = 35.0
+radius = 41.01219
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6f1o7"]
 radius = 35.0
 
 [node name="SableFireball" type="RigidBody2D" unique_id=598568445]
-collision_layer = 112
+collision_layer = 0
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_mv40s")
 gravity_scale = 0.0
@@ -44,7 +44,7 @@ ball = NodePath("..")
 
 [node name="FB" type="Sprite2D" parent="WeaponHitbox/WeaponVisual" unique_id=1654260402]
 position = Vector2(-4.9999995, 5.9999995)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("3_baod4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHitbox" unique_id=617658811]
@@ -75,6 +75,7 @@ max_health = 1
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1376070325 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_cmsh4")
+immune = true
 ball = NodePath("..")
 hitstop = 0.0
 critstop = 0.0

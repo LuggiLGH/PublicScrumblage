@@ -65,5 +65,6 @@ func direct_hit(body:BallBodyBase):
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
 		
 	EventManager.hit.emit(data_dict)
+
 	hit.emit()
 	

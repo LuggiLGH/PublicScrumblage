@@ -1,16 +1,17 @@
 extends Node
-
+class_name HitProcessor
 @export var immune:bool=false
 @export var crit_immune:bool=false
 @export var ball:BallBodyBase
-@export var hitstop:float=0.11
-@export var critstop:float=0.4
+@export var hitstop:float=0.12
+@export var critstop:float=0.45
 @export var damage_scale:float=1.0
 @export var knockback_scale:float=1.0
 @export var hurt_sfx:String="res://Sounds/damage-minecraft-sound-fx.wav"
 @export var mute_numbers:bool=false
 var stat_controller:StatController
 signal damaged
+signal set_immune
 
 func _ready():
 	stat_controller=ball.stat_controller
@@ -22,10 +23,16 @@ func _ready():
 	stat_controller.set_base_stat("HitProcessor.damage_scale",damage_scale)
 	stat_controller.set_base_stat("HitProcessor.knockback_scale",knockback_scale)
 	
+	EventManager.round_end.connect(lock_health)
+	
+func lock_health():
+	health_lock=true
+var health_lock=false
 func update_stats(stat_name,new_val):
 	match stat_name:
 		"HitProcessor.immune":
 			immune=new_val
+			set_immune.emit(immune)
 		"HitProcessor.crit_immune":
 			crit_immune=new_val
 		"HitProcessor.hitstop":
@@ -39,7 +46,7 @@ func update_stats(stat_name,new_val):
 	
 
 func hit_reg(data):
-	if immune:
+	if immune or health_lock:
 		return
 	var victim=data.get("VICTIM",null)
 	var attacker=data.get("ATTACKER",null)
@@ -53,8 +60,9 @@ func hit_reg(data):
 	var type = data.get("TYPE",null)
 	var sfx = data.get("SFX",hurt_sfx)
 	var id = data.get("ID","")
+	
 	if victim==ball:
-		if dir!=null and knockback!=null:
+		if dir!=null and knockback!=1.0:
 			ball.set_velocity( dir* (ball.get_velocity().length()+knockback))
 		ball.got_hit.emit()
 		HitstopManager.set_histop(val_hitstop)
@@ -78,10 +86,12 @@ func hit_reg(data):
 				if dmg!=0.0:
 					if damage_scale<1.0:
 						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
-						dmg=reduced_dmg
 						if reduced_dmg<dmg:
 							if !mute_numbers:
+								
 								PopUpManager.damage_number(reduced_dmg, ball.global_position,"REDUCED")
+							
+							dmg=reduced_dmg
 						else:
 							if !mute_numbers:
 								PopUpManager.damage_number(dmg, ball.global_position)

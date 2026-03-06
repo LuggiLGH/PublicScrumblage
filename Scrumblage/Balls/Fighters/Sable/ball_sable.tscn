@@ -46,7 +46,7 @@ script = ExtResource("2_ar3tv")
 
 [node name="FireballOrbiter" type="Node2D" parent="." unique_id=1279070742]
 script = ExtResource("3_ujlv4")
-orbit_radius = 130.0
+orbit_radius = 140.0
 rotation_speed = 3.0
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
@@ -93,11 +93,9 @@ script = ExtResource("14_e7bar")
 
 [node name="StatsUI" type="Node" parent="." unique_id=2135162914]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("15_bexf6")]
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("15_bexf6")]
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("9_dl1oc")
 
 [node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]

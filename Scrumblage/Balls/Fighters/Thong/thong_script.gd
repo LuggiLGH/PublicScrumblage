@@ -38,7 +38,7 @@ func hit_check(data):
 		StatusEffectManager.set_effect(victim,"ELECTRO",str)
 		
 		
-		if victim.is_in_group("AntiMeter"):
+		if victim.is_in_group("AntiInteract"):
 			return
 		
 		if !active:
@@ -117,7 +117,7 @@ func _physics_process(delta):
 			
 	else:
 		
-		meter_manager.gain_meter(5.25*delta) 
+		meter_manager.gain_meter(5.5*delta) 
 
 	
 	

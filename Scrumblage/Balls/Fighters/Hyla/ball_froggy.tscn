@@ -32,7 +32,6 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_36h63")
 groups = Array[String](["Minion"])
-velocity = 650.0
 bounce_speed_boost = 350.0
 auto_cleave = true
 
@@ -79,6 +78,6 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1622740145 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_kd0fk")
 hitprocessor = NodePath("../HitProcessor")
-health = 1
+max_health = 3
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

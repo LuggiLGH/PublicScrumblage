@@ -68,7 +68,7 @@ func hit_success(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var meter_gain=12.5
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker==ball:
 		if victim.is_in_group("Main"):

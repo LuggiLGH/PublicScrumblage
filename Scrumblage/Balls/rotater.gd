@@ -31,7 +31,7 @@ func critted(cball):
 		set_a_velocity(spin_dir * rotation_rate)
 
 
-func _enter_tree():
+func connect_signals():
 	EventManager.critted.connect(critted)
 
 	if mood_trigger:
@@ -66,6 +66,8 @@ func update_stats(stat_name, new_val):
 				prefreeze_a_velocity = new_val
 			else:
 				angular_velocity = new_val
+				if new_val!=0:
+					spin_dir=sign(new_val)
 		"Rotater.rotation_rate":
 			rotation_rate = new_val
 		"Rotater.locked":
@@ -101,13 +103,18 @@ func flipper():
 	angulize.emit(spin_dir)
 
 
+func add_a_velocity(val):
+	stat_controller.set_base_stat("Rotater.angular_velocity",get_a_velocity()+(val*spin_dir))
+
 func _ready():
 	if randf() > 0.5:
 		spin_dir = -1.0 
 		angulize.emit(spin_dir)
 	
+	connect_signals()
 	set_a_velocity(spin_dir * rotation_rate)
 	rotation_degrees = randf() * 360
+	
 
 
 func _physics_process(delta):
@@ -153,3 +160,8 @@ func set_a_velocity(val):
 	if locked:
 		return
 	stat_controller.set_base_stat("Rotater.angular_velocity", val)
+
+func adjust_a_velocity(val):
+	if locked:
+		return
+	stat_controller.set_base_stat("Rotater.angular_velocity", val*spin_dir)

@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://c7uhs0cervxic"]
+
+[sub_resource type="SystemFont" id="SystemFont_248wu"]
+font_names = PackedStringArray("Impact")
+
+[resource]
+font = SubResource("SystemFont_248wu")
+font_size = 60
+font_color = Color(0, 0, 0, 1)

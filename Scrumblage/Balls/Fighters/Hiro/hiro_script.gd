@@ -48,7 +48,7 @@ func big_gain(data):
 	if attacker==ball:
 		if !victim.is_in_group("Main"):
 			
-			if !victim.is_in_group("AntiMeter"):
+			if !victim.is_in_group("AntiInteract"):
 				meter_manager.gain_meter(big_gain_meter*Global.ALT_SCALE*level_scaler())
 			return
 		meter_manager.gain_meter(big_gain_meter*level_scaler())
@@ -93,7 +93,7 @@ func level_up():
 			sc.set_base_stat("Ball.bounce_speed_boost",380)
 			sc.set_base_stat("Rotater.bounce_spin_boost",6)
 			sc.set_base_stat("Rotater.rotation_rate",3.5)
-
+			popup_effect()
 			
 		if level==3:
 			sc.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
@@ -112,4 +112,7 @@ func level_up():
 			fb_dmg=6
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible=true
-	
+			popup_effect()
+			
+func popup_effect():
+	return

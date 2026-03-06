@@ -14,10 +14,10 @@ var pool_position=0
 var rotation_speed
 var radius
 
-var trigger_spin_speed:float=8
-var sping_dur:float=1.35
-var fireball_cd=4.25
-var r_plus:float = 120
+var trigger_spin_speed:float=7
+var sping_dur:float=1.42
+var fireball_cd=3.5
+var r_plus:float = 135
 
 var souls = {}
 
@@ -31,12 +31,13 @@ func _ready():
 	meter_manager.meter_full.connect(ability)
 	
 	EventManager.status_effected.connect(status_manage)
-
+	
 func status_manage(data):
 	var victim = data["VICTIM"]
 	var type = data["EFFECT"]
-	
-	if ball==victim and type == "PETRIFY":
+	if !ball==victim:
+		return
+	if  type == "PETRIFY" or type == "SPOOKED":
 		clear_stuff()
 	
 
@@ -48,7 +49,8 @@ func hit_success(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var flame_meter_gain = 2.5
-	if victim.is_in_group("AntiMeter"):
+	var type = data["TYPE"]
+	if victim.is_in_group("AntiInteract"):
 		return
 	if spawned_stuff.has(attacker) :
 		if !victim.is_in_group("Soul"):
@@ -60,11 +62,15 @@ func hit_success(data):
 			else:
 				meter_manager.gain_meter(flame_meter_gain*Global.ALT_SCALE)
 				
-	elif attacker==ball:
+	elif attacker==ball and fireball_orbiter.rotation_speed<=rotation_speed:
 		fireball_orbiter.rotation_speed*=-1.0
-
+		await get_tree().process_frame
 		spin_trigger()
-		
+	elif victim==ball:
+		if !type=="STATUS_EFFECT" and fireball_orbiter.rotation_speed<=rotation_speed:
+			remove_fireball()
+			counter=0.0
+			spin_trigger()
 		
 		
 func ability():
@@ -86,7 +92,7 @@ func ability():
 		
 		StatusEffectManager.set_effect(newb,"SPOOKED",999)
 		var b_sc:StatController = newb.stat_controller
-		print(save_health)
+	
 		b_sc.set_base_stat("HealthManager.health",save_health)
 		
 		if !status.is_connected("tree_exiting",queue_soul):
@@ -126,13 +132,17 @@ func spin_trigger():
 		set_fireball(i,true)
 
 func set_fireball(thing,truefalse:bool):
-	thing.stat_controller.set_base_stat("Ball.collision_disabled",truefalse)
-	
+	thing.stat_controller.set_base_stat("Hitbox.collision_disabled",!truefalse)
 	if truefalse:
 		thing.modulate=Color(1.0, 1.0, 1.0, 1)
 	else:
-		thing.modulate=Color(0.24, 0.24, 0.24, 1.0)
+		thing.modulate=Color(1.0, 1.0, 1.0, 0.361)
 	
+
+func remove_fireball():
+	if spawned_stuff.size()>0:
+		spawned_stuff.front().queue_free()
+	fireball_orbiter.update_spacing()
 
 func add_fireball():
 	var newshield= f_orbit_res.instantiate()
@@ -155,7 +165,7 @@ func _process(delta):
 	
 	counter+=delta
 	#return
-	if counter>fireball_cd and spawned_stuff.size()<5:
+	if counter>fireball_cd and spawned_stuff.size()<4:
 		counter=0.0
 		add_fireball()
 	

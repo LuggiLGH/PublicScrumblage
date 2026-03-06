@@ -25,13 +25,13 @@ func gain(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 	var val:int
 	if attacker==ball:
 		val=25
 	elif paprikalist.has(attacker):
-		val=10
+		val=7.5
 	if !victim.is_in_group("Main"):
 		val=val*Global.ALT_SCALE
 	meter_manager.gain_meter(val)

@@ -3,7 +3,7 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var health_manager = $"../HealthManager"
 
-var swingval :float= 7.8
+var swingval :float= 8
 var counter:float=0.0
 var dmg:int=10
 var knockbak_amount = 250
@@ -27,9 +27,9 @@ func hit(data):
 	var victim = data["VICTIM"]
 	var damage = data["DAMAGE"]
 	if attacker==ball:
-		if victim.is_in_group("AntiMeter"):
+		if victim.is_in_group("AntiInteract"):
 			return
-		var mod=1.0
+		var mod=0.75
 		if !victim.is_in_group("Main"):
 			mod=Global.ALT_SCALE
 		if alive:
@@ -79,7 +79,7 @@ func _physics_process(delta):
 	
 	if !alive:
 		drain_counter+=delta
-		if drain_counter>0.08:
+		if drain_counter>0.08 and EventManager.round_ongoing:
 			health_manager.decrease_health(1)
 			drain_counter=0.0
 	

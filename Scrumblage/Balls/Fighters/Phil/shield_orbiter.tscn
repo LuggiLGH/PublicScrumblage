@@ -53,7 +53,7 @@ debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
 script = ExtResource("7_jjrai")
 ball = NodePath("../..")
 ignore_clash = true
-projectile_deflect = true
+projectile_deflecter = true
 
 [node name="HitboxDamager" type="Node" parent="WeaponHitbox" unique_id=1947223672 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_irdia")

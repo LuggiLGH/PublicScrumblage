@@ -51,7 +51,7 @@ func impact(data):
 	if attacker!=ball:
 		return
 	
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 	if victim.team!=ball.team:
 		
@@ -99,7 +99,7 @@ func activate():
 		froggy_list.append(clone)
 		contact_damager.ignore_list=froggy_list
 		clone.tree_exiting.connect(remove_clone.bind(clone))
-		clone.last_movement_vector=rand_dir
+		clone.prefreeze_l_velocity=rand_dir
 		clone.hitstop_effect(ball.freezed)
 		clone.ready.connect(move_ball.bind(clone))
 		ball.get_parent().call_deferred("add_child",clone)

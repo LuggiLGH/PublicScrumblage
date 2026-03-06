@@ -10,8 +10,6 @@ func _ready():
 func drop_powerup():
 	var pu=res.instantiate()
 	pu.team = ball.team
-	print("ADDING")
-	print(katie)
 	pu.katie=katie
 	pu.global_position=ball.global_position
 	

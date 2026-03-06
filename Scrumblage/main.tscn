@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://b778wxqdi2emx" path="res://Balls/Fighters/Tsumi/ball_tsumi.tscn" id="2_2cqfq"]
-[ext_resource type="PackedScene" uid="uid://b08v8ohf02d0w" path="res://Balls/Fighters/Hong/ball_hong.tscn" id="3_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="2_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="2_yaehf"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://bnkj7qoulag60" path="res://Sounds/critical-punch-sound-effect.ogg" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
@@ -14,8 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://ctv1h2ph2jvwf" path="res://Assets/VS.png" id="11_ycdy4"]
 [ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://noiselight.gd" id="12_2cqfq"]
 [ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://flame_vs_looper.gd" id="12_dg77c"]
-[ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="14_vivmo"]
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
+[ext_resource type="Script" uid="uid://v87kgskvko0t" path="res://crit_graphic.gd" id="16_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -62,8 +63,8 @@ outline_size = 15
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_2cqfq")
-ball2_res = ExtResource("3_2cqfq")
+ball1_res = ExtResource("2_yaehf")
+ball2_res = ExtResource("2_2cqfq")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -182,7 +183,6 @@ position = Vector2(325, 495)
 position = Vector2(984, 495)
 
 [node name="VS" type="Control" parent="." unique_id=1889778736]
-visible = false
 z_index = 8
 layout_mode = 3
 anchors_preset = 0
@@ -240,13 +240,6 @@ color = Color(0.9999997, 0.16648796, 0.23776194, 1)
 range_item_cull_mask = 1024
 texture = SubResource("GradientTexture2D_yaehf")
 
-[node name="AlignmentChart" parent="VS/Left" unique_id=1935891313 instance=ExtResource("14_vivmo")]
-offset_left = 218.00008
-offset_top = 894.0
-offset_right = 258.00006
-offset_bottom = 934.0
-scale = Vector2(1.1, 1.1)
-
 [node name="SplashName" type="Label" parent="VS/Left" unique_id=1741781691]
 offset_left = 26.0
 offset_top = -191.0
@@ -256,6 +249,10 @@ text = "MANDALYN"
 label_settings = ExtResource("14_w48qg")
 horizontal_alignment = 1
 autowrap_mode = 1
+
+[node name="ACMarker" type="Marker2D" parent="VS/Left" unique_id=1175942611]
+z_index = 1
+position = Vector2(218.00008, 894)
 
 [node name="Right" type="Node2D" parent="VS" unique_id=952523888]
 
@@ -296,12 +293,9 @@ color = Color(0.004681678, 0.50590795, 0.7754403, 1)
 range_item_cull_mask = 1024
 texture = SubResource("GradientTexture2D_yaehf")
 
-[node name="AlignmentChart" parent="VS/Right" unique_id=1137917898 instance=ExtResource("14_vivmo")]
-offset_left = 1081.0001
-offset_top = 894.0
-offset_right = 1121.0001
-offset_bottom = 934.0
-scale = Vector2(1.1, 1.1)
+[node name="ACMarker" type="Marker2D" parent="VS/Right" unique_id=188018523]
+z_index = 1
+position = Vector2(1081.0001, 894)
 
 [node name="SplashName" type="Label" parent="VS/Right" unique_id=482404452]
 offset_left = 1231.0
@@ -339,27 +333,43 @@ z_index = 12
 position = Vector2(650, 650)
 script = ExtResource("5_lquwl")
 
-[node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=2066804197]
-light_mask = 0
-z_index = 9
-position = Vector2(2, -176)
-scale = Vector2(2, 2)
-texture = ExtResource("5_272bh")
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=1784911086]
+
+[node name="SpecialMove" type="TextureRect" parent="Camera2D/CanvasLayer" unique_id=1165130685]
+visible = false
+offset_right = 1300.0
+offset_bottom = 1300.0
+texture = ExtResource("17_074og")
+expand_mode = 1
 
 [node name="Label" type="Label" parent="." unique_id=1550201357]
 offset_left = 1569.0
 offset_top = 213.0
-offset_right = 1609.0
-offset_bottom = 236.0
+offset_right = 1663.0
+offset_bottom = 522.0
 text = "FINISHED:
 Mandalyn
 Vee
-Hong
-Hiro needs vs screen
-Thong needs vs screen"
+Hiro
+Somnia
+
+PLANNED
+01
+Thong
+Beta
+Paprika
+Phil"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1046662155]
 position = Vector2(912.668, 704.4554)
+
+[node name="CritGraphic" type="Sprite2D" parent="." unique_id=2066804197]
+light_mask = 0
+z_index = 9
+position = Vector2(652, 474)
+scale = Vector2(2, 2)
+texture = ExtResource("5_272bh")
+script = ExtResource("16_2cqfq")
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

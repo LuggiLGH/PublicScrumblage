@@ -56,7 +56,7 @@ func on_hit(data):
 	var type = data["TYPE"]
 	var crit = data["CRIT"]
 	
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 	if ball == attacker:
 		spawn_candy()

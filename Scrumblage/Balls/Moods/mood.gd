@@ -30,6 +30,7 @@ func _physics_process(delta):
 
 func bounce_modify():
 	if randf()<trigger_chance and disabled==false and tick_check ==60:
+
 		trigger_behaviour.emit()
 		tick_check=0.0
 		

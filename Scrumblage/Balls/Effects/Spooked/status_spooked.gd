@@ -9,7 +9,7 @@ func set_target(ball,value):
 	counter=value
 	baller=ball
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"SPOOKED")
-	baller.stat_controller.add_modifier("Ball.velocity",1,0.65,"SPOOKED")
+	baller.stat_controller.add_modifier("Ball.velocity",1,0.4,"SPOOKED")
 
 	
 	baller.stat_controller.add_modifier("ContactDamager.enabled",2,false,"SPOOKED")

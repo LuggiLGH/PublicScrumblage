@@ -16,7 +16,7 @@ func hit_check(data):
 	var victim = data["VICTIM"]
 	if attacker==ball:
 		
-		if victim.is_in_group("AntiMeter"):
+		if victim.is_in_group("AntiInteract"):
 			return
 		connected.emit()
 		

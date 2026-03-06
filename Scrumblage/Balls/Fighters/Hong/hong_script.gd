@@ -50,7 +50,7 @@ func hit_process(data):
 	var big_meter_gain=7
 	var mid_meter_gain=3
 	
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 		
 	if attacker==ball and victim.is_in_group("Main"):

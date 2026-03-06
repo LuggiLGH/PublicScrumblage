@@ -27,7 +27,7 @@ func status_lazer(data):
 	var type = data["EFFECT"]
 	var strength = data["STRENGTH"]
 	if victim==ball:
-		print(data)
+
 		if strength != -1:
 			if type =="SLEEPING" or type == "PETRIFY":
 				lazer_area.visible=false
@@ -61,7 +61,7 @@ func gun_hit(data):
 		if id == "LAZER":
 			if !lazer_hit:
 				lazer_hit=true
-				StatusEffectManager.set_effect(victim,"BURNING",2)
+				StatusEffectManager.set_effect(victim,"BURNING",1)
 				#meter_manager.lose_meter(10)
 		
 
@@ -105,7 +105,7 @@ func lazer():
 
 	tween.tween_property(self, "lazer_scale", 1.0, 0.05)
 	await tween.finished
-	ball.set_velocity((ball.get_velocity()-Vector2.RIGHT.rotated(rotater.rotation)*2000))
+	ball.set_velocity((ball.get_velocity()-Vector2.RIGHT.rotated(rotater.rotation)*500))
 		
 	
 
@@ -147,14 +147,14 @@ func _physics_process(delta):
 		width = width * lazer_scale
 		lazer_area.scale.y=width
 		lazer_tick+=delta
-		if lazer_tick>0.25 and behaviour_active:
+		if lazer_tick>0.2 and behaviour_active:
 			lazer_tick=0.0
 			var zapped = lazer_area.get_overlapping_bodies()
 			for i in zapped:
 				lazer_area._on_body_entered(i)
 			
 		if lazering:
-			meter_manager.lose_meter(40*delta)
+			meter_manager.lose_meter(30*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
@@ -169,7 +169,7 @@ func _physics_process(delta):
 	
 	if lazering:
 		var dir = -Vector2.RIGHT.rotated(rotater.rotation)
-		ball.add_velocity(dir*20)
+		ball.add_velocity(dir*1000*delta)
 
 	lazer_hit=false
 
@@ -217,8 +217,8 @@ func shoot_end():
 	
 	sc.set_base_stat("Rotater.locked",false)
 	rot_lock=null
-	sc.set_base_stat("Rotater.rotation_rate",2)
-	sc.set_base_stat("Rotater.bounce_spin_boost",4.0)
+	sc.set_base_stat("Rotater.rotation_rate",2.6)
+	sc.set_base_stat("Rotater.bounce_spin_boost",5.0)
 
 func set_shot_count(val):
 	shot_count=3

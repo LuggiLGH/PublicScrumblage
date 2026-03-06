@@ -33,7 +33,7 @@ linear_damp_mode = 1
 linear_damp = 0.5
 angular_damp_mode = 1
 script = ExtResource("1_lx858")
-groups = Array[String](["Mirror"])
+groups = Array[String](["Mirror", "AntiSleep"])
 velocity = 0.01
 normalizer_rate = 15.0
 

@@ -128,7 +128,7 @@ debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_tf6wp")
 ball = NodePath("..")
-contact_damage = 3
+contact_damage = 2
 knockback = 35.0
 self_knockback = 25.0
 crit_chance = 0.065
@@ -229,13 +229,11 @@ script = ExtResource("11_n7cwa")
 
 [node name="StatsUI" type="Node" parent="." unique_id=2135162914]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=2045748137 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("12_idre6")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=2045748137 instance=ExtResource("12_idre6")]
 offset_left = -123.0
 offset_top = 126.0
 offset_right = -83.0
 offset_bottom = 166.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("6_uvjfo")
@@ -244,13 +242,12 @@ texture = ExtResource("6_uvjfo")
 text = "VEE THE GRAPPLER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
-text = "Hotheaded combatant that increases in power as they lose health.
-Attacking their defensive stance will result in a major counter attack."
+text = "Hothead whose flame burns hotter as she loses health.
+Avoid attacking her counter at all cost."
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("20_n7cwa")
 name_text = "Vee"
-grid_value = Vector2(0.36, 0.242)
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -482.0
@@ -259,9 +256,19 @@ offset_right = 518.0
 offset_bottom = 967.0
 texture = ExtResource("21_idre6")
 
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.28705335, 0.11438311, 0.68523544, 1)
+grid_value = Vector2(0.67424244, 0.68939394)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
+offset_left = 89.0
+offset_top = 91.0
+offset_right = 129.0
+offset_bottom = 131.0
+grid_value = Vector2(0.67424244, 0.68939394)
+
 [node name="Aggressive" parent="." unique_id=288242969 node_paths=PackedStringArray("ball") instance=ExtResource("12_uvjfo")]
 ball = NodePath("..")
-trigger_chance = 0.5
 
 [node name="Boom2" type="Node2D" parent="." unique_id=1526583702]
 top_level = true
@@ -284,3 +291,4 @@ libraries/ = SubResource("AnimationLibrary_idre6")
 [connection signal="body_exited" from="Rotater/WeaponHitbox" to="Rotater/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

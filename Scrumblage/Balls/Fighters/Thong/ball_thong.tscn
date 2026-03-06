@@ -45,8 +45,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_qrwmo")
-velocity = 500.0
-bounce_speed_boost = 200.0
+velocity = 550.0
+bounce_speed_boost = 220.0
 normalizer_rate = 12.0
 
 [node name="ThongScript" type="Node" parent="." unique_id=436679222]
@@ -147,16 +147,14 @@ script = ExtResource("19_awm7j")
 
 [node name="StatsUI" type="Node" parent="." unique_id=835299078]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=1948559442 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("20_yi2te")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=1948559442 instance=ExtResource("20_yi2te")]
 offset_left = -123.0
 offset_top = 101.0
 offset_right = -83.0
 offset_bottom = 141.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="0" unique_id=1875357996]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="0" unique_id=634706039]
 metadata/_edit_use_anchors_ = true
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="1" unique_id=368834551]

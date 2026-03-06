@@ -160,13 +160,11 @@ script = ExtResource("18_u2d12")
 
 [node name="StatsUI" type="Node" parent="." unique_id=1085504826]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=444730092 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("19_sswt3")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=444730092 instance=ExtResource("19_sswt3")]
 offset_left = 250.0
 offset_top = -1.0
 offset_right = 290.0
 offset_bottom = 39.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]

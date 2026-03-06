@@ -9,9 +9,10 @@ var chart_size: float=264/2.0
 
 var target_pos: Vector2 = Vector2.ZERO
 var timer: float = -0.01
-
+var target_value:Vector2
 
 func _ready():
+	target_value=grid_value
 	position=Vector2(0,0)
 
 func _process(delta):
@@ -53,12 +54,12 @@ func pick_new_target():
 	last_dir = candidate.normalized()
 	target_pos = candidate * chart_size
 	
-func move_marker(grid_value):
-	var x = grid_value.x
-	var y = grid_value.y
+func move_marker():
+	var x = target_value.x
+	var y = target_value.y
 	x = clamp(x, -1.0, 1.0)
 	y = clamp(y, -1.0, 1.0)
-
+	disable_rand_move=true
 	#var manhattan = abs(x) + abs(y)
 	#if manhattan > 1.0:
 		#x /= manhattan

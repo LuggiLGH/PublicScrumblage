@@ -53,6 +53,7 @@ func winner_display():
 		winner_audio(p2)
 	
 	else:
+		print("Tie")
 		$Winner/Label.text="TIE"
 		audio_stream_player.stream=TIE
 		audio_stream_player.play()
@@ -97,6 +98,8 @@ func _ready():
 	arts[1].global_position=vs_spawn_2.global_position
 	
 	
+	arts[0].alignment_chart.global_position= $VS/Left/ACMarker.global_position
+	arts[1].alignment_chart.global_position= $VS/Right/ACMarker.global_position
 	await get_tree().create_timer(0.2).timeout
 	
 	$Camera2D.add_quake(1.8)
@@ -107,8 +110,8 @@ func _ready():
 	p2["SFX_NAME"]=arts[1].name_sound
 	sound_names(arts[0].name_sound,arts[1].name_sound)
 	
-	$VS/Left/AlignmentChart.visual_effect(arts[0].grid_value)
-	$VS/Right/AlignmentChart.visual_effect(arts[1].grid_value)
+	arts[0].alignment_chart.visual_effect()
+	arts[1].alignment_chart.visual_effect()
 	
 	await get_tree().create_timer(0.825).timeout
 	slide_out_and_back($VS/Left,$VS/Left.global_position+Vector2(-offsetter,0))

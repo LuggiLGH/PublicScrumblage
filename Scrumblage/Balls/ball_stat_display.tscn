@@ -5,19 +5,19 @@
 [ext_resource type="Texture2D" uid="uid://bfmt6rfvrdbms" path="res://Assets/hbar.png" id="3_4hbh5"]
 [ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://FolderFont.tres" id="3_jklxh"]
 [ext_resource type="Texture2D" uid="uid://dlbvkn6bn0xx2" path="res://Assets/jane.png" id="4_jklxh"]
-[ext_resource type="Texture2D" uid="uid://ba5h82jbk1nmx" path="res://Assets/Angry.png" id="5_8j3cl"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="6_t2r4s"]
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="7_t2r4s"]
 [ext_resource type="Script" uid="uid://ius8p7a0fle7" path="res://splashart.gd" id="9_v81r7"]
 [ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Sounds/VSNames/name_mandalyn.wav" id="10_xnscd"]
 [ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="11_iwjtb"]
+[ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="11_xnscd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
 font_size = 34
 font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_t2r4s"]
-line_spacing = 2.0
+line_spacing = -3.0
 font_size = 34
 font_color = Color(0.90639853, 0.9514076, 0.9512939, 1)
 
@@ -115,15 +115,6 @@ offset_right = 541.0
 offset_bottom = 114.0
 texture = ExtResource("6_t2r4s")
 
-[node name="MoodRect" type="TextureRect" parent="BattleBar" unique_id=871189492]
-layout_mode = 0
-offset_left = 498.0
-offset_top = 46.0
-offset_right = 573.0
-offset_bottom = 121.0
-texture = ExtResource("5_8j3cl")
-expand_mode = 1
-
 [node name="Folder" type="TextureRect" parent="." unique_id=281327603]
 modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
 z_index = -4
@@ -146,7 +137,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 13.0
 offset_top = 183.0
-offset_right = 607.0
+offset_right = 594.0
 offset_bottom = 406.0
 text = "Power descriptions and stuff yadd  
 asdnaljdjsajdajldlnalnsnl
@@ -177,3 +168,12 @@ offset_bottom = 990.0
 texture = ExtResource("11_iwjtb")
 expand_mode = 4
 stretch_mode = 4
+
+[node name="AlignmentChart" parent="VsSplash/SPLASHART" unique_id=1935891313 instance=ExtResource("11_xnscd")]
+layout_mode = 0
+offset_left = -477.0
+offset_top = 240.0
+offset_right = -437.0
+offset_bottom = 280.0
+
+[editable path="VsSplash/SPLASHART/AlignmentChart"]

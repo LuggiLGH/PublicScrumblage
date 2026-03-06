@@ -86,7 +86,7 @@ ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 0.5
-normalizer_rate = 4.0
+normalizer_rate = 5.0
 bounce_spin_boost = 0.01
 cleave = true
 mood_trigger = NodePath("../Aggressive")
@@ -125,7 +125,6 @@ debug_color = Color(0.881666, 0.2687253, 0.5246792, 0.41960785)
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_on5wb")
 ball = NodePath("../../../../..")
-projectile_deflect = true
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_p52be")
@@ -146,16 +145,14 @@ script = ExtResource("19_4000h")
 
 [node name="StatsUI" type="Node" parent="." unique_id=137483384]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=508223044 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("20_84keq")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=508223044 instance=ExtResource("20_84keq")]
 offset_left = -123.0
 offset_top = 101.0
 offset_right = -83.0
 offset_bottom = 141.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="0" unique_id=1875357996]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="0" unique_id=634706039]
 metadata/_edit_use_anchors_ = true
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="1" unique_id=368834551]

@@ -51,20 +51,24 @@ func flash():
 	point_light_2d.energy=1.0
 	var tween = create_tween()
 	tween.tween_property(point_light_2d,"energy",0.2,0.5)
-	flashing=0.4
+	flashing=0.28
 	sleep_strength=sleep_val()
 	sleep_text()
+	
 
 func sleep_text():
 	var future_val=sleep_val()
 	future_val=round(future_val*10.0)/10.0
 	$"../StatsUI/BallStatDisplay/LV".text="SLEEP: "+str(future_val)
-	
-	
 
+
+var sleep_amount=0.5
 func sleep_val():
-	return 5.0*max(0.1,pow(max(10,float(meter_manager.meter))/meter_manager.max_meter,1.75))
-
+	return sleep_amount
+	
+	var ratio = float(meter_manager.meter) / meter_manager.max_meter
+	return lerp(0.3, 5.0, clamp(ratio, 0.0, 1))
+	
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -74,31 +78,36 @@ func hit_process(data):
 			if critted and StatusEffectManager.get_effects(victim).has("SLEEPING"):
 				return
 
+var sleep_gain:float=0.5
+
 func _physics_process(delta):
 	if ball.freezed:
 		return
-		
-	counter+=delta
-	if counter>6:
+	
+	meter_manager.gain_meter(18*delta)
+	if meter_manager.meter>=meter_manager.max_meter:
 		flash()
-		counter=0.0
-	var meter_gain:float=10.0
+		meter_manager.clear_meter()
 	if flashing>0.0:
 		flashing-=delta
 		for i in vision_area.get_overlapping_bodies():
 			if i is BallBodyBase:
 				
-				if i.is_in_group("AntiMeter"):
+				if i.is_in_group("AntiInteract"):
 					continue
 				if i.team!=ball.team and !slept.has(i):
+					##If our status effect can't apply
+					if StatusEffectManager.set_effect(i,"SLEEPING",sleep_strength)==null:
+						continue
 					slept.append(i)
-					StatusEffectManager.set_effect(i,"SLEEPING",sleep_strength)
+					
 					if i.is_in_group("Main"):
-						meter_manager.gain_meter(meter_gain)
+						sleep_amount+=sleep_gain
 					else:
-						meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
+						sleep_amount+=sleep_gain*Global.ALT_SCALE
+					sleep_text()
 	
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
-	vision_rotater.rotation=lerp_angle(vision_rotater.rotation,dir.angle(),0.025)
+	vision_rotater.rotation=lerp_angle(vision_rotater.rotation,dir.angle(),0.027)

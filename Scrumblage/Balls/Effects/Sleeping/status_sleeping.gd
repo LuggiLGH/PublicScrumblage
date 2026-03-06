@@ -9,7 +9,12 @@ func damage_check(data:Dictionary):
 	if victim==baller:
 		counter=0.0
 	return
-	
+
+func check_apply(ball)->bool:
+	if ball.is_in_group("AntiSleep"):
+		return false
+	return true
+
 func set_target(ball,value):
 	super(ball,value)
 	EventManager._successfully_damaged_.connect(damage_check)
@@ -30,6 +35,7 @@ func set_target(ball,value):
 		gpu_particles_2d.emitting=true
 	
 	EventManager._successfully_damaged_.connect(hit_process)
+	
 
 func hit_process(data):
 	var victim = data["VICTIM"]

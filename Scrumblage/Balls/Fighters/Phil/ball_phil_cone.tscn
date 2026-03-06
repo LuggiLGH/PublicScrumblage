@@ -29,7 +29,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4xk15")
-groups = Array[String](["Turret", "AntiMeter"])
+groups = Array[String](["Turret", "AntiSleep"])
 velocity = 0.0
 bounce_speed_boost = 0.0
 

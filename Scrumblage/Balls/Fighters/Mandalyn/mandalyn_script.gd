@@ -5,7 +5,7 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 
 
-var stacks:float=3
+var stacks:float=1
 var fist_active=false
 var distance_check=false
 
@@ -19,7 +19,7 @@ func _ready():
 	EventManager._successfully_damaged_.connect(hit_increase)
 	EventManager.critter.connect(crit_effect)
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
-	preset()
+	#preset()
 	fist_ball.set_team(ball.team)
 	
 	await get_tree().process_frame
@@ -43,7 +43,7 @@ func hit_increase(data):
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
 	
-	if victim.is_in_group("AntiMeter"):
+	if victim.is_in_group("AntiInteract"):
 		return
 	var val=1.0
 	if !victim.is_in_group("Main"):
@@ -60,7 +60,7 @@ func increase_stack(val):
 	stacks+=val
 	update_scale()
 	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(int(stacks))
-	$"../FistBall/FistBall/Visuals/Default/Count".text=str(stacks)
+	$"../FistBall/FistBall/Visuals/Default/Count".text=str(int(stacks))
 	
 func decrease_stack():
 	return
@@ -84,6 +84,7 @@ func preset():
 	fist_ball.set_deferred("freeze",false)
 	
 	
+	fist_ball.stat_controller.set_base_stat("Global.Enabled",true)
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",false)
 	sc.set_base_stat("Hitbox.collision_disabled",true)
 	
@@ -99,7 +100,7 @@ func activate_fist():
 	sc.set_base_stat("ContactDamager.enabled",true)
 	update_scale()
 	fist_check=true
-	var velo=200
+	var velo=600
 	
 	
 	var dir = Vector2.RIGHT.rotated(rotater.rotation)
@@ -114,6 +115,7 @@ func activate_fist():
 	fist_ball.freeze = false
 	fist_ball.set_velocity(dir * velo)
 	
+	fist_ball.stat_controller.set_base_stat("Global.Enabled",true)
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",false)
 	sc.set_base_stat("Hitbox.collision_disabled",true)
 	
@@ -168,6 +170,7 @@ func deactivate_fist():
 	#fist_ball.stat_controller.set_base_stat("Ball.velocity",0)
 	fist_ball.set_velocity(Vector2(0,1))
 
+	fist_ball.stat_controller.set_base_stat("Global.Enabled",false)
 	fist_ball.stat_controller.set_base_stat("Hitbox.collision_disabled",true)
 	sc.set_base_stat("Rotater.visible",true)
 	$"../Rotater".rotation=dir.angle()
@@ -184,7 +187,7 @@ func _physics_process(delta):
 		return
 	if fist_active:
 		if meter_manager.meter>0.0:
-			meter_manager.lose_meter(0.5)
+			meter_manager.lose_meter(14.5*delta)
 		else:
 			var bodies = $"../FistBall/FistBall/WeaponHitbox".get_overlapping_bodies()
 			if bodies.has(ball):

@@ -30,7 +30,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_d2ti1")
 groups = Array[String](["Projectile"])
-velocity = 800.0
+velocity = 950.0
 bounce_speed_boost = 0.0
 
 [node name="FireballScript" type="Node" parent="." unique_id=1793087243]
