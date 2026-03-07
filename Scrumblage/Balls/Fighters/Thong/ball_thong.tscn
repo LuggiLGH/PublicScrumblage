@@ -145,13 +145,13 @@ offset_right = -83.0
 offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="0" unique_id=634706039]
-metadata/_edit_use_anchors_ = true
-
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="1" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="2" unique_id=1728433949]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="2" unique_id=634706039]
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_kco4o")
 metadata/_edit_use_anchors_ = true
 
@@ -163,15 +163,15 @@ name_text = "Thong"
 texture = ExtResource("19_kco4o")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.13557014, 0.24021837, 0.9027884, 1)
-grid_value = Vector2(-0.34848484, 0.6969697)
+modulate = Color(0.14249536, 0.263982, 0.89675117, 1)
+grid_value = Vector2(-0.31724137, 0.63448274)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="5" unique_id=2127130666]
 offset_left = -46.0
 offset_top = 92.0
 offset_right = -6.0
 offset_bottom = 132.0
-grid_value = Vector2(-0.34848484, 0.6969697)
+grid_value = Vector2(-0.31724137, 0.63448274)
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1424438275 node_paths=PackedStringArray("ball")]
 script = ExtResource("19_mc603")

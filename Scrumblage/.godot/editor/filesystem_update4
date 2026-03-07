@@ -1,1 +1,7 @@
 res://default_bus_layout.tres
+res://main_team.tscn
+res://Balls/Effects/Petrify/petrify.gdshader
+res://Balls/Fighters/Sword/sword_font.tres
+res://Balls/Fighters/Kordell/ball_kordell.tres
+res://main.gdshader
+res://Balls/Fighters/Paprika/paprika_script.gd

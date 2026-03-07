@@ -8,8 +8,8 @@
 [ext_resource type="Script" uid="uid://b15sryoh8yccy" path="res://alignment_chart_visual.gd" id="3_w73hh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v40yh"]
-line_spacing = -12.0
-font_size = 30
+line_spacing = -16.0
+font_size = 36
 outline_size = 4
 
 [node name="AlignmentChart" type="Control" unique_id=1935891313 node_paths=PackedStringArray("star_point")]
@@ -25,10 +25,11 @@ star_point = NodePath("StarPoint")
 modulate = Color(0.28368872, 0.2604354, 0.2958522, 1)
 z_index = 1
 layout_mode = 0
-offset_left = -131.0
-offset_top = -132.0
-offset_right = 133.0
-offset_bottom = 132.0
+offset_left = -145.0
+offset_top = -145.0
+offset_right = 145.0
+offset_bottom = 145.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("1_1234a")
 expand_mode = 1
 script = ExtResource("3_w73hh")
@@ -39,26 +40,19 @@ grid_value = Vector2(0.015151516, 0.022727273)
 self_modulate = Color(0.15, 0.15, 0.15, 0.7254902)
 z_index = -1
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -185.0
-offset_top = -185.0
-offset_right = 185.0
-offset_bottom = 185.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -53.0
+offset_top = -54.0
+offset_right = 347.0
+offset_bottom = 346.0
 texture = ExtResource("2_w73hh")
 expand_mode = 1
 
 [node name="STABILITY" type="Label" parent="." unique_id=1411069510]
 layout_mode = 0
-offset_left = -237.0
-offset_top = -100.0
-offset_right = -75.0
-offset_bottom = 262.0
+offset_left = -251.0
+offset_top = -117.0
+offset_right = -89.0
+offset_bottom = 245.0
 text = "S
 T
 A
@@ -70,10 +64,10 @@ horizontal_alignment = 1
 
 [node name="CHAOS" type="Label" parent="." unique_id=831338025]
 layout_mode = 0
-offset_left = 76.0
-offset_top = -116.0
-offset_right = 238.0
-offset_bottom = 182.0
+offset_left = 92.0
+offset_top = -127.0
+offset_right = 254.0
+offset_bottom = 171.0
 text = "C
 H
 A
@@ -87,9 +81,9 @@ horizontal_alignment = 1
 [node name="Scaler" type="Label" parent="." unique_id=1396805152]
 layout_mode = 0
 offset_left = -79.0
-offset_top = -179.0
+offset_top = -196.0
 offset_right = 83.0
-offset_bottom = -137.0
+offset_bottom = -146.0
 text = "SCALING"
 label_settings = SubResource("LabelSettings_v40yh")
 horizontal_alignment = 1
@@ -97,9 +91,9 @@ horizontal_alignment = 1
 [node name="Executor" type="Label" parent="." unique_id=662815704]
 layout_mode = 0
 offset_left = -106.0
-offset_top = 135.0
+offset_top = 148.0
 offset_right = 106.0
-offset_bottom = 177.0
+offset_bottom = 198.0
 text = "EXECUTION"
 label_settings = SubResource("LabelSettings_v40yh")
 horizontal_alignment = 1

@@ -6,6 +6,9 @@ var baller:BallBodyBase=null
 func damage_check(data:Dictionary):
 	var victim=data["VICTIM"]
 	var dmg=data["DAMAGE"]
+	var type=data["TYPE"]
+	if type=="STATUS_EFFECT":
+		return
 	if victim==baller:
 		counter=0.0
 	return
@@ -29,7 +32,6 @@ func set_target(ball,value):
 	
 	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,(0.1),"SLEEPING")
 	baller.stat_controller.add_modifier("Ball.velocity",1,0.1,"SLEEPING")
-	
 	
 	if gpu_particles_2d.emitting!=true:
 		gpu_particles_2d.emitting=true

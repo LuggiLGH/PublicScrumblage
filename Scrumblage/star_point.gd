@@ -1,6 +1,6 @@
 extends Control
 
-var chart_size: float=264/2.0
+var chart_size: float=145
 
 @export var grid_value :Vector2=Vector2(0,0)
 @export var disable_rand_move:bool=true
