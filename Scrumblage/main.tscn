@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
 [ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_yaehf"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="3_yaehf"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
@@ -88,9 +88,9 @@ color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 light_mask = 32
 z_index = -5
 offset_left = 40.0
-offset_top = 122.92363
+offset_top = 117.923645
 offset_right = 1160.0
-offset_bottom = 817.92365
+offset_bottom = 812.92365
 texture = ExtResource("1_4c57u")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Arena" unique_id=1294565509]
@@ -100,7 +100,7 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Cieling" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1953283369]
-position = Vector2(412, 606.25)
+position = Vector2(417, 606.25)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -121,7 +121,7 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Ground" type="CollisionShape2D" parent="Arena/Ground" unique_id=510655395]
-position = Vector2(-1324, 605.99994)
+position = Vector2(-1319, 606)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -159,9 +159,9 @@ debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="Timer" type="Label" parent="." unique_id=1077334379]
 offset_left = 578.0
-offset_top = 37.07637
+offset_top = 31.07637
 offset_right = 760.0
-offset_bottom = 172.07637
+offset_bottom = 166.07637
 text = "99"
 label_settings = SubResource("LabelSettings_7mycd")
 horizontal_alignment = 1
@@ -178,6 +178,7 @@ position = Vector2(325, 495)
 position = Vector2(984, 495)
 
 [node name="VS" type="Control" parent="." unique_id=1889778736]
+visible = false
 z_index = 8
 layout_mode = 3
 anchors_preset = 0

@@ -24,7 +24,13 @@ func something_died():
 	if !round_ongoing:
 		return
 	await get_tree().physics_frame
-	if get_tree().get_nodes_in_group("Main").size()<=1:
+	var teams_count={}
+	for i in get_tree().get_nodes_in_group("Main"):
+		if teams_count.has(i.team):
+			teams_count[i]+=1
+		else:
+			teams_count[i]=1
+	if teams_count.keys().size()==1:
 		won.emit()
 		round_ongoing=false
 	

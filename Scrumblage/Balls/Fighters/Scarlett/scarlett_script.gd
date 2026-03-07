@@ -119,7 +119,7 @@ func shoot():
 	var newb = bullet_res.instantiate()
 	ball.get_parent().add_child(newb)
 	newb.hitstop_effect(ball.freezed)
-	newb.team=ball.team
+	newb.set_team(ball.team)
 	newb.set_velocity(dir*1750)
 	newb.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".global_position
 	

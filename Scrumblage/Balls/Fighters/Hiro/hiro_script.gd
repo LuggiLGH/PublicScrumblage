@@ -1,6 +1,6 @@
 extends BehaviourScript
 var level = 1
-@onready var lv = $"../StatsUI/BallStatDisplay/LV"
+@onready var lv = $"../StatsUI/BallStatDisplay/BattleBar/LV"
 @onready var meter_manager = $"../MeterManager"
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var rotater = $"../Rotater"
@@ -76,7 +76,7 @@ func _physics_process(delta):
 		fs.fb_dmg=fb_dmg
 		fs.connected.connect(fhit.bind(newf))
 		newf.hitstop_effect(ball.freezed)
-		newf.team=ball.team
+		newf.set_team(ball.team)
 		newf.set_velocity(dir*800)
 		newf.global_position=ball.global_position
 	

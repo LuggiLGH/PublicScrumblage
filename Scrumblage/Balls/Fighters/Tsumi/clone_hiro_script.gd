@@ -47,7 +47,7 @@ func _physics_process(delta):
 		var fs=newf.get_node("FireballScript")
 		fs.fb_dmg=fb_dmg
 		newf.hitstop_effect(ball.freezed)
-		newf.team=ball.team
+		newf.set_team(ball.team)
 		newf.set_velocity(dir*550)
 		newf.global_position=ball.global_position
 	

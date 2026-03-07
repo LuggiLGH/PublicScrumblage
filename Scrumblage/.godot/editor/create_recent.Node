@@ -1,9 +1,9 @@
+Control
+Sprite2D
 TextureRect
 CanvasLayer
-Sprite2D
 Marker2D
 Label
-Control
 ShapeCast2D
 TextureProgressBar
 RayCast2D

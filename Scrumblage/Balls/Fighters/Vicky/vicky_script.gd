@@ -88,7 +88,7 @@ func shoot_bullet(rot_offset):
 	var newb = bullet_res.instantiate()
 	ball.get_parent().add_child(newb)
 	newb.hitstop_effect(ball.freezed)
-	newb.team=ball.team
+	newb.set_team(ball.team)
 	newb.set_velocity(dir*(1800-500*randf()))
 	newb.global_position=shootpoint.global_position
 	

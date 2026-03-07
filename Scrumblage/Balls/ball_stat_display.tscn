@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dlbvkn6bn0xx2" path="res://Assets/jane.png" id="4_jklxh"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="6_t2r4s"]
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="7_t2r4s"]
+[ext_resource type="Texture2D" uid="uid://c02icu7mfdkdx" path="res://Assets/FolderDescription.png" id="8_xnscd"]
 [ext_resource type="Script" uid="uid://ius8p7a0fle7" path="res://splashart.gd" id="9_v81r7"]
 [ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Sounds/VSNames/name_mandalyn.wav" id="10_xnscd"]
 [ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="11_iwjtb"]
@@ -22,7 +23,7 @@ font_size = 34
 font_color = Color(0.90639853, 0.9514076, 0.9512939, 1)
 
 [node name="BallStatDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("healthbar", "meterbar", "health_label", "health_chaser")]
-z_index = -2
+z_index = -3
 layout_mode = 3
 anchors_preset = 0
 offset_top = 311.0
@@ -34,12 +35,77 @@ meterbar = NodePath("BattleBar/Meterbar")
 health_label = NodePath("BattleBar/Healthbar/Healthbar/HealthLabel")
 health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
 
+[node name="DescriptionBox" type="Control" parent="." unique_id=624450934]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Folder" type="TextureRect" parent="DescriptionBox" unique_id=281327603]
+modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
+layout_mode = 0
+offset_right = 636.0
+offset_bottom = 178.0
+texture = ExtResource("7_t2r4s")
+stretch_mode = 2
+
+[node name="Name" type="Label" parent="DescriptionBox" unique_id=1921250255]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 629.0
+offset_bottom = 57.0
+text = "Lorem Ipsum Name"
+label_settings = SubResource("LabelSettings_fvh37")
+vertical_alignment = 1
+
+[node name="FolderDescription" type="TextureRect" parent="DescriptionBox" unique_id=579873522]
+modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
+layout_mode = 0
+offset_top = 178.0
+offset_right = 636.0
+offset_bottom = 415.0
+texture = ExtResource("8_xnscd")
+stretch_mode = 2
+
+[node name="Description" type="Label" parent="DescriptionBox" unique_id=794553254]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 183.0
+offset_right = 627.0
+offset_bottom = 415.0
+text = "Power descriptions and stuff yadd  
+asdnaljdjsajdajldlnalnsnl
+asdlasdandlnaslnlnalsndnlasklnd
+asbkdajkdjnasjnalsdk
+laklmsmkdmkl"
+label_settings = SubResource("LabelSettings_t2r4s")
+autowrap_mode = 3
+
 [node name="BattleBar" type="Control" parent="." unique_id=846234039]
 anchors_preset = 0
 offset_left = 17.0
 offset_top = 64.0
 offset_right = 57.0
 offset_bottom = 104.0
+
+[node name="BBBack" type="TextureRect" parent="BattleBar" unique_id=170438548]
+layout_mode = 0
+offset_left = -17.0
+offset_top = -9.0
+offset_right = 620.0
+offset_bottom = 114.0
+texture = ExtResource("6_t2r4s")
+
+[node name="Meterbar" type="TextureProgressBar" parent="BattleBar" unique_id=368834551]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 55.0
+offset_right = 546.0
+offset_bottom = 91.0
+texture_under = ExtResource("2_8j3cl")
+texture_progress = ExtResource("2_8j3cl")
+tint_under = Color(0.8293216, 0.9114435, 0.9115726, 1)
+tint_progress = Color(0.08548313, 0.81983453, 0.80986327, 1)
 
 [node name="Healthbar" type="Control" parent="BattleBar" unique_id=634706039]
 anchors_preset = 0
@@ -75,76 +141,24 @@ tint_progress = Color(0, 0.72, 0.54, 1)
 
 [node name="HealthLabel" type="Label" parent="BattleBar/Healthbar/Healthbar" unique_id=1229604741]
 layout_mode = 0
-offset_left = 8.0
+offset_left = 12.0
 offset_top = 11.0
-offset_right = 130.0
+offset_right = 134.0
 offset_bottom = 69.0
 text = "100"
 label_settings = ExtResource("3_jklxh")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Meterbar" type="TextureProgressBar" parent="BattleBar" unique_id=368834551]
-z_index = -1
-layout_mode = 0
-offset_left = 192.0
-offset_top = 55.0
-offset_right = 546.0
-offset_bottom = 91.0
-texture_under = ExtResource("2_8j3cl")
-texture_progress = ExtResource("2_8j3cl")
-tint_under = Color(0.8293216, 0.9114435, 0.9115726, 1)
-tint_progress = Color(0.08548313, 0.81983453, 0.80986327, 1)
-
 [node name="Icon" type="TextureRect" parent="BattleBar" unique_id=1728433949]
 layout_mode = 0
-offset_left = -24.0
-offset_top = -14.0
-offset_right = 106.0
-offset_bottom = 116.0
+offset_left = -22.0
+offset_top = -13.0
+offset_right = 108.0
+offset_bottom = 117.0
 pivot_offset = Vector2(55, 55)
 texture = ExtResource("4_jklxh")
 expand_mode = 1
-
-[node name="BBBack" type="TextureRect" parent="BattleBar" unique_id=170438548]
-z_index = -3
-layout_mode = 0
-offset_left = -17.0
-offset_top = -9.0
-offset_right = 608.0
-offset_bottom = 114.0
-texture = ExtResource("6_t2r4s")
-
-[node name="Folder" type="TextureRect" parent="." unique_id=281327603]
-modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
-z_index = -4
-layout_mode = 0
-offset_right = 558.0
-offset_bottom = 369.0
-texture = ExtResource("7_t2r4s")
-
-[node name="Name" type="Label" parent="." unique_id=1921250255]
-layout_mode = 0
-offset_left = 14.0
-offset_top = -1.0
-offset_right = 629.0
-offset_bottom = 57.0
-text = "Lorem Ipsum Name"
-label_settings = SubResource("LabelSettings_fvh37")
-vertical_alignment = 1
-
-[node name="Description" type="Label" parent="." unique_id=794553254]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 186.0
-offset_right = 627.0
-offset_bottom = 417.0
-text = "Power descriptions and stuff yadd  
-asdnaljdjsajdajldlnalnsnl
-asdlasdandlnaslnlnalsndnlasklnd
-asbkdajkdjnasjnalsdklaklmsmkdmkl"
-label_settings = SubResource("LabelSettings_t2r4s")
-autowrap_mode = 3
 
 [node name="VsSplash" type="Node" parent="." unique_id=2023632038]
 

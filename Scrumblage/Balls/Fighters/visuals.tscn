@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://gfer2umhn1ir"]
+
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="1_y7y56"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="2_iedn4"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="3_kck4t"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="4_5268p"]
+[ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="5_523ea"]
+[ext_resource type="Texture2D" uid="uid://bmepasabiyrn3" path="res://Balls/Fighters/Hiro/Hiro_Clack2.png" id="6_8vmbv"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="7_l4iio"]
+
+[node name="Visuals" type="Node2D" unique_id=487229136]
+script = ExtResource("1_y7y56")
+
+[node name="TeamColor" type="Sprite2D" parent="." unique_id=1460291321 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("2_iedn4")
+script = ExtResource("3_kck4t")
+ball = NodePath("")
+
+[node name="AnimationPlayer" parent="." unique_id=984181658 node_paths=PackedStringArray("ball") instance=ExtResource("4_5268p")]
+ball = NodePath("")
+
+[node name="Default" type="Sprite2D" parent="." unique_id=550018196]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_523ea")
+
+[node name="Hurt" type="Sprite2D" parent="." unique_id=1323781346]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_8vmbv")
+
+[node name="HealthLabel" parent="." unique_id=1931190732 node_paths=PackedStringArray("health_component") instance=ExtResource("7_l4iio")]
+offset_left = -43.0
+offset_top = 43.0
+offset_right = 43.0
+offset_bottom = 112.0
+health_component = NodePath("")
+metadata/_edit_use_anchors_ = true

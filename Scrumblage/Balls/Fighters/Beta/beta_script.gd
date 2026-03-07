@@ -8,7 +8,7 @@ func _ready():
 	super()
 	sc=ball.stat_controller
 	EventManager._successfully_damaged_.connect(meter_gain)
-	ball.bounce.connect(bounce)
+
 	meter_manager.meter_full.connect(ability)
 
 func meter_gain(data):
@@ -21,14 +21,10 @@ func meter_gain(data):
 		#meter_manager.gain_meter(12-9*pow(scaler(),1.3))
 		update_scale()
 		
-func bounce():
-	if active==false:
-		meter_manager.gain_meter(2.5)
-		update_scale()
 		
 func update_scale():
 	var scl=0.4
-	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+0.2*scaler()))
+	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+0.3*scaler()))
 	sc.set_base_stat("Visuals.scale",Vector2(1,1)*(1+scl*scaler()))
 	aggressive.effect_offset=80*(1+scl*scaler())
 	sc.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
@@ -79,8 +75,14 @@ func ability_end():
 
 
 func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
 	if active and !ball.freezed:
-		meter_manager.lose_meter(0.2)
+		meter_manager.lose_meter(15*delta)
 		update_scale()
 		if meter_manager.meter==0.0:
 			ability_end()
+		
+	if active==false:
+		meter_manager.gain_meter(4.5*delta)
+		update_scale()

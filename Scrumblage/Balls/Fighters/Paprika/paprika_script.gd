@@ -16,7 +16,7 @@ func _ready():
 	EventManager.critter.connect(crit_effect)
 
 func bounce_gain():
-	meter_manager.gain_meter(4)
+	meter_manager.gain_meter(3)
 	
 func bounce_gain_mini():
 	meter_manager.gain_meter(1)
@@ -48,7 +48,6 @@ func duplicate_power():
 	
 	var clone:BallBodyBase = clone_resource.instantiate()
 	clone.position=ball.position
-	clone.set_team(ball.team)
 	paprikalist.append(clone)
 	clone.prefreeze_l_velocity=ball.get_velocity().normalized()
 	contact_damager.ignore_list=paprikalist
@@ -61,6 +60,8 @@ func duplicate_power():
 	ball.get_parent().call_deferred("add_child",clone)
 	
 	await clone.ready
+	
+	clone.set_team(ball.team)
 	clone.get_node("HealthManager").max_health=(max(1,int(health_manager.health/2.0)))
 	clone.get_node("HealthManager").set_health(max(1,int(health_manager.health/2.0)))
 	clone.set_velocity(ball.get_velocity())

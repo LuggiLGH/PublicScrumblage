@@ -20,9 +20,10 @@ func _ready():
 	EventManager.critter.connect(crit_effect)
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
 	#preset()
-	fist_ball.set_team(ball.team)
 	
 	await get_tree().process_frame
+	
+	fist_ball.set_team(ball.team)
 	deactivate_fist()
 
 #

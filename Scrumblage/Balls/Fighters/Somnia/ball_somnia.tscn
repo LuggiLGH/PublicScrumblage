@@ -3,11 +3,9 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_75fcu"]
 [ext_resource type="Script" uid="uid://cvo1kpl3toawq" path="res://Balls/Fighters/Somnia/somnia_script.gd" id="2_ak8ts"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_f45pk"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_sdjf6"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_fji7c"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_noe3p"]
 [ext_resource type="Texture2D" uid="uid://4df4bhtylo6g" path="res://Balls/Fighters/Somnia/Somnia.png" id="5_wirdt"]
 [ext_resource type="Texture2D" uid="uid://dj8bl80cpbhaq" path="res://Balls/Fighters/Somnia/SomniaHurt.png" id="7_iodn5"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_la52c"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_clyp3"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_m2sp5"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_girf3"]
@@ -56,29 +54,22 @@ script = ExtResource("2_ak8ts")
 script = ExtResource("3_f45pk")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
-script = ExtResource("4_sdjf6")
+[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("4_noe3p")]
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_fji7c")]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
-scale = Vector2(0.55, 0.55)
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("5_wirdt")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2042561764]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.55, 0.55)
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 texture = ExtResource("7_iodn5")
 
-[node name="HealthLabel" parent="Visuals" unique_id=317208716 node_paths=PackedStringArray("health_component") instance=ExtResource("8_la52c")]
-offset_left = -43.0
-offset_top = 43.0
-offset_right = 43.0
-offset_bottom = 112.0
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -174,13 +165,13 @@ offset_bottom = 873.7251
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
 texture = ExtResource("5_wirdt")
 
-[node name="Folder" parent="StatsUI/BallStatDisplay" index="1" unique_id=281327603]
+[node name="Folder" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=281327603]
 texture = ExtResource("21_gqo1w")
 
-[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="5" unique_id=1921250255]
 text = "SOMNIA THE DREAM DEMON"
 
-[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=794553254]
 text = "Falling under her gaze puts you to sleep, setting you up for a critical strike from her nasty club."
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
@@ -225,5 +216,6 @@ vertical_alignment = 1
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
 
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

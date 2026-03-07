@@ -15,7 +15,7 @@ var prefreeze_l_velocity:Vector2
 var prefreeze_a_velocity:float
 var prefreeze_gravity:float
 
-var team = str(randf())
+var team :int
 
 @export var bounce_speed_boost :float = 400.0
 @export var normalizer_rate:float = 30.0
@@ -114,9 +114,9 @@ func update_stats(stat_name,new_val):
 		"Ball.mass":
 			mass=new_val
 
-func set_team(tname):
-	team=tname
-	team_setted.emit(tname)
+func set_team(t_id):
+	team=t_id
+	team_setted.emit(t_id)
 	
 func speed_bounce_boost():
 	if gravity_scale==0.0:

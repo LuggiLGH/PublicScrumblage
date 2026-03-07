@@ -2,6 +2,13 @@ extends Node
 const ALT_SCALE:float=0.25
 signal s_move
 var center :Vector2
+var team_fight=false
+
+var team_names = {
+	["res://Balls/Fighters/Vee/ball_vee.tscn","res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn"]:"FISTERSISTERS"
+	
+	
+}
 
 func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraphic.png"),special_name:String="res://Sounds/SpecialNames/Special_Hiro.wav"):
 	SoundQueue.play("res://Sounds/synth-stab-battle.wav")

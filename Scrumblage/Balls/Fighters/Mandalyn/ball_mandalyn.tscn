@@ -4,10 +4,12 @@
 [ext_resource type="Script" uid="uid://bhxp0iaos4e3j" path="res://Balls/Fighters/Mandalyn/mandalyn_script.gd" id="2_11d31"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_ehu76"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_ylutg"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_ml0ku"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="6_b13ln"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="6_m1elr"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="7_b13ln"]
 [ext_resource type="Texture2D" uid="uid://b77e8nk760c1c" path="res://Balls/Fighters/Mandalyn/mandalyn.png" id="8_ml0ku"]
 [ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="8_ylutg"]
-[ext_resource type="Texture2D" uid="uid://cfaf88c8bxsuk" path="res://Assets/angry-emoji.png" id="9_4jyc3"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="10_7j21e"]
 [ext_resource type="Texture2D" uid="uid://dd0k7ihjluhik" path="res://Balls/Fighters/Mandalyn/mandalynhurt.png" id="10_ylutg"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_vto5e"]
@@ -21,7 +23,6 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_vyu38"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ml0ku"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_calm.gd" id="22_ylutg"]
-[ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Fighters/Paprika/HealthClone.gd" id="23_ylutg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -36,94 +37,6 @@ radius = 75.0
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
 friction = 0.0
 bounce = 1.0
-
-[sub_resource type="Animation" id="Animation_m1elr"]
-resource_name = "Default"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Visuals/Default:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Visuals/Hurt:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="Animation" id="Animation_b13ln"]
-resource_name = "Hurt"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Visuals/Hurt:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Visuals/Default:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="Animation" id="Animation_r2jdh"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Visuals/Default:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Visuals/Hurt:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_qqalu"]
-_data = {
-&"Default": SubResource("Animation_m1elr"),
-&"Hurt": SubResource("Animation_b13ln"),
-&"RESET": SubResource("Animation_r2jdh")
-}
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
 radius = 75.0
@@ -154,34 +67,21 @@ script = ExtResource("2_11d31")
 script = ExtResource("4_ylutg")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=869844508]
-script = ExtResource("6_b13ln")
+[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("5_ml0ku")]
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=98241597 node_paths=PackedStringArray("ball") instance=ExtResource("8_ylutg")]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=266751479]
-scale = Vector2(0.55, 0.55)
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("8_ml0ku")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=1773366005]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.55, 0.55)
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 texture = ExtResource("10_ylutg")
 
-[node name="HealthLabel" type="Label" parent="Visuals" unique_id=727041629 node_paths=PackedStringArray("health_component")]
-z_index = 3
-custom_minimum_size = Vector2(100, 0)
-offset_left = -50.0
-offset_top = 48.0
-offset_right = 50.0
-offset_bottom = 117.0
-text = "100"
-label_settings = ExtResource("14_xisyj")
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("23_ylutg")
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1771587910]
@@ -257,15 +157,18 @@ script = ExtResource("17_vyu38")
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=1981925345 instance=ExtResource("19_ml0ku")]
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1981925345, 846234039) index="2" unique_id=1728433949]
-texture = ExtResource("8_ml0ku")
+[node name="DescriptionBox" parent="StatsUI/BallStatDisplay" index="0" unique_id=624450934]
+visible = false
 
-[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" index="1" unique_id=1921250255]
 text = "MANDALYN THE FIST"
 
-[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" index="3" unique_id=794553254]
 text = "Hitting with her hair fist makes it stronger.
 Her special attacks sets it loose into the arena as a projectile."
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1981925345, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("8_ml0ku")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.88268864, 0.57994235, 0.105125114, 1)
@@ -282,7 +185,7 @@ grid_value = Vector2(0.3560606, -0.3030303)
 process_mode = 1
 
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]
-position = Vector2(357, -115)
+position = Vector2(321, -2)
 collision_layer = 32
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
@@ -299,35 +202,41 @@ groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 760.0
 normalizer_rate = 70.0
 
-[node name="Visuals" type="Node2D" parent="FistBall/FistBall" unique_id=197788608]
+[node name="Visuals" type="Node2D" parent="FistBall/FistBall" unique_id=756115470]
+scale = Vector2(1.05, 1.05)
 script = ExtResource("6_b13ln")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="FistBall/FistBall/Visuals" unique_id=924735003]
-root_node = NodePath("../../CollisionShape2D")
-libraries/ = SubResource("AnimationLibrary_qqalu")
+[node name="TeamColor" type="Sprite2D" parent="FistBall/FistBall/Visuals" unique_id=650386887 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("6_m1elr")
+script = ExtResource("7_b13ln")
+ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="FistBall/FistBall/Visuals" unique_id=1577767828]
-visible = false
-scale = Vector2(0.585, 0.585)
+[node name="AnimationPlayer" parent="FistBall/FistBall/Visuals" unique_id=438231663 node_paths=PackedStringArray("ball") instance=ExtResource("8_ylutg")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="FistBall/FistBall/Visuals" unique_id=2039909324]
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("15_ylutg")
 
-[node name="Count" type="Label" parent="FistBall/FistBall/Visuals/Default" unique_id=1892380328]
-offset_left = -47.82608
-offset_top = -34.782593
-offset_right = 52.17392
-offset_bottom = 35.217407
+[node name="Count" type="Label" parent="FistBall/FistBall/Visuals/Default" unique_id=60204523]
+z_index = 3
+custom_minimum_size = Vector2(100, 0)
+offset_left = -98.70132
+offset_top = -65.80087
+offset_right = 1.2986832
+offset_bottom = 3.1991272
 scale = Vector2(2, 2)
-pivot_offset = Vector2(50, 35)
 text = "1"
 label_settings = ExtResource("14_xisyj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hurt" type="Sprite2D" parent="FistBall/FistBall/Visuals" unique_id=210854408]
+[node name="Hurt" type="Sprite2D" parent="FistBall/FistBall/Visuals" unique_id=1021643749]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.35359117, 0.35359117)
-texture = ExtResource("9_4jyc3")
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("15_ylutg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FistBall/FistBall" unique_id=1845432964]
 shape = SubResource("CircleShape2D_duo83")
@@ -375,5 +284,6 @@ ball = NodePath("..")
 [connection signal="body_entered" from="FistBall/FistBall/WeaponHitbox" to="FistBall/FistBall/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="FistBall/FistBall/WeaponHitbox" to="FistBall/FistBall/WeaponHitbox" method="_on_body_exited"]
 
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

@@ -2,14 +2,12 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gtbaa"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="2_46b07"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="2_dporx"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_fsfqs"]
 [ext_resource type="Script" uid="uid://k3hs5ikesbwu" path="res://Balls/Fighters/Hiro/hiro_script.gd" id="2_nbph8"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="2_o2byl"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="3_sedt1"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="7_qfl7y"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_qfl7y"]
 [ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="8_wbdh0"]
-[ext_resource type="Texture2D" uid="uid://bmepasabiyrn3" path="res://Balls/Fighters/Hiro/Hiro_Clack2.png" id="9_8tmth"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_8tmth"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="11_ab7o1"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_wbdh0"]
@@ -19,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://bkdfbtjspssit" path="res://Balls/Fighters/Hiro/Hiro_ClackSwordAlt.png" id="16_8tmth"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_qfl7y"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_wbdh0"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="20_qfl7y"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="21_8tmth"]
 [ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Sounds/VSNames/name_hiro.wav" id="21_g66e7"]
 [ext_resource type="Texture2D" uid="uid://bq72duerxqck7" path="res://Balls/Fighters/Hiro/Hiro_ClackVSArt.png" id="22_g66e7"]
@@ -58,29 +55,16 @@ behaviour_active = false
 script = ExtResource("2_fsfqs")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
-script = ExtResource("2_dporx")
+[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("4_qfl7y")]
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("7_qfl7y")]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("8_wbdh0")
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2042561764]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("9_8tmth")
-
-[node name="HealthLabel" parent="Visuals" unique_id=317208716 node_paths=PackedStringArray("health_component") instance=ExtResource("20_qfl7y")]
-offset_left = -43.0
-offset_top = 43.0
-offset_right = 43.0
-offset_bottom = 112.0
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -155,15 +139,28 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
-texture = ExtResource("8_wbdh0")
-
-[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "HIRO THE HIRO"
 
-[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "Intrepid hero who levels-up from fighting. 
 Reaching LV.3 unlocks his MASTER SWORD!"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("8_wbdh0")
+
+[node name="LV" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=775494507]
+z_index = 3
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = -33.0
+offset_top = -25.0
+offset_right = 67.0
+offset_bottom = 44.0
+text = "LV:1"
+label_settings = ExtResource("21_8tmth")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("21_g66e7")
@@ -185,19 +182,6 @@ offset_right = -45.0
 offset_bottom = -45.0
 grid_value = Vector2(-0.6439394, -0.6439394)
 
-[node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=775494507]
-z_index = 3
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 0
-offset_left = -16.0
-offset_top = 39.0
-offset_right = 84.0
-offset_bottom = 108.0
-text = "LV:1"
-label_settings = ExtResource("21_8tmth")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
@@ -205,5 +189,6 @@ vertical_alignment = 1
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
 
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

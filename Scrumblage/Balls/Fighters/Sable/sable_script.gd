@@ -86,7 +86,7 @@ func ability():
 		var save_health = victim.stat_controller.get_stat("HealthManager.health")
 		await get_tree().physics_frame
 		ball.get_parent().add_child(newb)
-		newb.team=victim.team
+		newb.set_team(victim.team)
 		newb.set_velocity(dir*1050)
 		newb.global_position=victim.global_position
 		

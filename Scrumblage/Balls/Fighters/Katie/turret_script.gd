@@ -31,7 +31,7 @@ func shoot():
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
 	var newb = bullet_res.instantiate()
 	newb.hitstop_effect(ball.freezed)
-	newb.team=ball.team
+	newb.set_team(ball.team)
 	newb.global_position=$"../Rotater/WeaponVisual".global_position
 	ball.get_parent().call_deferred("add_child",newb)
 	

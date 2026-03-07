@@ -1,7 +1,10 @@
 extends Label
+@export var disable:bool=false
 @export var health_component:HealthManager
 
 func _enter_tree():
+	if disable:
+		return
 	health_component.health_changed.connect(update_health)
 	
 func _ready():
