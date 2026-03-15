@@ -13,11 +13,11 @@ var magnistrength = 0.01
 
 func _ready():
 	super()
-	
+	$"../FistBall/FistBall".bounce.connect(shake)
 	sc.set_base_stat("ContactDamager.enabled",false)
 	meter_manager.meter_full.connect(fist)
 	EventManager._successfully_damaged_.connect(hit_increase)
-	EventManager.critter.connect(crit_effect)
+
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
 	#preset()
 	
@@ -25,7 +25,8 @@ func _ready():
 	
 	fist_ball.set_team(ball.team)
 	deactivate_fist()
-
+func shake():
+	Global.quake_trigger.emit(0.25)
 #
 	#sc.stat_changed.connect(check)
 #func check(stat_name,new_val):
@@ -35,9 +36,6 @@ func _ready():
 				#
 
 
-func crit_effect(critter:BallBodyBase):
-	if critter==ball:
-		increase_stack(1)
 	
 func hit_increase(data):
 	var attacker=data["ATTACKER"]
@@ -188,19 +186,18 @@ func _physics_process(delta):
 		return
 	if fist_active:
 		if meter_manager.meter>0.0:
-			meter_manager.lose_meter(28*delta)
+			meter_manager.lose_meter(25*delta)
 		else:
-			var bodies = $"../FistBall/FistBall/WeaponHitbox".get_overlapping_bodies()
-			if bodies.has(ball):
+			if fist_ball.global_position.distance_to(ball.global_position)<75*2.0:
 				deactivate_fist()
-			magnistrength+=0.0007
+			magnistrength+=0.0008
 			var dir_to_mand = fist_ball.global_position.direction_to(ball.global_position)
 			var lerped_angle= lerp_angle(fist_ball.get_velocity().normalized().angle(),dir_to_mand.angle(),magnistrength)
 			
 			fist_ball.set_velocity(Vector2.from_angle(lerped_angle) * fist_ball.get_velocity().length())
 	
 	else:
-		meter_manager.gain_meter(8*delta) 
+		meter_manager.gain_meter(5*delta) 
 		fist_ball.visible=false
 		fist_ball.global_position = ball.global_position
 	

@@ -7,7 +7,7 @@ func _ready():
 	EventManager.match_end.connect(critshake)
 	Global.s_move.connect(special_move)
 	special_move_graphic.visible = false
-	
+	Global.quake_trigger.connect(add_quake)
 	
 func critshake(thing):
 	add_quake(1.0)

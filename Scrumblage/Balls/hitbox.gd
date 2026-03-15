@@ -56,15 +56,15 @@ func _physics_process(delta):
 
 func _on_area_entered(area):
 	if area is Hitbox and !ignore_tick.keys().has(area) and !ignore_list.has(area):
-		if area.type=="WEAPON":
-			ignore_tick[area]=tick_wait
-			hit_weapon.emit(area)
-			hit_hitbox_emit.emit(area)
+		#if area.type=="WEAPON":
+		ignore_tick[area]=tick_wait
+		hit_weapon.emit(area)
+		hit_hitbox_emit.emit(area)
 			
-		if area.type=="PROJECTILE":
-			ignore_tick[area]=tick_wait
-			hit_projectile.emit(area)
-			hit_hitbox_emit.emit(area)
+		#if area.type=="PROJECTILE":
+			#ignore_tick[area]=tick_wait
+			#hit_projectile.emit(area)
+			#hit_hitbox_emit.emit(area)
 
 func _on_body_entered(body):
 	if body is BallBodyBase and body!=ball and !ignore_tick.keys().has(body)and !ignore_list.has(body):

@@ -2,7 +2,7 @@ extends Mood
 
 var trigger_time
 
-@onready var resource = load("res://Assets/serious.png")
+@onready var resource = load("res://Balls/Moods/MoodAssets/Centered.png")
 
 func _ready():
 	trigger_behaviour.connect(behaviour)

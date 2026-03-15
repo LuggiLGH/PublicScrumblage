@@ -47,14 +47,14 @@ func hit_check(data):
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
-		var str=3
+		var str=2
 		if critcheck:
-			if active:
-				if !charge_hit_list.has(victim):
-					str=9
-					charge_hit_list.append(victim)
-			else:
-				str=6
+			#if active:
+				#if !charge_hit_list.has(victim):
+					#str=9
+					#charge_hit_list.append(victim)
+			#else:
+			str=4
 		StatusEffectManager.set_effect(victim,"ELECTRO",str)
 		
 		
@@ -63,12 +63,12 @@ func hit_check(data):
 		
 		if !active:
 			return
-		elif victim.is_in_group("Main"):
-			await STimer.delay(0.6)
-			if !active or !Global.can_act(ball):
-				return
-			meter_manager.lose_meter(100)
-			charge_end()
+		#elif victim.is_in_group("Main"):
+			#await STimer.delay(0.6)
+			#if !active or !Global.can_act(ball):
+				#return
+			#meter_manager.lose_meter(100)
+			#charge_end()
 			
 		
 func charge():
@@ -101,7 +101,6 @@ func charge_start():
 	sc.set_base_stat("Rotater.flipper_min",0.0)
 	sc.set_base_stat("ClashBouncer.disable",true)
 	sc.set_base_stat("Rotater.cleave",true)
-	sc.set_base_stat("HitboxDamager.damage",6.0)
 	sc.set_base_stat("HitboxDamager.knockback",400.0)
 	sc.set_base_stat("HitboxDamager.self_knockback",500.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",1)
@@ -122,7 +121,6 @@ func charge_end():
 	sc.set_base_stat("Rotater.flipper_min",10)
 	sc.set_base_stat("Rotater.cleave",false)
 	sc.set_base_stat("ClashBouncer.disable",false)
-	sc.set_base_stat("HitboxDamager.damage",3.0)
 	sc.set_base_stat("HitboxDamager.self_knockback",150.0)
 	sc.set_base_stat("HitboxDamager.knockback",100.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.065)
@@ -137,13 +135,13 @@ func _physics_process(delta):
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(35*delta)
+		meter_manager.lose_meter(30*delta)
 		if meter_manager.meter<=0:
 			charge_end()
 			
 	else:
 		
-		meter_manager.gain_meter(5.5*delta) 
+		meter_manager.gain_meter(4*delta) 
 
 	
 	

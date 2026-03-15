@@ -19,6 +19,9 @@ func gain_meter(val):
 		return
 	set_meter(meter+val)
 
+func is_full():
+	return meter>=max_meter
+
 func set_meter(val):
 	if meter_disabled:
 		return

@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_m7f54"]
 [ext_resource type="Script" uid="uid://bd5lvuyrttebu" path="res://Balls/Fighters/Jane/jane_script.gd" id="2_5c7iw"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_bpdr3"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_fl1jp"]
 [ext_resource type="Texture2D" uid="uid://l2t6mwmcq51" path="res://Balls/Fighters/Jane/JaneBallMain.png" id="6_2rswg"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="6_y62hd"]
 [ext_resource type="Texture2D" uid="uid://bd3hvnli1dci4" path="res://Balls/Fighters/Jane/JaneBallHurt.png" id="7_5c7iw"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="7_w4mf4"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="10_cpyx8"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_5rliu"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_w4mf4"]
@@ -17,10 +16,8 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="16_6arsi"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_md3bx"]
 [ext_resource type="PackedScene" uid="uid://cmfamt1jjd60b" path="res://Balls/Moods/mood_sneaky.tscn" id="17_w4mf4"]
-[ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Fighters/Paprika/HealthClone.gd" id="19_5c7iw"]
 [ext_resource type="AudioStream" uid="uid://bchilfee7sted" path="res://Sounds/VSNames/name_jane.wav" id="21_2rswg"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="21_sv1jp"]
-[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="21_xgm35"]
 [ext_resource type="Texture2D" uid="uid://dy4rdmnw4k6at" path="res://Balls/Fighters/Jane/JaneBallBigRender.png" id="22_5c7iw"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -56,33 +53,21 @@ script = ExtResource("2_5c7iw")
 script = ExtResource("4_fl1jp")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=135670482]
-script = ExtResource("6_y62hd")
+[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("4_bpdr3")]
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=588210368 node_paths=PackedStringArray("ball") instance=ExtResource("7_w4mf4")]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=468012471]
-scale = Vector2(0.55, 0.55)
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("6_2rswg")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=1514371331]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.55, 0.55)
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 texture = ExtResource("7_5c7iw")
 
-[node name="HealthLabel" type="Label" parent="Visuals" unique_id=1926455383 node_paths=PackedStringArray("health_component")]
-z_index = 3
-offset_left = -86.0
-offset_top = 11.0
-offset_right = 86.0
-offset_bottom = 149.0
-text = "100"
-label_settings = ExtResource("21_xgm35")
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("19_5c7iw")
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1119280641]
@@ -150,16 +135,23 @@ script = ExtResource("17_md3bx")
 
 [node name="StatsUI" type="Node" parent="." unique_id=1329293087]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=859076928 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("21_sv1jp")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=859076928 instance=ExtResource("21_sv1jp")]
 offset_left = 230.0
 offset_right = 270.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
+
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(859076928, 624450934) index="1" unique_id=1921250255]
+text = "JANE THE SPY"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(859076928, 624450934) index="3" unique_id=794553254]
+text = "Builds cloak on stab.
+When full, goes invisible and gains guarenteed crits."
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(859076928, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("6_2rswg")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(859076928, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("21_2rswg")
 name_text = "Jane"
-grid_value = Vector2(0.75, 0.9848485)
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -479.0
@@ -172,4 +164,6 @@ texture = ExtResource("22_5c7iw")
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" method="_on_body_exited"]
 
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

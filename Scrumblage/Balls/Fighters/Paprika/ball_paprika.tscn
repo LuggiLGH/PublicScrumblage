@@ -84,29 +84,29 @@ script = ExtResource("15_8c18o")
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=1675542345 instance=ExtResource("13_7lxn6")]
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1675542345, 846234039) index="2" unique_id=1728433949]
-texture = ExtResource("7_8offi")
-
-[node name="Name" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1675542345, 846234039) index="5" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="1" unique_id=1921250255]
 text = "PAPRIKA THE HIVEMIND"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="0" unique_id=794553254]
-text = "Avoid direct contact, else you add another worker to the queen's ranks."
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="3" unique_id=794553254]
+text = "Summons clones with half their health by dealing damage and bouncing."
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1675542345, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("7_8offi")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1675542345, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("15_7lxn6")
 name_text = "Paprika"
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.63604325, 0.65894353, 0.01775465, 1)
-grid_value = Vector2(-0.9318182, -0.95454544)
+modulate = Color(0.6847757, 0.7556642, 0.05619072, 1)
+grid_value = Vector2(-0.84827584, -0.8689655)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="5" unique_id=2127130666]
 offset_left = -123.0
 offset_top = -126.0
 offset_right = -83.0
 offset_bottom = -86.0
-grid_value = Vector2(-0.9318182, -0.95454544)
+grid_value = Vector2(-0.84827584, -0.8689655)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

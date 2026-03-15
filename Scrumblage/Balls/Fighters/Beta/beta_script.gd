@@ -84,5 +84,5 @@ func _physics_process(delta):
 			ability_end()
 		
 	if active==false:
-		meter_manager.gain_meter(4.5*delta)
+		meter_manager.gain_meter(4*delta)
 		update_scale()

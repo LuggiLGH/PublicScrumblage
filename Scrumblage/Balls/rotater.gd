@@ -16,7 +16,7 @@ var prefreeze_a_velocity: float
 @export var bounce_spin_boost: float = 6
 @export var flipper_min: float = 1.0
 @export var cleave: bool = false
-@export var mood_trigger: Mood
+#@export var mood_trigger: Mood
 @export var aiming: bool = false
 @export var aim_speed: float = 0.1
 
@@ -33,9 +33,9 @@ func critted(cball):
 
 func connect_signals():
 	EventManager.critted.connect(critted)
-
-	if mood_trigger:
-		mood_trigger.trigger_behaviour.connect(spin_bounce_boost)
+#
+	#if mood_trigger:
+		#mood_trigger.trigger_behaviour.connect(spin_bounce_boost)
 
 	if hitbox:
 		hitbox.hit_ball.connect(cleave_check)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_uvjfo"]
 [ext_resource type="Script" uid="uid://bl0tnlbbj1bpc" path="res://Balls/Fighters/Vee/vee_script.gd" id="2_x2qs7"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/looper.gd" id="3_idre6"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_tf6wp"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="3_y1l3w"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_y1l3w"]
@@ -28,10 +29,10 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tf6wp"]
-radius = 194.12625
+radius = 203.08865
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7bam"]
-radius = 58.0
+radius = 66.0303
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
@@ -116,9 +117,14 @@ normalizer_rate = 28.0
 [node name="VeeScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_x2qs7")
 
+[node name="CounterLooper" type="Node" parent="VeeScript" unique_id=701216414]
+script = ExtResource("3_idre6")
+delay_time = 2.0
+added_rand_time = 7.0
+
 [node name="DangerZone" type="Area2D" parent="." unique_id=7024027]
 collision_layer = 0
-collision_mask = 96
+collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1220572935]
 shape = SubResource("CircleShape2D_tf6wp")
@@ -127,10 +133,9 @@ debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_tf6wp")
 ball = NodePath("..")
-contact_damage = 2
+contact_damage = 3
 knockback = 35.0
 self_knockback = 25.0
-crit_chance = 0.065
 
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_y1l3w")
@@ -145,7 +150,6 @@ texture = ExtResource("5_j7bam")
 [node name="DottedLines" type="Sprite2D" parent="CounterArms" unique_id=248526365]
 modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
 position = Vector2(96.15385, -63.46154)
-scale = Vector2(0.9615385, 0.9615385)
 texture = ExtResource("3_y1l3w")
 
 [node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("7_n7cwa")]
@@ -200,6 +204,7 @@ ball = NodePath("../..")
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHitbox" unique_id=1280655473]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHitbox" unique_id=2142453507]
+position = Vector2(2, 0)
 rotation = 1.5707964
 shape = SubResource("CircleShape2D_j7bam")
 debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
@@ -239,6 +244,7 @@ offset_bottom = 166.0
 text = "VEE THE GRAPPLER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
+offset_bottom = 362.0
 text = "Hothead whose flame burns hotter as she loses health.
 Avoid attacking her counter at all cost."
 
@@ -257,15 +263,15 @@ offset_bottom = 967.0
 texture = ExtResource("21_idre6")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.28705335, 0.11438311, 0.68523544, 1)
-grid_value = Vector2(0.67424244, 0.68939394)
+modulate = Color(0.32743022, 0.123229295, 0.6851121, 1)
+grid_value = Vector2(0.6137931, 0.6275862)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
 offset_left = 89.0
 offset_top = 91.0
 offset_right = 129.0
 offset_bottom = 131.0
-grid_value = Vector2(0.67424244, 0.68939394)
+grid_value = Vector2(0.6137931, 0.6275862)
 
 [node name="Aggressive" parent="." unique_id=288242969 node_paths=PackedStringArray("ball") instance=ExtResource("12_uvjfo")]
 ball = NodePath("..")

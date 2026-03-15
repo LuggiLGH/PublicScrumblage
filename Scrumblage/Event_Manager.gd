@@ -30,7 +30,7 @@ func something_died():
 			teams_count[i]+=1
 		else:
 			teams_count[i]=1
-	if teams_count.keys().size()==1:
+	if teams_count.keys().size()<=1:
 		won.emit()
 		round_ongoing=false
 	

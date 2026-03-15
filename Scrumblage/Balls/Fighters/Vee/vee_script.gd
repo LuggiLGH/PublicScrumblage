@@ -21,14 +21,11 @@ func _ready():
 	health_manager.health_changed.connect(update_scale)
 	ball.bounce_wall.connect(slam_check)
 	ball.tree_exiting.connect(grab_died)
+	$CounterLooper.trigger.connect(counter)
 	
 	sc.set_base_stat("Hitbox.collision_disabled",true)
 
-var target_cooldown:float=rand_val()
 var cooldown:float=0.0
-
-func rand_val():
-	return 3.0+5.0*randf()
 
 func _physics_process(delta):
 	if ball.freezed:
@@ -52,9 +49,6 @@ func _physics_process(delta):
 		tween.finished.connect(visual.queue_free)
 		return
 		
-	cooldown+=delta
-	if cooldown>target_cooldown and countering==false:
-		counter()
 	
 	
 	
@@ -62,7 +56,7 @@ func _physics_process(delta):
 		
 	
 func counter():
-	if !Global.can_act(ball):
+	if !Global.can_act(ball) or countering:
 		return
 	
 	var dir = Global.dir_closest_ball(ball)
@@ -70,14 +64,15 @@ func counter():
 		return
 	ball.set_velocity(dir*(ball.get_velocity().length()))
 	
+	sc.add_modifier("HitProcessor.crit_immune",2,true,"VeeCounter")
 	sc.add_modifier("Ball.velocity",1,0.65,"VeeCounter")
-	meter_manager.gain_meter(25)
+	meter_manager.gain_meter(8.5)
 	countering=true
 	#sc.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
 	counter_arms.visible=true
 	counter_face.visible=true
 	sc.set_base_stat("HitProcessor.damage_scale",0.1)
-	await STimer.delay(0.7)
+	await STimer.delay(0.6)
 	uncounter()
 	
 func uncounter():
@@ -89,25 +84,29 @@ func uncounter():
 		countering=false
 		#sc.remove_modifier("VeeCountering")
 		cooldown=0.0
-		target_cooldown=rand_val()
 
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
-	if health_manager.health>0 and behaviour_active:
+	var dmg = data["DAMAGE"]
+	if health_manager.health>0:
 		if attacker==ball:
-			StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
+			StatusEffectManager.set_effect(victim,"BURNING",1)
 			#if countering and attacker.group=="Main":
 				#if danger_zone.get_overlapping_bodies().has(victim):
 					#grapple(victim)
 		
-		if victim==ball and countering:
-			if attacker is BallBodyBase:
-				for thing in danger_zone.get_overlapping_bodies():
-					if thing.team==attacker.team and !thing.is_in_group("AntiGrapple") and !thing.is_in_group("AntiInteract"):
-						grapple(thing)
-						return
+		if victim==ball:
+			
+			if countering:
+				if attacker is BallBodyBase:
+					for thing in danger_zone.get_overlapping_bodies():
+						if thing.team==attacker.team and !thing.is_in_group("AntiGrapple") and !thing.is_in_group("AntiInteract"):
+							grapple(thing)
+							return
+			meter_manager.gain_meter(int(dmg*1.0))
+		
 
 func grapple(victim):
 	if grappling!=null:
@@ -182,10 +181,11 @@ func grab_died():
 	
 func grapple_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
-	var data_dict={"DAMAGE":5+int(10*pow(meter_manager.meter/100.0,1.5)),
+	var dmg_bonus = int(10*pow(meter_manager.meter/100.0,1))
+	var data_dict={"DAMAGE":5+dmg_bonus,
 				"ATTACKER":ball,
 				"VICTIM":victim,
-				"KNOCKBACK":1000,
+				"KNOCKBACK":380,
 				"DIRECTION":dir,
 				"SELF_KNOCKBACK":ball.get_velocity().length(),
 				"CRIT_CHANCE":1.0,
@@ -194,7 +194,7 @@ func grapple_damage(victim):
 				"SFX":""}
 				
 	
-	StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
+	StatusEffectManager.set_effect(victim,"BURNING",1+max(0,(dmg_bonus/10.0*7.0)))
 	EventManager.hit.emit(data_dict)
 
 func clear_grapple():
@@ -213,7 +213,7 @@ func clear_grapple():
 
 
 func update_scale(value):
-	fb_dmg=int(1+3*health_scale())
+	fb_dmg=int(1)
 
 func health_scale():
 	return 1.0-(health_manager.health/100.0)

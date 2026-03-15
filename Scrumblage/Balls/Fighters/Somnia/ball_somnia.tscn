@@ -31,7 +31,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ak8ts"]
-size = Vector2(111, 42.5)
+size = Vector2(120, 40)
 
 [node name="SomniaBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -140,7 +140,7 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("14_wirdt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(119.5, 0.25)
+position = Vector2(115, -1)
 shape = SubResource("RectangleShape2D_ak8ts")
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
@@ -162,17 +162,17 @@ offset_top = 833.7251
 offset_right = 286.86438
 offset_bottom = 873.7251
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
-texture = ExtResource("5_wirdt")
-
-[node name="Folder" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=281327603]
+[node name="Folder" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=281327603]
 texture = ExtResource("21_gqo1w")
 
-[node name="Name" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="5" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "SOMNIA THE DREAM DEMON"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "Falling under her gaze puts you to sleep, setting you up for a critical strike from her nasty club."
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("5_wirdt")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("20_w10pd")
@@ -187,15 +187,15 @@ scale = Vector2(0.95, 0.95)
 texture = ExtResource("21_67cli")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.64290035, 0.7831806, 0.23610464, 1)
-grid_value = Vector2(-0.15151516, -0.31060606)
+modulate = Color(0.6155059, 0.75085604, 0.24225716, 1)
+grid_value = Vector2(-0.13793103, -0.28275862)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
 offset_left = -20.0
 offset_top = -41.0
 offset_right = 20.0
 offset_bottom = -1.0
-grid_value = Vector2(-0.15151516, -0.31060606)
+grid_value = Vector2(-0.13793103, -0.28275862)
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1263340200]
 z_index = 3

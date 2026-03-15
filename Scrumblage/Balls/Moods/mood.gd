@@ -3,7 +3,7 @@ class_name Mood
 @export var disabled:bool=false
 @export var ball:BallBodyBase
 @export var trigger_chance:float=0.25
-@export var effect_offset:float=80
+@export var effect_offset:float=100
 var stat_controller:StatController
 var e_time:int
 signal trigger_behaviour

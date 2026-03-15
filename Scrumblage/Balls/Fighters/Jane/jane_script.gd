@@ -22,11 +22,11 @@ func stealth_activate():
 		ball.set_collision_layer_value(6,false)
 		ball.set_collision_layer_value(7,false)
 		ball.set_modulate(Color("ffffff70"))
-		sc.set_base_stat("Ball.velocity",820)
+		sc.set_base_stat("Ball.velocity",850)
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
-		sc.set_base_stat("Mood.trigger_chance",0.35)
+		sc.set_base_stat("Mood.trigger_chance",0.3)
 		sc.set_base_stat("Rotater.rotation_rate",11)
 		
 
@@ -49,18 +49,20 @@ func stealth_end():
 	
 
 func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
 	if stealthed:
 		#stealthed_duration+=delta
 		#print(stealthed_duration)
 		#print(0.15+0.02*stealthed_duration)
-		meter_manager.lose_meter(0.4)
+		meter_manager.lose_meter(22*delta)
 	else:
-		meter_manager.gain_meter(2*delta) 
+		meter_manager.gain_meter(2.5*delta) 
 
 func stab(data):
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
-	var stab_gain=30
+	var stab_gain=20
 	if attacker!=ball:
 		return
 	

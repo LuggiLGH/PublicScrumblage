@@ -3,7 +3,7 @@ const ALT_SCALE:float=0.25
 signal s_move
 var center :Vector2
 var team_fight=false
-
+signal quake_trigger
 var team_names = {
 	["res://Balls/Fighters/Vee/ball_vee.tscn","res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn"]:"FISTERSISTERS"
 	

@@ -4,9 +4,6 @@ func _ready():
 	super()
 	EventManager._successfully_damaged_.connect(hit_increase)
 
-	
-
-
 
 func hit_increase(data):
 	var attacker=data["ATTACKER"]

@@ -3,7 +3,7 @@ var trigger_time
 func _ready():
 	trigger_behaviour.connect(behaviour)
 
-var resource = load("res://Assets/Angry.png")
+var resource = load("res://Balls/Moods/MoodAssets/Aggressive.png")
 func behaviour():
 	trigger_time=Time.get_ticks_usec()
 	var tracktime=trigger_time

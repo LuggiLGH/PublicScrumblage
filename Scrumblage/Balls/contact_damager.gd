@@ -2,8 +2,8 @@ extends Node
 @export var enabled=true
 @export var ball:BallBodyBase
 @export var contact_damage:int=1
-@export var knockback:float=0.0
-@export var self_knockback:float=0.0
+@export var knockback:float=1.0
+@export var self_knockback:float=1.0
 @export var crit_chance:float=0.0
 @export var crit_multiplier:float=2.0
 @export var hitstop_override:float=-1.0

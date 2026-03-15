@@ -27,6 +27,7 @@ func _ready():
 	
 func lock_health():
 	health_lock=true
+	stat_controller.set_base_stat("HitProcessor.immune",true)
 var health_lock=false
 
 func update_stats(stat_name,new_val):
@@ -52,7 +53,7 @@ func hit_reg(data):
 	var victim=data.get("VICTIM",null)
 	var attacker=data.get("ATTACKER",null)
 	var dir = data.get("DIRECTION",null)
-	var knockback = data.get("KNOCKBACK",null)
+	var knockback = data.get("KNOCKBACK",-1.0)
 	var self_knockback = data.get("SELF_KNOCKBACK",null)
 	var crit_chance = data.get("CRIT_CHANCE",0.0)
 	var crit_multiplier = data.get("CRIT_MULTIPLIER",null)
@@ -63,8 +64,14 @@ func hit_reg(data):
 	var id = data.get("ID","")
 	
 	if victim==ball:
-		if dir!=null and knockback!=1.0:
-			ball.set_velocity( dir* (ball.get_velocity().length()+knockback))
+		if dir!=null and knockback!=-1.0:
+			var new_knockback
+			if knockback<1.0:
+				new_knockback=ball.get_velocity().length()*knockback
+			else:
+				new_knockback=ball.get_velocity().length()+knockback
+				
+			ball.set_velocity( dir* new_knockback)
 		ball.got_hit.emit()
 		HitstopManager.set_histop(val_hitstop)
 		var critted=false
@@ -115,7 +122,7 @@ func hit_reg(data):
 		EventManager._successfully_damaged_.emit(success_data)
 		if dmg!=0.0:
 			if sfx!="" and !critted:
-				SoundQueue.play(sfx,1+0.2*(randf()-0.5),1)
+				SoundQueue.play(sfx,1+0.25*(randf()-0.5),1)
 			damaged.emit(dmg,critted)
 			
 	##If we hit someone

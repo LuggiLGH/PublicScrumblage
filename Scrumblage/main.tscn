@@ -3,10 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="2_2cqfq"]
-[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="3_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
-[ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="5_272bh"]
+[ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
+[ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://Confetti.tscn" id="5_cegan"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
 [ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="11_efxa6"]
@@ -14,8 +15,9 @@
 [ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://noiselight.gd" id="12_2cqfq"]
 [ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://flame_vs_looper.gd" id="12_dg77c"]
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
-[ext_resource type="Script" uid="uid://v87kgskvko0t" path="res://crit_graphic.gd" id="16_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://crit_effect.tscn" id="16_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
+[ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="17_yaehf"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -62,15 +64,35 @@ outline_size = 15
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_2cqfq")
-ball2_res = ExtResource("3_2cqfq")
+ball1_res = ExtResource("3_2cqfq")
+ball2_res = ExtResource("2_2cqfq")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
 z_index = -10
-offset_right = 1342.0
-offset_bottom = 1802.152
+offset_left = -129.0
+offset_top = -221.0
+offset_right = 1503.0
+offset_bottom = 1926.0
 color = Color(0.08340659, 0.15797052, 0.18096778, 1)
+
+[node name="ConfettiCannon" type="Node2D" parent="Background" unique_id=1244199286]
+position = Vector2(-49, 1003)
+script = ExtResource("4_074og")
+
+[node name="1" parent="Background/ConfettiCannon" unique_id=1065538475 instance=ExtResource("5_cegan")]
+position = Vector2(0, -168)
+
+[node name="2" parent="Background/ConfettiCannon" unique_id=534315427 instance=ExtResource("5_cegan")]
+position = Vector2(-82, 153)
+
+[node name="3" parent="Background/ConfettiCannon" unique_id=1722811756 instance=ExtResource("5_cegan")]
+position = Vector2(1381, -168)
+scale = Vector2(-1, 1)
+
+[node name="4" parent="Background/ConfettiCannon" unique_id=1648515687 instance=ExtResource("5_cegan")]
+position = Vector2(1450, 153)
+scale = Vector2(-1, 1)
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
 position = Vector2(55, 27.07637)
@@ -79,7 +101,7 @@ position = Vector2(55, 27.07637)
 light_mask = 0
 z_index = -5
 offset_left = 7.0
-offset_top = 28.92363
+offset_top = 16.92363
 offset_right = 1193.0
 offset_bottom = 838.92365
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
@@ -88,7 +110,7 @@ color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 light_mask = 32
 z_index = -5
 offset_left = 40.0
-offset_top = 117.923645
+offset_top = 109.92363
 offset_right = 1160.0
 offset_bottom = 812.92365
 texture = ExtResource("1_4c57u")
@@ -100,7 +122,7 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Cieling" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1953283369]
-position = Vector2(417, 606.25)
+position = Vector2(425, 606.25)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -130,7 +152,6 @@ position = Vector2(600, 465)
 script = ExtResource("8_5vw27")
 
 [node name="Deleter" type="Area2D" parent="Arena" unique_id=2063575567]
-visible = false
 position = Vector2(98, 1384)
 rotation = -1.5707964
 collision_layer = 0
@@ -138,30 +159,30 @@ collision_mask = 2
 script = ExtResource("1_kek77")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Deleter" unique_id=1037128193]
-position = Vector2(-165.00002, 564)
+position = Vector2(-232.92358, 564)
 shape = SubResource("RectangleShape2D_4c57u")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Arena/Deleter" unique_id=578517917]
-position = Vector2(1860, 564.00006)
+position = Vector2(1750.0764, 564)
 shape = SubResource("RectangleShape2D_4c57u")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Arena/Deleter" unique_id=142467797]
-position = Vector2(760, -528)
+position = Vector2(760, -472.99994)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Arena/Deleter" unique_id=596107679]
-position = Vector2(759.9999, 1706)
+position = Vector2(759.9999, 1508)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="Timer" type="Label" parent="." unique_id=1077334379]
 offset_left = 578.0
-offset_top = 31.07637
+offset_top = 21.07637
 offset_right = 760.0
-offset_bottom = 166.07637
+offset_bottom = 156.07637
 text = "99"
 label_settings = SubResource("LabelSettings_7mycd")
 horizontal_alignment = 1
@@ -347,7 +368,9 @@ Mandalyn
 Vee
 Hiro
 Somnia
+Jane
 Thong
+Paprika
 
 PLANNED:
 01
@@ -357,13 +380,14 @@ Paprika"
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1046662155]
 position = Vector2(912.668, 704.4554)
 
-[node name="CritGraphic" type="Sprite2D" parent="." unique_id=2066804197]
-light_mask = 0
-z_index = 9
-position = Vector2(680, 499)
-scale = Vector2(2, 2)
-texture = ExtResource("5_272bh")
-script = ExtResource("16_2cqfq")
+[node name="Logo" type="Sprite2D" parent="." unique_id=2085277226]
+modulate = Color(0.1554558, 0.29072946, 0.34404546, 1)
+z_index = -4
+position = Vector2(260, 90)
+texture = ExtResource("17_yaehf")
+
+[node name="CritEffect" parent="." unique_id=507308382 instance=ExtResource("16_2cqfq")]
+position = Vector2(508, -768)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

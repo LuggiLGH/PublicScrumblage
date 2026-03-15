@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dhxydeefipbdj"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="2_5vtv2"]
-[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="3_lrhy7"]
-[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="4_lrhy7"]
+[ext_resource type="PackedScene" uid="uid://oile2fv84yyx" path="res://Balls/Fighters/BishBosch/ball_bosch.tscn" id="2_5vtv2"]
+[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="3_lrhy7"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="5_23ga0"]
+[ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="6_ohrpx"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="6_y6bsw"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="7_0p25n"]
 [ext_resource type="Texture2D" uid="uid://ctv1h2ph2jvwf" path="res://Assets/VS.png" id="8_w8ng3"]
@@ -65,7 +65,7 @@ outline_size = 15
 script = ExtResource("1_ohrpx")
 ball1a_res = ExtResource("2_5vtv2")
 ball1b_res = ExtResource("2_5vtv2")
-ball2a_res = ExtResource("4_lrhy7")
+ball2a_res = ExtResource("2_5vtv2")
 ball2b_res = ExtResource("3_lrhy7")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
@@ -82,6 +82,12 @@ offset_left = 661.0
 offset_right = 1300.0
 offset_bottom = 1802.0
 color = Color(0.004168845, 0.15445107, 0.2517364, 1)
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1782689407]
+modulate = Color(0.1554558, 0.29072946, 0.34404546, 1)
+z_index = -4
+position = Vector2(196, 46)
+texture = ExtResource("6_ohrpx")
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
 position = Vector2(55, 27.07637)

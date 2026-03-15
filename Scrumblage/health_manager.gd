@@ -51,7 +51,7 @@ func update_stats(stat_name,new_val):
 			max_health=new_val
 		
 func hurt(dmg,critted):
-	if stat_controller.get_stat("Global.Enabled")==false:
+	if stat_controller.get_stat("Global.Enabled")==false or !EventManager.round_ongoing:
 		return
 	stat_controller.set_base_stat("HealthManager.health",max(health-dmg,0))
 	damaged.emit(dmg)

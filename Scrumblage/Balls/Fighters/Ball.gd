@@ -17,8 +17,8 @@ var prefreeze_gravity:float
 
 var team :int
 
-@export var bounce_speed_boost :float = 400.0
-@export var normalizer_rate:float = 30.0
+@export var bounce_speed_boost :float = 480.0
+@export var normalizer_rate:float = 40.0
 
 @export var auto_cleave:bool=false
 @export var bouncable:bool=true

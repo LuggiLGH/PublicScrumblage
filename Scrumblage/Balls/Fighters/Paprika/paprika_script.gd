@@ -19,7 +19,7 @@ func bounce_gain():
 	meter_manager.gain_meter(4)
 	
 func bounce_gain_mini():
-	meter_manager.gain_meter(1)
+	meter_manager.gain_meter(1.25)
 	
 func gain(data):
 	var attacker=data["ATTACKER"]

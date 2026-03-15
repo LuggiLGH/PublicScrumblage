@@ -27,12 +27,12 @@ func emote():
 	emote_tween.tween_property(emote_node, "scale", Vector2.ONE, 0.15)
 	emote_tween.parallel().tween_property(emote_node, "modulate:a", 1.0, 0.15)
 
-	emote_tween.tween_interval(0.3)
+	emote_tween.tween_interval(0.5)
 
 	emote_tween.set_trans(Tween.TRANS_QUAD)
 	emote_tween.set_ease(Tween.EASE_IN)
 	emote_tween.tween_property(emote_node, "scale", Vector2(0.4, 0.4), 0.12)
-	emote_tween.parallel().tween_property(emote_node, "modulate:a", 0.0, 0.12)
+	emote_tween.parallel().tween_property(emote_node, "modulate:a", 0.0, 0.15)
 
 	await emote_tween.finished
 	queue_free()

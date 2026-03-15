@@ -5,8 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="1_pe4xr"]
 [ext_resource type="Script" uid="uid://6rr6yeb14mw7" path="res://Balls/Fighters/Hiro/Fireball_script.gd" id="2_6em01"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_av7es"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="6_0n3pp"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_6em01"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="7_75wk7"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="7_gebf5"]
 [ext_resource type="Texture2D" uid="uid://cbncwc5qwk13j" path="res://Balls/Effects/Burning/Flame.png" id="8_x17le"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -35,14 +37,13 @@ scale_max = 0.39999998
 scale_curve = SubResource("CurveTexture_nhl54")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
-radius = 45.01111
+radius = 50.039986
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
-radius = 44.011364
+radius = 50.0
 
 [node name="Fireball" type="RigidBody2D" unique_id=1457474136]
-collision_layer = 2
-collision_mask = 0
+collision_layer = 6
 physics_material_override = SubResource("PhysicsMaterial_d2ti1")
 gravity_scale = 0.0
 can_sleep = false
@@ -53,7 +54,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_d2ti1")
 groups = Array[String](["Projectile"])
-velocity = 420.0
+velocity = 820.0
 bounce_speed_boost = 0.0
 normalizer_rate = 20.0
 
@@ -80,17 +81,22 @@ collision_mask = 64
 ball = NodePath("..")
 type = "PROJECTILE"
 
+[node name="TeamColor" type="Sprite2D" parent="FireHitbox" unique_id=1976479679 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("6_0n3pp")
+script = ExtResource("7_gebf5")
+ball = NodePath("../..")
+
 [node name="Sprite2D" type="Sprite2D" parent="FireHitbox" unique_id=1348324416]
-scale = Vector2(0.45, 0.45)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_2untn")
 
 [node name="FireballHitProjectile" type="Node" parent="FireHitbox" unique_id=1980972544 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_6em01")
 ball = NodePath("../..")
 damage = 1
-knockback = 0.0
-self_knockback = 0.0
-crit_chance = 0.0
+crit_chance = 0.1
+crit_multiplier = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FireHitbox" unique_id=188002948]
 shape = SubResource("CircleShape2D_6em01")
