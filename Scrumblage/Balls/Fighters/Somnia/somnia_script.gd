@@ -10,7 +10,7 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 var counter:float=0.0
 var slept:Array=[]
-var sleep_strength:float=0.5
+var sleep_strength:float=1.0
 
 func _ready():
 	super()
@@ -115,4 +115,4 @@ func _physics_process(delta):
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
-	vision_rotater.rotation=lerp_angle(vision_rotater.rotation,dir.angle(),0.03)
+	vision_rotater.rotation=lerp_angle(vision_rotater.rotation,dir.angle(),0.04)

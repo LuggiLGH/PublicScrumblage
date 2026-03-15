@@ -153,7 +153,7 @@ func sound_names(s1,s2):
 	audio_stream_player.stream=VERSUS
 	audio_stream_player.play()
 	
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(1).timeout
 	
 	audio_stream_player.stream=s2
 	audio_stream_player.play()

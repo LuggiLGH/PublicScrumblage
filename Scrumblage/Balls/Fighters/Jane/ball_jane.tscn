@@ -73,14 +73,13 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1119280641]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=1569215835 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
+[node name="Rotater" type="Node2D" parent="." unique_id=1569215835 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("10_cpyx8")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox/ClashBouncer")
 rotation_rate = 8.0
 bounce_spin_boost = 3.0
-mood_trigger = NodePath("../Sneaky")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=234687357 node_paths=PackedStringArray("ball")]
 position = Vector2(76.56, 0)

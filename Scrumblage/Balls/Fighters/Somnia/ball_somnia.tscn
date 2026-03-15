@@ -94,14 +94,13 @@ collision_mask = 64
 position = Vector2(16, 0)
 polygon = PackedVector2Array(123.57144, 86.66667, 123.28572, -89, -10, 0)
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("9_clyp3")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 normalizer_rate = 16.0
 bounce_spin_boost = 7.5
-mood_trigger = NodePath("../Aggressive")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -171,6 +170,10 @@ text = "SOMNIA THE DREAM DEMON"
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "Falling under her gaze puts you to sleep, setting you up for a critical strike from her nasty club."
 
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "KelvinDoesArt
+"
+
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("5_wirdt")
 
@@ -187,15 +190,15 @@ scale = Vector2(0.95, 0.95)
 texture = ExtResource("21_67cli")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.6155059, 0.75085604, 0.24225716, 1)
-grid_value = Vector2(-0.13793103, -0.28275862)
+modulate = Color(0.0672334, 0.7656744, 0.60795057, 1)
+grid_value = Vector2(-0.63448274, 0.0068965517)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = -20.0
-offset_top = -41.0
-offset_right = 20.0
-offset_bottom = -1.0
-grid_value = Vector2(-0.13793103, -0.28275862)
+offset_left = -92.0
+offset_top = 1.0
+offset_right = -52.0
+offset_bottom = 41.0
+grid_value = Vector2(-0.63448274, 0.0068965517)
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1263340200]
 z_index = 3

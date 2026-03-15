@@ -55,7 +55,7 @@ func _physics_process(delta):
 		#stealthed_duration+=delta
 		#print(stealthed_duration)
 		#print(0.15+0.02*stealthed_duration)
-		meter_manager.lose_meter(22*delta)
+		meter_manager.lose_meter(20*delta)
 	else:
 		meter_manager.gain_meter(2.5*delta) 
 

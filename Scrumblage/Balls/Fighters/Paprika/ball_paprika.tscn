@@ -42,7 +42,7 @@ script = ExtResource("2_n4in7")
 [node name="ContactDamager" type="Node" parent="." unique_id=1981688970 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_7lxn6")
 ball = NodePath("..")
-contact_damage = 3
+contact_damage = 4
 self_knockback = 50.0
 crit_chance = 0.065
 

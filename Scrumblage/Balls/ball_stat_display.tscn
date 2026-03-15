@@ -95,9 +95,9 @@ autowrap_mode = 3
 [node name="Credit" type="Label" parent="DescriptionBox/Description" unique_id=522021847]
 layout_mode = 0
 offset_left = 45.0
-offset_top = 192.0
+offset_top = 190.0
 offset_right = 613.0
-offset_bottom = 231.0
+offset_bottom = 229.0
 text = "@IDTAGPERSON"
 label_settings = SubResource("LabelSettings_hh7eg")
 horizontal_alignment = 2

@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="2_074og"]
 [ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_2cqfq"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
@@ -17,7 +17,6 @@
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://crit_effect.tscn" id="16_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
-[ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="17_yaehf"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -65,7 +64,7 @@ outline_size = 15
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
 ball1_res = ExtResource("3_2cqfq")
-ball2_res = ExtResource("2_2cqfq")
+ball2_res = ExtResource("2_074og")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -371,20 +370,13 @@ Somnia
 Jane
 Thong
 Paprika
+Beta
 
 PLANNED:
-01
-Beta
-Paprika"
+01"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1046662155]
 position = Vector2(912.668, 704.4554)
-
-[node name="Logo" type="Sprite2D" parent="." unique_id=2085277226]
-modulate = Color(0.1554558, 0.29072946, 0.34404546, 1)
-z_index = -4
-position = Vector2(260, 90)
-texture = ExtResource("17_yaehf")
 
 [node name="CritEffect" parent="." unique_id=507308382 instance=ExtResource("16_2cqfq")]
 position = Vector2(508, -768)

@@ -197,7 +197,7 @@ func _physics_process(delta):
 			fist_ball.set_velocity(Vector2.from_angle(lerped_angle) * fist_ball.get_velocity().length())
 	
 	else:
-		meter_manager.gain_meter(5*delta) 
+		meter_manager.gain_meter(4*delta) 
 		fist_ball.visible=false
 		fist_ball.global_position = ball.global_position
 	

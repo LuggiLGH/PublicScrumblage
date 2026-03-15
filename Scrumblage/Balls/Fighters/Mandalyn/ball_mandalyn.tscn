@@ -150,6 +150,10 @@ crit_chance = 0.0
 script = ExtResource("16_dg16k")
 hitprocessor = NodePath("../HitProcessor")
 
+[node name="Calm" type="Node2D" parent="." unique_id=1072487154 node_paths=PackedStringArray("ball")]
+script = ExtResource("22_ylutg")
+ball = NodePath("..")
+
 [node name="MeterManager" type="Node" parent="." unique_id=1821800362]
 script = ExtResource("17_vyu38")
 
@@ -266,10 +270,6 @@ ignore_clash = true
 script = ExtResource("4_ylutg")
 immune = true
 crit_immune = true
-ball = NodePath("..")
-
-[node name="Calm" type="Node2D" parent="." unique_id=1072487154 node_paths=PackedStringArray("ball")]
-script = ExtResource("22_ylutg")
 ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

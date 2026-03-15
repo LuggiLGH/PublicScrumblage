@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_u2d12"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_sswt3"]
 [ext_resource type="Texture2D" uid="uid://bb67pb0qep02p" path="res://Balls/Fighters/Beta/VSARTBeta.png" id="23_5a0qs"]
+[ext_resource type="AudioStream" uid="uid://ccksgdcbf25bo" path="res://Sounds/VSNames/name_beta.wav" id="23_fww6g"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -151,6 +152,7 @@ shape = SubResource("CapsuleShape2D_s2kti")
 script = ExtResource("13_wy745")
 ball = NodePath("../../../../..")
 damage = 4
+crit_chance = 0.0
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=641149660 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_ftm18")
@@ -175,22 +177,26 @@ offset_top = -1.0
 offset_right = 290.0
 offset_bottom = 39.0
 
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("7_q1d0l")
+
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("23_fww6g")
 name_text = "Beta"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 texture = ExtResource("23_5a0qs")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.26017034, 0.16725934, 0.8132247, 1)
-grid_value = Vector2(0.2, 0.57931036)
+modulate = Color(0.15534204, 0.41016096, 0.78353316, 1)
+grid_value = Vector2(-0.31724137, 0.35172415)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]
-offset_left = 29.0
-offset_top = 84.0
-offset_right = 69.0
-offset_bottom = 124.0
-grid_value = Vector2(0.2, 0.57931036)
+offset_left = -46.0
+offset_top = 51.0
+offset_right = -6.0
+offset_bottom = 91.0
+grid_value = Vector2(-0.31724137, 0.35172415)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]

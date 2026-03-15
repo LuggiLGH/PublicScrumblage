@@ -5,7 +5,7 @@ extends Sprite2D
 func _ready():
 	ball.team_setted.connect(set_team)
 	if !Global.team_fight:
-		visible=false or true
+		visible=false
 	
 func set_team(t_id:int):
 	match t_id:
