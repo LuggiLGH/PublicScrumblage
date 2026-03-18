@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dip0ywa657yky"
-path="res://.godot/imported/VSThong.png-7b858d7b754547f1d8235260f806e61f.ctex"
+uid="uid://bc0ibwh6wmfjq"
+path="res://.godot/imported/katieweapon.png-5b7b44916f401fb37849e87be02d4c7c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Thong/VSThong.png"
-dest_files=["res://.godot/imported/VSThong.png-7b858d7b754547f1d8235260f806e61f.ctex"]
+source_file="res://Balls/Fighters/Katie/katieweapon.png"
+dest_files=["res://.godot/imported/katieweapon.png-5b7b44916f401fb37849e87be02d4c7c.ctex"]
 
 [params]
 

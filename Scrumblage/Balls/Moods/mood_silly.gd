@@ -2,7 +2,7 @@ extends Mood
 
 var trigger_time
 
-@onready var resource = load("res://Assets/image (1).png")
+@onready var resource = load("res://Balls/Moods/MoodAssets/Silly.png")
 
 func _ready():
 	trigger_behaviour.connect(behaviour)
@@ -16,7 +16,7 @@ func behaviour():
 		return
 	if tracktime!=trigger_time:
 		return
-	
+	ball.bounce.emit()
 	var rand_behaviour = randf()
 	PopUpManager.emote_effect(ball,resource,effect_offset)
 	

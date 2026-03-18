@@ -11,14 +11,14 @@
 [node name="Visuals" type="Node2D" unique_id=487229136]
 script = ExtResource("1_y7y56")
 
-[node name="TeamColor" type="Sprite2D" parent="." unique_id=1460291321 node_paths=PackedStringArray("ball")]
+[node name="TeamColor" type="Sprite2D" parent="." unique_id=1460291321 node_paths=PackedStringArray("visuals")]
 scale = Vector2(0.62, 0.62)
 texture = ExtResource("2_iedn4")
 script = ExtResource("3_kck4t")
-ball = NodePath("")
+visuals = NodePath("..")
 
-[node name="AnimationPlayer" parent="." unique_id=984181658 node_paths=PackedStringArray("ball") instance=ExtResource("4_5268p")]
-ball = NodePath("")
+[node name="AnimationPlayer" parent="." unique_id=984181658 node_paths=PackedStringArray("visuals") instance=ExtResource("4_5268p")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="." unique_id=550018196]
 scale = Vector2(0.55, 0.55)
@@ -30,10 +30,9 @@ position = Vector2(1.2154696, 0.9999999)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("6_8vmbv")
 
-[node name="HealthLabel" parent="." unique_id=1931190732 node_paths=PackedStringArray("health_component") instance=ExtResource("7_l4iio")]
+[node name="HealthLabel" parent="." unique_id=1931190732 instance=ExtResource("7_l4iio")]
 offset_left = -43.0
 offset_top = 43.0
 offset_right = 43.0
 offset_bottom = 112.0
-health_component = NodePath("")
 metadata/_edit_use_anchors_ = true

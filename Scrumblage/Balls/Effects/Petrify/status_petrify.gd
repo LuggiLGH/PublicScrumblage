@@ -3,6 +3,14 @@ var delay=1.0
 var baller:BallBodyBase=null
 const PETRIFY = preload("uid://c87dv3ms3rggr")
 
+func check_apply(ball)->bool:
+	
+	if !super(ball):
+		return false
+	if ball.is_in_group("AntiPetrify"):
+		return false
+	return true
+	
 func damage_check(data:Dictionary):
 	var victim=data["VICTIM"]
 	var dmg=data["DAMAGE"]

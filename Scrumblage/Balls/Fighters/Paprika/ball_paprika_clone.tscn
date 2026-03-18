@@ -31,6 +31,8 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_8ig4o")
 groups = Array[String](["Minion"])
+velocity = 720.0
+bounce_speed_boost = 520.0
 
 [node name="ContactDamager" type="Node" parent="." unique_id=325447552 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_2rq7d")

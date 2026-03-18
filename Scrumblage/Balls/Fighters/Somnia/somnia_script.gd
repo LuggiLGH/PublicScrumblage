@@ -51,7 +51,7 @@ func flash():
 	point_light_2d.energy=1.0
 	var tween = create_tween()
 	tween.tween_property(point_light_2d,"energy",0.2,0.5)
-	flashing=0.28
+	flashing=0.3
 	sleep_strength=sleep_val()
 	sleep_text()
 	
@@ -115,4 +115,4 @@ func _physics_process(delta):
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
-	vision_rotater.rotation=lerp_angle(vision_rotater.rotation,dir.angle(),0.04)
+	vision_rotater.rotation=lerp_angle(vision_rotater.rotation,dir.angle(),0.05)

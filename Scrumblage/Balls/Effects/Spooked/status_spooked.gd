@@ -20,6 +20,15 @@ func set_target(ball,value):
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"SPOOKED")
 	
 	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,0.01,"SPOOKED")
+
+
+func check_apply(ball)->bool:
+	
+	if !super(ball):
+		return false
+	if ball.is_in_group("AntiSpooked"):
+		return false
+	return true
 	
 func wakeup():
 	var done=true

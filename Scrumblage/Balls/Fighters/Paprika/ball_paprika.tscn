@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bcpt2dagutkhm" path="res://Balls/Fighters/Paprika/PaprikaMain.png" id="7_8offi"]
 [ext_resource type="Texture2D" uid="uid://dk7gq57t50l71" path="res://Balls/Fighters/Paprika/Paprikaow.png" id="8_7lxn6"]
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="11_8offi"]
+[ext_resource type="Texture2D" uid="uid://platcldn43lh" path="res://Balls/Fighters/Paprika/Busting_my_balls.png" id="13_6k15c"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7lxn6"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="14_uh680"]
 [ext_resource type="AudioStream" uid="uid://dfx5smx6uc2g5" path="res://Sounds/VSNames/name_paprika.wav" id="15_7lxn6"]
@@ -33,8 +34,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_3yvrn")
-velocity = 520.0
-bounce_speed_boost = 350.0
+velocity = 580.0
+bounce_speed_boost = 400.0
 
 [node name="PaprikaScript" type="Node" parent="." unique_id=2124890197]
 script = ExtResource("2_n4in7")
@@ -42,7 +43,7 @@ script = ExtResource("2_n4in7")
 [node name="ContactDamager" type="Node" parent="." unique_id=1981688970 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_7lxn6")
 ball = NodePath("..")
-contact_damage = 4
+contact_damage = 3
 self_knockback = 50.0
 crit_chance = 0.065
 
@@ -88,7 +89,11 @@ script = ExtResource("15_8c18o")
 text = "PAPRIKA THE HIVEMIND"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="3" unique_id=794553254]
-text = "Summons clones with half their health by dealing damage and bouncing."
+text = "Gains meter by dealing damage and bouncing around.
+On full meter they summon a clone with half their health."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "VivaLaPK"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1675542345, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_8offi")
@@ -97,16 +102,21 @@ texture = ExtResource("7_8offi")
 name_sound = ExtResource("15_7lxn6")
 name_text = "Paprika"
 
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -471.0
+offset_right = 529.0
+texture = ExtResource("13_6k15c")
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.6847757, 0.7556642, 0.05619072, 1)
-grid_value = Vector2(-0.84827584, -0.8689655)
+modulate = Color(0.5906546, 0.5906546, 0, 1)
+grid_value = Vector2(-0.99310344, -1)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="5" unique_id=2127130666]
-offset_left = -123.0
-offset_top = -126.0
-offset_right = -83.0
-offset_bottom = -86.0
-grid_value = Vector2(-0.84827584, -0.8689655)
+offset_left = -144.0
+offset_top = -145.0
+offset_right = -104.0
+offset_bottom = -105.0
+grid_value = Vector2(-0.99310344, -1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

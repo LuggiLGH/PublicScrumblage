@@ -119,8 +119,8 @@ script = ExtResource("2_x2qs7")
 
 [node name="CounterLooper" type="Node" parent="VeeScript" unique_id=701216414]
 script = ExtResource("3_idre6")
-delay_time = 2.0
-added_rand_time = 7.0
+delay_time = 3.0
+added_rand_time = 6.0
 
 [node name="DangerZone" type="Area2D" parent="." unique_id=7024027]
 collision_layer = 0
@@ -153,12 +153,6 @@ position = Vector2(96.15385, -63.46154)
 texture = ExtResource("3_y1l3w")
 
 [node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("7_n7cwa")]
-
-[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
-ball = NodePath("../..")
-
-[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
-ball = NodePath("../..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("6_uvjfo")
@@ -245,8 +239,11 @@ text = "VEE THE GRAPPLER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
 offset_bottom = 362.0
-text = "Hothead whose flame burns hotter as she loses health.
-Avoid attacking her counter at all cost."
+text = "Counter-grapples enemies with her flame-arm.
+Taking damage makes her next grapple stronger."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Ari"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_uvjfo")
@@ -263,15 +260,15 @@ offset_bottom = 967.0
 texture = ExtResource("21_idre6")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.32743022, 0.123229295, 0.6851121, 1)
-grid_value = Vector2(0.6137931, 0.6275862)
+modulate = Color(0.34185833, 0.15919624, 0.7288423, 1)
+grid_value = Vector2(0.3448276, 0.51724136)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
-offset_left = 89.0
-offset_top = 91.0
-offset_right = 129.0
-offset_bottom = 131.0
-grid_value = Vector2(0.6137931, 0.6275862)
+offset_left = 50.0
+offset_top = 75.0
+offset_right = 90.0
+offset_bottom = 115.0
+grid_value = Vector2(0.3448276, 0.51724136)
 
 [node name="Aggressive" parent="." unique_id=288242969 node_paths=PackedStringArray("ball") instance=ExtResource("12_uvjfo")]
 ball = NodePath("..")

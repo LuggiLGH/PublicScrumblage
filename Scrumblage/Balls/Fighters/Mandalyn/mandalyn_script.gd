@@ -59,14 +59,14 @@ func increase_stack(val):
 	stacks+=val
 	update_scale()
 	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(int(stacks))
-	$"../FistBall/FistBall/Visuals/Default/Count".text=str(int(stacks))
+	$"../FistBall/FistBall/Visuals/Count".text=str(int(stacks))
 	
 func decrease_stack():
 	return
 	stacks=int(max(0,ceil(stacks-1)))
 	update_scale()
 	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(int(stacks))
-	$"../FistBall/FistBall/Visuals/Default/Count".text=str(stacks)
+	$"../FistBall/FistBall/Visuals/Count".text=str(stacks)
 	
 	
 func fist():

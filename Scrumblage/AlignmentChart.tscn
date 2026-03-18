@@ -22,7 +22,7 @@ script = ExtResource("1_ncb5h")
 star_point = NodePath("StarPoint")
 
 [node name="Chart" type="TextureRect" parent="." unique_id=858608945 node_paths=PackedStringArray("star_point")]
-modulate = Color(0.28368872, 0.2604354, 0.2958522, 1)
+modulate = Color(0.38716736, 0.2342396, 0.33314323, 1)
 z_index = 1
 layout_mode = 0
 offset_left = -145.0
@@ -34,7 +34,7 @@ texture = ExtResource("1_1234a")
 expand_mode = 1
 script = ExtResource("3_w73hh")
 star_point = NodePath("../StarPoint")
-grid_value = Vector2(0.015151516, 0.022727273)
+grid_value = Vector2(0.11034483, 0.06896552)
 
 [node name="Octogon" type="TextureRect" parent="Chart" unique_id=1976510263]
 self_modulate = Color(0.15, 0.15, 0.15, 0.7254902)
@@ -101,12 +101,12 @@ horizontal_alignment = 1
 [node name="StarPoint" type="Control" parent="." unique_id=2127130666]
 z_index = 1
 anchors_preset = 0
-offset_left = 2.0
-offset_top = 3.0
-offset_right = 42.0
-offset_bottom = 43.0
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 56.0
+offset_bottom = 50.0
 script = ExtResource("3_385y6")
-grid_value = Vector2(0.015151516, 0.022727273)
+grid_value = Vector2(0.11034483, 0.06896552)
 disable_rand_move = false
 
 [node name="TextureRect2" type="TextureRect" parent="StarPoint" unique_id=749406079]

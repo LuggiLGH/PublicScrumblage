@@ -8,8 +8,11 @@ func update(value)->StatusEffect:
 	
 
 func check_apply(ball)->bool:
+	if ball.is_in_group("AntiStatus"):
+		return false
 	return true
-
+	
+	
 func set_target(ball,value):
 	ball.tree_exiting.connect(queue_free)
 

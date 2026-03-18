@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://cmbq253h65yke"]
+[gd_scene format=3 uid="uid://cmbq253h65yke"]
 
 [ext_resource type="Script" uid="uid://sylkfhiskpvv" path="res://Balls/Fighters/Katie/electricwall.gd" id="1_7mp1u"]
 
@@ -8,21 +8,21 @@
 _data = [Vector2(0, 0.8262806), 0.0, 0.0, 0, 0, Vector2(0.099150136, 0.5729399), 0.0, 0.0, 0, 0, Vector2(0.19263455, 0.9493318), 0.0, 0.0, 0, 0, Vector2(0.34560907, 0.48608023), 0.0, 0.0, 0, 0, Vector2(0.5042493, 1), 0.0, 0.0, 0, 0, Vector2(0.63172805, 0.52227175), 0.0, 0.0, 0, 0, Vector2(0.79036826, 0.9348552), 0.0, 0.0, 0, 0, Vector2(0.9121813, 0.5439867), 0.0, 0.0, 0, 0, Vector2(1, 0.7466593), 0.0, 0.0, 0, 0]
 point_count = 9
 
-[node name="Area2D" type="Area2D" node_paths=PackedStringArray("collision", "line_2d")]
+[node name="Area2D" type="Area2D" unique_id=1115394104 node_paths=PackedStringArray("collision", "line_2d")]
 collision_layer = 0
 collision_mask = 32
 script = ExtResource("1_7mp1u")
 collision = NodePath("CollisionShape2D")
 line_2d = NodePath("Line2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669635460]
 shape = SubResource("SegmentShape2D_7mp1u")
 debug_color = Color(0.44313726, 0.18431373, 0.8352941, 0.6784314)
 
-[node name="Line2D" type="Line2D" parent="."]
+[node name="Line2D" type="Line2D" parent="." unique_id=1982247541]
 z_index = -1
 width = 15.0
 width_curve = SubResource("Curve_7mp1u")
-default_color = Color(2.695322e-06, 0.82910365, 0.69103336, 1)
+default_color = Color(0.057652377, 0.8347579, 0.6087566, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

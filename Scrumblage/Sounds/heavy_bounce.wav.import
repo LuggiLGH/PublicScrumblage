@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://3vt221ryhyi1"
-path="res://.godot/imported/punchy-long-cinematic-impact.wav-f35fff2a8d2643caefd9e3ddde6f26ff.sample"
+path="res://.godot/imported/heavy_bounce.wav-fec9ed233ee075e2f9b89762ef06510e.sample"
 
 [deps]
 
-source_file="res://Sounds/punchy-long-cinematic-impact.wav"
-dest_files=["res://.godot/imported/punchy-long-cinematic-impact.wav-f35fff2a8d2643caefd9e3ddde6f26ff.sample"]
+source_file="res://Sounds/heavy_bounce.wav"
+dest_files=["res://.godot/imported/heavy_bounce.wav-fec9ed233ee075e2f9b89762ef06510e.sample"]
 
 [params]
 

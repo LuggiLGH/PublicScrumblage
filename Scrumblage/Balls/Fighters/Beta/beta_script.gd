@@ -10,7 +10,13 @@ func _ready():
 	EventManager._successfully_damaged_.connect(meter_gain)
 
 	meter_manager.meter_full.connect(ability)
-
+	ball.bounce.connect(shake)
+	
+func shake():
+	if active==false:
+		return
+	Global.quake_trigger.emit(0.25)
+	
 func meter_gain(data):
 	
 	var attacker=data["ATTACKER"]
@@ -24,17 +30,17 @@ func meter_gain(data):
 		
 func update_scale():
 	var scl=0.4
-	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+0.3*scaler()))
+	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+scl*scaler()))
 	sc.set_base_stat("Visuals.scale",Vector2(1,1)*(1+scl*scaler()))
 	aggressive.effect_offset=80*(1+scl*scaler())
 	sc.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
-	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.5*scaler())
+	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.65*scaler())
 
 	if active:
-		sc.set_base_stat("HitboxDamager.damage",8)
+		sc.set_base_stat("HitboxDamager.damage",5)
 	else:
 		
-		sc.set_base_stat("HitboxDamager.damage",4)
+		sc.set_base_stat("HitboxDamager.damage",3)
 		
 
 func scaler():
@@ -42,6 +48,7 @@ func scaler():
 
 func ability():
 	if active==false:
+		ball.bounce_sfx = "res://Sounds/heavy_bounce.wav"
 		active=true
 		sc.set_base_stat("ContactDamage.enabled",true)
 		
@@ -49,7 +56,7 @@ func ability():
 		sc.set_base_stat("Rotater.rotation_rate",10)
 		sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 		sc.set_base_stat("Ball.velocity",750)
-		sc.set_base_stat("HitboxDamager.crit_chance",0.2)
+		sc.set_base_stat("HitboxDamager.crit_chance",0.3)
 		sc.set_base_stat("Ball.self_knockback",0.0)
 		sc.set_base_stat("HitboxDamager.knockback",10.0)
 		sc.set_base_stat("HitboxDamager.self_knockback",0.0)
@@ -59,11 +66,12 @@ func ability():
 		
 		
 func ability_end():
+	ball.bounce_sfx="res://Sounds/chopwoodz-bounce.wav"
 	sc.set_base_stat("ContactDamage.enabled",false)
-	sc.set_base_stat("Rotater.cleave",true)
+	sc.set_base_stat("Rotater.cleave",false)
 	sc.set_base_stat("Rotater.rotation_rate",0.8)
 	sc.set_base_stat("Rotater.bounce_spin_boost",6.0)
-	sc.set_base_stat("HitboxDamager.crit_chance",0.00)
+	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
 	sc.set_base_stat("Ball.velocity",360)
 	sc.set_base_stat("Ball.self_knockback",35.0)
 	sc.set_base_stat("HitboxDamager.knockback",70.0)
@@ -78,7 +86,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	if active and !ball.freezed:
-		meter_manager.lose_meter(15*delta)
+		meter_manager.lose_meter(12.5*delta)
 		update_scale()
 		if meter_manager.meter==0.0:
 			ability_end()

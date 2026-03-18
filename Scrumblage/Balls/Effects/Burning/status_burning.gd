@@ -16,6 +16,14 @@ func update(value):
 	return self
 	
 
+func check_apply(ball)->bool:
+	
+	if !super(ball):
+		return false
+	if ball.is_in_group("AntiBurn"):
+		return false
+	return true
+	
 func burn(ball):
 	baller=ball
 	if counter<=0:

@@ -3,12 +3,10 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_61b6k"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_1efcj"]
 [ext_resource type="Script" uid="uid://ct54qjce6n45q" path="res://Balls/Fighters/Katie/turret_script.gd" id="2_yuftw"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="3_3en03"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="4_4chd0"]
-[ext_resource type="Texture2D" uid="uid://tyhxcrf7pkpa" path="res://Balls/Fighters/Katie/Katie.png" id="5_xldik"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="6_h6hc1"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_407as"]
+[ext_resource type="Texture2D" uid="uid://duswltiwx6nrr" path="res://Balls/Fighters/Katie/turret2.png" id="5_kbvqn"]
+[ext_resource type="Texture2D" uid="uid://c7431s7th0av1" path="res://Balls/Fighters/Katie/turretweapon2.png" id="7_j2hm2"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="7_xb6xl"]
-[ext_resource type="Texture2D" uid="uid://caxowqqrmvfw6" path="res://Balls/Fighters/Katie/Wrench.png" id="13_y0bex"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="14_g8lmv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]
@@ -41,31 +39,26 @@ script = ExtResource("2_yuftw")
 [node name="HitProcessor" type="Node" parent="." unique_id=984206705 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_1efcj")
 ball = NodePath("..")
+knockback_scale = 0.0
 
-[node name="Visuals" type="Node2D" parent="." unique_id=535327745]
-script = ExtResource("3_3en03")
+[node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_407as")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1942830446 node_paths=PackedStringArray("ball") instance=ExtResource("4_4chd0")]
-ball = NodePath("../..")
+[node name="TeamColor" parent="Visuals2" index="0" unique_id=1460291321]
+scale = Vector2(0.475, 0.475)
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=413607620]
-rotation = 3.0799298
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("5_xldik")
+[node name="Default" parent="Visuals2" index="2" unique_id=550018196]
+scale = Vector2(0.425, 0.425)
+texture = ExtResource("5_kbvqn")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=203109992]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("5_xldik")
+[node name="Hurt" parent="Visuals2" index="3" unique_id=1323781346]
+scale = Vector2(0.425, 0.425)
+texture = ExtResource("5_kbvqn")
 
-[node name="HealthLabel" parent="Visuals" unique_id=868745682 node_paths=PackedStringArray("health_component") instance=ExtResource("6_h6hc1")]
-offset_left = -43.0
-offset_top = -31.0
-offset_right = 43.0
-offset_bottom = 38.0
+[node name="HealthLabel" parent="Visuals2" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+offset_top = -34.0
+offset_bottom = 35.0
 health_component = NodePath("../../HealthManager")
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32999246]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -82,9 +75,10 @@ aim_speed = 0.017
 position = Vector2(126.04, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponVisual" unique_id=1779449690]
-position = Vector2(-1.5258789e-05, 0)
+position = Vector2(-1.5258789e-05, 15)
+rotation = 0.036546156
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("13_y0bex")
+texture = ExtResource("7_j2hm2")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=612188754 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("14_g8lmv")
@@ -92,3 +86,5 @@ hitprocessor = NodePath("../HitProcessor")
 max_health = 20
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals2"]

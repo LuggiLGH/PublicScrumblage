@@ -69,13 +69,13 @@ func ability():
 		electricity_wall(clone,i)
 		
 	my_turrets.append(clone)
-	clone.set_team(ball.team)
 	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_turret.bind(clone))
 	clone.hitstop_effect(ball.freezed)
 	ball.get_parent().call_deferred("add_child",clone)
 	#ball.get_parent().add_child(clone)
 	await clone.ready
+	clone.set_team(ball.team)
 	clone.get_node("TurretScript").katie=ball
 
 func scrap_meter():

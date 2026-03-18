@@ -18,6 +18,7 @@ func hit_check(data):
 	var victim = data["VICTIM"]
 	if attacker==ball:
 		connected.emit()
+		delete()
 		
 
 func delete():

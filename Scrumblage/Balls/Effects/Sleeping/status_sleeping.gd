@@ -14,6 +14,9 @@ func damage_check(data:Dictionary):
 	return
 
 func check_apply(ball)->bool:
+	
+	if !super(ball):
+		return false
 	if ball.is_in_group("AntiSleep"):
 		return false
 	return true

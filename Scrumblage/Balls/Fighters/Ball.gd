@@ -56,14 +56,18 @@ func _enter_tree():
 	
 	HitstopManager.set_stop.connect(hitstop_effect)
 	bounce.connect(speed_bounce_boost)
-	defeated.connect(queue_free)
+	defeated.connect(destruction)
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat("Ball.velocity",velocity)
 	stat_controller.set_base_stat("Ball.bounce_speed_boost",bounce_speed_boost)
 	stat_controller.set_base_stat("Ball.normalizer_rate",normalizer_rate)
 	stat_controller.set_base_stat("Ball.gravity_scale",gravity_scale)
 	stat_controller.set_base_stat("Global.Enabled",enabled)
-	
+
+func destruction():
+	await get_tree()
+	queue_free()
+
 func _ready():
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)
 	stat_controller.set_base_stat("Ball.collision_scale",collision.scale)

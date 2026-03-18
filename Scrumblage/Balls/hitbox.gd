@@ -11,8 +11,8 @@ var ignore_tick={}
 @export var ball:BallBodyBase
 var stat_controller:StatController
 
-##Use to prevent multihit grazing
-@export var tick_wait:int=6
+##Ticks to wait after hitting something for re-detection
+@export var tick_wait:int=20
 @export var type:String = "WEAPON"
 @export var id:String = ""
 
@@ -47,14 +47,27 @@ func update_stats(stat_id,new_val):
 			collision.set_deferred("scale",new_val)
 			
 func _physics_process(delta):
-	if ball.freezed:
+	if HitstopManager.hitstopped:
 		return
+	
+	var stuff = []
+	
+	for i in get_overlapping_areas():
+		stuff.append(i)
+		area_check(i)
+	for i in get_overlapping_bodies():
+		body_check(i)
+		stuff.append(i)
+	
+	
 	for i in ignore_tick.keys():
+		#if stuff.has(i):
+			#continue
 		ignore_tick[i]=ignore_tick[i]-1
 		if ignore_tick[i]<=0:
 			ignore_tick.erase(i)
 
-func _on_area_entered(area):
+func area_check(area):
 	if area is Hitbox and !ignore_tick.keys().has(area) and !ignore_list.has(area):
 		#if area.type=="WEAPON":
 		ignore_tick[area]=tick_wait
@@ -66,12 +79,13 @@ func _on_area_entered(area):
 			#hit_projectile.emit(area)
 			#hit_hitbox_emit.emit(area)
 
-func _on_body_entered(body):
+func body_check(body):
 	if body is BallBodyBase and body!=ball and !ignore_tick.keys().has(body)and !ignore_list.has(body):
 		ignore_tick[body]=tick_wait
 		hit_ball.emit(body)
 		hit_ball_emit.emit()
 
 func _on_body_exited(body):
+	return
 	ignore_tick[body]=tick_wait
 	

@@ -75,7 +75,7 @@ func direct_hit(body:BallBodyBase):
 	
 
 func _physics_process(delta):
-	if ball.freezed:
+	if HitstopManager.hitstopped:
 		return
 	for i in ignore_tick.keys():
 		ignore_tick[i]=ignore_tick[i]-1

@@ -84,7 +84,7 @@ func level_up():
 			meter_manager.clear_meter()
 			sc.set_base_stat("WeaponHolder.scale",Vector2(1.35,1.35))
 			sc.set_base_stat("HitboxDamager.damage",7)
-			sc.set_base_stat("HitboxDamager.crit_chance",0.075)
+			sc.set_base_stat("HitboxDamager.crit_chance",0.065)
 		
 			sc.set_base_stat("Ball.bounce_speed_boost",380)
 			sc.set_base_stat("Rotater.bounce_spin_boost",6)
@@ -94,9 +94,8 @@ func level_up():
 		if level==3:
 			sc.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
 			sc.set_base_stat("HitboxDamager.damage",10)
-			sc.set_base_stat("HitboxDamager.crit_chance",0.075)
+			sc.set_base_stat("HitboxDamager.crit_chance",0.1)
 			sc.set_base_stat("HitboxDamager.self_knockback",0.0)
-			sc.set_base_stat("HitboxDamager.crit_chance",0.12)
 		
 			sc.set_base_stat("Ball.bounce_speed_boost",420)
 			sc.set_base_stat("Rotater.bounce_spin_boost",8)

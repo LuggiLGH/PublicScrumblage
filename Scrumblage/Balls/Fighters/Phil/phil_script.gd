@@ -51,13 +51,15 @@ func mirror_move():
 	var rand_dir=Global.get_random_direction()
 	clone.global_position+=rand_dir*35
 	mirror_list.append(clone)
-	clone.set_team(ball.team)
 	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_mirror.bind(clone))
 	clone.hitstop_effect(ball.freezed)
 	ball.get_parent().call_deferred("add_child",clone)
 	#ball.get_parent().add_child(clone)
-	await get_tree().physics_frame
+	clone.set_team(ball.team)
+	
+	await clone.ready
+	clone.set_team(ball.team)
 	clone.set_velocity(rand_dir*300)
 
 func remove_mirror(mirr):
@@ -79,11 +81,13 @@ func hit_success(data):
 func add_shield():
 	item_pool[pool_position]["STR"]+=1
 	var newshield= load("res://Balls/Fighters/Phil/shield_orbiter.tscn").instantiate()
-	newshield.set_team(ball.team)
+	
 	newshield.get_node("WeaponHitbox").get_node("HitboxDamager").damage=item_pool[pool_position]["STR"]
 	newshield.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 	update_numbers()
 	shield_orbiter.add_orbit_thing(newshield)
+	await newshield.ready
+	newshield.set_team(ball.team)
 	
 func mirror_shield():
 	for i in mirror_list:
@@ -100,12 +104,14 @@ var ponder_counter=0.0
 var pondering = false
 
 func think():
+	sc.set_base_stat("Mood.disabled",true)
 	think_sprite.visible=true
 	thinking.visible=true
 	think_icon.texture=item_pool[pool_position]["ICON"]
 @onready var think_sprite = $"../Visuals/Pondering"
 
 func done_think():
+	sc.set_base_stat("Mood.disabled",false)
 	pondering=false
 	think_sprite.visible=false
 	
@@ -168,7 +174,6 @@ func spawn_thing(spawner):
 
 	clone.global_position+=rand_dir*35
 	spawned_stuff.append(clone)
-	clone.set_team(ball.team)
 	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_stuff.bind(clone))
 	clone.hitstop_effect(ball.freezed)
@@ -186,7 +191,11 @@ func spawn_thing(spawner):
 		"BOWLING":
 			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
 	update_numbers()
+	
+	clone.set_team(ball.team)
 	await get_tree().physics_frame
+	
+	clone.set_team(ball.team)
 	clone.set_velocity(rand_dir*650)
 	
 	

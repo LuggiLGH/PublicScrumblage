@@ -1,7 +1,7 @@
 extends Node2D
 class_name VisualBody
 @export var max_offset :float= 12.0   
-@onready var ball=get_parent()
+@export var ball:BallBodyBase
 var quake := 0.0
 var original_position: Vector2
 var stat_controller:StatController

@@ -58,7 +58,7 @@ normalizer_rate = 26.5
 script = ExtResource("2_ce8ym")
 enabled = false
 ball = NodePath("..")
-contact_damage = 8
+contact_damage = 6
 
 [node name="BetaScript" type="Node" parent="." unique_id=340361340]
 script = ExtResource("2_8h1ie")
@@ -100,9 +100,10 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=5050418 node_paths=PackedStringArray("ball", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=5050418 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("11_1bxey")
 ball = NodePath("..")
+hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 0.8
 normalizer_rate = 20.0
@@ -151,7 +152,6 @@ shape = SubResource("CapsuleShape2D_s2kti")
 [node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=99515316 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_wy745")
 ball = NodePath("../../../../..")
-damage = 4
 crit_chance = 0.0
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=641149660 node_paths=PackedStringArray("ball")]
@@ -177,6 +177,16 @@ offset_top = -1.0
 offset_right = 290.0
 offset_bottom = 39.0
 
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="1" unique_id=1921250255]
+text = "BETA THE BOULDER"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="3" unique_id=794553254]
+text = "Gains size and damage reduction passively over time.
+At max size he goes into a rampage!"
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "DesireDelta"
+
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_q1d0l")
 
@@ -188,15 +198,15 @@ name_text = "Beta"
 texture = ExtResource("23_5a0qs")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.15534204, 0.41016096, 0.78353316, 1)
-grid_value = Vector2(-0.31724137, 0.35172415)
+modulate = Color(0.12676737, 0.122197315, 0.91216904, 1)
+grid_value = Vector2(0.20689656, 0.9724138)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]
-offset_left = -46.0
-offset_top = 51.0
-offset_right = -6.0
-offset_bottom = 91.0
-grid_value = Vector2(-0.31724137, 0.35172415)
+offset_left = 30.0
+offset_top = 141.0
+offset_right = 70.0
+offset_bottom = 181.0
+grid_value = Vector2(0.20689656, 0.9724138)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]

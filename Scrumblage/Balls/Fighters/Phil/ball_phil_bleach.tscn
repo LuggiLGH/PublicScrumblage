@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bsahuwlkgp4gx"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_677oa"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_4bgls"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_0bb82"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_jivgf"]
+[ext_resource type="Texture2D" uid="uid://e5wpjlt2jcjc" path="res://Balls/Fighters/Phil/bleachwhite.png" id="3_icwem"]
 [ext_resource type="Script" uid="uid://c11u2y5nynsy3" path="res://Balls/Fighters/Phil/BleachBallScript.gd" id="5_2l1uc"]
 [ext_resource type="Texture2D" uid="uid://o08t61x8je3g" path="res://Balls/Fighters/Phil/bleach.png" id="5_jivgf"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="6_jivgf"]
@@ -25,21 +25,14 @@ angular_damp_mode = 1
 script = ExtResource("1_677oa")
 groups = Array[String](["Projectile"])
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1439285025]
-script = ExtResource("4_4bgls")
+[node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_jivgf")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=159858464 node_paths=PackedStringArray("ball") instance=ExtResource("5_0bb82")]
-ball = NodePath("../..")
+[node name="TeamColor" parent="Visuals2" index="0" unique_id=1460291321]
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("3_icwem")
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=192046388]
-position = Vector2(0, -9)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("5_jivgf")
-
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=43949070]
-visible = false
-position = Vector2(0.21546973, 0)
-scale = Vector2(0.4, 0.4)
+[node name="Default" parent="Visuals2" index="2" unique_id=550018196]
 texture = ExtResource("5_jivgf")
 
 [node name="SCRIPT" type="Node" parent="." unique_id=995227804]
@@ -60,3 +53,5 @@ vertical_alignment = 1
 polygon = PackedVector2Array(-19, -57, -20, -36, -27, -28, -39, 29, -35, 37, 27, 38, 42, 12, 32, -10, 9, -27, 3, -55)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals2"]

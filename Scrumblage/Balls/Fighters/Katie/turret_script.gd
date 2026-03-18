@@ -21,13 +21,20 @@ func drop_powerup():
 	#ball.get_parent().add_child(pu)
 
 func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
 	counter+=delta
 	if counter>3.25:
-		shoot()
+		counter=0.0
+		var count=4
+		while count>0:
+			count-=1
+			shoot()
+			await STimer.delay(0.15)
+		
 
 
 func shoot():
-	counter=0.0
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
 	var newb = bullet_res.instantiate()
 	newb.hitstop_effect(ball.freezed)

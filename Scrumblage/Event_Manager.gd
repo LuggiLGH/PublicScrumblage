@@ -41,6 +41,5 @@ func _process(delta):
 	if round_time<=0.0:
 		round_time=0.0
 		round_end.emit()
-		round_ongoing=false
 		HitstopManager.set_histop(99999)
 	

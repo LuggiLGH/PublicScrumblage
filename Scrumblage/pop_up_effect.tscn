@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cuuokpqeq81wg" path="res://pop_up_effect.gd" id="1_8o1mx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jany0"]
-font_size = 44
+font_size = 50
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D" unique_id=982151814]

@@ -16,10 +16,10 @@ func _ready():
 	EventManager.critter.connect(crit_effect)
 
 func bounce_gain():
-	meter_manager.gain_meter(4)
+	meter_manager.gain_meter(5)
 	
 func bounce_gain_mini():
-	meter_manager.gain_meter(1.25)
+	meter_manager.gain_meter(1)
 	
 func gain(data):
 	var attacker=data["ATTACKER"]
@@ -29,7 +29,7 @@ func gain(data):
 		return
 	var val:int
 	if attacker==ball:
-		val=25
+		val=30
 	elif paprikalist.has(attacker):
 		val=7.5
 	if !victim.is_in_group("Main"):

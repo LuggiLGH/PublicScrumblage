@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://dyan8qtqdkxmx" path="res://Balls/Effects/Orbiter.gd" id="3_7bqp5"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="5_w5gnr"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_4hkw6"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="7_vxtdr"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="8_cxk5f"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_bevgd"]
+[ext_resource type="Texture2D" uid="uid://bocws7v4hy0xc" path="res://Balls/Fighters/Phil/whitemirror.png" id="7_y2qjc"]
 [ext_resource type="Texture2D" uid="uid://bj10woy1yqsh3" path="res://Balls/Fighters/Phil/PhilMirror.png" id="9_y2qjc"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="10_g86qi"]
 [ext_resource type="LabelSettings" uid="uid://bqldsemudjwcs" path="res://OutlineInvertFont.tres" id="10_y2qjc"]
@@ -55,24 +55,22 @@ crit_chance = 0.065
 
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_4hkw6")
+crit_immune = true
 ball = NodePath("..")
 damage_scale = 0.01
 mute_numbers = true
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1439285025]
-script = ExtResource("7_vxtdr")
+[node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_bevgd")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=159858464 node_paths=PackedStringArray("ball") instance=ExtResource("8_cxk5f")]
-ball = NodePath("../..")
+[node name="TeamColor" parent="Visuals2" index="0" unique_id=1460291321]
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("7_y2qjc")
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=192046388]
-scale = Vector2(0.6, 0.6)
+[node name="Default" parent="Visuals2" index="2" unique_id=550018196]
 texture = ExtResource("9_y2qjc")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=43949070]
-visible = false
-position = Vector2(0.21546973, 0)
-scale = Vector2(0.6, 0.6)
+[node name="Hurt" parent="Visuals2" index="3" unique_id=1323781346]
 texture = ExtResource("9_y2qjc")
 
 [node name="HealthLabel2" parent="." unique_id=1128609305 node_paths=PackedStringArray("health_component") instance=ExtResource("10_g86qi")]
@@ -106,3 +104,5 @@ expand_mode = 1
 shape = SubResource("CircleShape2D_bevgd")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals2"]

@@ -65,13 +65,32 @@ func hit_reg(data):
 	
 	if victim==ball:
 		if dir!=null and knockback!=-1.0:
-			var new_knockback
-			if knockback<1.0:
-				new_knockback=ball.get_velocity().length()*knockback
-			else:
-				new_knockback=ball.get_velocity().length()+knockback
+			
+			var velocity = ball.get_velocity()
+			var new_dir: Vector2
+
+			##If our new knockback is a value below one, then
+			##Instead of taking knockback as an additive to a set direction
+			##Lerp between 0 to 1 to determine how much influence over the ball's
+			##Direction we influence to our target direction
+			if knockback < 1.0:
+				##The direction of the ball currently
+				var current_dir = velocity.normalized()
+				var hit_dir = dir.normalized()
 				
-			ball.set_velocity( dir* new_knockback)
+				##Using our knockback value, lerp between
+				##Ball's original diretion and our target
+				new_dir = current_dir.lerp(hit_dir, knockback).normalized()
+			else:
+				new_dir = dir.normalized()
+
+			var new_knockback
+			if knockback < 1.0:
+				new_knockback = velocity.length()
+			else:
+				new_knockback = velocity.length() + knockback
+			ball.set_velocity(new_dir * new_knockback)
+			
 		ball.got_hit.emit()
 		HitstopManager.set_histop(val_hitstop)
 		var critted=false

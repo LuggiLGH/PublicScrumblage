@@ -2,8 +2,12 @@ extends AnimationPlayer
 @onready var v_bod:VisualBody=get_parent()
 
 var hurttime
-@export var ball:BallBodyBase
+var ball:BallBodyBase
+@export var visuals:Node2D
 
+func _enter_tree():
+	ball=visuals.ball
+	
 func _ready():
 	play("Default")
 	ball.got_hit.connect(hurt_visual)

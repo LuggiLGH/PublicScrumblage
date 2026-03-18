@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_4xk15"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_fluvl"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_rgeji"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_yk7v6"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_t3738"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_4xk15"]
+[ext_resource type="Texture2D" uid="uid://bqa4d3uxqimx6" path="res://Balls/Fighters/Phil/trafficwhite.png" id="5_fluvl"]
 [ext_resource type="Texture2D" uid="uid://bli6gsp38hb3o" path="res://Balls/Fighters/Phil/traffic.png" id="6_4xk15"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="7_4xk15"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="8_i8o0h"]
@@ -36,7 +36,7 @@ bounce_speed_boost = 0.0
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_fluvl")
 ball = NodePath("..")
-knockback = 35.0
+knockback = 0.5
 self_knockback = 25.0
 crit_chance = 0.001
 crit_multiplier = 999.0
@@ -46,21 +46,19 @@ script = ExtResource("3_rgeji")
 ball = NodePath("..")
 hitstop = 0.05
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1439285025]
-script = ExtResource("4_yk7v6")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_4xk15")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=159858464 node_paths=PackedStringArray("ball") instance=ExtResource("5_t3738")]
-ball = NodePath("../..")
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+position = Vector2(0, -7)
+scale = Vector2(0.6, 0.58)
+texture = ExtResource("5_fluvl")
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=192046388]
-position = Vector2(0, -3.4999962)
-scale = Vector2(0.5, 0.5)
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+position = Vector2(0, -6)
 texture = ExtResource("6_4xk15")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=43949070]
-visible = false
-position = Vector2(0.21546973, 0)
-scale = Vector2(0.5, 0.5)
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 texture = ExtResource("6_4xk15")
 
 [node name="StrLabel" type="Label" parent="." unique_id=1128609305]
@@ -83,3 +81,5 @@ hitprocessor = NodePath("../HitProcessor")
 max_health = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]

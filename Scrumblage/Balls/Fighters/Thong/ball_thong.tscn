@@ -14,9 +14,9 @@
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_u5lsm"]
 [ext_resource type="Texture2D" uid="uid://dlj6ws72us1jt" path="res://Balls/Fighters/Thong/trident.png" id="15_mc603"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_4037b"]
+[ext_resource type="Texture2D" uid="uid://derl6snxkfe50" path="res://Balls/Fighters/Thong/VSART-thong2.png" id="18_mc603"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_awm7j"]
 [ext_resource type="AudioStream" uid="uid://d13cycrfci2kj" path="res://Sounds/VSNames/name_thong.wav" id="19_awwtl"]
-[ext_resource type="Texture2D" uid="uid://dip0ywa657yky" path="res://Balls/Fighters/Thong/VSThong.png" id="19_kco4o"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="19_mc603"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_yi2te"]
 
@@ -54,13 +54,8 @@ script = ExtResource("2_84qb3")
 script = ExtResource("3_svjnw")
 ball = NodePath("..")
 
-[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("4_mc603")]
-
-[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
-ball = NodePath("../..")
-
-[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
-ball = NodePath("../..")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_mc603")]
+ball = NodePath("..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("6_kco4o")
@@ -105,6 +100,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=518562976 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_u5lsm")
 ball = NodePath("../../../../..")
+damage = 2
 knockback = 100.0
 self_knockback = 150.0
 
@@ -158,7 +154,11 @@ name_sound = ExtResource("19_awwtl")
 name_text = "Thong"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-texture = ExtResource("19_kco4o")
+offset_left = -499.0
+offset_top = -394.0
+offset_right = 501.0
+offset_bottom = 1006.0
+texture = ExtResource("18_mc603")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.14249536, 0.263982, 0.89675117, 1)

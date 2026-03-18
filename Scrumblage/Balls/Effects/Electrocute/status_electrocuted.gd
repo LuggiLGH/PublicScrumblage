@@ -9,6 +9,13 @@ var ongoing_stuns=0
 func _init():
 	EventManager._successfully_damaged_.connect(stuncheck)
 
+func check_apply(ball)->bool:
+	if !super(ball):
+		return false
+		
+	if ball.is_in_group("AntiElectrocuted"):
+		return false
+	return true
 
 func set_target(ball,value):
 	super(ball,value)

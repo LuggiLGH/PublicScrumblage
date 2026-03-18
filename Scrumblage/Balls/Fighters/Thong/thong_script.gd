@@ -25,7 +25,6 @@ func status_handle(data):
 
 		if strength != -1:
 			if type =="SLEEPING":
-				print("HIHIHIHI")
 				sc.set_base_stat("HitProcessor.immune",false)
 		else:
 			
@@ -63,11 +62,14 @@ func hit_check(data):
 		
 		if !active:
 			return
-		#elif victim.is_in_group("Main"):
+		else:
+			var mul=1.0
+			if !victim.is_in_group("Main"):
+				mul=Global.ALT_SCALE
 			#await STimer.delay(0.6)
 			#if !active or !Global.can_act(ball):
 				#return
-			#meter_manager.lose_meter(100)
+			meter_manager.lose_meter(25*mul)
 			#charge_end()
 			
 		
@@ -135,13 +137,13 @@ func _physics_process(delta):
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(30*delta)
+		meter_manager.lose_meter(35*delta)
 		if meter_manager.meter<=0:
 			charge_end()
 			
 	else:
 		
-		meter_manager.gain_meter(4*delta) 
+		meter_manager.gain_meter(7*delta) 
 
 	
 	

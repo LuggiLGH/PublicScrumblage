@@ -17,6 +17,7 @@ func behaviour():
 	if tracktime!=trigger_time:
 		return
 	
+	ball.bounce.emit()
 	var dir_to_center = ball.global_position.direction_to(Global.center)
 
 	var speed = (ball.get_velocity().length())

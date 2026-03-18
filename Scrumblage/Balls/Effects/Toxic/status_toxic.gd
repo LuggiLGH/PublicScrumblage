@@ -13,6 +13,14 @@ func set_target(ball,value):
 		gpu_particles_2d.emitting=true
 		
 
+func check_apply(ball)->bool:
+	
+	if !super(ball):
+		return false
+	if ball.is_in_group("AntiToxic"):
+		return false
+	return true
+	
 func update(value):
 	counter +=value
 	tick_delay = 1.5/float(counter)

@@ -4,6 +4,9 @@ extends Label
 var hit_processor:HitProcessor
 
 func _enter_tree():
+	if health_component==null:
+		queue_free()
+		return
 	if disable:
 		return
 	health_component.health_changed.connect(update_health)
@@ -14,6 +17,9 @@ func immune_set(truefalse):
 	visible=!truefalse
 
 func _ready():
+	
+	if health_component==null:
+		return
 	update_health(health_component.health)
 	
 func update_health(val):

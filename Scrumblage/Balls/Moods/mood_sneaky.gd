@@ -17,7 +17,7 @@ func behaviour():
 		return
 	if tracktime!=trigger_time:
 		return
-	
+	ball.bounce.emit()
 	var dir = Global.dir_closest_ball(ball)
 	PopUpManager.emote_effect(ball,resource,effect_offset)
 	if dir == Vector2.ZERO:
