@@ -69,7 +69,7 @@ func hit_check(data):
 			#await STimer.delay(0.6)
 			#if !active or !Global.can_act(ball):
 				#return
-			meter_manager.lose_meter(25*mul)
+			#meter_manager.lose_meter(25*mul)
 			#charge_end()
 			
 		
@@ -137,13 +137,13 @@ func _physics_process(delta):
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(35*delta)
+		meter_manager.lose_meter(40*delta)
 		if meter_manager.meter<=0:
 			charge_end()
 			
 	else:
 		
-		meter_manager.gain_meter(7*delta) 
+		meter_manager.gain_meter(7.5*delta) 
 
 	
 	

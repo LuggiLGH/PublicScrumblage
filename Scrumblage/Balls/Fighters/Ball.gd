@@ -65,7 +65,6 @@ func _enter_tree():
 	stat_controller.set_base_stat("Global.Enabled",enabled)
 
 func destruction():
-	await get_tree()
 	queue_free()
 
 func _ready():

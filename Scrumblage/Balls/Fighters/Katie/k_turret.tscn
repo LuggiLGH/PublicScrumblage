@@ -16,7 +16,7 @@ friction = 0.0
 radius = 55.0
 
 [node name="KatieTurret" type="RigidBody2D" unique_id=2006505664]
-collision_layer = 112
+collision_layer = 113
 physics_material_override = SubResource("PhysicsMaterial_j2hm2")
 gravity_scale = 0.0
 can_sleep = false
@@ -25,13 +25,12 @@ continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 1
 linear_damp_mode = 1
-linear_damp = 100.0
 angular_damp_mode = 1
 script = ExtResource("1_61b6k")
-groups = Array[String](["Turret", "Robot", "AntiSleep"])
+groups = Array[String](["Turret", "Robot"])
 velocity = 0.0
 bounce_speed_boost = 0.0
-normalizer_rate = 80.0
+normalizer_rate = 100.0
 
 [node name="TurretScript" type="Node" parent="." unique_id=1252769792]
 script = ExtResource("2_yuftw")

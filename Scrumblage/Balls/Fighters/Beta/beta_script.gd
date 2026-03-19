@@ -48,6 +48,9 @@ func scaler():
 
 func ability():
 	if active==false:
+		ball.set_collision_mask_value(5,false)
+		
+		ball.set_collision_layer_value(1,true)
 		ball.bounce_sfx = "res://Sounds/heavy_bounce.wav"
 		active=true
 		sc.set_base_stat("ContactDamage.enabled",true)
@@ -60,21 +63,25 @@ func ability():
 		sc.set_base_stat("Ball.self_knockback",0.0)
 		sc.set_base_stat("HitboxDamager.knockback",10.0)
 		sc.set_base_stat("HitboxDamager.self_knockback",0.0)
+		sc.set_base_stat("HitProcessor.knockback_scale",0.0)
 		
 		sc.set_base_stat("Mood.trigger_chance",0.0)
 		sc.set_base_stat("ClashBouncer.disable",true)
 		
 		
 func ability_end():
+	ball.set_collision_mask_value(5,true)
+	ball.set_collision_layer_value(1,false)
 	ball.bounce_sfx="res://Sounds/chopwoodz-bounce.wav"
 	sc.set_base_stat("ContactDamage.enabled",false)
 	sc.set_base_stat("Rotater.cleave",false)
 	sc.set_base_stat("Rotater.rotation_rate",0.8)
 	sc.set_base_stat("Rotater.bounce_spin_boost",6.0)
-	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
+	sc.set_base_stat("HitboxDamager.crit_chance",0.065)
 	sc.set_base_stat("Ball.velocity",360)
 	sc.set_base_stat("Ball.self_knockback",35.0)
 	sc.set_base_stat("HitboxDamager.knockback",70.0)
+	sc.set_base_stat("HitProcessor.knockback_scale",1.0)
 	sc.set_base_stat("HitboxDamager.self_knockback",35.0)
 	active=false
 	

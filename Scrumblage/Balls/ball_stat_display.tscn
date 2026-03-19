@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="11_xnscd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
-font_size = 36
+font_size = 34
 font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_t2r4s"]
@@ -212,12 +212,5 @@ offset_left = -477.0
 offset_top = 240.0
 offset_right = -437.0
 offset_bottom = 280.0
-
-[node name="Chart" parent="VsSplash/SPLASHART/AlignmentChart" index="0" unique_id=858608945]
-modulate = Color(0.28222623, 0.26098722, 0.2932672, 1)
-grid_value = Vector2(0.013793103, 0.020689655)
-
-[node name="StarPoint" parent="VsSplash/SPLASHART/AlignmentChart" index="5" unique_id=2127130666]
-grid_value = Vector2(0.013793103, 0.020689655)
 
 [editable path="VsSplash/SPLASHART/AlignmentChart"]

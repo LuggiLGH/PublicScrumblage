@@ -38,6 +38,7 @@ bounce_speed_boost = 520.0
 script = ExtResource("2_2rq7d")
 ball = NodePath("..")
 contact_damage = 3
+knockback = 0.2
 hitstop_override = 0.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1250026638 node_paths=PackedStringArray("ball")]
@@ -46,13 +47,11 @@ ball = NodePath("..")
 hitstop = 0.0
 critstop = 0.0
 
-[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("4_ti82t")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_ti82t")]
 scale = Vector2(0.8, 0.8)
+ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
-ball = NodePath("../..")
-
-[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]

@@ -79,15 +79,19 @@ func ability():
 	clone.get_node("TurretScript").katie=ball
 
 func scrap_meter():
-	meter_manager.gain_meter(35) 
-
+	if meter_manager.meter>50:
+		ability()
+		meter_manager.clear_meter()
+		meter_manager.gain_meter(meter_manager.meter-50) 
+	else:
+		meter_manager.gain_meter(50)
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
 		return
-	wave_pattern+=delta*25
+	#wave_pattern+=delta*25
 	meter_manager.gain_meter(6.65*delta) 
-	toggle_timer+=delta
-	
+	#toggle_timer+=delta
+	return
 	var wait=5.0
 	if toggle!=true:
 		wait=1.75
@@ -103,7 +107,7 @@ func _physics_process(delta):
 		lazer_toggle.emit(toggle)
 		
 var wave_pattern=0.0
-var toggle=false
+var toggle=true
 var toggle_timer=0.0
 var wall=preload("res://Balls/Fighters/Katie/electrowall.tscn")
 signal lazer_toggle

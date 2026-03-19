@@ -60,12 +60,10 @@ delay_time = 8.0
 script = ExtResource("2_fsfqs")
 ball = NodePath("..")
 
-[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("4_qfl7y")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_qfl7y")]
+ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
-ball = NodePath("../..")
-
-[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]

@@ -27,7 +27,9 @@ func _ready():
 	EventManager.round_end.connect(decay_destruct)
 
 var decay_val=0
+
 func decay_destruct():
+	
 	decay_val+=1
 	var group_nodes = get_tree().get_nodes_in_group("Main")
 	var check_array = []
@@ -44,6 +46,7 @@ func decay_destruct():
 func update_stats(stat_name,new_val):
 	match stat_name:
 		"HealthManager.health":
+			print(health)
 			health=min(new_val,max_health)
 			health_lost.emit(health)
 			health_changed.emit(health)

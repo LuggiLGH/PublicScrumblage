@@ -32,9 +32,8 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 92.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s2kti"]
-radius = 27.632912
-height = 101.156715
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fww6g"]
+size = Vector2(79.52501, 109.023605)
 
 [node name="BetaBall" type="RigidBody2D" unique_id=1651906983]
 collision_layer = 112
@@ -67,17 +66,19 @@ script = ExtResource("2_8h1ie")
 script = ExtResource("5_fww6g")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=23027582]
+[node name="Visuals" type="Node2D" parent="." unique_id=23027582 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_bivcb")
+ball = NodePath("..")
 
-[node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=331012537 node_paths=PackedStringArray("ball")]
+[node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=331012537 node_paths=PackedStringArray("ball", "visuals")]
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("6_s8yl7")
 script = ExtResource("7_5a0qs")
 ball = NodePath("../..")
+visuals = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=685285512 node_paths=PackedStringArray("ball") instance=ExtResource("7_8h1ie")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=685285512 node_paths=PackedStringArray("visuals") instance=ExtResource("7_8h1ie")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=756198455]
 scale = Vector2(0.72, 0.72)
@@ -121,7 +122,7 @@ rotater = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=1056974398 node_paths=PackedStringArray("ball") instance=ExtResource("12_7eicf")]
 position = Vector2(-41, 3.5843336e-06)
-collision_mask = 32
+collision_mask = 288
 ball = NodePath("../../../..")
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=701806307]
@@ -139,20 +140,20 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("14_8h1ie")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=34140477]
-position = Vector2(262, -1.8795898e-05)
-rotation = -0.26179934
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("CapsuleShape2D_s2kti")
+position = Vector2(256.6364, -2.4647598)
+rotation = -0.26179928
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_fww6g")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=56436993]
-position = Vector2(-6, 0)
-rotation = -0.26179934
-shape = SubResource("CapsuleShape2D_s2kti")
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1899240573]
+position = Vector2(1.8002167, 0.44184396)
+rotation = -0.26179922
+scale = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_fww6g")
 
 [node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=99515316 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_wy745")
 ball = NodePath("../../../../..")
-crit_chance = 0.0
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=641149660 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_ftm18")
@@ -198,15 +199,15 @@ name_text = "Beta"
 texture = ExtResource("23_5a0qs")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.12676737, 0.122197315, 0.91216904, 1)
-grid_value = Vector2(0.20689656, 0.9724138)
+modulate = Color(0.21500139, 0.21500139, 0.6687383, 1)
+grid_value = Vector2(0, 0.33793104)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]
-offset_left = 30.0
-offset_top = 141.0
-offset_right = 70.0
-offset_bottom = 181.0
-grid_value = Vector2(0.20689656, 0.9724138)
+offset_left = 0.0
+offset_top = 49.0
+offset_right = 40.0
+offset_bottom = 89.0
+grid_value = Vector2(0, 0.33793104)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]

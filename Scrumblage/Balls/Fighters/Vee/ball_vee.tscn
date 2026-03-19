@@ -152,7 +152,8 @@ modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
 position = Vector2(96.15385, -63.46154)
 texture = ExtResource("3_y1l3w")
 
-[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("7_n7cwa")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_n7cwa")]
+ball = NodePath("..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("6_uvjfo")

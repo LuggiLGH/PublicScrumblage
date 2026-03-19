@@ -79,6 +79,7 @@ knockback = 0.5
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
+hitstop_override = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=1019237498]
 shape = SubResource("CircleShape2D_d0mkl")

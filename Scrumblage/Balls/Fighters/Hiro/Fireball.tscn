@@ -82,7 +82,7 @@ ball = NodePath("..")
 type = "PROJECTILE"
 
 [node name="TeamColor" type="Sprite2D" parent="FireHitbox" unique_id=1976479679 node_paths=PackedStringArray("ball")]
-scale = Vector2(0.44, 0.44)
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("6_0n3pp")
 script = ExtResource("7_gebf5")
 ball = NodePath("../..")

@@ -4,12 +4,11 @@
 [ext_resource type="Script" uid="uid://d2ks8jl2xu38w" path="res://Balls/Fighters/Kordell/kordell_script.gd" id="2_8wffo"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_smxn7"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_npafu"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_k5xqe"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="6_ap3q7"]
-[ext_resource type="Texture2D" uid="uid://c33kxr1kgayqf" path="res://Balls/Fighters/Kordell/Kordell.png" id="7_g78o3"]
-[ext_resource type="Texture2D" uid="uid://cfaf88c8bxsuk" path="res://Assets/angry-emoji.png" id="8_mbdeo"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="9_4hhmk"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vwy3f"]
+[ext_resource type="Texture2D" uid="uid://c8f6gedbndxho" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt.png" id="6_whpig"]
+[ext_resource type="Texture2D" uid="uid://4p6sje282n5l" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_2.png" id="7_1v6kp"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="10_2rdh1"]
+[ext_resource type="Texture2D" uid="uid://wibdbkjruo5s" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_.png" id="11_1v6kp"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_dfwhn"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_acdci"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_3akcr"]
@@ -53,26 +52,17 @@ script = ExtResource("2_8wffo")
 script = ExtResource("4_npafu")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1266076515]
-script = ExtResource("5_k5xqe")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_vwy3f")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1712893494 node_paths=PackedStringArray("ball") instance=ExtResource("6_ap3q7")]
-ball = NodePath("../..")
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+texture = ExtResource("6_whpig")
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=378491331]
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("7_g78o3")
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+texture = ExtResource("7_1v6kp")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=1907316697]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("8_mbdeo")
-
-[node name="HealthLabel2" parent="." unique_id=16450204 node_paths=PackedStringArray("health_component") instance=ExtResource("9_4hhmk")]
-offset_right = 61.0
-offset_bottom = 85.0
-health_component = NodePath("../HealthManager")
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=154154748]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -86,19 +76,42 @@ script = ExtResource("11_dfwhn")
 
 [node name="StatsUI" type="Node" parent="." unique_id=725571851]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=410816553 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("12_acdci")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=410816553 instance=ExtResource("12_acdci")]
 offset_left = -123.0
 offset_top = 126.0
 offset_right = -83.0
 offset_bottom = 166.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
+
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(410816553, 624450934) index="1" unique_id=1921250255]
+text = "KORDELL THE BLUE BOLT"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(410816553, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("6_whpig")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(410816553, 2023632038) index="0" unique_id=2081690940]
 offset_left = 1345.0
 offset_top = 210.0
 offset_right = 1345.0
 offset_bottom = 210.0
+name_text = "Kordell"
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -436.0
+offset_top = -267.0
+offset_right = 564.0
+offset_bottom = 1133.0
+texture = ExtResource("11_1v6kp")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.080254845, 0.07369365, 0.5595828, 1)
+grid_value = Vector2(0.97931033, 0.9862069)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="5" unique_id=2127130666]
+offset_left = 142.0
+offset_top = 143.0
+offset_right = 182.0
+offset_bottom = 183.0
+grid_value = Vector2(0.97931033, 0.9862069)
 
 [node name="Ability" type="Node" parent="." unique_id=443599600]
 
@@ -111,13 +124,15 @@ shape = SubResource("CircleShape2D_1v6kp")
 collision_mask = 96
 
 [node name="Line2D" type="Line2D" parent="Ability" unique_id=1066124658]
-position = Vector2(192, -26)
+position = Vector2(-557, -450)
 points = PackedVector2Array(0, 100, 0, 0)
-default_color = Color(0, 0.54666674, 0.8, 1)
+default_color = Color(0, 0.5500002, 1, 1)
 
 [node name="Aggressive" parent="." unique_id=1980691133 node_paths=PackedStringArray("ball") instance=ExtResource("13_3akcr")]
 ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

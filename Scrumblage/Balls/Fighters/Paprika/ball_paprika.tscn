@@ -51,12 +51,10 @@ crit_chance = 0.065
 script = ExtResource("2_ui84x")
 ball = NodePath("..")
 
-[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("5_f3dx1")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_f3dx1")]
+ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
-ball = NodePath("../..")
-
-[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]

@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_canaa"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_vkgdt"]
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="13_1eiln"]
-[ext_resource type="Texture2D" uid="uid://cx6fnwt3flkyx" path="res://Assets/image (1).png" id="13_hvkxw"]
+[ext_resource type="Texture2D" uid="uid://yfr6ksfbduu6" path="res://Balls/Fighters/Hyla/hylaVSART.png" id="13_hvkxw"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="13_uwum2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -56,11 +56,12 @@ crit_multiplier = 1.5
 script = ExtResource("4_chdcs")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=58495848]
+[node name="Visuals" type="Node2D" parent="." unique_id=58495848 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_uvkot")
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1887473942 node_paths=PackedStringArray("ball") instance=ExtResource("6_wxgfj")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=1887473942 node_paths=PackedStringArray("visuals") instance=ExtResource("6_wxgfj")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=1221288099]
 texture = ExtResource("7_785y2")
@@ -90,27 +91,34 @@ script = ExtResource("11_canaa")
 
 [node name="StatsUI" type="Node" parent="." unique_id=311618007]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=1114430992 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("12_vkgdt")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=1114430992 instance=ExtResource("12_vkgdt")]
 offset_left = -123.0
 offset_top = 126.0
 offset_right = -83.0
 offset_bottom = 166.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1114430992, 846234039) index="2" unique_id=1728433949]
-texture = ExtResource("7_785y2")
-
-[node name="MoodRect" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1114430992, 846234039) index="4" unique_id=871189492]
-texture = ExtResource("13_hvkxw")
-
-[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1114430992, 624450934) index="1" unique_id=1921250255]
 text = "HYLA THE FROG GIRL"
 
-[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1114430992, 624450934) index="3" unique_id=794553254]
 text = "Subject gains and loses speed from bouncing and taking damage. 
 Has the ability to spawn frogs that drop powerups.
 DANGEROUS AT HIGH VELOCITIES."
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1114430992, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("7_785y2")
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" parent_id_path=PackedInt32Array(1114430992, 2081690940) index="0" unique_id=1997730014]
+offset_left = -462.0
+offset_right = 538.0
+texture = ExtResource("13_hvkxw")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1114430992, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.38716736, 0.2342396, 0.33314323, 1)
+grid_value = Vector2(0.11034483, 0.06896552)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1114430992, 1935891313) index="5" unique_id=2127130666]
+grid_value = Vector2(0.11034483, 0.06896552)
 
 [node name="BLABEL" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1863047145]
 layout_mode = 0
@@ -129,3 +137,4 @@ trigger_chance = 0.125
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

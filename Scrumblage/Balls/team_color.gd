@@ -8,7 +8,7 @@ func _enter_tree():
 	
 func _ready():
 	ball.team_setted.connect(set_team)
-	if !Global.team_fight and false:
+	if !Global.team_fight:
 		visible=false
 	
 func set_team(t_id:int):

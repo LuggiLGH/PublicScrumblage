@@ -29,9 +29,9 @@ func gain(data):
 		return
 	var val:int
 	if attacker==ball:
-		val=30
+		val=25
 	elif paprikalist.has(attacker):
-		val=7.5
+		val=6.5
 	if !victim.is_in_group("Main"):
 		val=val*Global.ALT_SCALE
 	meter_manager.gain_meter(val)

@@ -168,22 +168,22 @@ text = "Phishtickz"
 texture = ExtResource("8_ml0ku")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.85440975, 0.5602303, 0.11577864, 1)
-grid_value = Vector2(0.32413793, -0.27586207)
+modulate = Color(0.93294644, 0.93294644, 0.066549346, 1)
+grid_value = Vector2(0, -0.63448274)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="5" unique_id=2127130666]
-offset_left = 47.0
-offset_top = -40.0
-offset_right = 87.0
-offset_bottom = 0.0
-grid_value = Vector2(0.32413793, -0.27586207)
+offset_left = 0.0
+offset_top = -92.0
+offset_right = 40.0
+offset_bottom = -52.0
+grid_value = Vector2(0, -0.63448274)
 
 [node name="FistBall" type="Node" parent="." unique_id=1695342565]
 process_mode = 1
 
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]
 position = Vector2(321, -2)
-collision_layer = 32
+collision_layer = 33
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
 can_sleep = false
@@ -196,8 +196,8 @@ angular_damp_mode = 1
 script = ExtResource("1_xisyj")
 enabled = false
 groups = Array[String](["Projectile", "AntiDeflect"])
-velocity = 800.0
-bounce_speed_boost = 500.0
+velocity = 830.0
+bounce_speed_boost = 560.0
 normalizer_rate = 70.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 
@@ -207,6 +207,17 @@ ball = NodePath("..")
 [node name="TeamColor" parent="FistBall/FistBall/Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 scale = Vector2(0.7, 0.7)
 ball = NodePath("../..")
+
+[node name="Default" parent="FistBall/FistBall/Visuals" index="2" unique_id=550018196]
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("15_ylutg")
+
+[node name="Hurt" parent="FistBall/FistBall/Visuals" index="3" unique_id=1323781346]
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("15_ylutg")
+
+[node name="HealthLabel" parent="FistBall/FistBall/Visuals" index="4" unique_id=1931190732]
+visible = false
 
 [node name="Count" type="Label" parent="FistBall/FistBall/Visuals" unique_id=467195688]
 z_index = 3
@@ -220,17 +231,6 @@ label_settings = ExtResource("14_xisyj")
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
-
-[node name="Default" parent="FistBall/FistBall/Visuals" index="3" unique_id=550018196]
-scale = Vector2(0.625, 0.625)
-texture = ExtResource("15_ylutg")
-
-[node name="Hurt" parent="FistBall/FistBall/Visuals" index="4" unique_id=1323781346]
-scale = Vector2(0.625, 0.625)
-texture = ExtResource("15_ylutg")
-
-[node name="HealthLabel" parent="FistBall/FistBall/Visuals" index="5" unique_id=1931190732]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FistBall/FistBall" unique_id=1845432964]
 shape = SubResource("CircleShape2D_duo83")

@@ -13,10 +13,11 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="12_7e6m6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_uq4i4"]
 [ext_resource type="Texture2D" uid="uid://bc0ibwh6wmfjq" path="res://Balls/Fighters/Katie/katieweapon.png" id="14_t0m3m"]
+[ext_resource type="AudioStream" uid="uid://dxshh4ljluyk8" path="res://Sounds/VSNames/name_katie.wav" id="17_qaflo"]
 [ext_resource type="Texture2D" uid="uid://dvac5qtrxbcor" path="res://Balls/Fighters/Katie/katieVs.png" id="17_t0m3m"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_fksql"]
-[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_calm.gd" id="18_t0m3m"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_74kkg"]
+[ext_resource type="Script" uid="uid://b84bxhuplv7k2" path="res://Balls/Moods/thinker.gd" id="19_qaflo"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_vndsj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -129,34 +130,45 @@ offset_right = -83.0
 offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(250334219, 624450934) index="1" unique_id=1921250255]
+text = "KATIE THE ENGINEER"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(250334219, 624450934) index="3" unique_id=794553254]
+text = "Places down turrets to help to help her in combat.
+One shoots, the other heals, and the third smacks!"
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Katieverse"
+
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(250334219, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_qaflo")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(250334219, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("17_qaflo")
 name_text = "Katie"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -523.0
-offset_top = -397.0
-offset_right = 477.0
-offset_bottom = 1003.0
+offset_left = -470.0
+offset_top = -361.0
+offset_right = 530.0
+offset_bottom = 1039.0
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("17_t0m3m")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.08746454, 0.5428718, 0.77031535, 1)
-grid_value = Vector2(-0.6689655, 0.33103448)
+modulate = Color(0.05874911, 0.78155756, 0.610458, 1)
+grid_value = Vector2(-0.6689655, 0)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="5" unique_id=2127130666]
 offset_left = -97.0
-offset_top = 48.0
+offset_top = 0.0
 offset_right = -57.0
-offset_bottom = 88.0
-grid_value = Vector2(-0.6689655, 0.33103448)
+offset_bottom = 40.0
+grid_value = Vector2(-0.6689655, 0)
 
-[node name="Calm" type="Node2D" parent="." unique_id=1185308695 node_paths=PackedStringArray("ball")]
-script = ExtResource("18_t0m3m")
+[node name="Thinker" type="Node2D" parent="." unique_id=1185308695 node_paths=PackedStringArray("ball")]
+script = ExtResource("19_qaflo")
 ball = NodePath("..")
-trigger_chance = 0.3
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

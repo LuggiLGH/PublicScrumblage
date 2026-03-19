@@ -23,6 +23,6 @@ debug_color = Color(0.44313726, 0.18431373, 0.8352941, 0.6784314)
 z_index = -1
 width = 15.0
 width_curve = SubResource("Curve_7mp1u")
-default_color = Color(0.057652377, 0.8347579, 0.6087566, 1)
+default_color = Color(0.08651241, 0.96060497, 0.7016839, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

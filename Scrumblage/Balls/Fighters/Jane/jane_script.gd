@@ -55,14 +55,14 @@ func _physics_process(delta):
 		#stealthed_duration+=delta
 		#print(stealthed_duration)
 		#print(0.15+0.02*stealthed_duration)
-		meter_manager.lose_meter(20*delta)
-	else:
-		meter_manager.gain_meter(2.5*delta) 
+		meter_manager.lose_meter(25*delta)
+	#else:
+		#meter_manager.gain_meter(2.5*delta) 
 
 func stab(data):
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
-	var stab_gain=20
+	var stab_gain=25
 	if attacker!=ball:
 		return
 	

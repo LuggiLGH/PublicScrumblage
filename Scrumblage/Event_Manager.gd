@@ -35,11 +35,12 @@ func something_died():
 		round_ongoing=false
 	
 func _process(delta):
-	if !round_ongoing:
+	if !round_ongoing or round_time<=0:
 		return
 	round_time-=delta
 	if round_time<=0.0:
 		round_time=0.0
 		round_end.emit()
 		HitstopManager.set_histop(99999)
+		SoundQueue.play("res://Sounds/foul-short-wet-whistle-fx_C_minor.wav",1.2,1)
 	
