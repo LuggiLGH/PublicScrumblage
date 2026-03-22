@@ -179,14 +179,16 @@ func deactivate_fist():
 	meter_manager.clear_meter()
 	
 	rotater.spin_bounce_boost()
-	
+
+var g_meter=4
+var l_meter=25
 	
 func _physics_process(delta):
 	if ball.freezed:
 		return
 	if fist_active:
 		if meter_manager.meter>0.0:
-			meter_manager.lose_meter(25*delta)
+			meter_manager.lose_meter(l_meter*delta)
 		else:
 			if fist_ball.global_position.distance_to(ball.global_position)<75*2.0:
 				deactivate_fist()
@@ -197,7 +199,7 @@ func _physics_process(delta):
 			fist_ball.set_velocity(Vector2.from_angle(lerped_angle) * fist_ball.get_velocity().length())
 	
 	else:
-		meter_manager.gain_meter(4*delta) 
+		meter_manager.gain_meter(g_meter*delta) 
 		fist_ball.visible=false
 		fist_ball.global_position = ball.global_position
 	

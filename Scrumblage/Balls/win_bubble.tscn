@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c8gaj46gfw5tb"]
+
+[ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="1_67jmj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_skmew"]
+line_spacing = -3.0
+font_size = 24
+font_color = Color(0.47160453, 0.65216905, 0.6541882, 1)
+
+[node name="WinBubble" type="Node2D" unique_id=535577129]
+z_index = 15
+
+[node name="LeftWin" type="Sprite2D" parent="." unique_id=526553711]
+modulate = Color(0, 0, 0, 0.77254903)
+texture = ExtResource("1_67jmj")
+
+[node name="RightWin" type="Sprite2D" parent="." unique_id=1427196324]
+modulate = Color(0, 0, 0, 0.77254903)
+position = Vector2(20, 0)
+scale = Vector2(-1, 1)
+texture = ExtResource("1_67jmj")
+
+[node name="Description" type="Label" parent="." unique_id=1919395976]
+offset_left = -192.0
+offset_top = -70.0
+offset_right = 214.0
+offset_bottom = 65.0
+text = "\"I'm saying awesomoe windquote\""
+label_settings = SubResource("LabelSettings_skmew")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

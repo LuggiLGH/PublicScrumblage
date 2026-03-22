@@ -67,11 +67,12 @@ script = ExtResource("5_fww6g")
 ball = NodePath("..")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=23027582 node_paths=PackedStringArray("ball")]
+scale = Vector2(1.3, 1.3)
 script = ExtResource("6_bivcb")
 ball = NodePath("..")
 
 [node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=331012537 node_paths=PackedStringArray("ball", "visuals")]
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.62, 0.62)
 texture = ExtResource("6_s8yl7")
 script = ExtResource("7_5a0qs")
 ball = NodePath("../..")
@@ -81,20 +82,20 @@ visuals = NodePath("..")
 visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=756198455]
-scale = Vector2(0.72, 0.72)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("7_q1d0l")
 
 [node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=159694850]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.72, 0.72)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("8_s8yl7")
 
 [node name="HealthLabel" parent="Visuals" unique_id=2012957825 node_paths=PackedStringArray("health_component") instance=ExtResource("10_uy8vq")]
 offset_left = -42.0
-offset_top = 65.0
+offset_top = 44.230762
 offset_right = 44.0
-offset_bottom = 134.0
+offset_bottom = 113.23076
 health_component = NodePath("../../HealthManager")
 metadata/_edit_use_anchors_ = true
 
@@ -208,6 +209,11 @@ offset_top = 49.0
 offset_right = 40.0
 offset_bottom = 89.0
 grid_value = Vector2(0, 0.33793104)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(444730092, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.4108, 0.65, 0.33799997, 1)
+text = "\"Sorry little one but I need
+to get back to them\""
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]

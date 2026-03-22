@@ -36,6 +36,12 @@ radius = 70.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_gt5s0"]
 radius = 56.037144
 
+[sub_resource type="LabelSettings" id="LabelSettings_skmew"]
+line_spacing = -3.0
+font_size = 28
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_0i7a6"]
 radius = 134.03358
 
@@ -65,8 +71,7 @@ ball = NodePath("..")
 [node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
 script = ExtResource("4_3k543")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_rni5n")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 instance=ExtResource("5_rni5n")]
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
 scale = Vector2(0.55, 0.55)
@@ -89,14 +94,13 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("9_pbj5q")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 5.0
 flipper_min = 3.0
-mood_trigger = NodePath("../Silly")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -155,16 +159,34 @@ script = ExtResource("19_oijes")
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("20_bj086")]
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_eee67")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("20_h657e")
 name_text = "SKID&PUMP"
-grid_value = Vector2(-0.31060606, -0.82575756)
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 texture = ExtResource("22_eee67")
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.83854806, 0.90673184, 0.9898731, 1)
+offset_top = -108.0
+offset_bottom = 25.0
+text = "HAHA!!! LET'S DO IT AGAIN!!!"
+
+[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="3" unique_id=1181388206]
+modulate = Color(1, 0.69411767, 0.23137255, 1)
+offset_left = -192.0
+offset_top = -41.0
+offset_right = 214.0
+offset_bottom = 92.0
+text = "Come on!
+That wasn't so scary!"
+label_settings = SubResource("LabelSettings_skmew")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Candygram" type="Area2D" parent="." unique_id=1312001077]
 collision_layer = 0
@@ -211,3 +233,4 @@ expand_mode = 2
 [connection signal="body_entered" from="Candygram" to="Candygram" method="_on_body_entered"]
 
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

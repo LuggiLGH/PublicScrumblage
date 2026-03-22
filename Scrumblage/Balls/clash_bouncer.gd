@@ -6,6 +6,8 @@ class_name ClashBouncer
 @export var ignore_clash=false 
 ##Use when it is a projectile and we want to change ownership of the hitbox
 @export var projectile_deflecter = false
+
+@export var stat_name:String="ClashBouncer"
 var stat_controller:StatController
 signal clash
 
@@ -15,20 +17,20 @@ func _ready():
 	if ball!=null:
 		stat_controller=ball.stat_controller
 		stat_controller.stat_changed.connect(update_stats)
-		stat_controller.set_base_stat("ClashBouncer.disable",disable)
-		stat_controller.set_base_stat("ClashBouncer.ignore_clash",ignore_clash)
-		stat_controller.set_base_stat("ClashBouncer.projectile_deflecter",projectile_deflecter)
+		stat_controller.set_base_stat(stat_name+".disable",disable)
+		stat_controller.set_base_stat(stat_name+".ignore_clash",ignore_clash)
+		stat_controller.set_base_stat(stat_name+".projectile_deflecter",projectile_deflecter)
 	
 
-func update_stats(stat_name,new_val):
-	match stat_name:
-		"ClashBouncer.disable":
-			disable=new_val
-		"ClashBouncer.ignore_clash":
-			ignore_clash=new_val
-		"ClashBouncer.projectile_deflecter":
-			projectile_deflecter=new_val
-			hitbox.set_collision_mask_value(3,new_val)
+func update_stats(stat,new_val):
+	
+	if stat_name+".disable"==stat:
+		disable=new_val
+	elif stat_name+".ignore_clash"==stat:
+		ignore_clash=new_val
+	elif stat_name+".projectile_deflecter"==stat:
+		projectile_deflecter=new_val
+		hitbox.set_collision_mask_value(3,new_val)
 			
 			
 func clash_bounce(weapon_hitbox):

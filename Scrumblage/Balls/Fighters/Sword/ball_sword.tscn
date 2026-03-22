@@ -64,8 +64,9 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_iri5v")
-velocity = 1111.0
+velocity = 800.0
 bounce_speed_boost = 0.0
+normalizer_rate = 100.0
 
 [node name="SwordScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_g7s0j")
@@ -78,17 +79,19 @@ knockback_scale = 0.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
+[node name="Visuals" type="Node2D" parent="." unique_id=1128721751 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_noggn")
+ball = NodePath("..")
 
-[node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=1693921891 node_paths=PackedStringArray("ball")]
+[node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=1693921891 node_paths=PackedStringArray("ball", "visuals")]
 scale = Vector2(0.49, 0.49)
 texture = ExtResource("5_iri5v")
 script = ExtResource("6_g7s0j")
 ball = NodePath("../..")
+visuals = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_4lbkf")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("visuals") instance=ExtResource("5_4lbkf")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
 modulate = Color(1, 0.29000002, 0.29000002, 1)
@@ -186,14 +189,23 @@ text = "SWORD THE WEAPON BALL"
 text = "
 "
 
+[node name="BBBack" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="0" unique_id=170438548]
+visible = false
+
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="1" unique_id=368834551]
 visible = false
 
-[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" parent_id_path=PackedInt32Array(750446237, 1875357996) index="0" unique_id=1229604741]
+[node name="HealthChaser" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="0" unique_id=656825114]
+visible = false
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="1" unique_id=1875357996]
+texture_progress = null
+
+[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="0" unique_id=1229604741]
 z_index = 1
-offset_left = -98.0
+offset_left = -103.0
 offset_top = 3.0
-offset_right = 24.0
+offset_right = 19.0
 offset_bottom = 83.0
 label_settings = SubResource("LabelSettings_kmhbt")
 
@@ -205,10 +217,10 @@ texture = ExtResource("6_0umjq")
 z_index = 3
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 6.975
-anchor_top = 2.05
-anchor_right = 7.65
-anchor_bottom = 2.05
+anchor_left = 4.4
+anchor_top = 0.425
+anchor_right = 5.075
+anchor_bottom = 0.425
 offset_left = -57.0
 offset_top = -48.0
 offset_right = 59.0
@@ -249,6 +261,21 @@ text = "100"
 label_settings = SubResource("LabelSettings_kmhbt")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.60109603, 0.6044144, 0.0025443844, 1)
+grid_value = Vector2(-0.97931033, -0.99310344)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
+offset_left = -142.0
+offset_top = -144.0
+offset_right = -102.0
+offset_bottom = -104.0
+grid_value = Vector2(-0.97931033, -0.99310344)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.99215686, 0.29411766, 0.29411766, 1)
+text = "\"I think they got 'The Point'!\""
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

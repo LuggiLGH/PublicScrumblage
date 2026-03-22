@@ -69,7 +69,7 @@ func remove_mirror(mirr):
 func hit_success(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
-	var meter_gain=12.5
+	var meter_gain=10
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker==ball:
@@ -85,6 +85,7 @@ func add_shield():
 	newshield.get_node("WeaponHitbox").get_node("HitboxDamager").damage=item_pool[pool_position]["STR"]
 	newshield.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 	update_numbers()
+	newshield.set_team(ball.team)
 	shield_orbiter.add_orbit_thing(newshield)
 	await newshield.ready
 	newshield.set_team(ball.team)
@@ -136,7 +137,7 @@ func _process(delta):
 	if ball.freezed:
 		return
 	
-	meter_manager.gain_meter(4*delta) 
+	meter_manager.gain_meter(6*delta) 
 	
 	if pondering:
 		ponder_counter+=delta
@@ -146,7 +147,7 @@ func _process(delta):
 		return
 	
 	counter+=delta
-	if counter>3.75:
+	if counter>3.25:
 		counter=0.0
 		ponder()
 	
@@ -157,7 +158,7 @@ func ponder():
 	pondering=true
 	
 	pool_position=randi_range(0,3)
-	#pool_position=2
+	#pool_position=3
 	
 	pondering_icon.emit(item_pool[pool_position]["ICON"])
 	think()
@@ -179,16 +180,18 @@ func spawn_thing(spawner):
 	clone.hitstop_effect(ball.freezed)
 	#ball.get_parent().call_deferred("add_child",clone)
 	ball.get_parent().add_child(clone)
-	clone.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 	
 	match item_pool[pool_position]["ID"]:
 		"BLEACH":
+			clone.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 			clone.get_node("SCRIPT").str=item_pool[pool_position]["STR"]
 		"TRAFFIC":
 			clone.get_node("HealthManager").health=item_pool[pool_position]["STR"]
 			clone.get_node("HealthManager").max_health=item_pool[pool_position]["STR"]
-			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
+			clone.get_node("Visuals").get_node("HealthLabel").text=str(item_pool[pool_position]["STR"])
+			#clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
 		"BOWLING":
+			clone.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
 	update_numbers()
 	

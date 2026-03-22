@@ -113,12 +113,9 @@ offset_left = -462.0
 offset_right = 538.0
 texture = ExtResource("13_hvkxw")
 
-[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1114430992, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.38716736, 0.2342396, 0.33314323, 1)
-grid_value = Vector2(0.11034483, 0.06896552)
-
-[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1114430992, 1935891313) index="5" unique_id=2127130666]
-grid_value = Vector2(0.11034483, 0.06896552)
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1114430992, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.40784314, 0.9372549, 0.5529412, 1)
+text = "\"WOO!! Let's go again!!\""
 
 [node name="BLABEL" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1863047145]
 layout_mode = 0

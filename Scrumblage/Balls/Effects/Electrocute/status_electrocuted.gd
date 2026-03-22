@@ -38,7 +38,8 @@ func stuncheck(data):
 		baller.set_velocity(baller.get_velocity().normalized())
 		baller.stat_controller.add_modifier("Ball.velocity",1,0.01,"STUNSTOP")
 		baller.stat_controller.add_modifier("Rotater.angular_velocity",1,0.01,"STUNSTOP")
-
+		
+		baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"STUNSTOP")
 func electrocute(ball:BallBodyBase,strength:int):
 	ongoing_stuns+=1
 	pot_bol=ball

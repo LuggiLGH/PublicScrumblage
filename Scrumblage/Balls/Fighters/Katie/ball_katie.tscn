@@ -52,19 +52,16 @@ script = ExtResource("2_f665h")
 script = ExtResource("3_6bexx")
 ball = NodePath("..")
 
-[node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_f665h")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_f665h")]
 ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals2" index="1" unique_id=984181658]
-root_node = NodePath("../../Visuals2")
-
-[node name="Default" parent="Visuals2" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("6_qaflo")
 
-[node name="Hurt" parent="Visuals2" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 texture = ExtResource("6_f665h")
 
-[node name="HealthLabel" parent="Visuals2" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=227850594]
@@ -134,7 +131,7 @@ metadata/_edit_use_anchors_ = true
 text = "KATIE THE ENGINEER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(250334219, 624450934) index="3" unique_id=794553254]
-text = "Places down turrets to help to help her in combat.
+text = "Places down turrets to help her in combat.
 One shoots, the other heals, and the third smacks!"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
@@ -166,6 +163,10 @@ offset_right = -57.0
 offset_bottom = 40.0
 grid_value = Vector2(-0.6689655, 0)
 
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(250334219, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.4862745, 0.9019608, 0.75686276, 1)
+text = "\"Would you like a tangerine?\""
+
 [node name="Thinker" type="Node2D" parent="." unique_id=1185308695 node_paths=PackedStringArray("ball")]
 script = ExtResource("19_qaflo")
 ball = NodePath("..")
@@ -177,6 +178,6 @@ ball = NodePath("..")
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
 
-[editable path="Visuals2"]
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

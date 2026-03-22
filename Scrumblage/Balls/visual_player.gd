@@ -20,7 +20,7 @@ func hurt_visual():
 	var tracktime=hurttime
 	v_bod.add_quake(1.0)
 	
-	await STimer.delay(0.4)
+	await STimer.delay(0.3)
 	if !is_instance_valid(ball):
 		return
 	if tracktime!=hurttime:

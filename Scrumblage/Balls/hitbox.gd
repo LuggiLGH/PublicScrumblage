@@ -55,9 +55,13 @@ func _physics_process(delta):
 	for i in get_overlapping_areas():
 		stuff.append(i)
 		area_check(i)
+		
 	for i in get_overlapping_bodies():
-		body_check(i)
-		stuff.append(i)
+		if body_check(i):
+			stuff.append(i)
+				
+			if ball.name=="Shield":
+				print(i)
 	
 	
 	for i in ignore_tick.keys():
@@ -84,8 +88,15 @@ func body_check(body):
 		ignore_tick[body]=tick_wait
 		hit_ball.emit(body)
 		hit_ball_emit.emit()
+		return true
+	return false
 
 func _on_body_exited(body):
 	return
 	ignore_tick[body]=tick_wait
 	
+func _on_area_entered(area):
+	area_check(area)
+
+func _on_body_entered(body):
+	body_check(body)

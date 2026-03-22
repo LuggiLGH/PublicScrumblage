@@ -4,22 +4,23 @@ extends BehaviourScript
 @onready var health_manager = $"../HealthManager"
 @onready var hit_processor = $"../HitProcessor"
 
-var windup:float=0.0
-var windup_rate:float=10
 var jump_cooldown :float= 0.0
 var jump_gain :float=35
 var thruster_a_d:float=1.6
 var thrust_cost=33
 var crushed
 
+@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 
 func _ready():
 	super()
+	
+	weapon_hitbox.hit_weapon.connect(clash_gain)
 	EventManager._successfully_damaged_.connect(hitted)
-	meter_manager.set_meter(100)
-	ball.bounce.connect(gain_windup)
+	#ball.bounce.connect(gain_windup)
 	hit_processor.damaged.connect(slow_down.unbind(1))
 	health_manager.health_lost.connect(check_crush)
+	meter_manager.meter_full.connect(jump)
 	#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer".clash.connect(gain_windup)
 	
 func check_crush(val):
@@ -28,67 +29,76 @@ func check_crush(val):
 		
 		
 func slow_down(dmg):
-	if jump_cooldown<=0.0:
-		windup=max(0,windup-dmg*5)
-
-func gain_windup():
+	meter_manager.lose_meter(dmg*6.5)
+	if thrustering:
+		meter_manager.lose_meter(dmg*15)
 	
-	windup+=min(100.0,windup_rate)
 	
 func scale_val():
-	return pow(min(1.0,float(windup)/float(100.0)),1.65)
+	return pow(min(1.0,float(meter_manager.meter)/float(100.0)),1.65)
 
 func windup_scaling():
-	sc.set_base_stat("Ball.velocity",700+300.0*scale_val())
-	sc.set_base_stat("Rotater.rotation_rate",4.5+12.0*scale_val())
-	sc.set_base_stat("HitboxDamager.damage",3+9.0*scale_val())
-	sc.set_base_stat("HitboxDamager.crit",0.005+0.02*scale_val())
+	#sc.set_base_stat("Ball.velocity",700+300.0*scale_val())
+	sc.set_base_stat("Rotater.rotation_rate",4+12.0*scale_val())
+	sc.set_base_stat("HitboxDamager.damage",2+6.0*scale_val())
+	if meter_manager.meter==100.0:
+		sc.set_base_stat("HitboxDamager.crit_chance",1)
+		sc.set_base_stat("HitboxDamager.self_knockback",250)
+		sc.set_base_stat("HitProcessor.damage_scale",0.5)
+		sc.set_base_stat("Rotater.cleave",true)
+		if EventManager.round_ongoing:
+			cpu_particles_2d.emitting=true
+			cpu_particles_2d_2.emitting=true
+		else:
+			cpu_particles_2d.emitting=false
+			cpu_particles_2d_2.emitting=false
+	else:
+		sc.set_base_stat("HitboxDamager.crit_chance",0.0)
+		sc.set_base_stat("HitboxDamager.self_knockback",75)
+		sc.set_base_stat("HitProcessor.damage_scale",1)
+		sc.set_base_stat("Rotater.cleave",false)
+		cpu_particles_2d.emitting=false
+		cpu_particles_2d_2.emitting=false
+		
+	
 
+@onready var fist_progress = $"../StatsUI/BallStatDisplay/BattleBar/FistProgress"
+var thrust_count=3
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
+	
+	meter_manager.gain_meter(10*delta)
 	windup_scaling()
 	if crushed:
-		windup=max(windup,35)
-		meter_manager.meter=100
-		jump_cooldown+=delta*2
-		
-	jump_cooldown+=delta
-	if jump_cooldown>=7.0 and meter_manager.meter>=thrust_cost:
-		jump_cooldown=0.0
-		meter_manager.lose_meter(thrust_cost)
-		jump()
+		meter_manager.gain_meter(90*delta)
 	
-	if thruster_duration>0.0:
-		
-		windup=min(100,windup+jump_gain*delta)
-		thruster_duration-=delta
-		
 	
+	if meter_manager.meter<100.0:
+		thrustering=false
+		
+		
+	if thrustering:
 		var dir = Global.dir_closest_ball(ball)
 		if dir == Vector2.ZERO:
 			return
 			
 		$"../ThrusterPivot".rotation = dir.angle()
-		ball.add_velocity(dir*60)
-		if thruster_duration<=0.0:
-			
-			$"../Rotater".aiming=false
+		ball.add_velocity(dir*45)
+		#if thruster_duration<=0.0:
+			#$"../Rotater".aiming=false
 		
-var thruster_duration=0.0
+var thrustering=false
 func jump():
-	$"../Rotater".aiming=true
-	thruster_duration=thruster_a_d
+	if thrustering==true:
+		return
+	#thrust_count-=1
+	#$"../Rotater".aiming=true
+	thrustering=true
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		return
-	
-	ball.set_velocity(dir*(ball.get_velocity().length()))
-	$"../ThrusterPivot/Thruster".modulate.a=1.0
-	var tween=create_tween()
-	tween.bind_node($"../ThrusterPivot/Thruster")
-	tween.set_ease(Tween.EASE_IN)
-	tween.tween_property($"../ThrusterPivot/Thruster","modulate:a",0.0,thruster_a_d)
+	#ball.set_velocity(dir*(ball.get_velocity().length()))
 
 func hitted(data):
 	var attacker = data.get("ATTACKER",null)
@@ -98,16 +108,26 @@ func hitted(data):
 	
 	if victim.is_in_group("AntiInteract"):
 		return
+	var gain=15
 	if attacker==ball:
 		if victim.is_in_group("Main"):
-			windup=0.0
+			meter_manager.gain_meter(gain)
 		else:
-			windup=windup*0.6
-	
+			meter_manager.gain_meter(gain*Global.ALT_SCALE)
+@onready var cpu_particles_2d =$"../ThrusterPivot/CPUParticles2D"
+@onready var cpu_particles_2d_2 = $"../ThrusterPivot/CPUParticles2D2"
+
+func clash_gain(area):
+	var gain=7.5
+	if area.ball.is_in_group("Main"):
+		meter_manager.gain_meter(gain)
+	else:
+		meter_manager.gain_meter(gain*Global.ALT_SCALE)
+
+
 func crush():
 	if crushed:
 		return
 	HitstopManager.set_histop(0.5)
-	ball.modulate = Color()
+	$"../Visuals/Default2".visible=true
 	crushed=true
-	sc.set_base_stat("HitProcessor.damage_scale",0.5)

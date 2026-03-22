@@ -47,8 +47,6 @@ func hit_thing(data):
 		else:
 			set_count(count+1*Global.ALT_SCALE)
 			meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
-			
-			
 	return
 	
 func set_count(val):
@@ -81,7 +79,11 @@ func clear_summons():
 	#active=false
 	
 var spawn_value:float=0.0
+
+
+
 func summon_stuff():
+	
 	#clear_summons()
 	#if active==true:
 		#return
@@ -163,7 +165,12 @@ func summon_thing():
 	clone.hitstop_effect(ball.freezed)
 	await clone.ready
 	
+	clone.set_team(ball.team)
 	clone.set_velocity(dir*clone.velocity)
+	
+	if key=="Tablet":
+		clone.get_node("TabletScript").tsumi=self
+	
 	
 func remove_stuff(thing):
 	my_stuff.erase(thing)

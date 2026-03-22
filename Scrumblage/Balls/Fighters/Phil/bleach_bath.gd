@@ -23,6 +23,6 @@ func heal():
 			continue
 		if i.team == team:
 			if i.is_in_group("Main"):
-				StatusEffectManager.set_effect(i,"HEALING",max(1,int(str*0.35)))
+				StatusEffectManager.set_effect(i,"HEALING",max(1,(str*0.35)))
 		else:
-			StatusEffectManager.set_effect(i,"TOXIC",max(1,int(str*0.35)))
+			StatusEffectManager.set_effect(i,"TOXIC",max(1,(str*0.35)))

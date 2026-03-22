@@ -63,8 +63,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Visuals" type="Node2D" parent="." unique_id=1439285025]
 script = ExtResource("7_w4y1f")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=159858464 node_paths=PackedStringArray("ball") instance=ExtResource("8_lv8ue")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=159858464 instance=ExtResource("8_lv8ue")]
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=192046388]
 material = SubResource("ShaderMaterial_egevi")
@@ -95,11 +94,15 @@ script = ExtResource("14_e7bar")
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("15_bexf6")]
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+text = "SABLE THE "
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("9_dl1oc")
 
-[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
-text = "SABLE THE "
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.18620001, 0.37354332, 0.49, 1)
+text = "\"How droll...\""
 
 [node name="Sneaky" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_egevi")
@@ -108,3 +111,4 @@ ball = NodePath("..")
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

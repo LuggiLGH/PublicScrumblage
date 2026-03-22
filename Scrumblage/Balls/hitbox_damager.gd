@@ -9,7 +9,7 @@ class_name HitboxDamager
 @export var crit_multiplier:float=2.0
 @export var hitstop_override:float=-1.0
 
-@export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
+@export var hurt_sfx:String=""
 var stat_controller:StatController
 
 @export var stat_name:String="HitboxDamager"
@@ -47,6 +47,7 @@ func update_stats(stat_id,new_val):
 
 
 func direct_hit(body:BallBodyBase):
+	
 	if body.team==ball.team or dhit_default==false:
 		return
 	var dir = (ball.global_position.direction_to(body.global_position)).normalized()

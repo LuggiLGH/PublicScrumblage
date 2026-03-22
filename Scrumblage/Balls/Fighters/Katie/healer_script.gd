@@ -21,7 +21,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	timer+=delta
-	if timer>0.5:
+	if timer>0.65:
 		timer=0.0
 		heal()
 

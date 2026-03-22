@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_w80lb"]
 [ext_resource type="Script" uid="uid://cgf6bcca72ofl" path="res://Balls/Fighters/Tsumi/clone_hiro_script.gd" id="2_rdyw8"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/looper.gd" id="3_lpkoy"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_u0pjf"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_nm0o3"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_7lfbs"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_1kdai"]
 [ext_resource type="Texture2D" uid="uid://ctpmlgxoomc6h" path="res://Balls/Fighters/Tsumi/Clone_Hiro_Clack1.png" id="6_rdyw8"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_jpyyp"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_qelvv"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_cxmt8"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_368d8"]
@@ -49,45 +48,36 @@ bounce_speed_boost = 320.0
 [node name="HiroScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_rdyw8")
 
+[node name="Looper" type="Node" parent="HiroScript" unique_id=1410753987]
+script = ExtResource("3_lpkoy")
+delay_time = 5.0
+
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_u0pjf")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
-script = ExtResource("4_nm0o3")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_1kdai")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_7lfbs")]
-ball = NodePath("../..")
-
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
-scale = Vector2(0.55, 0.55)
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("6_rdyw8")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2042561764]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.55, 0.55)
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 texture = ExtResource("6_rdyw8")
 
-[node name="HealthLabel" parent="Visuals" unique_id=317208716 node_paths=PackedStringArray("health_component") instance=ExtResource("8_jpyyp")]
-offset_left = -43.0
-offset_top = 43.0
-offset_right = 43.0
-offset_bottom = 112.0
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("9_qelvv")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 4.5
 bounce_spin_boost = 3.5
-mood_trigger = NodePath("../Aggressive")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -144,3 +134,5 @@ script = ExtResource("19_dh3yv")
 [connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

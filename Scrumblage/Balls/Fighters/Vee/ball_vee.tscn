@@ -261,15 +261,19 @@ offset_bottom = 967.0
 texture = ExtResource("21_idre6")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.34185833, 0.15919624, 0.7288423, 1)
-grid_value = Vector2(0.3448276, 0.51724136)
+modulate = Color(0.43507266, 0.17053668, 0.59670043, 1)
+grid_value = Vector2(0.3448276, 0.3586207)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
 offset_left = 50.0
-offset_top = 75.0
+offset_top = 52.0
 offset_right = 90.0
-offset_bottom = 115.0
-grid_value = Vector2(0.3448276, 0.51724136)
+offset_bottom = 92.0
+grid_value = Vector2(0.3448276, 0.3586207)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
+text = "\"Ughh... I need a drink.\""
 
 [node name="Aggressive" parent="." unique_id=288242969 node_paths=PackedStringArray("ball") instance=ExtResource("12_uvjfo")]
 ball = NodePath("..")

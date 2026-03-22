@@ -116,6 +116,11 @@ offset_right = -104.0
 offset_bottom = -105.0
 grid_value = Vector2(-0.99310344, -1)
 
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1675542345, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.64872164, 0.4977, 0.79, 1)
+text = "\"You'll be happier
+as one of us!\""
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 
 [editable path="Visuals"]

@@ -32,7 +32,6 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_36h63")
 groups = Array[String](["Minion"])
-bounce_speed_boost = 350.0
 auto_cleave = true
 
 [node name="FroggyScript" type="Node" parent="." unique_id=1420519338]
@@ -48,11 +47,12 @@ script = ExtResource("4_nvxre")
 ball = NodePath("..")
 hitstop = 0.0
 
-[node name="Visuals" type="Node2D" parent="." unique_id=394917129]
+[node name="Visuals" type="Node2D" parent="." unique_id=394917129 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_0ah0o")
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1992543754 node_paths=PackedStringArray("ball") instance=ExtResource("6_6joob")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=1992543754 node_paths=PackedStringArray("visuals") instance=ExtResource("6_6joob")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=2025205227]
 scale = Vector2(0.58, 0.58)

@@ -20,10 +20,11 @@ var prefreeze_a_velocity: float
 @export var aiming: bool = false
 @export var aim_speed: float = 0.1
 
-var spin_dir: float = 1.0
+@export var stat_name:String="Rotater"
+
+@export var spin_dir: float = 0.0
 
 signal angulize
-
 
 func critted(cball):
 	return
@@ -49,41 +50,47 @@ func connect_signals():
 	stat_controller = ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 
-	stat_controller.set_base_stat("Rotater.locked", locked)
-	stat_controller.set_base_stat("Rotater.rotation_rate", rotation_rate)
-	stat_controller.set_base_stat("Rotater.normalizer_rate", normalizer_rate)
-	stat_controller.set_base_stat("Rotater.bounce_spin_boost", bounce_spin_boost)
-	stat_controller.set_base_stat("Rotater.cleave", cleave)
-	stat_controller.set_base_stat("Rotater.visible", visible)
-	stat_controller.set_base_stat("Rotater.scale", scale)
-	stat_controller.set_base_stat("Rotater.flipper_min", flipper_min)
+	stat_controller.set_base_stat(stat_name+".locked", locked)
+	stat_controller.set_base_stat(stat_name+".rotation_rate", rotation_rate)
+	stat_controller.set_base_stat(stat_name+".normalizer_rate", normalizer_rate)
+	stat_controller.set_base_stat(stat_name+".bounce_spin_boost", bounce_spin_boost)
+	stat_controller.set_base_stat(stat_name+".cleave", cleave)
+	stat_controller.set_base_stat(stat_name+".visible", visible)
+	stat_controller.set_base_stat(stat_name+".scale", scale)
+	stat_controller.set_base_stat(stat_name+".flipper_min", flipper_min)
 
+func update_stats(stat, new_val):
+	if stat == stat_name + ".angular_velocity":
+		if ball.freezed:
+			prefreeze_a_velocity = new_val
+		else:
+			angular_velocity = new_val
+			if new_val != 0:
+				spin_dir = sign(new_val)
 
-func update_stats(stat_name, new_val):
-	match stat_name:
-		"Rotater.angular_velocity":
-			if ball.freezed:
-				prefreeze_a_velocity = new_val
-			else:
-				angular_velocity = new_val
-				if new_val!=0:
-					spin_dir=sign(new_val)
-		"Rotater.rotation_rate":
-			rotation_rate = new_val
-		"Rotater.locked":
-			locked = new_val
-		"Rotater.normalizer_rate":
-			normalizer_rate = new_val
-		"Rotater.bounce_spin_boost":
-			bounce_spin_boost = new_val
-		"Rotater.cleave":
-			cleave = new_val
-		"Rotater.visible":
-			visible = new_val
-		"Rotater.scale":
-			scale = new_val
-		"Rotater.flipper_min":
-			flipper_min = new_val
+	elif stat == stat_name + ".rotation_rate":
+		rotation_rate = new_val
+
+	elif stat == stat_name + ".locked":
+		locked = new_val
+
+	elif stat == stat_name + ".normalizer_rate":
+		normalizer_rate = new_val
+
+	elif stat == stat_name + ".bounce_spin_boost":
+		bounce_spin_boost = new_val
+
+	elif stat == stat_name + ".cleave":
+		cleave = new_val
+
+	elif stat == stat_name + ".visible":
+		visible = new_val
+
+	elif stat == stat_name + ".scale":
+		scale = new_val
+
+	elif stat == stat_name + ".flipper_min":
+		flipper_min = new_val
 
 
 func cleave_check(body):
@@ -104,12 +111,15 @@ func flipper():
 
 
 func add_a_velocity(val):
-	stat_controller.set_base_stat("Rotater.angular_velocity",get_a_velocity()+(val*spin_dir))
+	stat_controller.set_base_stat(stat_name+".angular_velocity",get_a_velocity()+(val*spin_dir))
 
 func _ready():
-	if randf() > 0.5:
-		spin_dir = -1.0 
-		angulize.emit(spin_dir)
+	if spin_dir==0.0:
+		if randf() > 0.5:
+			spin_dir = -1.0 
+		else:
+			spin_dir = 1.0 
+	angulize.emit(spin_dir)
 	
 	connect_signals()
 	set_a_velocity(spin_dir * rotation_rate)
@@ -133,7 +143,7 @@ func _physics_process(delta):
 
 	var target_velocity = spin_dir * rotation_rate
 	var newa = move_toward(angular_velocity, target_velocity, normalizer_rate * delta)
-	stat_controller.set_base_stat("Rotater.angular_velocity", newa)
+	stat_controller.set_base_stat(stat_name+".angular_velocity", newa)
 
 
 func spin_bounce_boost():
@@ -159,9 +169,9 @@ func get_a_velocity():
 func set_a_velocity(val):
 	if locked:
 		return
-	stat_controller.set_base_stat("Rotater.angular_velocity", val)
+	stat_controller.set_base_stat(stat_name+".angular_velocity", val)
 
 func adjust_a_velocity(val):
 	if locked:
 		return
-	stat_controller.set_base_stat("Rotater.angular_velocity", val*spin_dir)
+	stat_controller.set_base_stat(stat_name+".angular_velocity", val*spin_dir)

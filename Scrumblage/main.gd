@@ -14,6 +14,7 @@ const TTS_WINS = preload("uid://d0xydcb1x07ug")
 
 var offseter:float=150.0
 var hor_offseter:float = 652
+var quotes = []
 
 var p1:Dictionary={}
 var p2:Dictionary={}
@@ -26,9 +27,9 @@ func winner_display():
 	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav",1,0.7)
 	await get_tree().create_timer(1.65).timeout
 	SoundQueue.play("res://Sounds/children-yay-sfx.wav",1,0.7)
+	await get_tree().process_frame
 	var nodes = get_tree().get_nodes_in_group("Main")
-	if nodes.size()<=0:
-		return
+
 	var delay = 0.85
 	var winner = nodes.front()
 	$Winner.visible=true
@@ -36,27 +37,27 @@ func winner_display():
 	var wtween = get_tree().create_tween()
 	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	
-	if winner == p1["BALL"]:
+	if winner == null:
+		$Winner/Label.text="TIE"
+		audio_stream_player.stream=TIE
+		audio_stream_player.play()
+		
+	elif winner == p1["BALL"]:
 		$VS/Left.visible=true
 		var tween = get_tree().create_tween()
 		tween.tween_property($VS/Left, "global_position", $VS/Left.global_position+Vector2(offsetter,0), delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-		
 		await get_tree().create_timer(1.65).timeout
+		quotes[0].visible=true
 		winner_audio(p1)
 		
 	elif winner == p2["BALL"]:
 		$VS/Right.visible=true
 		var tween = get_tree().create_tween()
 		tween.tween_property($VS/Right, "global_position", $VS/Right.global_position+Vector2(-offsetter,0), delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-		
 		await get_tree().create_timer(1.65).timeout
+		quotes[1].visible=true
 		winner_audio(p2)
 	
-	else:
-		print("Tie")
-		$Winner/Label.text="TIE"
-		audio_stream_player.stream=TIE
-		audio_stream_player.play()
 	
 func winner_audio(p):
 	audio_stream_player.stream=p["SFX_NAME"]
@@ -87,6 +88,15 @@ func _ready():
 	for i in get_tree().get_nodes_in_group("BStats"):
 		i.position=b_stat_marker.position+Vector2(counter%2*hor_offseter,floor(counter/2)*offseter)
 		counter+=1
+	
+	quotes = get_tree().get_nodes_in_group("WinQuote")
+	quotes[0].global_position=$WinQuoteRight.global_position
+	quotes[0].visible=false
+	quotes[0].right_win.visible=false
+	
+	quotes[1].global_position=$WinQuoteLeft.global_position
+	quotes[1].visible=false
+	quotes[1].left_win.visible=false
 	
 	var arts =get_tree().get_nodes_in_group("SplashArt")
 	

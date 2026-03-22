@@ -56,7 +56,7 @@ func _physics_process(delta):
 		
 	
 func counter():
-	if !Global.can_act(ball) or countering:
+	if !Global.can_act(ball) or countering or grappling:
 		return
 	
 	var dir = Global.dir_closest_ball(ball)

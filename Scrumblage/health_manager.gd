@@ -5,6 +5,9 @@ class_name HealthManager
 @export var hitprocessor:Node
 var health:int=100
 @export var max_health:int=100
+
+@export var stat_name:String="HealthManager"
+
 signal health_lost
 signal health_changed
 signal zero_health
@@ -21,8 +24,8 @@ func _ready():
 	hitprocessor.damaged.connect(hurt)
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
-	stat_controller.set_base_stat("HealthManager.health",health)
-	stat_controller.set_base_stat("HealthManager.max_health",max_health)
+	stat_controller.set_base_stat(stat_name+".health",health)
+	stat_controller.set_base_stat(stat_name+".max_health",max_health)
 	
 	EventManager.round_end.connect(decay_destruct)
 
@@ -43,35 +46,36 @@ func decay_destruct():
 	decay_destruct()
 	
 
-func update_stats(stat_name,new_val):
-	match stat_name:
-		"HealthManager.health":
-			print(health)
-			health=min(new_val,max_health)
-			health_lost.emit(health)
-			health_changed.emit(health)
-		"HealthManager.max_health":
-			max_health=new_val
+func update_stats(stat,new_val):
+	if stat_name+".health"==stat:
+		health=min(new_val,max_health)
+		health_lost.emit(health)
+		health_changed.emit(health)
+	elif stat_name+".max_health"==stat:
+		max_health=new_val
 		
 func hurt(dmg,critted):
 	if stat_controller.get_stat("Global.Enabled")==false or !EventManager.round_ongoing:
 		return
-	stat_controller.set_base_stat("HealthManager.health",max(health-dmg,0))
+	
+	if ball.name=="Shield":
+		print(health)
+	stat_controller.set_base_stat(stat_name+".health",max(health-dmg,0))
 	damaged.emit(dmg)
 	health_lost.emit(health)
 	health_changed.emit(health)
 
 func set_health(val):
-	stat_controller.set_base_stat("HealthManager.health",val)
+	stat_controller.set_base_stat(stat_name+".health",val)
 	
 	
 func increase_health(val):
 	
-	stat_controller.set_base_stat("HealthManager.health",health+val)
+	stat_controller.set_base_stat(stat_name+".health",health+val)
 
 
 func decrease_health(val):
-	stat_controller.set_base_stat("HealthManager.health",health-val)
+	stat_controller.set_base_stat(stat_name+".health",health-val)
 	
 	
 func check_dead(health):

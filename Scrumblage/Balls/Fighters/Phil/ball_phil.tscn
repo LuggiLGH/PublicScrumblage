@@ -30,6 +30,12 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
+[sub_resource type="LabelSettings" id="LabelSettings_skmew"]
+line_spacing = -3.0
+font_size = 28
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
 [node name="PhilBall" type="RigidBody2D" unique_id=1403036725]
 collision_layer = 112
 collision_mask = 17
@@ -43,6 +49,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4skmn")
+velocity = 580.0
+bounce_speed_boost = 400.0
 
 [node name="PhilScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_tm0tn")
@@ -88,14 +96,14 @@ texture = ExtResource("6_orr1p")
 [node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 texture = ExtResource("10_jnfyr")
 
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
 [node name="Pondering" type="Sprite2D" parent="Visuals" unique_id=656393294]
 visible = false
 position = Vector2(0.21546973, 0)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_meupe")
-
-[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -128,6 +136,9 @@ offset_left = 13.0
 offset_right = 624.0
 text = "Phil's got a couple brand new plans, but Shirt's not so sure..."
 
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Phil's Pills"
+
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_orr1p")
 
@@ -144,15 +155,34 @@ scale = Vector2(0.91, 0.91)
 texture = ExtResource("18_d1dow")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.9473626, 0.8661832, 0.017009366, 1)
-grid_value = Vector2(0.50344825, -0.80689657)
+modulate = Color(0.875003, 0.79345536, 0.010586794, 1)
+grid_value = Vector2(0.66206896, -0.8344827)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
-offset_left = 73.0
-offset_top = -117.0
-offset_right = 113.0
-offset_bottom = -77.0
-grid_value = Vector2(0.50344825, -0.80689657)
+offset_left = 96.0
+offset_top = -121.0
+offset_right = 136.0
+offset_bottom = -81.0
+grid_value = Vector2(0.66206896, -0.8344827)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.59, 0.31269997, 0.32194334, 1)
+offset_top = -60.0
+offset_bottom = 17.0
+text = "\"See Shirt, I told you it'd work!\""
+
+[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="3" unique_id=253387577]
+modulate = Color(0.3762, 0.16200002, 0.54, 1)
+offset_left = -192.0
+offset_top = -10.0
+offset_right = 214.0
+offset_bottom = 67.0
+text = "
+\"It shouldn't have!\""
+label_settings = SubResource("LabelSettings_skmew")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Bowling" type="TextureRect" parent="StatsUI/BallStatDisplay" unique_id=1837004926]
 layout_mode = 0

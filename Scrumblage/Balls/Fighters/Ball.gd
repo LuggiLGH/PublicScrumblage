@@ -17,8 +17,8 @@ var prefreeze_gravity:float
 
 var team :int
 
-@export var bounce_speed_boost :float = 480.0
-@export var normalizer_rate:float = 40.0
+@export var bounce_speed_boost :float = 350.0
+@export var normalizer_rate:float = 20.0
 
 @export var auto_cleave:bool=false
 @export var bouncable:bool=true
@@ -139,6 +139,9 @@ func add_velocity(val):
 	stat_controller.set_base_stat("Ball.linear_velocity",get_velocity()+val)
 
 func _physics_process(delta):
+	#if name=="HiroBall":
+		#
+		##print(linear_velocity.length())
 	var target_vel = linear_velocity.normalized() * velocity
 	var diff = target_vel - linear_velocity
 	var strength = (diff.length()/15.0) * normalizer_rate
@@ -168,7 +171,6 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 	state.linear_velocity = vel
 	prefreeze_l_velocity=state.linear_velocity 
 
-
 func hitstop_effect(truefalse):
 	if truefalse and freezed==false:
 		hitstop.emit(true)
@@ -193,16 +195,14 @@ func start_match():
 
 
 func _on_body_entered(body):
-	
-		
 	if body is StaticBody2D:
-		bounce_wall.emit(body)
 		bounce.emit()
+		bounce_wall.emit(body)
 		bounce_sound()
 		
 	if body is BallBodyBase:
 		bounce_ball.emit(body)
-		if !body.bouncable:
+		if !body.bouncable || !bouncable:
 			return
 		bounce.emit()
 		bounce_sound()

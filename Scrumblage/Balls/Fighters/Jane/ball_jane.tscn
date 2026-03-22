@@ -155,12 +155,10 @@ offset_left = -479.0
 offset_right = 521.0
 texture = ExtResource("22_5c7iw")
 
-[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.38716736, 0.2342396, 0.33314323, 1)
-grid_value = Vector2(0.11034483, 0.06896552)
-
-[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="5" unique_id=2127130666]
-grid_value = Vector2(0.11034483, 0.06896552)
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(859076928, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.45, 0.15712501, 0.1305, 1)
+text = "\"Can't catch what you
+can't see, darling!\""
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" method="_on_area_entered"]

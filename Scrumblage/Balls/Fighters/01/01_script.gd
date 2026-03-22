@@ -46,7 +46,7 @@ func clash_inc():
 	set_shot_count(shot_count+1)
 
 var lazer_hit=false
-
+var burntick =0
 func gun_hit(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
@@ -61,7 +61,9 @@ func gun_hit(data):
 		if id == "LAZER":
 			if !lazer_hit:
 				lazer_hit=true
-				StatusEffectManager.set_effect(victim,"BURNING",1)
+				burntick+=1
+				if burntick%2==0:
+					StatusEffectManager.set_effect(victim,"BURNING",1)
 				#meter_manager.lose_meter(10)
 		
 
@@ -75,20 +77,26 @@ func lazer():
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
 	rot_lock = dir.angle()
 	
-	sc.add_modifier("Rotater.locked",1,true,"LAZERLOCK")
-	sc.set_base_stat("Rotater.rotation_rate",0.1)
+	sc.set_base_stat("Rotater.rotation_rate",0)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Ball.velocity",25)
 	sc.set_base_stat("Mood.disabled",true)
 	counter=0.0
 	lazer_scale = 0.0
 	
-	Global.rotate_to(rotater,rot_lock,0.8)
-	await STimer.delay(2.2)
+	$"../Visuals/Lazering".visible=true
+	$"../CPUParticles2D".emitting=true
+	#Global.rotate_to(rotater,rot_lock,0.8)
+	SoundQueue.play("res://Sounds/laser-power-up_B_minor.wav",0.9,0.8)
+	await STimer.delay(1.8)
 	
+	$"../CPUParticles2D".emitting=false
+	rotater.aiming=true
+	rotater.aim_speed=0.01
 	if !Global.can_act(ball):
 		lazer_end()
 		return
+	lazer_sound()
 	
 	lazer_collision.disabled=false
 	lazering=true
@@ -107,19 +115,31 @@ func lazer():
 	await tween.finished
 	ball.set_velocity((ball.get_velocity()-Vector2.RIGHT.rotated(rotater.rotation)*500))
 		
-	
+@onready var lazer_start = $"../LazerStart"
+@onready var lazer_loop = $"../LazerLoop"
+@onready var lazer_ender = $"../LazerEnd"
+
+func lazer_sound():
+	lazer_start.play()
+	await lazer_start.finished
+	lazer_loop.play()
+	await lazer_loop.finished
+	lazer_ender.play()
+
 
 func lazer_end():
+	$"../LazerLoop".stop()
 	rot_lock=null
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=true
 	set_shot_count(3)
-	sc.remove_modifier("LAZERLOCK")
+	rotater.aiming=false
 	counter=0.0
 	lazering=false
+	$"../Visuals/Lazering".visible=false
 	lazer_collision.disabled=true
 	var retract_tween := create_tween()
-	sc.set_base_stat("Rotater.rotation_rate",2)
-	sc.set_base_stat("Rotater.bounce_spin_boost",4.0)
+	sc.set_base_stat("Rotater.rotation_rate",2.6)
+	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
 	sc.set_base_stat("Ball.velocity",500)
 	sc.set_base_stat("Mood.disabled",false)
 	retract_tween.tween_property(self, "lazer_scale", 0.01, 0.12)\
@@ -147,14 +167,16 @@ func _physics_process(delta):
 		width = width * lazer_scale
 		lazer_area.scale.y=width
 		lazer_tick+=delta
-		if lazer_tick>0.2 and behaviour_active:
+		if lazer_tick>0.25 and behaviour_active:
 			lazer_tick=0.0
 			var zapped = lazer_area.get_overlapping_bodies()
 			for i in zapped:
 				lazer_area._on_body_entered(i)
 			
 		if lazering:
-			meter_manager.lose_meter(30*delta)
+			meter_manager.lose_meter(40*delta)
+			
+			rotater.aim_speed=max(0.002,rotater.aim_speed-0.002*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
@@ -162,7 +184,7 @@ func _physics_process(delta):
 			lazer()
 	
 	if !active:
-		meter_manager.gain_meter(4.5*delta) 
+		meter_manager.gain_meter(3.5*delta) 
 		counter+=delta
 		if counter>4.25:
 			shoot()
@@ -177,7 +199,7 @@ func bullet_connect(amt:float,bullet):
 	if active:
 		return
 	if bullet.team==ball.team:
-		meter_manager.gain_meter(6.5)
+		meter_manager.gain_meter(6)
 
 func shoot():
 	if active==true:
@@ -189,7 +211,6 @@ func shoot():
 	var diff = wrapf(rot_lock - rotater.rotation, -PI, PI)
 	if sign(sc.get_stat("Rotater.angular_velocity"))!=sign(diff):
 		rotater.flipper()
-		
 	
 	sc.set_base_stat("Rotater.locked",true)
 	sc.set_base_stat("Rotater.rotation_rate",0.01)
@@ -197,7 +218,7 @@ func shoot():
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 		
 	counter=0.0
-	Global.rotate_to(rotater,rot_lock,0.1)
+	Global.rotate_to(rotater,rot_lock,0.2)
 	await STimer.delay(0.1)
 	
 	if !Global.can_act(ball):
@@ -218,7 +239,7 @@ func shoot_end():
 	sc.set_base_stat("Rotater.locked",false)
 	rot_lock=null
 	sc.set_base_stat("Rotater.rotation_rate",2.6)
-	sc.set_base_stat("Rotater.bounce_spin_boost",5.0)
+	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
 
 func set_shot_count(val):
 	shot_count=3
@@ -229,7 +250,7 @@ func scale_val():
 
 func shoot_bullet():
 	
-	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.1)
+	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.7)
 	set_shot_count(shot_count-1)
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
 	var newb = bullet_res.instantiate()

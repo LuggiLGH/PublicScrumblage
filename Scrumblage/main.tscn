@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="2_yaehf"]
+[ext_resource type="PackedScene" uid="uid://5mqxgsx8xa27" path="res://Balls/Fighters/Hyla/ball_hyla.tscn" id="3_074og"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="3_yaehf"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_yaehf"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://Confetti.tscn" id="5_cegan"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
@@ -17,6 +17,10 @@
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://crit_effect.tscn" id="16_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
+font_size = 84
+font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -33,10 +37,6 @@ size = Vector2(221, 2264)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
 size = Vector2(2180, 241.99992)
-
-[sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
-font_size = 84
-font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_vivmo"]
 colors = PackedColorArray(0.5322423, 0.5322424, 0.5322422, 1, 0.7919991, 0.79199916, 0.7919991, 1)
@@ -63,8 +63,8 @@ outline_size = 15
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_yaehf")
-ball2_res = ExtResource("3_yaehf")
+ball1_res = ExtResource("3_yaehf")
+ball2_res = ExtResource("3_074og")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -94,7 +94,18 @@ position = Vector2(1450, 153)
 scale = Vector2(-1, 1)
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
-position = Vector2(55, 27.07637)
+position = Vector2(55, 14.07637)
+
+[node name="Timer" type="Label" parent="Arena" unique_id=1077334379]
+offset_left = 523.0
+offset_top = -4.0
+offset_right = 705.0
+offset_bottom = 131.0
+text = "99"
+label_settings = SubResource("LabelSettings_7mycd")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_h2yge")
 
 [node name="StageBorder2" type="ColorRect" parent="Arena" unique_id=170767445]
 light_mask = 0
@@ -177,25 +188,20 @@ position = Vector2(759.9999, 1508)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
-[node name="Timer" type="Label" parent="." unique_id=1077334379]
-offset_left = 578.0
-offset_top = 21.07637
-offset_right = 760.0
-offset_bottom = 156.07637
-text = "99"
-label_settings = SubResource("LabelSettings_7mycd")
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("3_h2yge")
-
 [node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
-position = Vector2(8, 892.07635)
+position = Vector2(8, 876.07635)
 
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
-position = Vector2(325, 495)
+position = Vector2(325, 477)
 
 [node name="Spawnpos2" type="Marker2D" parent="." unique_id=1654661731]
-position = Vector2(984, 495)
+position = Vector2(984, 477)
+
+[node name="WinQuoteLeft" type="Marker2D" parent="." unique_id=914765847]
+position = Vector2(325, 477)
+
+[node name="WinQuoteRight" type="Marker2D" parent="." unique_id=655713137]
+position = Vector2(984, 477)
 
 [node name="VS" type="Control" parent="." unique_id=1889778736]
 visible = false
@@ -369,11 +375,30 @@ Hiro
 Somnia
 Jane
 Thong
+Phil
 Paprika
 Beta
+01
+Hyla
+Katie
+Kordell
+Hong
 
-PLANNED:
-01"
+FUTURE DLC:
+Aonani
+BishBosch
+DaveTheDummy
+HC8
+JoeFunn
+MachineGunGirl
+Okina
+Sable
+Scarlett
+SkidPump
+T7
+Tsumi
+Vicky
+"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1046662155]
 position = Vector2(912.668, 704.4554)

@@ -165,10 +165,10 @@ name_sound = ExtResource("19_awwtl")
 name_text = "Thong"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -499.0
-offset_top = -394.0
-offset_right = 501.0
-offset_bottom = 1006.0
+offset_left = -492.0
+offset_top = -417.0
+offset_right = 508.0
+offset_bottom = 983.0
 texture = ExtResource("18_mc603")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
@@ -181,6 +181,10 @@ offset_top = 101.0
 offset_right = -56.0
 offset_bottom = 141.0
 grid_value = Vector2(-0.66206896, 0.69655174)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1948559442, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.5921569, 0.8901961, 0.9647059, 1)
+text = "\"Aw, don't stop! <3\""
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1424438275 node_paths=PackedStringArray("ball")]
 script = ExtResource("19_mc603")

@@ -3,7 +3,7 @@ class_name HitProcessor
 @export var immune:bool=false
 @export var crit_immune:bool=false
 @export var ball:BallBodyBase
-@export var hitstop:float=0.12
+@export var hitstop:float=0.15
 @export var critstop:float=0.45
 @export var damage_scale:float=1.0
 @export var knockback_scale:float=1.0
@@ -50,6 +50,7 @@ func update_stats(stat_name,new_val):
 func hit_reg(data):
 	if immune or health_lock:
 		return
+	
 	var victim=data.get("VICTIM",null)
 	var attacker=data.get("ATTACKER",null)
 	var dir = data.get("DIRECTION",null)
@@ -60,7 +61,7 @@ func hit_reg(data):
 	var dmg = data.get("DAMAGE",0.0)
 	var val_hitstop = data.get("HITSTOP_OVERRIDE",hitstop)
 	var type = data.get("TYPE",null)
-	var sfx = data.get("SFX",hurt_sfx)
+	var sfx = data.get("SFX","")
 	var id = data.get("ID","")
 	
 	if victim==ball:
@@ -94,10 +95,11 @@ func hit_reg(data):
 		ball.got_hit.emit()
 		HitstopManager.set_histop(val_hitstop)
 		var critted=false
+		var reduced=false
 		##Check if it crits
 		if crit_chance!=null:
 			##If it crits
-			if randf()<crit_chance and crit_immune==false:
+			if randf()<crit_chance and (crit_immune==false or crit_chance==1.0):
 				critted=true
 				EventManager.critted.emit(ball)
 				if attacker!=null:
@@ -114,6 +116,7 @@ func hit_reg(data):
 					if damage_scale<1.0:
 						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
 						if reduced_dmg<dmg:
+							reduced=true
 							if !mute_numbers:
 								
 								PopUpManager.damage_number(reduced_dmg, ball.global_position,"REDUCED")
@@ -139,9 +142,22 @@ func hit_reg(data):
 		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg}
 	
 		EventManager._successfully_damaged_.emit(success_data)
+		
+		##PLAYING HIT NOISE
 		if dmg!=0.0:
-			if sfx!="" and !critted:
-				SoundQueue.play(sfx,1+0.25*(randf()-0.5),1)
+			if !critted:
+				var volume_mod=1.0
+				var pitch_mod=1.0
+				##If no sfx were sent, then we use default 
+				if sfx=="":
+					if reduced:
+						sfx = hurt_sfx
+						volume_mod=0.65
+						pitch_mod=0.7
+					else:
+						sfx = hurt_sfx
+				
+				SoundQueue.play(sfx,pitch_mod+0.25*(randf()-0.5),volume_mod)
 			damaged.emit(dmg,critted)
 			
 	##If we hit someone

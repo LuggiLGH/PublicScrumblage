@@ -31,26 +31,32 @@ func meter_gain(data):
 func update_scale():
 	var scl=0.4
 	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+scl*scaler()))
-	sc.set_base_stat("Visuals.scale",Vector2(1,1)*(1+scl*scaler()))
+	sc.set_base_stat("Visuals.scale",Vector2(1.3,1.3)*(1+scl*scaler()))
 	aggressive.effect_offset=80*(1+scl*scaler())
 	sc.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
 	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.65*scaler())
 
 	if active:
-		sc.set_base_stat("HitboxDamager.damage",5)
+		sc.set_base_stat("HitboxDamager.damage",ability_damage)
 	else:
 		
-		sc.set_base_stat("HitboxDamager.damage",3)
+		sc.set_base_stat("HitboxDamager.damage",base_damage)
 		
+
+var base_damage = 3
+var ability_damage = 5
 
 func scaler():
 	return (meter_manager.meter/100.0)
-
+	
+var runthrough=true
 func ability():
 	if active==false:
-		ball.set_collision_mask_value(5,false)
-		
-		ball.set_collision_layer_value(1,true)
+		if runthrough:
+			ball.set_collision_mask_value(5,false)
+			ball.set_collision_layer_value(1,true)
+			ball.bouncable=false
+			
 		ball.bounce_sfx = "res://Sounds/heavy_bounce.wav"
 		active=true
 		sc.set_base_stat("ContactDamage.enabled",true)
@@ -70,8 +76,10 @@ func ability():
 		
 		
 func ability_end():
-	ball.set_collision_mask_value(5,true)
-	ball.set_collision_layer_value(1,false)
+	if runthrough:
+		ball.set_collision_mask_value(5,true)
+		ball.set_collision_layer_value(1,false)
+		ball.bouncable=true
 	ball.bounce_sfx="res://Sounds/chopwoodz-bounce.wav"
 	sc.set_base_stat("ContactDamage.enabled",false)
 	sc.set_base_stat("Rotater.cleave",false)
@@ -88,16 +96,17 @@ func ability_end():
 	sc.set_base_stat("Mood.trigger_chance",0.3)
 	sc.set_base_stat("ClashBouncer.disable",false)
 
-
+var lose_meter_rate=12.5
+var gain_meter_rate=4
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	if active and !ball.freezed:
-		meter_manager.lose_meter(12.5*delta)
+		meter_manager.lose_meter(lose_meter_rate*delta)
 		update_scale()
 		if meter_manager.meter==0.0:
 			ability_end()
 		
 	if active==false:
-		meter_manager.gain_meter(4*delta)
+		meter_manager.gain_meter(gain_meter_rate*delta)
 		update_scale()

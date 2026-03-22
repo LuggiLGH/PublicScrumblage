@@ -178,12 +178,16 @@ offset_right = 40.0
 offset_bottom = -52.0
 grid_value = Vector2(0, -0.63448274)
 
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1981925345, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.47067475, 0.10049999, 0.67, 1)
+text = "\"Good grief.\""
+
 [node name="FistBall" type="Node" parent="." unique_id=1695342565]
 process_mode = 1
 
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]
 position = Vector2(321, -2)
-collision_layer = 33
+collision_layer = 288
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
 can_sleep = false
@@ -199,6 +203,7 @@ groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 830.0
 bounce_speed_boost = 560.0
 normalizer_rate = 70.0
+bouncable = false
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 
 [node name="Visuals" parent="FistBall/FistBall" unique_id=1576511086 node_paths=PackedStringArray("ball") instance=ExtResource("5_ml0ku")]

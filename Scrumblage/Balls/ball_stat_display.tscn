@@ -12,6 +12,8 @@
 [ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Sounds/VSNames/name_mandalyn.wav" id="10_xnscd"]
 [ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="11_iwjtb"]
 [ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="11_xnscd"]
+[ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="13_cslqb"]
+[ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="13_hh7eg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
 font_size = 34
@@ -33,7 +35,14 @@ font = SubResource("SystemFont_xnscd")
 font_size = 34
 font_color = Color(0.9025, 0.95, 0.95, 0.6901961)
 
+[sub_resource type="LabelSettings" id="LabelSettings_skmew"]
+line_spacing = -3.0
+font_size = 28
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
 [node name="BallStatDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("healthbar", "meterbar", "health_label", "health_chaser")]
+process_mode = 1
 z_index = -5
 layout_mode = 3
 anchors_preset = 0
@@ -212,5 +221,33 @@ offset_left = -477.0
 offset_top = 240.0
 offset_right = -437.0
 offset_bottom = 280.0
+
+[node name="WinSpeech" type="Node" parent="." unique_id=1137886210]
+
+[node name="WinBubble" type="Node2D" parent="WinSpeech" unique_id=196405612]
+z_index = 15
+position = Vector2(310, 981)
+script = ExtResource("13_cslqb")
+
+[node name="LeftWin" type="Sprite2D" parent="WinSpeech/WinBubble" unique_id=1833041990]
+modulate = Color(0, 0, 0, 0.77254903)
+texture = ExtResource("13_hh7eg")
+
+[node name="RightWin" type="Sprite2D" parent="WinSpeech/WinBubble" unique_id=755063721]
+modulate = Color(0, 0, 0, 0.77254903)
+position = Vector2(20, 0)
+scale = Vector2(-1, 1)
+texture = ExtResource("13_hh7eg")
+
+[node name="Description" type="Label" parent="WinSpeech/WinBubble" unique_id=1685678756]
+offset_left = -192.0
+offset_top = -66.0
+offset_right = 214.0
+offset_bottom = 67.0
+text = "\"I'm saying awesomoe windquote\""
+label_settings = SubResource("LabelSettings_skmew")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [editable path="VsSplash/SPLASHART/AlignmentChart"]

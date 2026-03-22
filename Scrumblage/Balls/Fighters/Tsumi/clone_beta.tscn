@@ -4,10 +4,8 @@
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_chy02"]
 [ext_resource type="Script" uid="uid://cc1rbo5fat43q" path="res://Balls/Fighters/Tsumi/clone_beta_script.gd" id="2_j6w8i"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_f7pbg"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_oe6m5"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="6_2mj3v"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_gvwg4"]
 [ext_resource type="Texture2D" uid="uid://bkc6jyq36dawm" path="res://Balls/Fighters/Tsumi/Clone_beta_sprite.png" id="7_sw28y"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="9_fqfql"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="10_6hfkj"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_ptf8q"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="12_2vk0t"]
@@ -63,29 +61,27 @@ contact_damage = 4
 script = ExtResource("4_f7pbg")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=23027582]
-script = ExtResource("5_oe6m5")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_gvwg4")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=685285512 node_paths=PackedStringArray("ball") instance=ExtResource("6_2mj3v")]
-ball = NodePath("../..")
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+scale = Vector2(0.82, 0.82)
 
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=756198455]
-scale = Vector2(0.72, 0.72)
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("7_sw28y")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=159694850]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.72, 0.72)
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("7_sw28y")
 
-[node name="HealthLabel" parent="Visuals" unique_id=2012957825 node_paths=PackedStringArray("health_component") instance=ExtResource("9_fqfql")]
-offset_left = -42.0
-offset_top = 65.0
-offset_right = 44.0
-offset_bottom = 134.0
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+offset_left = -51.0
+offset_top = 59.0
+offset_right = 35.0
+offset_bottom = 128.0
+scale = Vector2(1.2, 1.2)
 health_component = NodePath("../../HealthManager")
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -141,8 +137,7 @@ shape = SubResource("CapsuleShape2D_s2kti")
 [node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=99515316 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_v3bxe")
 ball = NodePath("../../../../..")
-damage = 4
-crit_chance = 0.0
+damage = 2
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=641149660 node_paths=PackedStringArray("ball")]
 script = ExtResource("16_jdnul")
@@ -167,3 +162,5 @@ script = ExtResource("19_rvb7b")
 [connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

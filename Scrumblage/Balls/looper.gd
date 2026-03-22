@@ -9,7 +9,7 @@ var target_time:float
 func _ready():
 	target_time=(delay_time+randf()*added_rand_time)
 	
-func _physics_process(delta):
+func _process(delta):
 	if HitstopManager.hitstopped:
 		return
 	timer+=delta

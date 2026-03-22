@@ -56,8 +56,7 @@ ball = NodePath("..")
 [node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
 script = ExtResource("4_wmol3")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_ghjk5")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 instance=ExtResource("5_ghjk5")]
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
 scale = Vector2(1.3, 1.3)
@@ -80,7 +79,7 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer", "mood_trigger")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
 script = ExtResource("9_clhvo")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
@@ -89,7 +88,6 @@ rotation_rate = 0.5
 normalizer_rate = 5.0
 bounce_spin_boost = 0.01
 cleave = true
-mood_trigger = NodePath("../Aggressive")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -152,21 +150,25 @@ offset_right = -83.0
 offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="0" unique_id=634706039]
-metadata/_edit_use_anchors_ = true
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="1" unique_id=1921250255]
+text = "Hiro the Hero"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="3" unique_id=794553254]
+text = "Level up "
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="1" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="2" unique_id=1728433949]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="2" unique_id=634706039]
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_medgf")
 metadata/_edit_use_anchors_ = true
 
-[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
-text = "Hiro the Hero"
-
-[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
-text = "Level up "
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(508223044, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.56078434, 0.92941177, 0.7254902, 1)
+text = "\"Couldn't break my smile.\""
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
@@ -176,3 +178,4 @@ text = "Level up "
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

@@ -178,15 +178,19 @@ offset_right = 393.0
 texture = ExtResource("22_g66e7")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.71316886, 0.9437445, 0.20272821, 1)
-grid_value = Vector2(-0.5862069, -0.5862069)
+modulate = Color(0.70924056, 0.91331667, 0.17235535, 1)
+grid_value = Vector2(-0.6689655, -0.64827585)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = -85.0
-offset_top = -85.0
-offset_right = -45.0
-offset_bottom = -45.0
-grid_value = Vector2(-0.5862069, -0.5862069)
+offset_left = -97.0
+offset_top = -94.0
+offset_right = -57.0
+offset_bottom = -54.0
+grid_value = Vector2(-0.6689655, -0.64827585)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.7882353, 0.18039216, 0.28235295, 1)
+text = "\"Really nice of you to keep running into my slashes!\""
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
