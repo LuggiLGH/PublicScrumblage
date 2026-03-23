@@ -97,7 +97,7 @@ func level_up():
 			sc.set_base_stat("HitboxDamager.self_knockback",0.0)
 		
 			sc.set_base_stat("Ball.bounce_speed_boost",420)
-			sc.set_base_stat("Rotater.bounce_spin_boost",8)
+			sc.set_base_stat("Rotater.bounce_spin_boost",9)
 			sc.set_base_stat("Rotater.rotation_rate",2)
 			sc.set_base_stat("Rotater.normalizer_rate",11)
 			sc.set_base_stat("Rotater.cleave",true)

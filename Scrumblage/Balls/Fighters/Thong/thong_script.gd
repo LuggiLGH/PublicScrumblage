@@ -8,6 +8,7 @@ var triggered=false
 @onready var hitbox_damager = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager"
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 
+var kiss_cd=1.0
 func _ready():
 	super()
 	EventManager._successfully_damaged_.connect(hit_check)
@@ -17,22 +18,25 @@ func _ready():
 	EventManager.status_effected.connect(status_handle)
 	ball.bounce_ball.connect(kiss_check)
 
-
 var kiss_ignore = []
 
 func kiss_check(b:BallBodyBase):
-	if kiss_ignore.has(b) or !b.is_in_group("Main"):
+	if !behaviour_active or kiss_cd>0.0:
 		return
-	if randf()<1:
+	if kiss_ignore.has(b) or( !b.is_in_group("Main") and !b.is_in_group("Minion")):
+		return
+	if randf()<0.15:
 		kiss(b)
 
-
 func kiss(b:BallBodyBase):
+	kiss_cd=2.0
+	#if ball.stat_controller.get_stat("HealthManager.health")<b.stat_controller.get_stat("HealthManager.health"):
+		#return
 	#kiss_ignore.append(b)
 	$"../Visuals/Kiss".visible=true
 	HitstopManager.set_histop(0.2)
 	SoundQueue.play("res://Sounds/kiss-sfx.wav")
-	await HitstopManager.resume
+	
 	var kiss_sprite=Sprite2D.new()
 	
 	kiss_sprite.texture=load("res://Balls/Fighters/Thong/orbkiss.png")
@@ -43,6 +47,7 @@ func kiss(b:BallBodyBase):
 		var offset = random_dir * random_dist
 		kiss_sprite.position=offset
 		kiss_sprite.rotation = deg_to_rad(randf_range(-25, 25))
+	await HitstopManager.resume
 	$"../Visuals/Kiss".visible=false
 	return
 
@@ -54,11 +59,11 @@ func status_handle(data):
 	if victim==ball:
 
 		if strength != -1:
-			if type =="SLEEPING":
+			if sc.get_stat("BehaviourScript.behaviour_active")==false:
 				sc.set_base_stat("HitProcessor.immune",false)
 		else:
 			
-			if type =="SLEEPING":
+			if sc.get_stat("BehaviourScript.behaviour_active")==true:
 				sc.set_base_stat("HitProcessor.immune",active)
 				
 
@@ -101,7 +106,8 @@ func hit_check(data):
 				#return
 			#meter_manager.lose_meter(25*mul)
 			#charge_end()
-			
+	elif victim==ball:
+		kiss_cd+=1.0
 		
 func charge():
 	if active==true or triggered==true:
@@ -149,25 +155,26 @@ func charge_end():
 	sc.set_base_stat("Ball.velocity",500)
 	sc.set_base_stat("Rotater.rotation_rate",1)
 	sc.set_base_stat("Rotater.normalizer_rate",7)
-	sc.set_base_stat("Rotater.bounce_spin_boost",2.7)
+	sc.set_base_stat("Rotater.bounce_spin_boost",3)
 	sc.set_base_stat("Rotater.flipper_min",10)
 	sc.set_base_stat("Rotater.cleave",false)
 	sc.set_base_stat("ClashBouncer.disable",false)
 	sc.set_base_stat("HitboxDamager.self_knockback",150.0)
 	sc.set_base_stat("HitboxDamager.knockback",100.0)
-	sc.set_base_stat("HitboxDamager.crit_chance",0.065)
-	sc.set_base_stat("Mood.trigger_chance",0.2)
+	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
+	sc.set_base_stat("Mood.trigger_chance",0.15)
 
 
 func _physics_process(delta):
 	if ball.freezed==true:
 		return
+	kiss_cd=max(0.0,kiss_cd-delta)
 	if active:
 		var val = ball.get_velocity().angle()
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(40*delta)
+		meter_manager.lose_meter(35*delta)
 		if meter_manager.meter<=0:
 			charge_end()
 			

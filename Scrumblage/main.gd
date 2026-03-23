@@ -43,7 +43,7 @@ func winner_display():
 		
 	elif winner == p1["BALL"]:
 		$VS/Left.visible=true
-		#quotes[0].fade_in()
+		quotes[0].fade_in()
 		var tween = get_tree().create_tween()
 		tween.tween_property($VS/Left, "global_position", $VS/Left.global_position+Vector2(offsetter,0), delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 		await get_tree().create_timer(1.65).timeout
@@ -51,7 +51,7 @@ func winner_display():
 		
 	elif winner == p2["BALL"]:
 		$VS/Right.visible=true
-		#quotes[1].fade_in()
+		quotes[1].fade_in()
 		var tween = get_tree().create_tween()
 		tween.tween_property($VS/Right, "global_position", $VS/Right.global_position+Vector2(-offsetter,0), delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 		await get_tree().create_timer(1.65).timeout

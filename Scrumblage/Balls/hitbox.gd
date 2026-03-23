@@ -60,8 +60,6 @@ func _physics_process(delta):
 		if body_check(i):
 			stuff.append(i)
 				
-			if ball.name=="Shield":
-				print(i)
 	
 	
 	for i in ignore_tick.keys():
@@ -84,7 +82,17 @@ func area_check(area):
 			#hit_hitbox_emit.emit(area)
 
 func body_check(body):
-	if body is BallBodyBase and body!=ball and !ignore_tick.keys().has(body)and !ignore_list.has(body):
+	if body is BallBodyBase and body!=ball:
+		
+		
+		if ignore_tick.keys().has(body) or ignore_list.has(body):
+			return
+		
+		if body.dodges(ball):
+			ignore_tick[body]=Global.DODGE_DURATION
+			return
+	
+		
 		ignore_tick[body]=tick_wait
 		hit_ball.emit(body)
 		hit_ball_emit.emit()

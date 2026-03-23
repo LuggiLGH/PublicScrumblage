@@ -121,7 +121,7 @@ func _physics_process(delta):
 			install=false
 			sc.remove_modifier("HONGINSTALL")
 			
-			sc.set_base_stat("Mood.trigger_chance",0.3)
+			sc.set_base_stat("Mood.trigger_chance",0.15)
 			ball.modulate=(Color(1.0, 1.0, 1.0, 1.0))
 			$"../Rotater".rotation_rate/=2.5
 		
@@ -206,7 +206,7 @@ func install_meter():
 	install=true
 	$"../Rotater".rotation_rate*=2.5
 	sc.add_modifier("Ball.velocity",0,200,"HONGINSTALL")
-	sc.set_base_stat("Mood.trigger_chance",0.5)
+	sc.set_base_stat("Mood.trigger_chance",0.4)
 	ball.modulate=(Color(0.423, 0.423, 0.423, 1.0))
 	
 	await STimer.delay(0.5)

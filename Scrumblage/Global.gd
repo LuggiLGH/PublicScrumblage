@@ -1,6 +1,7 @@
 extends Node
 
-const ALT_SCALE:float=0.334
+const ALT_SCALE:float=0.25
+const DODGE_DURATION:int=15
 var center :Vector2
 var team_fight=false
 var round_remaining:int=0

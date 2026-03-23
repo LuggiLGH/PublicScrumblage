@@ -56,8 +56,7 @@ ball = NodePath("..")
 [node name="Visuals" type="Node2D" parent="." unique_id=835766886]
 script = ExtResource("4_322al")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1106706105 node_paths=PackedStringArray("ball") instance=ExtResource("5_rosqp")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=1106706105 instance=ExtResource("5_rosqp")]
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=1121333917]
 scale = Vector2(0.6, 0.6)
@@ -139,22 +138,20 @@ script = ExtResource("20_sg0us")
 
 [node name="StatsUI" type="Node" parent="." unique_id=24256752]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=1663641561 node_paths=PackedStringArray("health_manager", "meter_manager") instance=ExtResource("21_sdito")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=1663641561 instance=ExtResource("21_sdito")]
 offset_left = -123.0
 offset_top = 101.0
 offset_right = -83.0
 offset_bottom = 141.0
-health_manager = NodePath("../../HealthManager")
-meter_manager = NodePath("../../MeterManager")
-metadata/_edit_use_anchors_ = true
-
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="0" unique_id=1875357996]
 metadata/_edit_use_anchors_ = true
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="2" unique_id=1728433949]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="2" unique_id=634706039]
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("5_pii7p")
 metadata/_edit_use_anchors_ = true
 
@@ -200,3 +197,4 @@ trigger_chance = 0.25
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

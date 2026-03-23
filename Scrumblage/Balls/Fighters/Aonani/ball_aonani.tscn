@@ -200,6 +200,7 @@ max_health = 120
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("15_6pbgj")
+meter_progress = 6.5
 
 [node name="StatsUI" type="Node" parent="." unique_id=137483384]
 

@@ -56,8 +56,6 @@ func _physics_process(delta):
 		if cd <= 0.0:
 			set_active(false)
 	
-	meter_manager.gain_meter(6.5 * delta)
-	
 	if !laser_active:
 		return
 	

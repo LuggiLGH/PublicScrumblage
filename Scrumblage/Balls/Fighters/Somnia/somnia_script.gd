@@ -62,7 +62,7 @@ func sleep_text():
 	$"../StatsUI/BallStatDisplay/LV".text="SLEEP: "+str(future_val)
 
 
-var sleep_amount=0.5
+var sleep_amount=1.0
 func sleep_val():
 	return sleep_amount
 	

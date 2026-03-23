@@ -112,9 +112,9 @@ func ability():
 func update_aggre():
 	sneaky.aggress=souls.size()>0
 	if souls.size()>0:
-		sc.set_base_stat("Mood.trigger_chance",0.4)
+		sc.set_base_stat("Mood.trigger_chance",0.35)
 	else:
-		sc.set_base_stat("Mood.trigger_chance",0.25)
+		sc.set_base_stat("Mood.trigger_chance",0.15)
 	
 func queue_soul(s):
 	if is_instance_valid(s):

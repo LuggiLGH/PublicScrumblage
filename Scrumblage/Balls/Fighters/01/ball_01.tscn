@@ -127,7 +127,7 @@ collision_layer = 0
 collision_mask = 64
 script = ExtResource("9_ngm6x")
 ball = NodePath("../..")
-tick_wait = 4
+tick_wait = 6
 type = ""
 id = "LAZER"
 stat_name = "LazerHitbox"
@@ -252,7 +252,14 @@ offset_right = -83.0
 offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" parent_id_path=PackedInt32Array(1663641561, 794553254) index="0" unique_id=522021847]
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="1" unique_id=1921250255]
+text = "01 THE ROBOFIGHTER"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
+text = "Fires aimed bullets from his arm.
+Overtime he stores energy and releases it into an energy beam."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "MaxOKE"
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=368834551]

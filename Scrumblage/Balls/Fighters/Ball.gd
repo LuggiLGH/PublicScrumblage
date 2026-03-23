@@ -24,6 +24,8 @@ var team :int
 @export var bouncable:bool=true
 @export var bounce_sfx:String="res://Sounds/chopwoodz-bounce.wav"
 
+@export var dodge_rate:float = 0.0
+
 signal hitstop
 signal starter
 signal got_hit
@@ -45,7 +47,22 @@ func _init():
 	add_child(sc)
 	stat_controller=sc
 	custom_integrator=true
+
+func dodges(source_ball):
+	if dodge_rate>randf() and source_ball.team!=team:
+		dodge_effect()
+		return true
+	return false
 	
+
+		
+func dodge_effect():
+	PopUpManager.pop_text("DODGE",global_position)
+	HitstopManager.set_histop(0.2)
+	SoundQueue.play("res://Sounds/teleport.wav")
+	visible=false
+	await HitstopManager.resume
+	visible=true
 
 func _enter_tree():
 	EventManager.critted.connect(critted)
@@ -62,6 +79,7 @@ func _enter_tree():
 	stat_controller.set_base_stat("Ball.bounce_speed_boost",bounce_speed_boost)
 	stat_controller.set_base_stat("Ball.normalizer_rate",normalizer_rate)
 	stat_controller.set_base_stat("Ball.gravity_scale",gravity_scale)
+	stat_controller.set_base_stat("Ball.dodge_rate",dodge_rate)
 	stat_controller.set_base_stat("Global.Enabled",enabled)
 
 func destruction():
@@ -89,6 +107,8 @@ func update_stats(stat_name,new_val):
 				set_deferred("process_mode",Node.PROCESS_MODE_DISABLED)
 		"Ball.velocity":
 			velocity=new_val
+		"Ball.dodge_rate":
+			dodge_rate=new_val
 		"Ball.freeze":
 			await get_tree().physics_frame
 			

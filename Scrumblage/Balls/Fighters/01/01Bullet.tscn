@@ -46,6 +46,7 @@ collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
 type = "PROJECTILE"
+id = "01Bullet"
 
 [node name="Sprite2D" type="Sprite2D" parent="BulletHitbox" unique_id=209735902]
 scale = Vector2(0.1, 0.1)

@@ -29,14 +29,13 @@ func status_lazer(data):
 	if victim==ball:
 
 		if strength != -1:
-			if type =="SLEEPING" or type == "PETRIFY":
+			if sc.get_stat("BehaviourScript.behaviour_active")==false:
 				lazer_area.visible=false
 				$"../Rotater/LazerArea/CollisionShape2D".disabled=true
 		else:
 			
-			if type =="SLEEPING" or type == "PETRIFY":
+			if sc.get_stat("BehaviourScript.behaviour_active")==true:
 				lazer_area.visible=lazering
-				
 				$"../Rotater/LazerArea/CollisionShape2D".disabled=!lazering
 
 
@@ -58,12 +57,12 @@ func gun_hit(data):
 			if crit:
 				inc = 2
 			set_shot_count(shot_count+inc)
-		if id == "LAZER":
-			if !lazer_hit:
-				lazer_hit=true
-				burntick+=1
-				if burntick%2==0:
-					StatusEffectManager.set_effect(victim,"BURNING",1)
+		#if id == "LAZER":
+			#if !lazer_hit:
+				#lazer_hit=true
+				#burntick+=1
+				#if burntick%2==0:
+					#StatusEffectManager.set_effect(victim,"BURNING",1)
 				#meter_manager.lose_meter(10)
 		
 
@@ -86,13 +85,13 @@ func lazer():
 	
 	$"../Visuals/Lazering".visible=true
 	$"../CPUParticles2D".emitting=true
-	#Global.rotate_to(rotater,rot_lock,0.8)
+	Global.rotate_to(rotater,rot_lock,0.8)
 	SoundQueue.play("res://Sounds/laser-power-up_B_minor.wav",0.9,0.8)
-	await STimer.delay(1.8)
+	await STimer.delay(2.2)
 	
 	$"../CPUParticles2D".emitting=false
 	rotater.aiming=true
-	rotater.aim_speed=0.012
+	rotater.aim_speed=0.01
 	if !Global.can_act(ball):
 		lazer_end()
 		return
@@ -167,14 +166,14 @@ func _physics_process(delta):
 		width = width * lazer_scale
 		lazer_area.scale.y=width
 		lazer_tick+=delta
-		if lazer_tick>0.25 and behaviour_active:
-			lazer_tick=0.0
-			var zapped = lazer_area.get_overlapping_bodies()
-			for i in zapped:
-				lazer_area._on_body_entered(i)
+		#if lazer_tick>0.25 and behaviour_active:
+			#lazer_tick=0.0
+			#var zapped = lazer_area.get_overlapping_bodies()
+			#for i in zapped:
+				#lazer_area._on_body_entered(i)
 			
 		if lazering:
-			meter_manager.lose_meter(40*delta)
+			meter_manager.lose_meter(30*delta)
 			
 			rotater.aim_speed=max(0.003,rotater.aim_speed-0.002*delta)
 			if meter_manager.meter<=0:
@@ -199,7 +198,7 @@ func bullet_connect(amt:float,bullet):
 	if active:
 		return
 	if bullet.team==ball.team:
-		meter_manager.gain_meter(6)
+		meter_manager.gain_meter(amt)
 
 func shoot():
 	if active==true:

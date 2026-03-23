@@ -11,6 +11,7 @@ var meter_disabled=false
 func _ready():
 	EventManager.round_end.connect(disable_meter)
 
+
 func disable_meter():
 	meter_disabled=true
 

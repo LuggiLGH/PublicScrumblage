@@ -201,7 +201,7 @@ grid_value = Vector2(-0.63448274, 0.31724137)
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
 modulate = Color(0.47843137, 0.68235296, 1, 1)
 text = "“You’re not waking up
-from this”"
+from this!”"
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay" unique_id=1263340200]
 z_index = 3

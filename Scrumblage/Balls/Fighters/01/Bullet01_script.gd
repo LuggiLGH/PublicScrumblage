@@ -14,11 +14,12 @@ func bounced():
 func hit_check(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
+	if victim.is_in_group("AntiInteract"):
+		return
 	if attacker==ball:
 		delete()
 		if !victim.is_in_group("Main"):
-			if !victim.is_in_group("AntiInteract"):
-				connected.emit(meter_gain*Global.ALT_SCALE)
+			connected.emit(meter_gain*Global.ALT_SCALE)
 				
 			return
 		connected.emit(meter_gain)

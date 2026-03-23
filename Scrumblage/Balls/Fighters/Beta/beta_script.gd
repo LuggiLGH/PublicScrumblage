@@ -71,7 +71,7 @@ func ability():
 		sc.set_base_stat("HitboxDamager.self_knockback",0.0)
 		sc.set_base_stat("HitProcessor.knockback_scale",0.0)
 		
-		sc.set_base_stat("Mood.trigger_chance",0.0)
+		sc.set_base_stat("Mood.disabled",true)
 		sc.set_base_stat("ClashBouncer.disable",true)
 		
 		
@@ -93,7 +93,7 @@ func ability_end():
 	sc.set_base_stat("HitboxDamager.self_knockback",35.0)
 	active=false
 	
-	sc.set_base_stat("Mood.trigger_chance",0.3)
+	sc.set_base_stat("Mood.disabled",false)
 	sc.set_base_stat("ClashBouncer.disable",false)
 
 var lose_meter_rate=12.5

@@ -162,7 +162,7 @@ func _physics_process(delta):
 			lazer()
 	
 	if !active:
-		meter_manager.gain_meter(4.5*delta) 
+		#meter_manager.gain_meter(4.5*delta) 
 		counter+=delta
 		if counter>4.25:
 			shoot()

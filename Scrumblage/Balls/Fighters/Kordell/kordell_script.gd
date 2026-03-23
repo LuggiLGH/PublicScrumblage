@@ -61,7 +61,8 @@ func impact(data):
 func update_scale():
 	sc.set_base_stat("Ball.velocity", 1000.0 + 2250.0 * pow(scale_val(), 1.5))
 	sc.set_base_stat("ContactDamager.contact_damage", 2 + 3 * scale_val())
-	sc.set_base_stat("HitProcessor.damage_scale", 1.0 - 0.5 * scale_val())
+	
+	sc.set_base_stat("Ball.dodge_rate",0.5 * scale_val())
 
 func scale_val():
 	return pow(min(1.0, float(meter_manager.meter) / float(meter_manager.max_meter)), 1.5)
@@ -77,7 +78,6 @@ func _physics_process(delta):
 	if ball.freezed:
 		return
 	
-	meter_manager.gain_meter(10 * delta)
 	update_scale()
 
 func _process(delta):

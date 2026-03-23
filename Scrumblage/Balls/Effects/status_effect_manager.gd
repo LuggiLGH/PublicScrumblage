@@ -29,11 +29,18 @@ func set_effect(ball:BallBodyBase,type:String,strength:float):
 	var _effects = get_effects(ball)
 	var _efct = _effects.get(type,null)
 	if _efct == null:
-		EventManager.status_effected.emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength})
-		return _create_effect(ball,type,strength)
+		var val =  _create_effect(ball,type,strength)
+		delay_emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength})
+		return val
 	else:
-		EventManager.status_effected.emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength})
-		return _efct.update(strength)
+		var val = _efct.update(strength)
+		delay_emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength})
+		return val
+
+
+func delay_emit(data):
+	await get_tree().process_frame
+	EventManager.status_effected.emit(data)
 
 func _create_effect(ball:BallBodyBase,type:String,strength:float):
 	var effect:StatusEffect = effect_list[type].instantiate()

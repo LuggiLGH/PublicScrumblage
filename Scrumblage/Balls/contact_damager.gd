@@ -51,6 +51,11 @@ func update_stats(stat_name,new_val):
 func direct_hit(body:BallBodyBase):
 	if body.team==ball.team:
 		return
+	
+	if body.dodges(body):
+		ignore_tick[body]=Global.DODGE_DURATION
+		return
+	
 	if ignore_list.has(body) or !enabled or ignore_tick.get(body,0.0)>0.0:
 		return
 	

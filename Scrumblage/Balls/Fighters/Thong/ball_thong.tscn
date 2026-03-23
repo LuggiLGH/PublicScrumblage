@@ -82,9 +82,9 @@ ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 1.0
-normalizer_rate = 4.0
-bounce_spin_boost = 3.4
-flipper_min = 7.0
+normalizer_rate = 7.0
+bounce_spin_boost = 3.0
+flipper_min = 10.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1504887870 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -110,6 +110,7 @@ ball = NodePath("../../../../..")
 damage = 2
 knockback = 100.0
 self_knockback = 150.0
+crit_chance = 0.0
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1878178012]
 position = Vector2(-1, 0)

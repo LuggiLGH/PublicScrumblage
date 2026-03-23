@@ -117,7 +117,7 @@ func done_think():
 	think_sprite.visible=false
 	
 	finished_pondering.emit()
-	sc.set_base_stat("Mood.trigger_chance",0.2)
+	sc.set_base_stat("Mood.disabled",false)
 	thinking.visible=false
 	
 	##Shield Move
@@ -137,7 +137,6 @@ func _process(delta):
 	if ball.freezed:
 		return
 	
-	meter_manager.gain_meter(6*delta) 
 	
 	if pondering:
 		ponder_counter+=delta
@@ -153,7 +152,7 @@ func _process(delta):
 	
 
 func ponder():
-	sc.set_base_stat("Mood.trigger_chance",0.0)
+	sc.set_base_stat("Mood.disabled",true)
 	ponder_counter=0.0
 	pondering=true
 	

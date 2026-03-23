@@ -199,11 +199,15 @@ offset_right = 84.0
 offset_bottom = 183.0
 
 [node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
-text = "HIRO THE HIRO"
+text = "T7 THE SUPERHERO"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Intrepid hero who levels-up from combat.
-Not much else to note, there isn't much going on in there."
+text = "Ramps up his fist to gain power. 
+At max ramp he activates his rocket boots and has guarenteed crits.
+At 20% health he enters his phosphorant pink form."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Glislock"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_i38p2")

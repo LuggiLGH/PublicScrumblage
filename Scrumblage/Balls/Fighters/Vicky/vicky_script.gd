@@ -15,7 +15,6 @@ func _physics_process(delta):
 		return
 	reload_anim.rotation_degrees+=360*delta
 	
-	meter_manager.gain_meter(3.5*delta) 
 	
 	counter+=delta
 	if counter>0.75+rand_wait and shooting==false and reloading==false:

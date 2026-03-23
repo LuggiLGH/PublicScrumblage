@@ -3,6 +3,19 @@ extends Node2D
 @onready var damage_number_scene=load("res://pop_up_effect.tscn")
 @onready var image_scene=load("res://pop_up_image.tscn")
 
+
+func pop_text(str: String, world_pos: Vector2):
+	world_pos.y-=30
+	var text_pop = damage_number_scene.instantiate()
+	text_pop.global_position = world_pos
+	add_child(text_pop)
+	
+	text_pop.set_text(str)
+	text_pop.animate()
+	return text_pop
+	
+	
+	
 func damage_number(amount: int, world_pos: Vector2, type :String= ""):
 	world_pos.y-=30
 	var text_pop = damage_number_scene.instantiate()

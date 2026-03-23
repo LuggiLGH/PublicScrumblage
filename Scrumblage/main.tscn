@@ -18,6 +18,7 @@
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://crit_effect.tscn" id="16_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
+[ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="19_cegan"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
 font_size = 84
@@ -418,6 +419,11 @@ position = Vector2(912.668, 704.4554)
 
 [node name="CritEffect" parent="." unique_id=507308382 instance=ExtResource("16_2cqfq")]
 position = Vector2(508, -768)
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=823801172]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(668, 78)
+texture = ExtResource("19_cegan")
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

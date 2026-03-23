@@ -75,7 +75,6 @@ func _physics_process(delta):
 	if ball.freezed==true:
 		return
 		
-	meter_manager.gain_meter(0.65*delta)
 	
 	if !alive:
 		drain_counter+=delta

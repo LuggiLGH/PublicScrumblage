@@ -112,7 +112,6 @@ func clear_everything():
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
-	meter_manager.gain_meter(4*delta)
 	counter+=delta
 	if counter>3.2:
 		spawn_candy()
