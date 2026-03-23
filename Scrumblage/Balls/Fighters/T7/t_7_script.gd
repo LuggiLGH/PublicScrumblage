@@ -68,10 +68,10 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	meter_manager.gain_meter(10*delta)
+	meter_manager.gain_meter(12.5*delta)
 	windup_scaling()
 	if crushed:
-		meter_manager.gain_meter(90*delta)
+		meter_manager.gain_meter(110*delta)
 	
 	
 	if meter_manager.meter<100.0:

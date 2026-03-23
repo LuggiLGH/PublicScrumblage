@@ -58,17 +58,24 @@ func increase_stack(val):
 	#meter_manager.lose_meter(30)
 	stacks+=val
 	update_scale()
-	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(int(stacks))
-	$"../FistBall/FistBall/Visuals/Count".text=str(int(stacks))
+	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(display_val())
+	$"../FistBall/FistBall/Visuals/Count".text=str(display_val())
 	
 func decrease_stack():
 	return
 	stacks=int(max(0,ceil(stacks-1)))
 	update_scale()
-	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(int(stacks))
-	$"../FistBall/FistBall/Visuals/Count".text=str(stacks)
+	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(display_val())
+	$"../FistBall/FistBall/Visuals/Count".text=str(display_val())
 	
+func display_val():
+	var val = int(stacks*10)/10.0
 	
+	if stacks==round(stacks):
+		return int(val)
+	return val
+
+
 func fist():
 	if fist_check==false:
 		activate_fist()
@@ -180,7 +187,7 @@ func deactivate_fist():
 	
 	rotater.spin_bounce_boost()
 
-var g_meter=4
+var g_meter=5
 var l_meter=25
 	
 func _physics_process(delta):

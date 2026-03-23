@@ -4,10 +4,7 @@
 [ext_resource type="Script" uid="uid://cbmkdrxjhcbf5" path="res://Balls/Fighters/Hyla/froggy_script.gd" id="2_bmes6"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_yskqx"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_nvxre"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_0ah0o"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="6_6joob"]
-[ext_resource type="Texture2D" uid="uid://ddud2tkb11vw2" path="res://Balls/Fighters/Hyla/Froggies.png" id="6_oid28"]
-[ext_resource type="Texture2D" uid="uid://cfaf88c8bxsuk" path="res://Assets/angry-emoji.png" id="8_f0bas"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_umj0i"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="9_rraf7"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="10_kd0fk"]
 
@@ -47,22 +44,9 @@ script = ExtResource("4_nvxre")
 ball = NodePath("..")
 hitstop = 0.0
 
-[node name="Visuals" type="Node2D" parent="." unique_id=394917129 node_paths=PackedStringArray("ball")]
-script = ExtResource("5_0ah0o")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_umj0i")]
+scale = Vector2(0.575, 0.575)
 ball = NodePath("..")
-
-[node name="AnimationPlayer" parent="Visuals" unique_id=1992543754 node_paths=PackedStringArray("visuals") instance=ExtResource("6_6joob")]
-visuals = NodePath("..")
-
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=2025205227]
-scale = Vector2(0.58, 0.58)
-texture = ExtResource("6_oid28")
-
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=408421278]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_f0bas")
 
 [node name="HealthLabel" parent="." unique_id=970700001 node_paths=PackedStringArray("health_component") instance=ExtResource("9_rraf7")]
 offset_left = -43.0

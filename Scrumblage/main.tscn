@@ -3,12 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://5mqxgsx8xa27" path="res://Balls/Fighters/Hyla/ball_hyla.tscn" id="3_074og"]
+[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="3_074og"]
+[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="3_cegan"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_yaehf"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://Confetti.tscn" id="5_cegan"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dg2dcbdi6lnbm" path="res://scoreboard.tscn" id="7_074og"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="8_5vw27"]
 [ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://ctv1h2ph2jvwf" path="res://Assets/VS.png" id="11_ycdy4"]
@@ -58,12 +59,12 @@ fill_from = Vector2(0.45982906, 0)
 fill_to = Vector2(0.47350428, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2cqfq"]
-font_size = 125
+font_size = 115
 outline_size = 15
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("3_yaehf")
+ball1_res = ExtResource("3_cegan")
 ball2_res = ExtResource("3_074og")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
@@ -97,15 +98,25 @@ scale = Vector2(-1, 1)
 position = Vector2(55, 14.07637)
 
 [node name="Timer" type="Label" parent="Arena" unique_id=1077334379]
-offset_left = 523.0
-offset_top = -4.0
-offset_right = 705.0
-offset_bottom = 131.0
+offset_left = 980.0
+offset_top = -6.0
+offset_right = 1162.0
+offset_bottom = 129.0
 text = "99"
 label_settings = SubResource("LabelSettings_7mycd")
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_h2yge")
+
+[node name="Scoreboard" parent="Arena" unique_id=1664752174 instance=ExtResource("7_074og")]
+visible = false
+offset_left = -5.0
+offset_top = -6.0763702
+offset_right = 35.0
+offset_bottom = 33.92363
+
+[node name="ScoreRight" parent="Arena/Scoreboard" index="2" unique_id=45513820]
+text = "1"
 
 [node name="StageBorder2" type="ColorRect" parent="Arena" unique_id=170767445]
 light_mask = 0
@@ -198,10 +209,10 @@ position = Vector2(325, 477)
 position = Vector2(984, 477)
 
 [node name="WinQuoteLeft" type="Marker2D" parent="." unique_id=914765847]
-position = Vector2(325, 477)
+position = Vector2(386, 576)
 
 [node name="WinQuoteRight" type="Marker2D" parent="." unique_id=655713137]
-position = Vector2(984, 477)
+position = Vector2(925, 576)
 
 [node name="VS" type="Control" parent="." unique_id=1889778736]
 visible = false
@@ -334,17 +345,17 @@ volume_db = 1.0
 [node name="Winner" type="ColorRect" parent="." unique_id=1278452445]
 z_index = 10
 offset_left = -126.0
-offset_top = 577.0
+offset_top = 684.0
 offset_right = 1395.0
-offset_bottom = 751.0
+offset_bottom = 838.0
 color = Color(0, 0, 0, 0.77254903)
 
 [node name="Label" type="Label" parent="Winner" unique_id=781645708]
 layout_mode = 0
 offset_left = 236.0
-offset_top = 2.0
+offset_top = -4.0
 offset_right = 1331.0
-offset_bottom = 194.0
+offset_bottom = 188.0
 text = "WINNER"
 label_settings = SubResource("LabelSettings_2cqfq")
 horizontal_alignment = 1
@@ -364,27 +375,30 @@ texture = ExtResource("17_074og")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="." unique_id=1550201357]
-offset_left = 1569.0
-offset_top = 213.0
-offset_right = 1663.0
-offset_bottom = 522.0
-text = "FINISHED:
+offset_left = 1935.0
+offset_top = 232.0
+offset_right = 2064.0
+offset_bottom = 1035.0
+text = "CURRENT ROSTER:
 Mandalyn
 Vee
 Hiro
 Somnia
-Jane
 Thong
 Phil
 Paprika
 Beta
+Katie
+
+
+Jane
 01
 Hyla
-Katie
 Kordell
 Hong
+T7
 
-FUTURE DLC:
+
 Aonani
 BishBosch
 DaveTheDummy
@@ -395,7 +409,6 @@ Okina
 Sable
 Scarlett
 SkidPump
-T7
 Tsumi
 Vicky
 "
@@ -408,3 +421,5 @@ position = Vector2(508, -768)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
+
+[editable path="Arena/Scoreboard"]

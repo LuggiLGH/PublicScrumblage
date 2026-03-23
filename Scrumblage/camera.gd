@@ -5,9 +5,10 @@ func _ready():
 	EventManager.critted.connect(critshake)
 	original_position = position
 	EventManager.match_end.connect(critshake)
-	Global.s_move.connect(special_move)
+	EventManager.s_move.connect(special_move)
 	special_move_graphic.visible = false
 	Global.quake_trigger.connect(add_quake)
+	EventManager.shake.connect(add_quake)
 	
 func critshake(thing):
 	add_quake(1.0)

@@ -14,7 +14,6 @@ func set_target(ball,value):
 		
 
 func check_apply(ball)->bool:
-	
 	if !super(ball):
 		return false
 	if ball.is_in_group("AntiHeal"):

@@ -92,7 +92,7 @@ func lazer():
 	
 	$"../CPUParticles2D".emitting=false
 	rotater.aiming=true
-	rotater.aim_speed=0.01
+	rotater.aim_speed=0.012
 	if !Global.can_act(ball):
 		lazer_end()
 		return
@@ -176,7 +176,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter(40*delta)
 			
-			rotater.aim_speed=max(0.002,rotater.aim_speed-0.002*delta)
+			rotater.aim_speed=max(0.003,rotater.aim_speed-0.002*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
@@ -191,7 +191,7 @@ func _physics_process(delta):
 	
 	if lazering:
 		var dir = -Vector2.RIGHT.rotated(rotater.rotation)
-		ball.add_velocity(dir*1000*delta)
+		ball.add_velocity(dir*650*delta)
 
 	lazer_hit=false
 

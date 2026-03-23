@@ -19,7 +19,8 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_sq02h"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_3y6n8"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_64stc"]
-[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Sounds/VSNames/name_hiro.wav" id="21_sk0br"]
+[ext_resource type="AudioStream" uid="uid://b7shjeugbuclt" path="res://Sounds/VSNames/name_t7.wav" id="20_jcv34"]
+[ext_resource type="Texture2D" uid="uid://jb4p8p84ew81" path="res://Balls/Fighters/T7/VS7.png" id="21_jcv34"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -208,8 +209,15 @@ Not much else to note, there isn't much going on in there."
 texture = ExtResource("6_i38p2")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
-name_sound = ExtResource("21_sk0br")
-name_text = "Hiro"
+name_sound = ExtResource("20_jcv34")
+name_text = "T7"
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -487.0
+offset_top = -378.0
+offset_right = 513.0
+offset_bottom = 1022.0
+texture = ExtResource("21_jcv34")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.3456425, 0.19494592, 0.6386144, 1)
@@ -221,6 +229,11 @@ offset_top = 50.0
 offset_right = 66.0
 offset_bottom = 90.0
 grid_value = Vector2(0.17931035, 0.3448276)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.45882353, 1, 0.6, 1)
+text = "\"That was fun!
+One more round!?\""
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

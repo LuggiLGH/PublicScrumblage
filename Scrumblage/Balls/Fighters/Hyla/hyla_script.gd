@@ -28,7 +28,7 @@ func _ready():
 func powerup_boost(data):
 	var id = data["ID"]
 	if id=="HYLAPOWER":
-		set_stack(stack+3)
+		set_stack(stack+2)
 	return
 
 func got_crit(critted):
@@ -44,6 +44,11 @@ func gain_speed():
 	set_stack(stack+1)
 	update_scale()
 	meter_manager.gain_meter(2.5)
+	#HitstopManager.set_histop(0.15*pow(scale_val(),2))
+	EventManager.shake.emit(0.2*pow(scale_val(),2.5))
+	
+	SoundQueue.play("res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav",0.85+0.5*scale_val(),1.0)
+	
 	
 func impact(data):
 	var attacker=data["ATTACKER"]
@@ -69,13 +74,13 @@ func set_stack(val):
 
 func update_scale():
 	if stack==max_stack:
-		sc.set_base_stat("ContactDamager.crit_chance",1.0)
 		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX"
 	else:
-		sc.set_base_stat("ContactDamager.crit_chance",0.065)
 		$"../StatsUI/BallStatDisplay/BLABEL".text=str(scale_val()*100)+"%"
-	sc.set_base_stat("ContactDamager.contact_damage",3+17*pow(scale_val(),1.5))
-	sc.set_base_stat("Ball.velocity",500+stack*65)
+		
+	sc.set_base_stat("ContactDamager.crit_chance",0.3*scale_val())
+	sc.set_base_stat("ContactDamager.contact_damage",1+14*pow(scale_val(),1.5))
+	sc.set_base_stat("Ball.bounce_speed_boost",400+stack*65)
 
 func scale_val():
 	return (float(stack)/float(max_stack) )
@@ -120,7 +125,6 @@ func remove_clone(clone):
 	froggy_list.erase(clone)
 
 func _physics_process(delta):
-		
 	if stack>4:
 		time+=1
 		if time>0 and ball.linear_velocity.length()>700:

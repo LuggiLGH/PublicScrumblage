@@ -1,20 +1,15 @@
 extends Node
-const ALT_SCALE:float=0.25
-signal s_move
+
+const ALT_SCALE:float=0.334
 var center :Vector2
 var team_fight=false
+var round_remaining:int=0
+
 signal quake_trigger
 var team_names = {
 	["res://Balls/Fighters/Vee/ball_vee.tscn","res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn"]:"FISTERSISTERS"
-	
-	
 }
 
-func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraphic.png"),special_name:String="res://Sounds/SpecialNames/Special_Hiro.wav"):
-	SoundQueue.play("res://Sounds/synth-stab-battle.wav")
-	s_move.emit(ball.global_position)
-	await get_tree().create_timer(0.65)
-	SoundQueue.play(special_name)
 
 func rotate_to(rotater:Rotater,target_angle: float, duration: float):
 	var start_angle = rotater.rotation

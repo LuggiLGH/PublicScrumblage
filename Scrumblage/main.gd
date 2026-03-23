@@ -1,5 +1,4 @@
 extends Node2D
-
 @export var ball1_res:Resource
 @export var ball2_res:Resource
 @onready var spawnpos_1 = $Spawnpos1
@@ -44,18 +43,18 @@ func winner_display():
 		
 	elif winner == p1["BALL"]:
 		$VS/Left.visible=true
+		#quotes[0].fade_in()
 		var tween = get_tree().create_tween()
 		tween.tween_property($VS/Left, "global_position", $VS/Left.global_position+Vector2(offsetter,0), delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 		await get_tree().create_timer(1.65).timeout
-		quotes[0].visible=true
 		winner_audio(p1)
 		
 	elif winner == p2["BALL"]:
 		$VS/Right.visible=true
+		#quotes[1].fade_in()
 		var tween = get_tree().create_tween()
 		tween.tween_property($VS/Right, "global_position", $VS/Right.global_position+Vector2(-offsetter,0), delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 		await get_tree().create_timer(1.65).timeout
-		quotes[1].visible=true
 		winner_audio(p2)
 	
 	
@@ -68,6 +67,8 @@ func winner_audio(p):
 
 
 func _ready():
+	
+	
 	$VS.visible=true
 	$Winner.visible=false
 	EventManager.won.connect(winner_display)
@@ -91,11 +92,11 @@ func _ready():
 	
 	quotes = get_tree().get_nodes_in_group("WinQuote")
 	quotes[0].global_position=$WinQuoteRight.global_position
-	quotes[0].visible=false
+	#quotes[0].visible=false
 	quotes[0].right_win.visible=false
 	
 	quotes[1].global_position=$WinQuoteLeft.global_position
-	quotes[1].visible=false
+	#quotes[1].visible=false
 	quotes[1].left_win.visible=false
 	
 	var arts =get_tree().get_nodes_in_group("SplashArt")

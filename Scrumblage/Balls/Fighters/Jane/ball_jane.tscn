@@ -44,7 +44,6 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_m7f54")
 bounce_speed_boost = 440.0
-normalizer_rate = 36.0
 
 [node name="JaneScript" type="Node" parent="." unique_id=2016638120]
 script = ExtResource("2_5c7iw")
@@ -154,6 +153,17 @@ name_text = "Jane"
 offset_left = -479.0
 offset_right = 521.0
 texture = ExtResource("22_5c7iw")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.080254845, 0.07369365, 0.5595828, 1)
+grid_value = Vector2(0.97931033, 0.9862069)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="5" unique_id=2127130666]
+offset_left = 142.0
+offset_top = 143.0
+offset_right = 182.0
+offset_bottom = 183.0
+grid_value = Vector2(0.97931033, 0.9862069)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(859076928, 196405612) index="2" unique_id=1685678756]
 modulate = Color(0.45, 0.15712501, 0.1305, 1)

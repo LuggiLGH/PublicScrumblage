@@ -38,8 +38,7 @@ func level_scaler()->float:
 	
 	
 func mid_gain(area):
-	return
-	meter_manager.gain_meter(10*level_scaler())
+	meter_manager.gain_meter(7.5*level_scaler())
 	
 		
 func big_gain(data):

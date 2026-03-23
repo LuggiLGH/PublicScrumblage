@@ -1,6 +1,7 @@
 extends Node
 
 signal set_stop
+signal resume
 var timer:float
 var hitstopped=true
 
@@ -27,3 +28,4 @@ func _physics_process(delta):
 		if timer==0:
 			hitstopped=false
 			set_stop.emit(false)
+			resume.emit()

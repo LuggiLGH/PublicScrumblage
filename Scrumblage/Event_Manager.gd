@@ -6,15 +6,25 @@ signal critted
 signal match_end
 signal critter
 signal status_effected
-
+signal shake
 signal round_start
 signal round_end
 signal won
 
+signal s_move
 
 var round_time:float=99.0
 var round_ongoing=false
 
+
+
+func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraphic.png"),sound:String="res://Sounds/SpecialNames/Special_Hiro.wav"):
+	s_move.emit(ball.global_position)
+	await get_tree().create_timer(0.65)
+	if sound!="":
+		SoundQueue.play(sound)
+	
+	
 func start_round():
 	EventManager.round_start.emit()
 	round_ongoing=true

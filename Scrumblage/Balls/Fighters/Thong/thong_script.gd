@@ -15,7 +15,37 @@ func _ready():
 	sc=ball.stat_controller
 	meter_manager.meter_full.connect(charge)
 	EventManager.status_effected.connect(status_handle)
+	ball.bounce_ball.connect(kiss_check)
+
+
+var kiss_ignore = []
+
+func kiss_check(b:BallBodyBase):
+	if kiss_ignore.has(b) or !b.is_in_group("Main"):
+		return
+	if randf()<1:
+		kiss(b)
+
+
+func kiss(b:BallBodyBase):
+	#kiss_ignore.append(b)
+	$"../Visuals/Kiss".visible=true
+	HitstopManager.set_histop(0.2)
+	SoundQueue.play("res://Sounds/kiss-sfx.wav")
+	await HitstopManager.resume
+	var kiss_sprite=Sprite2D.new()
 	
+	kiss_sprite.texture=load("res://Balls/Fighters/Thong/orbkiss.png")
+	if b.get_node("Visuals")!=null:
+		b.get_node("Visuals").add_child(kiss_sprite)
+		var random_dir = Vector2.RIGHT.rotated(randf() * TAU)
+		var random_dist = sqrt(randf()) * 60
+		var offset = random_dir * random_dist
+		kiss_sprite.position=offset
+		kiss_sprite.rotation = deg_to_rad(randf_range(-25, 25))
+	$"../Visuals/Kiss".visible=false
+	return
+
 	
 func status_handle(data):
 	var victim = data["VICTIM"]
