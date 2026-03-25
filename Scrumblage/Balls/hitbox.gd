@@ -51,14 +51,14 @@ func _physics_process(delta):
 		return
 	
 	var stuff = []
-	
-	for i in get_overlapping_areas():
-		stuff.append(i)
-		area_check(i)
-		
-	for i in get_overlapping_bodies():
-		if body_check(i):
+	if monitoring==true:
+		for i in get_overlapping_areas():
 			stuff.append(i)
+			area_check(i)
+			
+		for i in get_overlapping_bodies():
+			if body_check(i):
+				stuff.append(i)
 				
 	
 	

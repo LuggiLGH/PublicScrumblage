@@ -37,7 +37,7 @@ font_color = Color(0.9025, 0.95, 0.95, 0.6901961)
 
 [sub_resource type="LabelSettings" id="LabelSettings_skmew"]
 line_spacing = -3.0
-font_size = 28
+font_size = 30
 outline_size = 9
 outline_color = Color(0, 0, 0, 1)
 
@@ -231,12 +231,13 @@ script = ExtResource("13_cslqb")
 
 [node name="LeftWin" type="Sprite2D" parent="WinSpeech/WinBubble" unique_id=1833041990]
 modulate = Color(0, 0, 0, 0.77254903)
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("13_hh7eg")
 
 [node name="RightWin" type="Sprite2D" parent="WinSpeech/WinBubble" unique_id=755063721]
 modulate = Color(0, 0, 0, 0.77254903)
 position = Vector2(20, 0)
-scale = Vector2(-1, 1)
+scale = Vector2(-1.1, 1.1)
 texture = ExtResource("13_hh7eg")
 
 [node name="Description" type="Label" parent="WinSpeech/WinBubble" unique_id=1685678756]

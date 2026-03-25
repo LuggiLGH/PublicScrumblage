@@ -38,7 +38,7 @@ size = Vector2(79.52501, 109.023605)
 [node name="BetaBall" type="RigidBody2D" unique_id=1651906983]
 collision_layer = 112
 collision_mask = 17
-mass = 1.4
+mass = 2.0
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
 gravity_scale = 0.0
 can_sleep = false

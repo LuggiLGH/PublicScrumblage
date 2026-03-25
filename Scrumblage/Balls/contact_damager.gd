@@ -52,7 +52,7 @@ func direct_hit(body:BallBodyBase):
 	if body.team==ball.team:
 		return
 	
-	if body.dodges(body):
+	if body.dodges(ball):
 		ignore_tick[body]=Global.DODGE_DURATION
 		return
 	

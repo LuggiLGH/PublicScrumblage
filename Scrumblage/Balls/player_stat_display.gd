@@ -9,13 +9,15 @@ extends Control
 @export var health_label:Node
 @export var health_chaser:TextureProgressBar
 
-
+signal max_health
 
 func _ready():
 	add_to_group("BStats")
 	meter_manager.meter_change.connect(meter_change)
 	health_manager.health_changed.connect(health_changed)
 	hit_processor.set_immune.connect(immune_set)
+	healthbar.max_value=health_manager.max_health
+	health_chaser.max_value=health_manager.max_health
 
 
 func immune_set(truefalse:bool):

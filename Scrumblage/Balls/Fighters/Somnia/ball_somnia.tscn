@@ -188,15 +188,15 @@ scale = Vector2(0.95, 0.95)
 texture = ExtResource("21_67cli")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.09272026, 0.546576, 0.7699051, 1)
-grid_value = Vector2(-0.63448274, 0.31724137)
+modulate = Color(0.15236485, 0.52028584, 0.6589197, 1)
+grid_value = Vector2(-0.33793104, 0.1724138)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = -92.0
-offset_top = 46.0
-offset_right = -52.0
-offset_bottom = 86.0
-grid_value = Vector2(-0.63448274, 0.31724137)
+offset_left = -49.0
+offset_top = 25.0
+offset_right = -9.0
+offset_bottom = 65.0
+grid_value = Vector2(-0.33793104, 0.1724138)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
 modulate = Color(0.47843137, 0.68235296, 1, 1)

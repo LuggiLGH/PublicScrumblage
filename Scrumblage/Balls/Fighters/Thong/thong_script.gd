@@ -25,7 +25,10 @@ func kiss_check(b:BallBodyBase):
 		return
 	if kiss_ignore.has(b) or( !b.is_in_group("Main") and !b.is_in_group("Minion")):
 		return
-	if randf()<0.15:
+	var chance=0.15
+	if active:
+		chance+=0.1
+	if randf()<chance:
 		kiss(b)
 
 func kiss(b:BallBodyBase):
@@ -82,6 +85,7 @@ func hit_check(data):
 	var critcheck = data["CRIT"]
 	if attacker==ball:
 		var str=2
+		kiss_cd-=0.5
 		if critcheck:
 			#if active:
 				#if !charge_hit_list.has(victim):

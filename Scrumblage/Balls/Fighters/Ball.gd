@@ -25,6 +25,7 @@ var team :int
 @export var bounce_sfx:String="res://Sounds/chopwoodz-bounce.wav"
 
 @export var dodge_rate:float = 0.0
+@export var grav_ignore_ceiling:bool = true
 
 signal hitstop
 signal starter
@@ -58,7 +59,7 @@ func dodges(source_ball):
 		
 func dodge_effect():
 	PopUpManager.pop_text("DODGE",global_position)
-	HitstopManager.set_histop(0.2)
+	HitstopManager.set_histop(0.3)
 	SoundQueue.play("res://Sounds/teleport.wav")
 	visible=false
 	await HitstopManager.resume
@@ -86,6 +87,7 @@ func destruction():
 	queue_free()
 
 func _ready():
+	max_contacts_reported=10
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)
 	stat_controller.set_base_stat("Ball.collision_scale",collision.scale)
 	stat_controller.set_base_stat("Ball.mass",mass)
@@ -126,6 +128,11 @@ func update_stats(stat_name,new_val):
 			collision.set_deferred("scale",new_val)
 		"Ball.gravity_scale":
 			gravity_scale=new_val
+			if grav_ignore_ceiling:
+				set_collision_mask_value(17, gravity_scale==0.0)
+			else:
+				
+				set_collision_mask_value(17, true)
 		"Ball.linear_velocity":
 			
 			if freezed:

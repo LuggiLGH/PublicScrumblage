@@ -69,7 +69,7 @@ func hit_reg(data):
 			
 			var velocity = ball.get_velocity()
 			var new_dir: Vector2
-
+			knockback*=knockback_scale
 			##If our new knockback is a value below one, then
 			##Instead of taking knockback as an additive to a set direction
 			##Lerp between 0 to 1 to determine how much influence over the ball's
@@ -165,7 +165,7 @@ func hit_reg(data):
 		if self_knockback!=null and dir!=null:
 			if self_knockback>0.0 and knockback_scale!=0.0:
 				await get_tree().physics_frame
-				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback*knockback_scale))
+				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
 
 
 func _enter_tree():

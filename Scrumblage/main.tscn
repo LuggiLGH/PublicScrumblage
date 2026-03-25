@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="3_074og"]
-[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="3_cegan"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="2_cegan"]
+[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="3_cegan"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://Confetti.tscn" id="5_cegan"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://flame_vs_looper.gd" id="12_dg77c"]
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://crit_effect.tscn" id="16_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="16_82xsv"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
 [ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="19_cegan"]
 
@@ -32,7 +33,7 @@ bounce = 1.0
 size = Vector2(1040, 2264)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
-size = Vector2(992, 650)
+size = Vector2(2848, 650)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
 size = Vector2(221, 2264)
@@ -59,14 +60,10 @@ gradient = SubResource("Gradient_2cqfq")
 fill_from = Vector2(0.45982906, 0)
 fill_to = Vector2(0.47350428, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_2cqfq"]
-font_size = 115
-outline_size = 15
-
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("3_cegan")
-ball2_res = ExtResource("3_074og")
+ball1_res = ExtResource("2_cegan")
+ball2_res = ExtResource("3_cegan")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -137,19 +134,24 @@ offset_right = 1160.0
 offset_bottom = 812.92365
 texture = ExtResource("1_4c57u")
 
+[node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=1021243580]
+position = Vector2(606.25, -410)
+rotation = -1.5707964
+collision_layer = 65536
+physics_material_override = SubResource("PhysicsMaterial_7dm0k")
+
+[node name="Cieling" type="CollisionShape2D" parent="Arena/Ciel" unique_id=1953283369]
+shape = SubResource("RectangleShape2D_7dm0k")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="Arena" unique_id=1294565509]
 position = Vector2(0, 15)
 rotation = -1.5707964
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
-[node name="Cieling" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1953283369]
-position = Vector2(425, 606.25)
-shape = SubResource("RectangleShape2D_7dm0k")
-debug_color = Color(0, 0.6, 0.69803923, 0)
-
 [node name="LeftWall" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1248243036]
-position = Vector2(-483, -285.00006)
+position = Vector2(-543.92365, -285.00006)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -158,13 +160,14 @@ position = Vector2(-484, 1485)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="Ground" type="StaticBody2D" parent="Arena" unique_id=54313255]
+[node name="Ground" type="StaticBody2D" parent="Arena" unique_id=54313255 groups=["Ground"]]
 position = Vector2(0, 14)
 rotation = -1.5707964
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Ground" type="CollisionShape2D" parent="Arena/Ground" unique_id=510655395]
+visible = false
 position = Vector2(-1319, 606)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
@@ -343,23 +346,7 @@ autowrap_mode = 1
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="VS" unique_id=346391025]
 volume_db = 1.0
 
-[node name="Winner" type="ColorRect" parent="." unique_id=1278452445]
-z_index = 10
-offset_left = -126.0
-offset_top = 684.0
-offset_right = 1395.0
-offset_bottom = 838.0
-color = Color(0, 0, 0, 0.77254903)
-
-[node name="Label" type="Label" parent="Winner" unique_id=781645708]
-layout_mode = 0
-offset_left = 236.0
-offset_top = -4.0
-offset_right = 1331.0
-offset_bottom = 188.0
-text = "WINNER"
-label_settings = SubResource("LabelSettings_2cqfq")
-horizontal_alignment = 1
+[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("16_82xsv")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12

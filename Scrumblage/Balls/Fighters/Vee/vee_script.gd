@@ -71,7 +71,7 @@ func counter():
 	#sc.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
 	counter_arms.visible=true
 	counter_face.visible=true
-	sc.set_base_stat("HitProcessor.damage_scale",0.1)
+	sc.set_base_stat("HitProcessor.damage_scale",0.01)
 	await STimer.delay(0.6)
 	uncounter()
 	
@@ -107,6 +107,9 @@ func hit_process(data):
 							return
 			meter_manager.gain_meter(int(dmg*1.0))
 		
+@onready var grapple_sprite = $"../Visuals/Grapple"
+
+
 
 func grapple(victim):
 	if grappling!=null:
@@ -118,6 +121,7 @@ func grapple(victim):
 	grappling.tree_exiting.connect(clear_grapple)
 	var b_state_controller:StatController=victim.stat_controller
 	b_state_controller.add_modifier("Global.Enabled",0,false,"VeeGrapple")
+	b_state_controller.add_modifier("HitProcessor.immune",2,false,"VeeGrapple")
 	grapple_transform.remote_path=victim.get_path()
 	var dir = ball.global_position.direction_to(victim.global_position)
 	rotater.rotation=dir.angle()
@@ -128,7 +132,7 @@ func grapple(victim):
 	sc.set_base_stat("Ball.gravity_scale",1.65)
 	sc.set_base_stat("Mood.disabled",true)
 	ball.set_collision_mask_value(5,false)
-	
+	grapple_sprite.visible=true
 	sc.set_base_stat("Hitbox.collision_disabled",false)
 	await get_tree().physics_frame
 	var jump_dir = (ball.get_velocity().normalized()+Vector2.UP*2.0)/3.0
@@ -139,6 +143,8 @@ func free_grabbed():
 		ball.set_collision_mask_value(5,true)
 		sc.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
+		grapple_sprite.visible=false
+	
 		grappling.stat_controller.remove_modifier("VeeGrapple")
 
 func slam_check(wall):
@@ -147,11 +153,12 @@ func slam_check(wall):
 		$"../Boom2".global_position=ball.global_position
 		$"../Boom2/AnimationPlayer".play("Boom")
 		SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
-		free_grabbed()
 		var bodies = danger_zone.get_overlapping_bodies()
 		bodies.erase(ball)
 		bodies.erase(grappling)
 		grapple_damage(grappling)
+		#await get_tree().process_frame
+		free_grabbed()
 		
 		for i in bodies:
 			if !i is BallBodyBase:
@@ -198,6 +205,7 @@ func grapple_damage(victim):
 	EventManager.hit.emit(data_dict)
 
 func clear_grapple():
+	grapple_sprite.visible=false
 	sc.set_base_stat("Ball.gravity_scale",0.0)
 	grappling=null
 	countering=false

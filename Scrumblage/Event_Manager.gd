@@ -37,9 +37,10 @@ func something_died():
 	var teams_count={}
 	for i in get_tree().get_nodes_in_group("Main"):
 		if teams_count.has(i.team):
-			teams_count[i]+=1
+			teams_count[i.team]+=1
 		else:
-			teams_count[i]=1
+			teams_count[i.team]=1
+	print(teams_count)
 	if teams_count.keys().size()<=1:
 		won.emit()
 		round_ongoing=false

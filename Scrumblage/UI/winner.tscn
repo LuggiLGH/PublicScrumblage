@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bd3xwpn1t7hb4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2cqfq"]
+font_size = 115
+outline_size = 15
+
+[node name="Winner" type="ColorRect" unique_id=219818636]
+z_index = 10
+offset_left = -126.0
+offset_top = 684.0
+offset_right = 1395.0
+offset_bottom = 838.0
+color = Color(0, 0, 0, 0.77254903)
+
+[node name="Label" type="Label" parent="." unique_id=964600105]
+layout_mode = 0
+offset_left = 236.0
+offset_top = -4.0
+offset_right = 1331.0
+offset_bottom = 188.0
+text = "WINNER"
+label_settings = SubResource("LabelSettings_2cqfq")
+horizontal_alignment = 1

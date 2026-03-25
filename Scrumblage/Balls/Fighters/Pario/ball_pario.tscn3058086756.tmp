@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://xr27binwvnvy"]
+
+[ext_resource type="Script" uid="uid://b0k3lchnjii6y" path="res://Balls/Fighters/Pario/ball_body_pario.gd" id="1_g1t3n"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_1kewx"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_fn12s"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_hfm3p"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="5_jp8cn"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="6_h23v4"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="7_5icy0"]
+[ext_resource type="Texture2D" uid="uid://be5qgaqkjdrja" path="res://Balls/Fighters/Pario/Pario.png" id="8_jl4o2"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="9_f4sj3"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_calm.gd" id="10_k4hrj"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="11_y4cq7"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="12_nca0q"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_yhnxn"]
+[ext_resource type="AudioStream" uid="uid://ccksgdcbf25bo" path="res://Sounds/VSNames/name_beta.wav" id="14_b4v62"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 92.0
+
+[node name="ParioBall" type="RigidBody2D" unique_id=1651906983]
+collision_layer = 112
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 2.0
+can_sleep = false
+lock_rotation = true
+custom_integrator = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_g1t3n")
+
+[node name="ContactDamage" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_1kewx")
+enabled = false
+ball = NodePath("..")
+contact_damage = 6
+
+[node name="ParioScript" type="Node" parent="." unique_id=340361340]
+
+[node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_fn12s")
+ball = NodePath("..")
+knockback_scale = 0.0
+
+[node name="Visuals" type="Node2D" parent="." unique_id=23027582 node_paths=PackedStringArray("ball")]
+scale = Vector2(1.3, 1.3)
+script = ExtResource("4_hfm3p")
+ball = NodePath("..")
+
+[node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=331012537 node_paths=PackedStringArray("ball", "visuals")]
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("5_jp8cn")
+script = ExtResource("6_h23v4")
+ball = NodePath("../..")
+visuals = NodePath("..")
+
+[node name="AnimationPlayer" parent="Visuals" unique_id=685285512 node_paths=PackedStringArray("visuals") instance=ExtResource("7_5icy0")]
+visuals = NodePath("..")
+
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=756198455]
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("8_jl4o2")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=159694850]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("8_jl4o2")
+
+[node name="HealthLabel" parent="Visuals" unique_id=2012957825 node_paths=PackedStringArray("health_component") instance=ExtResource("9_f4sj3")]
+offset_left = -42.0
+offset_top = 44.230762
+offset_right = 44.0
+offset_bottom = 113.23076
+health_component = NodePath("../../HealthManager")
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Aggressive" type="Node2D" parent="." unique_id=1242787689 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_k4hrj")
+ball = NodePath("..")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("11_y4cq7")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="." unique_id=1002660597]
+script = ExtResource("12_nca0q")
+
+[node name="StatsUI" type="Node" parent="." unique_id=1085504826]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=444730092 instance=ExtResource("13_yhnxn")]
+offset_left = 250.0
+offset_top = -1.0
+offset_right = 290.0
+offset_bottom = 39.0
+
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="1" unique_id=1921250255]
+text = "PARIO"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="3" unique_id=794553254]
+text = "PARIO"
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "DesireDelta"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("8_jl4o2")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("14_b4v62")
+name_text = "Pario"
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+texture = ExtResource("8_jl4o2")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.21500139, 0.21500139, 0.6687383, 1)
+grid_value = Vector2(0, 0.33793104)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]
+offset_left = 0.0
+offset_top = 49.0
+offset_right = 40.0
+offset_bottom = 89.0
+grid_value = Vector2(0, 0.33793104)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(444730092, 196405612) index="2" unique_id=1685678756]
+modulate = Color(0.4108, 0.65, 0.33799997, 1)
+text = "\"Sorry little one but I need
+to get back to them\""
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

@@ -53,14 +53,15 @@ var runthrough=true
 func ability():
 	if active==false:
 		if runthrough:
-			ball.set_collision_mask_value(5,false)
-			ball.set_collision_layer_value(1,true)
+			#ball.set_collision_mask_value(5,false)
+			#ball.set_collision_layer_value(1,true)
 			ball.bouncable=false
 			
 		ball.bounce_sfx = "res://Sounds/heavy_bounce.wav"
 		active=true
 		sc.set_base_stat("ContactDamage.enabled",true)
 		
+		sc.set_base_stat("Ball.mass",999)
 		sc.set_base_stat("Rotater.cleave",true)
 		sc.set_base_stat("Rotater.rotation_rate",10)
 		sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
@@ -77,11 +78,12 @@ func ability():
 		
 func ability_end():
 	if runthrough:
-		ball.set_collision_mask_value(5,true)
-		ball.set_collision_layer_value(1,false)
+		#ball.set_collision_mask_value(5,true)
+		#ball.set_collision_layer_value(1,false)
 		ball.bouncable=true
 	ball.bounce_sfx="res://Sounds/chopwoodz-bounce.wav"
 	sc.set_base_stat("ContactDamage.enabled",false)
+	sc.set_base_stat("Ball.mass",2)
 	sc.set_base_stat("Rotater.cleave",false)
 	sc.set_base_stat("Rotater.rotation_rate",0.8)
 	sc.set_base_stat("Rotater.bounce_spin_boost",6.0)

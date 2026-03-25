@@ -55,7 +55,7 @@ func update_stats(stat,new_val):
 		max_health=new_val
 		
 func hurt(dmg,critted):
-	if stat_controller.get_stat("Global.Enabled")==false or !EventManager.round_ongoing:
+	if !EventManager.round_ongoing:
 		return
 	
 	if ball.name=="Shield":

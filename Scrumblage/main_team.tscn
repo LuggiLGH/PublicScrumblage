@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dhxydeefipbdj"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://main_team.gd" id="1_ohrpx"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_lbak1"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="2_ohrpx"]
+[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pario/ball_pario.tscn" id="4_23ga0"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="5_23ga0"]
-[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="5_y6bsw"]
 [ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="6_ohrpx"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="6_y6bsw"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="7_0p25n"]
@@ -16,16 +18,20 @@
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="14_6x1u1"]
 [ext_resource type="Texture2D" uid="uid://ck70us88mkuib" path="res://Assets/Critical_hit.png" id="15_uaqgh"]
 [ext_resource type="Script" uid="uid://v87kgskvko0t" path="res://crit_graphic.gd" id="16_ev8yg"]
+[ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="17_5vtv2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
 bounce = 1.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbak1"]
 size = Vector2(1040, 2264)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
-size = Vector2(1177, 650)
+size = Vector2(2722, 650)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(1040, 2264)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
 size = Vector2(221, 2264)
@@ -56,16 +62,12 @@ gradient = SubResource("Gradient_2cqfq")
 fill_from = Vector2(0.45982906, 0)
 fill_to = Vector2(0.47350428, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_lrhy7"]
-font_size = 125
-outline_size = 15
-
 [node name="Main2v2" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_ohrpx")
-ball1a_res = ExtResource("5_y6bsw")
-ball1b_res = ExtResource("5_y6bsw")
-ball2a_res = ExtResource("5_y6bsw")
-ball2b_res = ExtResource("5_y6bsw")
+ball1a_res = ExtResource("2_ohrpx")
+ball1b_res = ExtResource("2_lbak1")
+ball2a_res = ExtResource("4_23ga0")
+ball2b_res = ExtResource("2_lbak1")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -85,7 +87,7 @@ color = Color(0.004168845, 0.15445107, 0.2517364, 1)
 [node name="Logo" type="Sprite2D" parent="." unique_id=1782689407]
 modulate = Color(0.1554558, 0.29072946, 0.34404546, 1)
 z_index = -4
-position = Vector2(196, 46)
+position = Vector2(674, 46)
 texture = ExtResource("6_ohrpx")
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
@@ -109,19 +111,24 @@ offset_right = 1218.0
 offset_bottom = 949.92365
 texture = ExtResource("4_ohrpx")
 
+[node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
+position = Vector2(606.25, -457)
+rotation = -1.5707964
+collision_layer = 65536
+physics_material_override = SubResource("PhysicsMaterial_7dm0k")
+
+[node name="Cieling" type="CollisionShape2D" parent="Arena/Ciel" unique_id=1649028588]
+shape = SubResource("RectangleShape2D_lbak1")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="Arena" unique_id=1294565509]
 position = Vector2(0, 15)
 rotation = -1.5707964
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
-[node name="Cieling" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1953283369]
-position = Vector2(472.07635, 606.25)
-shape = SubResource("RectangleShape2D_7dm0k")
-debug_color = Color(0, 0.6, 0.69803923, 0)
-
 [node name="LeftWall" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1248243036]
-position = Vector2(-497, -350.00006)
+position = Vector2(-589.92365, -350.00003)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -130,7 +137,7 @@ position = Vector2(-466.4237, 1543)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="Ground" type="StaticBody2D" parent="Arena" unique_id=54313255]
+[node name="Ground" type="StaticBody2D" parent="Arena" unique_id=54313255 groups=["Ground"]]
 position = Vector2(0, 14)
 rotation = -1.5707964
 collision_mask = 0
@@ -174,9 +181,9 @@ shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="Timer" type="Label" parent="." unique_id=1077334379]
-offset_left = 578.0
+offset_left = 1102.0
 offset_top = -25.0
-offset_right = 760.0
+offset_right = 1284.0
 offset_bottom = 110.0
 text = "99"
 label_settings = SubResource("LabelSettings_7mycd")
@@ -200,7 +207,6 @@ position = Vector2(1083, 349)
 position = Vector2(1083, 713)
 
 [node name="VS" type="Control" parent="." unique_id=1889778736]
-visible = false
 z_index = 8
 layout_mode = 3
 anchors_preset = 0
@@ -358,23 +364,21 @@ scale = Vector2(2, 2)
 texture = ExtResource("15_uaqgh")
 script = ExtResource("16_ev8yg")
 
-[node name="Winner" type="ColorRect" parent="." unique_id=1109448745]
-z_index = 10
-offset_left = -126.0
-offset_top = 577.0
-offset_right = 1395.0
-offset_bottom = 751.0
-color = Color(0, 0, 0, 0.77254903)
+[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("17_5vtv2")]
+offset_top = 587.0
+offset_bottom = 741.0
 
-[node name="Label" type="Label" parent="Winner" unique_id=614754257]
-layout_mode = 0
-offset_left = 236.0
-offset_top = 2.0
-offset_right = 1331.0
-offset_bottom = 194.0
-text = "WINNER"
-label_settings = SubResource("LabelSettings_lrhy7")
-horizontal_alignment = 1
+[node name="WinQuoteLeft" type="Marker2D" parent="." unique_id=507387954]
+position = Vector2(427, 462)
+
+[node name="WinQuoteRight" type="Marker2D" parent="." unique_id=148348890]
+position = Vector2(966, 462)
+
+[node name="WinQuoteLeft2" type="Marker2D" parent="." unique_id=1860986120]
+position = Vector2(340, 882)
+
+[node name="WinQuoteRight2" type="Marker2D" parent="." unique_id=6803899]
+position = Vector2(879, 882)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
