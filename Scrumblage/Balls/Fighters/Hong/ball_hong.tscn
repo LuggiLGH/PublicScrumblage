@@ -82,8 +82,9 @@ c_spear_damage = 4.368
 script = ExtResource("3_g2d6p")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
+[node name="Visuals" type="Node2D" parent="." unique_id=1128721751 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_am3v5")
+ball = NodePath("..")
 
 [node name="Weapons" type="Node2D" parent="Visuals" unique_id=1767738999]
 position = Vector2(0.9999995, 1.9999998)
@@ -109,7 +110,8 @@ rotation = 1.7822659
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("7_jhloy")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 instance=ExtResource("5_wptey")]
+[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("visuals") instance=ExtResource("5_wptey")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
 scale = Vector2(0.55, 0.55)

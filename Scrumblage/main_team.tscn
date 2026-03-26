@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://main_team.gd" id="1_ohrpx"]
 [ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_lbak1"]
 [ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="2_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pario/ball_pario.tscn" id="4_23ga0"]
+[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="4_23ga0"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://map_center.gd" id="5_23ga0"]
 [ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="6_ohrpx"]

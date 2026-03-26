@@ -157,7 +157,7 @@ func ponder():
 	pondering=true
 	
 	pool_position=randi_range(0,3)
-	#pool_position=3
+	#pool_position=2
 	
 	pondering_icon.emit(item_pool[pool_position]["ICON"])
 	think()

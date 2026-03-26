@@ -24,7 +24,7 @@ var zip_data = {
 	"HITSTOP_OVERRIDE":0.45
 }
 
-var blitz_count: int = 5
+var blitz_count: int = 4
 var in_a_row = 0
 var hit_confirm = false
 
@@ -48,7 +48,7 @@ func impact(data):
 		return
 		
 	if victim.is_in_group("Main"):
-		meter_manager.meter = 85
+		meter_manager.meter = 75
 		in_a_row += 1
 		hit_confirm = true
 	else:
@@ -59,10 +59,12 @@ func impact(data):
 	update_scale()
 
 func update_scale():
-	sc.set_base_stat("Ball.velocity", 1000.0 + 2250.0 * pow(scale_val(), 1.5))
+	sc.set_base_stat("Ball.velocity", 900.0 + 2050.0 * pow(scale_val(), 1.5))
 	sc.set_base_stat("ContactDamager.contact_damage", 2 + 3 * scale_val())
 	
-	sc.set_base_stat("Ball.dodge_rate",0.1+0.45 * scale_val())
+	var dodge_val=0.0+0.5 * scale_val()
+	sc.set_base_stat("Ball.dodge_rate",dodge_val)
+	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="DODGE: "+str(int((dodge_val)*100))+"%"
 
 func scale_val():
 	return pow(min(1.0, float(meter_manager.meter) / float(meter_manager.max_meter)), 1.5)

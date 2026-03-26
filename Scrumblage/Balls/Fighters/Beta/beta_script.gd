@@ -35,6 +35,7 @@ func update_scale():
 	aggressive.effect_offset=80*(1+scl*scaler())
 	sc.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
 	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.65*scaler())
+	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="DMG REDUCE: "+str(  int((0.65*scaler())*100)  ) + "%"
 
 	if active:
 		sc.set_base_stat("HitboxDamager.damage",ability_damage)
@@ -61,7 +62,7 @@ func ability():
 		active=true
 		sc.set_base_stat("ContactDamage.enabled",true)
 		
-		sc.set_base_stat("Ball.mass",999)
+		sc.set_base_stat("Ball.mass",9)
 		sc.set_base_stat("Rotater.cleave",true)
 		sc.set_base_stat("Rotater.rotation_rate",10)
 		sc.set_base_stat("Rotater.bounce_spin_boost",0.0)

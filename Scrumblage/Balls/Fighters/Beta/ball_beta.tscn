@@ -35,6 +35,11 @@ radius = 92.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fww6g"]
 size = Vector2(79.52501, 109.023605)
 
+[sub_resource type="LabelSettings" id="LabelSettings_fww6g"]
+font_size = 30
+font_color = Color(1, 1, 1, 0.69411767)
+stacked_outline_count = 1
+
 [node name="BetaBall" type="RigidBody2D" unique_id=1651906983]
 collision_layer = 112
 collision_mask = 17
@@ -192,7 +197,23 @@ text = "DesireDelta"
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_q1d0l")
 
+[node name="DMGREDUCE" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="4" unique_id=308369896]
+z_index = 3
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 222.0
+offset_top = -1.0
+offset_right = 495.0
+offset_bottom = 68.0
+text = "DMG REDUCE:"
+label_settings = SubResource("LabelSettings_fww6g")
+vertical_alignment = 1
+
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940]
+offset_left = 1697.0
+offset_top = -74.0
+offset_right = 1697.0
+offset_bottom = -74.0
 name_sound = ExtResource("23_fww6g")
 name_text = "Beta"
 

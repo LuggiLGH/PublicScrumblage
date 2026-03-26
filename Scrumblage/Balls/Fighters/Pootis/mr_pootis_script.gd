@@ -1,6 +1,7 @@
 extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 
+var jump_timer:float=0.0
 func _ready():
 	super()
 	ball.bounce.connect(shake)
@@ -22,7 +23,7 @@ func _physics_process(delta):
 		fall_down()
 	
 	if falling:
-		
+		jump_timer+=delta
 		sc.set_base_stat("Hitbox.monitoring", ball.get_velocity().y>0.0)
 		sc.set_base_stat("Ball.gravity_scale",sc.get_stat("Ball.gravity_scale")+1*delta)
 	
@@ -46,11 +47,13 @@ func _physics_process(delta):
 	
 
 func fall_down():
-	SoundQueue.play("res://Sounds/yahoo-super-mario-64-sound-effect_C_minor.wav",0.6)
+	jump_timer=0.0
+	SoundQueue.play("res://Sounds/Heavy_battlecry05.wav",0.8)
 	sc.set_base_stat("HitProcessor.immune",true)
+	sc.set_base_stat("HitProcessor.knockback_scale",0.0)
 	sc.set_base_stat("Ball.gravity_scale",1)
 	
-	sc.set_base_stat("Ball.mass",999)
+	sc.set_base_stat("Ball.mass",9)
 	sc.set_base_stat("Mood.disabled",true)
 	
 	await get_tree().physics_frame
@@ -63,7 +66,7 @@ func fall_down():
 
 var falling=false
 func land_check(wall):
-	if wall.name=="Ground" and falling:
+	if wall.name=="Ground" and falling and jump_timer>0.5:
 	
 		SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
 		falling=false
@@ -71,6 +74,7 @@ func land_check(wall):
 	
 		sc.set_base_stat("Ball.mass",3)
 		sc.set_base_stat("Hitbox.monitoring",false)
+		sc.set_base_stat("HitProcessor.knockback_scale",0.7)
 		sc.set_base_stat("HitProcessor.immune",false)
 		sc.set_base_stat("Ball.gravity_scale",1)
 		sc.set_base_stat("Mood.disabled",false)

@@ -53,10 +53,12 @@ script = ExtResource("2_i1v7n")
 script = ExtResource("3_hhj4o")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
+[node name="Visuals" type="Node2D" parent="." unique_id=1128721751 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_wmol3")
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 instance=ExtResource("5_ghjk5")]
+[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("visuals") instance=ExtResource("5_ghjk5")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
 scale = Vector2(1.3, 1.3)

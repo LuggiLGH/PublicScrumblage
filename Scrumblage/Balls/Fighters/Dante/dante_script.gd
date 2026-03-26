@@ -1,0 +1,93 @@
+extends BehaviourScript
+@onready var meter_manager = $"../MeterManager"
+const BLACKPOOL = preload("uid://bwy8pgobgedg7")
+@onready var detector = $"../Detector"
+
+var duration:float=6.0
+
+func _ready():
+	super()
+	EventManager._successfully_damaged_.connect(hit_process)
+	void_duration.text=str(duration)
+	
+
+func hit_process(data):
+	var attacker=data["ATTACKER"]
+	var victim = data["VICTIM"]
+	var dmg = data["DAMAGE"]
+	var type=data["TYPE"]
+	if type=="STATUS_EFFECT":
+		return
+		
+	if victim==ball:
+		meter_gain_rate=0.0
+	elif attacker==ball:
+		if victim.is_in_group("AntiInteract"):
+			return
+		
+		if victim.is_in_group("Main"):
+			meter_manager.gain_meter(15)
+		else:
+			meter_manager.gain_meter(15*Global.ALT_SCALE)
+			
+		
+		
+func _process(delta):
+	var check=false
+	for i in detector.get_overlapping_areas():
+		if i.is_in_group("BlackPool"):
+			check=true
+	
+	hide(check)
+
+var hidden=false
+func hide(truefalse:bool):
+	if hidden==truefalse:
+		return
+	
+	hidden=truefalse
+	
+	if hidden:
+		sc.set_base_stat("Ball.velocity",250)
+		ball.set_velocity(ball.get_velocity().normalized()*250)
+	else:
+		sc.set_base_stat("Ball.velocity",520)
+		ball.set_velocity(ball.get_velocity().normalized()*650)
+	
+	$"../Visuals".visible=!truefalse
+	ball.set_collision_mask_value(5,!truefalse)
+	
+	ball.set_collision_layer_value(5,!truefalse)
+	ball.set_collision_layer_value(6,!truefalse)
+	ball.set_collision_layer_value(7,!truefalse)
+	
+@onready var build_rate = $"../StatsUI/BallStatDisplay/BattleBar/BuildRate"
+
+var meter_gain_rate =0.0
+func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
+	
+	meter_gain_rate+=6.5*delta
+	build_rate.text = str(int(meter_gain_rate))+" meter/s"
+	
+	meter_manager.gain_meter(meter_gain_rate*delta)
+	
+	if meter_manager.is_full():
+		meter_manager.clear_meter()
+		create_pool()
+		
+@onready var void_duration = $"../StatsUI/BallStatDisplay/BattleBar/Duration"
+
+
+func create_pool():
+	meter_gain_rate=0.0
+	
+	var new_pool = BLACKPOOL.instantiate()
+	ball.get_parent().add_child(new_pool)
+	new_pool.global_position=ball.global_position
+	new_pool.ball=ball
+	new_pool.duration = duration
+	ball.tree_exiting.connect(new_pool.queue_free)
+	duration+=3
+	void_duration.text=str(duration)

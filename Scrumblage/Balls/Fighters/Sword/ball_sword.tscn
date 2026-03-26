@@ -94,7 +94,7 @@ visuals = NodePath("..")
 visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
-modulate = Color(1, 0.29000002, 0.29000002, 1)
+modulate = Color(1, 0.39215687, 0.39215687, 1)
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("6_0umjq")
 
@@ -210,7 +210,7 @@ offset_bottom = 83.0
 label_settings = SubResource("LabelSettings_kmhbt")
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
-modulate = Color(1, 0.2901961, 0.2901961, 1)
+modulate = Color(1, 0.39215687, 0.39215687, 1)
 texture = ExtResource("6_0umjq")
 
 [node name="DamageLabel" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=97902787]

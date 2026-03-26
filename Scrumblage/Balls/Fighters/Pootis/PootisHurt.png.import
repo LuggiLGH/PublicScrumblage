@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://be5qgaqkjdrja"
-path="res://.godot/imported/Pario.png-8e6b3335aa4b89420af7b3eb2b01c750.ctex"
+uid="uid://by3x7qauu2o1p"
+path="res://.godot/imported/PootisHurt.png-da54fb99ee0b8768705b06488c794797.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Pario/Pario.png"
-dest_files=["res://.godot/imported/Pario.png-8e6b3335aa4b89420af7b3eb2b01c750.ctex"]
+source_file="res://Balls/Fighters/Pootis/PootisHurt.png"
+dest_files=["res://.godot/imported/PootisHurt.png-da54fb99ee0b8768705b06488c794797.ctex"]
 
 [params]
 

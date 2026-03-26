@@ -45,7 +45,7 @@ func _ready():
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	setup_splash_arts(arts)
 	setup_names(arts)
-	#setup_quotes()
+	setup_quotes()
 
 	await intro_sequence()
 
@@ -143,24 +143,24 @@ func intro_sequence():
 
 	await get_tree().create_timer(1.16).timeout
 
-	var arts = get_tree().get_nodes_in_group("SplashArt")
 
+	var arts = get_tree().get_nodes_in_group("SplashArt")
+	
+	if arts[0].alignment_chart:
+		arts[0].alignment_chart.visual_effect()
+	if arts[1].alignment_chart:
+		arts[1].alignment_chart.visual_effect()
+		
 	if arts.size() >= 2:
 		p1["SFX_NAME"] = arts[0].name_sound
 		p2["SFX_NAME"] = arts[1].name_sound
 		await sound_names(arts[0].name_sound, arts[1].name_sound)
 
-		if arts[0].alignment_chart:
-			arts[0].alignment_chart.visual_effect()
-		if arts[1].alignment_chart:
-			arts[1].alignment_chart.visual_effect()
 
-	await get_tree().create_timer(0.825).timeout
 
 	slide_out_and_back($VS/Left, $VS/Left.global_position + Vector2(-offsetter, 0))
 	slide_out_and_back($VS/Right, $VS/Right.global_position + Vector2(offsetter, 0))
 
-	await get_tree().create_timer(2).timeout
 
 	sliding = true
 	SoundQueue.play("res://Sounds/short-riser_125bpm.wav", 0.8, 0.8)
@@ -190,7 +190,6 @@ func winner_display():
 
 	$Winner.visible = true
 	$Winner.modulate.a = 0.0
-
 	var wtween = get_tree().create_tween()
 	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
@@ -206,7 +205,7 @@ func winner_display():
 			quotes[0].fade_in()
 
 		var tween = get_tree().create_tween()
-		tween.tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
+		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
 
 		await get_tree().create_timer(1.65).timeout
 		winner_audio(p1)
@@ -218,7 +217,7 @@ func winner_display():
 			quotes[1].fade_in()
 
 		var tween = get_tree().create_tween()
-		tween.tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)
+		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)
 
 		await get_tree().create_timer(1.65).timeout
 		winner_audio(p2)
@@ -262,6 +261,8 @@ func sound_names(s1, s2):
 
 	audio_stream_player.stream = s2
 	audio_stream_player.play()
+	
+	await get_tree().create_timer(1).timeout
 
 
 # -------------------------
@@ -277,6 +278,8 @@ func slide_out_and_back(node, target: Vector2):
 	node.visible = true
 
 	var tween = get_tree().create_tween()
-	tween.tween_interval(2.3)
+	tween.tween_interval(0.3)
+	tween.set_ease(Tween.EASE_IN)
+	tween.set_trans(Tween.TRANS_CIRC)
 	tween.tween_property(node, "global_position", target, 0.65)
 	tween.tween_callback(func(): node.visible = false)

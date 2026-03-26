@@ -59,7 +59,7 @@ func dodges(source_ball):
 		
 func dodge_effect():
 	PopUpManager.pop_text("DODGE",global_position)
-	HitstopManager.set_histop(0.3)
+	HitstopManager.set_histop(0.35)
 	SoundQueue.play("res://Sounds/teleport.wav")
 	visible=false
 	await HitstopManager.resume

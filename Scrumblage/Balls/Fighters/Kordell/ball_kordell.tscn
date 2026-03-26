@@ -21,6 +21,11 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
+[sub_resource type="LabelSettings" id="LabelSettings_3akcr"]
+font_size = 30
+font_color = Color(1, 1, 1, 0.69411767)
+stacked_outline_count = 1
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_1v6kp"]
 radius = 55.0
 
@@ -71,6 +76,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=287564671 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_2rdh1")
 hitprocessor = NodePath("../HitProcessor")
+max_health = 1
 
 [node name="MeterManager" type="Node" parent="." unique_id=1489338769]
 script = ExtResource("11_dfwhn")
@@ -89,13 +95,25 @@ text = "KORDELL THE BLUE BOLT"
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(410816553, 624450934) index="3" unique_id=794553254]
 text = "Speeds up over time, gaining attack power and dodge chance.
 At max speed he preforms a BLITZ!
-If it hits he retains his momentum."
+He retains momentum if it hits."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "kseg507 "
+text = "Kseg507 "
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(410816553, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_whpig")
+
+[node name="DMGREDUCE" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(410816553, 846234039) index="4" unique_id=247585943]
+z_index = 3
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 222.0
+offset_top = -1.0
+offset_right = 495.0
+offset_bottom = 68.0
+text = "DODGE: 0% "
+label_settings = SubResource("LabelSettings_3akcr")
+vertical_alignment = 1
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(410816553, 2023632038) index="0" unique_id=2081690940]
 offset_left = 1345.0
@@ -133,10 +151,11 @@ I can change that!\""
 [node name="RayCast2D" type="RayCast2D" parent="Ability" unique_id=2097695064]
 exclude_parent = false
 target_position = Vector2(50, 50)
+collision_mask = 65537
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="Ability" unique_id=366971310]
 shape = SubResource("CircleShape2D_1v6kp")
-collision_mask = 96
+collision_mask = 65632
 
 [node name="Line2D" type="Line2D" parent="Ability" unique_id=1066124658]
 position = Vector2(-557, -450)
