@@ -17,7 +17,6 @@ func _ready():
 	super()
 	lazer_area.visible=false
 	sc=ball.stat_controller
-	EventManager._successfully_damaged_.connect(gun_hit)
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer".clash.connect(clash_inc)
 	EventManager.status_effected.connect(status_lazer)
 	
@@ -47,7 +46,7 @@ func clash_inc():
 
 var lazer_hit=false
 
-func gun_hit(data):
+func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	var id = data.get("ID",null)

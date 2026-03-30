@@ -17,14 +17,12 @@ var counter:float=0.0
 
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(on_hit)
 	ball.tree_exiting.connect(clear_everything)
 	health=health_manager.health
 	await get_tree().process_frame
 	candygram.reparent(ball.get_parent())
 	candygram.collected.connect(check_spawn)
 	clash_bouncer.clash.connect(parry_candy)
-	meter_manager.meter_full.connect(jumpscare_flash)
 
 func check_spawn(val):
 	if val>=100.0:
@@ -50,7 +48,7 @@ func spawn_monster():
 func clear_thing(property_name:String):
 	set(property_name, null)
 	
-func on_hit(data):
+func hit_process(data):
 	var victim = data["VICTIM"]
 	var attacker = data["ATTACKER"]
 	var type = data["TYPE"]
@@ -116,3 +114,7 @@ func _physics_process(delta):
 	if counter>3.2:
 		spawn_candy()
 		counter=0.0
+	
+	
+	if meter_manager.is_full():
+		jumpscare_flash()

@@ -55,10 +55,8 @@ crit_chance = 0.065
 
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_4hkw6")
-crit_immune = true
 ball = NodePath("..")
-damage_scale = 0.01
-mute_numbers = true
+damage_cap = 1.0
 
 [node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_bevgd")]
 ball = NodePath("..")

@@ -21,8 +21,7 @@ var stuff_time = {}
 		
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_thing)
-	meter_manager.meter_full.connect(summon_stuff)
+	
 	ball.tree_exiting.connect(clear_summons)
 	EventManager.critter.connect(crit)
 	set_count(1)
@@ -32,7 +31,7 @@ func crit(critter):
 		set_count(count+3)
 		
 
-func hit_thing(data):
+func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	var meter_gain=5
@@ -65,6 +64,8 @@ func _physics_process(delta):
 	else:
 		meter_manager.gain_meter((6+(count*0.45))*delta) 
 	
+	if meter_manager.is_full():
+		summon_stuff()
 	
 
 	#timer+=delta

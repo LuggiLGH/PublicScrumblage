@@ -3,12 +3,11 @@ extends BehaviourScript
 #var bounce_count=5
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_check)
 
 	
 	
 
-func hit_check(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:

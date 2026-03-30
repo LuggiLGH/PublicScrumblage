@@ -2,7 +2,7 @@
 
 [resource]
 line_spacing = -30.0
-font_size = 85
+font_size = 80
 outline_size = 15
 stacked_outline_count = 1
 stacked_shadow_count = 4

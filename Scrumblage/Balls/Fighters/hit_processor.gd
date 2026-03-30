@@ -5,6 +5,7 @@ class_name HitProcessor
 @export var ball:BallBodyBase
 @export var hitstop:float=0.15
 @export var critstop:float=0.45
+@export var damage_cap:float=999
 @export var damage_scale:float=1.0
 @export var knockback_scale:float=1.0
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
@@ -64,6 +65,8 @@ func hit_reg(data):
 	var sfx = data.get("SFX","")
 	var id = data.get("ID","")
 	
+	dmg=min(dmg,damage_cap)
+	
 	if victim==ball:
 		if dir!=null and knockback!=-1.0:
 			
@@ -105,7 +108,8 @@ func hit_reg(data):
 				if attacker!=null:
 					EventManager.critter.emit(attacker)
 				if dmg!=0.0 and crit_multiplier!=null:
-					dmg=int(max(ceil(float(dmg)*crit_multiplier),1))
+					dmg=dmg*crit_multiplier
+					dmg=dmg_update(dmg)
 				
 				if dmg!=0.0 and !mute_numbers:
 					PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
@@ -113,21 +117,21 @@ func hit_reg(data):
 			else:
 				##If it doesnt crit check if it does damage
 				if dmg!=0.0:
-					if damage_scale<1.0:
-						var reduced_dmg=int(max(round(float(dmg)*damage_scale),1))
+					if damage_scale<1.0 and type!="STATUS_EFFECT":
+						var reduced_dmg=(dmg*damage_scale)
 						if reduced_dmg<dmg:
 							reduced=true
-							if !mute_numbers:
-								
-								PopUpManager.damage_number(reduced_dmg, ball.global_position,"REDUCED")
-							
 							dmg=reduced_dmg
+							dmg=dmg_update(dmg)
+							if !mute_numbers:
+								PopUpManager.damage_number(dmg, ball.global_position,"REDUCED")
 						else:
 							if !mute_numbers:
 								PopUpManager.damage_number(dmg, ball.global_position)
-					elif damage_scale>1.0:
-						var multiplied_dmg=int(max(round(float(dmg)*damage_scale),1))
+					elif damage_scale>1.0 and type!="STATUS_EFFECT":
+						var multiplied_dmg=dmg*damage_scale
 						dmg=multiplied_dmg
+						dmg=dmg_update(dmg)
 						if multiplied_dmg>dmg:
 							
 							if !mute_numbers:
@@ -139,6 +143,11 @@ func hit_reg(data):
 						if !mute_numbers:
 							PopUpManager.damage_number(dmg, ball.global_position)
 						
+		dmg=dmg_update(dmg)
+		if dmg>=1.0:
+			dmg = int(dmg)
+		
+			
 		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg}
 	
 		EventManager._successfully_damaged_.emit(success_data)
@@ -167,6 +176,11 @@ func hit_reg(data):
 				await get_tree().physics_frame
 				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
 
-
+func dmg_update(dmg):
+	dmg=min(dmg,damage_cap)
+	dmg = floor(dmg*10.0)/10.0
+	print(dmg)
+	return dmg
+	
 func _enter_tree():
 	EventManager.hit.connect(hit_reg)

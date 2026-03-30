@@ -5,14 +5,13 @@ var fb_dmg=2
 var meter_gain :float = 6.5
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_check)
 	await STimer.delay(0.1)
 	ball.bounce_wall.connect(bounced.unbind(1))
 	
 func bounced():
 	ball.set_collision_mask_value(1,false)
 
-func hit_check(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:

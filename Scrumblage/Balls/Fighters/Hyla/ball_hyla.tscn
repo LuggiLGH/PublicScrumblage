@@ -164,10 +164,11 @@ name_sound = ExtResource("20_b0l4i")
 name_text = "Vee"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -482.0
-offset_top = -433.0
-offset_right = 518.0
-offset_bottom = 967.0
+offset_left = -399.99994
+offset_top = -259.99997
+offset_right = 600.00006
+offset_bottom = 1140.0
+scale = Vector2(0.85, 0.85)
 texture = ExtResource("13_hvkxw")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
@@ -181,7 +182,7 @@ offset_right = 90.0
 offset_bottom = 92.0
 grid_value = Vector2(0.3448276, 0.3586207)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
 text = "\"Ughh... I need a drink.\""
 

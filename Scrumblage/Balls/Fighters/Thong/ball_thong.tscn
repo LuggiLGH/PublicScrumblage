@@ -189,7 +189,7 @@ offset_right = -56.0
 offset_bottom = 141.0
 grid_value = Vector2(-0.66206896, 0.69655174)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1948559442, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1948559442, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.5921569, 0.8901961, 0.9647059, 1)
 text = "\"Aw, don't stop! <3\""
 

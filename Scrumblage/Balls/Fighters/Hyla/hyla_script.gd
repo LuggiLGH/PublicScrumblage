@@ -18,9 +18,7 @@ func _ready():
 	ball.data_transfer.connect(powerup_boost)
 	EventManager.critted.connect(got_crit)
 	ball.bounce.connect(gain_speed)
-	EventManager._successfully_damaged_.connect(impact)
 	hit_processor.damaged.connect(halt)
-	meter_manager.meter_full.connect(activate)
 	froggy_list.append(ball)
 	update_scale()
 	
@@ -50,7 +48,7 @@ func gain_speed():
 	SoundQueue.play("res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav",0.85+0.5*scale_val(),1.0)
 	
 	
-func impact(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker!=ball:
@@ -144,5 +142,7 @@ func _physics_process(delta):
 			tween.parallel().tween_property(visual, "scale", Vector2(0.15, 0.15), 0.1+0.4*pow(scale_val(),2))
 
 			tween.finished.connect(visual.queue_free)
-		
+	
+	if meter_manager.is_full():
+		activate()
 		

@@ -13,9 +13,7 @@ var fb_dmg=4
 func _ready():
 	super()
 	sc=ball.stat_controller
-	EventManager._successfully_damaged_.connect(big_gain)
 	weapon_hitbox.hit_weapon.connect(mid_gain)
-	meter_manager.meter_full.connect(level_up)
 	hit_processor.damaged.connect(dmg_gain.unbind(1))
 	EventManager.critter.connect(crit_effect)
 	$Looper.trigger.connect(fire_ball)
@@ -36,12 +34,21 @@ func level_scaler()->float:
 		
 	return scale
 	
+func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
+		
 	
+	if meter_manager.is_full():
+		level_up()
+
+
+
 func mid_gain(area):
 	meter_manager.gain_meter(7.5*level_scaler())
 	
 		
-func big_gain(data):
+func hit_process(data):
 	var big_gain_meter:float = 30.0
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -53,7 +60,8 @@ func big_gain(data):
 			
 		else:
 			meter_manager.gain_meter(big_gain_meter*level_scaler())
-
+	
+	
 ##Fireball hit
 func fhit(amt:float,fball):
 	if fball.team==ball.team:
@@ -100,7 +108,7 @@ func level_up():
 			sc.set_base_stat("Rotater.bounce_spin_boost",9)
 			sc.set_base_stat("Rotater.rotation_rate",2)
 			sc.set_base_stat("Rotater.normalizer_rate",11)
-			sc.set_base_stat("Rotater.cleave",true)
+			sc.set_base_stat("ClashBouncer.cleave",true)
 			
 			sc.set_base_stat("Mood.trigger_chance",0.3)
 

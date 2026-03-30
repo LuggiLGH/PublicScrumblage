@@ -7,17 +7,16 @@ var active=false
 func _ready():
 	super()
 	sc=ball.stat_controller
-	EventManager._successfully_damaged_.connect(meter_gain)
 
-	meter_manager.meter_full.connect(ability)
 	ball.bounce.connect(shake)
+	update_scale()
 	
 func shake():
 	if active==false:
 		return
 	Global.quake_trigger.emit(0.25)
 	
-func meter_gain(data):
+func hit_process(data):
 	
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -30,10 +29,10 @@ func meter_gain(data):
 		
 func update_scale():
 	var scl=0.4
-	sc.set_base_stat("Rotater.scale",Vector2(1,1)*(1+scl*scaler()))
-	sc.set_base_stat("Visuals.scale",Vector2(1.3,1.3)*(1+scl*scaler()))
+	
+	sc.set_base_stat("Ball.ball_scale",(1.3+scl*scaler()))
+	
 	aggressive.effect_offset=80*(1+scl*scaler())
-	sc.set_base_stat("Ball.collision_scale",Vector2(1,1)*(1+scl*scaler()))
 	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.65*scaler())
 	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="DMG REDUCE: "+str(  int((0.65*scaler())*100)  ) + "%"
 
@@ -63,7 +62,7 @@ func ability():
 		sc.set_base_stat("ContactDamage.enabled",true)
 		
 		sc.set_base_stat("Ball.mass",9)
-		sc.set_base_stat("Rotater.cleave",true)
+		sc.set_base_stat("ClashBouncer.cleave",true)
 		sc.set_base_stat("Rotater.rotation_rate",10)
 		sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 		sc.set_base_stat("Ball.velocity",750)
@@ -84,8 +83,8 @@ func ability_end():
 		ball.bouncable=true
 	ball.bounce_sfx="res://Sounds/chopwoodz-bounce.wav"
 	sc.set_base_stat("ContactDamage.enabled",false)
-	sc.set_base_stat("Ball.mass",2)
-	sc.set_base_stat("Rotater.cleave",false)
+	sc.set_base_stat("Ball.mass",3)
+	sc.set_base_stat("ClashBouncer.cleave",false)
 	sc.set_base_stat("Rotater.rotation_rate",0.8)
 	sc.set_base_stat("Rotater.bounce_spin_boost",6.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.065)
@@ -113,3 +112,6 @@ func _physics_process(delta):
 	if active==false:
 		meter_manager.gain_meter(gain_meter_rate*delta)
 		update_scale()
+	
+	if meter_manager.is_full():
+		ability()

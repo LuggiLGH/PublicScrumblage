@@ -9,6 +9,7 @@ func _enter_tree():
 	ball=visuals.ball
 	
 func _ready():
+	
 	play("Default")
 	ball.got_hit.connect(hurt_visual)
 	EventManager.critted.connect(crit_visual)

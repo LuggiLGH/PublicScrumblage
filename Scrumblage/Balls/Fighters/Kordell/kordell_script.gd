@@ -32,10 +32,8 @@ func _ready():
 	super()
 	zip_data["ATTACKER"] = ball
 	sc = ball.stat_controller
-	EventManager._successfully_damaged_.connect(impact)
-	meter_manager.meter_full.connect(activate)
 
-func impact(data):
+func hit_process(data):
 	if data["ATTACKER"] != ball:
 		return
 	if data["ID"] != "BLITZ":
@@ -81,6 +79,9 @@ func _physics_process(delta):
 		return
 	meter_manager.gain_meter(10*delta)
 	update_scale()
+	
+	if meter_manager.is_full():
+		activate()
 
 func _process(delta):
 	

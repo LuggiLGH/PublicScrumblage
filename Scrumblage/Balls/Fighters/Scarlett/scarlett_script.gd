@@ -15,12 +15,11 @@ func _ready():
 	#lazer_area.visible=false
 	ball.bounce.connect(bounced)
 	sc=ball.stat_controller
-	EventManager._successfully_damaged_.connect(hit)
 	await get_tree().physics_frame
 	gun_mode()
 
 
-func hit(data):
+func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM")
 	var id = data.get("ID",null)
@@ -134,7 +133,7 @@ func knife_mode():
 	knife_sprite.visible=true
 	gun_sprite.visible=false
 	sc.set_base_stat("HitboxDamager.damage",5)
-	sc.set_base_stat("Rotater.cleave",true)
+	sc.set_base_stat("ClashBouncer.cleave",true)
 	sc.set_base_stat("Rotater.rotation_rate",5)
 	sc.set_base_stat("Rotater.normalizer_rate",13)
 
@@ -145,7 +144,7 @@ func gun_mode():
 	knife_sprite.visible=false
 	gun_sprite.visible=true
 	sc.set_base_stat("HitboxDamager.damage",2)
-	sc.set_base_stat("Rotater.cleave",false)
+	sc.set_base_stat("ClashBouncer.cleave",false)
 	sc.set_base_stat("Rotater.rotation_rate",2)
 	sc.set_base_stat("Rotater.normalizer_rate",20)
 	

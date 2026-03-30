@@ -8,22 +8,29 @@ var baller:BallBodyBase=null
 @onready var rank_c = $RankRoot/Holder/RankC
 @onready var rank_d = $RankRoot/Holder/RankD
 
+signal set_level
 var current_rank = 1
 var progress:float=0.0
 var bump_tween:Tween
 @onready var holder = $RankRoot/Holder
 var resetter :float=35
 var combo_extend=0.0
-var combo_length=0.5
+var combo_length=0.12
 
 func gain_progress(value):
+	print(value)
+	value-=(0.85*value*pow((current_rank)/5.0,2))
+	print(value)
+	
 	combo_extend=combo_length
 	progress=min(progress+value,100)
 	if current_rank<5 and progress>=100:
 		current_rank+=1
 		progress=resetter
 		update_rank_symbol()
+		rank_up_sound()
 	update_ranks_visuals()
+	baller.data_transfer.emit({"ID":"UPDATE_COMBO","RANK":current_rank})
 	
 	if bump_tween:
 		bump_tween.kill()
@@ -46,8 +53,23 @@ func lose_progress(value):
 			update_rank_symbol()
 		else:
 			delete()
+			return
 	update_ranks_visuals()
+	baller.data_transfer.emit({"ID":"UPDATE_COMBO","RANK":current_rank})
 
+func rank_up_sound():
+	match current_rank:
+		1:
+			SoundQueue.play("res://Balls/Effects/Combo/demonic.mp3")
+		2:
+			SoundQueue.play("res://Balls/Effects/Combo/cathartic.mp3")
+		3:
+			SoundQueue.play("res://Balls/Effects/Combo/BLOODY.mp3")
+		4:
+			SoundQueue.play("res://Balls/Effects/Combo/APOCALYTIC.mp3")
+		5:
+			SoundQueue.play("res://Balls/Effects/Combo/SACRILEGIOUS.mp3")
+			
 func update_rank_symbol():
 	match current_rank:
 		1:
@@ -113,7 +135,7 @@ func _physics_process(delta):
 		combo_extend=max(0.0,combo_extend-delta)
 		return
 	
-	lose_progress((0.5+25*pow(current_rank/5.0,2.2))*delta)
+	lose_progress((0.5+23*pow(current_rank/5.0,1.8))*delta)
 
 func _process(delta):
 	

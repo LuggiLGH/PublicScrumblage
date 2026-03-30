@@ -1,50 +1,43 @@
 extends BehaviourScript
+const BALL_HC_8_CLONE_FIRE = preload("uid://b3un5n5s5e5op")
+const BALL_HC_8_CLONE_HEALING = preload("uid://b04ucsdoyprvv")
+const BALL_HC_8_CLONE_LIGHTNING = preload("uid://dc0xoouorh2xp")
 
-const BALL_HC_8_CLONE = preload("uid://b04ucsdoyprvv")
 @onready var contact_damager = $"../ContactDamager"
 
 var spawn_delay :float = 10.0
 var counter : float = spawn_delay
 var clone_list=[]
 
-var wall=preload("res://Balls/Fighters/HC8/hc8_electrowall.tscn")
-signal lazer_toggle
 
 @onready var meter_manager = $"../MeterManager"
-
-
-func electricity_wall(thing):
-	var new_wall=wall.instantiate()
-	lazer_toggle.connect(new_wall.toggle)
-	ball.get_parent().call_deferred("add_child",new_wall)
-	new_wall.toggle(toggle)
-	new_wall.call_deferred("set_wall",ball,thing)
-	meter_manager.meter_full.connect(activate)
-	ball.tree_exiting.connect(clear_clones)
 @onready var health_manager = $"../HealthManager"
+
+
 
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_process)
-	ball.starter.connect(spawn_clone)
+	#ball.starter.connect(spawn_clone)
+	ball.tree_exiting.connect(clear_clones)
+	
+	meter_manager.set_meter(100)
 	
 func hit_process(data):
 	var victim = data["VICTIM"]
 	var attacker = data["ATTACKER"]
 	var damage = data["DAMAGE"]
+	var id = data["ID"]
 	
-	if clone_list.has(victim):
-		health_manager.decrease_health(damage)
-	
-var wave_pattern=0.0
-var toggle=false
-var toggle_timer=0.0
-
-func activate():
-	if clone_list.size()==0:
+	if victim.is_in_group("AntiInteract"):
 		return
-	toggle=true
-	lazer_toggle.emit(toggle)
+	if attacker==ball:
+		var gain :float= 15
+		if !victim.is_in_group("Main"):
+			gain=gain*Global.ALT_SCALE
+		for i in clone_list:
+			i.data_transfer.emit({"ID":"MAIN_HIT","GAIN":gain})
+	
+	
 	
 
 @onready var cd = $"../StatsUI/BallStatDisplay/BattleBar/CD"
@@ -59,48 +52,45 @@ func _physics_process(delta):
 		#if counter > spawn_delay:
 			#spawn_clone()
 			#counter=0.0
+
+	meter_manager.gain_meter(6*delta) 
 	
-	if toggle==false:
-		meter_manager.gain_meter(10*delta) 
-		return
+	if meter_manager.is_full():
+		meter_manager.clear_meter()
+		spawn_clone()
+		#activate()
 	
-	var k_s=12
-	for i:BallBodyBase in clone_list:
-		var dir = ball.global_position.direction_to(i.global_position)
-		ball.add_velocity(k_s*-dir)
-		i.add_velocity(k_s*dir)
-		
-	meter_manager.lose_meter(30*delta) 
 	
-		
-		
-	if meter_manager.meter<=0.0:
-		toggle=false
-		lazer_toggle.emit(toggle)
 
 
 func update_resist():
 	return
 	if clone_list.size()>0:
 		sc.set_base_stat("HitProcessor.damage_scale",max(0.01,1-0.5*clone_list.size()))
-		
 	else:
-		
 		sc.set_base_stat("Ball.velocity",650)
 			
 func spawn_clone():
-	var clone:BallBodyBase = BALL_HC_8_CLONE.instantiate()
+	var res
+	var num=randi_range(1,3)
+	if num==1:
+		res=BALL_HC_8_CLONE_FIRE
+	elif num==2:
+		res=BALL_HC_8_CLONE_HEALING
+	else:
+		res=BALL_HC_8_CLONE_LIGHTNING
+		
+	
+	var clone:BallBodyBase = res.instantiate()
 	clone.position=ball.position
 	clone.set_team(ball.team)
 	clone_list.append(clone)
 	clone.prefreeze_l_velocity=ball.get_velocity().normalized()
 	contact_damager.ignore_list=clone_list
 	clone.tree_exiting.connect(remove_clone.bind(clone))
+	clone.get_node("HC8Script").base_ball=ball
 	
-	for i in clone_list:
-		i.get_node("ContactDamager").ignore_list=clone_list
 	
-	electricity_wall(clone)
 		
 	clone.hitstop_effect(ball.freezed)
 	ball.get_parent().call_deferred("add_child",clone)

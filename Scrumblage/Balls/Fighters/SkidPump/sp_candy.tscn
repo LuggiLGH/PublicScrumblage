@@ -43,11 +43,12 @@ bounce_sfx = ""
 [node name="CandyCollect" type="Node" parent="." unique_id=1453799489]
 script = ExtResource("7_fkpbd")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1534594018]
+[node name="Visuals" type="Node2D" parent="." unique_id=1534594018 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_5yb8c")
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=841415651 node_paths=PackedStringArray("ball") instance=ExtResource("5_cagld")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=841415651 node_paths=PackedStringArray("visuals") instance=ExtResource("5_cagld")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=1521680007]
 scale = Vector2(0.25, 0.25)

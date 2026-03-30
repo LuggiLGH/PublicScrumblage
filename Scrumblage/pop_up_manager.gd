@@ -16,13 +16,23 @@ func pop_text(str: String, world_pos: Vector2):
 	
 	
 	
-func damage_number(amount: int, world_pos: Vector2, type :String= ""):
+func damage_number(amount, world_pos: Vector2, type :String= ""):
+	var float_check=true
+	
+	if amount>=1.0:
+		amount=int(amount)
+		float_check=false
+	
 	world_pos.y-=30
 	var text_pop = damage_number_scene.instantiate()
 	text_pop.global_position = world_pos
 	add_child(text_pop)
 	
-	text_pop.set_text(str(amount))
+	var string = str(amount)
+	if float_check:
+		string=string.erase(0,1)
+		
+	text_pop.set_text(string)
 	if type=="CRIT":
 		text_pop.modulate= Color.RED
 		text_pop.scale=Vector2(1,1)*1.5

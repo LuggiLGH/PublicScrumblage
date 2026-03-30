@@ -15,8 +15,7 @@ func _ready():
 	super()
 	$"../FistBall/FistBall".bounce.connect(shake)
 	sc.set_base_stat("ContactDamager.enabled",false)
-	meter_manager.meter_full.connect(fist)
-	EventManager._successfully_damaged_.connect(hit_increase)
+
 
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
 	#preset()
@@ -37,7 +36,7 @@ func shake():
 
 
 	
-func hit_increase(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
@@ -149,16 +148,6 @@ func update_scale():
 	var velo=600.0+stacks*35
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
-	#fist_ball.stat_controller.set_base_stat("Ball.velocity",velo)
-	
-	#sc.set_base_stat("FloatWeapon.scale",Vector2(0.46,0.46)*scale_val())
-	
-	#fist_ball.stat_controller.set_base_stat("Visuals.scale",Vector2(1,1)*scale_val())
-	#fist_ball.stat_controller.set_base_stat("Hitbox.collision_scale",Vector2(1,1)*scale_val())
-	
-	
-	#sc.set_base_stat("WeaponHolder.scale",Vector2(1,1)*scale_val())
-	
 	
 func deactivate_fist():
 	sc.set_base_stat("ContactDamager.enabled",false)
@@ -210,4 +199,6 @@ func _physics_process(delta):
 		fist_ball.visible=false
 		fist_ball.global_position = ball.global_position
 	
+	if meter_manager.is_full():
+		fist()
 	

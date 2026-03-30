@@ -3,7 +3,7 @@ extends Sprite2D
 
 func _ready():
 	visible=false
-	Global.s_move.connect(flash.unbind(1))
+	Global.s_move.connect(flash.unbind(2))
 	
 func flash():
 	visible=true

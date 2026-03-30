@@ -16,11 +16,10 @@ func _ready():
 	super()
 	
 	weapon_hitbox.hit_weapon.connect(clash_gain)
-	EventManager._successfully_damaged_.connect(hitted)
 	#ball.bounce.connect(gain_windup)
 	hit_processor.damaged.connect(slow_down.unbind(1))
 	health_manager.health_lost.connect(check_crush)
-	meter_manager.meter_full.connect(jump)
+	
 	#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer".clash.connect(gain_windup)
 	
 func check_crush(val):
@@ -45,7 +44,7 @@ func windup_scaling():
 		sc.set_base_stat("HitboxDamager.crit_chance",1)
 		sc.set_base_stat("HitboxDamager.self_knockback",250)
 		sc.set_base_stat("HitProcessor.damage_scale",0.5)
-		sc.set_base_stat("Rotater.cleave",true)
+		sc.set_base_stat("ClashBouncer.cleave",true)
 		if EventManager.round_ongoing:
 			cpu_particles_2d.emitting=true
 			cpu_particles_2d_2.emitting=true
@@ -56,7 +55,7 @@ func windup_scaling():
 		sc.set_base_stat("HitboxDamager.crit_chance",0.0)
 		sc.set_base_stat("HitboxDamager.self_knockback",75)
 		sc.set_base_stat("HitProcessor.damage_scale",1)
-		sc.set_base_stat("Rotater.cleave",false)
+		sc.set_base_stat("ClashBouncer.cleave",false)
 		cpu_particles_2d.emitting=false
 		cpu_particles_2d_2.emitting=false
 		
@@ -71,13 +70,14 @@ func _physics_process(delta):
 	meter_manager.gain_meter(12.5*delta)
 	windup_scaling()
 	if crushed:
-		meter_manager.gain_meter(110*delta)
+		meter_manager.gain_meter(90*delta)
 	
 	
 	if meter_manager.meter<100.0:
 		thrustering=false
 		
-		
+	
+	
 	if thrustering:
 		var dir = Global.dir_closest_ball(ball)
 		if dir == Vector2.ZERO:
@@ -87,7 +87,12 @@ func _physics_process(delta):
 		ball.add_velocity(dir*45)
 		#if thruster_duration<=0.0:
 			#$"../Rotater".aiming=false
-		
+	
+	
+	if meter_manager.is_full():
+		jump()
+	
+	
 var thrustering=false
 func jump():
 	if thrustering==true:
@@ -100,7 +105,7 @@ func jump():
 		return
 	#ball.set_velocity(dir*(ball.get_velocity().length()))
 
-func hitted(data):
+func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	var id = data.get("ID",null)

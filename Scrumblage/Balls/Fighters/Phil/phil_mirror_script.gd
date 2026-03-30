@@ -3,7 +3,6 @@ extends BehaviourScript
 
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_check)
 
 
 func phil_is_thinking(res):
@@ -17,7 +16,7 @@ func phil_is_done():
 		return
 	icon.visible=false
 
-func hit_check(data):
+func hit_process(data):
 	if !is_instance_valid(icon):
 		return
 	var attacker=data["ATTACKER"]

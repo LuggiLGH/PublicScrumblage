@@ -4,7 +4,6 @@ var max_meter=100
 var meter=0
 
 signal meter_change
-signal meter_full
 signal meter_empty
 var meter_disabled=false
 
@@ -23,14 +22,16 @@ func gain_meter(val):
 func is_full():
 	return meter>=max_meter
 
+
+func is_empty():
+	return meter==0.0
+
 func set_meter(val):
 	if meter_disabled:
 		return
 	meter=max(min(val,max_meter),0)
 	meter_change.emit(meter)
 	
-	if meter==max_meter:
-		meter_full.emit()
 	
 	if meter==0.0:
 		meter_empty.emit()

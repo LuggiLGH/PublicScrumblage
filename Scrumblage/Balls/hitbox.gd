@@ -12,7 +12,8 @@ var ignore_tick={}
 var stat_controller:StatController
 
 ##Ticks to wait after hitting something for re-detection
-@export var tick_wait:int=20
+@export var active:bool=true
+@export var tick_wait:float=0.6
 @export var type:String = "WEAPON"
 @export var id:String = ""
 
@@ -22,7 +23,7 @@ var collision_list = []
 
 func _enter_tree():
 	for i in get_children():
-		if i.name.begins_with("CollisionShape2D"):
+		if i is CollisionShape2D or i is CollisionPolygon2D:
 			collision_list.append(i)
 	if ball!=null:
 		ignore_list.append(ball)
@@ -31,11 +32,14 @@ func _enter_tree():
 		stat_controller.set_base_stat(stat_name+".monitoring",monitoring)
 		stat_controller.set_base_stat(stat_name+".monitorable",monitorable)
 
+		stat_controller.set_base_stat(stat_name+".active",active)
 		stat_controller.set_base_stat(stat_name+".collision_disabled",collision_list[0].disabled)
 		stat_controller.set_base_stat(stat_name+".collision_scale",collision_list[0].scale)
 
 func update_stats(stat_id,new_val):
-	if stat_id == stat_name+".monitoring":
+	if stat_id == stat_name+".active":
+		active=new_val
+	elif stat_id == stat_name+".monitoring":
 		set_deferred("monitoring",new_val)
 	elif stat_id == stat_name+".monitorable":
 		set_deferred("monitorable",new_val)
@@ -50,22 +54,12 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	var stuff = []
-	if monitoring==true:
-		for i in get_overlapping_areas():
-			stuff.append(i)
-			area_check(i)
-			
-		for i in get_overlapping_bodies():
-			if body_check(i):
-				stuff.append(i)
+	if active==true:
+		
+		detect_tick()
 				
-	
-	
 	for i in ignore_tick.keys():
-		#if stuff.has(i):
-			#continue
-		ignore_tick[i]=ignore_tick[i]-1
+		ignore_tick[i]=ignore_tick[i]-delta
 		if ignore_tick[i]<=0:
 			ignore_tick.erase(i)
 
@@ -104,7 +98,18 @@ func _on_body_exited(body):
 	ignore_tick[body]=tick_wait
 	
 func _on_area_entered(area):
+	if !active:
+		return
 	area_check(area)
 
 func _on_body_entered(body):
+	if !active:
+		return
 	body_check(body)
+
+func detect_tick():
+	for i in get_overlapping_areas():
+		area_check(i)
+			
+	for i in get_overlapping_bodies():
+		body_check(i)

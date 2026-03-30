@@ -24,4 +24,7 @@ func behaviour():
 	
 	ball.set_velocity( dir_to_center * speed)
 
-	PopUpManager.emote_effect(ball,resource,effect_offset)
+	PopUpManager.emote_effect(ball,resource,scaled_offset())
+
+func scaled_offset():
+	return effect_offset*ball.ball_scale

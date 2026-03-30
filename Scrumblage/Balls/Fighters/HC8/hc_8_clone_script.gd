@@ -1,0 +1,95 @@
+extends BehaviourScript
+@onready var meter_manager = $"../MeterManager"
+@onready var cd = $"../CD"
+
+var base_ball:BallBodyBase
+@onready var wall = $"../Area2D"
+
+signal lazer_toggle
+var wave_pattern=0.0
+var toggle=false
+var toggle_timer=0.0
+var clone_list=[]
+var tick_count=0
+func _ready():
+	super()
+	meter_manager.set_meter(50)
+	ball.data_transfer.connect(process_transfer)
+	
+	lazer_toggle.connect(wall.toggle)
+	ball.get_parent().call_deferred("add_child",wall)
+	wall.toggle(toggle)
+	wall.call_deferred("set_wall",ball,base_ball)
+	ball.tree_exiting.connect(clear_clones)
+	clone_list.append(wall)
+	
+	
+	
+func process_transfer(data):
+	if data.get("ID","")=="MAIN_HIT":
+		meter_manager.gain_meter(data["GAIN"])
+		print(data["GAIN"])
+	
+func hit_process(data):
+	var victim = data["VICTIM"]
+	var attacker = data["ATTACKER"]
+	var dmg = data["DAMAGE"]
+	var id = data["ID"]
+	
+	if victim==ball:
+		var multiplier=8
+		if toggle:
+			multiplier/=3
+		meter_manager.lose_meter(dmg*multiplier)
+	
+	if attacker==ball:
+		if victim.is_in_group("AntiInteract"):
+			return
+		if id == "HC8BEAM":
+			victim.set_velocity(victim.get_velocity()*0.8)
+			tick_count+=1
+			tick_hit.emit(tick_count,victim)
+	
+signal tick_hit
+	
+func activate():
+	if clone_list.size()==0:
+		return
+	toggle=true
+	lazer_toggle.emit(toggle)
+
+func deactivate():
+	if clone_list.size()==0:
+		return
+	toggle=false
+	lazer_toggle.emit(toggle)
+
+func remove_clone(clone):
+	clone_list.erase(clone)
+
+func clear_clones():
+	for i in clone_list:
+		i.queue_free()
+
+	
+
+func _physics_process(delta):
+	if HitstopManager.hitstopped or !is_instance_valid(base_ball):
+		return
+	
+	if !toggle:
+		meter_manager.gain_meter(17.5*delta)
+		if meter_manager.is_full():
+			activate()
+		
+	else:
+		
+		var k_s=1500*delta
+		var dir = ball.global_position.direction_to(base_ball.global_position)
+		ball.add_velocity(k_s*-dir)
+		#base_ball.add_velocity(k_s*dir)
+		meter_manager.lose_meter(15*delta) 
+		if meter_manager.is_empty():
+			deactivate()
+	cd.value=meter_manager.meter
+	

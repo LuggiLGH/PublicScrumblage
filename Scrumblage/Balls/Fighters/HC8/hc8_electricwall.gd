@@ -1,18 +1,22 @@
 extends ShapeCast2D
 var t1
 var t2
-var ball
+var ball:BallBodyBase
 var active=false
 @export var line_2d :Line2D
 
-var tick_delay=0.2
-var counter = 0.0
+@export var tick_delay=8
+var ignore_tick:Dictionary={}
+@export var tick_wait:float=0.125
 
 func toggle(truefalse):
 	line_2d.visible=truefalse
 	active=truefalse
+	$Line2D.visible=active
+	
 	
 
+	
 
 func set_wall(eball,turret1):
 	ball=eball
@@ -20,6 +24,8 @@ func set_wall(eball,turret1):
 	t2=turret1
 	
 func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
 	if !is_instance_valid(t1) or !is_instance_valid(t2):
 		active=false
 		queue_free()
@@ -27,12 +33,26 @@ func _physics_process(delta):
 	
 	if !active:
 		return
-	counter+=delta
-	if counter>=tick_delay:
-		force_shapecast_update()
-		for i in range(get_collision_count()):
-			tick_to_damage(get_collider(i))
-		counter=0.0
+		
+	force_shapecast_update()
+	for i in range(get_collision_count()):
+		if ignore_tick.get(i,0.0)>0.0:
+			continue
+		
+		if get_collider(i).dodges(ball):
+			ignore_tick[get_collider(i)]=Global.DODGE_DURATION
+			continue
+		ignore_tick[i]=tick_wait
+		tick_to_damage(get_collider(i))
+	
+	
+	for i in ignore_tick.keys():
+		ignore_tick[i]=ignore_tick[i]-delta
+		if ignore_tick[i]<=0:
+			ignore_tick.erase(i)
+
+
+
 
 
 	var p1 = t1.global_position 
@@ -54,12 +74,14 @@ func tick_to_damage(body):
 		var dir = get_knockback_dir(t1.global_position,t2.global_position,body.global_position)
 
 		var data_dict={"DAMAGE":1,
+			"ATTACKER":ball,
 			"VICTIM":body,
 			"HITSTOP_OVERRIDE":0.01,
 			"TYPE":"LAZER",
-			"ID":"LAZERWALL"}
-			
-		StatusEffectManager.set_effect(body,"ELECTRO",1)
+			"ID":"HC8BEAM",
+			"KNOCKBACK":0.5,
+			"DIRECTION":-t1.global_position.direction_to(t2.global_position)}
+		print(-t1.global_position.direction_to(t2.global_position))
 		EventManager.hit.emit(data_dict)
 		#
 

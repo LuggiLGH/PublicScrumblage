@@ -3,21 +3,25 @@ class_name ClashBouncer
 @onready var hitbox:Hitbox = get_parent()
 @export var ball:BallBodyBase
 @export var disable=false
+@export var cleave=false
 @export var ignore_clash=false 
 ##Use when it is a projectile and we want to change ownership of the hitbox
 @export var projectile_deflecter = false
 
 @export var stat_name:String="ClashBouncer"
 var stat_controller:StatController
+signal flip
 signal clash
 
 func _ready():
 	hitbox.hit_weapon.connect(clash_bounce)
-	hitbox.hit_ball.connect(projectile_hit)
+	hitbox.hit_ball.connect(ball_hit)
 	if ball!=null:
 		stat_controller=ball.stat_controller
 		stat_controller.stat_changed.connect(update_stats)
 		stat_controller.set_base_stat(stat_name+".disable",disable)
+		
+		stat_controller.set_base_stat(stat_name + ".cleave", cleave)
 		stat_controller.set_base_stat(stat_name+".ignore_clash",ignore_clash)
 		stat_controller.set_base_stat(stat_name+".projectile_deflecter",projectile_deflecter)
 	
@@ -31,6 +35,9 @@ func update_stats(stat,new_val):
 	elif stat_name+".projectile_deflecter"==stat:
 		projectile_deflecter=new_val
 		hitbox.set_collision_mask_value(3,new_val)
+		
+	elif stat == stat_name + ".cleave":
+		cleave = new_val
 			
 			
 func clash_bounce(weapon_hitbox):
@@ -46,23 +53,32 @@ func clash_bounce(weapon_hitbox):
 	
 	ball.set_velocity(dir*ball.get_velocity().length())
 	SoundQueue.play("res://Sounds/collision-epee_B_minor.wav",1.0,1)
+	flip.emit()
 	clash.emit()
 	
 	
 
-func projectile_hit(hit_ball:BallBodyBase):
-	if disable or !projectile_deflecter:
-		return
-	if !hit_ball.is_in_group("Projectile"):
+func ball_hit(hit_ball:BallBodyBase):
+	if disable:
 		return
 	if hit_ball.team==ball.team:
 		return
+	if hit_ball.is_in_group("Projectile"):
+		if !projectile_deflecter:
+			return
 		
-	if !hit_ball.is_in_group("AntiDeflect"):
-		hit_ball.set_team(ball.team)
+		if !hit_ball.is_in_group("AntiDeflect"):
+			hit_ball.set_team(ball.team)
+			
+		var dir = (ball.global_position.direction_to(hit_ball.global_position)).normalized()
 		
-	var dir = (ball.global_position.direction_to(hit_ball.global_position)).normalized()
-	
-	hit_ball.set_velocity(dir*hit_ball.get_velocity().length())
-	SoundQueue.play("res://Sounds/sound-fx-shot-baseball.wav",1.0,0.75)
-	clash.emit()
+		hit_ball.set_velocity(dir*hit_ball.get_velocity().length())
+		SoundQueue.play("res://Sounds/sound-fx-shot-baseball.wav",1.0,0.75)
+		flip.emit()
+		
+	else:
+		if hit_ball.team == ball.team:
+			return
+		if cleave or hit_ball.auto_cleave:
+			return
+		flip.emit()

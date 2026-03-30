@@ -16,13 +16,12 @@ func _ready():
 	super()
 	sc = ball.stat_controller
 	health_manager.zero_health.connect(diecheck)
-	EventManager._successfully_damaged_.connect(hit)
 	await get_tree().physics_frame
 	update_sword()
 	
 @onready var weapon_holder = $"../Rotater/WeaponHolder"
 
-func hit(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var damage = data["DAMAGE"]

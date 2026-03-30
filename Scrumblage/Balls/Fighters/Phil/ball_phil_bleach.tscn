@@ -12,7 +12,7 @@ friction = 0.0
 bounce = 1.0
 
 [node name="PhilBleachBall" type="RigidBody2D" unique_id=1403036725]
-collision_layer = 0
+collision_layer = 4
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
 gravity_scale = 0.0
@@ -29,11 +29,16 @@ groups = Array[String](["Projectile"])
 ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals2" index="0" unique_id=1460291321]
+position = Vector2(5.9000096, -9.350007)
 scale = Vector2(0.58, 0.58)
 texture = ExtResource("3_icwem")
 
 [node name="Default" parent="Visuals2" index="2" unique_id=550018196]
+position = Vector2(5.900009, -9.350006)
 texture = ExtResource("5_jivgf")
+
+[node name="HealthLabel" parent="Visuals2" index="4" unique_id=1931190732]
+visible = false
 
 [node name="SCRIPT" type="Node" parent="." unique_id=995227804]
 script = ExtResource("5_2l1uc")
@@ -50,7 +55,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1901370119]
-polygon = PackedVector2Array(-19, -57, -20, -36, -27, -28, -39, 29, -35, 37, 27, 38, 42, 12, 32, -10, 9, -27, 3, -55)
+position = Vector2(5.900009, 4.649994)
+scale = Vector2(1.5, 1.5)
+polygon = PackedVector2Array(-19, -57, -20, -36, -27, -28, -36.666668, 25.333334, -31.333334, 36, 25.333334, 36.666664, 38.666668, 9.333334, 32, -10, 9, -27, 3, -55)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

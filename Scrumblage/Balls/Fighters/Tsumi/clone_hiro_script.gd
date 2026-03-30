@@ -10,7 +10,7 @@ func level_up():
 	sc.set_base_stat("Rotater.bounce_spin_boost",8)
 	sc.set_base_stat("Rotater.rotation_rate",2)
 	sc.set_base_stat("Rotater.normalizer_rate",11)
-	sc.set_base_stat("Rotater.cleave",true)
+	sc.set_base_stat("ClashBouncer.cleave",true)
 			
 	sc.set_base_stat("Mood.trigger_chance",0.3)
 

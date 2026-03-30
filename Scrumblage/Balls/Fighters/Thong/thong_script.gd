@@ -11,10 +11,9 @@ var triggered=false
 var kiss_cd=1.0
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_check)
 	weapon_hitbox.hit_weapon.connect(clash_gain.unbind(1))
 	sc=ball.stat_controller
-	meter_manager.meter_full.connect(charge)
+	
 	EventManager.status_effected.connect(status_handle)
 	ball.bounce_ball.connect(kiss_check)
 
@@ -79,7 +78,7 @@ func clash_gain():
 
 var charge_hit_list=[]
 
-func hit_check(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
@@ -142,7 +141,7 @@ func charge_start():
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Rotater.flipper_min",0.0)
 	sc.set_base_stat("ClashBouncer.disable",true)
-	sc.set_base_stat("Rotater.cleave",true)
+	sc.set_base_stat("ClashBouncer.cleave",true)
 	sc.set_base_stat("HitboxDamager.knockback",400.0)
 	sc.set_base_stat("HitboxDamager.self_knockback",500.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",1)
@@ -161,12 +160,12 @@ func charge_end():
 	sc.set_base_stat("Rotater.normalizer_rate",7)
 	sc.set_base_stat("Rotater.bounce_spin_boost",3)
 	sc.set_base_stat("Rotater.flipper_min",10)
-	sc.set_base_stat("Rotater.cleave",false)
+	sc.set_base_stat("ClashBouncer.cleave",false)
 	sc.set_base_stat("ClashBouncer.disable",false)
 	sc.set_base_stat("HitboxDamager.self_knockback",150.0)
 	sc.set_base_stat("HitboxDamager.knockback",100.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
-	sc.set_base_stat("Mood.trigger_chance",0.15)
+	sc.set_base_stat("Mood.trigger_chance",0.2)
 
 
 func _physics_process(delta):
@@ -187,4 +186,6 @@ func _physics_process(delta):
 		meter_manager.gain_meter(7.5*delta) 
 
 	
+	if meter_manager.is_full():
+		charge()
 	

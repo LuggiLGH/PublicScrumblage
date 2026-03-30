@@ -3,11 +3,9 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gt5s0"]
 [ext_resource type="Script" uid="uid://cuq0fnkt0d74h" path="res://Balls/Fighters/SkidPump/skid_pump_script.gd" id="2_3x2gm"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_gepqg"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_3k543"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_rni5n"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_3x2gm"]
 [ext_resource type="Texture2D" uid="uid://cl27qswbvtulo" path="res://Balls/Fighters/SkidPump/SP_Main.png" id="6_eee67"]
 [ext_resource type="Texture2D" uid="uid://byt03dtmtv30f" path="res://Balls/Fighters/SkidPump/SP_Hurt.png" id="7_gepqg"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_shbwj"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_pbj5q"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_6ocey"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_f0ntr"]
@@ -68,28 +66,14 @@ candygram = NodePath("../Candygram")
 script = ExtResource("3_gepqg")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
-script = ExtResource("4_3k543")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_3x2gm")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 instance=ExtResource("5_rni5n")]
-
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
-scale = Vector2(0.55, 0.55)
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
 texture = ExtResource("6_eee67")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2042561764]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.55, 0.55)
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 texture = ExtResource("7_gepqg")
-
-[node name="HealthLabel" parent="Visuals" unique_id=955635191 node_paths=PackedStringArray("health_component") instance=ExtResource("8_shbwj")]
-offset_left = -43.0
-offset_top = 43.0
-offset_right = 43.0
-offset_bottom = 112.0
-health_component = NodePath("../../HealthManager")
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -169,13 +153,13 @@ name_text = "SKID&PUMP"
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 texture = ExtResource("22_eee67")
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.83854806, 0.90673184, 0.9898731, 1)
 offset_top = -108.0
 offset_bottom = 25.0
 text = "HAHA!!! LET'S DO IT AGAIN!!!"
 
-[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="3" unique_id=1181388206]
+[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="2" unique_id=1181388206]
 modulate = Color(1, 0.69411767, 0.23137255, 1)
 offset_left = -192.0
 offset_top = -41.0
@@ -232,5 +216,6 @@ expand_mode = 2
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
 [connection signal="body_entered" from="Candygram" to="Candygram" method="_on_body_entered"]
 
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

@@ -12,8 +12,9 @@
 [ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Sounds/VSNames/name_mandalyn.wav" id="10_xnscd"]
 [ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="11_iwjtb"]
 [ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="11_xnscd"]
-[ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="13_cslqb"]
-[ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="13_hh7eg"]
+[ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="13_8w5aq"]
+[ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="14_fos7q"]
+[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="15_ocmt4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
 font_size = 34
@@ -34,12 +35,6 @@ line_spacing = -3.0
 font = SubResource("SystemFont_xnscd")
 font_size = 34
 font_color = Color(0.9025, 0.95, 0.95, 0.6901961)
-
-[sub_resource type="LabelSettings" id="LabelSettings_skmew"]
-line_spacing = -3.0
-font_size = 32
-outline_size = 9
-outline_color = Color(0, 0, 0, 1)
 
 [node name="BallStatDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("healthbar", "meterbar", "health_label", "health_chaser")]
 process_mode = 1
@@ -224,29 +219,23 @@ offset_bottom = 280.0
 
 [node name="WinSpeech" type="Node" parent="." unique_id=1137886210]
 
-[node name="WinBubble" type="Node2D" parent="WinSpeech" unique_id=196405612]
+[node name="WinBubble" type="Node2D" parent="WinSpeech" unique_id=347726285]
 z_index = 15
 position = Vector2(310, 981)
-script = ExtResource("13_cslqb")
+script = ExtResource("13_8w5aq")
 
-[node name="LeftWin" type="Sprite2D" parent="WinSpeech/WinBubble" unique_id=1833041990]
+[node name="Box" type="Sprite2D" parent="WinSpeech/WinBubble" unique_id=32681626]
 modulate = Color(0, 0, 0, 0.77254903)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("13_hh7eg")
+scale = Vector2(1.353, 1.4)
+texture = ExtResource("14_fos7q")
 
-[node name="RightWin" type="Sprite2D" parent="WinSpeech/WinBubble" unique_id=755063721]
-modulate = Color(0, 0, 0, 0.77254903)
-position = Vector2(20, 0)
-scale = Vector2(-1.1, 1.1)
-texture = ExtResource("13_hh7eg")
-
-[node name="Description" type="Label" parent="WinSpeech/WinBubble" unique_id=1685678756]
-offset_left = -192.0
-offset_top = -66.0
-offset_right = 214.0
-offset_bottom = 67.0
-text = "\"I'm saying awesomoe windquote\""
-label_settings = SubResource("LabelSettings_skmew")
+[node name="Description" type="Label" parent="WinSpeech/WinBubble" unique_id=316822069]
+offset_left = -271.0
+offset_top = -99.0
+offset_right = 278.0
+offset_bottom = 103.0
+text = "HIHIHI"
+label_settings = ExtResource("15_ocmt4")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

@@ -17,7 +17,6 @@ func _ready():
 	super()
 	counter_arms.visible=false
 	counter_face.visible=false
-	EventManager._successfully_damaged_.connect(hit_process)
 	health_manager.health_changed.connect(update_scale)
 	ball.bounce_wall.connect(slam_check)
 	ball.tree_exiting.connect(grab_died)
@@ -114,7 +113,7 @@ func hit_process(data):
 func grapple(victim):
 	if grappling!=null:
 		return
-	
+	ball.add_to_group("AntiGrapple")
 	uncounter()
 	$"../Rotater/GrappleTransform/GrabHand".visible=true
 	grappling=victim
@@ -131,7 +130,8 @@ func grapple(victim):
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Ball.gravity_scale",1.65)
 	sc.set_base_stat("Mood.disabled",true)
-	ball.set_collision_mask_value(5,false)
+	#ball.set_collision_mask_value(5,false)
+	sc.set_base_stat("Ball.mass",3)
 	grapple_sprite.visible=true
 	sc.set_base_stat("Hitbox.collision_disabled",false)
 	await get_tree().physics_frame
@@ -140,10 +140,12 @@ func grapple(victim):
 	
 func free_grabbed():
 	if grappling!=null:
-		ball.set_collision_mask_value(5,true)
+		#ball.set_collision_mask_value(5,true)
+		sc.set_base_stat("Ball.mass",1)
 		sc.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
 		grapple_sprite.visible=false
+		ball.remove_from_group("AntiGrapple")
 	
 		grappling.stat_controller.remove_modifier("VeeGrapple")
 
@@ -198,7 +200,8 @@ func grapple_damage(victim):
 				"CRIT_CHANCE":1.0,
 				"CRIT_MULTIPLIER":2,
 				"TYPE":"EXPLOSION",
-				"SFX":""}
+				"SFX":"",
+				"ID":"VEEGRAPPLE"}
 				
 	
 	StatusEffectManager.set_effect(victim,"BURNING",1+max(0,(dmg_bonus/10.0*7.0)))

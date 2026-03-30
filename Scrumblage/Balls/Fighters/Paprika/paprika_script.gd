@@ -9,33 +9,46 @@ var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn"
 func _ready():
 	super()
 	paprikalist.append(ball)
-	EventManager._successfully_damaged_.connect(gain)
-	meter_manager.meter_full.connect(duplicate_power)
 	tree_exiting.connect(clear_clones)
 	ball.bounce_wall.connect(bounce_gain.unbind(1))
 	EventManager.critter.connect(crit_effect)
 
 func bounce_gain():
-	meter_manager.gain_meter(5)
+	meter_manager.gain_meter(3.5)
 	
 func bounce_gain_mini():
 	meter_manager.gain_meter(1)
 	
-func gain(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
-	
+	var id = data["ID"]
 	if victim.is_in_group("AntiInteract"):
 		return
 	var val:int
 	if attacker==ball:
 		val=25
 	elif paprikalist.has(attacker):
-		val=5.5
+		val=7.5
 	if !victim.is_in_group("Main"):
 		val=val*Global.ALT_SCALE
 	meter_manager.gain_meter(val)
+	
+	
+	if victim==ball:
+		if id=="VEEGRAPPLE":
+			$"../Visuals/Default".texture=load("res://Balls/Fighters/Paprika/PaprikaBald.png")
+			$"../Visuals/Hurt".texture=load("res://Balls/Fighters/Paprika/PaprikaBaldHurt.png")
+			bald_flag=true
+			$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture=load("res://Balls/Fighters/Paprika/PaprikaBald.png")
+var bald_flag=false
+
+func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
 		
+	if meter_manager.is_full():
+		duplicate_power()
 
 func crit_effect(critter:BallBodyBase):
 	if critter==ball:
@@ -65,6 +78,11 @@ func duplicate_power():
 	clone.get_node("HealthManager").max_health=(max(1,int(health_manager.health/2.0)))
 	clone.get_node("HealthManager").set_health(max(1,int(health_manager.health/2.0)))
 	clone.set_velocity(ball.get_velocity())
+	
+	if bald_flag:
+		clone.get_node("Visuals").get_node("Default").texture = load("res://Balls/Fighters/Paprika/PaprikalingBald.png")
+		clone.get_node("Visuals").get_node("Hurt").texture = load("res://Balls/Fighters/Paprika/PaprikalingBald.png")
+	
 		
 func remove_clone(clone):
 	paprikalist.erase(clone)

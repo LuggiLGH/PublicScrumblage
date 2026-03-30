@@ -13,8 +13,6 @@ var my_turrets:Array = []
 func _ready():
 	super()
 	
-	EventManager._successfully_damaged_.connect(hit_meter)
-	meter_manager.meter_full.connect(ability)
 	weapon_hitbox.hit_ball.connect(hit_turret)
 	ball.tree_exiting.connect(clear_turrets)
 	ball.starter.connect(ability)
@@ -35,7 +33,7 @@ func hit_turret(target:BallBodyBase):
 	
 			HitstopManager.set_histop(0.1)
 
-func hit_meter(data):
+func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	var id = data.get("ID",null)
@@ -91,6 +89,13 @@ func _physics_process(delta):
 	#wave_pattern+=delta*25
 	meter_manager.gain_meter(6.65*delta) 
 	#toggle_timer+=delta
+	
+	
+	if meter_manager.is_full():
+		ability()
+	
+	
+	
 	return
 	var wait=5.0
 	if toggle!=true:

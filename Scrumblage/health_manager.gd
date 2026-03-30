@@ -4,7 +4,7 @@ class_name HealthManager
 @export var defeat_when_0:bool=true
 @export var hitprocessor:Node
 var health:int=100
-@export var max_health:int=100
+@export var max_health:float=100
 
 @export var stat_name:String="HealthManager"
 
@@ -58,8 +58,6 @@ func hurt(dmg,critted):
 	if !EventManager.round_ongoing:
 		return
 	
-	if ball.name=="Shield":
-		print(health)
 	stat_controller.set_base_stat(stat_name+".health",max(health-dmg,0))
 	damaged.emit(dmg)
 	health_lost.emit(health)

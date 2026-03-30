@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="16_dg16k"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_vyu38"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ml0ku"]
-[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_calm.gd" id="22_ylutg"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="22_ylutg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -178,9 +178,9 @@ offset_right = 40.0
 offset_bottom = -52.0
 grid_value = Vector2(0, -0.63448274)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1981925345, 196405612) index="2" unique_id=1685678756]
-modulate = Color(0.47067475, 0.10049999, 0.67, 1)
-text = "\"Good grief.\""
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1981925345, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.5623027, 0.15863883, 0.7817543, 1)
+text = "\"Finally.\""
 
 [node name="FistBall" type="Node" parent="." unique_id=1695342565]
 process_mode = 1
@@ -188,6 +188,7 @@ process_mode = 1
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]
 position = Vector2(321, -2)
 collision_layer = 288
+mass = 3.0
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
 can_sleep = false

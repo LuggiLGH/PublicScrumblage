@@ -14,7 +14,6 @@ var sleep_strength:float=1.0
 
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_process)
 	hitbox.hit_ball.connect(prehit)
 	sleep_text()
 

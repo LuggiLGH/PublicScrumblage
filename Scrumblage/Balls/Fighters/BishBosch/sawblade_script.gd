@@ -47,7 +47,6 @@ func damage_tick():
 				EventManager.hit.emit(data_dict)
 				hit=true
 	if hit:
-		print(hitstop_value)
 		hitstop_value=hitstop_value*0.5
 		
 

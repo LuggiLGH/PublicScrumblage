@@ -6,6 +6,7 @@ signal bounce_ball
 signal touch_weapon
 var stat_controller:StatController
 @export var enabled:bool=true
+@export var ball_scale:float=1.0
 @export var freeze_physics:bool=false
 @export var groups:Array[String]=["Main"]
 @export var velocity:float =650.0
@@ -33,6 +34,7 @@ signal got_hit
 signal team_setted
 signal defeated
 signal data_transfer
+signal update_scale
 
 @onready var collision = get_node("CollisionShape2D")
 var sc_r=preload("res://Balls/stat_controller.tscn")
@@ -58,7 +60,7 @@ func dodges(source_ball):
 
 		
 func dodge_effect():
-	PopUpManager.pop_text("DODGE",global_position)
+	PopUpManager.pop_text("DODGED",global_position)
 	HitstopManager.set_histop(0.35)
 	SoundQueue.play("res://Sounds/teleport.wav")
 	visible=false
@@ -76,28 +78,33 @@ func _enter_tree():
 	bounce.connect(speed_bounce_boost)
 	defeated.connect(destruction)
 	stat_controller.stat_changed.connect(update_stats)
+	stat_controller.set_base_stat("Ball.ball_scale",ball_scale)
 	stat_controller.set_base_stat("Ball.velocity",velocity)
 	stat_controller.set_base_stat("Ball.bounce_speed_boost",bounce_speed_boost)
 	stat_controller.set_base_stat("Ball.normalizer_rate",normalizer_rate)
 	stat_controller.set_base_stat("Ball.gravity_scale",gravity_scale)
 	stat_controller.set_base_stat("Ball.dodge_rate",dodge_rate)
 	stat_controller.set_base_stat("Global.Enabled",enabled)
+	
 
 func destruction():
 	queue_free()
 
+
+
+
 func _ready():
+	
 	max_contacts_reported=10
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)
-	stat_controller.set_base_stat("Ball.collision_scale",collision.scale)
 	stat_controller.set_base_stat("Ball.mass",mass)
 	stat_controller.set_base_stat("Ball.freeze",freeze or freeze_physics)
 	
 	hitstop_effect(HitstopManager.hitstopped)
 	readied.emit()
+	
+	
 signal readied
-
-
 
 func update_stats(stat_name,new_val):
 	match stat_name:
@@ -107,6 +114,14 @@ func update_stats(stat_name,new_val):
 				set_deferred("process_mode",Node.PROCESS_MODE_INHERIT)
 			else:
 				set_deferred("process_mode",Node.PROCESS_MODE_DISABLED)
+		"Ball.ball_scale":
+			ball_scale=new_val
+			update_scale.emit()
+			for child in get_children():
+				if child is CollisionShape2D:
+					child.scale=ball_scale*Vector2(1,1)
+			
+			
 		"Ball.velocity":
 			velocity=new_val
 		"Ball.dodge_rate":
@@ -124,8 +139,7 @@ func update_stats(stat_name,new_val):
 			normalizer_rate=new_val
 		"Ball.collision_disabled":
 			collision.set_deferred("disabled",new_val)
-		"Ball.collision_scale":
-			collision.set_deferred("scale",new_val)
+		
 		"Ball.gravity_scale":
 			gravity_scale=new_val
 			if grav_ignore_ceiling:
@@ -222,6 +236,8 @@ func start_match():
 
 
 func _on_body_entered(body):
+	if freezed or HitstopManager.hitstopped:
+		return
 	if body is StaticBody2D:
 		bounce.emit()
 		bounce_wall.emit(body)

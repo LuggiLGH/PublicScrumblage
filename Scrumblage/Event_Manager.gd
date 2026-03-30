@@ -19,7 +19,7 @@ var round_ongoing=false
 
 
 func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraphic.png"),sound:String="res://Sounds/SpecialNames/Special_Hiro.wav"):
-	s_move.emit(ball.global_position)
+	s_move.emit(ball.global_position,graphic)
 	await get_tree().create_timer(0.65)
 	if sound!="":
 		SoundQueue.play(sound)
@@ -40,7 +40,6 @@ func something_died():
 			teams_count[i.team]+=1
 		else:
 			teams_count[i.team]=1
-	print(teams_count)
 	if teams_count.keys().size()<=1:
 		won.emit()
 		round_ongoing=false

@@ -31,8 +31,6 @@ var res_mirror = load("res://Balls/Fighters/Phil/ball_mirror.tscn")
 
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_success)
-	meter_manager.meter_full.connect(mirror_move)
 	tree_exiting.connect(clear_stuff)
 
 func clear_stuff():
@@ -66,7 +64,7 @@ func remove_mirror(mirr):
 	mirror_list.erase(mirr)
 	
 	
-func hit_success(data):
+func hit_process(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var meter_gain=10
@@ -137,7 +135,7 @@ func _process(delta):
 	if ball.freezed:
 		return
 	
-	
+	meter_manager.gain_meter(7.5*delta)
 	if pondering:
 		ponder_counter+=delta
 		if ponder_counter>1.5:
@@ -150,6 +148,9 @@ func _process(delta):
 		counter=0.0
 		ponder()
 	
+	
+	if meter_manager.is_full():
+		mirror_move()
 
 func ponder():
 	sc.set_base_stat("Mood.disabled",true)

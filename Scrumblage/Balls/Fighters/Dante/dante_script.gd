@@ -7,7 +7,6 @@ var duration:float=6.0
 
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_process)
 	void_duration.text=str(duration)
 	
 

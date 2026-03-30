@@ -9,9 +9,10 @@ func _ready():
 	sc=ball.stat_controller
 	sc.stat_changed.connect(update_stats)
 	sc.set_base_stat("BehaviourScript.behaviour_active",true)
+	EventManager._successfully_damaged_.connect(hit_process)
 
-
-
+func hit_process(data):
+	return
 	
 func update_stats(stat_name,new_val):
 	match stat_name:

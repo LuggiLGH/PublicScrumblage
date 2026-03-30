@@ -8,10 +8,9 @@ func _ready():
 	super()
 	tree_exiting.connect(clear_list)
 	
-	EventManager._successfully_damaged_.connect(hit_trigger)
 	EventManager.critter.connect(crit_spawn)
 
-func hit_trigger(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]

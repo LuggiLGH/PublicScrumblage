@@ -4,7 +4,7 @@ extends BehaviourScript
 @onready var line = $"../Line2D"
 @onready var lazer_looper = $LazerLooper
 
-@export var max_length: float = 1000.0
+@export var max_length: float = 1600.0
 
 var laser_active: bool = false
 var cd = 0.0
@@ -17,7 +17,6 @@ var current_distance: float
 func _ready():
 	super()
 	lazer_looper.trigger.connect(lazer_process)
-	meter_manager.meter_full.connect(spawnthing)
 	ball.tree_exiting.connect(delete_list)
 
 
@@ -47,6 +46,8 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
+	meter_manager.gain_meter(7.5*delta)
+	
 	if !laser_active:
 		cd += delta
 		if cd > 4.5:
@@ -56,15 +57,18 @@ func _physics_process(delta):
 		if cd <= 0.0:
 			set_active(false)
 	
+	
+	if meter_manager.is_full():
+		spawnthing()
+	
 	if !laser_active:
 		return
 	
 	update_laser()
+	
+	
 
 
-# -------------------------
-# LASER VISUAL + DATA
-# -------------------------
 func update_laser():
 	line.clear_points()
 	

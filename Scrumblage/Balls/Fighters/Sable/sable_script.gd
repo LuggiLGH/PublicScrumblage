@@ -23,12 +23,11 @@ var souls = {}
 
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_success)
 	tree_exiting.connect(clear_stuff)
 	rotation_speed=fireball_orbiter.rotation_speed
 	sping_dur = (trigger_spin_speed-rotation_speed)/sping_dur
 	radius = fireball_orbiter.orbit_radius
-	meter_manager.meter_full.connect(ability)
+
 	
 	EventManager.status_effected.connect(status_manage)
 	
@@ -45,7 +44,7 @@ func clear_stuff():
 	for i in spawned_stuff:
 		i.queue_free()
 
-func hit_success(data):
+func hit_process(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var flame_meter_gain = 2.5
@@ -114,7 +113,7 @@ func update_aggre():
 	if souls.size()>0:
 		sc.set_base_stat("Mood.trigger_chance",0.35)
 	else:
-		sc.set_base_stat("Mood.trigger_chance",0.15)
+		sc.set_base_stat("Mood.trigger_chance",0.2)
 	
 func queue_soul(s):
 	if is_instance_valid(s):
@@ -178,7 +177,10 @@ func _process(delta):
 		if fireball_orbiter.rotation_speed==rotation_speed:
 			for i in spawned_stuff:
 				set_fireball(i,false)
-		
+	
+	
+	if meter_manager.is_full():
+		ability()
 
 func remove_stuff(thing):
 	spawned_stuff.erase(thing)

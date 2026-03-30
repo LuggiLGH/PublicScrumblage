@@ -2,7 +2,7 @@ extends Node
 class_name HitboxDamager
 @onready var hitbox:Hitbox = get_parent()
 @export var ball:BallBodyBase
-@export var damage:int=3.0
+@export var damage:float=3.0
 @export var knockback:float=120
 @export var self_knockback:float=75
 @export var crit_chance:float=0.065
@@ -13,7 +13,7 @@ class_name HitboxDamager
 var stat_controller:StatController
 
 @export var stat_name:String="HitboxDamager"
-@export var dhit_default:bool=true
+@export var direct_hit_default:bool=true
 signal hit
 signal crit
 
@@ -48,7 +48,7 @@ func update_stats(stat_id,new_val):
 
 func direct_hit(body:BallBodyBase):
 	
-	if body.team==ball.team or dhit_default==false:
+	if body.team==ball.team or direct_hit_default==false:
 		return
 	var dir = (ball.global_position.direction_to(body.global_position)).normalized()
 

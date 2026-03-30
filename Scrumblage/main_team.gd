@@ -1,9 +1,10 @@
 extends VSBase
 
-@export var ball1a_res: Resource
-@export var ball1b_res: Resource
-@export var ball2a_res: Resource
-@export var ball2b_res: Resource
+@export var team_1_res: Resource
+@export var team_2_res: Resource
+
+var team_1:TeamDuo
+var team_2:TeamDuo
 
 @onready var spawnpos_1a = $Spawnpos1a
 @onready var spawnpos_1b = $Spawnpos1b
@@ -19,9 +20,72 @@ var p1a: Dictionary = {}
 var p1b: Dictionary = {}
 var p2a: Dictionary = {}
 var p2b: Dictionary = {}
+var team_duration=0.7
+
+var TEAM = load("res://Sounds/Teams/team.wav")
+
+
+
+func winner_display():
+	$VS/Left/FlameLeft/VS.visible = false
+
+	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
+	await get_tree().create_timer(1.65).timeout
+	SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.7)
+
+	var nodes = get_tree().get_nodes_in_group("Main")
+	var winner = get_winner(nodes)
+
+	var delay = 0.85
+
+	$Winner.visible = true
+	$Winner.modulate.a = 0.0
+	var wtween = get_tree().create_tween()
+	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+	if winner == null:
+		$Winner/Label.text = "TIE"
+		audio_stream_player.stream = TIE
+		audio_stream_player.play()
+
+	elif is_p1_winner(winner):
+		$VS/Left.visible = true
+
+		quotes[0].fade_in()
+
+		var tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
+
+		await get_tree().create_timer(1.65).timeout
+		winner_audio(p1)
+
+	elif is_p2_winner(winner):
+		$VS/Right.visible = true
+
+		quotes[1].fade_in()
+
+		var tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)
+
+		await get_tree().create_timer(1.65).timeout
+		winner_audio(p2)
+
+
+
+
 
 func _ready():
+	
 	Global.team_fight = true
+	team_1=team_1_res.instantiate()
+	add_child(team_1)
+	team_2=team_2_res.instantiate()
+	add_child(team_2)
+	
+	TTS_WINS=load("res://Sounds/Teams/wins.wav")
+	VERSUS=load("res://Sounds/Teams/versus.wav")
+	TIE=load("res://Sounds/Teams/tie.wav")
+	
 	
 	$VS.visible = true
 	$Winner.visible = false
@@ -34,49 +98,122 @@ func _ready():
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	setup_splash_arts(arts)
 	setup_names(arts)
-	#setup_quotes()
+	setup_quotes()
 
 	await intro_sequence()
 
 	EventManager.start_round()
 	
-	
-	
-	
-	
 
-# -------------------------
-# 🧠 TEAM SETUP
-# -------------------------
+func setup_quotes():
+	quotes = get_tree().get_nodes_in_group("TeamWinQuote")
+	
+	for i in quotes:
+		i.reparent(self)
+	
+	
+	quotes[0].global_position = $WinQuoteRight.global_position
+
+	quotes[1].global_position = $WinQuoteLeft.global_position
+		
+		
+	
+func winner_audio(p):
+	
+	audio_stream_player.stream = TEAM
+	audio_stream_player.play()
+	await get_tree().create_timer(team_duration).timeout
+	audio_stream_player.stream = p["SFX_NAME"]
+	audio_stream_player.play()
+
+	await get_tree().create_timer(1.2).timeout
+
+	audio_stream_player.stream = TTS_WINS
+	audio_stream_player.play()
+
+func intro_sequence():
+	await get_tree().create_timer(0.2).timeout
+
+	$Camera2D.add_quake(1.8)
+	SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
+
+	await get_tree().create_timer(1.16).timeout
+
+
+	p1["SFX_NAME"] = team_1.team_audio
+	p2["SFX_NAME"] = team_2.team_audio
+	await sound_names(team_1.team_audio, team_2.team_audio)
+
+
+	slide_out_and_back($VS/Left, $VS/Left.global_position + Vector2(-offsetter, 0))
+	slide_out_and_back($VS/Right, $VS/Right.global_position + Vector2(offsetter, 0))
+
+
+	sliding = true
+	SoundQueue.play("res://Sounds/short-riser_125bpm.wav", 0.8, 0.8)
+
+	await get_tree().create_timer(0.55).timeout
+	sliding = false
+
+	MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
+
+	await get_tree().create_timer(1.65).timeout
+	
+	
+	
+	
+func sound_names(s1, s2):
+	
+	audio_stream_player.stream = TEAM
+	audio_stream_player.play()
+	await get_tree().create_timer(team_duration).timeout
+	
+	audio_stream_player.stream = s1
+	audio_stream_player.play()
+
+	await get_tree().create_timer(1.2).timeout
+
+	audio_stream_player.stream = VERSUS
+	audio_stream_player.play()
+
+	await get_tree().create_timer(1).timeout
+
+	audio_stream_player.stream = TEAM
+	audio_stream_player.play()
+	await get_tree().create_timer(team_duration).timeout
+	audio_stream_player.stream = s2
+	audio_stream_player.play()
+	
+	await get_tree().create_timer(1.1).timeout
+
+
+
 func setup_teams():
-	var b1a = ball1a_res.instantiate()
+	var b1a = team_1.ball1
 	b1a.global_position = spawnpos_1a.global_position
-	add_child(b1a)
+	
 	b1a.set_team(1)
 	p1a["BALL"] = b1a
 
-	var b1b = ball1b_res.instantiate()
+	var b1b = team_1.ball2
 	b1b.global_position = spawnpos_1b.global_position
-	add_child(b1b)
+
 	b1b.set_team(1)
 	p1b["BALL"] = b1b
 
-	var b2a = ball2a_res.instantiate()
+	var b2a = team_2.ball1
 	b2a.global_position = spawnpos_2a.global_position
-	add_child(b2a)
+
 	b2a.set_team(2)
 	p2a["BALL"] = b2a
 
-	var b2b = ball2b_res.instantiate()
+	var b2b = team_2.ball2
 	b2b.global_position = spawnpos_2b.global_position
-	add_child(b2b)
+	
 	b2b.set_team(2)
 	p2b["BALL"] = b2b
 
 
-# -------------------------
-# 🏆 WINNER LOGIC (OVERRIDE)
-# -------------------------
 func is_p1_winner(winner):
 	return winner == p1a.get("BALL") or winner == p1b.get("BALL")
 
@@ -84,9 +221,6 @@ func is_p2_winner(winner):
 	return winner == p2a.get("BALL") or winner == p2b.get("BALL")
 
 
-# -------------------------
-# 🎨 SPLASH ART (OVERRIDE)
-# -------------------------
 func setup_splash_arts(arts):
 	# Reparent (2 per side)
 	arts[0].reparent(flame_left)
@@ -112,22 +246,13 @@ func setup_splash_arts(arts):
 			art.alignment_chart.queue_free()
 
 
-# -------------------------
-# 🏷️ TEAM NAMES (OVERRIDE)
-# -------------------------
 func setup_names(arts):
-	for team in Global.team_names:
-		if team.has(p1a["BALL"].scene_file_path) and team.has(p1b["BALL"].scene_file_path):
-			$VS/Left/SplashName.text = Global.team_names[team].to_upper()
+	
+	$VS/Left/SplashName.text = team_1.team_name.to_upper()
 
-	for team in Global.team_names:
-		if team.has(p2a["BALL"].scene_file_path) and team.has(p2b["BALL"].scene_file_path):
-			$VS/Right/SplashName.text = Global.team_names[team].to_upper()
+	$VS/Right/SplashName.text = team_2.team_name.to_upper()
 
 
-# -------------------------
-# 📊 STAT LAYOUT (OVERRIDE)
-# -------------------------
 func setup_stats():
 	var counter := 0
 

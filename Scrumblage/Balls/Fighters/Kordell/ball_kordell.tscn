@@ -18,6 +18,9 @@
 friction = 0.0
 bounce = 1.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_1v6kp"]
+radius = 55.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
@@ -25,9 +28,6 @@ radius = 70.0
 font_size = 30
 font_color = Color(1, 1, 1, 0.69411767)
 stacked_outline_count = 1
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_1v6kp"]
-radius = 55.0
 
 [node name="KordellBall" type="RigidBody2D" unique_id=319659747]
 collision_layer = 112
@@ -43,6 +43,22 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_sdwlo")
 velocity = 900.0
+
+[node name="Ability" type="Node" parent="." unique_id=443599600]
+
+[node name="RayCast2D" type="RayCast2D" parent="Ability" unique_id=2097695064]
+exclude_parent = false
+target_position = Vector2(50, 50)
+collision_mask = 65537
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="Ability" unique_id=366971310]
+shape = SubResource("CircleShape2D_1v6kp")
+collision_mask = 65632
+
+[node name="Line2D" type="Line2D" parent="Ability" unique_id=1066124658]
+position = Vector2(-557, -450)
+points = PackedVector2Array(0, 100, 0, 0)
+default_color = Color(0, 0.5500002, 1, 1)
 
 [node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_smxn7")
@@ -76,7 +92,6 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=287564671 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_2rdh1")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 1
 
 [node name="MeterManager" type="Node" parent="." unique_id=1489338769]
 script = ExtResource("11_dfwhn")
@@ -145,22 +160,6 @@ grid_value = Vector2(0.97931033, 0.9862069)
 modulate = Color(0.007843138, 0.38039216, 0.9098039, 1)
 text = "\"Trying to catch up to me?
 I can change that!\""
-
-[node name="Ability" type="Node" parent="." unique_id=443599600]
-
-[node name="RayCast2D" type="RayCast2D" parent="Ability" unique_id=2097695064]
-exclude_parent = false
-target_position = Vector2(50, 50)
-collision_mask = 65537
-
-[node name="ShapeCast2D" type="ShapeCast2D" parent="Ability" unique_id=366971310]
-shape = SubResource("CircleShape2D_1v6kp")
-collision_mask = 65632
-
-[node name="Line2D" type="Line2D" parent="Ability" unique_id=1066124658]
-position = Vector2(-557, -450)
-points = PackedVector2Array(0, 100, 0, 0)
-default_color = Color(0, 0.5500002, 1, 1)
 
 [node name="Aggressive" parent="." unique_id=1980691133 node_paths=PackedStringArray("ball") instance=ExtResource("13_3akcr")]
 ball = NodePath("..")

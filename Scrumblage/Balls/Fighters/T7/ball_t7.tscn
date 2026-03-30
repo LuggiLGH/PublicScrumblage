@@ -136,7 +136,7 @@ ball = NodePath("../../../../..")
 script = ExtResource("14_lw8f8")
 ball = NodePath("../../../../..")
 damage = 1
-crit_multiplier = 1.5
+crit_multiplier = 1.0
 
 [node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("17_qinn1")]
 ball = NodePath("..")
@@ -202,9 +202,9 @@ offset_bottom = 183.0
 text = "T7 THE SUPERHERO"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Ramps up his fist to gain power. 
-At max ramp he activates his rocket boots and has guarenteed crits.
-At 20% health he enters his phosphorant pink form."
+text = "Ramps up fist to gain power. 
+At max ramp, he activates his rocket boots and has guarenteed crits.
+At 20% health triggers his phosphorant pink form."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Glislock"
@@ -234,7 +234,7 @@ offset_right = 66.0
 offset_bottom = 90.0
 grid_value = Vector2(0.17931035, 0.3448276)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.45882353, 1, 0.6, 1)
 text = "\"That was fun!
 One more round!?\""

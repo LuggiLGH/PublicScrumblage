@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://by3x7qauu2o1p" path="res://Balls/Fighters/Pootis/PootisHurt.png" id="10_h4puv"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="10_i2hbq"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="11_e50oj"]
+[ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="12_huhrs"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="12_sjqdq"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7uh7o"]
 [ext_resource type="AudioStream" uid="uid://ccksgdcbf25bo" path="res://Sounds/VSNames/name_beta.wav" id="14_inrr1"]
@@ -23,9 +24,6 @@
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
-radius = 70.0
 
 [node name="MrPootisBall" type="RigidBody2D" unique_id=1651906983]
 collision_layer = 112
@@ -61,7 +59,6 @@ ball = NodePath("..")
 knockback_scale = 0.7
 
 [node name="Visuals" type="Node2D" parent="." unique_id=23027582 node_paths=PackedStringArray("ball")]
-scale = Vector2(1.55, 1.55)
 script = ExtResource("5_ircr1")
 ball = NodePath("..")
 
@@ -94,8 +91,7 @@ health_component = NodePath("../../HealthManager")
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
-scale = Vector2(1.6, 1.6)
-shape = SubResource("CircleShape2D_0xm2m")
+shape = ExtResource("12_huhrs")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("11_e50oj")
@@ -158,12 +154,9 @@ offset_right = 40.0
 offset_bottom = 89.0
 grid_value = Vector2(0, 0.33793104)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(444730092, 196405612) index="2" unique_id=1685678756]
-modulate = Color(0.4108, 0.65, 0.33799997, 1)
-text = "\"Sorry little one but I need
-to get back to them\""
-
 [node name="Hitbox" parent="." unique_id=581931823 node_paths=PackedStringArray("ball") instance=ExtResource("16_j0oat")]
+scale = Vector2(0.65, 0.65)
+collision_layer = 0
 collision_mask = 32
 monitoring = false
 ball = NodePath("..")

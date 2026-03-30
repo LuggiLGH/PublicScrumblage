@@ -35,7 +35,8 @@ func _physics_process(delta):
 var tween: Tween
 @onready var special_move_graphic = $CanvasLayer/SpecialMove
 
-func special_move(target_pos: Vector2):
+func special_move(target_pos: Vector2,_texture):
+	special_move_graphic.texture=_texture
 	var focus_zoom := Vector2(1.5, 1.5)
 	var focus_in_time := 0.5
 	var focus_out_time := 0.3

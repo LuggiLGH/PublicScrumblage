@@ -16,8 +16,12 @@ func _ready():
 	meter_manager.meter_change.connect(meter_change)
 	health_manager.health_changed.connect(health_changed)
 	hit_processor.set_immune.connect(immune_set)
+	
 	healthbar.max_value=health_manager.max_health
 	health_chaser.max_value=health_manager.max_health
+	
+	healthbar.value=health_manager.max_health
+	health_chaser.value=health_manager.max_health
 
 
 func immune_set(truefalse:bool):

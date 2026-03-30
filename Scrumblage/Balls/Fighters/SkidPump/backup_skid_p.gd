@@ -15,7 +15,6 @@ var health:int=20
 
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(on_hit)
 	
 	pump_ball.set_team(ball.team)
 	skid_ball.set_team(ball.team)
@@ -46,7 +45,7 @@ func check_merge(data):
 		merge()
 	return
 	
-func on_hit(data):
+func hit_process(data):
 	var victim = data["VICTIM"]
 	var attacker = data["ATTACKER"]
 	var type = data["TYPE"]

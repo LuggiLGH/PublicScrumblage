@@ -2,7 +2,7 @@ extends Node2D
 class_name Mood
 @export var disabled:bool=false
 @export var ball:BallBodyBase
-@export var trigger_chance:float=0.15
+@export var trigger_chance:float=0.2
 @export var effect_offset:float=100
 var stat_controller:StatController
 var e_time:int

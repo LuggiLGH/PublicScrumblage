@@ -23,4 +23,8 @@ func _ready():
 	update_health(health_component.health)
 	
 func update_health(val):
+	if val>=1:
+		val=int(floor(val))
+	else:
+		val = floor(val*10.0)/10.0
 	text=str(val)

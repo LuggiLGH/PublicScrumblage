@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bg42ux7vs0uyj"]
+
+[ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="1_72q0i"]
+[ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="2_4wpm2"]
+[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="3_4wpm2"]
+
+[node name="WinBubble" type="Node2D" unique_id=892689569]
+z_index = 15
+script = ExtResource("1_72q0i")
+
+[node name="Box" type="Sprite2D" parent="." unique_id=1044102552]
+modulate = Color(0, 0, 0, 0.77254903)
+scale = Vector2(1.45, 2.683)
+texture = ExtResource("2_4wpm2")
+
+[node name="Description" type="Label" parent="." unique_id=346799990]
+modulate = Color(0.6613599, 0.3528, 0.84, 1)
+offset_left = -281.0
+offset_top = -175.0
+offset_right = 279.0
+offset_bottom = 9.0
+text = "\"Nice fighting lefty\""
+label_settings = ExtResource("3_4wpm2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Description2" type="Label" parent="." unique_id=1836100401]
+modulate = Color(0.6627451, 0.4, 0.59607846, 1)
+offset_left = -276.0
+offset_top = 7.0
+offset_right = 277.0
+offset_bottom = 178.0
+text = "\"... I'll pull your 
+hair out\""
+label_settings = ExtResource("3_4wpm2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

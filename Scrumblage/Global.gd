@@ -1,15 +1,12 @@
 extends Node
 
 const ALT_SCALE:float=0.25
-const DODGE_DURATION:int=15
+const DODGE_DURATION:float=0.7
 var center :Vector2
 var team_fight=false
 var round_remaining:int=0
 
 signal quake_trigger
-var team_names = {
-	["res://Balls/Fighters/Vee/ball_vee.tscn","res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn"]:"FISTERSISTERS"
-}
 
 
 func rotate_to(rotater:Rotater,target_angle: float, duration: float):

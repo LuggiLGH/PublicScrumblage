@@ -16,12 +16,12 @@ extends Node2D
 @onready var flame_left = $VS/Left/FlameLeft
 @onready var flame_right = $VS/Right/FlameRight
 
-const VERSUS = preload("uid://ckm5fu7oe6brp")
-const TTS_WINS = preload("uid://d0xydcb1x07ug")
-const TIE = preload("uid://bw808d18mlm0")
+var VERSUS = preload("uid://ckm5fu7oe6brp")
+var TTS_WINS = preload("uid://d0xydcb1x07ug")
+var TIE = preload("uid://bw808d18mlm0")
 
 var sliding := false
-var offseter: float = 150.0
+var offseter: float = 135.0
 var hor_offseter: float = 652
 var offsetter := 1000
 
@@ -30,9 +30,7 @@ var quotes = []
 var p1: Dictionary = {}
 var p2: Dictionary = {}
 
-# -------------------------
-# 🚀 READY FLOW
-# -------------------------
+
 func _ready():
 	$VS.visible = true
 	$Winner.visible = false
@@ -51,10 +49,6 @@ func _ready():
 
 	EventManager.start_round()
 
-
-# -------------------------
-# 🧠 PLAYER SETUP
-# -------------------------
 func setup_players():
 	if ball1_res:
 		var b1 = ball1_res.instantiate()
@@ -71,9 +65,6 @@ func setup_players():
 		p2["BALL"] = b2
 
 
-# -------------------------
-# 📊 STATS
-# -------------------------
 func setup_stats():
 	var counter := 0
 
@@ -85,9 +76,6 @@ func setup_stats():
 		counter += 1
 
 
-# -------------------------
-# 🎨 SPLASH ART
-# -------------------------
 func setup_splash_arts(arts):
 	if arts.size() < 2:
 		return
@@ -107,9 +95,6 @@ func setup_splash_arts(arts):
 		arts[1].alignment_chart.global_position = $VS/Right/ACMarker.global_position
 
 
-# -------------------------
-# 🏷️ NAMES
-# -------------------------
 func setup_names(arts):
 	if arts.size() < 2:
 		return
@@ -118,23 +103,17 @@ func setup_names(arts):
 	$VS/Right/SplashName.text = arts[1].name_text.to_upper()
 
 
-# -------------------------
-# 💬 QUOTES (SAFE)
-# -------------------------
 func setup_quotes():
 	quotes = get_tree().get_nodes_in_group("WinQuote")
 
 	if quotes.size() >= 2:
 		quotes[0].global_position = $WinQuoteRight.global_position
-		quotes[0].right_win.visible = false
+		#quotes[0].right_win.visible = false
 
 		quotes[1].global_position = $WinQuoteLeft.global_position
-		quotes[1].left_win.visible = false
+		#quotes[1].left_win.visible = false
 
 
-# -------------------------
-# 🎬 INTRO SEQUENCE
-# -------------------------
 func intro_sequence():
 	await get_tree().create_timer(0.2).timeout
 
@@ -173,9 +152,6 @@ func intro_sequence():
 	await get_tree().create_timer(1.65).timeout
 
 
-# -------------------------
-# 🏆 WINNER LOGIC
-# -------------------------
 func winner_display():
 	$VS/Left/FlameLeft/VS.visible = false
 
@@ -235,10 +211,8 @@ func is_p2_winner(winner):
 	return winner == p2.get("BALL")
 
 
-# -------------------------
-# 🔊 AUDIO
-# -------------------------
 func winner_audio(p):
+	
 	audio_stream_player.stream = p["SFX_NAME"]
 	audio_stream_player.play()
 
@@ -265,9 +239,6 @@ func sound_names(s1, s2):
 	await get_tree().create_timer(1).timeout
 
 
-# -------------------------
-# 🎥 CAMERA / FX
-# -------------------------
 func _process(delta):
 	if !sliding:
 		return
@@ -280,6 +251,6 @@ func slide_out_and_back(node, target: Vector2):
 	var tween = get_tree().create_tween()
 	tween.tween_interval(0.3)
 	tween.set_ease(Tween.EASE_IN)
-	tween.set_trans(Tween.TRANS_CIRC)
+	tween.set_trans(Tween.TRANS_EXPO)
 	tween.tween_property(node, "global_position", target, 0.65)
 	tween.tween_callback(func(): node.visible = false)

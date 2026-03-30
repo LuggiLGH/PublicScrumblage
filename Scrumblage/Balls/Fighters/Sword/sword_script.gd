@@ -2,10 +2,9 @@ extends BehaviourScript
 var stacks:int=1
 func _ready():
 	super()
-	EventManager._successfully_damaged_.connect(hit_increase)
 
 
-func hit_increase(data):
+func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]

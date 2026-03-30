@@ -65,6 +65,9 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_5ewtr")]
 ball = NodePath("..")
 
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
 scale = Vector2(0.235, 0.235)
 texture = ExtResource("6_5ewtr")
@@ -192,13 +195,13 @@ offset_right = -34.0
 offset_bottom = -98.0
 grid_value = Vector2(-0.5103448, -0.9517241)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(824293210, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(824293210, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.3254902, 0.7490196, 0.9254902, 1)
 offset_top = -104.0
 offset_bottom = 29.0
 text = "\"Well that was a creative approach!\""
 
-[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(824293210, 196405612) index="3" unique_id=2066594888]
+[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(824293210, 347726285) index="2" unique_id=2066594888]
 modulate = Color(0.8039216, 0.13725491, 0.18039216, 1)
 offset_left = -192.0
 offset_top = -31.0

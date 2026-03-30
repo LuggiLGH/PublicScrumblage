@@ -1,7 +1,7 @@
 extends Node
 @export var enabled=true
 @export var ball:BallBodyBase
-@export var contact_damage:int=1
+@export var contact_damage:float=1
 @export var knockback:float=1.0
 @export var self_knockback:float=1.0
 @export var crit_chance:float=0.0
@@ -13,7 +13,7 @@ var ignore_list=[]
 
 var ignore_tick={}
 ##Use to prevent multihit grazing
-@export var tick_wait=6.0
+@export var tick_wait:float=0.1
 
 var stat_controller:StatController
 func _enter_tree():
@@ -52,12 +52,12 @@ func direct_hit(body:BallBodyBase):
 	if body.team==ball.team:
 		return
 	
+	if ignore_list.has(body) or !enabled or ignore_tick.get(body,0.0)>0.0:
+		return
 	if body.dodges(ball):
 		ignore_tick[body]=Global.DODGE_DURATION
 		return
 	
-	if ignore_list.has(body) or !enabled or ignore_tick.get(body,0.0)>0.0:
-		return
 	
 	ignore_tick[body]=tick_wait
 	var dir = (ball.global_position.direction_to(body.global_position)).normalized()
@@ -83,7 +83,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	for i in ignore_tick.keys():
-		ignore_tick[i]=ignore_tick[i]-1
+		ignore_tick[i]=ignore_tick[i]-delta
 		if ignore_tick[i]<=0:
 			ignore_tick.erase(i)
 			

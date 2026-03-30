@@ -28,7 +28,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2rswg"]
-size = Vector2(28, 85.074265)
+size = Vector2(25.584766, 89.16922)
 
 [node name="JaneBall" type="RigidBody2D" unique_id=417938260]
 collision_layer = 112
@@ -43,7 +43,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_m7f54")
-bounce_speed_boost = 440.0
+velocity = 700.0
+bounce_speed_boost = 460.0
 
 [node name="JaneScript" type="Node" parent="." unique_id=2016638120]
 script = ExtResource("2_5c7iw")
@@ -75,8 +76,7 @@ script = ExtResource("10_cpyx8")
 ball = NodePath("..")
 hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox")
 clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox/ClashBouncer")
-rotation_rate = 8.0
-bounce_spin_boost = 3.0
+rotation_rate = 7.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=234687357 node_paths=PackedStringArray("ball")]
 position = Vector2(76.56, 0)
@@ -97,11 +97,11 @@ ball = NodePath("../../../../..")
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" unique_id=873721749]
 position = Vector2(-13.688, 10)
 rotation = 0.33982408
-scale = Vector2(0.56, 0.698)
+scale = Vector2(0.7, 0.873)
 texture = ExtResource("13_sv1jp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" unique_id=61894055]
-position = Vector2(-14.562775, 10.263046)
+position = Vector2(-12.220367, 9.858495)
 rotation = 1.9326662
 shape = SubResource("RectangleShape2D_2rswg")
 debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
@@ -140,7 +140,11 @@ text = "JANE THE SPY"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(859076928, 624450934) index="3" unique_id=794553254]
 text = "Builds cloak on stab.
-When full, goes invisible and gains guarenteed crits."
+When it fills, go invisible, gaining a 50% dodge chance and guarenteed
+critical hits."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "SilentManJoe"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(859076928, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_2rswg")
@@ -150,8 +154,8 @@ name_sound = ExtResource("21_2rswg")
 name_text = "Jane"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -479.0
-offset_right = 521.0
+offset_left = -449.0
+offset_right = 551.0
 texture = ExtResource("22_5c7iw")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
@@ -165,10 +169,9 @@ offset_right = 182.0
 offset_bottom = 183.0
 grid_value = Vector2(0.97931033, 0.9862069)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(859076928, 196405612) index="2" unique_id=1685678756]
-modulate = Color(0.45, 0.15712501, 0.1305, 1)
-text = "\"Can't catch what you
-can't see, darling!\""
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(859076928, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.7294118, 0.45490196, 0.3647059, 1)
+text = "\"Can't catch what you can't see, darling!\""
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" method="_on_area_entered"]

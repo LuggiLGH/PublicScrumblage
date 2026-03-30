@@ -16,16 +16,15 @@ func _ready():
 	super()
 	#lazer_area.visible=false
 	sc=ball.stat_controller
-	EventManager._successfully_damaged_.connect(hit)
 	#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer".clash.connect(clash_inc)
 	#EventManager.status_effected.connect(status_lazer)
-	meter_manager.meter_full.connect(overclock)
+	
 	rot_spin=rotater.bounce_spin_boost
 	base_rotation = rotater.rotation_rate
 	
 
 	
-func hit(data):
+func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	var id = data.get("ID",null)
@@ -94,6 +93,10 @@ func _physics_process(delta):
 		#meter_manager.lose_meter(1*delta)
 	
 	cd.value=100*min(1,(speed_stacks/10.0))
+
+	
+	if meter_manager.is_full():
+		overclock()
 	
 
 @onready var weapon = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon"

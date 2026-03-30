@@ -4,12 +4,11 @@
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_p3mtr"]
 [ext_resource type="Script" uid="uid://nuru6mjvh3rb" path="res://Balls/Fighters/HC8/hc_8_script.gd" id="2_vp4w4"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_rc77h"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_1wx2e"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_xppko"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vp4w4"]
 [ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="6_b4moy"]
 [ext_resource type="Texture2D" uid="uid://cbkjxm1cnwhok" path="res://Balls/Fighters/HC8/HC8.png" id="6_p3mtr"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_mrtpn"]
-[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="13_dbc1u"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_p3mtr"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="13_dbc1u"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_54kjw"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_vo8gr"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_kravo"]
@@ -25,6 +24,7 @@ radius = 70.0
 [node name="HC8Ball" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
 collision_mask = 17
+mass = 2.0
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
 gravity_scale = 0.0
 can_sleep = false
@@ -35,44 +35,36 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_y84c7")
-velocity = 520.0
+ball_scale = 1.1
+velocity = 500.0
+bounce_speed_boost = 420.0
+normalizer_rate = 25.0
+
+[node name="HC8Script" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_vp4w4")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=754702766 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_p3mtr")
 ball = NodePath("..")
 hitstop_override = 0.0
 
-[node name="HC8Script" type="Node" parent="." unique_id=802057626]
-script = ExtResource("2_vp4w4")
-
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_rc77h")
 ball = NodePath("..")
-damage_scale = 0.5
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
-script = ExtResource("4_1wx2e")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_vp4w4")]
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_xppko")]
-ball = NodePath("../..")
-
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("6_p3mtr")
 
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2042561764]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("6_p3mtr")
 
-[node name="HealthLabel" parent="Visuals" unique_id=317208716 node_paths=PackedStringArray("health_component") instance=ExtResource("8_mrtpn")]
-offset_left = -43.0
-offset_top = 43.0
-offset_right = 43.0
-offset_bottom = 112.0
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -80,6 +72,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_54kjw")
 hitprocessor = NodePath("../HitProcessor")
+max_health = 115.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_vo8gr")
@@ -92,33 +85,26 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=1728433949]
-texture = ExtResource("6_b4moy")
-
-[node name="CD" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=1623433568]
-layout_mode = 0
-offset_left = 492.0
-offset_top = 32.0
-offset_right = 748.0
-offset_bottom = 288.0
-scale = Vector2(0.4, 0.4)
-value = 50.0
-fill_mode = 4
-texture_progress = ExtResource("13_dbc1u")
-tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
-
-[node name="Name" parent="StatsUI/BallStatDisplay" index="2" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "HIRO THE HIRO"
 
-[node name="Description" parent="StatsUI/BallStatDisplay" index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "Intrepid hero who levels-up from combat.
 Not much else to note, there isn't much going on in there."
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("6_b4moy")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("21_m1wtj")
 name_text = "Hiro"
-grid_value = Vector2(-0.75, -0.5)
+
+[node name="Centered" parent="." unique_id=2008961676 node_paths=PackedStringArray("ball") instance=ExtResource("12_p3mtr")]
+script = ExtResource("13_dbc1u")
+ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

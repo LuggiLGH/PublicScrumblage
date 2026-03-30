@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://ywyejmpvdqiu" path="res://Balls/Fighters/Kordell/ball_kordell.tscn" id="2_82xsv"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_82xsv"]
+[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="2_82xsv"]
+[ext_resource type="PackedScene" uid="uid://du0d0vqft0wc7" path="res://Balls/Fighters/HC8/ball_hc8.tscn" id="3_82xsv"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://Confetti.tscn" id="5_cegan"]
@@ -33,7 +33,7 @@ bounce = 1.0
 size = Vector2(1040, 2264)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
-size = Vector2(2848, 650)
+size = Vector2(3913.0762, 650)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
 size = Vector2(221, 2264)
@@ -62,8 +62,8 @@ fill_to = Vector2(0.47350428, 1)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("3_82xsv")
-ball2_res = ExtResource("2_82xsv")
+ball1_res = ExtResource("2_82xsv")
+ball2_res = ExtResource("3_82xsv")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -151,12 +151,18 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="LeftWall" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1248243036]
-position = Vector2(-543.92365, -285.00006)
+position = Vector2(53.076355, -285.00003)
+shape = SubResource("RectangleShape2D_ig7tw")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="LeftWall2" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1023303628]
+position = Vector2(2050.0764, 549)
+rotation = -1.5707964
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="RightWayy" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=503166024]
-position = Vector2(-484, 1485)
+position = Vector2(48.538097, 1485)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -347,6 +353,8 @@ autowrap_mode = 1
 volume_db = 1.0
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("16_82xsv")]
+offset_top = 729.0
+offset_bottom = 883.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12
@@ -377,14 +385,13 @@ Phil
 Paprika
 Beta
 Katie
-
-
-Jane
 01
-Hyla
 Kordell
-Hong
 T7
+Jane
+
+Hyla
+Hong
 
 
 Aonani
@@ -400,6 +407,28 @@ SkidPump
 Tsumi
 Vicky
 "
+
+[node name="Label2" type="Label" parent="." unique_id=2129224131]
+offset_left = 2140.0
+offset_top = 232.0
+offset_right = 2282.0
+offset_bottom = 1061.0
+text = "STAT ARCHETYPE:
+Base
+100 Health
+650 Speed
+350 Bounce
+1 mass
+
+Mid Weight
+115 Health
+400 Speed
+400 Bounce
+
+Heavy Weight
+130 Health
+300 Speed
+300 Bounce"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1046662155]
 position = Vector2(912.668, 704.4554)

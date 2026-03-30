@@ -2,7 +2,7 @@ extends Mood
 @export var aggress:bool=false
 var trigger_time
 
-@onready var resource = load("res://Assets/sneaky.png")
+@onready var resource = load("res://Balls/Moods/MoodAssets/Sneaky.png")
 
 
 func _ready():

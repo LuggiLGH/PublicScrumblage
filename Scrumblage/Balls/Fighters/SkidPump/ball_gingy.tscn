@@ -32,7 +32,6 @@ script = ExtResource("1_cctp2")
 groups = Array[String](["Minion"])
 velocity = 500.0
 bounce_speed_boost = 800.0
-normalizer_rate = 20.0
 
 [node name="ContactDamager" type="Node" parent="." unique_id=175683334 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_recs1")
@@ -48,11 +47,12 @@ script = ExtResource("3_77ifn")
 script = ExtResource("3_yyc8a")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
+[node name="Visuals" type="Node2D" parent="." unique_id=1128721751 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_uotmy")
+ball = NodePath("..")
 
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_8xeur")]
-ball = NodePath("../..")
+[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("visuals") instance=ExtResource("5_8xeur")]
+visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
 texture = ExtResource("7_77ifn")
