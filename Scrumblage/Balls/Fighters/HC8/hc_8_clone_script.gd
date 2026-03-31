@@ -28,7 +28,7 @@ func _ready():
 func process_transfer(data):
 	if data.get("ID","")=="MAIN_HIT":
 		meter_manager.gain_meter(data["GAIN"])
-		print(data["GAIN"])
+		#print(data["GAIN"])
 	
 func hit_process(data):
 	var victim = data["VICTIM"]
@@ -37,16 +37,15 @@ func hit_process(data):
 	var id = data["ID"]
 	
 	if victim==ball:
-		var multiplier=8
+		var multiplier=10
 		if toggle:
-			multiplier/=3
+			multiplier/=4
 		meter_manager.lose_meter(dmg*multiplier)
 	
 	if attacker==ball:
 		if victim.is_in_group("AntiInteract"):
 			return
 		if id == "HC8BEAM":
-			victim.set_velocity(victim.get_velocity()*0.8)
 			tick_count+=1
 			tick_hit.emit(tick_count,victim)
 	
@@ -78,7 +77,7 @@ func _physics_process(delta):
 		return
 	
 	if !toggle:
-		meter_manager.gain_meter(17.5*delta)
+		meter_manager.gain_meter(15*delta)
 		if meter_manager.is_full():
 			activate()
 		
@@ -87,8 +86,8 @@ func _physics_process(delta):
 		var k_s=1500*delta
 		var dir = ball.global_position.direction_to(base_ball.global_position)
 		ball.add_velocity(k_s*-dir)
-		#base_ball.add_velocity(k_s*dir)
-		meter_manager.lose_meter(15*delta) 
+		base_ball.add_velocity(k_s*dir/2.0)
+		meter_manager.lose_meter(20*delta) 
 		if meter_manager.is_empty():
 			deactivate()
 	cd.value=meter_manager.meter

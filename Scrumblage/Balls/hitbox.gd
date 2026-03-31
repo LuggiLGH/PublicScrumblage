@@ -13,7 +13,7 @@ var stat_controller:StatController
 
 ##Ticks to wait after hitting something for re-detection
 @export var active:bool=true
-@export var tick_wait:float=0.6
+@export var tick_wait:float=0.5
 @export var type:String = "WEAPON"
 @export var id:String = ""
 
@@ -55,9 +55,8 @@ func _physics_process(delta):
 		return
 	
 	if active==true:
-		
 		detect_tick()
-				
+		
 	for i in ignore_tick.keys():
 		ignore_tick[i]=ignore_tick[i]-delta
 		if ignore_tick[i]<=0:
@@ -65,20 +64,13 @@ func _physics_process(delta):
 
 func area_check(area):
 	if area is Hitbox and !ignore_tick.keys().has(area) and !ignore_list.has(area):
-		#if area.type=="WEAPON":
 		ignore_tick[area]=tick_wait
 		hit_weapon.emit(area)
 		hit_hitbox_emit.emit(area)
 			
-		#if area.type=="PROJECTILE":
-			#ignore_tick[area]=tick_wait
-			#hit_projectile.emit(area)
-			#hit_hitbox_emit.emit(area)
 
 func body_check(body):
 	if body is BallBodyBase and body!=ball:
-		
-		
 		if ignore_tick.keys().has(body) or ignore_list.has(body):
 			return
 		

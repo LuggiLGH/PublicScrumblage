@@ -4,7 +4,6 @@ var sc :StatController
 @onready var ball = get_parent()
 @export var behaviour_active = true
 
-
 func _ready():
 	sc=ball.stat_controller
 	sc.stat_changed.connect(update_stats)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byo4bc7i7lcwv"
-path="res://.godot/imported/icecube.png-a7667e6182226f14899b00a034f68e73.ctex"
+path="res://.godot/imported/icecube.png-362740127b23cc082f0fe0b04528ce9a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Effects/icecube.png"
-dest_files=["res://.godot/imported/icecube.png-a7667e6182226f14899b00a034f68e73.ctex"]
+source_file="res://Balls/Effects/Freeze/icecube.png"
+dest_files=["res://.godot/imported/icecube.png-362740127b23cc082f0fe0b04528ce9a.ctex"]
 
 [params]
 

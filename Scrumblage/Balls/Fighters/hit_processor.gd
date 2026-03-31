@@ -10,6 +10,7 @@ class_name HitProcessor
 @export var knockback_scale:float=1.0
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 @export var mute_numbers:bool=false
+@export var meter_scale:float=1.0
 var stat_controller:StatController
 signal damaged
 signal set_immune
@@ -148,7 +149,7 @@ func hit_reg(data):
 			dmg = int(dmg)
 		
 			
-		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg}
+		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"METER_SCALE":meter_scale}
 	
 		EventManager._successfully_damaged_.emit(success_data)
 		

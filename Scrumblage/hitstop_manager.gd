@@ -13,6 +13,8 @@ func rs():
 	set_stop.emit(false)
 	
 func set_histop(val:float):
+	if Global.team_fight:
+		val=val*0.6
 	timer=max(timer,val)
 	if timer==0:
 		hitstopped=false

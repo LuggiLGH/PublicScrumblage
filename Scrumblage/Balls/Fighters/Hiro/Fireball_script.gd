@@ -12,12 +12,11 @@ var bounce_count=3
 func bounced():
 	bounce_count-=1
 	if bounce_count<=0:
-		
 		ball.set_collision_mask_value(1,false)
 		
 		
 func hit_process(data):
-	var fireball_meter:float=50
+	var fireball_meter:float=25
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critted = data["CRIT"]

@@ -31,11 +31,13 @@ func status_lazer(data):
 			if sc.get_stat("BehaviourScript.behaviour_active")==false:
 				lazer_area.visible=false
 				$"../Rotater/LazerArea/CollisionShape2D".disabled=true
+				sc.set_base_stat("LazerHitbox.collision_disabled",false)
 		else:
 			
 			if sc.get_stat("BehaviourScript.behaviour_active")==true:
 				lazer_area.visible=lazering
 				$"../Rotater/LazerArea/CollisionShape2D".disabled=!lazering
+				sc.set_base_stat("LazerHitbox.collision_disabled",!lazering)
 
 
 func clash_inc():
@@ -79,6 +81,8 @@ func lazer():
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Ball.velocity",25)
 	sc.set_base_stat("Mood.disabled",true)
+	
+	sc.set_base_stat("LazerHitbox.collision_disabled",false)
 	counter=0.0
 	lazer_scale = 0.0
 	
@@ -126,6 +130,8 @@ func lazer_sound():
 
 
 func lazer_end():
+	
+	sc.set_base_stat("LazerHitbox.collision_disabled",true)
 	$"../LazerLoop".stop()
 	rot_lock=null
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=true

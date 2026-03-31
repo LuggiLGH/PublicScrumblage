@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cqw467od6pyjl" path="res://Balls/Fighters/Phil/bowling.png" id="15_rem26"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="16_jnfyr"]
 [ext_resource type="Texture2D" uid="uid://o08t61x8je3g" path="res://Balls/Fighters/Phil/bleach.png" id="16_pj186"]
+[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="17_d1dow"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_j11p3"]
 [ext_resource type="AudioStream" uid="uid://dcghvlqja8mrg" path="res://Sounds/VSNames/name_phil.wav" id="17_xo3yp"]
 [ext_resource type="Texture2D" uid="uid://83nh7gn7svqm" path="res://Balls/Fighters/Phil/VSPhil.png" id="18_d1dow"]
@@ -29,12 +30,6 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
-
-[sub_resource type="LabelSettings" id="LabelSettings_skmew"]
-line_spacing = -3.0
-font_size = 28
-outline_size = 9
-outline_color = Color(0, 0, 0, 1)
 
 [node name="PhilBall" type="RigidBody2D" unique_id=1403036725]
 collision_layer = 112
@@ -165,21 +160,20 @@ offset_right = 136.0
 offset_bottom = -81.0
 grid_value = Vector2(0.66206896, -0.8344827)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.59, 0.31269997, 0.32194334, 1)
-offset_top = -60.0
-offset_bottom = 17.0
+offset_top = -70.0
+offset_bottom = 7.0
 text = "\"See Shirt, I told you it'd work!\""
 
-[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="3" unique_id=253387577]
+[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="2" unique_id=253387577]
 modulate = Color(0.3762, 0.16200002, 0.54, 1)
 offset_left = -192.0
-offset_top = -10.0
+offset_top = 4.0
 offset_right = 214.0
-offset_bottom = 67.0
-text = "
-\"It shouldn't have!\""
-label_settings = SubResource("LabelSettings_skmew")
+offset_bottom = 81.0
+text = "\"It shouldn't have!\""
+label_settings = ExtResource("17_d1dow")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

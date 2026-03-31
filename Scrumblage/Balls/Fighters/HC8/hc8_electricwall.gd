@@ -12,7 +12,6 @@ var ignore_tick:Dictionary={}
 func toggle(truefalse):
 	line_2d.visible=truefalse
 	active=truefalse
-	$Line2D.visible=active
 	
 	
 
@@ -27,7 +26,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	if !is_instance_valid(t1) or !is_instance_valid(t2):
-		active=false
+		toggle(false)
 		queue_free()
 		return
 	
@@ -79,9 +78,9 @@ func tick_to_damage(body):
 			"HITSTOP_OVERRIDE":0.01,
 			"TYPE":"LAZER",
 			"ID":"HC8BEAM",
-			"KNOCKBACK":0.5,
+			"KNOCKBACK":0.3,
 			"DIRECTION":-t1.global_position.direction_to(t2.global_position)}
-		print(-t1.global_position.direction_to(t2.global_position))
+		#print(-t1.global_position.direction_to(t2.global_position))
 		EventManager.hit.emit(data_dict)
 		#
 

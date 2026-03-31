@@ -15,14 +15,17 @@ func _ready():
 	sc=ball.stat_controller
 	weapon_hitbox.hit_weapon.connect(mid_gain)
 	hit_processor.damaged.connect(dmg_gain.unbind(1))
-	EventManager.critter.connect(crit_effect)
 	$Looper.trigger.connect(fire_ball)
+
+func hit_process(data):
+	var attacker=data["ATTACKER"]
+	var victim = data["VICTIM"]
+	var dmg = data["DAMAGE"]
+	var _id = data["ID"]
 	
-func crit_effect(critter:BallBodyBase):
-	return
-	if critter==ball:
-		meter_manager.gain_meter(25*level_scaler())
-		
+	if attacker==ball:
+		if victim.is_in_group("AntiInteract"):
+			return
 	
 func dmg_gain(dmg):
 	meter_manager.gain_meter(dmg*level_scaler()*2.25)
@@ -48,19 +51,6 @@ func mid_gain(area):
 	meter_manager.gain_meter(7.5*level_scaler())
 	
 		
-func hit_process(data):
-	var big_gain_meter:float = 30.0
-	var attacker=data["ATTACKER"]
-	var victim = data["VICTIM"]
-	if attacker==ball:
-		if victim.is_in_group("AntiInteract"):
-			return
-		if !victim.is_in_group("Main"):
-			meter_manager.gain_meter(big_gain_meter*Global.ALT_SCALE*level_scaler())
-			
-		else:
-			meter_manager.gain_meter(big_gain_meter*level_scaler())
-	
 	
 ##Fireball hit
 func fhit(amt:float,fball):
@@ -97,12 +87,13 @@ func level_up():
 			sc.set_base_stat("Rotater.bounce_spin_boost",6)
 			sc.set_base_stat("Rotater.rotation_rate",3.5)
 			popup_effect()
-			
+			$GainHit.multiplier=4.28/2.0*level_scaler()
 		if level==3:
 			sc.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
 			sc.set_base_stat("HitboxDamager.damage",10)
 			sc.set_base_stat("HitboxDamager.crit_chance",0.1)
 			sc.set_base_stat("HitboxDamager.self_knockback",0.0)
+			$GainHit.multiplier=3/2.0*level_scaler()
 		
 			sc.set_base_stat("Ball.bounce_speed_boost",420)
 			sc.set_base_stat("Rotater.bounce_spin_boost",9)

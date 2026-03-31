@@ -2,6 +2,7 @@ extends BehaviourScript
 const BALL_HC_8_CLONE_FIRE = preload("uid://b3un5n5s5e5op")
 const BALL_HC_8_CLONE_HEALING = preload("uid://b04ucsdoyprvv")
 const BALL_HC_8_CLONE_LIGHTNING = preload("uid://dc0xoouorh2xp")
+const BALL_HC_8_CLONE_FREEZE = preload("uid://dhx0td7tmwnjl")
 
 @onready var contact_damager = $"../ContactDamager"
 
@@ -31,7 +32,7 @@ func hit_process(data):
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker==ball:
-		var gain :float= 15
+		var gain :float= 20
 		if !victim.is_in_group("Main"):
 			gain=gain*Global.ALT_SCALE
 		for i in clone_list:
@@ -53,7 +54,7 @@ func _physics_process(delta):
 			#spawn_clone()
 			#counter=0.0
 
-	meter_manager.gain_meter(6*delta) 
+	meter_manager.gain_meter(5*delta) 
 	
 	if meter_manager.is_full():
 		meter_manager.clear_meter()
@@ -72,11 +73,14 @@ func update_resist():
 			
 func spawn_clone():
 	var res
-	var num=randi_range(1,3)
+	var num=randi_range(1,4)
+	num=3
 	if num==1:
 		res=BALL_HC_8_CLONE_FIRE
 	elif num==2:
 		res=BALL_HC_8_CLONE_HEALING
+	elif num==3:
+		res =BALL_HC_8_CLONE_FREEZE
 	else:
 		res=BALL_HC_8_CLONE_LIGHTNING
 		
