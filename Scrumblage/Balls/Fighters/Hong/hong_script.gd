@@ -64,7 +64,7 @@ func set_spear(angle_offset):
 var spawnables=[]
 
 func spear_lifetime(spear):
-	await STimer.delay(5.0)
+	await delay(5.0)
 	if !is_instance_valid(spear):
 		return
 	spear.stat_controller.set_base_stat(".collision_disabled",true)

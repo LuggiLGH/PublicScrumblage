@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_hhunl"]
 [ext_resource type="Script" uid="uid://custt1jkjdbef" path="res://Balls/Fighters/Dante/dante_script.gd" id="2_kq1fk"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="5_6kqgs"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_6kqgs"]
 [ext_resource type="Texture2D" uid="uid://cck6to65kc3hh" path="res://Balls/Fighters/Dante/DanteMain.png" id="5_ipy4t"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_n0leo"]
 [ext_resource type="Texture2D" uid="uid://begcaag4pr24l" path="res://Balls/Fighters/Dante/DanteHurt.png" id="6_wegwf"]

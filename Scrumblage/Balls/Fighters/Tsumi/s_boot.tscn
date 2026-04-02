@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_yyhax"]
 [ext_resource type="Script" uid="uid://y1c0ph6qbkda" path="res://Balls/Fighters/Tsumi/boot_script.gd" id="2_mrdjp"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="5_0dgub"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_0dgub"]
 [ext_resource type="Texture2D" uid="uid://ctugogdwfos4u" path="res://Balls/Fighters/Tsumi/Boot.png" id="6_o7pb0"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_jckxu"]
 

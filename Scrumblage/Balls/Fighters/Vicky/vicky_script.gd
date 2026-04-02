@@ -27,7 +27,7 @@ func _physics_process(delta):
 func reload():
 	reload_anim.visible=true
 	reloading=true
-	await STimer.delay(4.6)
+	await delay(4.6)
 	reload_anim.visible=false
 	reloading=false
 	update_ammo(4)
@@ -63,7 +63,7 @@ func shoot():
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 
 	Global.rotate_to(rotater,rot_lock,0.2)
-	await STimer.delay(0.2)
+	await delay(0.2)
 	
 	if !Global.can_act(ball):
 		shoot_end()
@@ -75,7 +75,7 @@ func shoot():
 	shoot_bullet(-0.07-randf()*0.01)
 	shoot_bullet(0.18+randf()*0.02)
 	shoot_bullet(-0.18-randf()*0.02)
-	await STimer.delay(0.05)
+	await delay(0.05)
 	shoot_end()
 		
 

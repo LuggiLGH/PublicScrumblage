@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c36lao2k2h12j"]
 
-[ext_resource type="Script" uid="uid://bggu8glnusrbm" path="res://Balls/Fighters/HC8/hc8_electricwall.gd" id="1_cp6uf"]
+[ext_resource type="Script" uid="uid://bggu8glnusrbm" path="res://Balls/Components/connector_lazer.gd" id="1_cp6uf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cp6uf"]
-radius = 50.0
+radius = 45.0
 
 [node name="Area2D" type="ShapeCast2D" unique_id=1698723786 node_paths=PackedStringArray("line_2d")]
 shape = SubResource("CircleShape2D_cp6uf")
@@ -15,5 +15,5 @@ line_2d = NodePath("Line2D")
 visible = false
 top_level = true
 z_index = -1
-width = 50.0
+width = 45.0
 default_color = Color(0, 0.91, 0.75833327, 1)

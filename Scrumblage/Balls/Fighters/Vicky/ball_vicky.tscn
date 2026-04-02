@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="13_y20dr"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="14_6tptl"]
 [ext_resource type="Texture2D" uid="uid://c0wbdvdwphk58" path="res://Balls/Fighters/Vicky/VShotgun.png" id="15_pkxx6"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="15_ptxpl"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_ptxpl"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="17_ijexk"]
 [ext_resource type="Texture2D" uid="uid://d3ee2ld4w525u" path="res://Balls/Fighters/Vicky/Casing.png" id="18_pii7p"]
 [ext_resource type="Texture2D" uid="uid://dgsalc7wxu8xf" path="res://Balls/Fighters/Vicky/Reload.png" id="19_pkxx6"]

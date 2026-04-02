@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_2kux8"]
 [ext_resource type="Script" uid="uid://dgsltobrcf3pl" path="res://Balls/Fighters/Sable/sable_script.gd" id="2_ar3tv"]
 [ext_resource type="Script" uid="uid://dyan8qtqdkxmx" path="res://Balls/Effects/Orbiter.gd" id="3_ujlv4"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="5_m4fp6"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_m4fp6"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_twsty"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="7_w4y1f"]
 [ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="8_lv8ue"]

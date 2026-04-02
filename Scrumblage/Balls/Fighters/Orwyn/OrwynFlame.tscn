@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bsx46sbbevchd"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_rv5vs"]
+[ext_resource type="Script" uid="uid://dmm8bsk7xb06j" path="res://Balls/Fighters/Orwyn/orw_flame_script.gd" id="2_cv3mp"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="5_th8uq"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_ikq0c"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_jvd5x"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_rv5vs"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0mkl"]
+radius = 34.132095
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 33.01515
+
+[sub_resource type="Curve" id="Curve_jdf4s"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1.0301955), 0.0, 0.0, 0, 0, Vector2(0.52059925, 1.6151569), 0.0, 0.0, 0, 0, Vector2(1, 0), -5.882922, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_rbbwg"]
+offsets = PackedFloat32Array(0, 0.12757732, 0.2951031, 0.48324743, 0.6868557, 0.84922683, 0.9291237, 1)
+colors = PackedColorArray(1, 0.99300003, 0.79, 1, 0.9979089, 0.9303535, 0.13209362, 0.9984771, 0.99008095, 0.7715795, 0.017131578, 0.99277604, 0.93, 0.49848002, 0.1209, 0.9490196, 0.6573878, 0.24440405, 0.15002644, 0.8203318, 0.018000001, 0.12359997, 0.15, 0.6392157, 0.31870815, 0.3919713, 0.4102871, 0.4951684, 1, 1, 1, 0)
+
+[node name="OrwynFlame" type="RigidBody2D" unique_id=1936899489]
+z_index = -1
+collision_layer = 6
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_rv5vs")
+groups = Array[String](["Projectile"])
+velocity = 100.0
+bounce_speed_boost = 0.0
+normalizer_rate = 80.0
+wall_collide = false
+
+[node name="OrwFlameScript" type="Node" parent="." unique_id=12117130]
+script = ExtResource("2_cv3mp")
+
+[node name="BulletHitbox" parent="." unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("5_th8uq")]
+collision_layer = 2
+collision_mask = 64
+ball = NodePath("..")
+type = "PROJECTILE"
+id = "ORWYN_MM"
+
+[node name="FireballHitProjectile" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_ikq0c")
+ball = NodePath("../..")
+damage = 0.1
+knockback_logic = "VELOCITY_BASED"
+knockback = 0.2
+self_knockback = 0.0
+crit_chance = 0.0
+hitstop_override = 0.0
+mute_numbers = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
+shape = SubResource("CircleShape2D_d0mkl")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="BulletHitbox" unique_id=968759462 node_paths=PackedStringArray("ball")]
+script = ExtResource("7_jvd5x")
+ball = NodePath("../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
+shape = SubResource("CircleShape2D_75wk7")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=561384601]
+texture = ExtResource("7_rv5vs")
+lifetime = 0.18000000000000002
+draw_order = 1
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 75.0
+scale_amount_min = 0.16
+scale_amount_max = 0.22
+scale_amount_curve = SubResource("Curve_jdf4s")
+color_ramp = SubResource("Gradient_rbbwg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="BulletHitbox" to="BulletHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="BulletHitbox" to="BulletHitbox" method="_on_body_exited"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xisyj"]
 [ext_resource type="Script" uid="uid://bhxp0iaos4e3j" path="res://Balls/Fighters/Mandalyn/mandalyn_script.gd" id="2_11d31"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_ehu76"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_ehu76"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_ylutg"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_ml0ku"]
 [ext_resource type="Texture2D" uid="uid://b77e8nk760c1c" path="res://Balls/Fighters/Mandalyn/mandalyn.png" id="8_ml0ku"]
@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://cwq8u2bnuu22o" path="res://Balls/non_rotating_weapon.gd" id="12_x70q4"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="14_b13ln"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="14_xisyj"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="15_ml0ku"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_ml0ku"]
 [ext_resource type="Texture2D" uid="uid://c3dxqdhiqepkd" path="res://Balls/Fighters/Mandalyn/mandalynfist.png" id="15_ylutg"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="16_dg16k"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_vyu38"]

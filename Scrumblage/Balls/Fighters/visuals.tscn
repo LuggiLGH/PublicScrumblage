@@ -26,7 +26,7 @@ texture = ExtResource("5_523ea")
 
 [node name="Hurt" type="Sprite2D" parent="." unique_id=1323781346]
 visible = false
-position = Vector2(1.2154696, 0.9999999)
+position = Vector2(0.21546958, -1.1920929e-07)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("6_8vmbv")
 

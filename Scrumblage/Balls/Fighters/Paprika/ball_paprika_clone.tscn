@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://da7gplxkpjj0x"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_8ig4o"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_2rq7d"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_2rq7d"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_twlvd"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_ti82t"]
 [ext_resource type="Texture2D" uid="uid://c6pmi1ktgp06n" path="res://Balls/Fighters/Paprika/PaprikaClone.png" id="6_duo83"]

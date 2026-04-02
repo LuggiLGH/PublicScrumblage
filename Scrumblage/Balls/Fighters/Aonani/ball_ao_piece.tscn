@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_fdq24"]
 [ext_resource type="Script" uid="uid://d47a0tfaup3i" path="res://Balls/Fighters/Aonani/turret_script.gd" id="2_8wabp"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_vsb1n"]
-[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/looper.gd" id="3_xeovx"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_xeovx"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_pk82r"]
 [ext_resource type="Texture2D" uid="uid://ce5hdvkrobx23" path="res://Balls/Fighters/Aonani/AoPiece.png" id="5_670ti"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="7_4o0ql"]

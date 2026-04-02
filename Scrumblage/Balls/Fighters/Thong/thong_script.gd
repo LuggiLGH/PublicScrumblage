@@ -104,7 +104,7 @@ func hit_process(data):
 			var mul=1.0
 			if !victim.is_in_group("Main"):
 				mul=Global.ALT_SCALE
-			#await STimer.delay(0.6)
+			#await delay(0.6)
 			#if !active or !Global.can_act(ball):
 				#return
 			#meter_manager.lose_meter(25*mul)
@@ -118,9 +118,9 @@ func charge():
 	charge_hit_list.clear()
 	triggered=true
 	sc.set_base_stat("Mood.trigger_chance",0)
-	await STimer.delay(0.4)
+	await delay(0.4)
 	SoundQueue.play("res://Sounds/acceleration-sfx_G_minor.wav")
-	await STimer.delay(0.4)
+	await delay(0.4)
 	
 	if !Global.can_act(ball):
 		return

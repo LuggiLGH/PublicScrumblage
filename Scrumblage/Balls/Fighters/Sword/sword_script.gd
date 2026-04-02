@@ -23,7 +23,7 @@ func increase_stack():
 	damage_label.text="Damage: "+str(int(stacks))
 	
 	
-	weapon_visual.modulate = Color.WHITE.lerp(Color.RED,min(1.0,stacks/20.0))
+	weapon_visual.modulate = Color.WHITE.lerp(Color.RED,min(1.0,stacks/16.0))
 	
 	
 @onready var damage_label = $"../StatsUI/BallStatDisplay/BattleBar/DamageLabel"

@@ -14,7 +14,3 @@ func hit_process(data):
 		ball.queue_free()
 	#ball.bounce_wall.connect(bounced.unbind(1))
 #
-#func bounced():
-	#bounce_count-=1
-	#if bounce_count<=0:
-		#ball.set_collision_mask_value(1,false)

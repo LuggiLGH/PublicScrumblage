@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="6_shvd6"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="7_av528"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="8_txxmn"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="9_tvkid"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="9_tvkid"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="10_0rxs0"]
 [ext_resource type="Texture2D" uid="uid://1iykcjrh161b" path="res://Balls/Fighters/BishBosch/Vacumn.png" id="12_f3odd"]
 [ext_resource type="Texture2D" uid="uid://dpalxanlqyw7c" path="res://Balls/Fighters/BishBosch/Hiro_ClackSwordAlt.png" id="12_tv6qi"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ulrvk"]
 [ext_resource type="Script" uid="uid://nr2ava3vlru6" path="res://Balls/Fighters/Axom/axom_script.gd" id="2_8taed"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_tbgl5"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_tbgl5"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_f71bn"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_paf82"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_xhc4q"]
@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="8_3n7ow"]
 [ext_resource type="Texture2D" uid="uid://d36hnx5bgfbdj" path="res://Balls/Fighters/Axom/Axom_Bite.png" id="8_y4s0r"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="9_lxlsa"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="10_i3jd3"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_i3jd3"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="11_sqjl2"]
 [ext_resource type="Texture2D" uid="uid://40a8t3x6cv0d" path="res://Balls/Fighters/Axom/Axom_Tail.png" id="12_paf82"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="14_8c4s6"]

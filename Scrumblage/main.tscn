@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://du0d0vqft0wc7" path="res://Balls/Fighters/HC8/ball_hc8.tscn" id="3_82xsv"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_getpj"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_82xsv"]
+[ext_resource type="PackedScene" uid="uid://b37vdfejpg347" path="res://Balls/Fighters/Orwyn/ball_orwyn.tscn" id="3_82xsv"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://Confetti.tscn" id="5_cegan"]
@@ -62,8 +62,8 @@ fill_to = Vector2(0.47350428, 1)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("3_82xsv")
-ball2_res = ExtResource("3_getpj")
+ball1_res = ExtResource("2_82xsv")
+ball2_res = ExtResource("3_82xsv")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -138,6 +138,7 @@ texture = ExtResource("1_4c57u")
 position = Vector2(606.25, -410)
 rotation = -1.5707964
 collision_layer = 65536
+collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Cieling" type="CollisionShape2D" parent="Arena/Ciel" unique_id=1953283369]
@@ -409,10 +410,10 @@ Vicky
 "
 
 [node name="Label2" type="Label" parent="." unique_id=2129224131]
-offset_left = 2140.0
-offset_top = 232.0
-offset_right = 2282.0
-offset_bottom = 1061.0
+offset_left = 2193.0
+offset_top = 268.0
+offset_right = 2335.0
+offset_bottom = 1097.0
 text = "STAT ARCHETYPE:
 Base
 100 Health

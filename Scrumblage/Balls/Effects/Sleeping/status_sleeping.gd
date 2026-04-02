@@ -33,6 +33,7 @@ func set_target(ball,value):
 	
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"SLEEPING")
 	
+	baller.stat_controller.add_modifier("Rotater.aiming",2,false,"SLEEPING")
 	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,(0.1),"SLEEPING")
 	baller.stat_controller.add_modifier("Ball.velocity",1,0.1,"SLEEPING")
 	

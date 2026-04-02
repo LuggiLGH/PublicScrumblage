@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_sdwlo"]
 [ext_resource type="Script" uid="uid://d2ks8jl2xu38w" path="res://Balls/Fighters/Kordell/kordell_script.gd" id="2_8wffo"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_smxn7"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="3_smxn7"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_npafu"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vwy3f"]
 [ext_resource type="Texture2D" uid="uid://c8f6gedbndxho" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt.png" id="6_whpig"]
@@ -63,7 +63,6 @@ default_color = Color(0, 0.5500002, 1, 1)
 [node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_smxn7")
 ball = NodePath("..")
-contact_damage = 2
 knockback = 35.0
 self_knockback = 25.0
 
@@ -146,7 +145,7 @@ offset_bottom = 1133.0
 texture = ExtResource("11_1v6kp")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.080254845, 0.07369365, 0.5595828, 1)
+modulate = Color(0.29815143, 0.056306068, 0.29546142, 1)
 grid_value = Vector2(0.97931033, 0.9862069)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="5" unique_id=2127130666]
@@ -156,7 +155,7 @@ offset_right = 182.0
 offset_bottom = 183.0
 grid_value = Vector2(0.97931033, 0.9862069)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(410816553, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(410816553, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.007843138, 0.38039216, 0.9098039, 1)
 text = "\"Trying to catch up to me?
 I can change that!\""

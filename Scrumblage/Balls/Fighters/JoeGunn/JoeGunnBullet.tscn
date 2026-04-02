@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="4_km2c6"]
 [ext_resource type="Texture2D" uid="uid://c25nsl7ahina6" path="res://Assets/326-3268104_clip-art-black-and-white-download-cannon-ball-clipart-circle.png" id="5_tdf2p"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_2yt4g"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="7_vrbcb"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_vrbcb"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0

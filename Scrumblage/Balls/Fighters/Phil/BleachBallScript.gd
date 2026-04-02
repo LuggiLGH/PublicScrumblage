@@ -5,7 +5,7 @@ func _ready():
 	super()
 	
 	tree_exiting.connect(spawn_field)
-	await STimer.delay(1.0)
+	await delay(1.0)
 	ball.queue_free()
 	
 func spawn_field():

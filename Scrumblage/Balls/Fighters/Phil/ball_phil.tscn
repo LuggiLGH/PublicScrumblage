@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cshaeh3rsgqsk" path="res://Balls/Fighters/Phil/shield.png" id="2_7rj7f"]
 [ext_resource type="Texture2D" uid="uid://g2bv656cksuf" path="res://Balls/Fighters/Phil/philthinking.png" id="2_o3i0t"]
 [ext_resource type="Script" uid="uid://dl1vrhyngax44" path="res://Balls/Fighters/Phil/phil_script.gd" id="2_tm0tn"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_uly0g"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="3_uly0g"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_7xr27"]
 [ext_resource type="Texture2D" uid="uid://oojdxebvmvvi" path="res://Balls/Fighters/Phil/Phil.png" id="6_orr1p"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_meupe"]
@@ -150,15 +150,15 @@ scale = Vector2(0.91, 0.91)
 texture = ExtResource("18_d1dow")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.875003, 0.79345536, 0.010586794, 1)
-grid_value = Vector2(0.66206896, -0.8344827)
+modulate = Color(0.7761177, 0.371088, 0.017956976, 1)
+grid_value = Vector2(0.93793106, -0.6689655)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
-offset_left = 96.0
-offset_top = -121.0
-offset_right = 136.0
-offset_bottom = -81.0
-grid_value = Vector2(0.66206896, -0.8344827)
+offset_left = 136.0
+offset_top = -97.0
+offset_right = 176.0
+offset_bottom = -57.0
+grid_value = Vector2(0.93793106, -0.6689655)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.59, 0.31269997, 0.32194334, 1)

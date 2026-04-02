@@ -30,15 +30,14 @@ func status_lazer(data):
 		if strength != -1:
 			if sc.get_stat("BehaviourScript.behaviour_active")==false:
 				lazer_area.visible=false
-				$"../Rotater/LazerArea/CollisionShape2D".disabled=true
-				sc.set_base_stat("LazerHitbox.collision_disabled",false)
+				sc.set_base_stat("LazerHitbox.collision_disabled",true)
+				lazer_loop.volume_db=-80
 		else:
 			
 			if sc.get_stat("BehaviourScript.behaviour_active")==true:
 				lazer_area.visible=lazering
-				$"../Rotater/LazerArea/CollisionShape2D".disabled=!lazering
 				sc.set_base_stat("LazerHitbox.collision_disabled",!lazering)
-
+				lazer_loop.volume_db=3
 
 func clash_inc():
 	if rot_lock!=null:
@@ -82,7 +81,6 @@ func lazer():
 	sc.set_base_stat("Ball.velocity",25)
 	sc.set_base_stat("Mood.disabled",true)
 	
-	sc.set_base_stat("LazerHitbox.collision_disabled",false)
 	counter=0.0
 	lazer_scale = 0.0
 	
@@ -90,8 +88,9 @@ func lazer():
 	$"../CPUParticles2D".emitting=true
 	Global.rotate_to(rotater,rot_lock,0.8)
 	SoundQueue.play("res://Sounds/laser-power-up_B_minor.wav",0.9,0.8)
-	await STimer.delay(2.2)
+	await delay(2.2)
 	
+	sc.set_base_stat("LazerHitbox.collision_disabled",false)
 	$"../CPUParticles2D".emitting=false
 	rotater.aiming=true
 	rotater.aim_speed=0.01
@@ -100,7 +99,6 @@ func lazer():
 		return
 	lazer_sound()
 	
-	lazer_collision.disabled=false
 	lazering=true
 	
 	lazer_area.visible=true
@@ -223,7 +221,7 @@ func shoot():
 		
 	counter=0.0
 	Global.rotate_to(rotater,rot_lock,0.2)
-	await STimer.delay(0.1)
+	await delay(0.1)
 	
 	if !Global.can_act(ball):
 		shoot_end()
@@ -232,7 +230,7 @@ func shoot():
 	var shoot_amounts=shot_count
 	for i in range(shoot_amounts):
 		shoot_bullet()
-		await STimer.delay(0.2)
+		await delay(0.2)
 		if !Global.can_act(ball):
 			shoot_end()
 			return

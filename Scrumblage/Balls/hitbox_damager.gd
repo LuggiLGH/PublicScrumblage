@@ -3,6 +3,7 @@ class_name HitboxDamager
 @onready var hitbox:Hitbox = get_parent()
 @export var ball:BallBodyBase
 @export var damage:float=3.0
+@export_enum("DIRECTION_BASED","VELOCITY_BASED") var knockback_logic = "DIRECTION_BASED"
 @export var knockback:float=120
 @export var self_knockback:float=75
 @export var crit_chance:float=0.065
@@ -10,12 +11,14 @@ class_name HitboxDamager
 @export var hitstop_override:float=-1.0
 
 @export var hurt_sfx:String=""
+@export var mute_numbers:bool=false
 var stat_controller:StatController
 
 @export var stat_name:String="HitboxDamager"
 @export var direct_hit_default:bool=true
 signal hit
 signal crit
+
 
 
 func _ready():
@@ -50,7 +53,13 @@ func direct_hit(body:BallBodyBase):
 	
 	if body.team==ball.team or direct_hit_default==false:
 		return
-	var dir = (ball.global_position.direction_to(body.global_position)).normalized()
+	var dir 
+	
+	if knockback_logic=="DIRECTION_BASED":
+		dir = (ball.global_position.direction_to(body.global_position)).normalized()
+	elif knockback_logic=="VELOCITY_BASED":
+
+		dir = ball.get_velocity().normalized()
 
 	var dealt_damage=damage
 	
@@ -64,7 +73,8 @@ func direct_hit(body:BallBodyBase):
 		"CRIT_MULTIPLIER":crit_multiplier,
 		"TYPE":hitbox.type,
 		"ID":hitbox.id,
-		"SFX":hurt_sfx}
+		"SFX":hurt_sfx,
+		"MUTE":mute_numbers}
 	if hitstop_override !=-1:
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
 		

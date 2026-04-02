@@ -30,7 +30,7 @@ func _physics_process(delta):
 		while count>0:
 			count-=1
 			shoot()
-			await STimer.delay(0.15)
+			await delay(0.15)
 		
 
 

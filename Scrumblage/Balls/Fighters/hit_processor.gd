@@ -65,6 +65,7 @@ func hit_reg(data):
 	var type = data.get("TYPE",null)
 	var sfx = data.get("SFX","")
 	var id = data.get("ID","")
+	var mute_num = data.get("MUTE",false)
 	
 	dmg=min(dmg,damage_cap)
 	
@@ -112,7 +113,7 @@ func hit_reg(data):
 					dmg=dmg*crit_multiplier
 					dmg=dmg_update(dmg)
 				
-				if dmg!=0.0 and !mute_numbers:
+				if dmg!=0.0 and !is_muted(mute_num):
 					PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
 				HitstopManager.set_histop(critstop)
 			else:
@@ -124,10 +125,10 @@ func hit_reg(data):
 							reduced=true
 							dmg=reduced_dmg
 							dmg=dmg_update(dmg)
-							if !mute_numbers:
+							if !is_muted(mute_num):
 								PopUpManager.damage_number(dmg, ball.global_position,"REDUCED")
 						else:
-							if !mute_numbers:
+							if !is_muted(mute_num):
 								PopUpManager.damage_number(dmg, ball.global_position)
 					elif damage_scale>1.0 and type!="STATUS_EFFECT":
 						var multiplied_dmg=dmg*damage_scale
@@ -135,13 +136,13 @@ func hit_reg(data):
 						dmg=dmg_update(dmg)
 						if multiplied_dmg>dmg:
 							
-							if !mute_numbers:
+							if !is_muted(mute_num):
 								PopUpManager.damage_number(multiplied_dmg, ball.global_position,"AMPLIFIED")
 						else:
-							if !mute_numbers:
+							if !is_muted(mute_num):
 								PopUpManager.damage_number(dmg, ball.global_position)
 					else:
-						if !mute_numbers:
+						if !is_muted(mute_num):
 							PopUpManager.damage_number(dmg, ball.global_position)
 						
 		dmg=dmg_update(dmg)
@@ -176,6 +177,9 @@ func hit_reg(data):
 			if self_knockback>0.0 and knockback_scale!=0.0:
 				await get_tree().physics_frame
 				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
+
+func is_muted(mute_num):
+	return !mute_num and !mute_numbers
 
 func dmg_update(dmg):
 	dmg=min(dmg,damage_cap)

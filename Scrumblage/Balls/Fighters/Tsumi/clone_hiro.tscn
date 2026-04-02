@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_w80lb"]
 [ext_resource type="Script" uid="uid://cgf6bcca72ofl" path="res://Balls/Fighters/Tsumi/clone_hiro_script.gd" id="2_rdyw8"]
-[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/looper.gd" id="3_lpkoy"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_lpkoy"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_u0pjf"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_1kdai"]
 [ext_resource type="Texture2D" uid="uid://ctpmlgxoomc6h" path="res://Balls/Fighters/Tsumi/Clone_Hiro_Clack1.png" id="6_rdyw8"]
@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_cxmt8"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_368d8"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_iyvk1"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="13_k3hdk"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_k3hdk"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_3bygu"]
 [ext_resource type="Texture2D" uid="uid://d4ghksiuped7c" path="res://Balls/Fighters/Tsumi/Clone_Hiro_ClackSwordAlt.png" id="14_jkj5f"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_fp1uo"]

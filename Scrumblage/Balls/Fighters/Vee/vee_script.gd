@@ -71,7 +71,7 @@ func counter():
 	counter_arms.visible=true
 	counter_face.visible=true
 	sc.set_base_stat("HitProcessor.damage_scale",0.01)
-	await STimer.delay(0.6)
+	await delay(0.6)
 	uncounter()
 	
 func uncounter():
@@ -217,7 +217,7 @@ func clear_grapple():
 	meter_manager.clear_meter()
 	$"../Rotater/GrappleTransform/GrabHand".visible=false
 	
-	await STimer.delay(0.12)
+	await delay(0.12)
 	sc.set_base_stat("HitProcessor.immune",false)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	sc.set_base_stat("Hitbox.collision_disabled",true)

@@ -164,7 +164,7 @@ func drill_move():
 	var dir = Vector2.RIGHT.rotated(rotater.rotation)
 	sc.set_base_stat("Ball.linear_velocity",ball.get_velocity().length()*dir)
 	ball.add_velocity(dir*505)
-	await STimer.delay(0.65)
+	await delay(0.65)
 	drilling=false
 	drill_check=false
 	drill_cut.visible=false
@@ -208,30 +208,30 @@ func install_meter():
 	sc.set_base_stat("Mood.trigger_chance",0.4)
 	ball.modulate=(Color(0.423, 0.423, 0.423, 1.0))
 	
-	await STimer.delay(0.5)
+	await delay(0.5)
 	#drill_move()
 
 func spear_attack():
 	
 	SoundQueue.play("res://Sounds/wind-slash-sfx_A.wav",1,0.8)
 	spear_swing.visible=true
-	await STimer.delay(0.1)
+	await delay(0.1)
 	var areas = spear_swing.get_overlapping_bodies()
 	var hit =spear_hit(areas)
 	
 	
-	await STimer.delay(0.2)
+	await delay(0.2)
 	spear_swing.visible=false
 
 func odachi_swing():
 	SoundQueue.play("res://Sounds/sword-blade-slash-fx.wav")
 	odachi_area.visible=true
-	await STimer.delay(0.1)
+	await delay(0.1)
 	var areas = odachi_area.get_overlapping_bodies()
 	var hit =o_swing(areas)
 	
 	
-	await STimer.delay(0.2)
+	await delay(0.2)
 	odachi_area.visible=false
 
 func slam(areas):
@@ -261,7 +261,7 @@ func ground_slam():
 	
 	SoundQueue.play("res://Sounds/barrel-explosion_D_minor.wav")
 	slam_swing.visible=true
-	await STimer.delay(0.1)
+	await delay(0.1)
 	var areas = slam_swing.get_overlapping_bodies()
 	var hit = slam(areas)
 	#
@@ -271,7 +271,7 @@ func ground_slam():
 	#new_slam.dir = Vector2.RIGHT.rotated($"../Rotater".rotation)
 	#new_slam.ball=ball
 	
-	await STimer.delay(0.2)
+	await delay(0.2)
 	slam_swing.visible=false
 	
 	
@@ -385,5 +385,5 @@ func spear_hit(areas):
 	#rotater.set_a_velocity(rotater.get_a_velocity()*0.1)
 	#ball.set_velocity(ball.get_velocity()/3.0)
 	#
-	#await STimer.delay(0.3)
+	#await delay(0.3)
 	#sc.remove_modifier("HongMove")

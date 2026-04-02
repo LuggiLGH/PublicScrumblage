@@ -6,9 +6,9 @@ var shot_count=20
 var current_shoots = 0
 var bullet_res = load("res://Balls/Fighters/MGG/MggBullet.tscn")
 @onready var cd = $"../StatsUI/BallStatDisplay/BattleBar/CD"
+@onready var hit_processor = $"../HitProcessor"
 
 var rot_lock=null
-var active=false
 @onready var meter_manager = $"../MeterManager"
 var rot_spin
 var base_rotation
@@ -22,6 +22,13 @@ func _ready():
 	rot_spin=rotater.bounce_spin_boost
 	base_rotation = rotater.rotation_rate
 	
+	hit_processor.damaged.connect(slow_down.unbind(1))
+	
+func slow_down(dmg):
+	
+	if !heat_active:
+		speed_stacks -= dmg * 1.5
+		speed_stacks = max(0,speed_stacks)
 
 	
 func hit_process(data):
@@ -30,10 +37,6 @@ func hit_process(data):
 	var id = data.get("ID",null)
 	var crit = data.get("CRIT",false)
 	var type = data.get("TYPE")
-	if victim==ball:
-		if type!="STATUS_EFFECT":
-			if !heat_active:
-				speed_stacks=0
 	if burning_bullet_list.has(attacker):
 		StatusEffectManager.set_effect(victim,"BURNING",2)
 	if attacker == ball and meter_manager.meter>50.0:
@@ -46,37 +49,34 @@ var min_delay = 0.075
 var heat_active=false
 
 func overclock():
-	active=true
 	heat_active=true
 	weapon.modulate=Color("fc835b")
 	current_shoots=0.0
-	await get_tree().process_frame
 
 func overclock_end():
-	active=false
 	heat_active=false
 	speed_stacks=0
 
 var cooldown = 0.9
 var speed_stacks=0
-var fastest_rate=0.225
-var overclock_rate=0.15
-var accel_rate = 1.4
+var fastest_rate=0.2
+var overclock_rate=0.08
+var accel_rate = 1
+
+var bullet_needed=12.0
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
-	
-	
+		
 	speed_stacks+=accel_rate*delta
-	var bullet_needed=12.0
+	speed_stacks=min(bullet_needed,speed_stacks)
 	if !heat_active:
-		#meter_manager.gain_meter(4.5*delta) 
 		counter+=delta
-		if counter>lerp(cooldown,fastest_rate,min(1.0,(speed_stacks/bullet_needed))):
+		if counter>lerp(cooldown,fastest_rate,min(1.0,pow(speed_stacks/bullet_needed,0.8))):
 			shoot_bullet()
 			counter=0.0
-			ball.stat_controller.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-min(1,speed_stacks/bullet_needed))))
-			ball.stat_controller.set_base_stat("Rotater.rotation_rate", max(0.1,base_rotation*(1.0-min(1,speed_stacks/bullet_needed))))
+			ball.stat_controller.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-pow(min(1,speed_stacks/bullet_needed),0.8))))
+			ball.stat_controller.set_base_stat("Rotater.rotation_rate", max(0.05,base_rotation*(1.0-pow(min(1,speed_stacks/bullet_needed),0.8))))
 		meter_manager.lose_meter(3*delta)
 		weapon.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))
 	
@@ -86,17 +86,15 @@ func _physics_process(delta):
 		if counter>overclock_rate:
 			shoot_bullet(true)
 			counter=0.0
-			ball.stat_controller.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-min(1,speed_stacks/10.0))))
+			ball.stat_controller.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-min(1,speed_stacks/bullet_needed))))
 		if meter_manager.meter<=0.0:
 			overclock_end()
 		
 		#meter_manager.lose_meter(1*delta)
 	
-	cd.value=100*min(1,(speed_stacks/10.0))
+	cd.value=100*min(1,(speed_stacks/bullet_needed))
 
 	
-	if meter_manager.is_full():
-		overclock()
 	
 
 @onready var weapon = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon"
@@ -111,6 +109,9 @@ func scale_val():
 func shoot_bullet(burning=false):
 	if !heat_active:
 		meter_manager.gain_meter(3)
+		
+		if meter_manager.is_full():
+			overclock()
 	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1.2,0.4)
 	set_shot_count(shot_count-1)
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
@@ -118,15 +119,19 @@ func shoot_bullet(burning=false):
 	ball.get_parent().add_child(newb)
 	newb.hitstop_effect(ball.freezed)
 	newb.set_team(ball.team)
-	newb.set_velocity(dir*1250)
+	var start_velo = 1450
 	if burning:
+		dir=Vector2.RIGHT.rotated(deg_to_rad(rotater.rotation_degrees+(15-(randf()*30))))
 		newb.modulate = Color("fc835b")
 		burning_bullet_list.append(newb)
 		newb.tree_exiting.connect(delete_bullet.bind(newb))
-		
-	ball.add_velocity(-dir * 250)
+		start_velo=2500
+		newb.get_node("BulletScript").bounce_count=2
+		newb.velocity=2200
+	newb.set_velocity(dir*start_velo)
+	ball.add_velocity(-dir * 200)
 	if abs(rotater.angular_velocity)<=3:
-		rotater.add_a_velocity(1.2)
+		rotater.add_a_velocity(1)
 			
 	var pos = marker_2d.global_position
 	if ray_cast_2d.is_colliding():

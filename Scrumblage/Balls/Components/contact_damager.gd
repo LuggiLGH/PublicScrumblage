@@ -55,7 +55,7 @@ func direct_hit(body:BallBodyBase):
 	if ignore_list.has(body) or !enabled or ignore_tick.get(body,0.0)>0.0:
 		return
 	if body.dodges(ball):
-		ignore_tick[body]=Global.DODGE_DURATION
+		ignore_tick[body]=0.01
 		return
 	
 	

@@ -3,13 +3,15 @@ extends BehaviourScript
 signal connected
 var fb_dmg=2
 var meter_gain :float = 6.5
+var bounce_count=1
 func _ready():
 	super()
-	await STimer.delay(0.1)
 	ball.bounce_wall.connect(bounced.unbind(1))
 	
 func bounced():
-	ball.set_collision_mask_value(1,false)
+	bounce_count-=1
+	if bounce_count<=0:
+		ball.set_wall_collide(false)
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]

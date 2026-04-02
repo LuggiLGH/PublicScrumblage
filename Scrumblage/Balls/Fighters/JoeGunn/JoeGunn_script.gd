@@ -83,7 +83,7 @@ func lazer():
 	lazer_scale = 0.0
 	
 	Global.rotate_to(rotater,rot_lock,0.8)
-	await STimer.delay(2.2)
+	await delay_bs(2.2,self)
 	
 	if !Global.can_act(ball):
 		lazer_end()
@@ -197,7 +197,7 @@ func shoot():
 		
 	counter=0.0
 	Global.rotate_to(rotater,rot_lock,0.1)
-	await STimer.delay(0.1)
+	await delay_bs(0.1,self)
 	
 	if !Global.can_act(ball):
 		shoot_end()
@@ -206,7 +206,7 @@ func shoot():
 	var shoot_amounts=shot_count
 	for i in range(shoot_amounts):
 		shoot_bullet()
-		await STimer.delay(0.2)
+		await delay_bs(0.2,self)
 		if !Global.can_act(ball):
 			shoot_end()
 			return

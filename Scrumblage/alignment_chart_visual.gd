@@ -1,18 +1,19 @@
 @tool
 extends TextureRect
 
-@export var star_point:Control
-@export var grid_value :Vector2=Vector2(0,0)
-var chart_size:float
+@export var star_point: Control
+@export var grid_value: Vector2 = Vector2(0, 0)
+var chart_size: float
 
 func _ready():
-	chart_size=size.x/2.0
+	chart_size = size.x / 2.0
 
 func _process(delta):
 	if star_point == null:
 		return
-	grid_value=star_point.position/chart_size
-	star_point.grid_value=grid_value
+	
+	grid_value = star_point.position / chart_size
+	star_point.grid_value = grid_value
 	update_chart_color()
 
 func update_chart_color():
@@ -23,34 +24,46 @@ func update_chart_color():
 	x = clamp(x, -1.0, 1.0)
 	y = clamp(y, -1.0, 1.0)
 
-	# Strength in each axis
-	var x_strength = abs(x)
-	var y_strength = abs(y)
+	# Strength in each axis (slightly curved for nicer blending)
+	var x_strength = pow(abs(x), 1.2)
+	var y_strength = pow(abs(y), 1.2)
 
+	# Directional colors
 	var horiz_color = Color("222222ff")
 	if x < 0:
-		horiz_color = Color("00cf9e")
+		horiz_color = Color("00cf9e") # left (teal)
 	else:
-		horiz_color = Color("db1009")
+		horiz_color = Color("db1009") # right (red)
 
 	var vert_color = Color("f0dc02")
 	if y < 0:
-		vert_color = Color("1f1fed")
+		vert_color = Color("1f1fed") # down (blue)
 	else:
-		vert_color = Color.YELLOW
+		vert_color = Color.YELLOW # up (yellow)
 
-	var blended = Color("222222ff")
+	# Base (center)
+	var base = Color("222222ff")
 
-	# Add horizontal influence
-	blended = blended.lerp(horiz_color, x_strength)
+	# --- Proper weighted blending (fixes diagonals) ---
+	var total = x_strength + y_strength
+	var blended: Color
 
-	# Add vertical influence
-	blended = blended.lerp(vert_color, y_strength)
-	var max_val = max(blended.r, blended.g, blended.b)
-	if max_val > 0:
-		var factor = 1.0 + (1.0 - Vector2(x, y).length()) # boost near center
-		blended.r = clamp(blended.r * factor, 0, 1)
-		blended.g = clamp(blended.g * factor, 0, 1)
-		blended.b = clamp(blended.b * factor, 0, 1)
+	if total > 0:
+		var wx = x_strength / total
+		var wy = y_strength / total
+
+		blended = base \
+			+ (horiz_color - base) * wx \
+			+ (vert_color - base) * wy
+	else:
+		blended = base
+
+	# --- Center brightness boost ---
+	var dist = Vector2(x, y).length()
+	var factor = 1.0 + (1.0 - dist)
+	blended.r = clamp(blended.r * factor, 0, 1)
+	blended.g = clamp(blended.g * factor, 0, 1)
+	blended.b = clamp(blended.b * factor, 0, 1)
+
 	# Apply modulation
 	modulate = blended

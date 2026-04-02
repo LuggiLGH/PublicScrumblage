@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://du0d0vqft0wc7"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_y84c7"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="2_p3mtr"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_p3mtr"]
 [ext_resource type="Script" uid="uid://nuru6mjvh3rb" path="res://Balls/Fighters/HC8/hc_8_script.gd" id="2_vp4w4"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_rc77h"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vp4w4"]
 [ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="6_b4moy"]
 [ext_resource type="Texture2D" uid="uid://cbkjxm1cnwhok" path="res://Balls/Fighters/HC8/HC8.png" id="6_p3mtr"]
+[ext_resource type="Texture2D" uid="uid://dqwussf8awiip" path="res://Balls/Fighters/HC8/Hc8Hurt.png" id="7_dbc1u"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_p3mtr"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="13_dbc1u"]
+[ext_resource type="Texture2D" uid="uid://dv6cq87de1ie2" path="res://Balls/Fighters/HC8/HC8VS.png" id="13_w7ip6"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_54kjw"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_vo8gr"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_kravo"]
@@ -46,6 +48,7 @@ script = ExtResource("2_vp4w4")
 [node name="ContactDamager" type="Node" parent="." unique_id=754702766 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_p3mtr")
 ball = NodePath("..")
+contact_damage = 2.0
 hitstop_override = 0.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
@@ -56,12 +59,10 @@ ball = NodePath("..")
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
-scale = Vector2(0.9, 0.9)
 texture = ExtResource("6_p3mtr")
 
 [node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("6_p3mtr")
+texture = ExtResource("7_dbc1u")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -98,6 +99,11 @@ texture = ExtResource("6_b4moy")
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("21_m1wtj")
 name_text = "Hiro"
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -510.0
+offset_right = 490.0
+texture = ExtResource("13_w7ip6")
 
 [node name="Centered" parent="." unique_id=2008961676 node_paths=PackedStringArray("ball") instance=ExtResource("12_p3mtr")]
 script = ExtResource("13_dbc1u")

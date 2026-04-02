@@ -8,9 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://lva5qer3rily" path="res://Balls/Fighters/Katie/whitebullet.png" id="5_8serr"]
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="6_0rsmw"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_goqd4"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="7_1wmry"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_1wmry"]
 [ext_resource type="Texture2D" uid="uid://ut6b65jifuy1" path="res://Balls/Fighters/Katie/bluebullet.png" id="7_8serr"]
-[ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/ball_movement_sync.gd" id="8_0rsmw"]
+[ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="8_0rsmw"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0

@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_xxi8r"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_qctu5"]
 [ext_resource type="Texture2D" uid="uid://cfnft8h6qwo5l" path="res://Balls/Fighters/Scarlett/SKnife.png" id="13_2knyt"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="13_fgbku"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_fgbku"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_0ffai"]
 [ext_resource type="Texture2D" uid="uid://bnfj5iu3sd2x4" path="res://Balls/Fighters/Scarlett/SGun.png" id="14_nr3od"]
 [ext_resource type="Script" uid="uid://ccvqhc58d8jjg" path="res://Balls/Moods/mood_sneaky.gd" id="16_2knyt"]

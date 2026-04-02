@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cvxnn2y42r68" path="res://Balls/Fighters/Tsumi/Sketch.png" id="11_n4k4t"]
 [ext_resource type="Texture2D" uid="uid://k6aaroaeggui" path="res://Balls/Fighters/Tsumi/SketchSpawn.png" id="12_aqo68"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_sre75"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="15_ufsib"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_ufsib"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_kep4w"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_ihayh"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="18_eb3uy"]

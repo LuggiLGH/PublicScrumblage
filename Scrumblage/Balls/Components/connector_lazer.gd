@@ -1,13 +1,15 @@
 extends ShapeCast2D
-var t1
-var t2
 var ball:BallBodyBase
+var ball_2:BallBodyBase
 var active=false
+@export var id:String = ""
 @export var line_2d :Line2D
-
-@export var tick_delay=8
 var ignore_tick:Dictionary={}
 @export var tick_wait:float=0.125
+
+@export var hitstop_override:float=0.01
+@export var knockback:float=0.3
+@export var dir_modifier:int=1
 
 func toggle(truefalse):
 	line_2d.visible=truefalse
@@ -19,13 +21,12 @@ func toggle(truefalse):
 
 func set_wall(eball,turret1):
 	ball=eball
-	t1=eball
-	t2=turret1
+	ball_2=turret1
 	
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
-	if !is_instance_valid(t1) or !is_instance_valid(t2):
+	if !is_instance_valid(ball) or !is_instance_valid(ball_2):
 		toggle(false)
 		queue_free()
 		return
@@ -54,8 +55,8 @@ func _physics_process(delta):
 
 
 
-	var p1 = t1.global_position 
-	var p2 = t2.global_position 
+	var p1 = ball.global_position 
+	var p2 = ball_2.global_position 
 	
 	line_2d.clear_points()
 	line_2d.add_point(p1)
@@ -68,18 +69,18 @@ func tick_to_damage(body):
 	if body is BallBodyBase and body!=ball:
 		if body.team==ball.team:
 			return
-		if !is_instance_valid(t1) or !is_instance_valid(t2):
+		if !is_instance_valid(ball) or !is_instance_valid(ball_2):
 			return
-		var dir = get_knockback_dir(t1.global_position,t2.global_position,body.global_position)
+		var dir = get_knockback_dir(ball.global_position,ball_2.global_position,body.global_position)
 
 		var data_dict={"DAMAGE":1,
 			"ATTACKER":ball,
 			"VICTIM":body,
-			"HITSTOP_OVERRIDE":0.01,
+			"HITSTOP_OVERRIDE":hitstop_override,
 			"TYPE":"LAZER",
-			"ID":"HC8BEAM",
-			"KNOCKBACK":0.3,
-			"DIRECTION":-t1.global_position.direction_to(t2.global_position)}
+			"ID":id,
+			"KNOCKBACK":knockback,
+			"DIRECTION":dir_modifier * ball.global_position.direction_to(ball_2.global_position)}
 		#print(-t1.global_position.direction_to(t2.global_position))
 		EventManager.hit.emit(data_dict)
 		#

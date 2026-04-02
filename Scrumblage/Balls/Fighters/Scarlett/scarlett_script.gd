@@ -72,7 +72,7 @@ func dash():
 		
 	Global.rotate_to(rotater,rot_lock,0.12)
 	ball.set_velocity(ball.get_velocity().normalized())
-	await STimer.delay(0.12)
+	await delay(0.12)
 	
 	if !Global.can_act(ball):
 		sc.set_base_stat("Rotater.locked",false)
@@ -83,7 +83,7 @@ func dash():
 	sc.set_base_stat("HitboxDamager.damage",8)
 	weapon_hitbox.id="SCARSTAB"
 	dashing=true
-	await STimer.delay(0.4)
+	await delay(0.4)
 	dashing=false
 	
 	sc.set_base_stat("HitboxDamager.damage",5)
@@ -105,7 +105,7 @@ func shoot():
 	Global.rotate_to(rotater,rot_lock,0.12)
 	
 	sc.set_base_stat("Rotater.locked",true)
-	await STimer.delay(0.13)
+	await delay(0.13)
 	sc.set_base_stat("Rotater.locked",false)
 	
 	if !Global.can_act(ball):

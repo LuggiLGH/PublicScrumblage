@@ -7,17 +7,16 @@ func _ready():
 func tick_process(value,body):
 	match type:
 		"STUN":
-			if value%3==0:
+			if value%2==0:
 				StatusEffectManager.set_effect(body,"ELECTRO",1)
 		
 		"BURN":
-			if value%2==0:
-				StatusEffectManager.set_effect(body,"BURNING",1)
+			
+			StatusEffectManager.set_effect(body,"BURNING",1)
 		
 		"FREEZE":
 			StatusEffectManager.set_effect(body,"FREEZE",1)
 		
 		
 		"HEAL":
-			if value%2==0:
-				StatusEffectManager.set_effect(hc_8_script.base_ball,"HEALING",1)
+			StatusEffectManager.set_effect(hc_8_script.base_ball,"HEALING",1)

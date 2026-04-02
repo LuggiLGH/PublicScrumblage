@@ -12,7 +12,16 @@ func _ready():
 
 func hit_process(data):
 	return
-	
+
+func delay(seconds:float):
+	await STimer.delay_bs(seconds,self)
+	return
+
+func stall():
+	await STimer.delay(0.1)
+		
+	return
+
 func update_stats(stat_name,new_val):
 	match stat_name:
 		"BehaviourScript.behaviour_active":

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_87gt4"]
 [ext_resource type="Script" uid="uid://dm1xbr6n45ovq" path="res://Balls/Fighters/Hyla/hyla_script.gd" id="2_785y2"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="4_mijve"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="4_mijve"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_kdqjb"]
 [ext_resource type="Texture2D" uid="uid://c5dwjabgxu83i" path="res://Balls/Fighters/Hyla/hylaball1.png" id="6_nvgur"]
 [ext_resource type="Texture2D" uid="uid://cw0do8s5rb3du" path="res://Balls/Fighters/Hyla/hylaballhurt.png" id="7_ttwil"]

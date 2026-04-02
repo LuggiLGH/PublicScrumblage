@@ -10,7 +10,7 @@ func _ready():
 	ball.bounce_wall.connect(bounced.unbind(1))
 	
 func bounced():
-	ball.set_collision_mask_value(1,false)
+	ball.set_wall_collide(false)
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]

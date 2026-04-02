@@ -26,7 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://3mhm7awk8qtr" path="res://Balls/Fighters/Hong/hong_knife.png" id="20_1tf1u"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_6emqi"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="20_ro0go"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="21_1tf1u"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="21_1tf1u"]
 [ext_resource type="AudioStream" uid="uid://br3fu3hfitkiv" path="res://Sounds/VSNames/name_hong.wav" id="21_iacc6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="22_511fm"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="26_1tf1u"]

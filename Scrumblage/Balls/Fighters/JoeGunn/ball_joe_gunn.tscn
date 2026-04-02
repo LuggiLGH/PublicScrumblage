@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="12_tpy3w"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="13_ps723"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="14_o2hke"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="15_1k8m1"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_1k8m1"]
 [ext_resource type="Texture2D" uid="uid://fexwjulfvdwu" path="res://Balls/Fighters/JoeGunn/JoeGunns.png" id="16_ckop0"]
 [ext_resource type="Script" uid="uid://drhn6w30sbyxh" path="res://Balls/LabelSeek.gd" id="16_pq60t"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="17_j0s7s"]

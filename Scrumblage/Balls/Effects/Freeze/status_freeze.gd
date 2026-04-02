@@ -8,6 +8,7 @@ func set_target(ball,value):
 	counter=value
 	baller=ball
 	check_freeze()
+	icecube.scale=Vector2(1,1)*baller.ball_scale
 
 func update(value):
 	if freezed:
@@ -40,13 +41,14 @@ func freeze():
 	baller.stat_controller.add_modifier("BehaviourScript.behaviour_active",2,false,"FREEZED")
 	baller.stat_controller.add_modifier("Rotater.bounce_spin_boost",1,0.1,"FREEZED")
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"FREEZED")
-	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,(0.1),"FREEZED")
+	baller.stat_controller.add_modifier("Rotater.locked",2,true,"FREEZED")
 	baller.stat_controller.add_modifier("Ball.velocity",1,0.1,"FREEZED")
 
 func update_slow():
 	baller.stat_controller.remove_modifier("FREEZE_SLOW")
 	baller.stat_controller.add_modifier("Ball.velocity",1,1.0-(0.7*scaler()),"FREEZE_SLOW")
 
+var lose_value=1.5
 func _process(delta):
 	if baller!=null and is_instance_valid(baller):
 		icecube.global_position=baller.global_position
@@ -56,9 +58,7 @@ func _process(delta):
 	if freezed:
 		mod_a*=2.0
 	icecube.modulate.a=mod_a
-	counter-=delta
-	if freezed:
-		counter-=delta
+	counter-=delta*lose_value
 		
 	if counter<=0.0:
 		baller.stat_controller.remove_modifier("FREEZED")

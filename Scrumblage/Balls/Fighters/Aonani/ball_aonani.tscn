@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xyud2"]
 [ext_resource type="Script" uid="uid://7rai6w2f5mk0" path="res://Balls/Fighters/Aonani/aonani_script.gd" id="2_0h8p4"]
-[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/looper.gd" id="2_wqvag"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="2_wqvag"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_0h8p4"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_c3lac"]
 [ext_resource type="Texture2D" uid="uid://dk5s8d5jjptea" path="res://Balls/Fighters/Aonani/AonaniMain.png" id="5_i43ro"]
@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="8_ee47h"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="9_enixm"]
 [ext_resource type="Texture2D" uid="uid://doxfc52bk66qu" path="res://Balls/Fighters/Aonani/AoWeapon.png" id="10_aq36f"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/clash_bouncer.gd" id="11_mgns8"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="11_mgns8"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="12_ofkfo"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="13_lc5tp"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="14_7cog4"]

@@ -110,7 +110,7 @@ func activate_fist():
 	
 	var dir = Vector2.RIGHT.rotated(rotater.rotation)
 	
-	await STimer.delay(0.35)
+	await delay(0.35)
 	fist_active=true
 	if !Global.can_act(ball):
 		deactivate_fist()

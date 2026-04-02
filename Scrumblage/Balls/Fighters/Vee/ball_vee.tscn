@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_uvjfo"]
 [ext_resource type="Script" uid="uid://bl0tnlbbj1bpc" path="res://Balls/Fighters/Vee/vee_script.gd" id="2_x2qs7"]
-[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/looper.gd" id="3_idre6"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/contact_damager.gd" id="3_tf6wp"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_idre6"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="3_tf6wp"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="3_y1l3w"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_y1l3w"]
 [ext_resource type="Texture2D" uid="uid://8l8lhucsntmh" path="res://Balls/Fighters/Vee/scrumveearm.png" id="5_j7bam"]
@@ -183,7 +183,6 @@ ball = NodePath("..")
 rotation_rate = 1.5
 normalizer_rate = 19.0
 bounce_spin_boost = 0.0
-cleave = true
 
 [node name="GrappleTransform" type="RemoteTransform2D" parent="Rotater" unique_id=1212145753]
 position = Vector2(135, 0)
@@ -268,7 +267,7 @@ offset_bottom = 967.0
 texture = ExtResource("21_idre6")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.43507266, 0.17053668, 0.59670043, 1)
+modulate = Color(0.72348416, 0.13950461, 0.740535, 1)
 grid_value = Vector2(0.3448276, 0.3586207)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
@@ -278,7 +277,7 @@ offset_right = 90.0
 offset_bottom = 92.0
 grid_value = Vector2(0.3448276, 0.3586207)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
 text = "\"Ughh... I need a drink.\""
 

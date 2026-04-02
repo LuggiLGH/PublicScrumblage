@@ -67,7 +67,7 @@ func switch_mode():
 	sc.set_base_stat("Ball.velocity",slow_velocity)
 	ball.set_collision_layer_value(3,false)
 	ball.set_collision_layer_value(7,false)
-	ball.set_collision_mask_value(1,false)
+	ball.set_wall_collide(false)
 	
 	var tween=create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT)

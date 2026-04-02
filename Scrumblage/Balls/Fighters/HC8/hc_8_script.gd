@@ -74,7 +74,7 @@ func update_resist():
 func spawn_clone():
 	var res
 	var num=randi_range(1,4)
-	num=3
+	#num=3
 	if num==1:
 		res=BALL_HC_8_CLONE_FIRE
 	elif num==2:

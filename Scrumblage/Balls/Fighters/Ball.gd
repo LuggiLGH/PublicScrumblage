@@ -26,6 +26,9 @@ var team :int
 @export var bounce_sfx:String="res://Sounds/chopwoodz-bounce.wav"
 
 @export var dodge_rate:float = 0.0
+
+@export_category("Boundaries")
+@export var wall_collide:bool=true
 @export var grav_ignore_ceiling:bool = true
 
 signal hitstop
@@ -38,6 +41,9 @@ signal update_scale
 
 @onready var collision = get_node("CollisionShape2D")
 var sc_r=preload("res://Balls/stat_controller.tscn")
+
+func set_wall_collide(truefalse):
+	stat_controller.set_base_stat("Ball.wall_collide",truefalse)
 
 func critted(ball):
 	return
@@ -74,6 +80,8 @@ func _enter_tree():
 	for group in groups:
 		add_to_group(group)
 	
+	add_to_group("Ball")
+	
 	HitstopManager.set_stop.connect(hitstop_effect)
 	bounce.connect(speed_bounce_boost)
 	defeated.connect(destruction)
@@ -84,8 +92,8 @@ func _enter_tree():
 	stat_controller.set_base_stat("Ball.normalizer_rate",normalizer_rate)
 	stat_controller.set_base_stat("Ball.gravity_scale",gravity_scale)
 	stat_controller.set_base_stat("Ball.dodge_rate",dodge_rate)
+	stat_controller.set_base_stat("Ball.wall_collide",wall_collide)
 	stat_controller.set_base_stat("Global.Enabled",enabled)
-	
 
 func destruction():
 	queue_free()
@@ -120,7 +128,9 @@ func update_stats(stat_name,new_val):
 			for child in get_children():
 				if child is CollisionShape2D:
 					child.scale=ball_scale*Vector2(1,1)
-			
+		"Ball.wall_collide":
+			wall_collide=new_val
+			update_collisions()
 			
 		"Ball.velocity":
 			velocity=new_val
@@ -142,11 +152,7 @@ func update_stats(stat_name,new_val):
 		
 		"Ball.gravity_scale":
 			gravity_scale=new_val
-			if grav_ignore_ceiling:
-				set_collision_mask_value(17, gravity_scale==0.0)
-			else:
-				
-				set_collision_mask_value(17, true)
+			update_collisions()
 		"Ball.linear_velocity":
 			
 			if freezed:
@@ -157,6 +163,14 @@ func update_stats(stat_name,new_val):
 				prefreeze_l_velocity=linear_velocity
 		"Ball.mass":
 			mass=new_val
+
+func update_collisions():
+	if gravity_scale==0.0:
+		set_collision_mask_value(1,wall_collide)
+		set_collision_mask_value(17,wall_collide)
+	else:
+		set_collision_mask_value(1,wall_collide)
+		set_collision_mask_value(17,!grav_ignore_ceiling)
 
 func set_team(t_id):
 	team=t_id
