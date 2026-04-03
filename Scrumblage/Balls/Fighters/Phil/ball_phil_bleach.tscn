@@ -23,6 +23,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_677oa")
+ball_scale = 0.7
 groups = Array[String](["Projectile"])
 
 [node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_jivgf")]

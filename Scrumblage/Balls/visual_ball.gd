@@ -13,6 +13,7 @@ func _ready():
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat("Visuals.scale",scale)
 	ball.update_scale.connect(update_scale)
+	ball.pre_defeated.connect(shake_start)
 
 func update_stats(stat_name,new_val):
 	match stat_name:
@@ -22,6 +23,32 @@ func update_stats(stat_name,new_val):
 			update_scale()
 			
 			
+var time=0.0
+var shake_factor := 0.0
+
+@export var base_amplitude := 0.0
+@export var max_amplitude := 50.0
+
+@export var base_speed := 0.0
+@export var max_speed := 50.0
+
+
+func shake_start():
+	shake_factor=0.7
+	var tween = create_tween()
+	tween.tween_property(self,"shake_factor",0.1,1)
+	tween.set_ease(Tween.EASE_IN)
+	tween.set_trans(Tween.TRANS_QUAD)
+
+func _process(delta):
+	time+=delta
+	
+	var amplitude = lerp(base_amplitude, max_amplitude, shake_factor)
+	var speed = lerp(base_speed, max_speed, shake_factor)
+	var offset_x = sin(time * speed) * amplitude
+	
+	position = original_position+ Vector2(offset_x, 0)
+
 
 
 func update_scale():

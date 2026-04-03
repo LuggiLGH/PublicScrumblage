@@ -42,6 +42,7 @@ func something_died():
 			teams_count[i.team]=1
 	if teams_count.keys().size()<=1:
 		won.emit()
+		MusicManager.stop_music()
 		round_ongoing=false
 	
 func _process(delta):

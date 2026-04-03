@@ -79,6 +79,12 @@ func decrease_health(val):
 func check_dead(health):
 	if health<=0:
 		if defeat_when_0==true:
+			if ball.is_in_group("Main") and EventManager.round_time>0:
+				ball.pre_defeated.emit()
+				EventManager.shake.emit(1)
+				EventManager.special_move(ball,null,"res://Sounds/death_boom.mp3")
+				await HitstopManager.resume
+			
 			ball.defeated.emit()
 		
 		zero_health.emit()

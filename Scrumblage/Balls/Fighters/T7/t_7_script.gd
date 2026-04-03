@@ -15,6 +15,7 @@ var crushed
 func _ready():
 	super()
 	
+	#rocket_loop.play()
 	weapon_hitbox.hit_weapon.connect(clash_gain)
 	#ball.bounce.connect(gain_windup)
 	hit_processor.damaged.connect(slow_down.unbind(1))
@@ -59,7 +60,8 @@ func windup_scaling():
 		cpu_particles_2d.emitting=false
 		cpu_particles_2d_2.emitting=false
 		
-	
+@onready var rocket_loop = $"../RocketLoop"
+
 
 @onready var fist_progress = $"../StatsUI/BallStatDisplay/BattleBar/FistProgress"
 var thrust_count=3
@@ -75,6 +77,7 @@ func _physics_process(delta):
 	
 	if meter_manager.meter<100.0:
 		thrustering=false
+		#rocket_loop.volume_db=-80
 		
 	
 	
@@ -84,7 +87,7 @@ func _physics_process(delta):
 			return
 			
 		$"../ThrusterPivot".rotation = dir.angle()
-		ball.add_velocity(dir*45)
+		ball.add_velocity(dir*40)
 		#if thruster_duration<=0.0:
 			#$"../Rotater".aiming=false
 	
@@ -97,9 +100,11 @@ var thrustering=false
 func jump():
 	if thrustering==true:
 		return
+	#SoundQueue.play("res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
 	#thrust_count-=1
 	#$"../Rotater".aiming=true
 	thrustering=true
+	#rocket_loop.volume_db=0
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		return
@@ -133,6 +138,7 @@ func clash_gain(area):
 func crush():
 	if crushed:
 		return
+	SoundQueue.play("res://Sounds/chiptune-fx-level-up_G_minor.wav",1,0.4)
 	HitstopManager.set_histop(0.5)
 	$"../Visuals/Default2".visible=true
 	crushed=true

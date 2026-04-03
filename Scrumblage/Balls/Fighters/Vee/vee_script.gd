@@ -113,6 +113,7 @@ func hit_process(data):
 func grapple(victim):
 	if grappling!=null:
 		return
+	SoundQueue.play("res://Sounds/hurt_sfx.wav")
 	ball.add_to_group("AntiGrapple")
 	uncounter()
 	$"../Rotater/GrappleTransform/GrabHand".visible=true

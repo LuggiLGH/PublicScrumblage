@@ -48,7 +48,7 @@ func update_slow():
 	baller.stat_controller.remove_modifier("FREEZE_SLOW")
 	baller.stat_controller.add_modifier("Ball.velocity",1,1.0-(0.7*scaler()),"FREEZE_SLOW")
 
-var lose_value=1.5
+var lose_value=1
 func _process(delta):
 	if baller!=null and is_instance_valid(baller):
 		icecube.global_position=baller.global_position

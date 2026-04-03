@@ -35,6 +35,7 @@ signal hitstop
 signal starter
 signal got_hit
 signal team_setted
+signal pre_defeated
 signal defeated
 signal data_transfer
 signal update_scale

@@ -1,12 +1,21 @@
 extends BehaviourScript
 @onready var rotater = $"../Rotater"
 @onready var rotater_2 = $"../Rotater2"
+@onready var rotater_3 = $"../Rotater3"
+
 @onready var looper = $Looper
 @onready var orwyn_clap = $"../OrwynClap"
 
-const OMM = preload("uid://dk4im1epj7fbe")
 @onready var weapon_holder = $"../Rotater/WeaponHolder"
 @onready var weapon_holder2 = $"../Rotater2/WeaponHolder"
+
+const OMM = preload("uid://dk4im1epj7fbe")
+const ORWYN_FLAME = preload("uid://bsx46sbbevchd")
+const ORWYN_ROCKET = preload("uid://c0vrule7k3j37")
+
+@onready var rocket_marker = $"../Rotater3/WeaponHolder/Marker2D"
+@onready var rocket_launcher = $"../Rotater3/WeaponHolder/RocketLauncher"
+@onready var rocket_launcher_2 = $"../Rotater3/WeaponHolder/RocketLauncher2"
 
 
 
@@ -20,19 +29,21 @@ var spells = {
 	2:{"COST":50,
 	"CALLABLE":magic_missile_big,
 	"SEQUENCE":["2","3","2","3","2"]},
-	
-	##Flamethrower
+	#
+	###Flamethrower
 	3:{"COST":25,
 	"CALLABLE":flamethrower,
-	"SEQUENCE":["5","3","1"]},
+	"SEQUENCE":["5","1"]},
 	
-	
+	##Rocket Shoot
+	4:{"COST":35,
+	"CALLABLE":rocket,
+	"SEQUENCE":["5","5","5"]},
 	
 }
 @onready var meter_manager = $"../MeterManager"
 var casting=false
 var spelling=false
-const ORWYN_FLAME = preload("uid://bsx46sbbevchd")
 
 func _ready():
 	super()
@@ -40,20 +51,49 @@ func _ready():
 
 	spells.get(1)
 
-
+func rocket():
+	
+	sc.add_modifier("Ball.velocity",1,0.3,"ORW_ROCKET")
+	spelling=true
+	rotater.visible=false
+	rotater_2.visible=false
+	rotater_3.visible=true
+	rocket_launcher.visible=true
+	rocket_launcher_2.visible=false
+	
+	await delay(3)
+	rocket_launcher.visible=false
+	rocket_launcher_2.visible=true
+	sc.remove_modifier("ORW_ROCKET")
+	var new_missile = ORWYN_ROCKET.instantiate()
+	ball.get_parent().add_child(new_missile)
+	new_missile.global_position=rocket_marker.global_position
+	new_missile.set_velocity(900*Vector2.RIGHT.rotated(rotater_3.global_rotation))
+	new_missile.set_team(ball.team)
+	ball.add_velocity(600*-Vector2.RIGHT.rotated(rotater_3.global_rotation))
+	
+	await delay(1)
+	rotater.visible=true
+	rotater_2.visible=true
+	rotater_3.visible=false
+	
+	
+	await delay(0.5)
+	spelling=false
+	
 func flamethrower():
 	spelling=true
 	flame_loop()
-	sc.add_modifier("Rotater.rotation_rate",1,0.8,"ORW_FLAMETHROWER")
+	sc.add_modifier("Rotater.rotation_rate",1,1.6,"ORW_FLAMETHROWER")
 	sc.add_modifier("Rotater.bounce_spin_boost",1,0.2,"ORW_FLAMETHROWER")
-	sc.add_modifier("Ball.velocity",1,0.3,"ORW_FLAMETHROWER")
+	#sc.add_modifier("Ball.velocity",1,0.3,"ORW_FLAMETHROWER")
 	await delay(3)
 	spelling=false
 	sc.remove_modifier("ORW_FLAMETHROWER")
 
 func flame_loop():
 	while spelling==true:
-		var initial_velocity=1250
+		var initial_velocity=900
 		var new_missile = ORWYN_FLAME.instantiate()
 		ball.get_parent().add_child(new_missile)
 		var holder=weapon_holder
@@ -69,7 +109,7 @@ func flame_loop():
 		new_missile2.global_position=holder2.global_position
 		new_missile2.set_velocity(initial_velocity*Vector2.RIGHT.rotated(deg_to_rad(holder2.global_rotation_degrees+rot_offset2)))
 		new_missile2.set_team(ball.team)
-		await delay(0.125)
+		await delay(0.075)
 	
 
 func snowgrave():

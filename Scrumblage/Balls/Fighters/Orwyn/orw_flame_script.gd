@@ -2,7 +2,7 @@ extends BehaviourScript
 
 @onready var cpu_particles_2d = $"../CPUParticles2D"
 
-var lifetime :float = 0.3
+var lifetime :float = 0.25
 
 func _process(delta):
 	if HitstopManager.hitstopped:
@@ -15,7 +15,7 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:
-		remove()
+		#remove()
 		StatusEffectManager.set_effect(victim,"BURNING",1)
 
 

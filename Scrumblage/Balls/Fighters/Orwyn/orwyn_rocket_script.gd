@@ -1,0 +1,26 @@
+extends BehaviourScript
+@onready var danger_zone = $"../DangerZone"
+var boomed=false
+func _ready():
+	super()
+	ball.bounce_wall.connect(boom.unbind(1))
+	
+		
+func hit_process(data):
+	var attacker=data["ATTACKER"]
+	if attacker==ball:
+		boom()
+
+func boom():
+	if boomed:
+		return
+	sc.set_base_stat("HitboxRocket.active",false)
+	$"../Visuals".visible=false
+	EventManager.shake.emit(0.4)
+	boomed=true
+	$"../Boom2".global_position=ball.global_position
+	$"../Boom2/AnimationPlayer".play("Boom")
+	danger_zone.detect_tick()
+	SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
+	await $"../Boom2/AnimationPlayer".animation_finished
+	ball.queue_free()

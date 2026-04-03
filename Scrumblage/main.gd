@@ -156,9 +156,10 @@ func winner_display():
 	$VS/Left/FlameLeft/VS.visible = false
 
 	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
-	await get_tree().create_timer(1.65).timeout
-	SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.7)
-
+	
+	await get_tree().create_timer(0.8).timeout
+	SoundQueue.play("res://Music/hit it win.mp3",1,0.7)
+	await get_tree().create_timer(2.65).timeout
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
 
@@ -182,8 +183,10 @@ func winner_display():
 
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
-
-		await get_tree().create_timer(1.65).timeout
+	
+		await get_tree().create_timer(1.1).timeout
+		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
+		await get_tree().create_timer(1.5).timeout
 		winner_audio(p1)
 
 	elif is_p2_winner(winner):
@@ -194,9 +197,12 @@ func winner_display():
 
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)
-
-		await get_tree().create_timer(1.65).timeout
+		
+		await get_tree().create_timer(1.1).timeout
+		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
+		await get_tree().create_timer(1.5).timeout
 		winner_audio(p2)
+		
 
 
 func get_winner(nodes):

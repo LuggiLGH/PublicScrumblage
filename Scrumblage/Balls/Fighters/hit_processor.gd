@@ -159,16 +159,14 @@ func hit_reg(data):
 			if !critted:
 				var volume_mod=1.0
 				var pitch_mod=1.0
-				##If no sfx were sent, then we use default 
-				if sfx=="":
+				##If no sfx were sent, we dont play sound
+				##Else we play the sound they sent
+				if sfx!="":
 					if reduced:
-						sfx = hurt_sfx
 						volume_mod=0.65
 						pitch_mod=0.7
-					else:
-						sfx = hurt_sfx
 				
-				SoundQueue.play(sfx,pitch_mod+0.25*(randf()-0.5),volume_mod)
+					SoundQueue.play(sfx,pitch_mod+0.25*(randf()-0.5),volume_mod)
 			damaged.emit(dmg,critted)
 			
 	##If we hit someone
@@ -179,7 +177,7 @@ func hit_reg(data):
 				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
 
 func is_muted(mute_num):
-	return !mute_num and !mute_numbers
+	return mute_num or mute_numbers
 
 func dmg_update(dmg):
 	dmg=min(dmg,damage_cap)

@@ -18,12 +18,12 @@ radius = 33.01515
 
 [sub_resource type="Curve" id="Curve_jdf4s"]
 _limits = [0.0, 2.0, 0.0, 1.0]
-_data = [Vector2(0, 1.0301955), 0.0, 0.0, 0, 0, Vector2(0.52059925, 1.6151569), 0.0, 0.0, 0, 0, Vector2(1, 0), -5.882922, 0.0, 0, 0]
+_data = [Vector2(0.0036101118, 0.6734694), 0.0, 9.13762, 0, 0, Vector2(0.4324324, 1.3095239), -1.4999989, -1.4999989, 0, 0, Vector2(1, 0.7976191), -0.26462394, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_rbbwg"]
-offsets = PackedFloat32Array(0, 0.12757732, 0.2951031, 0.48324743, 0.6868557, 0.84922683, 0.9291237, 1)
-colors = PackedColorArray(1, 0.99300003, 0.79, 1, 0.9979089, 0.9303535, 0.13209362, 0.9984771, 0.99008095, 0.7715795, 0.017131578, 0.99277604, 0.93, 0.49848002, 0.1209, 0.9490196, 0.6573878, 0.24440405, 0.15002644, 0.8203318, 0.018000001, 0.12359997, 0.15, 0.6392157, 0.31870815, 0.3919713, 0.4102871, 0.4951684, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.08401639, 0.27663934, 0.51844263, 0.7479508, 0.8724227, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.018000001, 0.12359997, 0.15, 0.6392157, 0.71, 0.26352835, 0.16330001, 0.81960785, 1, 0.42704773, 0.20682237, 0.9490196, 0.9999997, 0.71697485, 0.10117795, 0.99277604, 0.9979089, 0.9303535, 0.13209362, 0.9984771, 1, 0.99300003, 0.79, 1)
 
 [node name="OrwynFlame" type="RigidBody2D" unique_id=1936899489]
 z_index = -1
@@ -39,7 +39,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_rv5vs")
-groups = Array[String](["Projectile"])
+groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 100.0
 bounce_speed_boost = 0.0
 normalizer_rate = 80.0

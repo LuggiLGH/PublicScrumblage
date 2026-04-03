@@ -1,6 +1,6 @@
 extends Node
 @onready var behaviour_script:BehaviourScript=get_parent()
-var rotation_strength:float=5
+@export var rotation_strength:float=5
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return

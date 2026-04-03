@@ -10,7 +10,7 @@ class_name HitboxDamager
 @export var crit_multiplier:float=2.0
 @export var hitstop_override:float=-1.0
 
-@export var hurt_sfx:String=""
+@export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 @export var mute_numbers:bool=false
 var stat_controller:StatController
 

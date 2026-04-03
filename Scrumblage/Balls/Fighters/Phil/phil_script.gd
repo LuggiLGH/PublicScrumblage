@@ -8,19 +8,19 @@ signal finished_pondering
 var item_pool = [
 	{"ID":"BOWLING","ICON":load("res://Balls/Fighters/Phil/bowling.png"),
 	"RESOURCE":load("res://Balls/Fighters/Phil/ball_phil_bowling.tscn"),
-	"STR":0},
+	"STR":1},
 	
 	{"ID":"TRAFFIC","ICON":load("res://Balls/Fighters/Phil/traffic.png"),
 	"RESOURCE":load("res://Balls/Fighters/Phil/ball_phil_cone.tscn"),
-	"STR":0},
+	"STR":1},
 	
 	{"ID":"BLEACH","ICON":load("res://Balls/Fighters/Phil/bleach.png"),
 	"RESOURCE":load("res://Balls/Fighters/Phil/ball_phil_bleach.tscn"),
-	"STR":0},
+	"STR":1},
 	
 	{"ID":"SHIELD","ICON":load("res://Balls/Fighters/Phil/shield.png"),
-	"STR":0}
-	
+	"STR":1}
+
 ]
 
 var spawned_stuff=[]
@@ -31,6 +31,7 @@ var res_mirror = load("res://Balls/Fighters/Phil/ball_mirror.tscn")
 
 func _ready():
 	super()
+	update_numbers()
 	tree_exiting.connect(clear_stuff)
 
 func clear_stuff():
@@ -67,7 +68,7 @@ func remove_mirror(mirr):
 func hit_process(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
-	var meter_gain=10
+	var meter_gain=5
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker==ball:
@@ -77,26 +78,30 @@ func hit_process(data):
 			meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
 	
 func add_shield():
-	item_pool[pool_position]["STR"]+=1
 	var newshield= load("res://Balls/Fighters/Phil/shield_orbiter.tscn").instantiate()
 	
 	newshield.get_node("WeaponHitbox").get_node("HitboxDamager").damage=item_pool[pool_position]["STR"]
 	newshield.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
-	update_numbers()
+	
 	newshield.set_team(ball.team)
 	shield_orbiter.add_orbit_thing(newshield)
 	await newshield.ready
 	newshield.set_team(ball.team)
+	item_pool[pool_position]["STR"]+=1
+	update_numbers()
+	
 	
 func mirror_shield():
 	for i in mirror_list:
-		item_pool[pool_position]["STR"]+=1
 		var newshield= load("res://Balls/Fighters/Phil/shield_orbiter.tscn").instantiate()
 		newshield.set_team(ball.team)
 		newshield.get_node("WeaponHitbox").get_node("HitboxDamager").damage=item_pool[pool_position]["STR"]
 		newshield.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
-		update_numbers()
+	
 		i.get_node("ShieldOrbiter").add_orbit_thing(newshield)
+		
+		item_pool[pool_position]["STR"]+=1
+	update_numbers()
 
 var counter=0.0
 var ponder_counter=0.0
@@ -119,23 +124,35 @@ func done_think():
 	thinking.visible=false
 	
 	##Shield Move
-	if item_pool[pool_position]["ID"]!="SHIELD":
+	if item_pool[pool_position]["ID"]!="SHIELD" and item_pool[pool_position]["ID"]!="TRAFFIC":
 		spawn_thing(ball)
 		await get_tree().physics_frame
 		mirror_spawns()
-		finished_pondering.emit()
-	elif pool_position==3:
+	elif item_pool[pool_position]["ID"]=="TRAFFIC":
+		var counter=0
+		var current_strength=item_pool[pool_position]["STR"]
+		while counter<current_strength:
+			counter+=1
+			spawn_thing(ball)
+			await get_tree().physics_frame
+			mirror_spawns()
+		
+			
+	elif item_pool[pool_position]["ID"]=="SHIELD":
 		add_shield()
 		await get_tree().physics_frame
 		mirror_shield()
-		finished_pondering.emit()
+		
+	item_pool[pool_position]["STR"]+=1
+	update_numbers()
+	finished_pondering.emit()
 	
 var mirror_delay = 1.0
 func _process(delta):
 	if ball.freezed:
 		return
 	
-	meter_manager.gain_meter(7.5*delta)
+	meter_manager.gain_meter(5*delta)
 	if pondering:
 		ponder_counter+=delta
 		if ponder_counter>1.5:
@@ -167,7 +184,6 @@ func ponder():
 
 func spawn_thing(spawner):
 	
-	item_pool[pool_position]["STR"]+=1
 	var clone:BallBodyBase = item_pool[pool_position]["RESOURCE"].instantiate()
 	clone.global_position=spawner.global_position
 	
@@ -185,15 +201,18 @@ func spawn_thing(spawner):
 		"BLEACH":
 			clone.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 			clone.get_node("SCRIPT").str=item_pool[pool_position]["STR"]
-		"TRAFFIC":
-			clone.get_node("HealthManager").health=item_pool[pool_position]["STR"]
-			clone.get_node("HealthManager").max_health=item_pool[pool_position]["STR"]
-			clone.get_node("Visuals").get_node("HealthLabel").text=str(item_pool[pool_position]["STR"])
+		#"TRAFFIC":
+			
+			#clone.get_node("HealthManager").health=item_pool[pool_position]["STR"]
+			#clone.get_node("HealthManager").max_health=item_pool[pool_position]["STR"]
+			#clone.get_node("Visuals").get_node("HealthLabel").text=str(item_pool[pool_position]["STR"])
 			#clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
+			
+				
 		"BOWLING":
 			clone.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
-	update_numbers()
+	
 	
 	clone.set_team(ball.team)
 	await get_tree().physics_frame
@@ -201,14 +220,14 @@ func spawn_thing(spawner):
 	clone.set_team(ball.team)
 	clone.set_velocity(rand_dir*650)
 	
-	
-	
 
 func mirror_spawns():
 	if !is_instance_valid(ball):
 		return
 	for i in mirror_list:
 		spawn_thing(i)
+		item_pool[pool_position]["STR"]+=1
+	update_numbers()
 		
 	
 func update_numbers():

@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_64stc"]
 [ext_resource type="AudioStream" uid="uid://b7shjeugbuclt" path="res://Sounds/VSNames/name_t7.wav" id="20_jcv34"]
 [ext_resource type="Texture2D" uid="uid://jb4p8p84ew81" path="res://Balls/Fighters/T7/VS7.png" id="21_jcv34"]
+[ext_resource type="AudioStream" uid="uid://60tqai656iu2" path="res://Sounds/rocket_loop.wav" id="22_i38p2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -148,6 +149,7 @@ hitprocessor = NodePath("../HitProcessor")
 [node name="ThrusterPivot" type="Node2D" parent="." unique_id=1192405131]
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="ThrusterPivot" unique_id=1526476342]
+process_mode = 1
 z_index = -1
 position = Vector2(-61, -34)
 scale = Vector2(0.6, 0.6)
@@ -168,6 +170,7 @@ scale_amount_curve = SubResource("Curve_eo4jd")
 color_ramp = SubResource("Gradient_jpon5")
 
 [node name="CPUParticles2D2" type="CPUParticles2D" parent="ThrusterPivot" unique_id=558064253]
+process_mode = 1
 z_index = -1
 position = Vector2(-61, 32)
 scale = Vector2(0.6, 0.6)
@@ -203,8 +206,8 @@ text = "T7 THE SUPERHERO"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "Ramps up fist to gain power. 
-At max ramp, he activates his rocket boots and has guarenteed crits.
-At 20% health triggers his phosphorant pink form."
+Maxing out engages his rocket boots.
+At 20% health, he enters his Phosphorant Pink form."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Glislock"
@@ -224,20 +227,24 @@ offset_bottom = 1022.0
 texture = ExtResource("21_jcv34")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.3456425, 0.19494592, 0.6386144, 1)
-grid_value = Vector2(0.17931035, 0.3448276)
+modulate = Color(0.80169135, 0.102213845, 0.39096546, 1)
+grid_value = Vector2(0.6551724, 0.33103448)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = 26.0
-offset_top = 50.0
-offset_right = 66.0
-offset_bottom = 90.0
-grid_value = Vector2(0.17931035, 0.3448276)
+offset_left = 95.0
+offset_top = 48.0
+offset_right = 135.0
+offset_bottom = 88.0
+grid_value = Vector2(0.6551724, 0.33103448)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.45882353, 1, 0.6, 1)
 text = "\"That was fun!
 One more round!?\""
+
+[node name="RocketLoop" type="AudioStreamPlayer2D" parent="." unique_id=1422280790]
+stream = ExtResource("22_i38p2")
+area_mask = 0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

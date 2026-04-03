@@ -68,14 +68,14 @@ func special_move(target_pos: Vector2,_texture):
 
 	tween.tween_interval(focus_wait)
 
-	##Return camera to position
+	## Return camera to position
 	tween.tween_property(self, "position", original_pos, focus_out_time)\
-		.set_trans(Tween.TRANS_QUINT)\
-		.set_ease(Tween.EASE_IN_OUT)
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_OUT)
 
 	tween.parallel().tween_property(self, "zoom", original_zoom, focus_out_time)\
-		.set_trans(Tween.TRANS_SINE)\
-		.set_ease(Tween.EASE_IN_OUT)
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_OUT)
 
 	##Graphic fade
 	tween.parallel().tween_property(special_move_graphic, "modulate:a", 0.0, focus_out_time)

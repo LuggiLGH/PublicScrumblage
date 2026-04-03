@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b37vdfejpg347"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_wsl0b"]
-[ext_resource type="Texture2D" uid="uid://baomwtjdfm81e" path="res://Balls/Fighters/Orwyn/laserorb.png" id="2_usib2"]
 [ext_resource type="Script" uid="uid://dv0woel8d1bqj" path="res://Balls/Fighters/Orwyn/orwyn_script.gd" id="3_vot6g"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_ac6gq"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_np7e5"]
@@ -23,6 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://cos5m7i42vrew" path="res://Balls/Fighters/Orwyn/Orwyn_Hands160.png" id="17_8ccgr"]
 [ext_resource type="Texture2D" uid="uid://du4l3wy3jy8n5" path="res://Balls/Fighters/Orwyn/Orwyn_Hands157.png" id="18_ph7ku"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="20_6fx0d"]
+[ext_resource type="Texture2D" uid="uid://woksijvlc3nb" path="res://Balls/Fighters/Orwyn/RocketLauncher.png" id="20_8ccgr"]
+[ext_resource type="Texture2D" uid="uid://dsq3n5cgykyk8" path="res://Balls/Fighters/Orwyn/RocketLauncher2.png" id="20_ph7ku"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="21_hfasy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="22_32b8m"]
 [ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Sounds/VSNames/name_01.wav" id="23_hbmj1"]
@@ -32,15 +33,6 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
-
-[sub_resource type="Curve" id="Curve_b7r6n"]
-_limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 0.56378603), 0.0, 1.3408014, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_yu6du"]
-_data = [Vector2(0, 0), 0.0, 9.278226, 0, 0, Vector2(0.26565874, 0.95884776), 0.0, 0.0, 0, 0, Vector2(0.76025915, 0.86008227), -0.86606824, -0.86606824, 0, 0, Vector2(1, 0), -0.81657714, 0.0, 0, 0]
-point_count = 4
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
@@ -62,31 +54,13 @@ groups = Array[String](["Main", "Robot"])
 velocity = 500.0
 bounce_speed_boost = 300.0
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=196745771]
-visible = false
-emitting = false
-texture = ExtResource("2_usib2")
-speed_scale = 1.5
-local_coords = true
-emission_shape = 6
-emission_ring_inner_radius = 175.0
-emission_ring_radius = 225.0
-gravity = Vector2(0, 0)
-linear_accel_max = 75.42
-radial_accel_min = -300.0
-radial_accel_max = -200.0
-radial_accel_curve = SubResource("Curve_b7r6n")
-scale_amount_min = 0.06
-scale_amount_max = 0.08
-scale_amount_curve = SubResource("Curve_yu6du")
-
 [node name="OrwynScript" type="Node" parent="." unique_id=454580055]
 script = ExtResource("3_vot6g")
 
 [node name="Looper" type="Node" parent="OrwynScript" unique_id=1056219973]
 script = ExtResource("4_np7e5")
 delay_time = 3.0
-added_rand_time = 5.0
+added_rand_time = 3.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1702066021 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_ac6gq")
@@ -201,6 +175,35 @@ position = Vector2(-26.000015, 0)
 rotation = 1.5707964
 scale = Vector2(0.12, 0.12)
 texture = ExtResource("18_ph7ku")
+
+[node name="Rotater3" type="Node2D" parent="." unique_id=623168176 node_paths=PackedStringArray("ball")]
+visible = false
+script = ExtResource("9_8khfe")
+ball = NodePath("..")
+aiming = true
+aim_speed = 0.03
+stat_name = "Rotater3"
+metadata/_custom_type_script = "uid://bu31ttkgcaxsv"
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater3" unique_id=59226410 node_paths=PackedStringArray("ball")]
+position = Vector2(144, 0)
+script = ExtResource("13_7mqly")
+ball = NodePath("../..")
+
+[node name="RocketLauncher" type="Sprite2D" parent="Rotater3/WeaponHolder" unique_id=1703751345]
+position = Vector2(-70.00001, -40.000004)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("20_8ccgr")
+
+[node name="RocketLauncher2" type="Sprite2D" parent="Rotater3/WeaponHolder" unique_id=1577182767]
+visible = false
+position = Vector2(-146, -40.000004)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("20_ph7ku")
+
+[node name="Marker2D" type="Marker2D" parent="Rotater3/WeaponHolder" unique_id=1971077546]
+position = Vector2(52, -40.000004)
+scale = Vector2(0.7, 0.7)
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_4y0xs")]
 ball = NodePath("..")

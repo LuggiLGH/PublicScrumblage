@@ -73,7 +73,7 @@ expand_mode = 1
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_uly0g")
 ball = NodePath("..")
-contact_damage = 4
+contact_damage = 3.0
 knockback = 35.0
 self_knockback = 25.0
 crit_chance = 0.065
@@ -161,13 +161,13 @@ offset_bottom = -57.0
 grid_value = Vector2(0.93793106, -0.6689655)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
-modulate = Color(0.59, 0.31269997, 0.32194334, 1)
+modulate = Color(0.91764706, 0.7529412, 0.972549, 1)
 offset_top = -70.0
 offset_bottom = 7.0
 text = "\"See Shirt, I told you it'd work!\""
 
 [node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="2" unique_id=253387577]
-modulate = Color(0.3762, 0.16200002, 0.54, 1)
+modulate = Color(0.51553327, 0.22200002, 0.74, 1)
 offset_left = -192.0
 offset_top = 4.0
 offset_right = 214.0

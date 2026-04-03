@@ -1,5 +1,6 @@
-Node2D
 Node
+Marker2D
+Node2D
 CPUParticles2D
 PointLight2D
 CollisionPolygon2D
@@ -11,4 +12,3 @@ Control
 Label
 TextureProgressBar
 GPUParticles2D
-AudioStreamPlayer2D
