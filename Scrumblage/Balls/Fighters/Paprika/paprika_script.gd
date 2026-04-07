@@ -3,13 +3,11 @@ extends BehaviourScript
 @onready var contact_damager = $"../ContactDamager"
 @onready var health_manager = $"../HealthManager"
 var max_p=15
-var paprikalist=[]
 var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn")
 
 func _ready():
 	super()
-	paprikalist.append(ball)
-	tree_exiting.connect(clear_clones)
+	spawn_list.append(ball)
 	ball.bounce_wall.connect(bounce_gain.unbind(1))
 	EventManager.critter.connect(crit_effect)
 
@@ -17,7 +15,7 @@ func bounce_gain():
 	meter_manager.gain_meter(3.5)
 	
 func bounce_gain_mini():
-	meter_manager.gain_meter(1)
+	meter_manager.gain_meter(0.75)
 	
 func hit_process(data):
 	var attacker=data["ATTACKER"]
@@ -25,14 +23,7 @@ func hit_process(data):
 	var id = data["ID"]
 	if victim.is_in_group("AntiInteract"):
 		return
-	var val:int
-	if attacker==ball:
-		val=25
-	elif paprikalist.has(attacker):
-		val=7.5
-	if !victim.is_in_group("Main"):
-		val=val*Global.ALT_SCALE
-	meter_manager.gain_meter(val)
+	
 	
 	
 	if victim==ball:
@@ -55,28 +46,21 @@ func crit_effect(critter:BallBodyBase):
 		meter_manager.gain_meter(100)
 		
 func duplicate_power():
-	if paprikalist.size()>=max_p:
+	if spawn_list.size()>=max_p:
 		return
 	meter_manager.clear_meter()
 	
-	var clone:BallBodyBase = clone_resource.instantiate()
-	clone.position=ball.position
-	paprikalist.append(clone)
-	clone.prefreeze_l_velocity=ball.get_velocity().normalized()
-	contact_damager.ignore_list=paprikalist
-	clone.tree_exiting.connect(remove_clone.bind(clone))
+	var clone:BallBodyBase = spawn_thing(clone_resource)
 	clone.bounce_wall.connect(bounce_gain_mini.unbind(1))
-	for i in paprikalist:
-		i.get_node("ContactDamager").ignore_list=paprikalist
+	for i in spawn_list:
+		i.get_node("ContactDamager").ignore_list=spawn_list
 	
-	clone.hitstop_effect(ball.freezed)
 	ball.get_parent().call_deferred("add_child",clone)
-	
-	await clone.ready
-	
-	clone.set_team(ball.team)
 	clone.get_node("HealthManager").max_health=(max(1,int(health_manager.health/2.0)))
 	clone.get_node("HealthManager").set_health(max(1,int(health_manager.health/2.0)))
+	await clone.ready
+	
+	
 	clone.set_velocity(ball.get_velocity())
 	
 	if bald_flag:
@@ -84,9 +68,3 @@ func duplicate_power():
 		clone.get_node("Visuals").get_node("Hurt").texture = load("res://Balls/Fighters/Paprika/PaprikalingBald.png")
 	
 		
-func remove_clone(clone):
-	paprikalist.erase(clone)
-
-func clear_clones():
-	for i in paprikalist:
-		i.queue_free()

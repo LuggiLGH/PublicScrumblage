@@ -66,7 +66,7 @@ func hit_reg(data):
 	var sfx = data.get("SFX","")
 	var id = data.get("ID","")
 	var mute_num = data.get("MUTE",false)
-	
+	var misc = data.get("MISC",{})
 	dmg=min(dmg,damage_cap)
 	
 	if victim==ball:
@@ -121,7 +121,10 @@ func hit_reg(data):
 				if dmg!=0.0:
 					if damage_scale<1.0 and type!="STATUS_EFFECT":
 						var reduced_dmg=(dmg*damage_scale)
-						if reduced_dmg<dmg:
+						var rounded_dmg=round(reduced_dmg)
+						var is_smaller_than_1 = reduced_dmg<1
+						
+						if (is_smaller_than_1 and reduced_dmg<dmg) or (!is_smaller_than_1 and rounded_dmg<dmg):
 							reduced=true
 							dmg=reduced_dmg
 							dmg=dmg_update(dmg)
@@ -150,7 +153,7 @@ func hit_reg(data):
 			dmg = int(dmg)
 		
 			
-		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"METER_SCALE":meter_scale}
+		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"METER_SCALE":meter_scale,"MISC":misc}
 	
 		EventManager._successfully_damaged_.emit(success_data)
 		
@@ -181,8 +184,7 @@ func is_muted(mute_num):
 
 func dmg_update(dmg):
 	dmg=min(dmg,damage_cap)
-	dmg = floor(dmg*10.0)/10.0
-	print(dmg)
+	dmg = round(dmg*10.0)/10.0
 	return dmg
 	
 func _enter_tree():

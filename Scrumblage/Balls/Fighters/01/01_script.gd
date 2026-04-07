@@ -57,13 +57,6 @@ func hit_process(data):
 			if crit:
 				inc = 2
 			set_shot_count(shot_count+inc)
-		#if id == "LAZER":
-			#if !lazer_hit:
-				#lazer_hit=true
-				#burntick+=1
-				#if burntick%2==0:
-					#StatusEffectManager.set_effect(victim,"BURNING",1)
-				#meter_manager.lose_meter(10)
 		
 
 func lazer():
@@ -255,10 +248,7 @@ func shoot_bullet():
 	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.7)
 	set_shot_count(shot_count-1)
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
-	var newb = bullet_res.instantiate()
-	ball.get_parent().add_child(newb)
-	newb.hitstop_effect(ball.freezed)
-	newb.set_team(ball.team)
+	var newb = spawn_thing(bullet_res)
 	newb.set_velocity(dir*1550)
 	newb.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".global_position
 	

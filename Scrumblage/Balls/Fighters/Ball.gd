@@ -100,6 +100,7 @@ func destruction():
 	queue_free()
 
 
+var behaviour_script:BehaviourScript
 
 
 func _ready():
@@ -111,7 +112,9 @@ func _ready():
 	
 	hitstop_effect(HitstopManager.hitstopped)
 	readied.emit()
-	
+	for i in get_children():
+		if i is BehaviourScript:
+			behaviour_script=i
 	
 signal readied
 

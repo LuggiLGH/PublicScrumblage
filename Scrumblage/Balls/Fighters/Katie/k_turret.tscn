@@ -68,7 +68,7 @@ ball = NodePath("..")
 rotation_rate = 4.5
 bounce_spin_boost = 0.0
 aiming = true
-aim_speed = 0.017
+aim_speed = 0.025
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater" unique_id=804581582]
 position = Vector2(126.04, 0)
@@ -82,7 +82,7 @@ texture = ExtResource("7_j2hm2")
 [node name="HealthManager" type="Node2D" parent="." unique_id=612188754 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("14_g8lmv")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 20
+max_health = 25.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

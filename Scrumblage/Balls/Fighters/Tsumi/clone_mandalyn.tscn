@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://71lvrgbufx10" path="res://Balls/Fighters/Tsumi/Mandaclone.png" id="6_s6efg"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="8_3wt4t"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="10_x53g3"]
-[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Fighters/Tsumi/health_drainer.gd" id="11_4jjih"]
+[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="11_4jjih"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_ub68u"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_0esne"]
 [ext_resource type="Texture2D" uid="uid://diajt14ha5whh" path="res://Balls/Fighters/Tsumi/Mandaclone3.png" id="13_5k0dw"]

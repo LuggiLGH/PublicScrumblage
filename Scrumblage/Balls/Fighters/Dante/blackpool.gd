@@ -1,4 +1,4 @@
-extends Node2D
+extends BallBodyBase
 @onready var blackpool = $Blackpool
 
 @onready var dante_shadow = $Blackpool/DanteShadow
@@ -7,6 +7,7 @@ var duration = 3.0
 var timer = 0.0
 @export var area:Area2D
 var base_scale
+
 func _ready():
 	base_scale=dante_shadow.scale
 	blackpool.scale=0.5*Vector2(1,1)
@@ -48,8 +49,9 @@ func damage():
 		if !i is BallBodyBase:
 			continue
 		if i.team != ball.team:
-			EventManager.hit.emit({"VICTIM":i,"TYPE":"AREA","DAMAGE":1,"HITSTOP_OVERRIDE":0.01,"SFX":"res://Sounds/lighter.wav",
-	})
+			#EventManager.hit.emit({"VICTIM":i,"TYPE":"AREA","DAMAGE":1,"HITSTOP_OVERRIDE":0.01,"SFX":"res://Sounds/lighter.wav",
+	#})
+			StatusEffectManager.set_effect(i,"MARKEDFORDEATH",1)
 
 
 

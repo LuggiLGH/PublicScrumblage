@@ -19,7 +19,7 @@ func hit_process(data):
 		return
 		
 	if victim==ball:
-		meter_gain_rate=0.0
+		meter_gain_rate=base_gain_rate
 	elif attacker==ball:
 		if victim.is_in_group("AntiInteract"):
 			return
@@ -47,10 +47,12 @@ func hide(truefalse:bool):
 	hidden=truefalse
 	
 	if hidden:
-		sc.set_base_stat("Ball.velocity",250)
+		sc.set_base_stat("Ball.velocity",950)
+		sc.set_base_stat("Ball.normalizer_rate",999)
 		ball.set_velocity(ball.get_velocity().normalized()*250)
 	else:
 		sc.set_base_stat("Ball.velocity",520)
+		sc.set_base_stat("Ball.normalizer_rate",15)
 		ball.set_velocity(ball.get_velocity().normalized()*650)
 	
 	$"../Visuals".visible=!truefalse
@@ -63,6 +65,7 @@ func hide(truefalse:bool):
 @onready var build_rate = $"../StatsUI/BallStatDisplay/BattleBar/BuildRate"
 
 var meter_gain_rate =0.0
+var base_gain_rate=5
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
@@ -80,7 +83,7 @@ func _physics_process(delta):
 
 
 func create_pool():
-	meter_gain_rate=0.0
+	meter_gain_rate=base_gain_rate
 	
 	var new_pool = BLACKPOOL.instantiate()
 	ball.get_parent().add_child(new_pool)

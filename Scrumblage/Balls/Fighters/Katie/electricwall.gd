@@ -41,6 +41,8 @@ func _physics_process(delta):
 	
 	segment.a = to_local(p1)
 	segment.b = to_local(p2)
+	
+	
 
 func _on_body_entered(body):
 	if body is BallBodyBase and body!=ball:
@@ -56,23 +58,20 @@ func _on_body_entered(body):
 			"DIRECTION":dir,
 			"HITSTOP_OVERRIDE":0.01,
 			"TYPE":"LAZER",
+			"SFX":"res://Sounds/civilian-stun-gun-taser-zap_F_major.wav",
 			"ID":"LAZERWALL"}
 		EventManager.hit.emit(data_dict)
 		#
 
 
 func get_knockback_dir(point_a: Vector2, point_b: Vector2, obj_pos: Vector2) -> Vector2:
-	# Laser direction
 	var laser_vec = point_b - point_a
 	
-	# Project object onto the line (0–1 means inside the segment)
 	var t = (obj_pos - point_a).dot(laser_vec) / laser_vec.length_squared()
 	t = clamp(t, 0.0, 1.0)
 
-	# Closest point on the segment
 	var closest = point_a + laser_vec * t
 
-	# Direction away from laser line
 	var knock_dir = (obj_pos - closest).normalized()
 
 	return knock_dir

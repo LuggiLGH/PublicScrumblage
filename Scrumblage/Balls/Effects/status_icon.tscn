@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c75tekt7pawnr"]
+
+[ext_resource type="Texture2D" uid="uid://djvp1sgrs24dp" path="res://icon.svg" id="1_auelh"]
+[ext_resource type="Script" uid="uid://bkwfllc48vjx0" path="res://Balls/Effects/status_icon.gd" id="2_7a6rp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7a6rp"]
+font_size = 32
+stacked_outline_count = 1
+stacked_shadow_count = 1
+stacked_shadow_0/offset = Vector2(-2, 2)
+stacked_shadow_0/outline_size = 5
+
+[node name="StatusIcon" type="TextureRect" unique_id=1330638537]
+texture = ExtResource("1_auelh")
+expand_mode = 2
+script = ExtResource("2_7a6rp")
+
+[node name="NumVal" type="Label" parent="." unique_id=1900042399]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 50.0
+offset_bottom = 48.0
+text = "?"
+label_settings = SubResource("LabelSettings_7a6rp")
+horizontal_alignment = 1

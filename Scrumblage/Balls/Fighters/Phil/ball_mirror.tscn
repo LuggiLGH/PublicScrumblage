@@ -46,7 +46,6 @@ rotation_speed = 2.0
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_w5gnr")
 ball = NodePath("..")
-contact_damage = 2
 knockback = 35.0
 self_knockback = 25.0
 crit_chance = 0.065
@@ -77,7 +76,7 @@ health_component = NodePath("../../HealthManager")
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("11_6bqbs")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 15.0
+max_health = 10.0
 
 [node name="ShieldOrbiter2" type="Node2D" parent="." unique_id=1972423396]
 script = ExtResource("3_7bqp5")

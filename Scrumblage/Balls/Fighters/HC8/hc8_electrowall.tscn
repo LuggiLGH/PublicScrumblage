@@ -12,7 +12,6 @@ script = ExtResource("1_cp6uf")
 line_2d = NodePath("Line2D")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=301426990]
-visible = false
 top_level = true
 z_index = -1
 width = 45.0

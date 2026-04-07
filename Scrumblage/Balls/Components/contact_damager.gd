@@ -1,6 +1,8 @@
 extends Node
 @export var enabled=true
 @export var ball:BallBodyBase
+
+@export var id:String = ""
 @export var contact_damage:float=1
 @export var knockback:float=1.0
 @export var self_knockback:float=1.0
@@ -14,6 +16,8 @@ var ignore_list=[]
 var ignore_tick={}
 ##Use to prevent multihit grazing
 @export var tick_wait:float=0.1
+@export_category("Extra")
+@export var attacker_export:BallBodyBase=null
 
 var stat_controller:StatController
 func _enter_tree():
@@ -63,8 +67,12 @@ func direct_hit(body:BallBodyBase):
 	var dir = (ball.global_position.direction_to(body.global_position)).normalized()
 	var dealt_damage=contact_damage
 	
+	var attacker = ball
+	if attacker_export!=null:
+		attacker=attacker_export
+	
 	var data_dict={"DAMAGE":dealt_damage,
-		"ATTACKER":ball,
+		"ATTACKER":attacker,
 		"VICTIM":body,
 		"KNOCKBACK":knockback,
 		"DIRECTION":dir,
@@ -72,7 +80,8 @@ func direct_hit(body:BallBodyBase):
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":crit_multiplier,
 		"TYPE":"CONTACT",
-		"SFX":hurt_sfx}
+		"SFX":hurt_sfx,
+		"ID":id}
 	if hitstop_override !=-1:
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
 	await get_tree().physics_frame

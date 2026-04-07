@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://nuru6mjvh3rb" path="res://Balls/Fighters/HC8/hc_8_script.gd" id="2_vp4w4"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_rc77h"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vp4w4"]
-[ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="6_b4moy"]
 [ext_resource type="Texture2D" uid="uid://cbkjxm1cnwhok" path="res://Balls/Fighters/HC8/HC8.png" id="6_p3mtr"]
 [ext_resource type="Texture2D" uid="uid://dqwussf8awiip" path="res://Balls/Fighters/HC8/Hc8Hurt.png" id="7_dbc1u"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_p3mtr"]
@@ -94,16 +93,21 @@ text = "Intrepid hero who levels-up from combat.
 Not much else to note, there isn't much going on in there."
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
-texture = ExtResource("6_b4moy")
+texture = ExtResource("6_p3mtr")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("21_m1wtj")
-name_text = "Hiro"
+name_text = "HC8"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -510.0
 offset_right = 490.0
 texture = ExtResource("13_w7ip6")
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.56, 0.56, 0.56, 1)
+text = "\"Saving battle replay.
+Do not turn off the power.\""
 
 [node name="Centered" parent="." unique_id=2008961676 node_paths=PackedStringArray("ball") instance=ExtResource("12_p3mtr")]
 script = ExtResource("13_dbc1u")

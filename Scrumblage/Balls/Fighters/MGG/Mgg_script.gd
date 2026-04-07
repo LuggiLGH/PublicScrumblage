@@ -23,11 +23,12 @@ func _ready():
 	base_rotation = rotater.rotation_rate
 	
 	hit_processor.damaged.connect(slow_down.unbind(1))
+	overclock_end()
 	
 func slow_down(dmg):
 	
 	if !heat_active:
-		speed_stacks -= dmg * 1.5
+		speed_stacks -= dmg * 1.35
 		speed_stacks = max(0,speed_stacks)
 
 	
@@ -38,29 +39,39 @@ func hit_process(data):
 	var crit = data.get("CRIT",false)
 	var type = data.get("TYPE")
 	if burning_bullet_list.has(attacker):
-		StatusEffectManager.set_effect(victim,"BURNING",2)
+		StatusEffectManager.set_effect(victim,"BURNING",2,{"SOURCE":ball})
 	if attacker == ball and meter_manager.meter>50.0:
-		StatusEffectManager.set_effect(victim,"BURNING",1)
+		StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 		
 
 var min_delay = 0.075
 	
 
 var heat_active=false
+@onready var overclock_sprite = $"../Visuals/Overclock"
 
 func overclock():
+	
 	heat_active=true
-	weapon.modulate=Color("fc835b")
+	weapon_flipper.modulate=Color("fc835b")
 	current_shoots=0.0
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".visible=true
+	sc.set_base_stat("Hitbox2.active",true)
+	sc.set_base_stat("ClashBouncer",false)
+	overclock_sprite.visible=true
 
 func overclock_end():
 	heat_active=false
 	speed_stacks=0
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".visible=false
+	sc.set_base_stat("Hitbox2.active",false)
+	sc.set_base_stat("ClashBouncer",true)
+	overclock_sprite.visible=false
 
 var cooldown = 0.9
 var speed_stacks=0
 var fastest_rate=0.2
-var overclock_rate=0.08
+#var overclock_rate=0.08
 var accel_rate = 1
 
 var bullet_needed=12.0
@@ -78,70 +89,96 @@ func _physics_process(delta):
 			ball.stat_controller.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-pow(min(1,speed_stacks/bullet_needed),0.8))))
 			ball.stat_controller.set_base_stat("Rotater.rotation_rate", max(0.05,base_rotation*(1.0-pow(min(1,speed_stacks/bullet_needed),0.8))))
 		meter_manager.lose_meter(3*delta)
-		weapon.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))
+		weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))
 	
 	else:
 		meter_manager.lose_meter(20*delta)
 		counter+=delta
-		if counter>overclock_rate:
+		if counter>fastest_rate:
 			shoot_bullet(true)
 			counter=0.0
 			ball.stat_controller.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-min(1,speed_stacks/bullet_needed))))
 		if meter_manager.meter<=0.0:
 			overclock_end()
 		
-		#meter_manager.lose_meter(1*delta)
-	
 	cd.value=100*min(1,(speed_stacks/bullet_needed))
 
 	
 	
 
 @onready var weapon = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon"
+@onready var weapon_flipper = $"../Rotater/WeaponHolder/WeaponFlipper"
 
 func set_shot_count(val):
-	
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".text=str(shot_count)
 	
 func scale_val():
 	return pow((min(float(shot_count),20)/20.0),2)
+	
+@onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
+@onready var weapon_hitbox_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2"
 
 func shoot_bullet(burning=false):
 	if !heat_active:
 		meter_manager.gain_meter(3)
-		
 		if meter_manager.is_full():
 			overclock()
-	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1.2,0.4)
-	set_shot_count(shot_count-1)
-	var dir =Vector2.RIGHT.rotated(rotater.rotation)
-	var newb = bullet_res.instantiate()
-	ball.get_parent().add_child(newb)
-	newb.hitstop_effect(ball.freezed)
-	newb.set_team(ball.team)
-	var start_velo = 1450
+	
+	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1.2,0.5)
+
+	var dir =Vector2.RIGHT.rotated(weapon_hitbox.global_rotation)
+	var newb = spawn_thing(bullet_res)
+	var start_velo = 1750
 	if burning:
-		dir=Vector2.RIGHT.rotated(deg_to_rad(rotater.rotation_degrees+(15-(randf()*30))))
-		newb.modulate = Color("fc835b")
+		weapon_flipper.modulate = Color("fc835b")
 		burning_bullet_list.append(newb)
 		newb.tree_exiting.connect(delete_bullet.bind(newb))
 		start_velo=2500
 		newb.get_node("BulletScript").bounce_count=2
 		newb.velocity=2200
+		newb.get_node("Visuals").get_node("Burning").visible=true
 	newb.set_velocity(dir*start_velo)
 	ball.add_velocity(-dir * 200)
 	if abs(rotater.angular_velocity)<=3:
 		rotater.add_a_velocity(1)
-			
+		
 	var pos = marker_2d.global_position
 	if ray_cast_2d.is_colliding():
-		
 		pos = ray_cast_2d.get_collision_point()
 		var normal = ray_cast_2d.get_collision_normal()
-		
 		pos += normal * 50.0
 	newb.global_position=pos
 	
+	
+	if burning:
+		
+		SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1.18,0.4)
+		await delay(0.1)
+		var newb2 = spawn_thing(bullet_res)
+		
+		var dir2=Vector2.RIGHT.rotated(weapon_hitbox_2.global_rotation)
+		weapon_flipper.modulate = Color("fc835b")
+		burning_bullet_list.append(newb2)
+		newb2.tree_exiting.connect(delete_bullet.bind(newb2))
+		start_velo=2500
+		newb2.get_node("BulletScript").bounce_count=2
+		newb2.velocity=2200
+		newb2.set_velocity(dir2*start_velo)
+		ball.add_velocity(-dir2 * 200)
+		newb2.get_node("Visuals").get_node("Burning").visible=true
+		if abs(rotater.angular_velocity)<=5:
+			rotater.add_a_velocity(1)
+			
+		var pos2 = marker_2d_2.global_position
+		if ray_cast_2d_2.is_colliding():
+			pos2 = ray_cast_2d_2.get_collision_point()
+			var normal = ray_cast_2d_2.get_collision_normal()
+			pos2 += normal * 50.0
+		newb2.global_position=pos2
+		
+@onready var marker_2d_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/Marker2D"
+@onready var ray_cast_2d_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/RayCast2D"
+
 		
 		
 		

@@ -137,7 +137,6 @@ ball = NodePath("../../../../..")
 script = ExtResource("14_lw8f8")
 ball = NodePath("../../../../..")
 damage = 1
-crit_multiplier = 1.0
 
 [node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("17_qinn1")]
 ball = NodePath("..")

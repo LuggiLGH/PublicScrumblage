@@ -12,16 +12,21 @@ var toggle_timer=0.0
 var clone_list=[]
 var tick_count=0
 func _ready():
+	
 	super()
 	meter_manager.set_meter(50)
 	ball.data_transfer.connect(process_transfer)
 	
 	lazer_toggle.connect(wall.toggle)
-	ball.get_parent().call_deferred("add_child",wall)
+	
 	wall.toggle(toggle)
-	wall.call_deferred("set_wall",ball,base_ball)
 	ball.tree_exiting.connect(clear_clones)
 	clone_list.append(wall)
+	
+func set_base(_base_ball):
+	base_ball=_base_ball
+	wall.set_wall(ball,_base_ball)
+	wall.attacker=_base_ball
 	
 	
 	
@@ -42,7 +47,10 @@ func hit_process(data):
 			multiplier/=4
 		meter_manager.lose_meter(dmg*multiplier)
 	
-	if attacker==ball:
+	if attacker==base_ball:
+		print(attacker)
+		print(base_ball)
+		print(id)
 		if victim.is_in_group("AntiInteract"):
 			return
 		if id == "HC8BEAM":

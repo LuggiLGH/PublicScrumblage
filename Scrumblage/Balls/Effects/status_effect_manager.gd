@@ -10,7 +10,9 @@ var effect_list = {
 	"MARKEDFORDEATH":preload("res://Balls/Effects/MFD/marked_for_death.tscn"),
 	"COMBO":preload("res://Balls/Effects/Combo/combo.tscn"),
 	"PETRIFY":preload("res://Balls/Effects/Petrify/petrify.tscn"),
-	"SPOOKED":preload("res://Balls/Effects/Spooked/spooked.tscn")
+	"SPOOKED":preload("res://Balls/Effects/Spooked/spooked.tscn"),
+	"BARRIER":preload("res://Balls/Effects/Barrier/barrier.tscn"),
+	"BRITTLE":preload("res://Balls/Effects/Brittle/brittle.tscn")
 }
 
 var effected = {
@@ -26,16 +28,16 @@ func get_effects(ball:BallBodyBase)->Dictionary:
 			e_list[i] = _effect
 	return e_list
 
-func set_effect(ball:BallBodyBase,type:String,strength:float):
+func set_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary={}):
 	var _effects = get_effects(ball)
 	var _efct = _effects.get(type,null)
 	if _efct == null:
-		var val =  _create_effect(ball,type,strength)
-		delay_emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength})
+		var val =  _create_effect(ball,type,strength,data)
+		delay_emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength,"DATA":data})
 		return val
 	else:
-		var val = _efct.update(strength)
-		delay_emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength})
+		var val = _efct.update(strength,data)
+		delay_emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength,"DATA":data})
 		return val
 
 
@@ -43,20 +45,24 @@ func delay_emit(data):
 	await get_tree().process_frame
 	EventManager.status_effected.emit(data)
 
-func _create_effect(ball:BallBodyBase,type:String,strength:float):
+func _create_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary):
 	var effect:StatusEffect = effect_list[type].instantiate()
 	if effect.check_apply(ball)==false:
 		return null
 	
-	add_child(effect)
+	call_deferred("add_child",effect)
 	ball.defeated.connect(effect.queue_free)
 	effect.tree_exiting.connect(_remove_thing.bind(ball,type))
 
 	if !effected.has(ball):
 		effected[ball] = {}
 	effected[ball][type] = effect
-	effect.set_target(ball,strength)
+	add_delay(effect,ball,strength,data)
 	return effect
+
+func add_delay(effect,ball,strength,data):
+	await effect.ready
+	effect.set_target(ball,strength,data)
 
 func remove_status(ball:BallBodyBase,type:String):
 	var e_list:Dictionary = effected.get(ball,{})

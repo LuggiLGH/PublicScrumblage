@@ -3,12 +3,14 @@
 [ext_resource type="Script" uid="uid://cflklnmh6xyd" path="res://Balls/player_stat_display.gd" id="1_ylipr"]
 [ext_resource type="Texture2D" uid="uid://ccl75mln754qd" path="res://Assets/mbar.png" id="2_8j3cl"]
 [ext_resource type="Texture2D" uid="uid://bfmt6rfvrdbms" path="res://Assets/hbar.png" id="3_4hbh5"]
+[ext_resource type="SystemFont" uid="uid://bxrthawt77otl" path="res://SystemFont.tres" id="3_fos7q"]
 [ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://FolderFont.tres" id="3_jklxh"]
 [ext_resource type="Texture2D" uid="uid://dlbvkn6bn0xx2" path="res://Assets/jane.png" id="4_jklxh"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="6_t2r4s"]
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="7_t2r4s"]
 [ext_resource type="Texture2D" uid="uid://c02icu7mfdkdx" path="res://Assets/FolderDescription.png" id="8_xnscd"]
 [ext_resource type="Script" uid="uid://ius8p7a0fle7" path="res://splashart.gd" id="9_v81r7"]
+[ext_resource type="Script" uid="uid://cpnf3mthdow5k" path="res://Balls/status_displayer.gd" id="10_ocmt4"]
 [ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Sounds/VSNames/name_mandalyn.wav" id="10_xnscd"]
 [ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="11_iwjtb"]
 [ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="11_xnscd"]
@@ -17,6 +19,7 @@
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="15_ocmt4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
+font = ExtResource("3_fos7q")
 font_size = 34
 font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
 
@@ -69,6 +72,7 @@ offset_left = 14.0
 offset_top = -1.0
 offset_right = 629.0
 offset_bottom = 57.0
+scale = Vector2(0.95, 1)
 text = "Lorem Ipsum Name"
 label_settings = SubResource("LabelSettings_fvh37")
 vertical_alignment = 1
@@ -120,15 +124,15 @@ layout_mode = 0
 offset_left = -17.0
 offset_top = -9.0
 offset_right = 620.0
-offset_bottom = 114.0
+offset_bottom = 110.0
 texture = ExtResource("6_t2r4s")
 
 [node name="Meterbar" type="TextureProgressBar" parent="BattleBar" unique_id=368834551]
 layout_mode = 0
 offset_left = 192.0
-offset_top = 55.0
+offset_top = 49.0
 offset_right = 546.0
-offset_bottom = 91.0
+offset_bottom = 85.0
 texture_under = ExtResource("2_8j3cl")
 texture_progress = ExtResource("2_8j3cl")
 tint_under = Color(0.8293216, 0.9114435, 0.9115726, 1)
@@ -136,8 +140,9 @@ tint_progress = Color(0.08548313, 0.81983453, 0.80986327, 1)
 
 [node name="Healthbar" type="Control" parent="BattleBar" unique_id=634706039]
 anchors_preset = 0
+offset_top = -6.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 34.0
 
 [node name="HealthChaser" type="TextureProgressBar" parent="BattleBar/Healthbar" unique_id=656825114]
 layout_mode = 0
@@ -166,12 +171,19 @@ value = 100.0
 texture_progress = ExtResource("3_4hbh5")
 tint_progress = Color(0, 0.72, 0.54, 1)
 
+[node name="Frail" type="TextureProgressBar" parent="BattleBar/Healthbar/Healthbar" unique_id=1096384234]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 86.0
+texture_progress = ExtResource("3_4hbh5")
+tint_progress = Color(0.6566691, 0.31232435, 0.87754583, 1)
+
 [node name="HealthLabel" type="Label" parent="BattleBar/Healthbar/Healthbar" unique_id=1229604741]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 11.0
-offset_right = 134.0
-offset_bottom = 69.0
+offset_left = 9.0
+offset_top = 12.0
+offset_right = 131.0
+offset_bottom = 70.0
 text = "100"
 label_settings = ExtResource("3_jklxh")
 horizontal_alignment = 1
@@ -179,13 +191,28 @@ vertical_alignment = 1
 
 [node name="Icon" type="TextureRect" parent="BattleBar" unique_id=1728433949]
 layout_mode = 0
-offset_left = -22.0
+offset_left = -24.0
 offset_top = -13.0
-offset_right = 108.0
+offset_right = 106.0
 offset_bottom = 117.0
 pivot_offset = Vector2(55, 55)
 texture = ExtResource("4_jklxh")
 expand_mode = 1
+
+[node name="StatusDisplayer" type="Control" parent="BattleBar" unique_id=1807674758]
+anchors_preset = 0
+offset_left = 92.0
+offset_top = 76.0
+offset_right = 92.0
+offset_bottom = 76.0
+script = ExtResource("10_ocmt4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BattleBar/StatusDisplayer" unique_id=1943492850]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 511.0
+offset_bottom = 48.0
+theme_override_constants/separation = 6
 
 [node name="VsSplash" type="Node" parent="." unique_id=2023632038]
 

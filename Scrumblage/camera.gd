@@ -36,11 +36,14 @@ var tween: Tween
 @onready var special_move_graphic = $CanvasLayer/SpecialMove
 
 func special_move(target_pos: Vector2,_texture):
+	if specialing:
+		return
+	specialing=true
 	special_move_graphic.texture=_texture
 	var focus_zoom := Vector2(1.5, 1.5)
 	var focus_in_time := 0.5
-	var focus_out_time := 0.3
-	var focus_wait := 0.55
+	var focus_out_time := 0.4
+	var focus_wait := 0.6
 	add_quake(1.4)
 	
 	if tween:
@@ -80,4 +83,8 @@ func special_move(target_pos: Vector2,_texture):
 	##Graphic fade
 	tween.parallel().tween_property(special_move_graphic, "modulate:a", 0.0, focus_out_time)
 	tween.tween_callback(func(): special_move_graphic.visible = false)
+	await tween.finished
+	specialing=false
+
+var specialing=false
 	

@@ -1,7 +1,6 @@
 extends BehaviourScript
 var counter:float=0.0
 @onready var rotater = $"../Rotater"
-var saw_list=[]
 var res=load("res://Balls/Fighters/BishBosch/sawblade_ball.tscn")
 signal vacumn
 func _ready():
@@ -15,7 +14,7 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
 	if attacker==ball:
-		if saw_list.size()>0:
+		if spawn_list.size()>0:
 			$"../Visuals/TeamColor/CPUParticles2D".emitting=true
 		vacumn.emit(ball,victim)
 		
@@ -27,26 +26,14 @@ func crit_spawn(critter):
 func spawn_saw():
 	
 	var dir = Vector2.RIGHT.rotated(rotater.rotation)
-	var newf = res.instantiate()
+	var newf = spawn_thing(res)
 	
-	ball.get_parent().call_deferred("add_child",newf)
-	newf.hitstop_effect(ball.freezed)
-	newf.global_position=ball.global_position
-	saw_list.append(newf)
-	newf.tree_exiting.connect(clean_list.bind(newf))
 	await newf.ready
-	newf.set_team(ball.team)
 	newf.set_velocity(dir*800)
 	
 	var script = newf.get_node("SawbladeScript")
 	vacumn.connect(script.vacc)
 	
-func clean_list(saw):
-	saw_list.erase(saw)
-
-func clear_list():
-	for i in saw_list:
-		i.queue_free()
 		
 func _physics_process(delta):
 	if HitstopManager.hitstopped:

@@ -24,7 +24,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	counter+=delta
-	if counter>3.25:
+	if counter>3:
 		counter=0.0
 		var count=3
 		while count>0:
@@ -36,11 +36,9 @@ func _physics_process(delta):
 
 func shoot():
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
-	var newb = bullet_res.instantiate()
-	newb.hitstop_effect(ball.freezed)
-	newb.global_position=$"../Rotater/WeaponVisual".global_position
-	ball.get_parent().call_deferred("add_child",newb)
+	var newb = spawn_thing(bullet_res)
 	
-	await newb.ready
-	newb.set_team(ball.team)
+	newb.global_position=$"../Rotater/WeaponVisual".global_position
+	
+	
 	newb.set_velocity(dir*1750)

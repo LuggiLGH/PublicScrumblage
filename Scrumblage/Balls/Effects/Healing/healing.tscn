@@ -30,6 +30,8 @@ color_ramp = SubResource("GradientTexture1D_lclf6")
 [node name="Healing" type="Node" unique_id=892349433 node_paths=PackedStringArray("gpu_particles_2d")]
 script = ExtResource("1_8u1yy")
 gpu_particles_2d = NodePath("GPUParticles2D")
+have_icon = true
+icon_effect = "res://Balls/Effects/Healing/Heal.png"
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1581679018]
 amount = 2

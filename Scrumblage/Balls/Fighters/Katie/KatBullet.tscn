@@ -38,6 +38,7 @@ groups = Array[String](["Projectile"])
 velocity = 2500.0
 bounce_speed_boost = 0.0
 normalizer_rate = 15.0
+wall_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=1538254061]
 script = ExtResource("2_6jqc4")

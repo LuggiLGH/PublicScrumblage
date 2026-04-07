@@ -10,7 +10,7 @@ signal shake
 signal round_start
 signal round_end
 signal won
-
+signal winners
 signal s_move
 
 var round_time:float=99.0
@@ -42,6 +42,7 @@ func something_died():
 			teams_count[i.team]=1
 	if teams_count.keys().size()<=1:
 		won.emit()
+		winners.emit(get_tree().get_nodes_in_group("Main"))
 		MusicManager.stop_music()
 		round_ongoing=false
 	

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b37vdfejpg347"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_wsl0b"]
+[ext_resource type="Script" uid="uid://dyan8qtqdkxmx" path="res://Balls/Effects/Orbiter.gd" id="2_h3f58"]
 [ext_resource type="Script" uid="uid://dv0woel8d1bqj" path="res://Balls/Fighters/Orwyn/orwyn_script.gd" id="3_vot6g"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_ac6gq"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_kjq44"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_np7e5"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_4y0xs"]
 [ext_resource type="Texture2D" uid="uid://bonrnhydjjb58" path="res://Balls/Fighters/Orwyn/Orwyn_Hands148.png" id="5_gao1a"]
@@ -29,6 +31,7 @@
 [ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Sounds/VSNames/name_01.wav" id="23_hbmj1"]
 [ext_resource type="Texture2D" uid="uid://cd7e87mf7b2o4" path="res://Balls/Fighters/Orwyn/OrwynVS.png" id="24_f56fb"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="25_sb0jn"]
+[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="27_ph7ku"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -54,13 +57,25 @@ groups = Array[String](["Main", "Robot"])
 velocity = 500.0
 bounce_speed_boost = 300.0
 
+[node name="SwordOrbiter" type="Node2D" parent="." unique_id=65541347]
+script = ExtResource("2_h3f58")
+rotate_orbiters = true
+orbit_radius = 100.0
+rotation_speed = 1.7
+
 [node name="OrwynScript" type="Node" parent="." unique_id=454580055]
 script = ExtResource("3_vot6g")
 
 [node name="Looper" type="Node" parent="OrwynScript" unique_id=1056219973]
 script = ExtResource("4_np7e5")
-delay_time = 3.0
-added_rand_time = 3.0
+delay_time = 2.0
+added_rand_time = 2.0
+
+[node name="HitGain" type="Node" parent="OrwynScript" unique_id=109841375 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_kjq44")
+id = "ORWYN_MM"
+multiplier = 2.0
+meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1702066021 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_ac6gq")
@@ -69,10 +84,10 @@ ball = NodePath("..")
 [node name="ContactDamager" type="Node" parent="." unique_id=874073908 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_ujy2h")
 ball = NodePath("..")
+id = "Contact"
 knockback = 35.0
 self_knockback = 250.0
 crit_chance = 0.065
-crit_multiplier = 1.0
 
 [node name="OrwynClap" type="Sprite2D" parent="." unique_id=153139568]
 visible = false
@@ -83,8 +98,8 @@ texture = ExtResource("6_a1cxe")
 [node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_8khfe")
 ball = NodePath("..")
-rotation_rate = 3.0
-normalizer_rate = 4.0
+rotation_rate = 2.0
+normalizer_rate = 8.0
 bounce_spin_boost = 3.0
 spin_dir = 1.0
 
@@ -131,9 +146,9 @@ texture = ExtResource("13_ctm7j")
 rotation = 3.1415927
 script = ExtResource("9_8khfe")
 ball = NodePath("..")
-rotation_rate = 3.0
-normalizer_rate = 4.0
-bounce_spin_boost = 4.0
+rotation_rate = 2.0
+normalizer_rate = 8.0
+bounce_spin_boost = 3.0
 stat_name = "Rotater2"
 spin_dir = 1.0
 
@@ -258,6 +273,18 @@ metadata/_edit_use_anchors_ = true
 texture = ExtResource("6_4bcan")
 metadata/_edit_use_anchors_ = true
 
+[node name="LV" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="4" unique_id=1216948257]
+z_index = 3
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 222.0
+offset_top = 37.0
+offset_right = 436.0
+offset_bottom = 106.0
+text = "Mana Rate: "
+label_settings = ExtResource("27_ph7ku")
+vertical_alignment = 1
+
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1663641561, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("23_hbmj1")
 name_text = "01"
@@ -271,15 +298,15 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("24_f56fb")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.8543806, 0.24813928, 0.026877696, 1)
-grid_value = Vector2(0.9862069, -0.32413793)
+modulate = Color(1, 0.66172606, 0.023751976, 1)
+grid_value = Vector2(0.51724136, -0.4827586)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]
-offset_left = 143.0
-offset_top = -47.0
-offset_right = 183.0
-offset_bottom = -7.0
-grid_value = Vector2(0.9862069, -0.32413793)
+offset_left = 75.0
+offset_top = -70.0
+offset_right = 115.0
+offset_bottom = -30.0
+grid_value = Vector2(0.51724136, -0.4827586)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.3764706, 0.5176471, 0.42745098, 1)

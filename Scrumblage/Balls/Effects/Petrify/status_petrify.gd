@@ -1,6 +1,6 @@
 extends StatusEffect
 var delay=1.0
-var baller:BallBodyBase=null
+
 const PETRIFY = preload("uid://c87dv3ms3rggr")
 
 func check_apply(ball)->bool:
@@ -18,8 +18,8 @@ func damage_check(data:Dictionary):
 		counter=0.0
 	return
 	
-func set_target(ball,value):
-	super(ball,value)
+func set_target(ball,value,data):
+	super(ball,value,data)
 	EventManager._successfully_damaged_.connect(damage_check)
 	counter=value
 	baller=ball
@@ -54,7 +54,7 @@ func wakeup():
 	queue_free()
 	
 var done=false
-func update(value):
+func update(value,data):
 	counter +=value
 	return self
 	

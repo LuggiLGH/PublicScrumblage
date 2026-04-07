@@ -17,7 +17,7 @@ func hit(data):
 		StatusEffectManager.set_effect(ball,"HEALING",1)
 		
 	if victim.team!=ball.team:
-		StatusEffectManager.set_effect(victim,"BURNING",1)
+		StatusEffectManager.set_effect(victim,"BURNING",1,{"TEAM":ball.team_id})
 
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
@@ -29,8 +29,6 @@ func _physics_process(delta):
 		burn()
 		b_cd=0.0
 
-func burn():
-	
 	
 	
 	

@@ -18,12 +18,12 @@
 [ext_resource type="Texture2D" uid="uid://dilapj1benihd" path="res://Balls/Fighters/Vee/grabhand.png" id="12_8e4o0"]
 [ext_resource type="Texture2D" uid="uid://cvk6vak5ksqj7" path="res://Balls/Fighters/Vee/veegrapple.png" id="12_480dr"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_idre6"]
-[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_uvjfo"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="13_2vimc"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_y3p7l"]
 [ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Sounds/VSNames/name_vee.wav" id="20_n7cwa"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="20_y3p7l"]
 [ext_resource type="Texture2D" uid="uid://cpxtc0a23uilq" path="res://Balls/Fighters/Vee/VSVee.png" id="21_idre6"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="23_480dr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -125,7 +125,7 @@ added_rand_time = 6.0
 
 [node name="DangerZone" type="Area2D" parent="." unique_id=7024027]
 collision_layer = 0
-collision_mask = 32
+collision_mask = 96
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1220572935]
 shape = SubResource("CircleShape2D_tf6wp")
@@ -134,7 +134,7 @@ debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_tf6wp")
 ball = NodePath("..")
-contact_damage = 3
+contact_damage = 3.0
 knockback = 35.0
 self_knockback = 25.0
 
@@ -281,7 +281,8 @@ grid_value = Vector2(0.3448276, 0.3586207)
 modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
 text = "\"Ughh... I need a drink.\""
 
-[node name="Aggressive" parent="." unique_id=288242969 node_paths=PackedStringArray("ball") instance=ExtResource("12_uvjfo")]
+[node name="Centered" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
+script = ExtResource("23_480dr")
 ball = NodePath("..")
 
 [node name="Boom2" type="Node2D" parent="." unique_id=1526583702]

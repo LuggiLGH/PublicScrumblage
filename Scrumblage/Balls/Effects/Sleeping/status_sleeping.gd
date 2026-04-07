@@ -1,6 +1,6 @@
 extends StatusEffect
 var delay=1.0
-var baller:BallBodyBase=null
+
 @export var gpu_particles_2d:GPUParticles2D
 
 func damage_check(data:Dictionary):
@@ -10,7 +10,7 @@ func damage_check(data:Dictionary):
 	if type=="STATUS_EFFECT":
 		return
 	if victim==baller:
-		counter=0.0
+		set_counter(0)
 	return
 
 func check_apply(ball)->bool:
@@ -21,10 +21,10 @@ func check_apply(ball)->bool:
 		return false
 	return true
 
-func set_target(ball,value):
-	super(ball,value)
+func set_target(ball,value,data):
+	super(ball,value,data)
 	EventManager._successfully_damaged_.connect(damage_check)
-	counter=value
+	set_counter(value)
 	baller=ball
 	baller.stat_controller.add_modifier("ContactDamager.enabled",2,false,"SLEEPING")
 	baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"SLEEPING")
@@ -46,7 +46,7 @@ func set_target(ball,value):
 func hit_process(data):
 	var victim = data["VICTIM"]
 	if victim==baller:
-		counter-=1
+		set_counter(counter-1)
 		
 	
 func wakeup():
@@ -58,8 +58,8 @@ func wakeup():
 	queue_free()
 	
 var done=false
-func update(value):
-	counter +=value
+func update(value,data):
+	set_counter(counter+value)
 	return self
 
 func _physics_process(delta):
@@ -68,7 +68,8 @@ func _physics_process(delta):
 	gpu_particles_2d.global_position=baller.global_position
 	if done:
 		return
-	counter-=delta
+	
+	set_counter(counter-delta)
 	
 	if counter<=0:
 		wakeup()

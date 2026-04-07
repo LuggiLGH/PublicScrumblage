@@ -22,9 +22,9 @@ func hit_process(data):
 	var critted = data["CRIT"]
 	if attacker==ball:
 		if !critted:
-			StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
+			StatusEffectManager.set_effect(victim,"BURNING",fb_dmg,{"SOURCE":attacker})
 		else:
-			StatusEffectManager.set_effect(victim,"BURNING",fb_dmg*2)
+			StatusEffectManager.set_effect(victim,"BURNING",fb_dmg*2,{"SOURCE":attacker})
 		delete()
 		if !victim.is_in_group("Main"):
 			connected.emit(fireball_meter*Global.ALT_SCALE)

@@ -89,12 +89,16 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var dmg = data["DAMAGE"]
+	var id = data["ID"]
 	if health_manager.health>0:
 		if attacker==ball:
-			StatusEffectManager.set_effect(victim,"BURNING",1)
+			StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 			#if countering and attacker.group=="Main":
 				#if danger_zone.get_overlapping_bodies().has(victim):
 					#grapple(victim)
+			if id == "VEEGRAPPLE":
+				var dmg_bonus = data.get("MISC").get("BURN")
+				StatusEffectManager.set_effect(victim,"BURNING",1+max(0,(dmg_bonus/10.0*7.0)),{"SOURCE":ball})
 		
 		if victim==ball:
 			
@@ -104,7 +108,7 @@ func hit_process(data):
 						if thing.team==attacker.team and !thing.is_in_group("AntiGrapple") and !thing.is_in_group("AntiInteract"):
 							grapple(thing)
 							return
-			meter_manager.gain_meter(int(dmg*1.0))
+			meter_manager.gain_meter(dmg*0.8)
 		
 @onready var grapple_sprite = $"../Visuals/Grapple"
 
@@ -121,7 +125,7 @@ func grapple(victim):
 	grappling.tree_exiting.connect(clear_grapple)
 	var b_state_controller:StatController=victim.stat_controller
 	b_state_controller.add_modifier("Global.Enabled",0,false,"VeeGrapple")
-	b_state_controller.add_modifier("HitProcessor.immune",2,false,"VeeGrapple")
+	#b_state_controller.add_modifier("HitProcessor.immune",2,false,"VeeGrapple")
 	grapple_transform.remote_path=victim.get_path()
 	var dir = ball.global_position.direction_to(victim.global_position)
 	rotater.rotation=dir.angle()
@@ -202,10 +206,11 @@ func grapple_damage(victim):
 				"CRIT_MULTIPLIER":2,
 				"TYPE":"EXPLOSION",
 				"SFX":"",
-				"ID":"VEEGRAPPLE"}
+				"ID":"VEEGRAPPLE",
+				"MISC":{"BURN":dmg_bonus}}
 				
 	
-	StatusEffectManager.set_effect(victim,"BURNING",1+max(0,(dmg_bonus/10.0*7.0)))
+	
 	EventManager.hit.emit(data_dict)
 
 func clear_grapple():

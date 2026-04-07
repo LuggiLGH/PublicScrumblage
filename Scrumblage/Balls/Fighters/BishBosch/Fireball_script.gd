@@ -15,7 +15,7 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball:
-		StatusEffectManager.set_effect(victim,"BURNING",fb_dmg)
+		StatusEffectManager.set_effect(victim,"BURNING",fb_dmg,{"SOURCE":ball})
 		delete()
 		if !victim.is_in_group("Main"):
 			connected.emit(fireball_meter*Global.ALT_SCALE)

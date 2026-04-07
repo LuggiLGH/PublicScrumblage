@@ -4,6 +4,7 @@ extends AnimationPlayer
 var hurttime
 var ball:BallBodyBase
 @export var visuals:Node2D
+@export var hurt_switch:bool=true
 
 func _enter_tree():
 	ball=visuals.ball
@@ -15,7 +16,8 @@ func _ready():
 	EventManager.critted.connect(crit_visual)
 
 func hurt_visual():
-	play("Hurt")
+	if hurt_switch:
+		play("Hurt")
 	
 	hurttime=Time.get_ticks_usec()
 	var tracktime=hurttime

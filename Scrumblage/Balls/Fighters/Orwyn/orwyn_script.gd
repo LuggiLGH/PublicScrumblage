@@ -12,33 +12,63 @@ extends BehaviourScript
 const OMM = preload("uid://dk4im1epj7fbe")
 const ORWYN_FLAME = preload("uid://bsx46sbbevchd")
 const ORWYN_ROCKET = preload("uid://c0vrule7k3j37")
+const SWORD_ORBITER = preload("uid://cxikwnmmxv83v")
+const BLACK_HOLE = preload("uid://b0doarpa4u1jf")
+
 
 @onready var rocket_marker = $"../Rotater3/WeaponHolder/Marker2D"
 @onready var rocket_launcher = $"../Rotater3/WeaponHolder/RocketLauncher"
 @onready var rocket_launcher_2 = $"../Rotater3/WeaponHolder/RocketLauncher2"
 
+var meter_rate=1.0
+var addition_rate_max=5
+@onready var sword_orbiter = $"../SwordOrbiter"
 
 
 var spells = {
 	##MAGIC MISSILES
-	1:{"COST":5,
+	1:{"COST":0,
 	"CALLABLE":magic_missile_small,
-	"SEQUENCE":["2"]},
+	"SEQUENCE":["3"]},
 	
 	##MAGIC MISSILES STRONG
 	2:{"COST":50,
 	"CALLABLE":magic_missile_big,
-	"SEQUENCE":["2","3","2","3","2"]},
-	#
-	###Flamethrower
-	3:{"COST":25,
+	"SEQUENCE":["3","3","3","3","3"]},
+	
+	##Flamethrower
+	3:{"COST":30,
 	"CALLABLE":flamethrower,
-	"SEQUENCE":["5","1"]},
+	"SEQUENCE":["1","1","1"]},
 	
 	##Rocket Shoot
-	4:{"COST":35,
+	4:{"COST":40,
 	"CALLABLE":rocket,
-	"SEQUENCE":["5","5","5"]},
+	"SEQUENCE":["2","2","2"]},
+	
+	##Bubble
+	5:{"COST":20,
+	"CALLABLE":bubble,
+	"SEQUENCE":["3","3"]},
+	
+	##FREEZE
+	6:{"COST":50,
+	"CALLABLE":snowgrave,
+	"SEQUENCE":["5","4","1","5","2","2","5","1","5"]},
+	
+	##Sword small
+	7:{"COST":10,
+	"CALLABLE":energy_sword,
+	"SEQUENCE":["4"]},
+	
+	##Sword big
+	8:{"COST":30,
+	"CALLABLE":energy_sword_big,
+	"SEQUENCE":["4"]},
+	
+	9:{"COST":40,
+	"CALLABLE":BLACK_HOLE,
+	"SEQUENCE":["2","2","5","5","2","5"]},
 	
 }
 @onready var meter_manager = $"../MeterManager"
@@ -50,6 +80,23 @@ func _ready():
 	looper.trigger.connect(random_cast)
 
 	spells.get(1)
+
+func energy_sword():
+	var newSword=spawn_thing(SWORD_ORBITER,false)
+	sword_orbiter.add_orbit_thing(newSword)
+
+
+func energy_sword_big():
+	var newSword=spawn_thing(SWORD_ORBITER,false)
+	sword_orbiter.add_orbit_thing(newSword)
+	var newSword2=spawn_thing(SWORD_ORBITER,false)
+	sword_orbiter.add_orbit_thing(newSword2)
+	var newSword3=spawn_thing(SWORD_ORBITER,false)
+	sword_orbiter.add_orbit_thing(newSword3)
+
+
+func bubble():
+	StatusEffectManager.set_effect(ball,"BARRIER",15)
 
 func rocket():
 	
@@ -65,26 +112,22 @@ func rocket():
 	rocket_launcher.visible=false
 	rocket_launcher_2.visible=true
 	sc.remove_modifier("ORW_ROCKET")
-	var new_missile = ORWYN_ROCKET.instantiate()
-	ball.get_parent().add_child(new_missile)
-	new_missile.global_position=rocket_marker.global_position
+	var new_missile = spawn_thing(ORWYN_ROCKET)
 	new_missile.set_velocity(900*Vector2.RIGHT.rotated(rotater_3.global_rotation))
-	new_missile.set_team(ball.team)
+	new_missile.global_position=$"../Rotater3/WeaponHolder/Marker2D".global_position
 	ball.add_velocity(600*-Vector2.RIGHT.rotated(rotater_3.global_rotation))
 	
-	await delay(1)
+	await delay(0.5)
 	rotater.visible=true
 	rotater_2.visible=true
 	rotater_3.visible=false
 	
-	
-	await delay(0.5)
 	spelling=false
 	
 func flamethrower():
 	spelling=true
 	flame_loop()
-	sc.add_modifier("Rotater.rotation_rate",1,1.6,"ORW_FLAMETHROWER")
+	sc.add_modifier("Rotater.rotation_rate",1,1.2,"ORW_FLAMETHROWER")
 	sc.add_modifier("Rotater.bounce_spin_boost",1,0.2,"ORW_FLAMETHROWER")
 	#sc.add_modifier("Ball.velocity",1,0.3,"ORW_FLAMETHROWER")
 	await delay(3)
@@ -94,28 +137,50 @@ func flamethrower():
 func flame_loop():
 	while spelling==true:
 		var initial_velocity=900
-		var new_missile = ORWYN_FLAME.instantiate()
-		ball.get_parent().add_child(new_missile)
+		var new_missile = spawn_thing(ORWYN_FLAME)
+		
 		var holder=weapon_holder
 		var rot_offset = 30-randf()*60
 		new_missile.global_position=holder.global_position
 		new_missile.set_velocity(initial_velocity*Vector2.RIGHT.rotated(deg_to_rad(holder.global_rotation_degrees+rot_offset)))
-		new_missile.set_team(ball.team)
+	
 		
-		var new_missile2 = ORWYN_FLAME.instantiate()
-		ball.get_parent().add_child(new_missile2)
+		var new_missile2 = spawn_thing(ORWYN_FLAME)
+		
 		var holder2=weapon_holder2
 		var rot_offset2 = 30-randf()*60
 		new_missile2.global_position=holder2.global_position
 		new_missile2.set_velocity(initial_velocity*Vector2.RIGHT.rotated(deg_to_rad(holder2.global_rotation_degrees+rot_offset2)))
-		new_missile2.set_team(ball.team)
-		await delay(0.075)
+	
+		await delay(0.1)
 	
 
 func snowgrave():
+	
+	SoundQueue.play("res://Sounds/snowgrave-deltarune.wav")
+	await delay(0.6)
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
 			StatusEffectManager.set_effect(i,"FREEZE",15)
+			var data_dict={"DAMAGE":10,
+			"ATTACKER":ball,
+			"VICTIM":i,
+			
+			"CRIT_CHANCE":1,
+			"CRIT_MULTIPLIER":1,
+			"TYPE":"STATUS_EFFECT",
+			"ID":"STATUS_FREEZE",
+			}
+	
+				
+			EventManager.hit.emit(data_dict)
+
+func black_hole():
+	var black_hole = spawn_thing(BLACK_HOLE)
+	
+	black_hole.global_position=weapon_holder.global_position
+	black_hole.set_velocity(1000*Vector2.RIGHT.rotated(weapon_holder.global_rotation))
+	
 
 func magic_missile_small():
 	_spawn_missile(0.0,weapon_holder)
@@ -124,38 +189,47 @@ func magic_missile_small():
 
 ##20 DMG THEORETICAL
 func magic_missile_big():
-	_spawn_missile(-5.0,weapon_holder)
-	_spawn_missile(5.0,weapon_holder)
-	_spawn_missile(-10.0,weapon_holder)
-	_spawn_missile(-20.0,weapon_holder)
-	_spawn_missile(10.0,weapon_holder)
-	_spawn_missile(20.0,weapon_holder)
+	spelling=true
 	
-	_spawn_missile(-5.0,weapon_holder2)
-	_spawn_missile(5.0,weapon_holder2)
+	_spawn_missile(0.0,weapon_holder)
+	_spawn_missile(-5.0,weapon_holder)
+	_spawn_missile(-10.0,weapon_holder)
+	_spawn_missile(5.0,weapon_holder)
+	_spawn_missile(10.0,weapon_holder)
+	
+	await delay(1)
 	_spawn_missile(0.0,weapon_holder2)
 	_spawn_missile(-10.0,weapon_holder2)
-	_spawn_missile(-20.0,weapon_holder)
+	_spawn_missile(-5.0,weapon_holder)
 	_spawn_missile(10.0,weapon_holder2)
-	_spawn_missile(20.0,weapon_holder)
+	_spawn_missile(5.0,weapon_holder)
+	spelling=false
 
 func weak_heal():
 	StatusEffectManager.set_effect(ball,"HEALING",10)
 
 	
+@onready var lv = $"../StatsUI/BallStatDisplay/BattleBar/LV"
 
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
-	meter_manager.gain_meter(3*delta)
+	meter_manager.gain_meter(mana_rate()*delta)
+	lv.text="Mana Rate: "+str(mana_rate())
+	if meter_manager.meter>=100:
+		looper.trigger.emit()
+		
+func mana_rate():
+	return meter_rate + (addition_rate_max-addition_rate_max*(health_manager.health/health_manager.max_health))
+
+@onready var health_manager = $"../HealthManager"
 
 func _spawn_missile(rot_offset:float,holder:Node2D):
-	var new_missile = OMM.instantiate()
-	ball.get_parent().add_child(new_missile)
+	var new_missile = spawn_thing(OMM)
+	
 	new_missile.global_position=holder.global_position
 	new_missile.set_velocity(1000*Vector2.RIGHT.rotated(holder.global_rotation+rot_offset))
-	new_missile.set_team(ball.team)
-
+	
 func random_cast():
 	if casting or spelling:
 		return
@@ -184,7 +258,7 @@ func cast_spell(spell_data:Dictionary):
 	
 	var cast_length = sequence.size()
 	
-	var cast_delay = base_cast_delay-0.25*min(cast_length/8.0,1.0)
+	var cast_delay = base_cast_delay-0.175*min(cast_length/8.0,1.0)
 	var counter=0
 	while counter<cast_length:
 		SoundQueue.play("res://Sounds/slap-clap.wav",1.1-randf()*0.3,0.6)

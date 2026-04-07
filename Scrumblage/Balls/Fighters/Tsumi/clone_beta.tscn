@@ -59,7 +59,6 @@ normalizer_rate = 26.5
 script = ExtResource("2_chy02")
 enabled = false
 ball = NodePath("..")
-contact_damage = 6
 
 [node name="BetaScript" type="Node" parent="." unique_id=340361340]
 script = ExtResource("2_j6w8i")
@@ -217,13 +216,11 @@ name_text = "Beta"
 texture = ExtResource("25_3gog6")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.21500139, 0.21500139, 0.6687383, 1)
+modulate = Color(0.20205544, 0.20205544, 1, 1)
 grid_value = Vector2(0, 0.33793104)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]
-offset_left = 0.0
 offset_top = 49.0
-offset_right = 40.0
 offset_bottom = 89.0
 grid_value = Vector2(0, 0.33793104)
 

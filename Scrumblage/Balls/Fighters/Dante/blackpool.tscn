@@ -8,9 +8,18 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_o52gh"]
 radius = 120.20815
 
-[node name="Blackpool" type="Node2D" unique_id=1048198238 node_paths=PackedStringArray("area")]
+[node name="Blackpool" type="RigidBody2D" unique_id=1962536117 node_paths=PackedStringArray("area")]
+collision_layer = 0
+collision_mask = 0
+gravity_scale = 0.0
 script = ExtResource("2_6hbod")
 area = NodePath("Blackpool/Area2D")
+freeze_physics = true
+groups = Array[String]([])
+velocity = 0.0
+bounce_speed_boost = 0.0
+normalizer_rate = 0.0
+wall_collide = false
 
 [node name="Blackpool" type="Sprite2D" parent="." unique_id=1149044166]
 self_modulate = Color(0, 0, 0, 1)
@@ -32,4 +41,6 @@ texture = ExtResource("3_1xktn")
 
 [node name="Loop" type="Node" parent="." unique_id=615461693]
 script = ExtResource("4_6hbod")
-delay_time = 0.25
+delay_time = 0.4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1864100962]

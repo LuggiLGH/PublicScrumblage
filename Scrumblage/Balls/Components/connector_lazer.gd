@@ -2,14 +2,21 @@ extends ShapeCast2D
 var ball:BallBodyBase
 var ball_2:BallBodyBase
 var active=false
-@export var id:String = ""
+@export var attacker:BallBodyBase
+@export var damage_id:String = ""
 @export var line_2d :Line2D
 var ignore_tick:Dictionary={}
+@export var damage:float=1
 @export var tick_wait:float=0.125
 
+@export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 @export var hitstop_override:float=0.01
 @export var knockback:float=0.3
+##Knock away or towards the bean beamer
 @export var dir_modifier:int=1
+
+##Knock away flag
+@export var knockaway : bool = false
 
 func toggle(truefalse):
 	line_2d.visible=truefalse
@@ -19,12 +26,16 @@ func toggle(truefalse):
 
 	
 
-func set_wall(eball,turret1):
-	ball=eball
-	ball_2=turret1
+func set_wall(turret1,turret2):
+	ball=turret1
+	ball_2=turret2
+	wall_setted=true
+	
+var wall_setted=false
 	
 func _physics_process(delta):
-	if HitstopManager.hitstopped:
+	if HitstopManager.hitstopped or !wall_setted:
+		visible=false
 		return
 	if !is_instance_valid(ball) or !is_instance_valid(ball_2):
 		toggle(false)
@@ -32,8 +43,9 @@ func _physics_process(delta):
 		return
 	
 	if !active:
+		visible=false
 		return
-		
+	visible=true
 	force_shapecast_update()
 	for i in range(get_collision_count()):
 		if ignore_tick.get(i,0.0)>0.0:
@@ -52,9 +64,6 @@ func _physics_process(delta):
 			ignore_tick.erase(i)
 
 
-
-
-
 	var p1 = ball.global_position 
 	var p2 = ball_2.global_position 
 	
@@ -71,16 +80,23 @@ func tick_to_damage(body):
 			return
 		if !is_instance_valid(ball) or !is_instance_valid(ball_2):
 			return
-		var dir = get_knockback_dir(ball.global_position,ball_2.global_position,body.global_position)
-
-		var data_dict={"DAMAGE":1,
-			"ATTACKER":ball,
+		var dir = dir_modifier * ball.global_position.direction_to(ball_2.global_position)
+		if knockaway:
+			dir =get_knockback_dir(ball.global_position,ball_2.global_position,body.global_position)
+	
+		var atker = attacker
+		if attacker==null:
+			atker = ball
+		var data_dict={"DAMAGE":damage,
+			"ATTACKER":atker,
 			"VICTIM":body,
 			"HITSTOP_OVERRIDE":hitstop_override,
 			"TYPE":"LAZER",
-			"ID":id,
+			"ID":damage_id,
 			"KNOCKBACK":knockback,
-			"DIRECTION":dir_modifier * ball.global_position.direction_to(ball_2.global_position)}
+			"DIRECTION":dir,
+			"SFX":hurt_sfx
+			}
 		#print(-t1.global_position.direction_to(t2.global_position))
 		EventManager.hit.emit(data_dict)
 		#

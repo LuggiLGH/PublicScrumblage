@@ -49,10 +49,10 @@ func hit_process(data):
 		meter_manager.meter = 75
 		in_a_row += 1
 		hit_confirm = true
-	else:
-		meter_manager.meter = max( meter_manager.meter,min(35, meter_manager.meter+18.75))
-		in_a_row += 1
-		hit_confirm = true
+	#else:
+		#meter_manager.meter = max( meter_manager.meter,min(35, meter_manager.meter+18.75))
+		#in_a_row += 1
+		#hit_confirm = true
 	
 	update_scale()
 

@@ -4,8 +4,6 @@ class_name Rotater
 @export var ball: BallBodyBase
 var stat_controller: StatController
 
-@export var hitbox: Hitbox
-@export var clash_bouncer: ClashBouncer
 
 @export var locked: bool = false
 @export var rotation_rate: float = 3.5
@@ -41,10 +39,13 @@ func _ready():
 
 func connect_signals():
 	EventManager.critted.connect(critted)
-
-
-	if clash_bouncer:
-		clash_bouncer.flip.connect(flipper)
+	
+	var waiting := get_children()
+	while not waiting.size()==0:
+		var node := waiting.pop_back() as Node
+		waiting.append_array(node.get_children())
+		if node is ClashBouncer:
+			node.flip.connect(flipper)
 
 	ball.bounce.connect(spin_bounce_boost)
 	ball.hitstop.connect(hitstop_effect)

@@ -31,7 +31,7 @@ func update_chart_color():
 	# Directional colors
 	var horiz_color = Color("222222ff")
 	if x < 0:
-		horiz_color = Color("00cf9e") # left (teal)
+		horiz_color = Color("00dba8ff") # left (teal)
 	else:
 		horiz_color = Color("db1009") # right (red)
 

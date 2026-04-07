@@ -32,6 +32,7 @@ func _enter_tree():
 		stat_controller.set_base_stat(stat_name+".monitoring",monitoring)
 		stat_controller.set_base_stat(stat_name+".monitorable",monitorable)
 
+		stat_controller.set_base_stat(stat_name+".tick_wait",tick_wait)
 		stat_controller.set_base_stat(stat_name+".active",active)
 		stat_controller.set_base_stat(stat_name+".collision_disabled",collision_list[0].disabled)
 		stat_controller.set_base_stat(stat_name+".collision_scale",collision_list[0].scale)
@@ -39,6 +40,8 @@ func _enter_tree():
 func update_stats(stat_id,new_val):
 	if stat_id == stat_name+".active":
 		active=new_val
+	elif stat_id == stat_name+".tick_wait":
+		tick_wait=new_val
 	elif stat_id == stat_name+".monitoring":
 		set_deferred("monitoring",new_val)
 	elif stat_id == stat_name+".monitorable":
@@ -64,6 +67,8 @@ func _physics_process(delta):
 
 func area_check(area):
 	if area is Hitbox and !ignore_tick.keys().has(area) and !ignore_list.has(area):
+		if !area.active:
+			return
 		ignore_tick[area]=tick_wait
 		hit_weapon.emit(area)
 		hit_hitbox_emit.emit(area)

@@ -60,7 +60,7 @@ func hit_process(data):
 		if id == "LAZER":
 			if !lazer_hit:
 				lazer_hit=true
-				StatusEffectManager.set_effect(victim,"BURNING",1)
+				StatusEffectManager.set_effect(victim,"SOURCE",1,{"SOURCE":ball})
 				#meter_manager.lose_meter(10)
 		
 
@@ -83,7 +83,7 @@ func lazer():
 	lazer_scale = 0.0
 	
 	Global.rotate_to(rotater,rot_lock,0.8)
-	await delay_bs(2.2,self)
+	await delay(2.2)
 	
 	if !Global.can_act(ball):
 		lazer_end()
@@ -197,7 +197,7 @@ func shoot():
 		
 	counter=0.0
 	Global.rotate_to(rotater,rot_lock,0.1)
-	await delay_bs(0.1,self)
+	await delay(0.1)
 	
 	if !Global.can_act(ball):
 		shoot_end()
@@ -206,7 +206,7 @@ func shoot():
 	var shoot_amounts=shot_count
 	for i in range(shoot_amounts):
 		shoot_bullet()
-		await delay_bs(0.2,self)
+		await delay(0.2)
 		if !Global.can_act(ball):
 			shoot_end()
 			return
@@ -231,10 +231,8 @@ func shoot_bullet():
 	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.1)
 	set_shot_count(shot_count-1)
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
-	var newb = bullet_res.instantiate()
-	ball.get_parent().add_child(newb)
-	newb.hitstop_effect(ball.freezed)
-	newb.set_team(ball.team)
+	var newb = spawn_thing(bullet_res)
+	
 	newb.set_velocity(dir*1550)
 	newb.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".global_position
 	

@@ -1,9 +1,11 @@
 extends Area2D
 var team
 var timer:float=0.0
-var strength = 1
-var str
+var str=1
 func _ready():
+	var val = 0.5
+	val = val + 0.075*str
+	scale=Vector2(val,val)
 	await STimer.delay(4.0)
 	queue_free()
 
@@ -11,7 +13,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	timer+=delta
-	if timer>0.4:
+	if timer>0.35:
 		timer=0.0
 		heal()
 
@@ -23,6 +25,6 @@ func heal():
 			continue
 		if i.team == team:
 			if i.is_in_group("Main"):
-				StatusEffectManager.set_effect(i,"HEALING",max(1,(str*0.35)))
+				StatusEffectManager.set_effect(i,"HEALING",1)
 		else:
-			StatusEffectManager.set_effect(i,"TOXIC",max(1,(str*0.35)))
+			StatusEffectManager.set_effect(i,"TOXIC",1)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bwnr8ejgo40y1"]
+
+[ext_resource type="Script" uid="uid://bjyytikd6bmia" path="res://Balls/Effects/Brittle/status_brittle.gd" id="1_3p67s"]
+
+[node name="Brittle" type="Node" unique_id=564137416]
+script = ExtResource("1_3p67s")
+have_icon = true
+icon_effect = "res://Balls/Effects/Brittle/Bone.png"
+have_bstat_effect = true
+bstat_callable = "purple_bar"

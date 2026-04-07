@@ -9,9 +9,8 @@ extends BehaviourScript
 
 var froggy_resource = load("res://Balls/Fighters/Hyla/ball_froggy.tscn")
 var stack:int=0
-var max_stack=20
+var max_stack=25
 var time:float=0.0
-var froggy_list = []
 
 func _ready():
 	super()
@@ -19,8 +18,8 @@ func _ready():
 	EventManager.critted.connect(got_crit)
 	ball.bounce.connect(gain_speed)
 	hit_processor.damaged.connect(halt)
-	froggy_list.append(ball)
 	update_scale()
+	$GainHurt.gained.connect(update_scale)
 	
 	
 func powerup_boost(data):
@@ -41,30 +40,11 @@ func halt(dmg,critted):
 func gain_speed():
 	set_stack(stack+1)
 	update_scale()
-	meter_manager.gain_meter(2.5)
-	#HitstopManager.set_histop(0.15*pow(scale_val(),2))
 	EventManager.shake.emit(0.2*pow(scale_val(),2.5))
 	
 	SoundQueue.play("res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav",0.85+0.5*scale_val(),1.0)
 	
 	
-func hit_process(data):
-	var attacker=data["ATTACKER"]
-	var victim = data["VICTIM"]
-	if attacker!=ball:
-		return
-	
-	if victim.is_in_group("AntiInteract"):
-		return
-	if victim.team!=ball.team:
-		
-		if victim.is_in_group("Main"):
-			meter_manager.gain_meter(15)
-			set_stack(min(5,stack))
-		else:
-			meter_manager.gain_meter(15*Global.ALT_SCALE)
-			set_stack(min(8,stack))
-		update_scale()
 
 func set_stack(val):
 	stack=max(min(max_stack,val),0)
@@ -74,10 +54,10 @@ func update_scale():
 	if stack==max_stack:
 		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX"
 	else:
-		$"../StatsUI/BallStatDisplay/BLABEL".text=str(scale_val()*100)+"%"
+		$"../StatsUI/BallStatDisplay/BLABEL".text=str(int(scale_val()*100))+"%"
 		
 	sc.set_base_stat("ContactDamager.crit_chance",0.3*scale_val())
-	sc.set_base_stat("ContactDamager.contact_damage",1+14*pow(scale_val(),1.5))
+	sc.set_base_stat("ContactDamager.contact_damage",2+10*pow(scale_val(),1.5))
 	sc.set_base_stat("Ball.bounce_speed_boost",400+stack*65)
 
 func scale_val():
@@ -93,23 +73,17 @@ func activate():
 	var count=ball_spawn_count
 	while count>0:
 		count-=1
-		var clone:BallBodyBase = froggy_resource.instantiate()
+		var clone:BallBodyBase = spawn_thing(froggy_resource)
 		clone.global_position=ball.global_position
 		var rand_dir=Global.get_random_direction()
 		clone.global_position+=rand_dir*35
 		
-		clone.set_team(ball.team)
-		froggy_list.append(clone)
-		contact_damager.ignore_list=froggy_list
-		clone.tree_exiting.connect(remove_clone.bind(clone))
-		clone.prefreeze_l_velocity=rand_dir
-		clone.hitstop_effect(ball.freezed)
 		clone.ready.connect(move_ball.bind(clone))
 		ball.get_parent().call_deferred("add_child",clone)
 		
 	
-	for i in froggy_list:
-		i.get_node("ContactDamager").ignore_list=froggy_list
+	for i in spawn_list:
+		i.get_node("ContactDamager").ignore_list=spawn_list
 	
 		if i!=ball:
 			
@@ -120,7 +94,7 @@ func move_ball(clone):
 	clone.set_velocity(rand_dir)
 	
 func remove_clone(clone):
-	froggy_list.erase(clone)
+	spawn_list.erase(clone)
 
 func _physics_process(delta):
 	if stack>4:

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xr27binwvnvy"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_c0omo"]
-[ext_resource type="Script" uid="uid://cxdyel3hiqjun" path="res://Balls/Fighters/Pootis/mr_pootis_script.gd" id="2_h4puv"]
+[ext_resource type="Script" uid="uid://cxdyel3hiqjun" path="res://Balls/Fighters/Pootis/Backup_mr_pootis_script.gd" id="2_h4puv"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="3_rrlon"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_huhrs"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_ircr1"]
@@ -39,6 +39,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_c0omo")
+ball_scale = 1.3
 velocity = 350.0
 normalizer_rate = 60.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
@@ -144,13 +145,11 @@ offset_bottom = 895.7999
 texture = ExtResource("15_lwbnw")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.21500139, 0.21500139, 0.6687383, 1)
+modulate = Color(0.20205544, 0.20205544, 1, 1)
 grid_value = Vector2(0, 0.33793104)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]
-offset_left = 0.0
 offset_top = 49.0
-offset_right = 40.0
 offset_bottom = 89.0
 grid_value = Vector2(0, 0.33793104)
 

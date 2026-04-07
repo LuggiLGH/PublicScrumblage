@@ -115,10 +115,8 @@ func shoot():
 	
 	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.1)
 	dir =Vector2.RIGHT.rotated(rotater.rotation)
-	var newb = bullet_res.instantiate()
-	ball.get_parent().add_child(newb)
-	newb.hitstop_effect(ball.freezed)
-	newb.set_team(ball.team)
+	var newb = spawn_thing(bullet_res)
+	
 	newb.set_velocity(dir*1750)
 	newb.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".global_position
 	

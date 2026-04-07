@@ -15,16 +15,16 @@ func _ready():
 	
 	weapon_hitbox.hit_ball.connect(hit_turret)
 	ball.tree_exiting.connect(clear_turrets)
-	ball.starter.connect(ability)
 	
 func clear_turrets():
 	for i in my_turrets:
 		i.queue_free()
 
+var heal_amount=6
 func hit_turret(target:BallBodyBase):
 	if target.is_in_group("Robot") and target.team==ball.team:
 		if target.stat_controller.get_stat("HealthManager.health")< target.stat_controller.get_stat("HealthManager.max_health"):
-			target.stat_controller.set_base_stat("HealthManager.health",target.stat_controller.get_stat("HealthManager.health")+10)
+			target.stat_controller.set_base_stat("HealthManager.health",target.stat_controller.get_stat("HealthManager.health")+heal_amount)
 			rotater.flipper()
 			var dir = (target.global_position.direction_to(ball.global_position)).normalized()
 
@@ -122,4 +122,5 @@ func electricity_wall(turret_a,turret_b):
 	lazer_toggle.connect(new_wall.toggle)
 	ball.get_parent().call_deferred("add_child",new_wall)
 	new_wall.toggle(toggle)
-	new_wall.call_deferred("set_wall",ball,turret_a,turret_b)
+	new_wall.call_deferred("set_wall",turret_a,turret_b)
+	new_wall.attacker = ball

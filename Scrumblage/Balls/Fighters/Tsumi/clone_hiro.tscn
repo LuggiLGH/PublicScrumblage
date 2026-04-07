@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_3bygu"]
 [ext_resource type="Texture2D" uid="uid://d4ghksiuped7c" path="res://Balls/Fighters/Tsumi/Clone_Hiro_ClackSwordAlt.png" id="14_jkj5f"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_fp1uo"]
-[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Fighters/Tsumi/health_drainer.gd" id="17_jkj5f"]
+[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="17_jkj5f"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_4p2dg"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_dh3yv"]
 

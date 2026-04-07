@@ -39,10 +39,9 @@ func scale_val():
 
 func windup_scaling():
 	#sc.set_base_stat("Ball.velocity",700+300.0*scale_val())
-	sc.set_base_stat("Rotater.rotation_rate",4+12.0*scale_val())
+	sc.set_base_stat("Rotater.rotation_rate",4.3+11.7*scale_val())
 	sc.set_base_stat("HitboxDamager.damage",2+6.0*scale_val())
 	if meter_manager.meter==100.0:
-		sc.set_base_stat("HitboxDamager.crit_chance",1)
 		sc.set_base_stat("HitboxDamager.self_knockback",250)
 		sc.set_base_stat("HitProcessor.damage_scale",0.5)
 		sc.set_base_stat("ClashBouncer.cleave",true)
@@ -53,7 +52,6 @@ func windup_scaling():
 			cpu_particles_2d.emitting=false
 			cpu_particles_2d_2.emitting=false
 	else:
-		sc.set_base_stat("HitboxDamager.crit_chance",0.0)
 		sc.set_base_stat("HitboxDamager.self_knockback",75)
 		sc.set_base_stat("HitProcessor.damage_scale",1)
 		sc.set_base_stat("ClashBouncer.cleave",false)
@@ -70,6 +68,7 @@ func _physics_process(delta):
 		return
 	
 	meter_manager.gain_meter(12.5*delta)
+	
 	windup_scaling()
 	if crushed:
 		meter_manager.gain_meter(90*delta)
@@ -82,6 +81,8 @@ func _physics_process(delta):
 	
 	
 	if thrustering:
+		
+		sc.set_base_stat("HitboxDamager.crit_chance",0.3)
 		var dir = Global.dir_closest_ball(ball)
 		if dir == Vector2.ZERO:
 			return
@@ -90,6 +91,9 @@ func _physics_process(delta):
 		ball.add_velocity(dir*40)
 		#if thruster_duration<=0.0:
 			#$"../Rotater".aiming=false
+	else:
+		
+		sc.set_base_stat("HitboxDamager.crit_chance",0.0)
 	
 	
 	if meter_manager.is_full():
@@ -104,6 +108,7 @@ func jump():
 	#thrust_count-=1
 	#$"../Rotater".aiming=true
 	thrustering=true
+	
 	#rocket_loop.volume_db=0
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:

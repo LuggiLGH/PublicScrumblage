@@ -22,13 +22,13 @@ func stealth_activate():
 		#ball.set_collision_layer_value(6,false)
 		#ball.set_collision_layer_value(7,false)
 		ball.set_modulate(Color("ffffff7e"))
-		sc.set_base_stat("Ball.velocity",950)
+		sc.set_base_stat("Ball.velocity",1000)
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
 		#sc.set_base_stat("ClashBouncer.ignore_clash",true)
 		
 		sneaky.aggress=true
 		sc.set_base_stat("Mood.trigger_chance",0.35)
-		#sc.set_base_stat("Rotater.rotation_rate",12)
+		sc.set_base_stat("Rotater.rotation_rate",8)
 		
 
 
@@ -48,7 +48,7 @@ func stealth_end():
 	
 	sneaky.aggress=false
 	sc.set_base_stat("Mood.trigger_chance",0.1)
-	#sc.set_base_stat("Rotater.rotation_rate",7)
+	sc.set_base_stat("Rotater.rotation_rate",7)
 	
 
 func _physics_process(delta):

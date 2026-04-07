@@ -8,7 +8,6 @@ const BALL_HC_8_CLONE_FREEZE = preload("uid://dhx0td7tmwnjl")
 
 var spawn_delay :float = 10.0
 var counter : float = spawn_delay
-var clone_list=[]
 
 
 @onready var meter_manager = $"../MeterManager"
@@ -19,7 +18,6 @@ var clone_list=[]
 func _ready():
 	super()
 	#ball.starter.connect(spawn_clone)
-	ball.tree_exiting.connect(clear_clones)
 	
 	meter_manager.set_meter(100)
 	
@@ -35,7 +33,7 @@ func hit_process(data):
 		var gain :float= 20
 		if !victim.is_in_group("Main"):
 			gain=gain*Global.ALT_SCALE
-		for i in clone_list:
+		for i in spawn_list:
 			i.data_transfer.emit({"ID":"MAIN_HIT","GAIN":gain})
 	
 	
@@ -66,8 +64,8 @@ func _physics_process(delta):
 
 func update_resist():
 	return
-	if clone_list.size()>0:
-		sc.set_base_stat("HitProcessor.damage_scale",max(0.01,1-0.5*clone_list.size()))
+	if spawn_list.size()>0:
+		sc.set_base_stat("HitProcessor.damage_scale",max(0.01,1-0.5*spawn_list.size()))
 	else:
 		sc.set_base_stat("Ball.velocity",650)
 			
@@ -85,31 +83,13 @@ func spawn_clone():
 		res=BALL_HC_8_CLONE_LIGHTNING
 		
 	
-	var clone:BallBodyBase = res.instantiate()
-	clone.position=ball.position
-	clone.set_team(ball.team)
-	clone_list.append(clone)
-	clone.prefreeze_l_velocity=ball.get_velocity().normalized()
-	contact_damager.ignore_list=clone_list
-	clone.tree_exiting.connect(remove_clone.bind(clone))
-	clone.get_node("HC8Script").base_ball=ball
+	var clone:BallBodyBase = spawn_thing(res)
 	
+	clone.get_node("HC8Script").set_base(ball)
 	
-		
-	clone.hitstop_effect(ball.freezed)
-	ball.get_parent().call_deferred("add_child",clone)
-	
-	await clone.ready
 	clone.set_velocity(ball.get_velocity())
-	update_resist()
+	#update_resist()
 
 
-func remove_clone(clone):
-	clone_list.erase(clone)
-	update_resist()
 	
 @onready var hit_processor = $"../HitProcessor"
-
-func clear_clones():
-	for i in clone_list:
-		i.queue_free()

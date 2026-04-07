@@ -8,7 +8,6 @@ var f_orbit_res = load("res://Balls/Fighters/Sable/fireball_orbiter.tscn")
 const BALL_SOUL_SABLE = preload("uid://byor330rdon2a")
 
 
-var spawned_stuff=[]
 var pool_position=0
 @onready var fireball_orbiter = $"../FireballOrbiter"
 var rotation_speed
@@ -23,7 +22,6 @@ var souls = {}
 
 func _ready():
 	super()
-	tree_exiting.connect(clear_stuff)
 	rotation_speed=fireball_orbiter.rotation_speed
 	sping_dur = (trigger_spin_speed-rotation_speed)/sping_dur
 	radius = fireball_orbiter.orbit_radius
@@ -37,12 +35,9 @@ func status_manage(data):
 	if !ball==victim:
 		return
 	if  type == "PETRIFY" or type == "SPOOKED":
-		clear_stuff()
+		clear_list()
 	
 
-func clear_stuff():
-	for i in spawned_stuff:
-		i.queue_free()
 
 func hit_process(data):
 	var attacker = data["ATTACKER"]
@@ -51,9 +46,9 @@ func hit_process(data):
 	var type = data["TYPE"]
 	if victim.is_in_group("AntiInteract"):
 		return
-	if spawned_stuff.has(attacker) :
+	if spawn_list.has(attacker) :
 		if !victim.is_in_group("Soul"):
-			StatusEffectManager.set_effect(victim,"BURNING",1)
+			StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 			
 		if !victim.is_in_group("Soul"):
 			if victim.is_in_group("Main"):
@@ -80,7 +75,7 @@ func ability():
 		var status = StatusEffectManager.set_effect(victim,"PETRIFY",5.65)
 		var sc:StatController = victim.stat_controller
 		var dir =Global.get_random_direction()
-		var newb = BALL_SOUL_SABLE.instantiate()
+		var newb = spawn_thing(BALL_SOUL_SABLE)
 		newb.get_node("SoulScript").linked_target=victim
 		var save_health = victim.stat_controller.get_stat("HealthManager.health")
 		await get_tree().physics_frame
@@ -127,7 +122,7 @@ func remove_soul(s):
 
 func spin_trigger():
 	fireball_orbiter.rotation_speed=trigger_spin_speed
-	for i:BallBodyBase in spawned_stuff:
+	for i:BallBodyBase in spawn_list:
 		set_fireball(i,true)
 
 func set_fireball(thing,truefalse:bool):
@@ -139,18 +134,15 @@ func set_fireball(thing,truefalse:bool):
 	
 
 func remove_fireball():
-	if spawned_stuff.size()>0:
-		spawned_stuff.front().queue_free()
+	if spawn_list.size()>0:
+		spawn_list.front().queue_free()
 	fireball_orbiter.update_spacing()
 
 func add_fireball():
-	var newshield= f_orbit_res.instantiate()
-	newshield.set_team(ball.team)
+	var newshield= spawn_thing(f_orbit_res)
 
 	fireball_orbiter.add_orbit_thing(newshield)
 	
-	spawned_stuff.append(newshield)
-	newshield.tree_exiting.connect(remove_stuff.bind(newshield))
 	if fireball_orbiter.rotation_speed>rotation_speed:
 		set_fireball(newshield,true)
 	else:
@@ -164,7 +156,7 @@ func _process(delta):
 	
 	counter+=delta
 	#return
-	if counter>fireball_cd and spawned_stuff.size()<4:
+	if counter>fireball_cd and spawn_list.size()<4:
 		counter=0.0
 		add_fireball()
 	
@@ -175,15 +167,12 @@ func _process(delta):
 		fireball_orbiter.rotation_speed=max(rotation_speed,fireball_orbiter.rotation_speed-sping_dur*delta)
 		fireball_orbiter.change_radius(radius+r_plus*pow((fireball_orbiter.rotation_speed-rotation_speed)/(trigger_spin_speed-rotation_speed),0.5))
 		if fireball_orbiter.rotation_speed==rotation_speed:
-			for i in spawned_stuff:
+			for i in spawn_list:
 				set_fireball(i,false)
 	
 	
 	if meter_manager.is_full():
 		ability()
-
-func remove_stuff(thing):
-	spawned_stuff.erase(thing)
 
 	
 	

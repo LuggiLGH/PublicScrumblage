@@ -4,13 +4,14 @@ var bb=load("res://Balls/Fighters/Phil/BleachBath.tscn")
 func _ready():
 	super()
 	
-	tree_exiting.connect(spawn_field)
-	await delay(1.0)
+	await delay(1.2)
+	spawn_field()
 	ball.queue_free()
 	
 func spawn_field():
 	var bath = bb.instantiate()
-	bath.team=(ball.team)
-	bath.global_position=ball.global_position
-	ball.get_parent().call_deferred("add_child",bath)
+	
 	bath.str=str
+	ball.get_parent().add_child(bath)
+	bath.global_position=ball.global_position
+	bath.team=ball.team

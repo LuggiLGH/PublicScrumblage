@@ -56,6 +56,7 @@ func increase_stack(val):
 		
 	#meter_manager.lose_meter(30)
 	stacks+=val
+	stacks=min(stacks,10)
 	update_scale()
 	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(display_val())
 	$"../FistBall/FistBall/Visuals/Count".text=str(display_val())

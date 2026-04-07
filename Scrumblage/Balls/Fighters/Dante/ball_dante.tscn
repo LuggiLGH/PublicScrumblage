@@ -49,7 +49,7 @@ angular_damp_mode = 1
 script = ExtResource("1_hhunl")
 velocity = 520.0
 bounce_speed_boost = 300.0
-normalizer_rate = 30.0
+normalizer_rate = 15.0
 
 [node name="DanteScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_kq1fk")
@@ -159,7 +159,7 @@ scale = Vector2(0.91, 0.91)
 texture = null
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.45214644, 0.79471385, 0.2614766, 1)
+modulate = Color(0.27267674, 0.78923595, 0.3962646, 1)
 grid_value = Vector2(-1.0068965, -0.51724136)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
@@ -169,13 +169,13 @@ offset_right = -106.0
 offset_bottom = -35.0
 grid_value = Vector2(-1.0068965, -0.51724136)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.59, 0.31269997, 0.32194334, 1)
 offset_top = -60.0
 offset_bottom = 17.0
 text = "\"See Shirt, I told you it'd work!\""
 
-[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 196405612) index="3" unique_id=253387577]
+[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="2" unique_id=253387577]
 modulate = Color(0.3762, 0.16200002, 0.54, 1)
 offset_left = -192.0
 offset_top = -10.0

@@ -41,6 +41,8 @@ scale_curve = SubResource("CurveTexture_nhl54")
 [node name="Electrocuted" type="Node" unique_id=1455675050 node_paths=PackedStringArray("gpu_particles_2d")]
 script = ExtResource("1_vtgyl")
 gpu_particles_2d = NodePath("GPUParticles2D")
+have_icon = true
+icon_effect = "res://Balls/Effects/Electrocute/Lightning.png"
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1993217312]
 emitting = false

@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_wbdh0"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_8tmth"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_qfl7y"]
+[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/GainHurt.gd" id="5_g66e7"]
 [ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="8_wbdh0"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_8tmth"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="11_ab7o1"]
@@ -63,6 +64,10 @@ id = "Sword"
 multiplier = 5.0
 meter_manager = NodePath("../../MeterManager")
 
+[node name="GainHurt" type="Node" parent="HiroScript" unique_id=682627410 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("5_g66e7")
+meter_manager = NodePath("../../MeterManager")
+
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_fsfqs")
 ball = NodePath("..")
@@ -79,11 +84,9 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_46b07")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 4.5
 bounce_spin_boost = 4.0
 
@@ -138,7 +141,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_wbdh0")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 1.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("12_ukl1q")
@@ -187,7 +189,7 @@ offset_right = 393.0
 texture = ExtResource("22_g66e7")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.5241586, 0.96599907, 0.33725026, 1)
+modulate = Color(0.5241586, 0.99161303, 0.3585952, 1)
 grid_value = Vector2(-0.6689655, -0.64827585)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

@@ -1,7 +1,6 @@
 extends BehaviourScript
 const BALL_GINGY = preload("uid://dj8vatfn6fvpx")
 
-var candy_list = []
 var candy_res = preload("uid://tkc8pbh00p7g")
 @onready var clash_bouncer = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer"
 
@@ -17,7 +16,6 @@ var counter:float=0.0
 
 func _ready():
 	super()
-	ball.tree_exiting.connect(clear_everything)
 	health=health_manager.health
 	await get_tree().process_frame
 	candygram.reparent(ball.get_parent())
@@ -29,15 +27,14 @@ func check_spawn(val):
 		spawn_monster()
 		
 func spawn_monster():
-	var gingy = BALL_GINGY.instantiate()
+	var gingy = spawn_thing(BALL_GINGY)
 	
 	var dir =Global.get_random_direction()
 	gingy.global_position=candygram.global_position
 	
-	candy_list.append(gingy)
-	ball.get_parent().call_deferred("add_child",gingy)
+	
 	gingy.prefreeze_l_velocity=1400*dir
-	gingy.set_team(ball.team)
+
 	gingy.tree_exiting.connect(clear_thing.bind(gingy))
 	gingy.hitstop_effect(ball.freezed)
 	await gingy.ready
@@ -87,25 +84,16 @@ func jumpscare_flash():
 func spawn_candy():
 	#var pos = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon/Marker2D".global_position
 	var pos = ball.global_position
-	var clone:BallBodyBase = candy_res.instantiate()
-	clone.global_position=pos
+	var clone:BallBodyBase = spawn_thing(candy_res)
 	
 	clone.set_team(ball.team)
-	candy_list.append(clone)
-	clone.tree_exiting.connect(remove_clone.bind(clone))
 	var dir = ball.global_position.direction_to(pos)
 	dir = (Global.get_random_direction()).normalized()
 	clone.set_velocity(1400*dir)
-	ball.get_parent().call_deferred("add_child",clone)
 	await ball.ready
 	clone.hitstop_effect(ball.freezed)
 
-func remove_clone(thing:BallBodyBase):
-	candy_list.erase(thing)
 
-func clear_everything():
-	for i in candy_list:
-		i.queue_free()
 	
 func _physics_process(delta):
 	if HitstopManager.hitstopped:

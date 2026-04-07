@@ -26,6 +26,9 @@ script = ExtResource("1_677oa")
 ball_scale = 0.7
 groups = Array[String](["Projectile"])
 
+[node name="SCRIPT" type="Node" parent="." unique_id=995227804]
+script = ExtResource("5_2l1uc")
+
 [node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_jivgf")]
 ball = NodePath("..")
 
@@ -40,9 +43,6 @@ texture = ExtResource("5_jivgf")
 
 [node name="HealthLabel" parent="Visuals2" index="4" unique_id=1931190732]
 visible = false
-
-[node name="SCRIPT" type="Node" parent="." unique_id=995227804]
-script = ExtResource("5_2l1uc")
 
 [node name="StrLabel" type="Label" parent="." unique_id=1944546798]
 z_index = 3

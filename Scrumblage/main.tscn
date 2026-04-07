@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="2_82xsv"]
-[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="3_getpj"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="2_82xsv"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_82xsv"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://Confetti.tscn" id="5_cegan"]
@@ -62,8 +62,8 @@ fill_to = Vector2(0.47350428, 1)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_82xsv")
-ball2_res = ExtResource("3_getpj")
+ball1_res = ExtResource("3_82xsv")
+ball2_res = ExtResource("2_82xsv")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -294,7 +294,7 @@ autowrap_mode = 1
 
 [node name="ACMarker" type="Marker2D" parent="VS/Left" unique_id=1175942611]
 z_index = 1
-position = Vector2(218.00008, 894)
+position = Vector2(278, 911)
 
 [node name="Right" type="Node2D" parent="VS" unique_id=952523888]
 
@@ -337,7 +337,7 @@ texture = SubResource("GradientTexture2D_yaehf")
 
 [node name="ACMarker" type="Marker2D" parent="VS/Right" unique_id=188018523]
 z_index = 1
-position = Vector2(1081.0001, 894)
+position = Vector2(1021, 911)
 
 [node name="SplashName" type="Label" parent="VS/Right" unique_id=482404452]
 offset_left = 1231.0
@@ -389,17 +389,19 @@ Katie
 Kordell
 T7
 Jane
-
-Hyla
 Hong
+
+FINISHED:
+Hyla
+MachineGunGirl
+Dante
+HC8
 
 
 Aonani
 BishBosch
 DaveTheDummy
-HC8
 JoeFunn
-MachineGunGirl
 Okina
 Sable
 Scarlett
@@ -440,6 +442,25 @@ position = Vector2(508, -768)
 modulate = Color(0, 0, 0, 1)
 position = Vector2(668, 78)
 texture = ExtResource("19_cegan")
+
+[node name="Label3" type="Label" parent="." unique_id=260914571]
+offset_left = 2535.462
+offset_top = 572.9569
+offset_right = 2575.462
+offset_bottom = 595.9569
+text = "T7 Now crits properly
+Vee is now centered, meter gain from damage reduced by 20%
+Mandalyn damage capped to 10, but they gain a meter buff and projectile speed
+830 -> 880
+Phil contact damage reduced from 4 to 3
+Items have some changes
+
+Beta has 130 health as part of standardization,
+damage reduction max reduced to 50 % from 65%
+Katie doesnt start a turret
+Katie's turrets health increaset to 25%
+Katie is now centered
+Katie healing per hit reduced to 6 from 10"
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

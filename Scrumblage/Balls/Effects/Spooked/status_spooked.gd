@@ -1,11 +1,11 @@
 extends StatusEffect
 var delay=1.0
-var baller:BallBodyBase=null
+
 @onready var sprite_2d = $Sprite2D
 
 	
-func set_target(ball,value):
-	super(ball,value)
+func set_target(ball,value,data):
+	super(ball,value,data)
 	counter=value
 	baller=ball
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"SPOOKED")
@@ -38,7 +38,7 @@ func wakeup():
 	queue_free()
 	
 var done=false
-func update(value):
+func update(value,data):
 	counter +=value
 	return self
 	

@@ -33,17 +33,17 @@ func update_scale():
 	sc.set_base_stat("Ball.ball_scale",(1.3+scl*scaler()))
 	
 	aggressive.effect_offset=80*(1+scl*scaler())
-	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.65*scaler())
-	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="DMG REDUCE: "+str(  int((0.65*scaler())*100)  ) + "%"
+	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.5*scaler())
+	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="RESISTANCE: "+str(  int((0.5*scaler())*100)  ) + "%"
 
 	if active:
 		sc.set_base_stat("HitboxDamager.damage",ability_damage)
 	else:
-		
-		sc.set_base_stat("HitboxDamager.damage",base_damage)
+		var dmg_add=3.0
+		sc.set_base_stat("HitboxDamager.damage",base_damage+dmg_add*scaler())
 		
 
-var base_damage = 3
+var base_damage = 2
 var ability_damage = 5
 
 func scaler():
@@ -87,7 +87,7 @@ func ability_end():
 	sc.set_base_stat("ClashBouncer.cleave",false)
 	sc.set_base_stat("Rotater.rotation_rate",0.8)
 	sc.set_base_stat("Rotater.bounce_spin_boost",6.0)
-	sc.set_base_stat("HitboxDamager.crit_chance",0.065)
+	sc.set_base_stat("HitboxDamager.crit_chance",0.00)
 	sc.set_base_stat("Ball.velocity",360)
 	sc.set_base_stat("Ball.self_knockback",35.0)
 	sc.set_base_stat("HitboxDamager.knockback",70.0)

@@ -24,7 +24,7 @@ func kiss_check(b:BallBodyBase):
 		return
 	if kiss_ignore.has(b) or( !b.is_in_group("Main") and !b.is_in_group("Minion")):
 		return
-	var chance=0.15
+	var chance=0.1
 	if active:
 		chance+=0.1
 	if randf()<chance:

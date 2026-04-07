@@ -60,7 +60,7 @@ texture = ExtResource("7_f0rrs")
 [node name="HitboxDamager" type="Node" parent="WeaponHitbox" unique_id=1980972544 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_wqaci")
 ball = NodePath("../..")
-damage = 5
+damage = 5.0
 crit_chance = 0.0
 crit_multiplier = 1.0
 

@@ -16,7 +16,7 @@ func hit_process(data):
 	var dmg = data["DAMAGE"]
 	var _id = data["ID"]
 	var meter_scale = data["METER_SCALE"]
-	if attacker==behaviour_script.ball:
+	if attacker==behaviour_script.ball or behaviour_script.spawn_list.has(attacker):
 		if _id!=id:
 			return
 		if victim.is_in_group("AntiInteract"):

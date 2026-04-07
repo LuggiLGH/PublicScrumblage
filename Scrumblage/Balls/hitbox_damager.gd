@@ -20,6 +20,10 @@ signal hit
 signal crit
 
 
+@export_category("Extra")
+@export var attacker_export:BallBodyBase=null
+
+
 
 func _ready():
 	hitbox.hit_ball.connect(direct_hit)
@@ -63,8 +67,11 @@ func direct_hit(body:BallBodyBase):
 
 	var dealt_damage=damage
 	
+	var attacker = ball
+	if attacker_export!=null:
+		attacker=attacker_export
 	var data_dict={"DAMAGE":dealt_damage,
-		"ATTACKER":ball,
+		"ATTACKER":attacker,
 		"VICTIM":body,
 		"KNOCKBACK":knockback,
 		"DIRECTION":dir,

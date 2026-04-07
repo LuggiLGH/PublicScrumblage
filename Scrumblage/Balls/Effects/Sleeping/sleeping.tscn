@@ -26,6 +26,8 @@ color_ramp = SubResource("GradientTexture1D_2mako")
 [node name="Sleeping" type="Node" unique_id=1998345100 node_paths=PackedStringArray("gpu_particles_2d")]
 script = ExtResource("1_1jwck")
 gpu_particles_2d = NodePath("GPUParticles2D")
+have_icon = true
+icon_effect = "res://Balls/Effects/Sleeping/Z.png"
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=505507254]
 amount = 4

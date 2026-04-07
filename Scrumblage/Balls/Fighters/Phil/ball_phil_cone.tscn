@@ -29,10 +29,9 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4xk15")
 ball_scale = 0.7
-groups = Array[String](["Turret", "AntiSleep"])
+groups = Array[String](["Turret", "AntiStatus"])
 velocity = 0.0
 bounce_speed_boost = 0.0
-normalizer_rate = 50.0
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_fluvl")
@@ -45,7 +44,7 @@ crit_multiplier = 999.0
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_rgeji")
 ball = NodePath("..")
-hitstop = 0.05
+hitstop = 0.01
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_4xk15")]
 ball = NodePath("..")
@@ -75,6 +74,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("8_i8o0h")
 hitprocessor = NodePath("../HitProcessor")
+max_health = 1.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

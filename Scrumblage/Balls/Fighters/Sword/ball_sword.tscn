@@ -144,7 +144,6 @@ cleave = true
 script = ExtResource("15_u2lt3")
 ball = NodePath("../../../../..")
 damage = 1
-knockback = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.0

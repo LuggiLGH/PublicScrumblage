@@ -1,0 +1,28 @@
+extends Control
+@onready var ball_stat_display = $"../.."
+@onready var h_box_container = $HBoxContainer
+
+const STATUS_ICON = preload("uid://c75tekt7pawnr")
+
+var status_dict = {}
+
+func get_ball():
+	return ball_stat_display.hit_processor.ball
+
+func _ready():
+	add_to_group("STATUS_DISPLAY")
+	
+func update(icon_path,value):
+	if status_dict.keys().has(icon_path):
+		if value==-1:
+			var icon = status_dict[icon_path]
+			status_dict.erase(icon_path)
+			icon.queue_free()
+		else:
+			status_dict[icon_path].update_value(value)
+	elif value!=-1:
+		var new_icon = STATUS_ICON.instantiate()
+		h_box_container.add_child(new_icon)
+		status_dict[icon_path]=new_icon
+		status_dict[icon_path].update_value(value)
+		new_icon.texture = load(icon_path)

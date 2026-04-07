@@ -5,6 +5,8 @@
 
 [node name="Freeze" type="Node" unique_id=1637184065]
 script = ExtResource("1_giwkh")
+have_icon = true
+icon_effect = "res://Balls/Effects/Freeze/icecube.png"
 
 [node name="Icecube" type="Node2D" parent="." unique_id=1197999766]
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_87gt4"]
 [ext_resource type="Script" uid="uid://dm1xbr6n45ovq" path="res://Balls/Fighters/Hyla/hyla_script.gd" id="2_785y2"]
+[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/GainHurt.gd" id="3_nvgur"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="4_mijve"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_kdqjb"]
 [ext_resource type="Texture2D" uid="uid://c5dwjabgxu83i" path="res://Balls/Fighters/Hyla/hylaball1.png" id="6_nvgur"]
@@ -104,6 +105,11 @@ bounce_sfx = ""
 [node name="HylaScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_785y2")
 
+[node name="GainHurt" type="Node" parent="HylaScript" unique_id=2014349175 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("3_nvgur")
+multiplier = 3.5
+meter_manager = NodePath("../../MeterManager")
+
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_mijve")
 ball = NodePath("..")
@@ -164,15 +170,15 @@ name_sound = ExtResource("20_b0l4i")
 name_text = "Vee"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -399.99994
-offset_top = -259.99997
-offset_right = 600.00006
-offset_bottom = 1140.0
+offset_left = -371.0
+offset_top = -332.0
+offset_right = 629.0
+offset_bottom = 1068.0
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("13_hvkxw")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.43507266, 0.17053668, 0.59670043, 1)
+modulate = Color(0.72348416, 0.13950461, 0.740535, 1)
 grid_value = Vector2(0.3448276, 0.3586207)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
@@ -189,14 +195,15 @@ text = "\"Ughh... I need a drink.\""
 [node name="BLABEL" parent="StatsUI/BallStatDisplay" unique_id=467195688 node_paths=PackedStringArray("health_component") instance=ExtResource("16_0rjpc")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.575
-anchor_top = 0.2
-anchor_right = 0.575
-anchor_bottom = 0.2
+anchor_left = 14.2
+anchor_top = 1.9
+anchor_right = 14.2
+anchor_bottom = 1.9
 offset_left = -43.0
 offset_top = 43.0
 offset_right = 43.0
 offset_bottom = 112.0
+text = "0%"
 health_component = NodePath("../../../HealthManager")
 metadata/_edit_use_anchors_ = true
 

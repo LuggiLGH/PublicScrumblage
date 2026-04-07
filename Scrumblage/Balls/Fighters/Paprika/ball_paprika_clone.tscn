@@ -37,7 +37,8 @@ bounce_speed_boost = 520.0
 [node name="ContactDamager" type="Node" parent="." unique_id=325447552 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_2rq7d")
 ball = NodePath("..")
-contact_damage = 3
+id = "CloneHit"
+contact_damage = 3.0
 knockback = 0.2
 hitstop_override = 0.0
 

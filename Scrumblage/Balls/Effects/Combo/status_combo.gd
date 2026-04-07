@@ -1,6 +1,6 @@
 extends StatusEffect
 var delay=1.0
-var baller:BallBodyBase=null
+
 @export var rank_root:Node2D
 @onready var rank_s = $RankRoot/Holder/RankS
 @onready var rank_a = $RankRoot/Holder/RankA
@@ -18,9 +18,9 @@ var combo_extend=0.0
 var combo_length=0.12
 
 func gain_progress(value):
-	print(value)
+	#print(value)
 	value-=(0.85*value*pow((current_rank)/5.0,2))
-	print(value)
+	#print(value)
 	
 	combo_extend=combo_length
 	progress=min(progress+value,100)
@@ -109,6 +109,7 @@ func update_rank_symbol():
 			rank_d.visible=false
 
 func update_ranks_visuals():
+	
 	rank_s.value=progress
 	rank_a.value=progress
 	rank_b.value=progress
@@ -116,13 +117,14 @@ func update_ranks_visuals():
 	rank_d.value=progress
 
 
-func set_target(ball,value):
+func set_target(ball,value,data):
 	baller=ball
-	super(ball,value)
+	print(ball)
+	super(ball,value,data)
 	gain_progress(max(value,resetter))
 	update_rank_symbol()
 
-func update(value):
+func update(value,data):
 	gain_progress(value)
 	return self
 	

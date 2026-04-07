@@ -36,6 +36,7 @@ velocity = 250.0
 bounce_speed_boost = 300.0
 
 [node name="Area2D" parent="." unique_id=1698723786 instance=ExtResource("2_m2qsp")]
+damage_id = "HC8BEAM"
 
 [node name="Line2D" parent="Area2D" index="0" unique_id=301426990]
 default_color = Color(0.17122558, 0.8709781, 0.9863208, 1)

@@ -1,6 +1,5 @@
 extends StatusEffect
 var delay=1.0
-var baller=null
 var pot_bol=null
 var pot_str
 var ongoing_stuns=0
@@ -16,12 +15,12 @@ func check_apply(ball)->bool:
 	if ball.is_in_group("AntiElectrocuted"):
 		return false
 	return true
-
-func set_target(ball,value):
-	super(ball,value)
+	
+func set_target(ball,value,data):
+	super(ball,value,data)
 	electrocute(ball,value)
 
-func update(value):
+func update(value,data):
 	electrocute(pot_bol,value)
 	return self
 	
@@ -40,8 +39,10 @@ func stuncheck(data):
 		baller.stat_controller.add_modifier("Rotater.angular_velocity",2,0.1,"STUNSTOP")
 		
 		baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"STUNSTOP")
+
 func electrocute(ball:BallBodyBase,strength:int):
 	ongoing_stuns+=1
+	set_counter(ongoing_stuns)
 	pot_bol=ball
 	await STimer.delay(1.65)
 	if !is_instance_valid(ball):
@@ -54,6 +55,7 @@ func electrocute(ball:BallBodyBase,strength:int):
 		return
 	ball.stat_controller.remove_modifier("STUNSTOP")
 	ongoing_stuns-=1
+	set_counter(ongoing_stuns)
 	if ongoing_stuns<=0:
 		queue_free()
 	

@@ -13,6 +13,8 @@ signal max_health
 
 func _ready():
 	add_to_group("BStats")
+	if !health_manager:
+		return
 	meter_manager.meter_change.connect(meter_change)
 	health_manager.health_changed.connect(health_changed)
 	hit_processor.set_immune.connect(immune_set)
@@ -43,5 +45,19 @@ func meter_change(value):
 func _process(delta):
 	health_chaser.value=max(healthbar.value,health_chaser.value-0.15)
 	
+func status_visual(callable_str,value):
+	Callable(self,callable_str).call(value)
 	
+	
+##EVERYTHING UNDER HERE IS SPECIFIV SPECIAL VISUAL EFFECTS FOR STATUS
+@onready var frail = $BattleBar/Healthbar/Healthbar/Frail
+
+func purple_bar(value):
+	print(value)
+	if value == -1:
+		frail.value=0.0
+	else:
+		frail.value=min(value,healthbar.value)
+		
+
 	

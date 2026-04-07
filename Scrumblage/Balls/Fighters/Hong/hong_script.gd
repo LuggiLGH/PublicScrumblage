@@ -50,17 +50,14 @@ func set_spear(angle_offset):
 	wall_cast.force_raycast_update()
 	var coll_point=wall_cast.get_collision_point()
 	if coll_point:
-		var new_spear = HONG_SPEAR.instantiate()
-		ball.get_parent().add_child(new_spear)
-		new_spear.set_team(ball.team)
+		var new_spear = spawn_thing(HONG_SPEAR)
+		
 		spear_lifetime(new_spear)
 		new_spear.global_position=coll_point
 		var norm=wall_cast.get_collision_normal()
 		
 		new_spear.get_node("WeaponHitbox").rotation_degrees=rad_to_deg(norm.angle())
-		spawnables.append(new_spear)
-		new_spear.tree_exiting.connect(func delete_spawn():spawnables.erase(new_spear))
-
+	
 var spawnables=[]
 
 func spear_lifetime(spear):
@@ -81,15 +78,11 @@ func rock_throw():
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO or true:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
-	var newf = ROCK.instantiate()
-	ball.get_parent().add_child(newf)
-	newf.hitstop_effect(ball.freezed)
+	var newf = spawn_thing(ROCK)
+
 	newf.set_velocity(dir*850)
 	newf.global_position=$"../Rotater3/WeaponHolder/WeaponFlipper/WeaponHitbox".global_position
-	newf.set_team(ball.team)
 	
-	spawnables.append(newf)
-	newf.tree_exiting.connect(func delete_spawn():spawnables.erase(newf))
 
 func cycle_weapons():
 	var r_value
@@ -119,6 +112,7 @@ func cycle_weapons():
 			rotater_3.visible=false
 			sc.set_base_stat("Hitbox.collision_disabled",false)
 			sc.set_base_stat("Hitbox2.collision_disabled",true)
+			sc.set_base_stat("Hitbox2a.collision_disabled",true)
 			sc.set_base_stat("Hitbox3.collision_disabled",true)
 			ODACHI_SPECIAL()
 		2:
@@ -127,6 +121,7 @@ func cycle_weapons():
 			rotater_3.visible=false
 			sc.set_base_stat("Hitbox.collision_disabled",true)
 			sc.set_base_stat("Hitbox2.collision_disabled",false)
+			sc.set_base_stat("Hitbox2a.collision_disabled",false)
 			sc.set_base_stat("Hitbox3.collision_disabled",true)
 			spear_special()
 		3:
@@ -135,6 +130,7 @@ func cycle_weapons():
 			rotater_3.visible=true
 			sc.set_base_stat("Hitbox.collision_disabled",true)
 			sc.set_base_stat("Hitbox2.collision_disabled",true)
+			sc.set_base_stat("Hitbox2a.collision_disabled",true)
 			sc.set_base_stat("Hitbox3.collision_disabled",false)
 			rock_throw()
 
@@ -150,7 +146,9 @@ func ODACHI_SPECIAL():
 	sc.add_modifier("Ball.velocity",1,0.4,"ODACHISPECIAL")
 	sc.add_modifier("ClashBouncer.ignore_clash",2,true,"ODACHISPECIAL")
 	sc.add_modifier("HitboxDamager.damage",0,2,"ODACHISPECIAL")
+	sc.add_modifier("Hitbox.tick_wait",2,0.2,"ODACHISPECIAL")
 	sc.add_modifier("HitboxDamager.knockback",2,0,"ODACHISPECIAL")
+	sc.add_modifier("HitboxDamager.self_knockback",2,0,"ODACHISPECIAL")
 	sc.add_modifier("Mood.disabled",2,true,"ODACHISPECIAL")
 	odachi_timer=1.2
 
@@ -164,7 +162,7 @@ func hit_process(data):
 	if victim.is_in_group("AntiInteract"):
 		return
 		
-	if attacker==ball or spawnables.has(attacker):
+	if attacker==ball or spawn_list.has(attacker):
 		if attacker.team!=ball.team:
 			return
 		var scaler=1.0
@@ -172,7 +170,7 @@ func hit_process(data):
 		
 		if type=="WEAPON":
 			dmg=max(dmg,2)
-		dmg*=10
+		dmg*=8
 		
 		if !victim.is_in_group("Main"):
 			scaler=Global.ALT_SCALE

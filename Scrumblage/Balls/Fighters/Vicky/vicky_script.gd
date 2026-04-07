@@ -84,10 +84,7 @@ func shoot_bullet(rot_offset):
 	
 	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.5)
 	var dir =Vector2.RIGHT.rotated(rotater.rotation+rot_offset)
-	var newb = bullet_res.instantiate()
-	ball.get_parent().add_child(newb)
-	newb.hitstop_effect(ball.freezed)
-	newb.set_team(ball.team)
+	var newb = spawn_thing(bullet_res)
 	newb.set_velocity(dir*(1800-500*randf()))
 	newb.global_position=shootpoint.global_position
 	
