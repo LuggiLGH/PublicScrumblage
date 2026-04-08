@@ -135,7 +135,8 @@ func critted(cball):
 
 func spin_bounce_boost():
 	var speed = max(0, rotation_rate + bounce_spin_boost)
-	speed = max(speed,abs(get_a_velocity()))
+	if !bounce_spin_boost<0:
+		speed = max(speed,abs(get_a_velocity()))
 	set_a_velocity(speed * spin_dir)
 
 func hitstop_effect(truefalse):

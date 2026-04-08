@@ -68,7 +68,7 @@ ball = NodePath("..")
 rotation_rate = 4.5
 bounce_spin_boost = 0.0
 aiming = true
-aim_speed = 0.025
+aim_speed = 0.03
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater" unique_id=804581582]
 position = Vector2(126.04, 0)

@@ -33,8 +33,8 @@ func update_scale():
 	sc.set_base_stat("Ball.ball_scale",(1.3+scl*scaler()))
 	
 	aggressive.effect_offset=80*(1+scl*scaler())
-	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.5*scaler())
-	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="RESISTANCE: "+str(  int((0.5*scaler())*100)  ) + "%"
+	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.3*scaler())
+	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="RESISTANCE: "+str(  int((0.3*scaler())*100)  ) + "%"
 
 	if active:
 		sc.set_base_stat("HitboxDamager.damage",ability_damage)

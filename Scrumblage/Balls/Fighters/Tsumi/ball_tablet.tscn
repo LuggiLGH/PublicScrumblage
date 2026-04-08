@@ -24,7 +24,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1wti"]
-size = Vector2(29.967323, 139.73318)
+size = Vector2(32.319168, 151.22594)
 
 [node name="TabletBall" type="RigidBody2D" unique_id=1331701237]
 collision_layer = 112
@@ -65,11 +65,10 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1211308868]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=950431180 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=950431180 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_r56ly")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
+bounce_spin_boost = 7.0
 flipper_min = 8.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1515657571 node_paths=PackedStringArray("ball")]
@@ -91,13 +90,12 @@ ball = NodePath("../../../..")
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=107608018]
 process_mode = 3
-position = Vector2(20.749786, 1.2319794)
+position = Vector2(23.71405, 1.6937103)
 rotation = -1.6702445
-scale = Vector2(0.8, 0.8)
 texture = ExtResource("11_kkq2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=221019905]
-position = Vector2(18.78299, 0.32971096)
+position = Vector2(24.608246, 1.015338)
 rotation = 1.4861064
 shape = SubResource("RectangleShape2D_e1wti")
 debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
@@ -109,7 +107,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=565489254 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_q044l")
 ball = NodePath("../../../../..")
-damage = 1
+damage = 2.0
 crit_chance = 0.0
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2028030198 node_paths=PackedStringArray("hitprocessor")]

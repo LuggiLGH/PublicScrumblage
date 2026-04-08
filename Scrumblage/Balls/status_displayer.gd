@@ -14,13 +14,13 @@ func _ready():
 	
 func update(icon_path,value):
 	if status_dict.keys().has(icon_path):
-		if value==-1:
+		if value<=0:
 			var icon = status_dict[icon_path]
 			status_dict.erase(icon_path)
 			icon.queue_free()
 		else:
 			status_dict[icon_path].update_value(value)
-	elif value!=-1:
+	elif value>0:
 		var new_icon = STATUS_ICON.instantiate()
 		h_box_container.add_child(new_icon)
 		status_dict[icon_path]=new_icon

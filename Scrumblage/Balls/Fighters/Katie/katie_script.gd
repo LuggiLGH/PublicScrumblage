@@ -76,18 +76,23 @@ func ability():
 	clone.set_team(ball.team)
 	clone.get_node("TurretScript").katie=ball
 
+var scrap_boost=0.0
 func scrap_meter():
-	if meter_manager.meter>50:
-		ability()
-		meter_manager.clear_meter()
-		meter_manager.gain_meter(meter_manager.meter-50) 
-	else:
-		meter_manager.gain_meter(50)
+	SoundQueue.play("res://Sounds/Quake_ammo_pickup_remastered.wav")
+	scrap_boost=50
+	#StatusEffectManager.set_effect(ball,"BARRIER",5)
+	
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
 		return
+		
+	if scrap_boost>0.0:
+		var extra_gain = min(20*delta,max(0,scrap_boost-20*delta))
+		scrap_boost-=extra_gain
+		meter_manager.gain_meter(extra_gain)
+		
 	#wave_pattern+=delta*25
-	meter_manager.gain_meter(6.65*delta) 
+	meter_manager.gain_meter(7.5*delta) 
 	#toggle_timer+=delta
 	
 	

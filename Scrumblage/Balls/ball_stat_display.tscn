@@ -176,7 +176,7 @@ layout_mode = 0
 offset_right = 480.0
 offset_bottom = 86.0
 texture_progress = ExtResource("3_4hbh5")
-tint_progress = Color(0.6566691, 0.31232435, 0.87754583, 1)
+tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
 
 [node name="HealthLabel" type="Label" parent="BattleBar/Healthbar/Healthbar" unique_id=1229604741]
 layout_mode = 0

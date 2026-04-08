@@ -55,6 +55,7 @@ func check_apply(ball)->bool:
 	
 	
 func set_target(ball,value,data):
+	baller=ball
 	ball.tree_exiting.connect(queue_free)
 
 func delete():

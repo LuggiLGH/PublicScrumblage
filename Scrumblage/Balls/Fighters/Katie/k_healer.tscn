@@ -15,7 +15,7 @@ friction = 0.0
 radius = 55.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tahpy"]
-radius = 222.009
+radius = 246.00203
 
 [node name="KatieHealer" type="RigidBody2D" unique_id=753854148]
 collision_layer = 113
@@ -71,7 +71,7 @@ max_health = 25.0
 
 [node name="DottedLines" type="Sprite2D" parent="." unique_id=524354069]
 modulate = Color(2.2140146e-06, 0.59673566, 0.4882775, 0.36078432)
-scale = Vector2(0.58, 0.58)
+scale = Vector2(0.63, 0.63)
 texture = ExtResource("9_vnr8g")
 
 [node name="HealingZone" type="Area2D" parent="." unique_id=877113499]

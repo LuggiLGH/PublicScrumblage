@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="15_kq1fk"]
 [ext_resource type="AudioStream" uid="uid://dcghvlqja8mrg" path="res://Sounds/VSNames/name_phil.wav" id="15_yq6ft"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="16_8pvch"]
+[ext_resource type="Texture2D" uid="uid://ddot855flkw6t" path="res://Balls/Fighters/Dante/DanteVs.png" id="17_8wqwa"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="18_bd6ta"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -68,7 +69,7 @@ ball = NodePath("..")
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
-scale = Vector2(0.43, 0.43)
+scale = Vector2(0.415, 0.415)
 texture = ExtResource("5_ipy4t")
 
 [node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
@@ -126,9 +127,9 @@ z_index = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
 offset_left = 225.0
-offset_top = 37.0
+offset_top = 32.0
 offset_right = 439.0
-offset_bottom = 106.0
+offset_bottom = 101.0
 text = "ME"
 label_settings = ExtResource("16_8pvch")
 vertical_alignment = 1
@@ -151,12 +152,12 @@ name_sound = ExtResource("15_yq6ft")
 name_text = "Phil"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -414.00006
-offset_top = -355.99997
-offset_right = 585.99994
-offset_bottom = 1044.0
+offset_left = -460.00006
+offset_top = -297.99997
+offset_right = 539.99994
+offset_bottom = 1102.0
 scale = Vector2(0.91, 0.91)
-texture = null
+texture = ExtResource("17_8wqwa")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.27267674, 0.78923595, 0.3962646, 1)

@@ -23,7 +23,7 @@ func _ready():
 	update_health(health_component.health)
 	
 func update_health(val):
-	if val>=1:
+	if val>=1 or val==0:
 		val=int(floor(val))
 	else:
 		val = floor(val*10.0)/10.0

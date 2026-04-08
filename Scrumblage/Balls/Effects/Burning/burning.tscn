@@ -78,6 +78,7 @@ point_count = 3
 script = ExtResource("1_snnav")
 gpu_particles_2d = NodePath("CPUParticles2D")
 have_icon = true
+icon_effect = "res://Balls/Effects/Burning/StatusIconBurning.png"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=844029790]
 scale = Vector2(0.5, 0.5)

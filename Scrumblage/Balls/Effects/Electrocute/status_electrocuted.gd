@@ -8,6 +8,7 @@ var ongoing_stuns=0
 func _init():
 	EventManager._successfully_damaged_.connect(stuncheck)
 
+
 func check_apply(ball)->bool:
 	if !super(ball):
 		return false
@@ -19,9 +20,11 @@ func check_apply(ball)->bool:
 func set_target(ball,value,data):
 	super(ball,value,data)
 	electrocute(ball,value)
+	
 
 func update(value,data):
 	electrocute(pot_bol,value)
+	
 	return self
 	
 func stuncheck(data):
@@ -42,7 +45,6 @@ func stuncheck(data):
 
 func electrocute(ball:BallBodyBase,strength:int):
 	ongoing_stuns+=1
-	set_counter(ongoing_stuns)
 	pot_bol=ball
 	await STimer.delay(1.65)
 	if !is_instance_valid(ball):
@@ -55,10 +57,17 @@ func electrocute(ball:BallBodyBase,strength:int):
 		return
 	ball.stat_controller.remove_modifier("STUNSTOP")
 	ongoing_stuns-=1
-	set_counter(ongoing_stuns)
 	if ongoing_stuns<=0:
+		print("hi")
+		set_counter(-1)
+		queing=true
 		queue_free()
-	
+		
+
+var queing=false
 func _process(delta):
-	if baller!=null:
+	if baller!=null and !queing:
 		gpu_particles_2d.global_position=baller.global_position
+		set_counter(ongoing_stuns)
+		
+		

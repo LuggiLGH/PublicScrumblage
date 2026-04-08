@@ -34,10 +34,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7vwv"]
-radius = 39.464943
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_wkkb8"]
-radius = 23.090292
+radius = 52.463715
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_paf82"]
 radius = 279.0287
@@ -58,7 +55,7 @@ angular_damp_mode = 1
 script = ExtResource("1_ulrvk")
 ball_scale = 1.1
 velocity = 400.0
-bounce_speed_boost = 800.0
+bounce_speed_boost = 760.0
 normalizer_rate = 50.0
 
 [node name="AxomScript" type="Node" parent="." unique_id=802057626]
@@ -67,7 +64,7 @@ script = ExtResource("2_8taed")
 [node name="ContactDamager" type="Node" parent="." unique_id=753650981 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_tbgl5")
 ball = NodePath("..")
-contact_damage = 3.0
+contact_damage = 4.0
 knockback = 200.0
 crit_chance = 0.12
 crit_multiplier = 1.5
@@ -113,14 +110,12 @@ texture = ExtResource("8_y4s0r")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_57p8m")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 9.0
 normalizer_rate = 10.0
-bounce_spin_boost = -4.0
+bounce_spin_boost = -7.0
 flipper_min = 10.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
@@ -148,19 +143,9 @@ scale = Vector2(0.45, 0.45)
 texture = ExtResource("12_paf82")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(9, 0)
+position = Vector2(14, 0)
 rotation = 1.5707964
 shape = SubResource("CircleShape2D_j7vwv")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=517299361]
-position = Vector2(50.95999, -46)
-rotation = 1.5707964
-shape = SubResource("CircleShape2D_wkkb8")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1713438119]
-position = Vector2(50.95999, 46)
-rotation = 1.5707964
-shape = SubResource("CircleShape2D_wkkb8")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_i3jd3")
@@ -243,7 +228,7 @@ offset_right = 447.0
 texture = ExtResource("19_iwe6b")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.93337756, 0.4860336, 0.059266992, 1)
+modulate = Color(1, 0.43715245, 0.03132595, 1)
 grid_value = Vector2(0.6551724, -0.32413793)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

@@ -3,17 +3,16 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_wpiek"]
 [ext_resource type="Script" uid="uid://31gw0c6eld3d" path="res://Balls/Fighters/Okina/okina_script.gd" id="2_i1v7n"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_hhj4o"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_wmol3"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_ghjk5"]
-[ext_resource type="Texture2D" uid="uid://cxiwubpnbqtum" path="res://Balls/Fighters/Okina/Okina.png" id="6_medgf"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_m0unr"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_hpth3"]
+[ext_resource type="Texture2D" uid="uid://cmwr62ef5iyby" path="res://Balls/Fighters/Okina/Okina_Default.png" id="5_i1v7n"]
+[ext_resource type="Texture2D" uid="uid://bc3mdxgfj7r8n" path="res://Balls/Fighters/Okina/Okina_Hurt.png" id="6_medgf"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_clhvo"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_yffcm"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_cmpak"]
+[ext_resource type="Texture2D" uid="uid://bbke5k1qk4qvy" path="res://Balls/Fighters/Okina/Okina_Sword.png" id="11_oe6ft"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_nsyjo"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_on5wb"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_p52be"]
-[ext_resource type="Texture2D" uid="uid://vorlqay01uib" path="res://Balls/Fighters/Hiro/Hiro_ClackSword.png" id="15_k0a4j"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_7b4sf"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_ak8om"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_4000h"]
@@ -25,9 +24,6 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_medgf"]
-size = Vector2(75, 352)
 
 [node name="OkinaBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -53,47 +49,27 @@ script = ExtResource("2_i1v7n")
 script = ExtResource("3_hhj4o")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1128721751 node_paths=PackedStringArray("ball")]
-script = ExtResource("4_wmol3")
-ball = NodePath("..")
-
-[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("visuals") instance=ExtResource("5_ghjk5")]
-visuals = NodePath("..")
-
-[node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
-scale = Vector2(1.3, 1.3)
-texture = ExtResource("6_medgf")
-
-[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2042561764]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(1.3, 1.3)
-texture = ExtResource("6_medgf")
-
-[node name="HealthLabel" parent="Visuals" unique_id=317208716 node_paths=PackedStringArray("health_component") instance=ExtResource("8_m0unr")]
-offset_left = -43.0
-offset_top = 43.0
-offset_right = 43.0
-offset_bottom = 112.0
-health_component = NodePath("../../HealthManager")
-metadata/_edit_use_anchors_ = true
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_hpth3")]
+ball = NodePath("..")
+
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+texture = ExtResource("5_i1v7n")
+
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+texture = ExtResource("6_medgf")
+
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_clhvo")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 0.5
 normalizer_rate = 5.0
 bounce_spin_boost = 0.01
-cleave = true
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
-scale = Vector2(0.3, 0.3)
 script = ExtResource("10_yffcm")
 ball = NodePath("../..")
 
@@ -102,7 +78,6 @@ script = ExtResource("11_cmpak")
 rotater = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("12_nsyjo")]
-position = Vector2(84, 0)
 collision_layer = 96
 collision_mask = 96
 ball = NodePath("../../../..")
@@ -111,16 +86,10 @@ ball = NodePath("../../../..")
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
-position = Vector2(152.99998, 0)
+position = Vector2(175.99997, 0)
 rotation = 1.5707964
-scale = Vector2(1.6, 2.2)
-texture = ExtResource("15_k0a4j")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(217, 0)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_medgf")
-debug_color = Color(0.881666, 0.2687253, 0.5246792, 0.41960785)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("11_oe6ft")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_on5wb")
@@ -131,6 +100,9 @@ script = ExtResource("14_p52be")
 ball = NodePath("../../../../..")
 damage = 4
 knockback = 250.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=422342694]
+polygon = PackedVector2Array(351, 1, 282, -40, 73, -16, 73, 29, 281, 45)
 
 [node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("17_7b4sf")]
 ball = NodePath("..")
@@ -165,10 +137,10 @@ metadata/_edit_use_anchors_ = true
 metadata/_edit_use_anchors_ = true
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="3" unique_id=1728433949]
-texture = ExtResource("6_medgf")
+texture = ExtResource("5_i1v7n")
 metadata/_edit_use_anchors_ = true
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(508223044, 196405612) index="2" unique_id=1685678756]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(508223044, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.56078434, 0.92941177, 0.7254902, 1)
 text = "\"Couldn't break my smile.\""
 
@@ -179,5 +151,6 @@ text = "\"Couldn't break my smile.\""
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
 
+[editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

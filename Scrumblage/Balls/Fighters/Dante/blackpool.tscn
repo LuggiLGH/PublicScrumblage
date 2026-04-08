@@ -4,6 +4,15 @@
 [ext_resource type="Script" uid="uid://hm2jf6xqa7xj" path="res://Balls/Fighters/Dante/blackpool.gd" id="2_6hbod"]
 [ext_resource type="Texture2D" uid="uid://b66v2hf5ajcvm" path="res://Balls/Fighters/Dante/DanteShadow.png" id="3_1xktn"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_6hbod"]
+[ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="5_1xktn"]
+
+[sub_resource type="Curve" id="Curve_kwvg3"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1509434, 0.07857442), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.024042197, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_tjb2k"]
+offsets = PackedFloat32Array(0, 0.34171596, 0.7056213, 0.8949704, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.1743935, 0.062171165, 0.21695669, 1, 0.49249196, 0.20435852, 0.6715278, 1, 0.2418, 0.24673998, 0.39, 0.9098039, 0.2418, 0.24673998, 0.39, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o52gh"]
 radius = 120.20815
@@ -27,6 +36,28 @@ clip_children = 2
 z_index = -1
 texture = ExtResource("1_o52gh")
 
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Blackpool" unique_id=1745476802]
+position = Vector2(0, 176)
+amount = 12
+texture = ExtResource("5_1xktn")
+lifetime = 2.0
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(120, 10)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 350.0
+angular_velocity_min = -100.0
+angular_velocity_max = -100.0
+orbit_velocity_min = -0.1
+orbit_velocity_max = 0.1
+scale_amount_min = 0.7
+scale_amount_max = 0.7
+scale_amount_curve = SubResource("Curve_kwvg3")
+color_ramp = SubResource("Gradient_tjb2k")
+
 [node name="Area2D" type="Area2D" parent="Blackpool" unique_id=1339603544 groups=["BlackPool"]]
 collision_layer = 2147483648
 collision_mask = 96
@@ -36,11 +67,11 @@ shape = SubResource("CircleShape2D_o52gh")
 
 [node name="DanteShadow" type="Sprite2D" parent="Blackpool" unique_id=5424341]
 position = Vector2(-1.999999, 2.999999)
-scale = Vector2(0.43, 0.43)
+scale = Vector2(0.415, 0.415)
 texture = ExtResource("3_1xktn")
 
 [node name="Loop" type="Node" parent="." unique_id=615461693]
 script = ExtResource("4_6hbod")
-delay_time = 0.4
+delay_time = 0.125
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1864100962]

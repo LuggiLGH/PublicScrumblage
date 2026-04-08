@@ -61,7 +61,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_y5rll")
 ball_scale = 1.1
-velocity = 500.0
+velocity = 480.0
 bounce_speed_boost = 440.0
 normalizer_rate = 25.0
 
@@ -114,7 +114,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 script = ExtResource("9_n0d36")
 ball = NodePath("..")
 rotation_rate = 3.0
-normalizer_rate = 9.0
+normalizer_rate = 10.0
 bounce_spin_boost = 6.5
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=85041874 node_paths=PackedStringArray("ball")]
@@ -140,6 +140,7 @@ script = ExtResource("22_511fm")
 ball = NodePath("../../../../..")
 damage = 2
 knockback = 0.5
+crit_chance = 0.0
 stat_name = "HitboxDamager1"
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1372643738]
@@ -196,7 +197,7 @@ stat_name = "ClashBouncer2"
 [node name="HitboxDamager" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=468285166 node_paths=PackedStringArray("ball")]
 script = ExtResource("22_511fm")
 ball = NodePath("../../../../..")
-knockback = 1.0
+knockback = 0.7
 crit_chance = 0.0
 stat_name = "HitboxDamager2"
 
@@ -233,7 +234,7 @@ stat_name = "ClashBouncer2a"
 script = ExtResource("22_511fm")
 ball = NodePath("../../../../..")
 damage = 1.0
-knockback = 1.0
+knockback = 0.3
 crit_chance = 0.0
 stat_name = "HitboxDamager2a"
 
@@ -250,7 +251,7 @@ script = ExtResource("9_n0d36")
 ball = NodePath("..")
 rotation_rate = 0.2
 normalizer_rate = 9.0
-bounce_spin_boost = 10.0
+bounce_spin_boost = 9.0
 stat_name = "Rotater3"
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater3" unique_id=1147448704 node_paths=PackedStringArray("ball")]
@@ -278,6 +279,7 @@ script = ExtResource("22_511fm")
 ball = NodePath("../../../../..")
 damage = 5.0
 knockback = 200.0
+crit_chance = 0.0
 stat_name = "HitboxDamager3"
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater3/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1010969241]
@@ -325,12 +327,11 @@ scale = Vector2(0.975, 1)
 text = "HONG THE ARMAMENT DEVIL"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "On full meter she swaps between her three weapons and trigger a weapon ability.
-Comboing enemies increases swap
-rate."
+text = "On full meter she weapon swaps and triggers an ability.
+Combos increases swap rate."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "DexterKW"
+text = "TyrantRaveEX / DexterKW"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_awuvj")

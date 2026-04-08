@@ -29,7 +29,7 @@ scale_curve = SubResource("CurveTexture_nhl54")
 script = ExtResource("1_65741")
 gpu_particles_2d = NodePath("GPUParticles2D")
 have_icon = true
-icon_effect = "res://Balls/Effects/Toxic/toxicsymbol.png"
+icon_effect = "res://Balls/Effects/Toxic/toxic.png"
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=920124241]
 emitting = false

@@ -80,7 +80,7 @@ func burn(ball):
 	baller=ball
 	if counter<=0:
 		queue_free()
-	
+	set_counter(counter)
 	await STimer.delay(1)
 	if exploded:
 		return

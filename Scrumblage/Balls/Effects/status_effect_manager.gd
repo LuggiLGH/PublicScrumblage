@@ -12,7 +12,7 @@ var effect_list = {
 	"PETRIFY":preload("res://Balls/Effects/Petrify/petrify.tscn"),
 	"SPOOKED":preload("res://Balls/Effects/Spooked/spooked.tscn"),
 	"BARRIER":preload("res://Balls/Effects/Barrier/barrier.tscn"),
-	"BRITTLE":preload("res://Balls/Effects/Brittle/brittle.tscn")
+	"FRAIL":preload("res://Balls/Effects/Frail/frail.tscn")
 }
 
 var effected = {

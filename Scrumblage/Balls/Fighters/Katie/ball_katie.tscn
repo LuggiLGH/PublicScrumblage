@@ -27,8 +27,11 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_f665h"]
-radius = 33.5
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qaflo"]
+size = Vector2(68.5, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_odj6c"]
+size = Vector2(48, 26)
 
 [node name="KatieBall" type="RigidBody2D" unique_id=16634689]
 collision_layer = 112
@@ -74,7 +77,7 @@ ball = NodePath("..")
 rotation_rate = 5.0
 normalizer_rate = 10.0
 bounce_spin_boost = 5.0
-flipper_min = 3.5
+flipper_min = 4.5
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1578197751 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -91,8 +94,12 @@ collision_mask = 32
 ball = NodePath("../../../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1115975267]
-position = Vector2(27.46, 0)
-shape = SubResource("CircleShape2D_f665h")
+position = Vector2(24.209991, 0)
+shape = SubResource("RectangleShape2D_qaflo")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1860663667]
+position = Vector2(-35.04001, 0)
+shape = SubResource("RectangleShape2D_odj6c")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1401720577 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_7e6m6")
@@ -107,7 +114,7 @@ damage = 2
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=387217753]
-position = Vector2(-16.00003, 0)
+position = Vector2(-16.00003, -5)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("14_t0m3m")
 
@@ -153,13 +160,15 @@ scale = Vector2(1.1, 1.1)
 texture = ExtResource("17_t0m3m")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0, 1, 0.82044625, 1)
-grid_value = Vector2(-0.6758621, 0)
+modulate = Color(0.4834679, 1, 0.60404193, 1)
+grid_value = Vector2(-0.51724136, -0.3034483)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="5" unique_id=2127130666]
-offset_left = -98.0
-offset_right = -58.0
-grid_value = Vector2(-0.6758621, 0)
+offset_left = -75.0
+offset_top = -44.0
+offset_right = -35.0
+offset_bottom = -4.0
+grid_value = Vector2(-0.51724136, -0.3034483)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(250334219, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.4862745, 0.9019608, 0.75686276, 1)

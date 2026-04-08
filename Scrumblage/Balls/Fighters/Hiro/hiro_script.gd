@@ -92,7 +92,7 @@ func level_up():
 			sc.set_base_stat("Rotater.bounce_spin_boost",6)
 			sc.set_base_stat("Rotater.rotation_rate",3.5)
 			popup_effect()
-			$GainHit.multiplier=3.15*level_scaler()
+			$GainHit.multiplier=3*level_scaler()
 		if level==3:
 			sc.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
 			sc.set_base_stat("HitboxDamager.damage",10)
@@ -105,7 +105,7 @@ func level_up():
 			sc.set_base_stat("Ball.bounce_speed_boost",420)
 			sc.set_base_stat("Rotater.bounce_spin_boost",9)
 			sc.set_base_stat("Rotater.rotation_rate",2)
-			sc.set_base_stat("Rotater.normalizer_rate",10)
+			sc.set_base_stat("Rotater.normalizer_rate",11)
 			sc.set_base_stat("ClashBouncer.cleave",true)
 			
 			sc.set_base_stat("Mood.trigger_chance",0.3)
@@ -114,7 +114,7 @@ func level_up():
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible=true
 			popup_effect()
 		
-	$GainHurt.multiplier=level_scaler()*2.5
+	$GainHurt.multiplier=level_scaler()*2
 			
 func popup_effect():
 	return

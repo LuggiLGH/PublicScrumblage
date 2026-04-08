@@ -61,14 +61,19 @@ func rank_up_sound():
 	match current_rank:
 		1:
 			SoundQueue.play("res://Balls/Effects/Combo/demonic.mp3")
+			PopUpManager.pop_text("DEMONIC",baller.global_position)
 		2:
 			SoundQueue.play("res://Balls/Effects/Combo/cathartic.mp3")
+			PopUpManager.pop_text("CATHARTIC",baller.global_position)
 		3:
 			SoundQueue.play("res://Balls/Effects/Combo/BLOODY.mp3")
+			PopUpManager.pop_text("BLOODY!",baller.global_position)
 		4:
 			SoundQueue.play("res://Balls/Effects/Combo/APOCALYTIC.mp3")
+			PopUpManager.pop_text("APOCALYPTIC!!",baller.global_position)
 		5:
 			SoundQueue.play("res://Balls/Effects/Combo/SACRILEGIOUS.mp3")
+			PopUpManager.pop_text("SACRILEGIOUS!!!",baller.global_position)
 			
 func update_rank_symbol():
 	match current_rank:

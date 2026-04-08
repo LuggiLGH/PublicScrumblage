@@ -34,9 +34,13 @@ func set_wall(turret1,turret2):
 var wall_setted=false
 	
 func _physics_process(delta):
-	if HitstopManager.hitstopped or !wall_setted:
+	if HitstopManager.hitstopped:
 		visible=false
 		return
+	if !wall_setted:
+		visible=false
+		return
+		
 	if !is_instance_valid(ball) or !is_instance_valid(ball_2):
 		toggle(false)
 		queue_free()

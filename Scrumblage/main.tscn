@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="2_82xsv"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_82xsv"]
+[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="2_getpj"]
+[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="3_getpj"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://confetti_cannon.gd" id="4_074og"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://Confetti.tscn" id="5_cegan"]
@@ -18,6 +18,7 @@
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="14_w48qg"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://crit_effect.tscn" id="16_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="16_82xsv"]
+[ext_resource type="Texture2D" uid="uid://ppe2ljws0l8n" path="res://Assets/VS_2.png" id="16_getpj"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
 [ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="19_cegan"]
 
@@ -62,8 +63,8 @@ fill_to = Vector2(0.47350428, 1)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("3_82xsv")
-ball2_res = ExtResource("2_82xsv")
+ball1_res = ExtResource("2_getpj")
+ball2_res = ExtResource("3_getpj")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -250,7 +251,7 @@ rotation = 0.18041053
 
 [node name="VS" type="Sprite2D" parent="VS/Left/FlameLeft" unique_id=1573219939]
 z_index = 2
-position = Vector2(1076.6443, 842.48755)
+position = Vector2(1027.4558, 851.45917)
 rotation = -0.18041053
 texture = ExtResource("11_ycdy4")
 
@@ -294,7 +295,7 @@ autowrap_mode = 1
 
 [node name="ACMarker" type="Marker2D" parent="VS/Left" unique_id=1175942611]
 z_index = 1
-position = Vector2(278, 911)
+position = Vector2(278, 903)
 
 [node name="Right" type="Node2D" parent="VS" unique_id=952523888]
 
@@ -335,9 +336,15 @@ color = Color(0.004681678, 0.50590795, 0.7754403, 1)
 range_item_cull_mask = 1024
 texture = SubResource("GradientTexture2D_yaehf")
 
+[node name="VS" type="Sprite2D" parent="VS/Right/FlameRight" unique_id=1506705222]
+z_index = 2
+position = Vector2(36.799335, 1032.1487)
+rotation = -0.18041053
+texture = ExtResource("16_getpj")
+
 [node name="ACMarker" type="Marker2D" parent="VS/Right" unique_id=188018523]
 z_index = 1
-position = Vector2(1021, 911)
+position = Vector2(1021, 903)
 
 [node name="SplashName" type="Label" parent="VS/Right" unique_id=482404452]
 offset_left = 1231.0

@@ -82,11 +82,9 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1211308868]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=950431180 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=950431180 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_dxpuj")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 4.0
 normalizer_rate = 16.0
 bounce_spin_boost = 9.0
@@ -109,9 +107,8 @@ ball = NodePath("../../../..")
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=107608018]
 process_mode = 3
-position = Vector2(0, -2)
 rotation = 1.587204
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.16, 0.16)
 texture = ExtResource("11_n4k4t")
 
 [node name="WeaponSpawn" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=436136775]
@@ -164,9 +161,9 @@ process_mode = 3
 z_index = 1
 layout_mode = 0
 offset_left = 243.0
-offset_top = 48.0
-offset_right = 343.0
-offset_bottom = 118.0
+offset_top = 44.0
+offset_right = 398.0
+offset_bottom = 114.0
 pivot_offset = Vector2(50, 35)
 text = "Sketch Rate:"
 label_settings = ExtResource("21_aqo68")
@@ -185,7 +182,7 @@ scale = Vector2(0.92, 0.92)
 texture = ExtResource("20_aqo68")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(824293210, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.8785607, 0.89696205, 0.016945358, 1)
+modulate = Color(0.62446165, 0.8783443, 0.19475925, 1)
 grid_value = Vector2(-0.5103448, -0.9517241)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(824293210, 1935891313) index="5" unique_id=2127130666]

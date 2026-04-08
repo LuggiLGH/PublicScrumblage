@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_lpkoy"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_u0pjf"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_1kdai"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_vhxy6"]
+[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/GainHurt.gd" id="5_nkud6"]
 [ext_resource type="Texture2D" uid="uid://ctpmlgxoomc6h" path="res://Balls/Fighters/Tsumi/Clone_Hiro_Clack1.png" id="6_rdyw8"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_qelvv"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_cxmt8"]
@@ -48,9 +50,19 @@ bounce_speed_boost = 320.0
 [node name="HiroScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_rdyw8")
 
-[node name="Looper" type="Node" parent="HiroScript" unique_id=1410753987]
+[node name="Looper" type="Node" parent="HiroScript" unique_id=957850432]
 script = ExtResource("3_lpkoy")
-delay_time = 5.0
+delay_time = 8.0
+
+[node name="GainHit" type="Node" parent="HiroScript" unique_id=2026999138 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_vhxy6")
+id = "Sword"
+multiplier = 5.0
+meter_manager = NodePath("../../MeterManager")
+
+[node name="GainHurt" type="Node" parent="HiroScript" unique_id=816499966 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("5_nkud6")
+meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_u0pjf")
@@ -71,11 +83,9 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_qelvv")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 4.5
 bounce_spin_boost = 3.5
 

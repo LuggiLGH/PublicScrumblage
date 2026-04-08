@@ -3,7 +3,7 @@ extends BehaviourScript
 const BLACKPOOL = preload("uid://bwy8pgobgedg7")
 @onready var detector = $"../Detector"
 
-var duration:float=6.0
+var duration:float=8.0
 
 func _ready():
 	super()
@@ -47,7 +47,8 @@ func hide(truefalse:bool):
 	hidden=truefalse
 	
 	if hidden:
-		sc.set_base_stat("Ball.velocity",950)
+		SoundQueue.play("res://Sounds/fast-dark-woosh.wav",0.85+randf()*0.3,0.4)
+		sc.set_base_stat("Ball.velocity",900)
 		sc.set_base_stat("Ball.normalizer_rate",999)
 		ball.set_velocity(ball.get_velocity().normalized()*250)
 	else:
@@ -65,12 +66,12 @@ func hide(truefalse:bool):
 @onready var build_rate = $"../StatsUI/BallStatDisplay/BattleBar/BuildRate"
 
 var meter_gain_rate =0.0
-var base_gain_rate=5
+var base_gain_rate=7.5
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	meter_gain_rate+=6.5*delta
+	meter_gain_rate+=3*delta
 	build_rate.text = str(int(meter_gain_rate))+" meter/s"
 	
 	meter_manager.gain_meter(meter_gain_rate*delta)
@@ -85,6 +86,7 @@ func _physics_process(delta):
 func create_pool():
 	meter_gain_rate=base_gain_rate
 	
+	SoundQueue.play("res://Sounds/dark-techno-fx-dark-shot.wav",1,0.65)
 	var new_pool = BLACKPOOL.instantiate()
 	ball.get_parent().add_child(new_pool)
 	new_pool.global_position=ball.global_position

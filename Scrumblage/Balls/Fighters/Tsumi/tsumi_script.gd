@@ -3,6 +3,7 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 var active:bool=false
 var spawn_pool = {
+	"Vee":preload("res://Balls/Fighters/Tsumi/clone_vee.tscn"),
 	"Tablet":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
 	"Mandalyn":preload("res://Balls/Fighters/Tsumi/clone_mandalyn.tscn"),
 	"Hiro":preload("res://Balls/Fighters/Tsumi/clone_hiro.tscn"),

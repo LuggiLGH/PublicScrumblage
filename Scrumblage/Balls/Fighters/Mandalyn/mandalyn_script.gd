@@ -177,7 +177,7 @@ func deactivate_fist():
 	
 	rotater.spin_bounce_boost()
 
-var g_meter=5
+var g_meter=6
 var l_meter=25
 	
 func _physics_process(delta):

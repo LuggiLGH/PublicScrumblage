@@ -23,7 +23,7 @@ func check_s(data):
 			if data.get("RANK",1)!=5:
 				return
 				
-			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"))
+			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/RADIO.mp3")
 			$"../Visuals/Install".visible=true
 			installed=true
 	else:
@@ -138,7 +138,7 @@ func cycle_weapons():
 var odachi_timer:float=0.0
 func ODACHI_SPECIAL():
 	SoundQueue.play("res://Sounds/wind-slash-sfx_A.wav")
-	rotater.set_a_velocity(rotater.spin_dir*22)
+	rotater.set_a_velocity(rotater.spin_dir*25)
 	odachi.visible=false
 	odachi_active.visible=true
 	
@@ -148,9 +148,10 @@ func ODACHI_SPECIAL():
 	sc.add_modifier("HitboxDamager.damage",0,2,"ODACHISPECIAL")
 	sc.add_modifier("Hitbox.tick_wait",2,0.2,"ODACHISPECIAL")
 	sc.add_modifier("HitboxDamager.knockback",2,0,"ODACHISPECIAL")
+	sc.add_modifier("Rotater.normalizer_rate",0,3,"ODACHISPECIAL")
 	sc.add_modifier("HitboxDamager.self_knockback",2,0,"ODACHISPECIAL")
 	sc.add_modifier("Mood.disabled",2,true,"ODACHISPECIAL")
-	odachi_timer=1.2
+	odachi_timer=1
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]
@@ -168,9 +169,7 @@ func hit_process(data):
 		var scaler=1.0
 		meter_manager.gain_meter(dmg*7.5)
 		
-		if type=="WEAPON":
-			dmg=max(dmg,2)
-		dmg*=8
+		dmg*=7
 		
 		if !victim.is_in_group("Main"):
 			scaler=Global.ALT_SCALE
@@ -180,7 +179,7 @@ func hit_process(data):
 			attacker.queue_free()
 		
 	if victim==ball:
-		dmg*=0.5
+		dmg*=0.75
 		var effects = StatusEffectManager.get_effects(ball)
 		var eff = effects.get("COMBO",null)
 		if eff != null:
