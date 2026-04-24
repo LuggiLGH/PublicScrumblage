@@ -22,7 +22,6 @@ func _process(delta):
 		timer = 0.0
 		pick_new_target()
 	
-	# Smooth movement toward target
 	position = position.lerp(target_pos, move_speed * delta)
 	
 var last_dir: Vector2 = Vector2.ZERO

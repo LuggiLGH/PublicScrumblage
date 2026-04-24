@@ -6,7 +6,7 @@ signal stat_changed(stat_name, value)
 var base_stats := {}
 var modifiers := {}
 var final_stats := {}
-var stat_aliases := {} # stat -> [aliases]
+var stat_aliases := {} #stat => [aliases]
 
 enum ModType { ADD, MUL, OVERRIDE }
 
@@ -20,10 +20,7 @@ class Modifier:
 		value = _value
 		id = _id
 
-# ------------------------
-# Alias System
-# ------------------------
-
+##Add alias for certain stats so that the stat modifier can share between them
 func add_alias(stat: String, alias: String):
 	if not stat_aliases.has(stat):
 		stat_aliases[stat] = []
@@ -31,14 +28,11 @@ func add_alias(stat: String, alias: String):
 	if alias not in stat_aliases[stat]:
 		stat_aliases[stat].append(alias)
 
-# ------------------------
-# Modifiers
-# ------------------------
 
 func add_modifier(stat: String, type: int, value, id: String):
 	_apply_modifier(stat, type, value, id)
 
-	# Apply to aliased stats
+	##Apply to aliased stats
 	for s in base_stats.keys():
 		if stat_aliases.has(s) and stat in stat_aliases[s]:
 			_apply_modifier(s, type, value, id)
@@ -58,9 +52,6 @@ func remove_modifier(id: String):
 				arr.remove_at(i)
 		recalculate(stat)
 
-# ------------------------
-# Calculation
-# ------------------------
 
 func recalculate(stat: String):
 	var base = base_stats.get(stat, null)
@@ -75,7 +66,7 @@ func recalculate(stat: String):
 		mul = Vector2(1, 1)
 
 	if typeof(base) == TYPE_INT or typeof(base) == TYPE_FLOAT or typeof(base) == TYPE_VECTOR2:
-		var mods = modifiers.get(stat, null) # FIXED shadowing bug
+		var mods = modifiers.get(stat, null)
 
 		if mods != null:
 			for mod in mods:
@@ -106,9 +97,6 @@ func recalculate(stat: String):
 		final_stats[stat] = final_value
 		stat_changed.emit(stat, final_value)
 
-# ------------------------
-# Base Stats
-# ------------------------
 
 func set_base_stat(stat, value):
 	var is_new = not base_stats.has(stat)

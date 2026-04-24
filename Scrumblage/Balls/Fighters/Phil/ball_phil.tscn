@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://oojdxebvmvvi" path="res://Balls/Fighters/Phil/Phil.png" id="6_orr1p"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_meupe"]
 [ext_resource type="Texture2D" uid="uid://cw1a4vkpdbw6k" path="res://Balls/Fighters/Phil/PhilOw.png" id="10_jnfyr"]
+[ext_resource type="Texture2D" uid="uid://b0cn7f4c3uy1i" path="res://Balls/Fighters/Phil/PhilKissed.png" id="11_d1dow"]
 [ext_resource type="Texture2D" uid="uid://cigxptdere5gn" path="res://Balls/Fighters/Phil/PhilWise.png" id="11_meupe"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="11_tm0tn"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="12_orr1p"]
@@ -99,6 +100,12 @@ visible = false
 position = Vector2(0.21546973, 0)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_meupe")
+
+[node name="Ugh" type="Sprite2D" parent="Visuals" unique_id=1409337739]
+visible = false
+position = Vector2(0.21546973, 0)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_d1dow")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
 shape = SubResource("CircleShape2D_0xm2m")

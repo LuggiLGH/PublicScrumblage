@@ -1,6 +1,7 @@
-res://Balls/Effects/
 res://
+res://Balls/Fighters/Pootis/pbust/
 res://Balls/Components/
+res://Balls/Effects/
 res://Balls/Fighters/Hong/
 res://Teams/
 res://Balls/
@@ -19,4 +20,3 @@ res://Balls/Fighters/Hyla/
 res://Balls/Fighters/Beta/
 res://Balls/Fighters/Vee/
 res://Balls/Fighters/Hiro/
-res://Balls/Fighters/Kordell/

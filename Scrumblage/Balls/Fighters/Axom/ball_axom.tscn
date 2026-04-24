@@ -22,8 +22,8 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="16_ackxd"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="17_t7xax"]
 [ext_resource type="Texture2D" uid="uid://c7w42t6fr7rqe" path="res://Balls/Fighters/Axom/Axom_VS.png" id="19_iwe6b"]
-[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Sounds/VSNames/name_hiro.wav" id="20_lc053"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="23_wkkb8"]
+[ext_resource type="AudioStream" uid="uid://br6un8h3pu0hr" path="res://Sounds/VSNames/name_axom.wav" id="24_j7vwv"]
 [ext_resource type="Texture2D" uid="uid://best7133458si" path="res://Balls/Fighters/Axom/TeethMove.png" id="25_j7vwv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -37,7 +37,7 @@ radius = 70.0
 radius = 52.463715
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_paf82"]
-radius = 279.0287
+radius = 289.00174
 
 [node name="AxomBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -54,9 +54,9 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_ulrvk")
 ball_scale = 1.1
-velocity = 400.0
-bounce_speed_boost = 760.0
-normalizer_rate = 50.0
+velocity = 320.0
+bounce_speed_boost = 600.0
+normalizer_rate = 30.0
 
 [node name="AxomScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_8taed")
@@ -66,6 +66,7 @@ script = ExtResource("2_tbgl5")
 ball = NodePath("..")
 contact_damage = 4.0
 knockback = 200.0
+self_knockback = 400.0
 crit_chance = 0.12
 crit_multiplier = 1.5
 hitstop_override = 0.23
@@ -113,9 +114,9 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_57p8m")
 ball = NodePath("..")
-rotation_rate = 9.0
+rotation_rate = 8.0
 normalizer_rate = 10.0
-bounce_spin_boost = -7.0
+bounce_spin_boost = 0.0
 flipper_min = 10.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
@@ -143,7 +144,7 @@ scale = Vector2(0.45, 0.45)
 texture = ExtResource("12_paf82")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(14, 0)
+position = Vector2(21, 0)
 rotation = 1.5707964
 shape = SubResource("CircleShape2D_j7vwv")
 
@@ -158,7 +159,7 @@ script = ExtResource("11_sqjl2")
 ball = NodePath("../../../../..")
 damage = 1.0
 knockback = 0.5
-self_knockback = 300.0
+self_knockback = 0.0
 crit_chance = 0.0
 hitstop_override = 0.05
 hurt_sfx = "res://Sounds/smackerel.wav"
@@ -169,6 +170,7 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("15_ljl0p")
 hitprocessor = NodePath("../HitProcessor")
+max_health = 115.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("16_ackxd")
@@ -215,12 +217,12 @@ metadata/_edit_use_anchors_ = true
 
 [node name="TeethMove" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="5" unique_id=1802497976]
 position = Vector2(551, 86)
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.175, 0.175)
 texture = ExtResource("25_j7vwv")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
-name_sound = ExtResource("20_lc053")
-name_text = "Hiro"
+name_sound = ExtResource("24_j7vwv")
+name_text = "Axom"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -553.0
@@ -228,15 +230,19 @@ offset_right = 447.0
 texture = ExtResource("19_iwe6b")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(1, 0.43715245, 0.03132595, 1)
-grid_value = Vector2(0.6551724, -0.32413793)
+modulate = Color(1, 0.4371275, 0.030978719, 1)
+grid_value = Vector2(0.66206896, -0.33103448)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = 95.0
-offset_top = -47.0
-offset_right = 135.0
-offset_bottom = -7.0
-grid_value = Vector2(0.6551724, -0.32413793)
+offset_left = 96.0
+offset_top = -48.0
+offset_right = 136.0
+offset_bottom = -8.0
+grid_value = Vector2(0.66206896, -0.33103448)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.6509804, 0.32156864, 0.3254902, 1)
+text = "\"Rip 'n tear!\""
 
 [node name="SplashHitbox" parent="." unique_id=1668118609 node_paths=PackedStringArray("ball") instance=ExtResource("9_lxlsa")]
 scale = Vector2(1.2, 1.2)

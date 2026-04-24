@@ -23,8 +23,12 @@ func clear_turrets():
 var heal_amount=6
 func hit_turret(target:BallBodyBase):
 	if target.is_in_group("Robot") and target.team==ball.team:
+		if target.stat_controller.get_stat("HealthManager.health")==null:
+			return
 		if target.stat_controller.get_stat("HealthManager.health")< target.stat_controller.get_stat("HealthManager.max_health"):
 			target.stat_controller.set_base_stat("HealthManager.health",target.stat_controller.get_stat("HealthManager.health")+heal_amount)
+			
+			#StatusEffectManager.set_effect(target,"HEALING",6)
 			rotater.flipper()
 			var dir = (target.global_position.direction_to(ball.global_position)).normalized()
 
@@ -79,7 +83,7 @@ func ability():
 var scrap_boost=0.0
 func scrap_meter():
 	SoundQueue.play("res://Sounds/Quake_ammo_pickup_remastered.wav")
-	scrap_boost=50
+	scrap_boost+=75
 	#StatusEffectManager.set_effect(ball,"BARRIER",5)
 	
 func _physics_process(delta):
@@ -87,7 +91,8 @@ func _physics_process(delta):
 		return
 		
 	if scrap_boost>0.0:
-		var extra_gain = min(20*delta,max(0,scrap_boost-20*delta))
+		var boost_amt = 15
+		var extra_gain = min(boost_amt*delta,max(0,scrap_boost-boost_amt*delta))
 		scrap_boost-=extra_gain
 		meter_manager.gain_meter(extra_gain)
 		

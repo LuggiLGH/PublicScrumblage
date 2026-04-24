@@ -27,7 +27,7 @@ func prehit(body:BallBodyBase):
 	var crit_chance=0.0
 	if StatusEffectManager.get_effects(body).has("SLEEPING"):
 		crit_chance=1.0
-	
+		
 	var data_dict={"DAMAGE":dealt_damage,
 		"ATTACKER":ball,
 		"VICTIM":body,
@@ -37,8 +37,9 @@ func prehit(body:BallBodyBase):
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":hitbox_damager.crit_multiplier,
 		"TYPE":hitbox.type,
-		"ID":hitbox.id}
-		
+		"ID":hitbox.id,
+		"SFX":"res://Sounds/hurt_sfx.wav"}
+			
 	EventManager.hit.emit(data_dict)
 	hitbox_damager.hit.emit()
 	

@@ -6,8 +6,9 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_u0pjf"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_1kdai"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_vhxy6"]
-[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/GainHurt.gd" id="5_nkud6"]
+[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="5_nkud6"]
 [ext_resource type="Texture2D" uid="uid://ctpmlgxoomc6h" path="res://Balls/Fighters/Tsumi/Clone_Hiro_Clack1.png" id="6_rdyw8"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://SketchFont.tres" id="9_nkud6"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_qelvv"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_cxmt8"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_368d8"]
@@ -56,17 +57,21 @@ delay_time = 8.0
 
 [node name="GainHit" type="Node" parent="HiroScript" unique_id=2026999138 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_vhxy6")
-id = "Sword"
-multiplier = 5.0
+id = "SWORD"
+multiplier = 999999.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="GainHurt" type="Node" parent="HiroScript" unique_id=816499966 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("5_nkud6")
+enabled = false
+multiplier = 0.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_u0pjf")
 ball = NodePath("..")
+hitstop = 0.0
+critstop = 0.0
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_1kdai")]
 ball = NodePath("..")
@@ -78,6 +83,7 @@ texture = ExtResource("6_rdyw8")
 texture = ExtResource("6_rdyw8")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+label_settings = ExtResource("9_nkud6")
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
@@ -102,6 +108,7 @@ rotater = NodePath("../..")
 position = Vector2(51.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
+id = "SWORD"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 rotation = 1.5707964
@@ -114,7 +121,9 @@ ball = NodePath("../../../../..")
 [node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_3bygu")
 ball = NodePath("../../../../..")
-damage = 4
+damage = 1.0
+crit_chance = 0.0
+hitstop_override = 0.05
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)

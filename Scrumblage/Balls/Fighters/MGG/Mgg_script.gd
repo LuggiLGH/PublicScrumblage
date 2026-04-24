@@ -39,7 +39,7 @@ func hit_process(data):
 	var crit = data.get("CRIT",false)
 	var type = data.get("TYPE")
 	if burning_bullet_list.has(attacker):
-		StatusEffectManager.set_effect(victim,"BURNING",2,{"SOURCE":ball})
+		StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 	if attacker == ball and meter_manager.meter>50.0:
 		StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 		
@@ -118,9 +118,12 @@ func scale_val():
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var weapon_hitbox_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2"
 
+@onready var health_manager: HealthManager = $"../HealthManager"
+
 func shoot_bullet(burning=false):
+	
 	if !heat_active:
-		meter_manager.gain_meter(3)
+		meter_manager.gain_meter(3 + 6*min(1.0,(100.0-health_manager.health)/100.0))
 		if meter_manager.is_full():
 			overclock()
 	

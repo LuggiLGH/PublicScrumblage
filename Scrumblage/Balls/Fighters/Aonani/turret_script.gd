@@ -6,7 +6,7 @@ extends BehaviourScript
 @export var max_length: float = 1500.0
 
 var battery = 0.0
-var max_battery = 2.2
+var max_battery = 2
 var laser_active = false
 
 var base_script
@@ -52,7 +52,6 @@ func lazer():
 	
 	var space = ball.get_world_2d().direct_space_state
 	
-	# --- RAYCAST (walls only, layer 1) ---
 	var ray_query = PhysicsRayQueryParameters2D.create(start, start + dir * max_length)
 	ray_query.exclude = [ball]
 	ray_query.collision_mask = 1
@@ -66,12 +65,12 @@ func lazer():
 	
 	var distance = start.distance_to(end_point)
 	
-	# store for hit processing
+	#store for hit processing
 	current_start = start
 	current_dir = dir
 	current_distance = distance
 	
-	# --- DRAW LASER ---
+	#Drawing
 	line.clear_points()
 	line.add_point(line.to_local(start))
 	line.add_point(line.to_local(end_point))
@@ -86,7 +85,6 @@ func lazer_process():
 	
 	var space = ball.get_world_2d().direct_space_state
 	
-	# --- SHAPE QUERY (piercing all enemies) ---
 	var shape = CircleShape2D.new()
 	shape.radius = dynamic_width()
 	
@@ -95,7 +93,7 @@ func lazer_process():
 	query.transform = Transform2D(0, current_start)
 	query.motion = current_dir * current_distance
 	query.exclude = [ball]
-	query.collision_mask = 1 << 6  # layer 7 (enemies)
+	query.collision_mask = 1 << 6
 	
 	var results = space.intersect_shape(query)
 	
@@ -107,7 +105,6 @@ func lazer_process():
 func lazer_hit(body):
 	if body is BallBodyBase and body != ball:
 		
-		# --- TEAM CHECK ---
 		if body.team == ball.team:
 			return
 		

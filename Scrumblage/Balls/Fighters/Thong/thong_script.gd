@@ -24,9 +24,9 @@ func kiss_check(b:BallBodyBase):
 		return
 	if kiss_ignore.has(b) or( !b.is_in_group("Main") and !b.is_in_group("Minion")):
 		return
-	var chance=0.1
+	var chance=0.05
 	if active:
-		chance+=0.1
+		chance*=2
 	if randf()<chance:
 		kiss(b)
 
@@ -49,6 +49,10 @@ func kiss(b:BallBodyBase):
 		var offset = random_dir * random_dist
 		kiss_sprite.position=offset
 		kiss_sprite.rotation = deg_to_rad(randf_range(-25, 25))
+	
+	if b.scene_file_path=="res://Balls/Fighters/Phil/ball_phil.tscn":
+		b.get_node("Visuals").get_node("Ugh").visible=true
+		kiss_sprite.position=Vector2(50,40)
 	await HitstopManager.resume
 	$"../Visuals/Kiss".visible=false
 	return
@@ -135,7 +139,7 @@ func charge_start():
 	active=true
 	weapon.visible=false
 	weapon_2.visible=true
-	sc.set_base_stat("Ball.velocity",1050)
+	sc.set_base_stat("Ball.velocity",1300)
 	sc.set_base_stat("Rotater.rotation_rate",0.01)
 	sc.set_base_stat("Rotater.normalizer_rate",100)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)

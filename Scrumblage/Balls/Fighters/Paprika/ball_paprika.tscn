@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bpg16f3wpf7sp" path="res://Balls/Fighters/Paprika/paprika_script.gd" id="2_n4in7"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_ui84x"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_8offi"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_7lxn6"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_f3dx1"]
 [ext_resource type="Texture2D" uid="uid://bcpt2dagutkhm" path="res://Balls/Fighters/Paprika/PaprikaMain.png" id="7_8offi"]
 [ext_resource type="Texture2D" uid="uid://dk7gq57t50l71" path="res://Balls/Fighters/Paprika/Paprikaow.png" id="8_7lxn6"]
@@ -44,13 +45,18 @@ script = ExtResource("2_n4in7")
 [node name="GainHit" type="Node" parent="PaprikaScript" unique_id=1185036760 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_8offi")
 id = "MainHit"
-multiplier = 8.333
+multiplier = 6.7
 meter_manager = NodePath("../../MeterManager")
+
+[node name="Autogain" type="Node" parent="PaprikaScript" unique_id=36597701 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_7lxn6")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 20.0
 
 [node name="GainHitClone" type="Node" parent="PaprikaScript" unique_id=1996509668 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_8offi")
 id = "CloneHit"
-multiplier = 2.5
+multiplier = 10.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=1981688970 node_paths=PackedStringArray("ball")]
@@ -120,7 +126,7 @@ offset_right = 529.0
 texture = ExtResource("13_6k15c")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.29655358, 0.5352944, 0.18222731, 1)
+modulate = Color(0.29655358, 0.5491345, 0.19376068, 1)
 grid_value = Vector2(-0.99310344, -1)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="5" unique_id=2127130666]

@@ -22,6 +22,8 @@ func damage_number(amount, world_pos: Vector2, type :String= ""):
 	if amount>=1.0:
 		amount=int(amount)
 		float_check=false
+	else:
+		amount=int(amount*10)/10.0
 	
 	world_pos.y-=30
 	var text_pop = damage_number_scene.instantiate()

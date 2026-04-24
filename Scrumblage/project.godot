@@ -57,6 +57,7 @@ window/stretch/mode="viewport"
 2d_physics/layer_9="Immovables"
 2d_physics/layer_12="SecondaryRigid"
 2d_physics/layer_13="HittableByWeapons"
+2d_physics/layer_15="BackLayer"
 2d_physics/layer_17="Ciel"
 2d_physics/layer_32="Misc"
 

@@ -71,7 +71,7 @@ func special_move(target_pos: Vector2,_texture):
 
 	tween.tween_interval(focus_wait)
 
-	## Return camera to position
+	##Return camera to position
 	tween.tween_property(self, "position", original_pos, focus_out_time)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_OUT)

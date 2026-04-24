@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_cu6rl"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="3_lrndr"]
 [ext_resource type="Texture2D" uid="uid://5blgn4icnjbi" path="res://Balls/Fighters/Tsumi/Tablet.png" id="5_imaar"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://SketchFont.tres" id="6_kkq2m"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_r56ly"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_l701y"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="10_o3wh4"]
@@ -13,8 +14,8 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="14_ypiyw"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="15_q044l"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="16_7aa02"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="16_kkq2m"]
 [ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="16_o3wh4"]
-[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="17_o3wh4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -24,7 +25,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1wti"]
-size = Vector2(32.319168, 151.22594)
+size = Vector2(146, 26.999996)
 
 [node name="TabletBall" type="RigidBody2D" unique_id=1331701237]
 collision_layer = 112
@@ -60,6 +61,7 @@ scale = Vector2(0.23, 0.23)
 texture = ExtResource("5_imaar")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+label_settings = ExtResource("6_kkq2m")
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1211308868]
@@ -68,8 +70,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Rotater" type="Node2D" parent="." unique_id=950431180 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_r56ly")
 ball = NodePath("..")
-bounce_spin_boost = 7.0
-flipper_min = 8.0
+rotation_rate = 3.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1515657571 node_paths=PackedStringArray("ball")]
 position = Vector2(71.92, 0)
@@ -82,7 +83,6 @@ rotater = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=1441535947 node_paths=PackedStringArray("ball") instance=ExtResource("11_30h3v")]
 position = Vector2(52.319992, -4)
-rotation = -0.15451969
 collision_mask = 32
 ball = NodePath("../../../..")
 
@@ -90,13 +90,13 @@ ball = NodePath("../../../..")
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=107608018]
 process_mode = 3
-position = Vector2(23.71405, 1.6937103)
-rotation = -1.6702445
+position = Vector2(28.71405, 1.6936951)
+rotation = -1.5707964
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("11_kkq2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=221019905]
-position = Vector2(24.608246, 1.015338)
-rotation = 1.4861064
+position = Vector2(22.76001, 3.500002)
 shape = SubResource("RectangleShape2D_e1wti")
 debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
 
@@ -107,7 +107,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=565489254 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_q044l")
 ball = NodePath("../../../../..")
-damage = 2.0
+damage = 4.0
 crit_chance = 0.0
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2028030198 node_paths=PackedStringArray("hitprocessor")]
@@ -118,7 +118,7 @@ hitprocessor = NodePath("../HitProcessor")
 script = ExtResource("16_o3wh4")
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=1209992987 node_paths=PackedStringArray("ball")]
-script = ExtResource("17_o3wh4")
+script = ExtResource("16_kkq2m")
 ball = NodePath("..")
 trigger_chance = 0.35
 

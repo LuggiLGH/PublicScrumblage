@@ -29,7 +29,7 @@ func check_apply(ball)->bool:
 var freezed=false
 func check_freeze():
 	if counter>10 and freezed==false:
-		EventManager.hit.emit({"VICTIM":baller,"TYPE":"STATUS_EFFECT","DAMAGE":4,"HITSTOP_OVERRIDE":0.25,"SFX":"res://Sounds/lighter.wav",
+		EventManager.hit.emit({"VICTIM":baller,"TYPE":"STATUS_EFFECT","DAMAGE":3,"HITSTOP_OVERRIDE":0.25,"SFX":"res://Sounds/lighter.wav",
 		"ID":"STATUS_FREEZE"})
 		freezed=true
 		freeze()
@@ -43,6 +43,7 @@ func freeze():
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"FREEZED")
 	baller.stat_controller.add_modifier("Rotater.locked",2,true,"FREEZED")
 	baller.stat_controller.add_modifier("Ball.velocity",1,0.1,"FREEZED")
+	baller.stat_controller.add_modifier("Ball.dodge_rate",1,0.0,"FREEZED")
 	baller.stat_controller.add_modifier("Ball.bounce_speed_boost",1,0.1,"FREEZED")
 
 func update_slow():

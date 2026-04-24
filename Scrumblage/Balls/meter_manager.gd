@@ -5,6 +5,7 @@ var meter=0
 
 signal meter_change
 signal meter_empty
+signal meter_full
 var meter_disabled=false
 
 func _ready():
@@ -22,6 +23,9 @@ func gain_meter(val):
 func is_full():
 	return meter>=max_meter
 
+func scale_value():
+	return meter/max_meter
+
 
 func is_empty():
 	return meter==0.0
@@ -35,6 +39,8 @@ func set_meter(val):
 	
 	if meter==0.0:
 		meter_empty.emit()
+	elif meter>=max_meter:
+		meter_full.emit()
 
 func clear_meter():
 	if meter_disabled:

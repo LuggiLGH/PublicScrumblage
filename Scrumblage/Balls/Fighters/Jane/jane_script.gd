@@ -18,7 +18,7 @@ func stealth_activate():
 		stealthed_mod=0.0
 		stealthed=true
 		#sc.set_base_stat("HitProcessor.immune",true)
-		sc.set_base_stat("Ball.dodge_rate",0.5)
+		sc.set_base_stat("Ball.dodge_rate",1)
 		#ball.set_collision_layer_value(6,false)
 		#ball.set_collision_layer_value(7,false)
 		ball.set_modulate(Color("ffffff7e"))
@@ -27,7 +27,7 @@ func stealth_activate():
 		#sc.set_base_stat("ClashBouncer.ignore_clash",true)
 		
 		sneaky.aggress=true
-		sc.set_base_stat("Mood.trigger_chance",0.35)
+		sc.set_base_stat("Mood.trigger_chance",0.3)
 		sc.set_base_stat("Rotater.rotation_rate",8)
 		
 

@@ -84,17 +84,16 @@ func apply_shader(node: Node):
 			apply_effects(child)
 		apply_shader(child)
 		
+##Remove shader
 func remove_shader(node: Node):
-	# Check the node itself
 	if node is Sprite2D and node.material is ShaderMaterial:
 		if node.material.shader == PETRIFY:
-			node.material = null  # Remove shader
+			node.material = null  
 	if node is BallBodyBase:
 		
 		node.stat_controller.remove_modifier("PETRIFIED")
 		node.remove_from_group("Petrified")
 	
-	# Check children recursively
 	for child in node.get_children():
 		if !child.is_in_group("AntiPetrify"):
 			remove_shader(child)

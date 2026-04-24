@@ -84,7 +84,7 @@ func direct_hit(body:BallBodyBase):
 		"MUTE":mute_numbers}
 	if hitstop_override !=-1:
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
-		
+	#print(data_dict)
 	EventManager.hit.emit(data_dict)
 
 	hit.emit()

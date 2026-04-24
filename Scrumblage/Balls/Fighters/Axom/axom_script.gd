@@ -4,25 +4,33 @@ extends BehaviourScript
 @onready var health_label = $"../StatsUI/BallStatDisplay/BattleBar/HealthLabel"
 
 var bite_time:float=0.0
+var i_frame:float=0.0
+var i_frame_length:float=0.2
+
+func _ready():
+	super()
+	update_bs()
+
+func update_bs():
+	health_label.text=str(int(bite_strength*10)/10.0)
+	sc.set_base_stat("SplashDamager.damage",floor(bite_strength))
 func hit_process(data):
 	
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
-	
 
 	if attacker==ball:
 		if type == "CONTACT":
 			$"../Visuals/Bite".visible=true
 			bite_time=0.3
-			SoundQueue.play("res://Sounds/teeth-chomp-fx.wav",1,0.4)
+			SoundQueue.play("res://Sounds/teeth-chomp-fx.wav",1,0.3)
 			EventManager.shake.emit(0.2)
 			if victim.is_in_group("Main"):
-				bite_strength+=1
+				bite_strength+=1.5
 			else:
 				bite_strength+=Global.ALT_SCALE
-			health_label.text=str(bite_strength)
-			sc.set_base_stat("SplashDamager.damage",floor(bite_strength))
+			update_bs()
 		else:
 			var meter_gain=5
 			if victim.is_in_group("Main"):
@@ -31,24 +39,32 @@ func hit_process(data):
 				meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
 		
 
-var bite_strength = 1
+var bite_strength = 5
 
 var swimming=false
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
+	
 	if !swimming:
+		if i_frame>0.0:
+			i_frame-=delta
+			if i_frame<=0:
+				sc.set_base_stat("HitProcessor.immune",false)
 		meter_manager.gain_meter(7*delta)
 		if meter_manager.is_full():
 			swim(true)
 			
 			
 	else:
-		meter_manager.lose_meter(20*delta)
+		meter_manager.lose_meter(22.5*delta)
 		if meter_manager.is_empty():
 			swim(false)
-			
+			i_frame=i_frame_length
+			sc.set_base_stat("HitProcessor.immune",true)
+			#bite_strength+=3
+			#health_label.text=str(bite_strength)
 
 	if bite_time>0:
 		bite_time=max(0,bite_time-delta)

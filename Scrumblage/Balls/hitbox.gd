@@ -13,7 +13,7 @@ var stat_controller:StatController
 
 ##Ticks to wait after hitting something for re-detection
 @export var active:bool=true
-@export var tick_wait:float=0.5
+@export var tick_wait:float=0.4
 @export var type:String = "WEAPON"
 @export var id:String = ""
 

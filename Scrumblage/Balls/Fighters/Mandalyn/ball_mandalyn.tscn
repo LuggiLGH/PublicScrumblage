@@ -78,11 +78,9 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1771587910]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=48177390 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=48177390 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_7j21e")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponHitbox/ClashBouncer")
 rotation_rate = 1.0
 normalizer_rate = 6.5
 bounce_spin_boost = 2.75
@@ -198,7 +196,7 @@ angular_damp_mode = 1
 script = ExtResource("1_xisyj")
 enabled = false
 groups = Array[String](["Projectile", "AntiDeflect"])
-velocity = 880.0
+velocity = 900.0
 bounce_speed_boost = 560.0
 normalizer_rate = 70.0
 bouncable = false
@@ -252,7 +250,8 @@ script = ExtResource("12_m7y2l")
 ball = NodePath("../..")
 damage = 4
 knockback = 240.0
-crit_chance = 0.1
+crit_chance = 0.0
+crit_multiplier = 0.0
 
 [node name="ClashBouncer" type="Node" parent="FistBall/FistBall/WeaponHitbox" unique_id=1105650484 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_ml0ku")

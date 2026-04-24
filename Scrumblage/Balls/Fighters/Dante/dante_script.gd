@@ -3,7 +3,7 @@ extends BehaviourScript
 const BLACKPOOL = preload("uid://bwy8pgobgedg7")
 @onready var detector = $"../Detector"
 
-var duration:float=8.0
+var duration:float=10
 
 func _ready():
 	super()
@@ -48,11 +48,11 @@ func hide(truefalse:bool):
 	
 	if hidden:
 		SoundQueue.play("res://Sounds/fast-dark-woosh.wav",0.85+randf()*0.3,0.4)
-		sc.set_base_stat("Ball.velocity",900)
+		sc.set_base_stat("Ball.velocity",750)
 		sc.set_base_stat("Ball.normalizer_rate",999)
 		ball.set_velocity(ball.get_velocity().normalized()*250)
 	else:
-		sc.set_base_stat("Ball.velocity",520)
+		sc.set_base_stat("Ball.velocity",500)
 		sc.set_base_stat("Ball.normalizer_rate",15)
 		ball.set_velocity(ball.get_velocity().normalized()*650)
 	
@@ -93,5 +93,5 @@ func create_pool():
 	new_pool.ball=ball
 	new_pool.duration = duration
 	ball.tree_exiting.connect(new_pool.queue_free)
-	duration+=3
+	duration+=2
 	void_duration.text=str(duration)

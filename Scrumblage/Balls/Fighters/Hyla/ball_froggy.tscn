@@ -41,6 +41,7 @@ hitstop_override = 0.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1376479016 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_nvxre")
+immune = true
 ball = NodePath("..")
 hitstop = 0.0
 
@@ -62,6 +63,6 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1622740145 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_kd0fk")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 3
+max_health = 5.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

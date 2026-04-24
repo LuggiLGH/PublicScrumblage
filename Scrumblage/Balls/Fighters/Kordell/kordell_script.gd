@@ -62,8 +62,7 @@ func update_scale():
 	
 	var dodge_val=0.0+0.5 * scale_val()
 	sc.set_base_stat("Ball.dodge_rate",dodge_val)
-	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="DODGE: "+str(int((dodge_val)*100))+"%"
-
+	
 func scale_val():
 	return pow(min(1.0, float(meter_manager.meter) / float(meter_manager.max_meter)), 1.5)
 
@@ -110,9 +109,7 @@ func _process(delta):
 		tween.parallel().tween_property(visual, "scale", Vector2(0.01, 0.01), dur)
 		tween.finished.connect(visual.queue_free)
 
-# =========================
-# 🔥 BLITZ CORE
-# =========================
+
 
 func pre_calc_path():
 	point_paths.clear()
@@ -155,9 +152,6 @@ func pre_calc_path():
 	else:
 		in_a_row = 0
 
-# =========================
-# 🧠 PATH + COLLISION
-# =========================
 
 func calc_loop(position: Vector2, direction: Vector2, count: int):
 	point_paths.append(position)
@@ -173,7 +167,6 @@ func calc_loop(position: Vector2, direction: Vector2, count: int):
 		hit_point = cast.get_collision_point()
 		normal = cast.get_collision_normal().normalized()
 		
-		# ✅ CENTER BIAS (controlled)
 		var to_center = hit_point.direction_to(Global.center)
 		var wall_bias = abs(normal.dot(to_center))
 		var offset_strength = 12.0 * wall_bias
@@ -229,10 +222,6 @@ func collect_hits_along_segment(start: Vector2, direction: Vector2, end_point: V
 			zip_targets.append(collided)
 		
 		current_pos += direction * step_len
-
-# =========================
-# 🎨 VISUALS
-# =========================
 
 func bloop_line():
 	line.visible = true

@@ -27,6 +27,8 @@ func set_target(ball,value,data):
 	set_counter(value)
 	baller=ball
 	baller.stat_controller.add_modifier("ContactDamager.enabled",2,false,"SLEEPING")
+	
+	baller.stat_controller.add_modifier("HitProcessor.immune",2,false,"SLEEPING")
 	baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"SLEEPING")
 	baller.stat_controller.add_modifier("BehaviourScript.behaviour_active",2,false,"SLEEPING")
 	baller.stat_controller.add_modifier("Rotater.bounce_spin_boost",1,0.1,"SLEEPING")

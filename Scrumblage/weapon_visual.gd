@@ -15,9 +15,9 @@ func flip(dir):
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
-	# Shrink horizontally (looks like turning sideways)
+	#Shrink horizontally
 	tween.tween_property(self, "scale:y", 0.0, 0.175)
 
 
-	# Expand back out
+	#Expand back out
 	tween.tween_property(self, "scale:y",dir, 0.175)

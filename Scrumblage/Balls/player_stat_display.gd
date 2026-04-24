@@ -1,4 +1,5 @@
 extends Control
+@onready var ball:BallBodyBase = $"../.."
 @onready var hit_processor:HitProcessor=$"../../HitProcessor"
 @onready var health_manager:HealthManager=$"../../HealthManager"
 @onready var meter_manager:MeterManager=$"../../MeterManager"
@@ -8,6 +9,7 @@ extends Control
 
 @export var health_label:Node
 @export var health_chaser:TextureProgressBar
+@onready var status_displayer: Control = $BattleBar/StatusDisplayer
 
 signal max_health
 
@@ -17,12 +19,21 @@ func _ready():
 		return
 	meter_manager.meter_change.connect(meter_change)
 	health_manager.health_changed.connect(health_changed)
+	health_manager.health_setted.connect(health_setted)
 	hit_processor.set_immune.connect(immune_set)
-	
+	health_manager.hitprocessor.set_damage_scale.connect(update_resistance)
+	ball.set_dodge_rate.connect(update_dodge_rate)
+
+func update_resistance(value):
+	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))
+
+
+func update_dodge_rate(value):
+	status_displayer.update_wide("res://Assets/Wing.png",int((value)*100))
+
+func health_setted():
 	healthbar.max_value=health_manager.max_health
 	health_chaser.max_value=health_manager.max_health
-	
-	healthbar.value=health_manager.max_health
 	health_chaser.value=health_manager.max_health
 
 
@@ -53,7 +64,6 @@ func status_visual(callable_str,value):
 @onready var frail = $BattleBar/Healthbar/Healthbar/Frail
 
 func purple_bar(value):
-	print(value)
 	if value == -1:
 		frail.value=0.0
 	else:

@@ -10,6 +10,7 @@ func _ready():
 	super()
 	ball.tree_exiting.connect(drop_powerup)
 	
+	
 
 func drop_powerup():
 	var pu=res.instantiate()
@@ -24,7 +25,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	counter+=delta
-	if counter>3:
+	if counter>2.5:
 		counter=0.0
 		var count=3
 		while count>0:

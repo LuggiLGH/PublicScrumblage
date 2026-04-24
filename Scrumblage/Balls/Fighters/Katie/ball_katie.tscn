@@ -28,10 +28,10 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qaflo"]
-size = Vector2(68.5, 50)
+size = Vector2(76, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_odj6c"]
-size = Vector2(48, 26)
+size = Vector2(56, 36)
 
 [node name="KatieBall" type="RigidBody2D" unique_id=16634689]
 collision_layer = 112
@@ -46,8 +46,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_1ypq2")
-velocity = 560.0
-bounce_speed_boost = 240.0
+velocity = 580.0
+bounce_speed_boost = 200.0
 
 [node name="KatieScript" type="Node" parent="." unique_id=121643000]
 script = ExtResource("2_f665h")
@@ -74,13 +74,13 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Rotater" type="Node2D" parent="." unique_id=978810625 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_scuxh")
 ball = NodePath("..")
-rotation_rate = 5.0
+rotation_rate = 6.5
 normalizer_rate = 10.0
-bounce_spin_boost = 5.0
-flipper_min = 4.5
+bounce_spin_boost = 4.5
+flipper_min = 6.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1578197751 node_paths=PackedStringArray("ball")]
-position = Vector2(76, 0)
+position = Vector2(86, 0)
 script = ExtResource("10_7eidy")
 ball = NodePath("../..")
 
@@ -98,7 +98,7 @@ position = Vector2(24.209991, 0)
 shape = SubResource("RectangleShape2D_qaflo")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1860663667]
-position = Vector2(-35.04001, 0)
+position = Vector2(-43.04001, 0)
 shape = SubResource("RectangleShape2D_odj6c")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1401720577 node_paths=PackedStringArray("ball")]
@@ -114,8 +114,8 @@ damage = 2
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=387217753]
-position = Vector2(-16.00003, -5)
-scale = Vector2(0.45, 0.45)
+position = Vector2(-20.00003, -5)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("14_t0m3m")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=932616732 node_paths=PackedStringArray("hitprocessor")]
@@ -160,15 +160,15 @@ scale = Vector2(1.1, 1.1)
 texture = ExtResource("17_t0m3m")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.4834679, 1, 0.60404193, 1)
-grid_value = Vector2(-0.51724136, -0.3034483)
+modulate = Color(0.9684495, 0.1337202, 0.5563339, 1)
+grid_value = Vector2(0.33793104, 0.2)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="5" unique_id=2127130666]
-offset_left = -75.0
-offset_top = -44.0
-offset_right = -35.0
-offset_bottom = -4.0
-grid_value = Vector2(-0.51724136, -0.3034483)
+offset_left = 49.0
+offset_top = 29.0
+offset_right = 89.0
+offset_bottom = 69.0
+grid_value = Vector2(0.33793104, 0.2)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(250334219, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.4862745, 0.9019608, 0.75686276, 1)

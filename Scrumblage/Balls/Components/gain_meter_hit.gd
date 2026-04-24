@@ -21,8 +21,8 @@ func hit_process(data):
 			return
 		if victim.is_in_group("AntiInteract"):
 			return
-		if !victim.is_in_group("Main") and meter_scale==1.0:
-			meter_manager.gain_meter(dmg*multiplier*Global.ALT_SCALE)
+		if !victim.is_in_group("Main"):
+			meter_manager.gain_meter(dmg*multiplier*Global.ALT_SCALE*meter_scale)
 			
 		else:
-			meter_manager.gain_meter(dmg*multiplier)
+			meter_manager.gain_meter(dmg*multiplier*meter_scale)

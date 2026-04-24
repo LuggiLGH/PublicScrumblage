@@ -171,7 +171,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter(30*delta)
 			
-			rotater.aim_speed=max(0.003,rotater.aim_speed-0.002*delta)
+			rotater.aim_speed=max(0.003,rotater.aim_speed-0.0021*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
@@ -181,7 +181,7 @@ func _physics_process(delta):
 	if !active:
 		meter_manager.gain_meter(3.5*delta) 
 		counter+=delta
-		if counter>4.25:
+		if counter>3.9:
 			shoot()
 	
 	if lazering:
@@ -213,8 +213,8 @@ func shoot():
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 		
 	counter=0.0
-	Global.rotate_to(rotater,rot_lock,0.2)
-	await delay(0.1)
+	Global.rotate_to(rotater,rot_lock,0.07)
+	await delay(0.07)
 	
 	if !Global.can_act(ball):
 		shoot_end()

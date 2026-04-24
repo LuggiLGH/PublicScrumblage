@@ -33,7 +33,7 @@ func _physics_process(delta):
 	
 	var t = timer / duration
 	
-	var eased_t = t * t   # try t^3 for even stronger effect
+	var eased_t = t * t
 	
 	
 	var scale_value = lerp(max_scale, min_scale, eased_t)

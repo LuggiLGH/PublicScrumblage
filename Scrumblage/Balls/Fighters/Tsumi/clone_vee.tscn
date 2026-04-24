@@ -5,13 +5,11 @@
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_1xt84"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="4_kdiy5"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_lvrhj"]
-[ext_resource type="Texture2D" uid="uid://8l8lhucsntmh" path="res://Balls/Fighters/Vee/scrumveearm.png" id="6_wyykw"]
+[ext_resource type="Texture2D" uid="uid://8e558jpoofuq" path="res://Balls/Fighters/Tsumi/VeeBlock.png" id="6_fynub"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="7_7h18c"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_bl0st"]
-[ext_resource type="Texture2D" uid="uid://byq0np5hvywdg" path="res://Balls/Fighters/Vee/veescrumble1.png" id="9_1kn3k"]
-[ext_resource type="Texture2D" uid="uid://d2r0gvwwlbrq3" path="res://Balls/Fighters/Vee/veescrumble2.png" id="10_1s2ua"]
-[ext_resource type="Texture2D" uid="uid://djg3clqrnxixo" path="res://Balls/Fighters/Vee/scrumveecounter.png" id="11_ej5xl"]
-[ext_resource type="Texture2D" uid="uid://cvk6vak5ksqj7" path="res://Balls/Fighters/Vee/veegrapple.png" id="12_djcj3"]
+[ext_resource type="Texture2D" uid="uid://co4nshy3bkge3" path="res://Balls/Fighters/Tsumi/Clone_vee.png" id="9_eaxni"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://SketchFont.tres" id="10_fynub"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="13_m4mt8"]
 [ext_resource type="Texture2D" uid="uid://dilapj1benihd" path="res://Balls/Fighters/Vee/grabhand.png" id="14_dvoc0"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="15_ck5k4"]
@@ -138,15 +136,17 @@ self_knockback = 25.0
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_lvrhj")
 ball = NodePath("..")
+hitstop = 0.0
+critstop = 0.0
 
 [node name="CounterArms" type="Sprite2D" parent="." unique_id=1761056221]
 z_index = 1
 position = Vector2(-50, 34)
 scale = Vector2(0.52, 0.52)
-texture = ExtResource("6_wyykw")
+texture = ExtResource("6_fynub")
 
 [node name="DottedLines" type="Sprite2D" parent="CounterArms" unique_id=248526365]
-modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
+modulate = Color(0.95, 0.95, 0.95, 0.36078432)
 position = Vector2(96.15385, -63.46154)
 texture = ExtResource("7_7h18c")
 
@@ -154,25 +154,26 @@ texture = ExtResource("7_7h18c")
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
-texture = ExtResource("9_1kn3k")
+texture = ExtResource("9_eaxni")
 
 [node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("10_1s2ua")
+texture = ExtResource("9_eaxni")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+label_settings = ExtResource("10_fynub")
 health_component = NodePath("../../HealthManager")
 
 [node name="Counter" type="Sprite2D" parent="Visuals" unique_id=2054706701]
 visible = false
 position = Vector2(1.2154694, 1)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("11_ej5xl")
+texture = ExtResource("9_eaxni")
 
 [node name="Grapple" type="Sprite2D" parent="Visuals" unique_id=868006031]
 visible = false
 position = Vector2(1.2154694, 1)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("12_djcj3")
+texture = ExtResource("9_eaxni")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=1654624486 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_m4mt8")
@@ -212,6 +213,7 @@ script = ExtResource("16_xwq1v")
 ball = NodePath("../../..")
 self_knockback = 0.0
 crit_chance = 0.0
+hitstop_override = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
 shape = SubResource("CircleShape2D_0xm2m")

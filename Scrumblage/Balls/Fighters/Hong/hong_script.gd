@@ -112,7 +112,7 @@ func cycle_weapons():
 			rotater_3.visible=false
 			sc.set_base_stat("Hitbox.collision_disabled",false)
 			sc.set_base_stat("Hitbox2.collision_disabled",true)
-			sc.set_base_stat("Hitbox2a.collision_disabled",true)
+			sc.set_base_stat("Hitbox5.collision_disabled",true)
 			sc.set_base_stat("Hitbox3.collision_disabled",true)
 			ODACHI_SPECIAL()
 		2:
@@ -121,7 +121,7 @@ func cycle_weapons():
 			rotater_3.visible=false
 			sc.set_base_stat("Hitbox.collision_disabled",true)
 			sc.set_base_stat("Hitbox2.collision_disabled",false)
-			sc.set_base_stat("Hitbox2a.collision_disabled",false)
+			sc.set_base_stat("Hitbox5.collision_disabled",false)
 			sc.set_base_stat("Hitbox3.collision_disabled",true)
 			spear_special()
 		3:
@@ -130,7 +130,7 @@ func cycle_weapons():
 			rotater_3.visible=true
 			sc.set_base_stat("Hitbox.collision_disabled",true)
 			sc.set_base_stat("Hitbox2.collision_disabled",true)
-			sc.set_base_stat("Hitbox2a.collision_disabled",true)
+			sc.set_base_stat("Hitbox5.collision_disabled",true)
 			sc.set_base_stat("Hitbox3.collision_disabled",false)
 			rock_throw()
 
@@ -167,19 +167,17 @@ func hit_process(data):
 		if attacker.team!=ball.team:
 			return
 		var scaler=1.0
-		meter_manager.gain_meter(dmg*7.5)
-		
-		dmg*=7
 		
 		if !victim.is_in_group("Main"):
 			scaler=Global.ALT_SCALE
-		StatusEffectManager.set_effect(ball,"COMBO",dmg*scaler)
+			
+		StatusEffectManager.set_effect(ball,"COMBO",dmg*10*scaler)
 		
 		if attacker.is_in_group("HongSpearBit"):
 			attacker.queue_free()
 		
 	if victim==ball:
-		dmg*=0.75
+		dmg*=1
 		var effects = StatusEffectManager.get_effects(ball)
 		var eff = effects.get("COMBO",null)
 		if eff != null:
@@ -196,7 +194,7 @@ func _physics_process(delta):
 		gain=(eff.current_rank)/5.0
 	
 	gain=pow(gain,2.5)
-	gain=gain*35
+	gain=gain*33+2
 	meter_manager.gain_meter(gain*delta)
 	
 	if odachi_timer>0.0:

@@ -3,11 +3,11 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 var active:bool=false
 var spawn_pool = {
-	"Vee":preload("res://Balls/Fighters/Tsumi/clone_vee.tscn"),
+	#"Vee":preload("res://Balls/Fighters/Tsumi/clone_vee.tscn"),
 	"Tablet":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
-	"Mandalyn":preload("res://Balls/Fighters/Tsumi/clone_mandalyn.tscn"),
+	#"Mandalyn":preload("res://Balls/Fighters/Tsumi/clone_mandalyn.tscn"),
 	"Hiro":preload("res://Balls/Fighters/Tsumi/clone_hiro.tscn"),
-	"Beta":preload("res://Balls/Fighters/Tsumi/clone_beta.tscn"),
+	#"Beta":preload("res://Balls/Fighters/Tsumi/clone_beta.tscn"),
 }
 ##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
 
@@ -19,6 +19,10 @@ var base_count:float=1
 var my_stuff = {}
 var stuff_time = {}
 
+@onready var weapon: Sprite2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon"
+@onready var weapon_spawn: Sprite2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponSpawn"
+
+
 		
 func _ready():
 	super()
@@ -28,30 +32,30 @@ func _ready():
 	set_count(1)
 
 func crit(critter):
-	if critter==ball:
-		set_count(count+3)
+	meter_manager.gain_meter(100)
 		
 
 func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
-	var meter_gain=5
+	var meter_gain=15
 	if victim.is_in_group("AntiInteract"):
 		return
 		
 	if attacker==ball:
 		if victim.is_in_group("Main"):
 			#if !active:
-			set_count(count+1)
+			#set_count(count+1)
 			meter_manager.gain_meter(meter_gain)
 		else:
-			set_count(count+1*Global.ALT_SCALE)
+			#set_count(count+1*Global.ALT_SCALE)
 			meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
 	return
 	
 func set_count(val):
 	count=val
-	count_label.text="Sketch Speed:"+str(int(count))
+	var valer = count+5
+	count_label.text="Sketch Rate: "+str(int(valer*10)/10.0)+"/s"
 	
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
@@ -63,7 +67,9 @@ func _physics_process(delta):
 			#base_count+=1
 			#set_count(base_count)
 	else:
-		meter_manager.gain_meter((6+(count*0.45))*delta) 
+		
+		set_count(count+15/100.0*delta)
+		meter_manager.gain_meter((5+(count))*delta) 
 	
 	if meter_manager.is_full():
 		summon_stuff()
@@ -85,13 +91,22 @@ var spawn_value:float=0.0
 
 
 func summon_stuff():
-	
+	sc.set_base_stat("Ball.velocity",75)
+	sc.set_base_stat("Rotater.locked",true)
+	meter_manager.clear_meter()
+	weapon.visible=false
+	weapon_spawn.visible=true
+	SoundQueue.play("res://Sounds/pencil-writing-fx_B_minor.wav",1,1.5)
+	await delay(1.2)
+	sc.set_base_stat("Ball.velocity",600)
+	sc.set_base_stat("Rotater.locked",false)
+	weapon.visible=true
+	weapon_spawn.visible=false
 	#clear_summons()
 	#if active==true:
 		#return
 		
-	set_count(count+4)
-	meter_manager.clear_meter()
+	#set_count(count+4)
 	#active=true
 	#spawn_value=count
 	if my_stuff.size()>=3:
@@ -138,9 +153,10 @@ func summon_stuff():
 func get_resource():
 	var res
 	var keys = spawn_pool.keys()
-	for i in my_stuff.keys():
-		if my_stuff.get(i,null)!=null:
-			keys.erase(i)
+	##Commented out for repeats
+	#for i in my_stuff.keys():
+		#if my_stuff.get(i,null)!=null:
+			#keys.erase(i)
 			
 	if keys.size()==0:
 		return "NULL"
@@ -152,7 +168,7 @@ func summon_thing():
 	var key = get_resource()
 	if key=="NULL":
 		return
-	var clone:BallBodyBase = spawn_pool[key].instantiate()
+	var clone:BallBodyBase = spawn_thing(spawn_pool[key],false)
 	clone.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual".global_position
 	
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)

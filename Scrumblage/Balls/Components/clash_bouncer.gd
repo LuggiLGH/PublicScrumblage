@@ -50,7 +50,6 @@ func clash_bounce(weapon_hitbox):
 	if ignore_clash:
 		return
 	var dir = (enemy_ball.global_position.direction_to(ball.global_position)).normalized()
-	
 	ball.set_velocity(dir*ball.get_velocity().length())
 	SoundQueue.play("res://Sounds/collision-epee_B_minor.wav",1.0,1)
 	flip.emit()
@@ -66,7 +65,6 @@ func ball_hit(hit_ball:BallBodyBase):
 	if hit_ball.is_in_group("Projectile"):
 		if !projectile_deflecter:
 			return
-		
 		if !hit_ball.is_in_group("AntiDeflect"):
 			hit_ball.set_team(ball.team)
 			

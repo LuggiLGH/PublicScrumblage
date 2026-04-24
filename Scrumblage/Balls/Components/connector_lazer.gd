@@ -7,7 +7,7 @@ var active=false
 @export var line_2d :Line2D
 var ignore_tick:Dictionary={}
 @export var damage:float=1
-@export var tick_wait:float=0.125
+@export var tick_wait:float=0.1
 
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 @export var hitstop_override:float=0.01
@@ -35,7 +35,7 @@ var wall_setted=false
 	
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
-		visible=false
+		#visible=false
 		return
 	if !wall_setted:
 		visible=false
@@ -106,18 +106,18 @@ func tick_to_damage(body):
 		#
 
 
-func get_knockback_dir(point_a: Vector2, point_b: Vector2, obj_pos: Vector2) -> Vector2:
-	# Laser direction
+func get_knockback_dir(point_a:Vector2, point_b:Vector2, obj_pos:Vector2):
+	##Laser direction from point_a and point_b
 	var laser_vec = point_b - point_a
 	
-	# Project object onto the line (0–1 means inside the segment)
+	##T is projection for the direction onto the line
 	var t = (obj_pos - point_a).dot(laser_vec) / laser_vec.length_squared()
 	t = clamp(t, 0.0, 1.0)
 
-	# Closest point on the segment
+	##Closest point on segment
 	var closest = point_a + laser_vec * t
 
-	# Direction away from laser line
+	##Direction away from lasers
 	var knock_dir = (obj_pos - closest).normalized()
 
 	return knock_dir

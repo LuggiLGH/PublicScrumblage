@@ -39,6 +39,7 @@ signal pre_defeated
 signal defeated
 signal data_transfer
 signal update_scale
+signal set_dodge_rate
 
 @onready var collision = get_node("CollisionShape2D")
 var sc_r=preload("res://Balls/stat_controller.tscn")
@@ -115,6 +116,7 @@ func _ready():
 	for i in get_children():
 		if i is BehaviourScript:
 			behaviour_script=i
+			
 	
 signal readied
 
@@ -140,6 +142,7 @@ func update_stats(stat_name,new_val):
 			velocity=new_val
 		"Ball.dodge_rate":
 			dodge_rate=new_val
+			set_dodge_rate.emit(new_val)
 		"Ball.freeze":
 			await get_tree().physics_frame
 			
@@ -199,7 +202,7 @@ func add_velocity(val):
 
 func _physics_process(delta):
 	#if name=="HiroBall":
-		#
+	
 		##print(linear_velocity.length())
 	var target_vel = linear_velocity.normalized() * velocity
 	var diff = target_vel - linear_velocity
@@ -274,4 +277,4 @@ func bounce_sound():
 		SoundQueue.play(bounce_sfx,1.0,0.35)
 		
 func _on_area_2d_area_entered(area):
-	pass # Replace with function body.
+	pass

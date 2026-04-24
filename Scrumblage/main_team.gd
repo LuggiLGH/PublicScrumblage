@@ -30,9 +30,11 @@ func winner_display():
 	$VS/Left/FlameLeft/VS.visible = false
 
 	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
-	await get_tree().create_timer(1.65).timeout
-	SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.7)
-
+	
+	await get_tree().create_timer(0.8).timeout
+	SoundQueue.play("res://Music/hit it win.mp3",1,0.7)
+	await get_tree().create_timer(2.65).timeout
+	
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
 
@@ -56,7 +58,9 @@ func winner_display():
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
 
-		await get_tree().create_timer(1.65).timeout
+		await get_tree().create_timer(1.1).timeout
+		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
+		await get_tree().create_timer(1.5).timeout
 		winner_audio(p1)
 
 	elif is_p2_winner(winner):
@@ -67,7 +71,9 @@ func winner_display():
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)
 
-		await get_tree().create_timer(1.65).timeout
+		await get_tree().create_timer(1.1).timeout
+		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
+		await get_tree().create_timer(1.5).timeout
 		winner_audio(p2)
 
 
@@ -75,7 +81,8 @@ func winner_display():
 
 
 func _ready():
-	
+	hor_offseter+=75
+	offseter+=15
 	Global.team_fight = true
 	team_1=team_1_res.instantiate()
 	add_child(team_1)
@@ -222,25 +229,22 @@ func is_p2_winner(winner):
 
 
 func setup_splash_arts(arts):
-	# Reparent (2 per side)
+
 	arts[0].reparent(flame_left)
 	arts[1].reparent(flame_left)
 	arts[2].reparent(flame_right)
 	arts[3].reparent(flame_right)
 
-	# Match rotation
 	arts[0].rotation = -flame_left.rotation
 	arts[1].rotation = -flame_left.rotation
 	arts[2].rotation = -flame_right.rotation
 	arts[3].rotation = -flame_right.rotation
 
-	# Position
 	arts[0].global_position = vs_spawn_1a.global_position
 	arts[1].global_position = vs_spawn_1b.global_position
 	arts[2].global_position = vs_spawn_2a.global_position
 	arts[3].global_position = vs_spawn_2b.global_position
 
-	# Remove alignment charts (team mode doesn't use them)
 	for art in arts:
 		if art.alignment_chart:
 			art.alignment_chart.queue_free()
@@ -260,6 +264,7 @@ func setup_stats():
 		i.get_node("DescriptionBox").visible = false
 
 	for i in get_tree().get_nodes_in_group("BStats"):
+		i.scale=Vector2(1,1)*1.1
 		i.position = b_stat_marker.position + Vector2(
 			(counter / 2) * hor_offseter,
 			floor(counter % 2) * offseter

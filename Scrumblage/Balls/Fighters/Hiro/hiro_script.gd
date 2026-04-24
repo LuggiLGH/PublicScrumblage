@@ -115,6 +115,9 @@ func level_up():
 			popup_effect()
 		
 	$GainHurt.multiplier=level_scaler()*2
-			
+
+
+
+
 func popup_effect():
 	return

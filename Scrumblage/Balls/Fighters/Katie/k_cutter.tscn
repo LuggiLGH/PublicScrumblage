@@ -22,7 +22,7 @@ radius = 55.0
 size = Vector2(212, 20)
 
 [node name="KatieCutter" type="RigidBody2D" unique_id=2124472312]
-collision_layer = 113
+collision_layer = 112
 physics_material_override = SubResource("PhysicsMaterial_j2hm2")
 gravity_scale = 0.0
 can_sleep = false
@@ -76,7 +76,7 @@ max_health = 25.0
 [node name="Rotater" type="Node2D" parent="." unique_id=473800862 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_t6tig")
 ball = NodePath("..")
-rotation_rate = 5.5
+rotation_rate = 5.0
 bounce_spin_boost = 0.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=706607030 node_paths=PackedStringArray("ball")]
@@ -92,7 +92,7 @@ ball = NodePath("../../..")
 script = ExtResource("13_bo0qj")
 ball = NodePath("../../../..")
 damage = 4.0
-knockback = 0.6
+knockback = 0.3
 self_knockback = 0.0
 crit_chance = 0.0
 

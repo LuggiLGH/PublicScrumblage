@@ -9,7 +9,7 @@ extends BehaviourScript
 
 var froggy_resource = load("res://Balls/Fighters/Hyla/ball_froggy.tscn")
 var stack:int=0
-var max_stack=25
+var max_stack=20
 var time:float=0.0
 
 func _ready():
@@ -25,40 +25,58 @@ func _ready():
 func powerup_boost(data):
 	var id = data["ID"]
 	if id=="HYLAPOWER":
-		set_stack(stack+2)
+		set_stack(stack+8)
+		ball.speed_bounce_boost()
 	return
 
 func got_crit(critted):
+	return
 	if critted==ball:
 		set_stack(0)
 
+func hit_process(data):
+	
+	var attacker = data["ATTACKER"]
+	if attacker==ball and stack==max_stack:
+		set_stack(0)
 
 func halt(dmg,critted):
-	await get_tree().process_frame
-	set_stack(stack-int(dmg*2))
+	if stack!=max_stack:
+		set_stack(stack-int(dmg*2))
 
 func gain_speed():
 	set_stack(stack+1)
 	update_scale()
 	EventManager.shake.emit(0.2*pow(scale_val(),2.5))
 	
-	SoundQueue.play("res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav",0.85+0.5*scale_val(),1.0)
+	SoundQueue.play("res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav",0.85+0.5*scale_val(),0.25)
 	
 	
 
 func set_stack(val):
+	
+	await get_tree().process_frame
+	var was_below = stack<max_stack
 	stack=max(min(max_stack,val),0)
+	if was_below and stack==max_stack:
+		SoundQueue.play("res://Sounds/HylaWoo.wav",1,1.15)
 	update_scale()
+	
 
 func update_scale():
 	if stack==max_stack:
 		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX"
+		sc.set_base_stat("ContactDamager.crit_chance",1.0)
+		sc.set_base_stat("ContactDamager.contact_damage",10)
 	else:
 		$"../StatsUI/BallStatDisplay/BLABEL".text=str(int(scale_val()*100))+"%"
-		
-	sc.set_base_stat("ContactDamager.crit_chance",0.3*scale_val())
-	sc.set_base_stat("ContactDamager.contact_damage",2+10*pow(scale_val(),1.5))
-	sc.set_base_stat("Ball.bounce_speed_boost",400+stack*65)
+		sc.set_base_stat("ContactDamager.crit_chance",0.0)
+		sc.set_base_stat("ContactDamager.contact_damage",2+6*pow(scale_val(),1.5))
+	sc.set_base_stat("Ball.normalizer_rate",25+85*scale_val())
+	sc.set_base_stat("ContactDamager.knockback",0.5+400*scale_val())
+	
+	sc.set_base_stat("Ball.bounce_speed_boost",400+1600*scale_val())
+	sc.set_base_stat("ContactDamager.hitstop_override",0.15+0.2*scale_val())
 
 func scale_val():
 	return (float(stack)/float(max_stack) )
@@ -77,7 +95,7 @@ func activate():
 		clone.global_position=ball.global_position
 		var rand_dir=Global.get_random_direction()
 		clone.global_position+=rand_dir*35
-		
+		clone.get_node("FroggyScript").hyla = ball
 		clone.ready.connect(move_ball.bind(clone))
 		ball.get_parent().call_deferred("add_child",clone)
 		
@@ -99,7 +117,7 @@ func remove_clone(clone):
 func _physics_process(delta):
 	if stack>4:
 		time+=1
-		if time>0 and ball.linear_velocity.length()>700:
+		if  stack==max_stack:
 			time=0.0
 			
 			var visual=$"../Visuals/Default".duplicate()

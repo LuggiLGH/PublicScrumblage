@@ -63,11 +63,11 @@ func health_zeroed():
 func merge():
 	skid_ball.stat_controller.set_base_stat("HitProcessor.Immune",true)
 	pump_ball.stat_controller.set_base_stat("HitProcessor.Immune",true)
-	health_manager.set_health(health)
+	health_manager.update_health(health)
 	merged_timer=-1.0
 	var combined_health:float =s_health_manager.health+p_health_manager.health
-	s_health_manager.set_health(ceil(combined_health/2.0))
-	p_health_manager.set_health(ceil(combined_health/2.0))
+	s_health_manager.update_health(ceil(combined_health/2.0))
+	p_health_manager.update_health(ceil(combined_health/2.0))
 	
 	#
 	skid_ball.visible=false

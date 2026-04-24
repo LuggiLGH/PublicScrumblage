@@ -18,7 +18,7 @@ friction = 0.0
 radius = 80.00625
 
 [node name="HongRock" type="RigidBody2D" unique_id=1457474136]
-collision_layer = 6
+collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_d2ti1")
 gravity_scale = 0.0
 can_sleep = false
@@ -45,6 +45,7 @@ scale = Vector2(1.2, 1.2)
 collision_layer = 0
 collision_mask = 64
 ball = NodePath("..")
+active = false
 type = "PROJECTILE"
 
 [node name="TeamColor" type="Sprite2D" parent="WeaponHitbox" unique_id=1976479679 node_paths=PackedStringArray("ball")]

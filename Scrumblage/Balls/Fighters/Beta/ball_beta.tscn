@@ -53,7 +53,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_8h1ie")
 velocity = 360.0
-normalizer_rate = 26.5
+normalizer_rate = 30.0
 
 [node name="ContactDamage" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_ce8ym")
@@ -124,7 +124,6 @@ rotater = NodePath("../..")
 position = Vector2(-41, 3.5843336e-06)
 collision_mask = 288
 ball = NodePath("../../../..")
-tick_wait = 0.4
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=701806307]
 position = Vector2(0, -8.7422904e-08)
@@ -154,7 +153,6 @@ ball = NodePath("../../../../..")
 position = Vector2(-41, 3.5843336e-06)
 collision_mask = 288
 ball = NodePath("../../../..")
-tick_wait = 0.4
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=1374417727]
 position = Vector2(0, -8.7422904e-08)

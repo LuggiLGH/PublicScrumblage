@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_xeovx"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_pk82r"]
 [ext_resource type="Texture2D" uid="uid://ce5hdvkrobx23" path="res://Balls/Fighters/Aonani/AoPiece.png" id="5_670ti"]
+[ext_resource type="Texture2D" uid="uid://dc0dretx252xr" path="res://Balls/Fighters/Aonani/Ao_Crystal_Piece.png" id="6_716fl"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="7_4o0ql"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="8_kkso3"]
 [ext_resource type="Texture2D" uid="uid://i3biufx68vvp" path="res://Balls/Fighters/Aonani/Arrow.png" id="8_xmhek"]
@@ -19,6 +20,7 @@ radius = 55.0
 [node name="AO_Piece" type="RigidBody2D" unique_id=2124472312]
 collision_layer = 80
 collision_mask = 17
+mass = 0.2
 physics_material_override = SubResource("PhysicsMaterial_j2hm2")
 gravity_scale = 0.0
 can_sleep = false
@@ -32,7 +34,7 @@ script = ExtResource("1_fdq24")
 groups = Array[String](["Turret", "AntiInteract", "AntiStatus"])
 velocity = 150.0
 bounce_speed_boost = 50.0
-normalizer_rate = 40.0
+normalizer_rate = 10.0
 
 [node name="Line2D" type="Line2D" parent="." unique_id=29018624]
 width = 35.0
@@ -43,7 +45,7 @@ script = ExtResource("2_8wabp")
 
 [node name="LazerLooper" type="Node" parent="TurretScript" unique_id=1601076185]
 script = ExtResource("3_xeovx")
-delay_time = 0.1
+delay_time = 0.125
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1540307419 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_vsb1n")
@@ -60,7 +62,7 @@ scale = Vector2(0.475, 0.475)
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
 scale = Vector2(0.425, 0.425)
-texture = ExtResource("5_670ti")
+texture = ExtResource("6_716fl")
 
 [node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
 scale = Vector2(0.425, 0.425)
@@ -79,7 +81,6 @@ ball = NodePath("..")
 rotation_rate = 0.0
 normalizer_rate = 4.0
 bounce_spin_boost = 0.0
-cleave = true
 aiming = true
 aim_speed = 0.05
 

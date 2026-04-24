@@ -6,7 +6,7 @@ var res = preload("res://Balls/Fighters/Katie/scrap_powerup.tscn")
 func _ready():
 	super()
 	ball.tree_exiting.connect(drop_powerup)
-	
+
 
 func drop_powerup():
 	var pu=res.instantiate()
@@ -21,7 +21,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	timer+=delta
-	if timer>0.35:
+	if timer>0.4:
 		timer=0.0
 		heal()
 

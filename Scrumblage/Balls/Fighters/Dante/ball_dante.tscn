@@ -48,7 +48,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_hhunl")
-velocity = 520.0
+velocity = 500.0
 bounce_speed_boost = 300.0
 normalizer_rate = 15.0
 

@@ -26,7 +26,7 @@ func _ready():
 func set_base(_base_ball):
 	base_ball=_base_ball
 	wall.set_wall(ball,_base_ball)
-	wall.attacker=_base_ball
+	#wall.attacker=_base_ball
 	
 	
 	
@@ -47,10 +47,7 @@ func hit_process(data):
 			multiplier/=4
 		meter_manager.lose_meter(dmg*multiplier)
 	
-	if attacker==base_ball:
-		print(attacker)
-		print(base_ball)
-		print(id)
+	if attacker==ball:
 		if victim.is_in_group("AntiInteract"):
 			return
 		if id == "HC8BEAM":
@@ -62,6 +59,7 @@ signal tick_hit
 func activate():
 	if clone_list.size()==0:
 		return
+	SoundQueue.play("res://Sounds/ting_C_major.wav",1,0.7)
 	toggle=true
 	lazer_toggle.emit(toggle)
 

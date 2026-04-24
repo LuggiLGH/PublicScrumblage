@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_4hkw6"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_bevgd"]
 [ext_resource type="Texture2D" uid="uid://bocws7v4hy0xc" path="res://Balls/Fighters/Phil/whitemirror.png" id="7_y2qjc"]
+[ext_resource type="LabelSettings" uid="uid://bqldsemudjwcs" path="res://OutlineInvertFont.tres" id="9_bevgd"]
 [ext_resource type="Texture2D" uid="uid://bj10woy1yqsh3" path="res://Balls/Fighters/Phil/PhilMirror.png" id="9_y2qjc"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="11_6bqbs"]
 
@@ -54,6 +55,7 @@ crit_chance = 0.065
 script = ExtResource("6_4hkw6")
 crit_immune = true
 ball = NodePath("..")
+damage_cap = 1.0
 
 [node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_bevgd")]
 ball = NodePath("..")
@@ -71,12 +73,13 @@ texture = ExtResource("9_y2qjc")
 [node name="HealthLabel" parent="Visuals2" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 offset_top = 26.0
 offset_bottom = 95.0
+label_settings = ExtResource("9_bevgd")
 health_component = NodePath("../../HealthManager")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("11_6bqbs")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 10.0
+max_health = 3.0
 
 [node name="ShieldOrbiter2" type="Node2D" parent="." unique_id=1972423396]
 script = ExtResource("3_7bqp5")

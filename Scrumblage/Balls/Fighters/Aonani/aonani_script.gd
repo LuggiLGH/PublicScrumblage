@@ -6,13 +6,8 @@ extends BehaviourScript
 
 @export var max_length: float = 1600.0
 
-var laser_active: bool = false
 var cd = 0.0
 
-# --- STORED LASER DATA (IMPORTANT) ---
-var current_start: Vector2
-var current_dir: Vector2
-var current_distance: float
 
 func _ready():
 	super()
@@ -25,19 +20,20 @@ func set_active(truefalse):
 	
 	if truefalse:
 		sc.set_base_stat("Rotater.rotation_rate", 0.75)
-		sc.set_base_stat("Rotater2.rotation_rate", 7.5)
-		sc.set_base_stat("Ball.velocity", 100.0)
+		sc.set_base_stat("Rotater2.rotation_rate", 7)
+		sc.set_base_stat("Ball.velocity", 50.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 0.0)
 	else:
-		sc.set_base_stat("Rotater.rotation_rate", 3)
-		sc.set_base_stat("Rotater2.rotation_rate", 4)
-		sc.set_base_stat("Ball.velocity", 400.0)
-		sc.set_base_stat("Ball.bounce_speed_boost", 240.0)
+		sc.set_base_stat("Rotater.rotation_rate", 2)
+		sc.set_base_stat("Rotater2.rotation_rate", 3)
+		sc.set_base_stat("Ball.velocity", 240.0)
+		sc.set_base_stat("Ball.bounce_speed_boost", 200.0)
 
 
 const piece_resource = preload("uid://605o8hh86qpb")
 
 @onready var meter_manager = $"../MeterManager"
+@onready var lazer_sprite: Sprite2D = $"../Visuals/Lazer"
 
 
 func _physics_process(delta):
@@ -48,12 +44,14 @@ func _physics_process(delta):
 	
 	if !laser_active:
 		cd += delta
-		if cd > 4.5:
+		if cd > 5.25:
 			set_active(true)
+			lazer_sprite.visible=true
 	else:
 		cd -= delta * 1.5
 		if cd <= 0.0:
 			set_active(false)
+			lazer_sprite.visible=false
 	
 	
 	if meter_manager.is_full():
@@ -75,7 +73,7 @@ func update_laser():
 	
 	var space = ball.get_world_2d().direct_space_state
 	
-	# --- WALL RAYCAST ---
+	##Raycast for wall
 	var query = PhysicsRayQueryParameters2D.create(start, start + dir * max_length)
 	query.exclude = [ball]
 	query.collision_mask = 1
@@ -89,35 +87,29 @@ func update_laser():
 	
 	var distance = start.distance_to(end_point)
 	
-	# --- STORE FOR SHAPE SWEEP ---
 	current_start = start
 	current_dir = dir
 	current_distance = distance
 	
-	# --- DRAW ---
 	line.add_point(line.to_local(start))
 	line.add_point(line.to_local(end_point))
 
 
-# -------------------------
-# PIERCING HIT DETECTION
-# -------------------------
 func lazer_process():
 	if !laser_active:
 		return
 	
 	var space = ball.get_world_2d().direct_space_state
-	
-	# --- SHAPE SWEEP ---
 	var shape = CircleShape2D.new()
-	shape.radius = 12.0  # thickness of laser (tweak this!)
+	shape.radius = 12.0
 	
 	var query = PhysicsShapeQueryParameters2D.new()
 	query.shape = shape
 	query.transform = Transform2D(0, current_start)
 	query.motion = current_dir * current_distance
 	query.exclude = [ball]
-	query.collision_mask = 1 << 6  # enemies layer
+	##Collide layers for entities
+	query.collision_mask = 1 << 6 
 	
 	var results = space.intersect_shape(query)
 	
@@ -126,9 +118,6 @@ func lazer_process():
 		lazer_hit(body)
 
 
-# -------------------------
-# HIT LOGIC
-# -------------------------
 func lazer_hit(body):
 	if body is BallBodyBase and body != ball:
 		

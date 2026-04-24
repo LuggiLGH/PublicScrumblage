@@ -6,18 +6,18 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_qbenj"]
 radius = 40.0
 
-[node name="Powerup" type="Node2D"]
+[node name="Powerup" type="Node2D" unique_id=2065061710]
 script = ExtResource("1_jojf8")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1137116436]
 scale = Vector2(1.35, 1.35)
 collision_layer = 0
 collision_mask = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=61760944]
 shape = SubResource("CircleShape2D_qbenj")
 
-[node name="Default" type="Sprite2D" parent="Area2D/CollisionShape2D"]
+[node name="Default" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=1285937860]
 modulate = Color(0, 0.6862745, 0.7490196, 0.69803923)
 z_index = -1
 scale = Vector2(0.58, 0.58)

@@ -5,7 +5,7 @@ func grapple_damage(victim):
 	if victim!=grappling:
 		return
 	var dir = ball.global_position.direction_to(victim.global_position)
-	var data_dict={"DAMAGE":3,
+	var data_dict={"DAMAGE":4,
 				"ATTACKER":ball,
 				"VICTIM":victim,
 				"KNOCKBACK":380,

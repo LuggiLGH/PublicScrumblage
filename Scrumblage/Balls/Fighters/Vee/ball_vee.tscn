@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="3_y1l3w"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_y1l3w"]
 [ext_resource type="Texture2D" uid="uid://8l8lhucsntmh" path="res://Balls/Fighters/Vee/scrumveearm.png" id="5_j7bam"]
-[ext_resource type="Texture2D" uid="uid://byq0np5hvywdg" path="res://Balls/Fighters/Vee/veescrumble1.png" id="6_uvjfo"]
+[ext_resource type="Texture2D" uid="uid://cp1bf5mab1whc" path="res://Balls/Fighters/Vee/veescrumble1.png" id="6_uvjfo"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_n7cwa"]
 [ext_resource type="Texture2D" uid="uid://d2r0gvwwlbrq3" path="res://Balls/Fighters/Vee/veescrumble2.png" id="7_x2qs7"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_tf6wp"]
@@ -23,7 +23,7 @@
 [ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Sounds/VSNames/name_vee.wav" id="20_n7cwa"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="20_y3p7l"]
 [ext_resource type="Texture2D" uid="uid://cpxtc0a23uilq" path="res://Balls/Fighters/Vee/VSVee.png" id="21_idre6"]
-[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="23_480dr"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="23_480dr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -281,7 +281,7 @@ grid_value = Vector2(0.3448276, 0.3586207)
 modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
 text = "\"Ughh... I need a drink.\""
 
-[node name="Centered" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
+[node name="Aggressive" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
 script = ExtResource("23_480dr")
 ball = NodePath("..")
 

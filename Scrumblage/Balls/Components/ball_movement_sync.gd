@@ -6,7 +6,7 @@ extends Node
 var base_rotation: float
 
 func _ready():
-	# Store whatever rotation the parent already has
+	#Store whatever rotation the parent already has
 	base_rotation = get_parent().rotation
 
 func _process(delta):

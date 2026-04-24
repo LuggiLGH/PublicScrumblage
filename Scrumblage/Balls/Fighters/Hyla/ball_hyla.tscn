@@ -2,20 +2,19 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_87gt4"]
 [ext_resource type="Script" uid="uid://dm1xbr6n45ovq" path="res://Balls/Fighters/Hyla/hyla_script.gd" id="2_785y2"]
-[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/GainHurt.gd" id="3_nvgur"]
+[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="3_nvgur"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="4_mijve"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_kdqjb"]
 [ext_resource type="Texture2D" uid="uid://c5dwjabgxu83i" path="res://Balls/Fighters/Hyla/hylaball1.png" id="6_nvgur"]
 [ext_resource type="Texture2D" uid="uid://cw0do8s5rb3du" path="res://Balls/Fighters/Hyla/hylaballhurt.png" id="7_ttwil"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_4kcwp"]
+[ext_resource type="AudioStream" uid="uid://5kd4gp0q8rkk" path="res://Sounds/VSNames/name_hyla.wav" id="12_hvkxw"]
 [ext_resource type="Texture2D" uid="uid://yfr6ksfbduu6" path="res://Balls/Fighters/Hyla/hylaVSART.png" id="13_hvkxw"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="16_0rjpc"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="14_hvkxw"]
+[ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="15_hvkxw"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_4smkb"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_k0tf4"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_e3clu"]
-[ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Sounds/VSNames/name_vee.wav" id="20_b0l4i"]
-[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="22_3uyvt"]
-[ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="23_p8wcs"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -23,67 +22,6 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
-
-[sub_resource type="Animation" id="Animation_j7bam"]
-resource_name = "Boom"
-step = 0.041666668
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(-5.9604645e-08, 0.041666627, 0.08333328, 0.12499994, 0.16666663, 0.20833331, 0.24999994, 0.29166663, 0.3333333, 0.375, 0.41666663, 0.4583333, 0.5, 0.5416667, 0.5833333, 0.625),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [8, 9, 10, 11, 12, 13, 14, 15, 16, 0, 1, 2, 3, 4, 5, 6]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.6666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-
-[sub_resource type="Animation" id="Animation_n7cwa"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [6]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_idre6"]
-_data = {
-&"Boom": SubResource("Animation_j7bam"),
-&"RESET": SubResource("Animation_n7cwa")
-}
 
 [node name="HylaBall" type="RigidBody2D" unique_id=1403036725]
 collision_layer = 112
@@ -99,7 +37,6 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_87gt4")
 bounce_speed_boost = 360.0
-normalizer_rate = 28.0
 bounce_sfx = ""
 
 [node name="HylaScript" type="Node" parent="." unique_id=815719418]
@@ -107,7 +44,7 @@ script = ExtResource("2_785y2")
 
 [node name="GainHurt" type="Node" parent="HylaScript" unique_id=2014349175 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_nvgur")
-multiplier = 3.5
+multiplier = 2.75
 meter_manager = NodePath("../../MeterManager")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
@@ -156,73 +93,63 @@ text = "HYLA THE FROG GIRL"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
 offset_bottom = 362.0
-text = "Counter-grapples enemies with her flame-arm.
-Taking damage makes her next grapple stronger."
+text = "Becomes bouncier with every rebound. Nothing will slow them down at max speed.
+Collecting frogs will boost and heal!"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "Ari"
+text = "Gazoogaloo"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_nvgur")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940]
-name_sound = ExtResource("20_b0l4i")
-name_text = "Vee"
+name_sound = ExtResource("12_hvkxw")
+name_text = "Hyla"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -371.0
-offset_top = -332.0
-offset_right = 629.0
-offset_bottom = 1068.0
+offset_left = -412.99994
+offset_top = -243.99997
+offset_right = 587.00006
+offset_bottom = 1156.0
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("13_hvkxw")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.72348416, 0.13950461, 0.740535, 1)
-grid_value = Vector2(0.3448276, 0.3586207)
+modulate = Color(0.7451154, 0.08657987, 0.2942966, 1)
+grid_value = Vector2(0.8206897, 0.33793104)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
-offset_left = 50.0
-offset_top = 52.0
-offset_right = 90.0
-offset_bottom = 92.0
-grid_value = Vector2(0.3448276, 0.3586207)
+offset_left = 119.0
+offset_top = 49.0
+offset_right = 159.0
+offset_bottom = 89.0
+grid_value = Vector2(0.8206897, 0.33793104)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
-modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
-text = "\"Ughh... I need a drink.\""
+modulate = Color(0.40784314, 0.9372549, 0.5529412, 1)
+text = "\"WOO!! Let's go again!!\""
 
-[node name="BLABEL" parent="StatsUI/BallStatDisplay" unique_id=467195688 node_paths=PackedStringArray("health_component") instance=ExtResource("16_0rjpc")]
+[node name="BLABEL" type="Label" parent="StatsUI/BallStatDisplay" unique_id=467195688]
+z_index = 3
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 14.2
-anchor_top = 1.9
+anchor_top = 1.575
 anchor_right = 14.2
-anchor_bottom = 1.9
+anchor_bottom = 1.575
 offset_left = -43.0
 offset_top = 43.0
 offset_right = 43.0
 offset_bottom = 112.0
 text = "0%"
-health_component = NodePath("../../../HealthManager")
+label_settings = ExtResource("14_hvkxw")
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Aggressive" parent="." unique_id=288242969 node_paths=PackedStringArray("ball") instance=ExtResource("22_3uyvt")]
+[node name="Silly" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
+script = ExtResource("15_hvkxw")
 ball = NodePath("..")
-
-[node name="Boom2" type="Node2D" parent="." unique_id=1526583702]
-top_level = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Boom2" unique_id=277361489]
-visible = false
-scale = Vector2(2, 2)
-texture = ExtResource("23_p8wcs")
-hframes = 9
-vframes = 2
-frame = 6
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Boom2" unique_id=1437290295]
-libraries/ = SubResource("AnimationLibrary_idre6")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

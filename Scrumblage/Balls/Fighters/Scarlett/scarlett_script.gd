@@ -38,7 +38,7 @@ func hit_process(data):
 			HitstopManager.set_histop(0.2)
 
 func bounced():
-	meter_manager.gain_meter(20)
+	meter_manager.gain_meter(10)
 	if meter_manager.meter>=meter_manager.max_meter and dashing==false:
 		meter_manager.clear_meter()
 		if mode=="GUN":
@@ -70,23 +70,23 @@ func dash():
 	
 	sc.set_base_stat("Rotater.locked",true)
 		
-	Global.rotate_to(rotater,rot_lock,0.12)
+	Global.rotate_to(rotater,rot_lock,0.1)
 	ball.set_velocity(ball.get_velocity().normalized())
-	await delay(0.12)
+
 	
 	if !Global.can_act(ball):
 		sc.set_base_stat("Rotater.locked",false)
 		return
 		
-	ball.set_velocity(dir*(1800))
+	ball.set_velocity(dir*(1500))
 	
-	sc.set_base_stat("HitboxDamager.damage",8)
+	sc.set_base_stat("HitboxDamager.damage",6)
 	weapon_hitbox.id="SCARSTAB"
 	dashing=true
 	await delay(0.4)
 	dashing=false
 	
-	sc.set_base_stat("HitboxDamager.damage",5)
+	sc.set_base_stat("HitboxDamager.damage",4)
 	weapon_hitbox.id=""
 	sc.set_base_stat("Rotater.locked",false)
 	
@@ -130,9 +130,10 @@ func knife_mode():
 	weapon_hitbox.id=""
 	knife_sprite.visible=true
 	gun_sprite.visible=false
-	sc.set_base_stat("HitboxDamager.damage",5)
+	sc.set_base_stat("HitboxDamager.damage",4)
 	sc.set_base_stat("ClashBouncer.cleave",true)
 	sc.set_base_stat("Rotater.rotation_rate",5)
+	sc.set_base_stat("Rotater.flipper_min",4)
 	sc.set_base_stat("Rotater.normalizer_rate",13)
 
 func gun_mode():
@@ -144,6 +145,7 @@ func gun_mode():
 	sc.set_base_stat("HitboxDamager.damage",2)
 	sc.set_base_stat("ClashBouncer.cleave",false)
 	sc.set_base_stat("Rotater.rotation_rate",2)
+	sc.set_base_stat("Rotater.flipper_min",0)
 	sc.set_base_stat("Rotater.normalizer_rate",20)
 	
 	

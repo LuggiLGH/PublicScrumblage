@@ -16,7 +16,7 @@ friction = 0.0
 radius = 55.0
 
 [node name="KatieTurret" type="RigidBody2D" unique_id=2006505664]
-collision_layer = 113
+collision_layer = 112
 physics_material_override = SubResource("PhysicsMaterial_j2hm2")
 gravity_scale = 0.0
 can_sleep = false
@@ -68,7 +68,7 @@ ball = NodePath("..")
 rotation_rate = 4.5
 bounce_spin_boost = 0.0
 aiming = true
-aim_speed = 0.03
+aim_speed = 0.035
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater" unique_id=804581582]
 position = Vector2(126.04, 0)

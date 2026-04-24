@@ -2,20 +2,25 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var contact_damager = $"../ContactDamager"
 @onready var health_manager = $"../HealthManager"
-var max_p=15
+var max_p=20
 var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn")
+@onready var autogain: Node = $Autogain
 
 func _ready():
 	super()
 	spawn_list.append(ball)
-	ball.bounce_wall.connect(bounce_gain.unbind(1))
+	ball.bounce.connect(bounce_gain)
 	EventManager.critter.connect(crit_effect)
-
+	meter_manager.meter_full.connect(duplicate_power)
+	
+	
 func bounce_gain():
-	meter_manager.gain_meter(3.5)
+	return
+	meter_manager.gain_meter(5)
 	
 func bounce_gain_mini():
-	meter_manager.gain_meter(0.75)
+	return
+	meter_manager.gain_meter(1)
 	
 func hit_process(data):
 	var attacker=data["ATTACKER"]
@@ -34,30 +39,23 @@ func hit_process(data):
 			$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture=load("res://Balls/Fighters/Paprika/PaprikaBald.png")
 var bald_flag=false
 
-func _physics_process(delta):
-	if HitstopManager.hitstopped:
-		return
-		
-	if meter_manager.is_full():
-		duplicate_power()
 
 func crit_effect(critter:BallBodyBase):
 	if critter==ball:
 		meter_manager.gain_meter(100)
 		
 func duplicate_power():
+	meter_manager.clear_meter()
 	if spawn_list.size()>=max_p:
 		return
-	meter_manager.clear_meter()
 	
 	var clone:BallBodyBase = spawn_thing(clone_resource)
 	clone.bounce_wall.connect(bounce_gain_mini.unbind(1))
 	for i in spawn_list:
 		i.get_node("ContactDamager").ignore_list=spawn_list
 	
-	ball.get_parent().call_deferred("add_child",clone)
 	clone.get_node("HealthManager").max_health=(max(1,int(health_manager.health/2.0)))
-	clone.get_node("HealthManager").set_health(max(1,int(health_manager.health/2.0)))
+	clone.get_node("HealthManager").update_health(max(1,int(health_manager.health/2.0)))
 	await clone.ready
 	
 	

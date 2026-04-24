@@ -32,6 +32,8 @@ ball_scale = 0.7
 groups = Array[String](["Turret", "AntiStatus"])
 velocity = 0.0
 bounce_speed_boost = 0.0
+normalizer_rate = 2.0
+bounce_sfx = ""
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_fluvl")
@@ -45,6 +47,7 @@ crit_multiplier = 999.0
 script = ExtResource("3_rgeji")
 ball = NodePath("..")
 hitstop = 0.01
+critstop = 0.01
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_4xk15")]
 ball = NodePath("..")

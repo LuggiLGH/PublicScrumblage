@@ -40,12 +40,18 @@ func clear_stuff():
 	for i in spawned_stuff:
 		i.queue_free()
 
+var health_inc = 3
 func mirror_move():
 	meter_manager.clear_meter()
 	var clone:BallBodyBase = spawn_thing(res_mirror)
 	pondering_icon.connect(clone.get_node("PhilMirrorScript").phil_is_thinking)
 	finished_pondering.connect(clone.get_node("PhilMirrorScript").phil_is_done)
 	clone.global_position=ball.global_position
+	await get_tree().process_frame
+	
+	clone.get_node("HealthManager").set_max_health(health_inc)
+	clone.get_node("HealthManager").update_health(health_inc)
+	health_inc+=1
 	
 	var rand_dir=Global.get_random_direction()
 	clone.global_position+=rand_dir*35
@@ -53,7 +59,7 @@ func mirror_move():
 	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_mirror.bind(clone))
 	clone.hitstop_effect(ball.freezed)
-	ball.get_parent().call_deferred("add_child",clone)
+	#ball.get_parent().call_deferred("add_child",clone)
 	#ball.get_parent().add_child(clone)
 	clone.set_team(ball.team)
 	
@@ -206,7 +212,7 @@ func spawn_something(spawner):
 	clone.tree_exiting.connect(remove_stuff.bind(clone))
 	clone.hitstop_effect(ball.freezed)
 	#ball.get_parent().call_deferred("add_child",clone)
-	ball.get_parent().add_child(clone)
+	#ball.get_parent().add_child(clone)
 	
 	match item_pool[pool_position]["ID"]:
 		"BLEACH":

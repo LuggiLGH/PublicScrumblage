@@ -13,16 +13,18 @@ signal health_changed
 signal zero_health
 signal set_enable
 signal damaged
+signal health_setted
 var stat_controller:StatController
 
 	
 func _ready():
 	health=max_health
+	stat_controller=ball.stat_controller
+	await get_tree().process_frame
 	health_changed.emit(health)
 	health_changed.connect(check_dead)
-	
+	health_setted.emit()
 	hitprocessor.damaged.connect(hurt)
-	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat(stat_name+".health",health)
 	stat_controller.set_base_stat(stat_name+".max_health",max_health)
@@ -42,7 +44,7 @@ func decay_destruct():
 	if check_array.size()<=0:
 		return
 	await get_tree().create_timer(max(0.05,0.25-decay_val*0.0075)).timeout
-	set_health(health-1)
+	update_health(health-1)
 	decay_destruct()
 	
 
@@ -63,7 +65,11 @@ func hurt(dmg,critted):
 	health_lost.emit(health)
 	health_changed.emit(health)
 
-func set_health(val):
+func set_max_health(val):
+	max_health=val
+	health_setted.emit()
+
+func update_health(val):
 	stat_controller.set_base_stat(stat_name+".health",val)
 	
 	

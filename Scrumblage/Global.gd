@@ -56,6 +56,28 @@ func dir_closest_ball(ball,smart=false):
 		future_pos += closest.get_velocity() * 0.15
 	return ball.global_position.direction_to(future_pos)
 
+
+func closest_ball(ball):
+	if get_tree()==null:
+		return Vector2.ZERO
+	var group = get_tree().get_nodes_in_group("Main").duplicate()
+	group.erase(ball)
+
+	if group.is_empty():
+		return Vector2.ZERO
+	var closest = null
+	var closest_dist = INF
+
+	for b:BallBodyBase in group:
+		if b.team == ball.team or b.is_in_group("Invisible")or b.is_in_group("Petrified") or b.enabled==false:
+			continue
+
+		var d = ball.global_position.distance_to(b.global_position)
+		if d < closest_dist:
+			closest_dist = d
+			closest = b
+	return closest
+
 func array_unique(array: Array) -> Array:
 	var unique: Array = []
 

@@ -1,5 +1,5 @@
 extends Node
-@export var drain_per_second:float=12
+@export var drain_per_second:float=10
 var drain_counter:float=0.0
 @onready var health_manager = get_parent()
 

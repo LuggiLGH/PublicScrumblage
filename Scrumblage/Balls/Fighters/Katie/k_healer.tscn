@@ -15,10 +15,10 @@ friction = 0.0
 radius = 55.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tahpy"]
-radius = 246.00203
+radius = 236.03389
 
 [node name="KatieHealer" type="RigidBody2D" unique_id=753854148]
-collision_layer = 113
+collision_layer = 112
 physics_material_override = SubResource("PhysicsMaterial_j2hm2")
 gravity_scale = 0.0
 can_sleep = false

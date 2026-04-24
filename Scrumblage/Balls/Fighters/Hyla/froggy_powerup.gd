@@ -3,11 +3,11 @@ extends Node2D
 var team=-1
 var data = {"ID":"HYLAPOWER"}
 var active=false
-
+var hyla:BallBodyBase
 func _ready():
 	await get_tree().physics_frame
 	active=true
-
+	hyla.tree_exited.connect(queue_free)
 func _on_area_2d_body_entered(body):
 	if active==false:
 		return
@@ -17,5 +17,10 @@ func _on_area_2d_body_entered(body):
 				return
 			body.data_transfer.emit(data)
 			body.set_velocity(body.get_velocity().normalized()*(body.get_velocity().length()+275))
-			StatusEffectManager.set_effect(body,"HEALING",3)
+			
+			if body == hyla:
+				StatusEffectManager.set_effect(body,"HEALING",5)
+			else:
+				StatusEffectManager.set_effect(body,"HEALING",10)
+			#StatusEffectManager.set_effect(body,"BARRIER",5)
 			queue_free()

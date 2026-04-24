@@ -53,7 +53,7 @@ func connect_signals():
 	
 	stat_controller = ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
-
+	
 	stat_controller.set_base_stat(stat_name + ".locked", locked)
 	stat_controller.set_base_stat(stat_name + ".rotation_rate", rotation_rate)
 	stat_controller.set_base_stat(stat_name + ".normalizer_rate", normalizer_rate)
@@ -100,7 +100,7 @@ func flipper():
 	if locked:
 		return
 	
-	# Use magnitude to calculate speed, then apply the flip
+	#Use magnitude to calculate speed then apply flip
 	var speed = max(abs(get_a_velocity()), flipper_min)
 	spin_dir *= -1.0
 	var corrected_val = speed * spin_dir
@@ -130,6 +130,7 @@ func _physics_process(delta):
 	set_a_velocity(new_speed * spin_dir)
 
 func critted(cball):
+	return
 	if cball == ball:
 		set_a_velocity(spin_dir * rotation_rate)
 
