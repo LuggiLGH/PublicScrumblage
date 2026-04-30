@@ -118,8 +118,6 @@ func jump():
 func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
-	var id = data.get("ID",null)
-	var crit = data.get("CRIT",false)
 	
 	if victim.is_in_group("AntiInteract"):
 		return

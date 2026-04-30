@@ -6,21 +6,22 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_fww6g"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="6_bivcb"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="6_s8yl7"]
-[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="7_5a0qs"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="7_8h1ie"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_5a0qs"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/Components/animation_player.tscn" id="7_8h1ie"]
 [ext_resource type="Texture2D" uid="uid://cgdetoem4uomk" path="res://Balls/Fighters/Beta/beta.png" id="7_q1d0l"]
 [ext_resource type="Texture2D" uid="uid://dnnqeolmg84tg" path="res://Balls/Fighters/Beta/beta2.png" id="8_s8yl7"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="10_uy8vq"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="11_1bxey"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_q1d0l"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_7eicf"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="11_1bxey"]
+[ext_resource type="Texture2D" uid="uid://sdiyrf2ukbqy" path="res://Balls/Fighters/Beta/beta3.png" id="11_81vou"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_q1d0l"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_7eicf"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="12_bivcb"]
-[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="12_q1d0l"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="12_q1d0l"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_wy745"]
 [ext_resource type="Texture2D" uid="uid://buh3llrwrgy3g" path="res://Balls/Fighters/Beta/betafist.png" id="14_8h1ie"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="14_ftm18"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="15_8h1ie"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_wyore"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="17_wyore"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_u2d12"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_sswt3"]
 [ext_resource type="Texture2D" uid="uid://bb67pb0qep02p" path="res://Balls/Fighters/Beta/VSARTBeta.png" id="23_5a0qs"]
@@ -32,11 +33,6 @@ bounce = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fww6g"]
 size = Vector2(61.538, 88.462)
-
-[sub_resource type="LabelSettings" id="LabelSettings_fww6g"]
-font_size = 30
-font_color = Color(1, 1, 1, 0.69411767)
-stacked_outline_count = 1
 
 [node name="BetaBall" type="RigidBody2D" unique_id=1651906983]
 collision_layer = 112
@@ -91,6 +87,12 @@ visible = false
 position = Vector2(1.2154696, 0.9999999)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("8_s8yl7")
+
+[node name="Rampage" type="Sprite2D" parent="Visuals" unique_id=2008330422]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_81vou")
 
 [node name="HealthLabel" parent="Visuals" unique_id=2012957825 node_paths=PackedStringArray("health_component") instance=ExtResource("10_uy8vq")]
 offset_left = -42.0
@@ -209,18 +211,6 @@ text = "DesireDelta"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_q1d0l")
-
-[node name="DMGREDUCE" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="4" unique_id=308369896]
-z_index = 3
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 0
-offset_left = 222.0
-offset_top = -6.0
-offset_right = 495.0
-offset_bottom = 63.0
-text = "RESISTANCE:"
-label_settings = SubResource("LabelSettings_fww6g")
-vertical_alignment = 1
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940]
 offset_left = 1697.0

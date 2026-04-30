@@ -42,7 +42,7 @@ signal update_scale
 signal set_dodge_rate
 
 @onready var collision = get_node("CollisionShape2D")
-var sc_r=preload("res://Balls/stat_controller.tscn")
+var sc_r=preload("res://Balls/Components/stat_controller.tscn")
 
 func set_wall_collide(truefalse):
 	stat_controller.set_base_stat("Ball.wall_collide",truefalse)
@@ -60,14 +60,16 @@ func _init():
 	custom_integrator=true
 
 func dodges(source_ball):
-	if dodge_rate>randf() and source_ball.team!=team:
-		dodge_effect()
-		return true
+	if is_instance_valid(source_ball):
+		if dodge_rate>randf() and source_ball.team!=team:
+			dodge_effect()
+			return true
 	return false
 	
 
 		
 func dodge_effect():
+	await get_tree().process_frame
 	PopUpManager.pop_text("DODGED",global_position)
 	HitstopManager.set_histop(0.35)
 	SoundQueue.play("res://Sounds/teleport.wav")
@@ -185,7 +187,11 @@ func set_team(t_id):
 	
 func speed_bounce_boost():
 	if gravity_scale==0.0:
-		set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
+		##IF boost is zero, bounce based off velocity
+		if bounce_speed_boost==0.0:
+			set_velocity(get_velocity().normalized() * (get_velocity().length()))
+		else:
+			set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
 
 
 func get_velocity():

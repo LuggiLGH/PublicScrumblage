@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_oqd6i"]
 [ext_resource type="Script" uid="uid://g40uhj8s70ym" path="res://Balls/Fighters/Katie/bullet_script.gd" id="2_6jqc4"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_dngjb"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="4_8seh5"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_8seh5"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_uih4l"]
 [ext_resource type="Texture2D" uid="uid://lva5qer3rily" path="res://Balls/Fighters/Katie/whitebullet.png" id="5_8serr"]
-[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="6_0rsmw"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="6_0rsmw"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_goqd4"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_1wmry"]
 [ext_resource type="Texture2D" uid="uid://ut6b65jifuy1" path="res://Balls/Fighters/Katie/bluebullet.png" id="7_8serr"]
@@ -70,12 +70,10 @@ ball = NodePath("../..")
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-type = "PROJECTILE"
 
 [node name="HitProjectile" type="Node" parent="BulletHitbox" unique_id=815445151 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_goqd4")
 ball = NodePath("../..")
-damage = 2
 knockback = 0.0
 self_knockback = 0.0
 crit_chance = 0.0

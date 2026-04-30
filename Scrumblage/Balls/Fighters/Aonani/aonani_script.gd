@@ -1,28 +1,28 @@
 extends BehaviourScript
 
 @onready var rotater = $"../Rotater"
-@onready var line = $"../Line2D"
-@onready var lazer_looper = $LazerLooper
+@onready var lazer_line = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon/Lazer"
 
 @export var max_length: float = 1600.0
 
 var cd = 0.0
 
-
 func _ready():
 	super()
-	lazer_looper.trigger.connect(lazer_process)
+	lazer_line.detected.connect(piece_check)
 
+func piece_check(body):
+	if spawn_list.has(body):
+		body.behaviour_script.lazer_fill()
 
 func set_active(truefalse):
-	laser_active = truefalse
-	line.visible = truefalse
+	lazer_line.lazer_active = truefalse
 	
 	if truefalse:
 		sc.set_base_stat("Rotater.rotation_rate", 0.75)
 		sc.set_base_stat("Rotater2.rotation_rate", 7)
 		sc.set_base_stat("Ball.velocity", 50.0)
-		sc.set_base_stat("Ball.bounce_speed_boost", 0.0)
+		sc.set_base_stat("Ball.bounce_speed_boost", 10.0)
 	else:
 		sc.set_base_stat("Rotater.rotation_rate", 2)
 		sc.set_base_stat("Rotater2.rotation_rate", 3)
@@ -42,7 +42,7 @@ func _physics_process(delta):
 	
 	meter_manager.gain_meter(7.5*delta)
 	
-	if !laser_active:
+	if !lazer_line.lazer_active:
 		cd += delta
 		if cd > 5.25:
 			set_active(true)
@@ -57,89 +57,10 @@ func _physics_process(delta):
 	if meter_manager.is_full():
 		spawnthing()
 	
-	if !laser_active:
-		return
 	
-	update_laser()
 	
 	
 
-
-func update_laser():
-	line.clear_points()
-	
-	var start = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual".global_position
-	var dir = Vector2.RIGHT.rotated(rotater.rotation).normalized()
-	
-	var space = ball.get_world_2d().direct_space_state
-	
-	##Raycast for wall
-	var query = PhysicsRayQueryParameters2D.create(start, start + dir * max_length)
-	query.exclude = [ball]
-	query.collision_mask = 1
-	
-	var result = space.intersect_ray(query)
-	
-	var end_point = start + dir * max_length
-	
-	if result:
-		end_point = result.position
-	
-	var distance = start.distance_to(end_point)
-	
-	current_start = start
-	current_dir = dir
-	current_distance = distance
-	
-	line.add_point(line.to_local(start))
-	line.add_point(line.to_local(end_point))
-
-
-func lazer_process():
-	if !laser_active:
-		return
-	
-	var space = ball.get_world_2d().direct_space_state
-	var shape = CircleShape2D.new()
-	shape.radius = 12.0
-	
-	var query = PhysicsShapeQueryParameters2D.new()
-	query.shape = shape
-	query.transform = Transform2D(0, current_start)
-	query.motion = current_dir * current_distance
-	query.exclude = [ball]
-	##Collide layers for entities
-	query.collision_mask = 1 << 6 
-	
-	var results = space.intersect_shape(query)
-	
-	for result in results:
-		var body = result.collider
-		lazer_hit(body)
-
-
-func lazer_hit(body):
-	if body is BallBodyBase and body != ball:
-		
-		if spawn_list.has(body):
-			body.get_node("TurretScript").lazer_fill()
-		
-		if body.team == ball.team:
-			return
-		
-		var dir = current_dir
-		
-		var data_dict = {
-			"DAMAGE": 1,
-			"VICTIM": body,
-			"KNOCKBACK": 0.8,
-			"DIRECTION": dir,
-			"HITSTOP_OVERRIDE": 0.01,
-			"TYPE": "LAZER",
-			"ID": "AONLAZER"
-		}
-		
-		EventManager.hit.emit(data_dict)
 
 
 func spawnthing():

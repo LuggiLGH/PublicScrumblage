@@ -53,7 +53,7 @@ func hit_process(data):
 		return
 		
 	if attacker==ball and victim.is_in_group("Main"):
-		if type=="WEAPON":
+		if type.has("WEAPON"):
 			if id=="ODACHI":
 				StatusEffectManager.set_effect(ball,"COMBO",big_gain)
 				meter_manager.gain_meter((big_meter_gain)*bonus_calc())
@@ -75,7 +75,7 @@ func hit_process(data):
 				
 	if attacker==ball and !victim.is_in_group("Main"):
 		var scaler = Global.ALT_SCALE
-		if type=="WEAPON":
+		if type.has("WEAPON"):
 			if id=="ODACHI":
 				StatusEffectManager.set_effect(ball,"COMBO",big_gain*scaler)
 				meter_manager.gain_meter((big_meter_gain*scaler)*bonus_calc())
@@ -185,7 +185,7 @@ func drill_tick(delta):
 		"DIRECTION":Vector2.RIGHT.rotated(rotater.rotation),
 		"CRIT_CHANCE":bonus_crit(),
 		"CRIT_MULTIPLIER":1.5,
-		"TYPE":"WEAPON",
+		"TYPE":["WEAPON"],
 		"ID":"DRILL",
 		"HITSTOP_OVERRIDE":0.1}
 	var hit=false
@@ -240,7 +240,7 @@ func slam(areas):
 		"KNOCKBACK":220,
 		"CRIT_CHANCE":bonus_crit(),
 		"CRIT_MULTIPLIER":1.5,
-		"TYPE":"WEAPON",
+		"TYPE":["WEAPON"],
 		"ID":"SLAM",
 		"SFX":"res://Sounds/sword-hit-fx_B_minor.wav",
 		"HITSTOP_OVERRIDE":0.35}
@@ -343,7 +343,7 @@ func o_swing(areas):
 		"DIRECTION":Vector2.RIGHT.rotated($"../Rotater".rotation),
 		"CRIT_CHANCE":bonus_crit(),
 		"CRIT_MULTIPLIER":1.5,
-		"TYPE":"WEAPON",
+		"TYPE":["WEAPON"],
 		"ID":"ODACHI",
 		"SFX":"res://Sounds/sword-hit-fx_B_minor.wav",
 		"HITSTOP_OVERRIDE":0.35}
@@ -366,7 +366,7 @@ func spear_hit(areas):
 		"DIRECTION":Vector2.RIGHT.rotated($"../Rotater".rotation),
 		"CRIT_CHANCE":bonus_crit(),
 		"CRIT_MULTIPLIER":1.5,
-		"TYPE":"WEAPON",
+		"TYPE":["WEAPON"],
 		"ID":"SPEAR",
 		"SFX":"res://Sounds/sword-hit-fx_B_minor.wav",
 		"HITSTOP_OVERRIDE":0.35}

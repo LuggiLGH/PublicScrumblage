@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://0g55car40wyq" path="res://Balls/Fighters/Okina/Portal.png" id="6_r04s6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="6_yfbsb"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_0i4tj"]
-[ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/simple_rotater.gd" id="7_drllw"]
+[ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="7_drllw"]
 [ext_resource type="Texture2D" uid="uid://bmfv1xekavyrv" path="res://Balls/Fighters/HC8/Hc8Fire.png" id="8_sfr3b"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="9_fqyuq"]
 

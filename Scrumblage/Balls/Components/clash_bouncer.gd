@@ -65,9 +65,11 @@ func ball_hit(hit_ball:BallBodyBase):
 	if hit_ball.is_in_group("Projectile"):
 		if !projectile_deflecter:
 			return
-		if !hit_ball.is_in_group("AntiDeflect"):
-			hit_ball.set_team(ball.team)
-			
+		if hit_ball.is_in_group("AntiDeflect"):
+			return
+		hit_ball.set_team(ball.team)
+		PopUpManager.pop_text("DEFLECT!",hit_ball.global_position)
+		
 		var dir = (ball.global_position.direction_to(hit_ball.global_position)).normalized()
 		
 		hit_ball.set_velocity(dir*hit_ball.get_velocity().length())

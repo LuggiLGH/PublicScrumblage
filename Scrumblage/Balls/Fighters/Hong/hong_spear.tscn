@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6rphkruglopp"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gdul7"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="2_c8ewy"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="2_c8ewy"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="3_wwtds"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="4_6c4x1"]
 [ext_resource type="Texture2D" uid="uid://ber3eknudy7x8" path="res://Balls/Fighters/Hong/spears.png" id="5_c8ewy"]

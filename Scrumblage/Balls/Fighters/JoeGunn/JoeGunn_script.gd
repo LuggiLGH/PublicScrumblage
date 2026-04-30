@@ -28,12 +28,12 @@ func status_lazer(data):
 	if victim==ball:
 	
 		if strength != -1:
-			if type =="SLEEPING" or type == "PETRIFY":
+			if type.has("SLEEPING") or type.has("PETRIFY"):
 				lazer_area.visible=false
 				$"../Rotater/LazerArea/CollisionShape2D".disabled=true
 		else:
 			
-			if type =="SLEEPING" or type == "PETRIFY":
+			if type.has("SLEEPING") or type.has("PETRIFY"):
 				lazer_area.visible=lazering
 				
 				$"../Rotater/LazerArea/CollisionShape2D".disabled=!lazering

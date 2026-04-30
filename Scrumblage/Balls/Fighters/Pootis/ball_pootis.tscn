@@ -5,17 +5,17 @@
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_huhrs"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="3_rrlon"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_huhrs"]
-[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/after_imager.gd" id="4_ircr1"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_ircr1"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="5_a7knl"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_ircr1"]
 [ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="6_hcq3t"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="6_r8ct7"]
-[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="7_a7knl"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="8_d10ty"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_a7knl"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/Components/animation_player.tscn" id="8_d10ty"]
 [ext_resource type="Texture2D" uid="uid://be5qgaqkjdrja" path="res://Balls/Fighters/Pootis/PootisMain.png" id="9_dr71p"]
 [ext_resource type="Texture2D" uid="uid://by3x7qauu2o1p" path="res://Balls/Fighters/Pootis/PootisHurt.png" id="10_h4puv"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="10_i2hbq"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="11_e50oj"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="11_e50oj"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="12_huhrs"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="12_sjqdq"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7uh7o"]
@@ -40,6 +40,8 @@
 [ext_resource type="Texture2D" uid="uid://f47n13o4hc47" path="res://Balls/Fighters/Pootis/pbust/14.png" id="29_lmy5w"]
 [ext_resource type="Texture2D" uid="uid://debl14ud0ffj1" path="res://Balls/Fighters/Pootis/pbust/15.png" id="30_riju5"]
 [ext_resource type="Texture2D" uid="uid://dke041jkhkbor" path="res://Balls/Fighters/Pootis/pbust/16.png" id="31_nsl7r"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="41_jyixo"]
+[ext_resource type="AudioStream" uid="uid://c4mfqb7koiaa1" path="res://Sounds/operatic.wav" id="42_tmres"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -103,6 +105,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("31_nsl7r")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
 }, {
 "duration": 1.0,
 "texture": null
@@ -211,11 +219,10 @@ delay = 0.01
 [node name="MeterAutogain" type="Node" parent="MrPootisScript" unique_id=1960722897 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("5_a7knl")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 2.5
+gain_rate = 1.5
 
 [node name="GainHurt" type="Node" parent="MrPootisScript" unique_id=1343625610 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("6_hcq3t")
-multiplier = 0.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]
@@ -223,6 +230,7 @@ script = ExtResource("3_rrlon")
 enabled = false
 ball = NodePath("..")
 knockback = 400.0
+crit_multiplier = 1.5
 
 [node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_huhrs")
@@ -274,17 +282,16 @@ offset_bottom = 113.23076
 health_component = NodePath("../../HealthManager")
 metadata/_edit_use_anchors_ = true
 
-[node name="PootisPoint" type="Node2D" parent="Visuals" unique_id=382583132]
+[node name="PootisPoint" type="Node2D" parent="." unique_id=382583132]
 process_mode = 3
+visible = false
 z_index = 1
 script = ExtResource("17_xggih")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals/PootisPoint" unique_id=2051931914]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PootisPoint" unique_id=2051931914]
 position = Vector2(-20, 0)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_xgp1h")
-frame = 19
-frame_progress = 1.0
 
 [node name="GrappleTransform" type="RemoteTransform2D" parent="." unique_id=344061469]
 position = Vector2(0, -153)
@@ -338,11 +345,11 @@ name_sound = ExtResource("14_inrr1")
 name_text = "Pootis"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -401.0
-offset_top = -279.99997
-offset_right = 391.0
-offset_bottom = 828.7999
-scale = Vector2(0.9, 0.9)
+offset_left = -472.0
+offset_top = -272.99997
+offset_right = 320.0
+offset_bottom = 835.7999
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("15_lwbnw")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
@@ -374,6 +381,13 @@ libraries/ = SubResource("AnimationLibrary_a7knl")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1098253153]
 zoom = Vector2(1.5, 1.5)
+
+[node name="Aggressive" type="Node2D" parent="." unique_id=1625959441 node_paths=PackedStringArray("ball")]
+script = ExtResource("41_jyixo")
+ball = NodePath("..")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=460902542]
+stream = ExtResource("42_tmres")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

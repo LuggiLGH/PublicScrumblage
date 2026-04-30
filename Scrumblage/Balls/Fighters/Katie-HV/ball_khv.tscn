@@ -1,38 +1,38 @@
-[gd_scene format=3 uid="uid://5p6mgmrs6vus"]
+[gd_scene format=3 uid="uid://chmk2wae6dlll"]
 
-[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_sjgkl"]
-[ext_resource type="Script" uid="uid://ysh2m3fqjaf1" path="res://Balls/Fighters/Katie-HV/khv_script.gd" id="2_tlthc"]
-[ext_resource type="AudioStream" uid="uid://cr3venguy1wgw" path="res://Balls/Fighters/Katie-HV/Sfx/KHVflash.wav" id="2_v2p5p"]
-[ext_resource type="AudioStream" uid="uid://da0iblqohih1a" path="res://Balls/Fighters/Katie-HV/Sfx/KHVsuper.wav" id="3_4efnn"]
-[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_m8dps"]
-[ext_resource type="AudioStream" uid="uid://cpupti843sv1" path="res://Balls/Fighters/Katie-HV/Sfx/KHVslash1.wav" id="4_r2kve"]
-[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_v2p5p"]
-[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="5_4efnn"]
-[ext_resource type="AudioStream" uid="uid://cclcb0dg3cxmf" path="res://Balls/Fighters/Katie-HV/Sfx/KHVslash2.wav" id="5_cn2c6"]
-[ext_resource type="AudioStream" uid="uid://d2pmfldvnvrtr" path="res://Balls/Fighters/Katie-HV/Sfx/EncendePrep.wav" id="6_gl566"]
-[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_r2kve"]
-[ext_resource type="Texture2D" uid="uid://bxytrkcjkhgji" path="res://Balls/Fighters/Katie-HV/KatieFxFlash.png" id="6_vi0jq"]
-[ext_resource type="AudioStream" uid="uid://clfym48vvsd67" path="res://Balls/Fighters/Katie-HV/Sfx/Encende.wav" id="7_4umbl"]
-[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_cn2c6"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="8_m1qqx"]
-[ext_resource type="Texture2D" uid="uid://c5eyp8ahw1xks" path="res://Balls/Fighters/Katie-HV/KatieballA.png" id="8_tlthc"]
-[ext_resource type="Texture2D" uid="uid://b5q0g1o023d37" path="res://Balls/Fighters/Katie-HV/KatieballB.png" id="9_m8dps"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="9_vi0jq"]
-[ext_resource type="Texture2D" uid="uid://mpufis1t75on" path="res://Balls/Fighters/Katie-HV/Katieballwex2.png" id="10_4umbl"]
-[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="10_gl566"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_4umbl"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_sihdr"]
-[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_rubiy"]
-[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="16_lishe"]
-[ext_resource type="Texture2D" uid="uid://njquirbd6qop" path="res://Balls/Fighters/Katie-HV/Katieballw2.png" id="17_4efnn"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_ry0dp"]
-[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_7tfvf"]
-[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_3161e"]
-[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="21_sjb8f"]
-[ext_resource type="Texture2D" uid="uid://blwmrtknmcsq1" path="res://Balls/Fighters/Katie-HV/Katieballw2ex.png" id="22_m1qqx"]
-[ext_resource type="Texture2D" uid="uid://ddmfgottq0xjb" path="res://Balls/Fighters/Katie-HV/Katieballw1.png" id="23_m1qqx"]
-[ext_resource type="Texture2D" uid="uid://bycqg57gnqqku" path="res://Balls/Fighters/Katie-HV/KHV-2026-KatieballD.png" id="24_r2kve"]
-[ext_resource type="AudioStream" uid="uid://dxshh4ljluyk8" path="res://Sounds/VSNames/name_katie.wav" id="30_vi0jq"]
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_4umbl"]
+[ext_resource type="AudioStream" uid="uid://djyk732jng8fn" path="res://Balls/Fighters/Katie-HV/Sfx/KHVflash.wav" id="2_sihdr"]
+[ext_resource type="AudioStream" uid="uid://daxupoi1t7t06" path="res://Balls/Fighters/Katie-HV/Sfx/KHVsuper.wav" id="3_rubiy"]
+[ext_resource type="AudioStream" uid="uid://cjsr2p25uwggu" path="res://Balls/Fighters/Katie-HV/Sfx/KHVslash1.wav" id="4_5fhx5"]
+[ext_resource type="AudioStream" uid="uid://bhv2a3lwvxtap" path="res://Balls/Fighters/Katie-HV/Sfx/KHVslash2.wav" id="5_juwws"]
+[ext_resource type="AudioStream" uid="uid://ck8ivsbmek3ta" path="res://Balls/Fighters/Katie-HV/Sfx/EncendePrep.wav" id="6_lishe"]
+[ext_resource type="AudioStream" uid="uid://ccuuc57y4k36x" path="res://Balls/Fighters/Katie-HV/Sfx/Encende.wav" id="7_ry0dp"]
+[ext_resource type="Texture2D" uid="uid://dm67aehkiem8k" path="res://Balls/Fighters/Katie-HV/KatieFxFlash.png" id="8_7tfvf"]
+[ext_resource type="Texture2D" uid="uid://bdn6vp0ty76sk" path="res://Balls/Fighters/Katie-HV/Katieballw1.png" id="9_3161e"]
+[ext_resource type="Texture2D" uid="uid://d0jxkkfxuwhv2" path="res://Balls/Fighters/Katie-HV/Katieballwex2.png" id="10_mvlcm"]
+[ext_resource type="Script" uid="uid://c1c754tur6ywk" path="res://Balls/Fighters/Katie-HV/khv_script.gd" id="11_sjb8f"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="12_jorvf"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="13_ur0wh"]
+[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="14_hdl2m"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="15_p447x"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="16_0i03t"]
+[ext_resource type="Texture2D" uid="uid://248wstnorsms" path="res://Balls/Fighters/Katie-HV/KatieballA.png" id="17_c7503"]
+[ext_resource type="Texture2D" uid="uid://cd88u0w26e7k" path="res://Balls/Fighters/Katie-HV/KatieballB.png" id="18_kswh4"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="19_od1on"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="20_o03cx"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="21_boqqt"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="22_hjtpe"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="23_iby8q"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="24_e8jj8"]
+[ext_resource type="Texture2D" uid="uid://dw6k8sv8q20mq" path="res://Balls/Fighters/Katie-HV/Katieballw2.png" id="25_dmlus"]
+[ext_resource type="Texture2D" uid="uid://61dgc1676evc" path="res://Balls/Fighters/Katie-HV/Katieballw2ex.png" id="26_in34j"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="27_44k8q"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="28_387e6"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="29_eq40v"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="30_0nxlc"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="31_nul38"]
+[ext_resource type="AudioStream" uid="uid://dxshh4ljluyk8" path="res://Sounds/VSNames/name_katie.wav" id="32_sn0a3"]
+[ext_resource type="Texture2D" uid="uid://djjaiuls3lp74" path="res://Balls/Fighters/Katie-HV/KHV-2026-KatieballD.png" id="33_3tgdd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -60,58 +60,58 @@ contact_monitor = true
 max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
-script = ExtResource("1_sjgkl")
+script = ExtResource("1_4umbl")
 bounce_speed_boost = 320.0
 
 [node name="sfxFlash" type="AudioStreamPlayer2D" parent="." unique_id=873170523]
 unique_name_in_owner = true
-stream = ExtResource("2_v2p5p")
+stream = ExtResource("2_sihdr")
 volume_db = -3.0
 
 [node name="sfxFlash2" type="AudioStreamPlayer2D" parent="." unique_id=950872987]
 unique_name_in_owner = true
-stream = ExtResource("2_v2p5p")
+stream = ExtResource("2_sihdr")
 volume_db = -2.0
 pitch_scale = 2.0
 
 [node name="sfxSuper" type="AudioStreamPlayer2D" parent="." unique_id=1216114437]
 unique_name_in_owner = true
 scale = Vector2(0.8, 0.8)
-stream = ExtResource("3_4efnn")
+stream = ExtResource("3_rubiy")
 volume_db = 4.0
 pitch_scale = 1.6
 
 [node name="sfxHit1" type="AudioStreamPlayer2D" parent="." unique_id=1395940401]
 unique_name_in_owner = true
-stream = ExtResource("4_r2kve")
+stream = ExtResource("4_5fhx5")
 volume_db = -3.0
 
 [node name="sfxHit2" type="AudioStreamPlayer2D" parent="." unique_id=2005182963]
 unique_name_in_owner = true
-stream = ExtResource("5_cn2c6")
+stream = ExtResource("5_juwws")
 volume_db = -2.0
 
 [node name="sfxEnPrep" type="AudioStreamPlayer2D" parent="." unique_id=934515236]
 unique_name_in_owner = true
-stream = ExtResource("6_gl566")
+stream = ExtResource("6_lishe")
 volume_db = 6.0
 pitch_scale = 1.5
 
 [node name="sfxEnPrep2" type="AudioStreamPlayer2D" parent="." unique_id=2123036385]
 unique_name_in_owner = true
-stream = ExtResource("6_gl566")
+stream = ExtResource("6_lishe")
 volume_db = 6.0
 pitch_scale = 2.0
 
 [node name="sfxEn" type="AudioStreamPlayer2D" parent="." unique_id=1618408481]
 unique_name_in_owner = true
-stream = ExtResource("7_4umbl")
+stream = ExtResource("7_ry0dp")
 volume_db = 7.0
 pitch_scale = 1.8
 
 [node name="sfxEn2" type="AudioStreamPlayer2D" parent="." unique_id=1515930568]
 unique_name_in_owner = true
-stream = ExtResource("7_4umbl")
+stream = ExtResource("7_ry0dp")
 volume_db = 8.0
 pitch_scale = 1.2
 
@@ -122,7 +122,7 @@ modulate = Color(1, 0, 0.3333335, 1)
 z_index = 5
 position = Vector2(198, -1.0000005)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("6_vi0jq")
+texture = ExtResource("8_7tfvf")
 
 [node name="Fx2" type="Sprite2D" parent="." unique_id=1869759318]
 unique_name_in_owner = true
@@ -130,7 +130,7 @@ visible = false
 z_index = 5
 position = Vector2(198, -1.0000005)
 scale = Vector2(0.8, 0.8)
-texture = ExtResource("23_m1qqx")
+texture = ExtResource("9_3161e")
 
 [node name="FxStab" type="Sprite2D" parent="." unique_id=2037039530]
 unique_name_in_owner = true
@@ -139,43 +139,42 @@ z_index = 5
 position = Vector2(4.5474735e-13, 0)
 rotation = 1.5707964
 scale = Vector2(0.8, 0.8)
-texture = ExtResource("10_4umbl")
+texture = ExtResource("10_mvlcm")
 offset = Vector2(0, -200)
 
 [node name="KHVScript" type="Node" parent="." unique_id=802057626]
-script = ExtResource("2_tlthc")
-behaviour_active = false
+script = ExtResource("11_sjb8f")
 
 [node name="Looper" type="Node" parent="KHVScript" unique_id=812301769]
-script = ExtResource("3_m8dps")
+script = ExtResource("12_jorvf")
 delay_time = 8.0
 
 [node name="GainHit" type="Node" parent="KHVScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
-script = ExtResource("4_v2p5p")
+script = ExtResource("13_ur0wh")
 id = "Sword"
 multiplier = 0.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="GainHurt" type="Node" parent="KHVScript" unique_id=682627410 node_paths=PackedStringArray("meter_manager")]
-script = ExtResource("5_4efnn")
+script = ExtResource("14_hdl2m")
 multiplier = 0.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
-script = ExtResource("6_r2kve")
+script = ExtResource("15_p447x")
 ball = NodePath("..")
 
-[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_cn2c6")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("16_0i03t")]
 ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
-texture = ExtResource("8_tlthc")
+texture = ExtResource("17_c7503")
 
 [node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("9_m8dps")
+texture = ExtResource("18_kswh4")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -184,7 +183,7 @@ health_component = NodePath("../../HealthManager")
 shape = SubResource("CircleShape2D_0xm2m")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
-script = ExtResource("8_m1qqx")
+script = ExtResource("19_od1on")
 ball = NodePath("..")
 rotation_rate = 4.5
 normalizer_rate = 50.0
@@ -192,14 +191,14 @@ bounce_spin_boost = 4.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
-script = ExtResource("9_vi0jq")
+script = ExtResource("20_o03cx")
 ball = NodePath("../..")
 
 [node name="WeaponFlipper" type="Node2D" parent="Rotater/WeaponHolder" unique_id=811104591 node_paths=PackedStringArray("rotater")]
-script = ExtResource("10_gl566")
+script = ExtResource("21_boqqt")
 rotater = NodePath("../..")
 
-[node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("11_4umbl")]
+[node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("22_hjtpe")]
 position = Vector2(51.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
@@ -212,12 +211,12 @@ scale = Vector2(2.7012832, 10.214476)
 shape = SubResource("RectangleShape2D_r2kve")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
-script = ExtResource("12_sihdr")
+script = ExtResource("23_iby8q")
 ball = NodePath("../../../../..")
 cleave = true
 
 [node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
-script = ExtResource("13_rubiy")
+script = ExtResource("24_e8jj8")
 ball = NodePath("../../../../..")
 damage = 4.0
 knockback = 180.0
@@ -234,7 +233,7 @@ unique_name_in_owner = true
 position = Vector2(14.610008, 66.600006)
 rotation = 1.5707964
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("17_4efnn")
+texture = ExtResource("25_dmlus")
 
 [node name="Swinger" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=150009208]
 unique_name_in_owner = true
@@ -246,23 +245,24 @@ modulate = Color(0.22918871, 0.37587965, 1, 0.2784314)
 position = Vector2(-29.04, -52)
 rotation = 0.92139477
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("22_m1qqx")
+texture = ExtResource("26_in34j")
 
 [node name="Swinger2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Swinger" unique_id=685137934]
 modulate = Color(0.7214349, 0.19158113, 0.93793356, 0.5647059)
 position = Vector2(2.959999, 6.000001)
 rotation = 1.2561313
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("22_m1qqx")
+texture = ExtResource("26_in34j")
 
 [node name="Swinger1" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Swinger" unique_id=58850507]
 position = Vector2(14.610008, 66.600006)
 rotation = 1.5707964
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("22_m1qqx")
+texture = ExtResource("26_in34j")
 
-[node name="WeaponHitbox2" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=402590979 node_paths=PackedStringArray("ball") instance=ExtResource("11_4umbl")]
+[node name="WeaponHitbox2" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=402590979 node_paths=PackedStringArray("ball") instance=ExtResource("22_hjtpe")]
 position = Vector2(51.04, 0)
+collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../../..")
 id = "Pandora"
@@ -275,7 +275,7 @@ scale = Vector2(3.1095405, 4.5160623)
 shape = SubResource("RectangleShape2D_r2kve")
 
 [node name="ClashBouncer2" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=2075919214 node_paths=PackedStringArray("ball")]
-script = ExtResource("12_sihdr")
+script = ExtResource("23_iby8q")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
@@ -283,7 +283,7 @@ projectile_deflecter = true
 stat_name = "ClashBouncer2"
 
 [node name="HitFlipper2" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=232044235 node_paths=PackedStringArray("ball")]
-script = ExtResource("13_rubiy")
+script = ExtResource("24_e8jj8")
 ball = NodePath("../../../../..")
 damage = 1.0
 knockback_logic = "VELOCITY_BASED"
@@ -301,22 +301,22 @@ position = Vector2(-1, 0)
 position = Vector2(-201.04001, -69.000015)
 rotation = 2.211208
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("23_m1qqx")
+texture = ExtResource("9_3161e")
 
-[node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("16_lishe")]
+[node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("27_44k8q")]
 ball = NodePath("..")
-trigger_chance = 0.1
+trigger_chance = 0.25
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
-script = ExtResource("17_ry0dp")
+script = ExtResource("28_387e6")
 hitprocessor = NodePath("../HitProcessor")
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
-script = ExtResource("18_7tfvf")
+script = ExtResource("29_eq40v")
 
 [node name="StatsUI" type="Node" parent="." unique_id=137483384]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("19_3161e")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("30_0nxlc")]
 offset_left = 44.0
 offset_top = 143.0
 offset_right = 84.0
@@ -326,14 +326,13 @@ offset_bottom = 183.0
 text = "KATIE THE ARSENAL"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "After hitting with both weapon. Combo Rush opponent - 
-Gain additional followup each time it trigger."
+text = "On full meter, enter Combo Rush. Before that, Suitcase hits gove 1-3 additional followups."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "InklessBrush"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
-texture = ExtResource("8_tlthc")
+texture = ExtResource("17_c7503")
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=775494507]
 visible = false
@@ -345,14 +344,14 @@ offset_top = -25.0
 offset_right = 67.0
 offset_bottom = 44.0
 text = "LV:1"
-label_settings = ExtResource("21_sjb8f")
+label_settings = ExtResource("31_nul38")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Weapon2" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="6" unique_id=749785177]
 position = Vector2(461, 75)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("23_m1qqx")
+texture = ExtResource("9_3161e")
 
 [node name="Katiestack" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="7" unique_id=1365315261]
 unique_name_in_owner = true
@@ -367,16 +366,16 @@ label_settings = SubResource("LabelSettings_t2r4s")
 autowrap_mode = 3
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
-name_sound = ExtResource("30_vi0jq")
+name_sound = ExtResource("32_sn0a3")
 name_text = "Katie"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -650.00006
-offset_top = -746.0
-offset_right = 349.99994
-offset_bottom = 654.0
+offset_left = -691.0
+offset_top = -756.00006
+offset_right = 309.0
+offset_bottom = 643.99994
 scale = Vector2(1.3, 1.3)
-texture = ExtResource("24_r2kve")
+texture = ExtResource("33_3tgdd")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.3002955, 0.7397509, 0.3371165, 1)
@@ -390,16 +389,16 @@ offset_bottom = -53.0
 grid_value = Vector2(-1, -0.6413793)
 
 [node name="TextureRect2" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart/StarPoint" index="0" unique_id=749406079]
-offset_left = -18.788635
-offset_top = 72.75
-offset_right = 18.056938
-offset_bottom = 107.75
+offset_left = 222.21136
+offset_top = 169.75
+offset_right = 259.05695
+offset_bottom = 204.75
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart/StarPoint" index="1" unique_id=900444360]
-offset_left = -18.788635
-offset_top = 73.75
-offset_right = 18.056938
-offset_bottom = 108.75
+offset_left = 222.21136
+offset_top = 170.75
+offset_right = 259.05695
+offset_bottom = 205.75
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.93, 0.13949998, 0.35029978, 1)

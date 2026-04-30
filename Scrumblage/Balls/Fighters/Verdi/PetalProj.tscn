@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://ldd1aww35d1m"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_43np6"]
+[ext_resource type="Script" uid="uid://bhqtyjkfmjqu" path="res://Balls/Fighters/Verdi/petal_script.gd" id="2_43np6"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_26s7f"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_kpexd"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="5_l370k"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="6_5ymva"]
+[ext_resource type="Texture2D" uid="uid://cbs13v6pjvd3s" path="res://Balls/Fighters/Verdi/VerdiProj1.png" id="7_kjge7"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="8_mj6v7"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="9_au1lu"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_kjge7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xwuts"]
+radius = 50.039986
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2quc7"]
+radius = 50.0
+
+[node name="PetalProj" type="RigidBody2D" unique_id=1403036725]
+collision_layer = 96
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_43np6")
+groups = Array[String](["AntiStatus", "AntiInterract"])
+velocity = 1200.0
+bounce_speed_boost = 0.0
+normalizer_rate = 100.0
+auto_cleave = true
+
+[node name="PetalScript" type="Node" parent="." unique_id=777946454]
+script = ExtResource("2_43np6")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=327582967 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_26s7f")
+ball = NodePath("..")
+hitstop = -1.0
+critstop = -1.0
+
+[node name="FireHitbox" parent="." unique_id=70371218 instance=ExtResource("4_kpexd")]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 64
+type = "PROJECTILE"
+
+[node name="TeamColor" type="Sprite2D" parent="FireHitbox" unique_id=205411532 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.3486828, 0.3591899)
+texture = ExtResource("5_l370k")
+script = ExtResource("6_5ymva")
+ball = NodePath("../..")
+
+[node name="Sprite2D" type="Sprite2D" parent="FireHitbox" unique_id=208089282]
+position = Vector2(0, -2.0000002)
+scale = Vector2(0.59420854, 0.63823336)
+texture = ExtResource("7_kjge7")
+
+[node name="FireballHitProjectile" type="Node" parent="FireHitbox" unique_id=188638877 node_paths=PackedStringArray("ball")]
+script = ExtResource("8_mj6v7")
+ball = NodePath("../..")
+damage = 2.0
+knockback_logic = "VELOCITY_BASED"
+crit_chance = 0.0
+crit_multiplier = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FireHitbox" unique_id=337503340]
+shape = SubResource("CircleShape2D_xwuts")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="FireHitbox" unique_id=227450235 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_au1lu")
+ball = NodePath("../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2126582630]
+shape = SubResource("CircleShape2D_2quc7")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1103674686 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("10_kjge7")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 1.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="FireHitbox" to="FireHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="FireHitbox" to="FireHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="FireHitbox" to="FireHitbox" method="_on_body_exited"]

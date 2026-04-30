@@ -59,7 +59,7 @@ func set_stack(val):
 	var was_below = stack<max_stack
 	stack=max(min(max_stack,val),0)
 	if was_below and stack==max_stack:
-		SoundQueue.play("res://Sounds/HylaWoo.wav",1,1.15)
+		SoundQueue.play("res://Balls/Fighters/HylaWoo.wav",1,1.15)
 	update_scale()
 	
 

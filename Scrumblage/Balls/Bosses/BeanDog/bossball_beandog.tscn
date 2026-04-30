@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://vctwrafru2ln" path="res://Balls/Bosses/BeanDog/beandog_hurt.png" id="9_x7yss"]
 [ext_resource type="Texture2D" uid="uid://cs6uh50h43xqb" path="res://Balls/Bosses/BeanDog/ear.png" id="10_pgawk"]
 [ext_resource type="Texture2D" uid="uid://cheslo5yx6sf7" path="res://Balls/Bosses/BeanDog/leaf.png" id="11_1ogos"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="12_0lsj4"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="12_0lsj4"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="13_duhln"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="14_mftvy"]
 [ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Sounds/VSNames/name_vee.wav" id="15_0n8dm"]

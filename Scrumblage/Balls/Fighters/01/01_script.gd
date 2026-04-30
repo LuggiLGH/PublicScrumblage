@@ -26,7 +26,6 @@ func status_lazer(data):
 	var type = data["EFFECT"]
 	var strength = data["STRENGTH"]
 	if victim==ball:
-
 		if strength != -1:
 			if sc.get_stat("BehaviourScript.behaviour_active")==false:
 				lazer_area.visible=false

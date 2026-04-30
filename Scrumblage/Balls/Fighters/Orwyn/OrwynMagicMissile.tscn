@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ky2y1"]
 [ext_resource type="Script" uid="uid://5sls4mo5kfnu" path="res://Balls/Fighters/Orwyn/mm_script.gd" id="2_o3jgx"]
 [ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="2_ohrtn"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="4_6718p"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_6718p"]
 [ext_resource type="Script" uid="uid://ci237dq3f71h3" path="res://Balls/Components/movement_seek.gd" id="4_rbbwg"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_no81h"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_yc55v"]

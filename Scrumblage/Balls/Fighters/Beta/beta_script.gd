@@ -34,7 +34,7 @@ func update_scale():
 	
 	aggressive.effect_offset=80*(1+scl*scaler())
 	sc.set_base_stat("HitProcessor.damage_scale",1.0-0.3*scaler())
-	$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="RESISTANCE: "+str(  int((0.3*scaler())*100)  ) + "%"
+	#$"../StatsUI/BallStatDisplay/BattleBar/DMGREDUCE".text="RESISTANCE: "+str(  int((0.3*scaler())*100)  ) + "%"
 
 	if active:
 		sc.set_base_stat("HitboxDamager.damage",ability_damage)
@@ -56,7 +56,8 @@ func ability():
 			#ball.set_collision_mask_value(5,false)
 			#ball.set_collision_layer_value(1,true)
 			ball.bouncable=false
-			
+		
+		$"../Visuals/Rampage".visible=true
 		ball.bounce_sfx = "res://Sounds/heavy_bounce.wav"
 		active=true
 		sc.set_base_stat("ContactDamage.enabled",true)
@@ -81,6 +82,7 @@ func ability_end():
 		#ball.set_collision_mask_value(5,true)
 		#ball.set_collision_layer_value(1,false)
 		ball.bouncable=true
+	$"../Visuals/Rampage".visible=false
 	ball.bounce_sfx="res://Sounds/chopwoodz-bounce.wav"
 	sc.set_base_stat("ContactDamage.enabled",false)
 	sc.set_base_stat("Ball.mass",3)

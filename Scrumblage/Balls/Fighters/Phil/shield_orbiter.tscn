@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://iair87rxeuyc"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_670m6"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="2_ou1vn"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="2_ou1vn"]
 [ext_resource type="Texture2D" uid="uid://cshaeh3rsgqsk" path="res://Balls/Fighters/Phil/shield.png" id="3_it6ho"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="4_jjrai"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="5_irdia"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="6_sky12"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="6_sky12"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="7_rflto"]
 [ext_resource type="Script" uid="uid://dnr5sjumah302" path="res://Balls/Effects/AntiRotateOrbiter.gd" id="8_cflr6"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="9_sdush"]

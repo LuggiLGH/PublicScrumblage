@@ -25,14 +25,15 @@ buses/default_bus_layout="uid://clf1gtuywbh1s"
 
 [autoload]
 
-HitstopManager="*res://hitstop_manager.gd"
-EventManager="*res://Event_Manager.gd"
-PopUpManager="*res://pop_up_manager.tscn"
-Global="*res://Global.gd"
-SoundQueue="*res://SoundQueue.tscn"
+HitstopManager="*res://GameStuff/hitstop_manager.gd"
+EventManager="*res://GameStuff/Event_Manager.gd"
+PopUpManager="*res://GameStuff/pop_up_manager.tscn"
+Global="*res://GameStuff/Global.gd"
+SoundQueue="*res://GameStuff/SoundQueue.tscn"
 StatusEffectManager="*res://Balls/Effects/status_effect_manager.gd"
-STimer="*res://timer.gd"
+STimer="*res://GameStuff/timer.gd"
 MusicManager="*uid://dredwfi8xo1s1"
+ParticleSpawner="*uid://b26ujq4sev6i0"
 
 [display]
 

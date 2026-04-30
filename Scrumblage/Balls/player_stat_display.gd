@@ -4,7 +4,8 @@ extends Control
 @onready var health_manager:HealthManager=$"../../HealthManager"
 @onready var meter_manager:MeterManager=$"../../MeterManager"
 
-@export var healthbar:Node
+@onready var healthbar:Node = $BattleBar/Healthbar/Healthbar
+@onready var frailbar:Node = $BattleBar/Healthbar/Healthbar/Frail
 @export var meterbar:Node
 
 @export var health_label:Node
@@ -33,6 +34,7 @@ func update_dodge_rate(value):
 
 func health_setted():
 	healthbar.max_value=health_manager.max_health
+	frailbar.max_value=health_manager.max_health
 	health_chaser.max_value=health_manager.max_health
 	health_chaser.value=health_manager.max_health
 

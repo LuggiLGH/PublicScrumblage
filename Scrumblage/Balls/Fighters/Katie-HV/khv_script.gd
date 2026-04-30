@@ -59,7 +59,7 @@ func _customhitfx2(dealt_damage,hitstop_override):
 			"ATTACKER":ball,
 			"VICTIM":closest_ball(ball),
 			"KNOCKBACK": 120.0,
-			"DIRECTION": ball.get_velocity(),
+			"DIRECTION": ball.get_velocity().normalized(),
 			"SELF_KNOCKBACK": 0.0,
 			"CRIT_CHANCE":1.0,
 			"CRIT_MULTIPLIER":1.0,}
@@ -82,23 +82,31 @@ func hit_process(data):
 		swingex = -60
 		if victim.is_in_group("AntiInteract"):
 			return
-		if _id == "Crusaber":
-			%sfxHit1.playing = true
-			if !hitcru:
-				hitcru = true
-				meter_manager.gain_meter(50)
-				playfx1 = 30
-				%sfxFlash.playing = true
-				_customhitfx(0,0.2)
-		if _id == "Pandora":
-			%sfxFlash2.playing = true
-			if !hitpan:
+		if is_instance_valid(closest_ball(ball)):
+			if victim==closest_ball(ball) && !victim.is_in_group("AntiInteract"):
+				if _id == "Crusaber":
+					%sfxHit1.playing = true
+					playfx1 = 30
+					meter_manager.gain_meter(15)
+					#if !hitcru:
+						#hitcru = true
+						#meter_manager.gain_meter(10)
+						#playfx1 = 30
+						#%sfxFlash.playing = true
+						#_customhitfx(0,0.2)
+				if _id == "Pandora":
+					%sfxFlash2.playing = true
+					ultimatestack += randi_range(1,3)
+					playfx1 = 30
+					#if !hitpan:
+						#hitpan = true
+						#meter_manager.gain_meter(0)
+						#%sfxFlash.playing = true
+						#playfx1 = 30
+						#_customhitfx(0,0.2)
+			if meter_manager.meter >= 95:
 				hitpan = true
-				meter_manager.gain_meter(50)
-				%sfxFlash.playing = true
-				playfx1 = 30
-				_customhitfx(0,0.2)
-			
+				hitcru = true
 	if victim==ball:
 		swingex = -80
 		#StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
@@ -123,7 +131,7 @@ func _physics_process(delta):
 	sc.set_base_stat("Rotater.bounce_spin_boost",0)
 	var pos = ball.position
 	
-	%Katiestack.text = "x" + str(ultimatestack)
+	%Katiestack.text = "x" + str(1 + ultimatestack)
 	if is_instance_valid(closest_ball(ball)):
 		opos = closest_ball(ball).position
 		if closest_ball(ball).name == "HongBall" && theduel == 200:
@@ -146,7 +154,7 @@ func _physics_process(delta):
 			%Fx2.offset = Vector2(randi_range(-12,12),randi_range(-12,12))
 		else:
 			if playfx3 % 6 <= 2:
-				%Fx2.visible = false 
+				%Fx2.visible = false
 			else:
 				%Fx2.visible = true
 			%Fx2.texture = preload("res://Balls/Fighters/Katie-HV/Katieballw1ex.png")
@@ -173,9 +181,9 @@ func _physics_process(delta):
 		if playfx1 == 3:
 			%Fx1.visible = false
 		
-	
 	if !HitstopManager.hitstopped:
 		#ultimate
+		meter_manager.gain_meter(0.02)
 		if hitcru:
 			sc.set_base_stat("Hitbox.active",false)
 			if $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".scale.x > 0.0:
@@ -201,25 +209,27 @@ func _physics_process(delta):
 				$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".visible = false
 			sc.set_base_stat("HitFlipper2.damage",0.0)
 		else:
-			sc.set_base_stat("Hitbox2.active",true)
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".monitoring = true
 			if $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".scale.x < 1.0:
 				$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".visible = true
 				$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".scale.x = 1.0
 				$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".scale.y = 1.0
-			sc.set_base_stat("HitFlipper2.damage",1.0)
+			sc.set_base_stat("Hitbox2.active",true)
 		
 		if theduel < 200 && is_instance_valid(hongball):
 			theduel -= 1
 			StatusEffectManager.set_effect(hongball,"COMBO",2000)
-			if theduel == 175:
+			if theduel < 120 && abs(theduel)%40 == 0 && ultimate <= 0 && ultimatestack < 6:
+				ultimatestack += 1
+			if theduel == 180:
 				ultimatestack = 6
 				hitpan = true
 				hitcru = true
-			if theduel == 135:
-				EventManager.special_move(ball,load("res://Balls/Fighters/Katie-HV/DAEMON_INSTALL.png"))
+			if theduel == 140:
+				$"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description".text = "Even a devil may cry."
+				EventManager.special_move(ball,load("res://Balls/Fighters/Katie-HV/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
 				%sfxEn2.playing = true
 			if theduel < 120:
-				swingex = -51
 				$"../Visuals/Default".texture = preload("res://Balls/Fighters/Katie-HV/KatieballC.png")
 		hasiframe -= 1
 		if hasiframe == 0:
@@ -234,7 +244,7 @@ func _physics_process(delta):
 		if ultimate > 0:
 			var degree = rad_to_deg(opos.angle_to_point(pos))
 			swingex = 0
-			if ultimaterepeat < ultimatestack:
+			if ultimatestack > 0:
 				if ultimate == 70:
 					playfx2 = 30
 					ultimatevar += randi_range(1,2)
@@ -273,7 +283,7 @@ func _physics_process(delta):
 						if ultimate == 55:
 							%FxStab.texture = preload("res://Balls/Fighters/Katie-HV/Katieballw3.png")
 					if ultimate == 50:
-						ultimaterepeat += 1
+						ultimatestack -= 1
 						ultimate = 71
 				if ultimatevar % 3 == 1:
 					%FxStab.rotation_degrees = 90
@@ -294,7 +304,7 @@ func _physics_process(delta):
 						if ultimate == 55:
 							%FxStab.texture = preload("res://Balls/Fighters/Katie-HV/Katieballw4.png")
 					if ultimate == 50:
-						ultimaterepeat += 1
+						ultimatestack -= 1
 						ultimate = 71
 				if ultimatevar % 3 == 2:
 					if getside == -1:
@@ -316,9 +326,9 @@ func _physics_process(delta):
 					if ultimate == 55:
 						%FxStab.texture = preload("res://Balls/Fighters/Katie-HV/Katieballw5.png")
 					if ultimate == 50:
-						ultimaterepeat += 1
+						ultimatestack -= 1
 						ultimate = 71
-			if ultimaterepeat >= ultimatestack:
+			if ultimatestack <= 0:
 				if ultimate > 55:
 					%FxStab.rotation_degrees = degree + 270
 				if ultimate == 70:
@@ -365,8 +375,7 @@ func _physics_process(delta):
 				if ultimate == 1:
 					sc.set_base_stat("HitProcessor.hitstun",0.15)
 					sc.set_base_stat("HitProcessor.critstop",0.45)
-					ultimatestack += 1
-					ultimaterepeat = 0
+					ultimatestack = 0
 					playfx2 = 30
 					%sfxSuper.playing = true
 					$"../Rotater".scale = Vector2(1,1)
@@ -399,12 +408,12 @@ func _physics_process(delta):
 		#extendswing
 		if swingex < 0:
 			swingex += 1
-			sc.set_base_stat("Rotater.rotation_rate",16)
+			sc.set_base_stat("Rotater.rotation_rate",15)
 			if swingex == -50 or swingex == -70:
 				%Weapon.visible = false
 				%Swinger.visible = true
 		else:
-			sc.set_base_stat("Rotater.rotation_rate",4)
+			sc.set_base_stat("Rotater.rotation_rate",3)
 			%Weapon.visible = true
 			%Swinger.visible = false
 		

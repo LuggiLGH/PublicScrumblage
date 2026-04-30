@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bv8844c5el3gl" path="res://Assets/Chart.png" id="1_1234a"]
 [ext_resource type="Script" uid="uid://06qpkkwk81r" path="res://alignment_chart.gd" id="1_ncb5h"]
 [ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="2_w73hh"]
-[ext_resource type="Script" uid="uid://dg8woi5iirmfs" path="res://star_point.gd" id="3_385y6"]
+[ext_resource type="Script" uid="uid://dg8woi5iirmfs" path="res://GameStuff/star_point.gd" id="3_385y6"]
 [ext_resource type="Script" uid="uid://b15sryoh8yccy" path="res://alignment_chart_visual.gd" id="3_w73hh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v40yh"]

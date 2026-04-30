@@ -50,7 +50,7 @@ func electrocute(ball:BallBodyBase,strength:int):
 	if !is_instance_valid(ball):
 		return
 	pot_str=strength
-	EventManager.hit.emit({"ATTACKER":self,"VICTIM":ball,"HITSTOP_OVERRIDE":0.01,"TYPE":"STATUS_EFFECT","DAMAGE":strength,"SFX":"res://Sounds/civilian-stun-gun-taser-zap_F_major.wav"})
+	EventManager.hit.emit({"ATTACKER":self,"VICTIM":ball,"HITSTOP_OVERRIDE":0.01,"TYPE":["STATUS_EFFECT"],"DAMAGE":strength,"SFX":"res://Sounds/civilian-stun-gun-taser-zap_F_major.wav"})
 	
 	await STimer.delay(0.2+0.05*strength)
 	if !is_instance_valid(ball):

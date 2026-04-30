@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c2ynpykvtfq26" path="res://Balls/Fighters/Dave/dave_script.gd" id="2_mopx2"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_hngbw"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="4_5ofi0"]
-[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/after_imager.gd" id="4_j0g6e"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_j0g6e"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_xstqv"]
 [ext_resource type="Texture2D" uid="uid://1ew57j8ewrk1" path="res://Balls/Fighters/Dave/veearms.png" id="5_xt0v6"]
 [ext_resource type="Texture2D" uid="uid://c0wrapyopt81l" path="res://Balls/Fighters/Dave/dave_1.png" id="7_mopx2"]
@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://kdfu2dnmcm8c" path="res://Balls/Fighters/Dave/VSART_dave.png" id="14_8lb1h"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_lm3mx"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="17_o33vo"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_cmvu3"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_cmvu3"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="19_dd0my"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_jysu3"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_iof54"]
@@ -239,7 +239,6 @@ collision_mask = 32
 script = ExtResource("19_dd0my")
 ball = NodePath("..")
 active = false
-type = "EXPLOSION"
 stat_name = "Hitbox2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1452622492]

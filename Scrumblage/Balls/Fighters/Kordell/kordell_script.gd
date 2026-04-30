@@ -17,7 +17,7 @@ var exit_direction
 
 var zip_data = {
 	"ID":"BLITZ",
-	"TYPE":"BLITZ",
+	"TYPE":["BLITZ"],
 	"CRIT_CHANCE":1.0,
 	"CRIT_MULTIPLIER":1,
 	"DAMAGE":5,

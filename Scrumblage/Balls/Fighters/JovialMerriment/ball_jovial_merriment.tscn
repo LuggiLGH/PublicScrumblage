@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_g6pla"]
 [ext_resource type="Script" uid="uid://bcc2a4al1exhr" path="res://Balls/Fighters/JovialMerriment/jm_script.gd" id="2_xfuux"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="3_n33rm"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="4_boavj"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/Components/animation_player.tscn" id="4_boavj"]
 [ext_resource type="Texture2D" uid="uid://vj8pyf13gkbs" path="res://Balls/Fighters/JovialMerriment/MRY.png" id="5_hebnl"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="7_bj3jq"]
 [ext_resource type="Script" uid="uid://n01pb0qbbujr" path="res://Balls/Fighters/JovialMerriment/animation_tree.gd" id="7_xfuux"]

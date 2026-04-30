@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_4xk15"]
 [ext_resource type="Texture2D" uid="uid://bqa4d3uxqimx6" path="res://Balls/Fighters/Phil/trafficwhite.png" id="5_fluvl"]
 [ext_resource type="Texture2D" uid="uid://bli6gsp38hb3o" path="res://Balls/Fighters/Phil/traffic.png" id="6_4xk15"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="8_i8o0h"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="8_i8o0h"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -30,9 +30,8 @@ angular_damp_mode = 1
 script = ExtResource("1_4xk15")
 ball_scale = 0.7
 groups = Array[String](["Turret", "AntiStatus"])
-velocity = 0.0
-bounce_speed_boost = 0.0
-normalizer_rate = 2.0
+velocity = 1.0
+bounce_speed_boost = 10.0
 bounce_sfx = ""
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]

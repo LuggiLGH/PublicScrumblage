@@ -21,7 +21,7 @@ func hit_process(data):
 	var type = data["TYPE"]
 
 	if attacker==ball:
-		if type == "CONTACT":
+		if type.has( "CONTACT"):
 			$"../Visuals/Bite".visible=true
 			bite_time=0.3
 			SoundQueue.play("res://Sounds/teeth-chomp-fx.wav",1,0.3)
@@ -94,6 +94,7 @@ var use_a := true
 
 func swim(truefalse:bool):
 	if truefalse:
+		ball.add_to_group("Invisible")
 		swimming=true
 		#sc.set_base_stat("Mood.disabled",true)
 		sc.set_base_stat("Ball.velocity",850)
@@ -111,6 +112,8 @@ func swim(truefalse:bool):
 		
 	
 	else:
+		
+		ball.remove_from_group("Invisible")
 		swimming=false
 		#sc.set_base_stat("Mood.disabled",false)
 		sc.set_base_stat("Ball.velocity",400)

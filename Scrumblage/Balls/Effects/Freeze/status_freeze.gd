@@ -29,7 +29,7 @@ func check_apply(ball)->bool:
 var freezed=false
 func check_freeze():
 	if counter>10 and freezed==false:
-		EventManager.hit.emit({"VICTIM":baller,"TYPE":"STATUS_EFFECT","DAMAGE":3,"HITSTOP_OVERRIDE":0.25,"SFX":"res://Sounds/lighter.wav",
+		EventManager.hit.emit({"VICTIM":baller,"TYPE":["STATUS_EFFECT"],"DAMAGE":3,"HITSTOP_OVERRIDE":0.25,"SFX":"res://Sounds/lighter.wav",
 		"ID":"STATUS_FREEZE"})
 		freezed=true
 		freeze()

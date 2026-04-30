@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_407as"]
 [ext_resource type="Texture2D" uid="uid://duswltiwx6nrr" path="res://Balls/Fighters/Katie/turret2.png" id="5_kbvqn"]
 [ext_resource type="Texture2D" uid="uid://c7431s7th0av1" path="res://Balls/Fighters/Katie/turretweapon2.png" id="7_j2hm2"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="7_xb6xl"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="14_g8lmv"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="7_xb6xl"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_g8lmv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]
 friction = 0.0

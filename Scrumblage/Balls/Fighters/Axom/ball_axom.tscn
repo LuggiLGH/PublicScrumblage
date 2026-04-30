@@ -6,19 +6,19 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_f71bn"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_paf82"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_xhc4q"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="6_57p8m"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="6_57p8m"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="6_j7vwv"]
 [ext_resource type="Texture2D" uid="uid://cc2xqx5d76u38" path="res://Balls/Fighters/Axom/Axom_Main.png" id="6_y4s0r"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="7_fnn4c"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="7_fnn4c"]
 [ext_resource type="Texture2D" uid="uid://dkh2if1f1nmye" path="res://Balls/Fighters/Axom/Axom_Hurt.png" id="7_h0gmx"]
-[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="8_3n7ow"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="8_3n7ow"]
 [ext_resource type="Texture2D" uid="uid://d36hnx5bgfbdj" path="res://Balls/Fighters/Axom/Axom_Bite.png" id="8_y4s0r"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="9_lxlsa"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="9_lxlsa"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_i3jd3"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="11_sqjl2"]
 [ext_resource type="Texture2D" uid="uid://40a8t3x6cv0d" path="res://Balls/Fighters/Axom/Axom_Tail.png" id="12_paf82"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="14_8c4s6"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="15_ljl0p"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="15_ljl0p"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="16_ackxd"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="17_t7xax"]
 [ext_resource type="Texture2D" uid="uid://c7w42t6fr7rqe" path="res://Balls/Fighters/Axom/Axom_VS.png" id="19_iwe6b"]
@@ -65,8 +65,8 @@ script = ExtResource("2_8taed")
 script = ExtResource("2_tbgl5")
 ball = NodePath("..")
 contact_damage = 4.0
-knockback = 200.0
-self_knockback = 400.0
+knockback = 350.0
+self_knockback = 200.0
 crit_chance = 0.12
 crit_multiplier = 1.5
 hitstop_override = 0.23
@@ -158,7 +158,8 @@ projectile_deflecter = true
 script = ExtResource("11_sqjl2")
 ball = NodePath("../../../../..")
 damage = 1.0
-knockback = 0.5
+knockback = 1.0
+directional_strength = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 hitstop_override = 0.05
@@ -250,7 +251,6 @@ collision_layer = 0
 collision_mask = 64
 ball = NodePath("..")
 active = false
-type = "SPECIAL"
 stat_name = "SplashHitbox"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SplashHitbox" unique_id=1273575372]

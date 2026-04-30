@@ -5,6 +5,8 @@ class_name HitboxDamager
 @export var damage:float=3.0
 @export_enum("DIRECTION_BASED","VELOCITY_BASED") var knockback_logic = "DIRECTION_BASED"
 @export var knockback:float=120
+
+@export_range(0,1) var directional_strength:float = 1.0
 @export var self_knockback:float=75
 @export var crit_chance:float=0.065
 @export var crit_multiplier:float=2.0
@@ -75,6 +77,7 @@ func direct_hit(body:BallBodyBase):
 		"VICTIM":body,
 		"KNOCKBACK":knockback,
 		"DIRECTION":dir,
+		"DIR_STRENGTH":directional_strength,
 		"SELF_KNOCKBACK":self_knockback,
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":crit_multiplier,

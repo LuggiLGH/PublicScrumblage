@@ -6,11 +6,10 @@ func _ready():
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]
-	var victim = data["VICTIM"]
 	var type = data["TYPE"]
 	
 
-	if attacker==ball and type=="WEAPON" :
+	if attacker==ball and type.has("WEAPON"):
 		increase_stack()
 
 

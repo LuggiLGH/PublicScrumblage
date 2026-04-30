@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="11_8offi"]
 [ext_resource type="Texture2D" uid="uid://platcldn43lh" path="res://Balls/Fighters/Paprika/Busting_my_balls.png" id="13_6k15c"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7lxn6"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="14_uh680"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_uh680"]
 [ext_resource type="AudioStream" uid="uid://dfx5smx6uc2g5" path="res://Sounds/VSNames/name_paprika.wav" id="15_7lxn6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_8c18o"]
 
@@ -45,7 +45,7 @@ script = ExtResource("2_n4in7")
 [node name="GainHit" type="Node" parent="PaprikaScript" unique_id=1185036760 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_8offi")
 id = "MainHit"
-multiplier = 6.7
+multiplier = 7.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="Autogain" type="Node" parent="PaprikaScript" unique_id=36597701 node_paths=PackedStringArray("meter_manager")]

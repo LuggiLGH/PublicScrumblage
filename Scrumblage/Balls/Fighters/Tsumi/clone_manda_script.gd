@@ -3,8 +3,8 @@ extends "res://Balls/Fighters/Mandalyn/mandalyn_script.gd"
 
 func _ready():
 	super()
-	
-	g_meter=50
+	max_stack = 5
+	g_meter=30
 	l_meter=50
 
 	stacks=1

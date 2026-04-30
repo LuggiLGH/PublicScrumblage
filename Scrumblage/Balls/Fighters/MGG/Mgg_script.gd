@@ -35,9 +35,6 @@ func slow_down(dmg):
 func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
-	var id = data.get("ID",null)
-	var crit = data.get("CRIT",false)
-	var type = data.get("TYPE")
 	if burning_bullet_list.has(attacker):
 		StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 	if attacker == ball and meter_manager.meter>50.0:

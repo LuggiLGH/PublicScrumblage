@@ -34,7 +34,7 @@ func status_manage(data):
 	var type = data["EFFECT"]
 	if !ball==victim:
 		return
-	if  type == "PETRIFY" or type == "SPOOKED":
+	if  type.has("PETRIFY") or type.has("SPOOKED"):
 		clear_list()
 	
 
@@ -61,7 +61,7 @@ func hit_process(data):
 		await get_tree().process_frame
 		spin_trigger()
 	elif victim==ball:
-		if !type=="STATUS_EFFECT" and fireball_orbiter.rotation_speed<=rotation_speed:
+		if !type.has("STATUS_EFFECT") and fireball_orbiter.rotation_speed<=rotation_speed:
 			remove_fireball()
 			counter=0.0
 			spin_trigger()

@@ -9,16 +9,16 @@
 [ext_resource type="Texture2D" uid="uid://l2t6mwmcq51" path="res://Balls/Fighters/Jane/JaneBallMain.png" id="6_2rswg"]
 [ext_resource type="Texture2D" uid="uid://bd3hvnli1dci4" path="res://Balls/Fighters/Jane/JaneBallHurt.png" id="7_5c7iw"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_lng6t"]
-[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="8_bqdjo"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="8_bqdjo"]
 [ext_resource type="Texture2D" uid="uid://cdmdifsup06tk" path="res://Balls/Fighters/Hiro/Fireball.png" id="9_2ukov"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="10_cpyx8"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_5rliu"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_w4mf4"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="10_cpyx8"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_5rliu"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_w4mf4"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="12_20ry3"]
-[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="12_w4mf4"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="12_w4mf4"]
 [ext_resource type="Texture2D" uid="uid://bjj4u5jc78otq" path="res://Assets/jane_knife.png" id="13_sv1jp"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_bpdr3"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="16_6arsi"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_6arsi"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_md3bx"]
 [ext_resource type="PackedScene" uid="uid://cmfamt1jjd60b" path="res://Balls/Moods/mood_sneaky.tscn" id="17_w4mf4"]
 [ext_resource type="AudioStream" uid="uid://bchilfee7sted" path="res://Sounds/VSNames/name_jane.wav" id="21_2rswg"]
@@ -121,7 +121,6 @@ ball = NodePath("..")
 collision_layer = 0
 collision_mask = 64
 ball = NodePath("..")
-type = "PROJECTILE"
 
 [node name="TeamColor" type="Sprite2D" parent="JaneScript/Sapper/FireHitbox" unique_id=1976479679 node_paths=PackedStringArray("ball")]
 scale = Vector2(0.45, 0.45)
@@ -136,7 +135,6 @@ texture = ExtResource("9_2ukov")
 [node name="FireballHitProjectile" type="Node" parent="JaneScript/Sapper/FireHitbox" unique_id=1980972544 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_20ry3")
 ball = NodePath("../..")
-damage = 1
 crit_chance = 0.1
 crit_multiplier = 1.0
 

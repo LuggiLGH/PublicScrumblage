@@ -79,7 +79,7 @@ func direct_hit(body:BallBodyBase):
 		"SELF_KNOCKBACK":self_knockback,
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":crit_multiplier,
-		"TYPE":"CONTACT",
+		"TYPE":["CONTACT"],
 		"SFX":hurt_sfx,
 		"ID":id}
 	if hitstop_override !=-1:

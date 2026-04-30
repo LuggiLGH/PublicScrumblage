@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_wvth6"]
 [ext_resource type="Script" uid="uid://dkpyngm1fovhn" path="res://Balls/Fighters/MGG/BulletMgg_script.gd" id="2_n8daj"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_cqwvc"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="4_tq3f3"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_tq3f3"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_srg7g"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="7_m4tid"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_s4ky5"]
 [ext_resource type="Texture2D" uid="uid://lva5qer3rily" path="res://Balls/Fighters/Katie/whitebullet.png" id="8_fmrft"]
-[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/team_color.gd" id="9_fufii"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="9_fufii"]
 [ext_resource type="Texture2D" uid="uid://cgl766kfyj54i" path="res://Assets/bullet.png" id="10_m4tid"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="11_2fhr6"]
 [ext_resource type="Texture2D" uid="uid://dyherfw2m4p6x" path="res://Balls/Fighters/MGG/Bullet2.png" id="11_fmrft"]
@@ -51,7 +51,7 @@ ball = NodePath("..")
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-type = "PROJECTILE"
+type = ["Projectile"]
 
 [node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_srg7g")

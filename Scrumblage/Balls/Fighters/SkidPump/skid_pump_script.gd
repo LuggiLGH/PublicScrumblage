@@ -48,7 +48,6 @@ func clear_thing(property_name:String):
 func hit_process(data):
 	var victim = data["VICTIM"]
 	var attacker = data["ATTACKER"]
-	var type = data["TYPE"]
 	var crit = data["CRIT"]
 	
 	if victim.is_in_group("AntiInteract"):

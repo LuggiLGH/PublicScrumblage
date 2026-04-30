@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="2_tkelk"]
 [ext_resource type="Script" uid="uid://bqv6pmk2to5g3" path="res://Balls/Fighters/Orwyn/orwyn_rocket_script.gd" id="3_0g11s"]
 [ext_resource type="Script" uid="uid://ci237dq3f71h3" path="res://Balls/Components/movement_seek.gd" id="4_4304y"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="5_0g11s"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_0g11s"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_xk85k"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_dtrgx"]
 [ext_resource type="Texture2D" uid="uid://bttimu0qpxiwa" path="res://Balls/Fighters/Orwyn/RocketHead.png" id="9_4304y"]
@@ -139,7 +139,6 @@ rotation_strength = 1.75
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-type = "PROJECTILE"
 id = "ORWYN_ROCKET"
 stat_name = "HitboxRocket"
 
@@ -184,7 +183,6 @@ collision_mask = 32
 script = ExtResource("11_2aklk")
 ball = NodePath("..")
 active = false
-type = "EXPLOSION"
 stat_name = "Hitbox2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1650788602]

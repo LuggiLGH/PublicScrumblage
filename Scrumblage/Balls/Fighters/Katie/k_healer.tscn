@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_ja6us"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_72353"]
 [ext_resource type="Texture2D" uid="uid://6yccr38l4ef7" path="res://Balls/Fighters/Katie/turret3.png" id="5_odkee"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="7_u1eqa"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="7_u1eqa"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="9_vnr8g"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]

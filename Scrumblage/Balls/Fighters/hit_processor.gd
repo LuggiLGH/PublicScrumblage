@@ -66,40 +66,43 @@ func hit_reg(data):
 	var crit_multiplier = data.get("CRIT_MULTIPLIER",null)
 	var dmg = data.get("DAMAGE",0.0)
 	var val_hitstop = data.get("HITSTOP_OVERRIDE",hitstop)
-	var type = data.get("TYPE",null)
+	var type = data.get("TYPE",[])
 	var sfx = data.get("SFX","")
 	var id = data.get("ID","")
 	var mute_num = data.get("MUTE",false)
 	var misc = data.get("MISC",{})
+	var directional_strength = data.get("DIR_STRENGTH",1.0)
+	var vfx_particle = data.get("VFX_PARTICLE",null)
+	var vfx_particle_dir = data.get("VFX_PARTICLE_DIRECTION",Vector2.RIGHT)
 	dmg=min(dmg,damage_cap)
 	
 	if victim==ball:
 		if dir!=null and knockback!=-1.0:
 			
 			var velocity = ball.get_velocity()
-			var new_dir: Vector2
+			var new_dir: Vector2 = dir
 			knockback*=knockback_scale
-			##If our new knockback is a value below one, then
-			##Instead of taking knockback as an additive to a set direction
+			##Use directional strength to determine knockback angle
 			##Lerp between 0 to 1 to determine how much influence over the ball's
 			##Direction we influence to our target direction
-			if knockback < 1.0:
-				##The direction of the ball currently
-				var current_dir = velocity.normalized()
-				var hit_dir = dir.normalized()
-				
-				##Using our knockback value, lerp between
-				##Ball's original diretion and our target
-				new_dir = current_dir.lerp(hit_dir, knockback).normalized()
-			else:
-				new_dir = dir.normalized()
-
-			var new_knockback
-			if knockback < 1.0:
-				new_knockback = velocity.length()
-			else:
-				new_knockback = velocity.length() + knockback
-			ball.set_velocity(new_dir * new_knockback)
+			
+			var body_dir = velocity.normalized()
+			new_dir = body_dir.lerp(dir,directional_strength).normalized()
+			
+			if knockback!=0.0:
+				var new_knockback
+				if knockback < 1.0:
+					new_knockback = velocity.length()
+				else:
+					new_knockback = velocity.length() + knockback
+				ball.set_velocity(new_dir * new_knockback)
+			##VFX ON HIT
+		if vfx_particle!=null:
+			
+			var particle = ParticleSpawner._spawn_particle_effect(load(vfx_particle),ball.global_position,vfx_particle_dir)
+			#print(particle)
+			#particle.reparent(ball)
+			#particle.get_node("CPUParticles2D").amount=round(hitstop*10)
 			
 		ball.got_hit.emit()
 		HitstopManager.set_histop(val_hitstop)
@@ -123,7 +126,7 @@ func hit_reg(data):
 			else:
 				##If it doesnt crit check if it does damage
 				if dmg!=0.0:
-					if damage_scale<1.0 and type!="STATUS_EFFECT":
+					if damage_scale<1.0 and !type.has("STATUS_EFFECT"):
 						var reduced_dmg=(dmg*damage_scale)
 						
 						negated_damage = dmg-reduced_dmg
@@ -141,7 +144,7 @@ func hit_reg(data):
 						else:
 							if !is_muted(mute_num):
 								PopUpManager.damage_number(dmg, ball.global_position)
-					elif damage_scale>1.0 and type!="STATUS_EFFECT":
+					elif damage_scale>1.0 and !type.has("STATUS_EFFECT"):
 						var multiplied_dmg=dmg*damage_scale
 						dmg=multiplied_dmg
 						dmg=dmg_update(dmg)

@@ -5,27 +5,29 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_g2d6p"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_i5urh"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_am3v5"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_wptey"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_hs6kp"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/Components/animation_player.tscn" id="5_wptey"]
 [ext_resource type="Texture2D" uid="uid://dt128e3jgwbyo" path="res://Balls/Fighters/Hong/odachisheathed.png" id="6_ph3u6"]
 [ext_resource type="Texture2D" uid="uid://dqufhqg0gxe3y" path="res://Balls/Fighters/Hong/hong_naginata.png" id="7_511fm"]
 [ext_resource type="Texture2D" uid="uid://cvl84nn30tgp4" path="res://Balls/Fighters/Hong/HongKanobo.png" id="7_jhloy"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_2ey5y"]
 [ext_resource type="Texture2D" uid="uid://ow8h0b38n8is" path="res://Balls/Fighters/Hong/HongInstall.png" id="8_4b6f1"]
 [ext_resource type="Texture2D" uid="uid://dk8l3jksx36p4" path="res://Balls/Fighters/Hong/Hong.png" id="8_awuvj"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_n0d36"]
-[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="11_opkln"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_n0d36"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_opkln"]
 [ext_resource type="Texture2D" uid="uid://bkmn0iwgy23kn" path="res://Balls/Fighters/Hong/HongOw.png" id="12_4b6f1"]
 [ext_resource type="Texture2D" uid="uid://qkcjnyrsnhq0" path="res://Balls/Fighters/Hong/odachy.png" id="16_cgni5"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_px4bg"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_px4bg"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_0vs2d"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="19_hs6kp"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="19_hs6kp"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_6emqi"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="20_ro0go"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="20_ro0go"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="21_1tf1u"]
 [ext_resource type="AudioStream" uid="uid://br3fu3hfitkiv" path="res://Sounds/VSNames/name_hong.wav" id="21_iacc6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="22_511fm"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="24_kggl3"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="26_1tf1u"]
+[ext_resource type="Texture2D" uid="uid://ck804pl8pd5xr" path="res://Balls/Fighters/Hong/cool_awesome_swap_star.png" id="28_oltda"]
 [ext_resource type="Texture2D" uid="uid://bcpkxm6scquic" path="res://Balls/Fighters/Hong/HONG_VSART.png" id="31_511fm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -36,7 +38,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ph3u6"]
-size = Vector2(239.63043, 25.47691)
+size = Vector2(208.88977, 20.027014)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cgni5"]
 size = Vector2(169.97348, 29.467283)
@@ -46,6 +48,14 @@ size = Vector2(102.02844, 11.29352)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kggl3"]
 size = Vector2(161.04294, 34.28489)
+
+[sub_resource type="Curve" id="Curve_hs6kp"]
+_data = [Vector2(0, 0.049031258), 0.0, 10.173936, 0, 0, Vector2(0.11873351, 0.86121), 0.5126849, 0.5126849, 0, 0, Vector2(0.22427441, 0.18782127), 0.0, 0.0, 0, 0, Vector2(0.3271768, 0.7995255), 0.0, 0.0, 0, 0, Vector2(0.4538259, 0.2443654), 0.0, 0.0, 0, 0, Vector2(0.62532985, 0.5270858), -0.85233754, -0.85233754, 0, 0, Vector2(1, 0), 0.30721647, 0.0, 0, 0]
+point_count = 7
+
+[sub_resource type="Gradient" id="Gradient_oltda"]
+offsets = PackedFloat32Array(0, 0.15751445, 0.32803467, 0.5419075, 0.7037572, 0.89450866)
+colors = PackedColorArray(1, 0, 0.14999962, 1, 1, 1, 1, 1, 1, 0, 0.14901961, 1, 1, 1, 1, 1, 0.98468655, 0, 0.18974322, 1, 1, 0.9885, 0.31, 1)
 
 [node name="HongBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -77,6 +87,13 @@ script = ExtResource("2_kdp5l")
 script = ExtResource("3_i5urh")
 multiplier = 7.5
 meter_manager = NodePath("../../MeterManager")
+
+[node name="AfterImager" type="Node" parent="HongScript" unique_id=1765566475 node_paths=PackedStringArray("behav_script", "visual")]
+script = ExtResource("4_hs6kp")
+active = false
+behav_script = NodePath("..")
+visual = NodePath("../../Visuals")
+delay = 0.01
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_g2d6p")
@@ -155,20 +172,20 @@ rotation = 0.13677461
 scale = Vector2(1.0000001, 1.0000001)
 
 [node name="Odachi" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1530643770]
-position = Vector2(88.81433, -0.11074066)
+position = Vector2(74.94505, -2.0196152)
 rotation = -1.7776233
-scale = Vector2(0.52, -0.52)
+scale = Vector2(0.45, -0.45)
 texture = ExtResource("6_ph3u6")
 
 [node name="OdachiActive" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=164124106]
 visible = false
-position = Vector2(50.22164, -207.17029)
+position = Vector2(41.586914, -181.10419)
 rotation = -1.7776233
-scale = Vector2(0.52, -0.52)
+scale = Vector2(0.45, -0.45)
 texture = ExtResource("16_cgni5")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1658344543]
-position = Vector2(150.96307, 27.44696)
+position = Vector2(125.52031, 26.163984)
 rotation = -0.25774503
 shape = SubResource("RectangleShape2D_ph3u6")
 
@@ -255,7 +272,7 @@ disabled = true
 visible = false
 script = ExtResource("9_n0d36")
 ball = NodePath("..")
-rotation_rate = 0.2
+rotation_rate = 1.0
 normalizer_rate = 9.0
 bounce_spin_boost = 10.0
 stat_name = "Rotater3"
@@ -372,6 +389,21 @@ grid_value = Vector2(0.0068965517, 0.9862069)
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 self_modulate = Color(0.8901961, 0.12156863, 0.23921569, 1)
 text = "“Come get s’more once you’ve trained a little, punk!”"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2077704234]
+emitting = false
+amount = 5
+texture = ExtResource("28_oltda")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.5
+emission_shape = 1
+emission_sphere_radius = 95.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.15
+scale_amount_max = 0.15
+scale_amount_curve = SubResource("Curve_hs6kp")
+color_ramp = SubResource("Gradient_oltda")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]

@@ -14,8 +14,7 @@ var bounce_count=1
 func bounced():
 	bounce_count-=1
 	if bounce_count<=0:
-		
-		ball.set_wall_collide(false)
+		delete()
 		
 		
 func hit_process(data):
@@ -30,8 +29,23 @@ func hit_process(data):
 		victim.set_velocity(victim.get_velocity().normalized()*victim.get_velocity()/3.0)
 		delete()
 		
+@onready var danger_zone: Hitbox = $"../DangerZone"
+@onready var animation_player: AnimationPlayer = $"../Boom/AnimationPlayer"
+@onready var boom: Node2D = $"../Boom"
+
 
 func delete():
-	ball.visible=false
+	if $"../WeaponHitbox".visible==false:
+		return
+	SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
+	ball.set_collision_layer_value(3,false)
+	sc.set_base_stat("Hitbox.active",false)
+	danger_zone.detect_tick()
+	animation_player.play("Boom")
+	boom.global_position=ball.global_position
+	$"../WeaponHitbox".visible=false
+	await animation_player.animation_finished
+	
+	
 	#await get_tree().create_timer(1.0).timeout
 	ball.queue_free()

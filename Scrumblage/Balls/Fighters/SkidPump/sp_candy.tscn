@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ancvm"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_5yb8c"]
-[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/animation_player.tscn" id="5_cagld"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/Components/animation_player.tscn" id="5_cagld"]
 [ext_resource type="Texture2D" uid="uid://b5vkh4byuwnu" path="res://Balls/Fighters/SkidPump/sp_candy_asset.png" id="6_2w3uv"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="6_6gpqt"]
 [ext_resource type="Script" uid="uid://dnr5sjumah302" path="res://Balls/Effects/AntiRotateOrbiter.gd" id="6_ni758"]
 [ext_resource type="Script" uid="uid://33snu8q4hl36" path="res://Balls/Fighters/SkidPump/candy_collect.gd" id="7_fkpbd"]
 [ext_resource type="LabelSettings" uid="uid://bqldsemudjwcs" path="res://OutlineInvertFont.tres" id="7_ni758"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="8_2w3uv"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="8_2w3uv"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="9_41hpc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]

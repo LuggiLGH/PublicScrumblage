@@ -168,7 +168,7 @@ func snowgrave():
 			
 			"CRIT_CHANCE":1,
 			"CRIT_MULTIPLIER":1,
-			"TYPE":"STATUS_EFFECT",
+			"TYPE":["STATUS_EFFECT"],
 			"ID":"STATUS_FREEZE",
 			}
 	

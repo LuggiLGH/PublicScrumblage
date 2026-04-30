@@ -6,16 +6,16 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_f665h"]
 [ext_resource type="Texture2D" uid="uid://dbgt7xw1ew6bi" path="res://Balls/Fighters/Katie/katie2.png" id="6_f665h"]
 [ext_resource type="Texture2D" uid="uid://tyhxcrf7pkpa" path="res://Balls/Fighters/Katie/Katie.png" id="6_qaflo"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="9_scuxh"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="10_7eidy"]
-[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="10_qaflo"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="11_d2pf8"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_scuxh"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_7eidy"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="10_qaflo"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_d2pf8"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_7e6m6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_uq4i4"]
 [ext_resource type="Texture2D" uid="uid://bc0ibwh6wmfjq" path="res://Balls/Fighters/Katie/katieweapon.png" id="14_t0m3m"]
 [ext_resource type="AudioStream" uid="uid://dxshh4ljluyk8" path="res://Sounds/VSNames/name_katie.wav" id="17_qaflo"]
 [ext_resource type="Texture2D" uid="uid://dvac5qtrxbcor" path="res://Balls/Fighters/Katie/katieVs.png" id="17_t0m3m"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="18_fksql"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_fksql"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_74kkg"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="19_qaflo"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_vndsj"]
@@ -108,7 +108,6 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=2077913699 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_uq4i4")
 ball = NodePath("../../../../..")
-damage = 2
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1582419570]
 position = Vector2(-1, 0)

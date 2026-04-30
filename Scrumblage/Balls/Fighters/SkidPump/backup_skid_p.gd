@@ -48,7 +48,7 @@ func check_merge(data):
 func hit_process(data):
 	var victim = data["VICTIM"]
 	var attacker = data["ATTACKER"]
-	var type = data["TYPE"]
+
 	if ball == attacker:
 		spawn_candy(victim)
 	

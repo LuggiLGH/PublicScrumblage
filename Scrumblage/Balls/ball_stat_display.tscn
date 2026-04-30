@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="6_t2r4s"]
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="7_t2r4s"]
 [ext_resource type="Texture2D" uid="uid://c02icu7mfdkdx" path="res://Assets/FolderDescription.png" id="8_xnscd"]
-[ext_resource type="Script" uid="uid://ius8p7a0fle7" path="res://splashart.gd" id="9_v81r7"]
+[ext_resource type="Script" uid="uid://ius8p7a0fle7" path="res://GameStuff/splashart.gd" id="9_v81r7"]
 [ext_resource type="Script" uid="uid://cpnf3mthdow5k" path="res://Balls/status_displayer.gd" id="10_ocmt4"]
 [ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Sounds/VSNames/name_mandalyn.wav" id="10_xnscd"]
 [ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="11_iwjtb"]

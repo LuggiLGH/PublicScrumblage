@@ -12,18 +12,22 @@ const HONG_SPEAR = preload("uid://c6rphkruglopp")
 
 func _ready():
 	super()
-	
-
 	ball.data_transfer.connect(check_s)
-	
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
+	$"../Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
+	$"../Rotater3/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
+
+func clashed(area):
+	StatusEffectManager.set_effect(ball,"COMBO",10)
+
+
 func check_s(data):
 	if !installed:
-			
 		if data.get("ID","")=="UPDATE_COMBO":
 			if data.get("RANK",1)!=5:
 				return
 				
-			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/RADIO.mp3")
+			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Balls/Fighters/Hong/RADIO.mp3")
 			$"../Visuals/Install".visible=true
 			installed=true
 	else:
@@ -83,6 +87,7 @@ func rock_throw():
 	newf.set_velocity(dir*850)
 	newf.global_position=$"../Rotater3/WeaponHolder/WeaponFlipper/WeaponHitbox".global_position
 	
+	ball.set_velocity(-dir*800)
 
 func cycle_weapons():
 	var r_value
@@ -103,7 +108,9 @@ func cycle_weapons():
 	var new_val=randi_range(1,3)
 	while new_val==weapon_index:
 		new_val=randi_range(1,3)
-		
+	
+	SoundQueue.play("res://Balls/Fighters/Hong/Swap.wav")
+	$"../CPUParticles2D".emitting=true
 	weapon_index=new_val
 	match weapon_index:
 		1:
@@ -138,26 +145,30 @@ func cycle_weapons():
 var odachi_timer:float=0.0
 func ODACHI_SPECIAL():
 	SoundQueue.play("res://Sounds/wind-slash-sfx_A.wav")
-	rotater.set_a_velocity(rotater.spin_dir*25)
+	rotater.set_a_velocity(rotater.spin_dir*23)
 	odachi.visible=false
 	odachi_active.visible=true
 	
-	#EventManager.special_move(ball)
+	sc.add_modifier("Hitprocessor.knockback_scale",1,0.0,"ODACHISPECIAL")
 	sc.add_modifier("Ball.velocity",1,0.4,"ODACHISPECIAL")
 	sc.add_modifier("ClashBouncer.ignore_clash",2,true,"ODACHISPECIAL")
-	sc.add_modifier("HitboxDamager.damage",0,2,"ODACHISPECIAL")
+	sc.add_modifier("HitboxDamager.damage",0,1,"ODACHISPECIAL")
 	sc.add_modifier("Hitbox.tick_wait",2,0.2,"ODACHISPECIAL")
 	sc.add_modifier("HitboxDamager.knockback",2,0,"ODACHISPECIAL")
 	sc.add_modifier("Rotater.normalizer_rate",0,3,"ODACHISPECIAL")
-	sc.add_modifier("HitboxDamager.self_knockback",2,0,"ODACHISPECIAL")
+	sc.add_modifier("HitboxDamager.self_knockback",2,0.0,"ODACHISPECIAL")
 	sc.add_modifier("Mood.disabled",2,true,"ODACHISPECIAL")
+	sc.add_modifier("Ball.mass",2,9,"ODACHISPECIAL")
 	odachi_timer=1
+	
+	after_imager.active=true
+	ball.set_velocity(Global.dir_closest_ball(ball)*1400)
+
+@onready var after_imager: Node = $AfterImager
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
-	var id = data["ID"]
-	var type = data["TYPE"]
 	var dmg = data["DAMAGE"]
 	
 	if victim.is_in_group("AntiInteract"):
@@ -203,6 +214,8 @@ func _physics_process(delta):
 			odachi.visible=true
 			odachi_active.visible=false
 			sc.remove_modifier("ODACHISPECIAL")
+			
+			after_imager.active=false
 	
 	
 	if odachi_timer>0.0:

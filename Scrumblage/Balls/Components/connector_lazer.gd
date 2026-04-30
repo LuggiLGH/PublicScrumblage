@@ -11,7 +11,8 @@ var ignore_tick:Dictionary={}
 
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 @export var hitstop_override:float=0.01
-@export var knockback:float=0.3
+@export var knockback:float=100
+@export_range(0,1) var directional_strength:float = 1.0
 ##Knock away or towards the bean beamer
 @export var dir_modifier:int=1
 
@@ -50,16 +51,6 @@ func _physics_process(delta):
 		visible=false
 		return
 	visible=true
-	force_shapecast_update()
-	for i in range(get_collision_count()):
-		if ignore_tick.get(i,0.0)>0.0:
-			continue
-		
-		if get_collider(i).dodges(ball):
-			ignore_tick[get_collider(i)]=Global.DODGE_DURATION
-			continue
-		ignore_tick[i]=tick_wait
-		tick_to_damage(get_collider(i))
 	
 	
 	for i in ignore_tick.keys():
@@ -67,6 +58,20 @@ func _physics_process(delta):
 		if ignore_tick[i]<=0:
 			ignore_tick.erase(i)
 
+
+
+	force_shapecast_update()
+	for i in range(get_collision_count()):
+		if ignore_tick.get(get_collider(i),0.0)>0.0:
+			continue
+		
+		if get_collider(i).dodges(ball):
+			ignore_tick[get_collider(i)]=Global.DODGE_DURATION
+			continue
+		ignore_tick[get_collider(i)]=tick_wait
+		tick_to_damage(get_collider(i))
+	
+	
 
 	var p1 = ball.global_position 
 	var p2 = ball_2.global_position 
@@ -95,9 +100,10 @@ func tick_to_damage(body):
 			"ATTACKER":atker,
 			"VICTIM":body,
 			"HITSTOP_OVERRIDE":hitstop_override,
-			"TYPE":"LAZER",
+			"TYPE":["LAZER"],
 			"ID":damage_id,
 			"KNOCKBACK":knockback,
+			"DIR_STRENGTH":directional_strength,
 			"DIRECTION":dir,
 			"SFX":hurt_sfx
 			}

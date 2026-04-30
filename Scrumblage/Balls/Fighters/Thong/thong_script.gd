@@ -60,7 +60,6 @@ func kiss(b:BallBodyBase):
 	
 func status_handle(data):
 	var victim = data["VICTIM"]
-	var type = data["EFFECT"]
 	var strength = data["STRENGTH"]
 	if victim==ball:
 

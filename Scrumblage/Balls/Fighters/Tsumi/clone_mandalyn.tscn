@@ -6,17 +6,17 @@
 [ext_resource type="Texture2D" uid="uid://71lvrgbufx10" path="res://Balls/Fighters/Tsumi/Mandaclone.png" id="6_s6efg"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="8_3wt4t"]
 [ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://SketchFont.tres" id="9_cp4cq"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="10_x53g3"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="10_x53g3"]
 [ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="11_4jjih"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="11_ub68u"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="12_0esne"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_ub68u"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_0esne"]
 [ext_resource type="Texture2D" uid="uid://diajt14ha5whh" path="res://Balls/Fighters/Tsumi/Mandaclone3.png" id="13_5k0dw"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="14_cp4cq"]
-[ext_resource type="Script" uid="uid://cwq8u2bnuu22o" path="res://Balls/non_rotating_weapon.gd" id="14_ukfsn"]
+[ext_resource type="Script" uid="uid://cwq8u2bnuu22o" path="res://Balls/Components/non_rotating_weapon.gd" id="14_ukfsn"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_tya8g"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_0epvh"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="17_4jjih"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="17_n72wn"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="17_n72wn"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_pa048"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -134,6 +134,7 @@ shape = SubResource("CircleShape2D_duo83")
 [node name="WeaponHitbox" parent="FistBall/FistBall" unique_id=1111210933 node_paths=PackedStringArray("ball") instance=ExtResource("12_0esne")]
 collision_mask = 32
 ball = NodePath("..")
+tick_wait = 0.7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FistBall/FistBall/WeaponHitbox" unique_id=992023905]
 rotation = 1.5707964
@@ -148,6 +149,7 @@ crit_chance = 0.0
 [node name="ClashBouncer" type="Node" parent="FistBall/FistBall/WeaponHitbox" unique_id=1105650484 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_tya8g")
 ball = NodePath("../..")
+ignore_clash = true
 
 [node name="HitProcessor" type="Node" parent="FistBall/FistBall" unique_id=1787017578 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_08jss")

@@ -2,22 +2,21 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xyud2"]
 [ext_resource type="Script" uid="uid://7rai6w2f5mk0" path="res://Balls/Fighters/Aonani/aonani_script.gd" id="2_0h8p4"]
-[ext_resource type="Script" uid="uid://c2nxa7vxu5sxt" path="res://Balls/Fighters/Aonani/lazer_beam.gd" id="2_i43ro"]
-[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="2_wqvag"]
+[ext_resource type="Script" uid="uid://c2nxa7vxu5sxt" path="res://Balls/Components/lazer_beam.gd" id="2_i43ro"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_0h8p4"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_c3lac"]
 [ext_resource type="Texture2D" uid="uid://dk5s8d5jjptea" path="res://Balls/Fighters/Aonani/AonaniMain.png" id="5_i43ro"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/rotater.gd" id="6_ym8du"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/weapon_holder.gd" id="7_bxgn6"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="6_ym8du"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="7_bxgn6"]
 [ext_resource type="Texture2D" uid="uid://c6qe2qrumovwo" path="res://Balls/Fighters/Aonani/AonaniHurt.png" id="7_i43ro"]
-[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/weapon_flipper.gd" id="8_ee47h"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="8_ee47h"]
 [ext_resource type="Texture2D" uid="uid://c50vwab8ae0o0" path="res://Balls/Fighters/Aonani/AonaniAttacking.png" id="8_ym8du"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/weapon_hitbox.tscn" id="9_enixm"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="9_enixm"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="11_mgns8"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="12_ofkfo"]
 [ext_resource type="Texture2D" uid="uid://f8em7cj084up" path="res://Balls/Fighters/Aonani/Aonani_Hand_1.png" id="13_bxgn6"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="13_lc5tp"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://health_manager.gd" id="14_7cog4"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_7cog4"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_6pbgj"]
 [ext_resource type="Texture2D" uid="uid://d3lpbmom4g50t" path="res://Balls/Fighters/Aonani/Aonani_Hand_2.png" id="16_ee47h"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="16_jnnmf"]
@@ -55,17 +54,8 @@ ball_scale = 1.3
 velocity = 240.0
 bounce_speed_boost = 200.0
 
-[node name="Line2D" type="Line2D" parent="." unique_id=244733734]
-script = ExtResource("2_i43ro")
-
 [node name="AonaniScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_0h8p4")
-max_length = null
-behaviour_active = null
-
-[node name="LazerLooper" type="Node" parent="AonaniScript" unique_id=1086003641]
-script = ExtResource("2_wqvag")
-delay_time = 0.075
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_0h8p4")
@@ -127,6 +117,14 @@ rotation = 3.1415927
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("13_bxgn6")
 
+[node name="Lazer" type="Line2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon" unique_id=244733734 node_paths=PackedStringArray("ball")]
+position = Vector2(-123.19992, 1.0770476e-05)
+rotation = 3.1415925
+scale = Vector2(3.333333, 3.333333)
+points = PackedVector2Array(0, 0, 100, 0)
+script = ExtResource("2_i43ro")
+ball = NodePath("../../../../../../..")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 position = Vector2(-15.040009, 0)
 rotation = 1.5707964
@@ -138,17 +136,12 @@ ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
 
-[node name="ClashBouncer2" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=962818376 node_paths=PackedStringArray("ball")]
-script = ExtResource("11_mgns8")
-ball = NodePath("../../../../..")
-cleave = true
-ignore_clash = true
-
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_ofkfo")
 ball = NodePath("../../../../..")
 damage = 1.0
 knockback = 0.5
+directional_strength = 0.75
 self_knockback = 25.0
 crit_chance = 0.0
 
@@ -202,6 +195,7 @@ script = ExtResource("12_ofkfo")
 ball = NodePath("../../../../..")
 damage = 2.0
 knockback = 0.5
+directional_strength = 0.5
 self_knockback = 0.0
 crit_chance = 0.0
 stat_name = "HitboxDamager2"
@@ -245,9 +239,9 @@ name_text = "Aonani"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -577.0
-offset_top = -421.0
+offset_top = -398.0
 offset_right = 823.0
-offset_bottom = 979.0
+offset_bottom = 1002.0
 texture = ExtResource("23_i43ro")
 expand_mode = 2
 

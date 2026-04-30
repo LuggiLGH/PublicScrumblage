@@ -47,7 +47,7 @@ func hit_process(data):
 	if !victim.is_in_group("Main"):
 		val=val*Global.ALT_SCALE
 		
-	if attacker==ball and type=="WEAPON" and fist_active==false:
+	if attacker==ball and type.has("WEAPON") and fist_active==false:
 		increase_stack(val)
 	if attacker==fist_ball  and fist_active==true:
 		increase_stack(val)
@@ -56,11 +56,11 @@ func increase_stack(val):
 		
 	#meter_manager.lose_meter(30)
 	stacks+=val
-	stacks=min(stacks,10)
+	stacks=min(stacks,max_stack)
 	update_scale()
 	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(display_val())
 	$"../FistBall/FistBall/Visuals/Count".text=str(display_val())
-	
+var max_stack = 10
 func decrease_stack():
 	return
 	stacks=int(max(0,ceil(stacks-1)))
@@ -177,9 +177,9 @@ func deactivate_fist():
 	
 	rotater.spin_bounce_boost()
 
-var g_meter=7
-var l_meter=22
-	
+var g_meter=7.5
+var l_meter=24
+
 func _physics_process(delta):
 	if ball.freezed:
 		return

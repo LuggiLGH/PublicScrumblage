@@ -1,6 +1,5 @@
 extends BehaviourScript
 var level = 1
-@onready var lv = $"../StatsUI/BallStatDisplay/BattleBar/LV"
 @onready var meter_manager = $"../MeterManager"
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var rotater = $"../Rotater"
@@ -81,7 +80,7 @@ func level_up():
 		SoundQueue.play("res://Sounds/chiptune-fx-level-up_G_minor.wav",0.9,1)
 		HitstopManager.set_histop(0.65)
 		level+=1
-		lv.text="LV:"+str(level)
+		$"../StatsUI/BallStatDisplay/BattleBar/LV".text="LV:"+str(level)
 		if level==2:
 			meter_manager.clear_meter()
 			sc.set_base_stat("WeaponHolder.scale",Vector2(1.35,1.35))

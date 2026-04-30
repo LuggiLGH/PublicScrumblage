@@ -14,7 +14,7 @@ var stat_controller:StatController
 ##Ticks to wait after hitting something for re-detection
 @export var active:bool=true
 @export var tick_wait:float=0.4
-@export var type:String = "WEAPON"
+@export var type:Array = ["WEAPON"]
 @export var id:String = ""
 
 
@@ -95,11 +95,15 @@ func _on_body_exited(body):
 	ignore_tick[body]=tick_wait
 	
 func _on_area_entered(area):
+	if HitstopManager.hitstopped:
+		return
 	if !active:
 		return
 	area_check(area)
 
 func _on_body_entered(body):
+	if HitstopManager.hitstopped:
+		return
 	if !active:
 		return
 	body_check(body)

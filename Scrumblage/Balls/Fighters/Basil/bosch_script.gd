@@ -12,7 +12,6 @@ func _ready():
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
-	var type = data["TYPE"]
 	if attacker==ball:
 		if spawn_list.size()>0:
 			$"../Visuals/TeamColor/CPUParticles2D".emitting=true

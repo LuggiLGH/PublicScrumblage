@@ -3,7 +3,7 @@ extends BehaviourScript
 const BLACKPOOL = preload("uid://bwy8pgobgedg7")
 @onready var detector = $"../Detector"
 
-var duration:float=10
+var duration:float=5
 
 func _ready():
 	super()
@@ -15,7 +15,7 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var dmg = data["DAMAGE"]
 	var type=data["TYPE"]
-	if type=="STATUS_EFFECT":
+	if type.has("STATUS_EFFECT"):
 		return
 		
 	if victim==ball:
@@ -24,10 +24,10 @@ func hit_process(data):
 		if victim.is_in_group("AntiInteract"):
 			return
 		
-		if victim.is_in_group("Main"):
-			meter_manager.gain_meter(15)
-		else:
-			meter_manager.gain_meter(15*Global.ALT_SCALE)
+		#if victim.is_in_group("Main"):
+			#meter_manager.gain_meter(15)
+		#else:
+			#meter_manager.gain_meter(15*Global.ALT_SCALE)
 			
 		
 		
@@ -37,6 +37,10 @@ func _process(delta):
 		if i.is_in_group("BlackPool"):
 			check=true
 	
+	if !hidden:
+		
+		sc.set_base_stat("Ball.velocity",lerp(ball.velocity*1.0,500.0,delta*3))
+		print(lerp(ball.velocity*1.0,500.0,delta*2))
 	hide(check)
 
 var hidden=false
@@ -46,14 +50,17 @@ func hide(truefalse:bool):
 	
 	hidden=truefalse
 	
+	sc.set_base_stat("HitProcessor.immune",hidden)
 	if hidden:
-		SoundQueue.play("res://Sounds/fast-dark-woosh.wav",0.85+randf()*0.3,0.4)
-		sc.set_base_stat("Ball.velocity",750)
+		#ball.add_to_group("Invisible")
+		SoundQueue.play("res://Sounds/fast-dark-woosh.wav",0.85+randf()*0.3,0.3)
+		sc.set_base_stat("Ball.velocity",1000)
 		sc.set_base_stat("Ball.normalizer_rate",999)
 		ball.set_velocity(ball.get_velocity().normalized()*250)
 	else:
-		sc.set_base_stat("Ball.velocity",500)
-		sc.set_base_stat("Ball.normalizer_rate",15)
+		
+		#ball.remove_from_group("Invisible")
+		sc.set_base_stat("Ball.normalizer_rate",10)
 		ball.set_velocity(ball.get_velocity().normalized()*650)
 	
 	$"../Visuals".visible=!truefalse
@@ -65,14 +72,14 @@ func hide(truefalse:bool):
 	
 @onready var build_rate = $"../StatsUI/BallStatDisplay/BattleBar/BuildRate"
 
-var meter_gain_rate =0.0
-var base_gain_rate=7.5
+var meter_gain_rate =7.5
+var base_gain_rate=meter_gain_rate
 func _physics_process(delta):
+	build_rate.text = str(int(meter_gain_rate*10)/10.0)+" meter/s"
 	if HitstopManager.hitstopped:
 		return
 	
 	meter_gain_rate+=3*delta
-	build_rate.text = str(int(meter_gain_rate))+" meter/s"
 	
 	meter_manager.gain_meter(meter_gain_rate*delta)
 	
@@ -93,5 +100,5 @@ func create_pool():
 	new_pool.ball=ball
 	new_pool.duration = duration
 	ball.tree_exiting.connect(new_pool.queue_free)
-	duration+=2
+	duration+=2.5
 	void_duration.text=str(duration)
