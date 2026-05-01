@@ -1,5 +1,7 @@
-extends Node
+##THIS NODE SHOULD BE A CHILD OF NODE YOU WANT TO AFFECT
+##WILL SYNC ROTATION OF PARENT TO BALL'S VELOCITY
 
+extends Node
 @export var ball: BallBodyBase
 @export var min_speed: float = 10.0
 
@@ -10,7 +12,7 @@ func _ready():
 	base_rotation = get_parent().rotation
 
 func _process(delta):
-	if ball == null:
+	if ball == null or HitstopManager.hitstopped:
 		return
 	
 	var vel: Vector2 = ball.linear_velocity

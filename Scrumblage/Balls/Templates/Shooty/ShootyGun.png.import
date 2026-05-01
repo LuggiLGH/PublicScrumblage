@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v7rorfy6kwwk"
-path="res://.godot/imported/gunthing.png-2f63122dc545e9358f8f2206c1e39714.ctex"
+uid="uid://bkllhbromr4ag"
+path="res://.godot/imported/ShootyGun.png-2849fc422004b57ff39231f057d26924.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/gunthing.png"
-dest_files=["res://.godot/imported/gunthing.png-2f63122dc545e9358f8f2206c1e39714.ctex"]
+source_file="res://Balls/Templates/Shooty/ShootyGun.png"
+dest_files=["res://.godot/imported/ShootyGun.png-2849fc422004b57ff39231f057d26924.ctex"]
 
 [params]
 

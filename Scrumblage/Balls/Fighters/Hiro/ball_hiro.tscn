@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_qfl7y"]
 [ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="5_g66e7"]
 [ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="8_wbdh0"]
+[ext_resource type="Texture2D" uid="uid://bmepasabiyrn3" path="res://Balls/Fighters/Hiro/Hiro_Clack2.png" id="9_2rf8x"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_8tmth"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="11_ab7o1"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_wbdh0"]
@@ -52,7 +53,6 @@ bounce_speed_boost = 320.0
 
 [node name="HiroScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_nbph8")
-behaviour_active = false
 
 [node name="Looper" type="Node" parent="HiroScript" unique_id=812301769]
 script = ExtResource("3_wbdh0")
@@ -77,6 +77,12 @@ ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
+
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+texture = ExtResource("8_wbdh0")
+
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+texture = ExtResource("9_2rf8x")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")

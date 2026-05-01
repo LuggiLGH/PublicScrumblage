@@ -4,7 +4,7 @@ extends Node
 @export var id :String=""
 @export var multiplier:float =1.0
 @export var meter_manager:MeterManager
-
+signal gained
 func _ready():
 	EventManager._successfully_damaged_.connect(hit_process)
 
@@ -23,6 +23,6 @@ func hit_process(data):
 			return
 		if !victim.is_in_group("Main"):
 			meter_manager.gain_meter(dmg*multiplier*Global.ALT_SCALE*meter_scale)
-			
 		else:
 			meter_manager.gain_meter(dmg*multiplier*meter_scale)
+		gained.emit(meter_manager.meter)

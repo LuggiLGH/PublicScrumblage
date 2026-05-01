@@ -16,6 +16,7 @@ func heal(ball,value):
 	
 	if gpu_particles_2d.emitting!=true:
 		gpu_particles_2d.emitting=true
+	gpu_particles_2d.amount_ratio=clamp(value/6.0,0.1,1)
 	await gpu_particles_2d.finished
 	if is_instance_valid(self):
 		queue_free()

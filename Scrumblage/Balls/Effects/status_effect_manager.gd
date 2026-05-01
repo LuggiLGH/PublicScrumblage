@@ -14,6 +14,7 @@ var effect_list = {
 	"BARRIER":preload("res://Balls/Effects/Barrier/barrier.tscn"),
 	"SHATTER":preload("res://Balls/Effects/Shatter/shatter.tscn"),
 	"INSTAHEAL":preload("res://Balls/Effects/Healing/instant_healing.tscn"),
+	"STUNNED":preload("res://Balls/Effects/Stunned/stunned.tscn"),
 }
 
 var effected = {

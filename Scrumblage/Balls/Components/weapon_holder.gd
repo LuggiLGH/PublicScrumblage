@@ -11,6 +11,5 @@ func _ready():
 	
 
 func update_stats(stat,new_val):
-	
 	if stat_name+".scale"==stat:
 		scale=new_val

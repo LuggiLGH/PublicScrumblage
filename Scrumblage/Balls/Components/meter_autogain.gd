@@ -4,7 +4,11 @@ extends Node
 @export var enabled:bool=true
 @export var gain_rate:float = 1
 
+signal meter_full
+
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped or !enabled:
 		return
 	meter_manager.gain_meter(gain_rate*delta)
+	if meter_manager.meter>=100:
+		meter_full.emit()

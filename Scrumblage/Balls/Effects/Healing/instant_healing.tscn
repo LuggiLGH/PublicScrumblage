@@ -33,7 +33,7 @@ gpu_particles_2d = NodePath("GPUParticles2D")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1581679018]
 emitting = false
-amount = 4
+amount = 5
 texture = ExtResource("2_5hs53")
 lifetime = 0.5
 one_shot = true

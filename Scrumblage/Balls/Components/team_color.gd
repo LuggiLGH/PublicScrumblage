@@ -1,3 +1,7 @@
+##THIS SPRITE NODE SET'S IT'S OUTLINE COLOR DEPENDING ON
+##TEAM OF BALL
+##USE TO OUTLINE THE "BODIES" F THE BALL
+##(Weapons don't count)
 extends Sprite2D
 @export var ball:BallBodyBase
 @export var visuals:Node2D

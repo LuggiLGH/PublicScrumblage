@@ -2,7 +2,7 @@ extends Node
 class_name HitboxDamager
 @onready var hitbox:Hitbox = get_parent()
 @export var ball:BallBodyBase
-@export var damage:float=3.0
+@export var damage:float=4
 @export_enum("DIRECTION_BASED","VELOCITY_BASED") var knockback_logic = "DIRECTION_BASED"
 @export var knockback:float=120
 

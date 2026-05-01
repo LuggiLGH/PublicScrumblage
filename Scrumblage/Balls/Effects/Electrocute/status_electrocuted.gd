@@ -63,8 +63,8 @@ func electrocute(ball:BallBodyBase,strength:int):
 		queing=true
 		queue_free()
 		
-
 var queing=false
+
 func _process(delta):
 	if baller!=null and !queing:
 		gpu_particles_2d.global_position=baller.global_position

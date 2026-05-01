@@ -4,8 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="2_iedn4"]
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="3_kck4t"]
 [ext_resource type="Script" uid="uid://dxat6ohk7h87y" path="res://Balls/visual_player.gd" id="4_y7y56"]
-[ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="5_523ea"]
-[ext_resource type="Texture2D" uid="uid://bmepasabiyrn3" path="res://Balls/Fighters/Hiro/Hiro_Clack2.png" id="6_8vmbv"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="7_l4iio"]
 
 [sub_resource type="Animation" id="Animation_y7y56"]
@@ -139,13 +137,13 @@ visuals = NodePath("..")
 
 [node name="Default" type="Sprite2D" parent="." unique_id=550018196]
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("5_523ea")
+texture = ExtResource("2_iedn4")
 
 [node name="Hurt" type="Sprite2D" parent="." unique_id=1323781346]
 visible = false
 position = Vector2(0.21546958, -1.1920929e-07)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("6_8vmbv")
+texture = ExtResource("2_iedn4")
 
 [node name="HealthLabel" parent="." unique_id=1931190732 instance=ExtResource("7_l4iio")]
 offset_left = -43.0
