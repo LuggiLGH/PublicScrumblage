@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_jpg85"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_ym6lq"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_o4kts"]
-[ext_resource type="AudioStream" uid="uid://srwsiqvojdin" path="res://Sounds/VSNames/name_somnia.wav" id="20_w10pd"]
+[ext_resource type="AudioStream" uid="uid://srwsiqvojdin" path="res://Balls/Fighters/Somnia/name_somnia.wav" id="20_w10pd"]
 [ext_resource type="Texture2D" uid="uid://cv1tixptmx0i" path="res://Balls/Fighters/Somnia/SomniaVs.png" id="21_67cli"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_gqo1w"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="22_noe3p"]
@@ -80,8 +80,8 @@ shape = SubResource("CircleShape2D_0xm2m")
 scale = Vector2(7, 3)
 
 [node name="PointLight2D" type="PointLight2D" parent="VisionRotater" unique_id=639722101]
-position = Vector2(75.5, -1.1666646)
-scale = Vector2(1, 1.186937)
+position = Vector2(144.28572, 6.3333335)
+scale = Vector2(2, 2.374)
 color = Color(0.08415843, 0.27874264, 0.20616633, 1)
 energy = 0.2
 blend_mode = 1
@@ -93,7 +93,8 @@ collision_layer = 0
 collision_mask = 64
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionRotater/Area2D" unique_id=359488784]
-position = Vector2(16, 0)
+position = Vector2(26.000004, 0)
+scale = Vector2(2, 2)
 polygon = PackedVector2Array(123.57144, 86.66667, 123.28572, -89, -10, 0)
 
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
@@ -123,7 +124,6 @@ projectile_deflecter = true
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_thykl")
 ball = NodePath("../../../../..")
-damage = 4.0
 knockback = 200.0
 crit_chance = 0.0
 crit_multiplier = 3.0

@@ -1,25 +1,39 @@
+## Rotater is used for weapons that rotate around the ball
 extends Node2D
 class_name Rotater
 
 @export var ball: BallBodyBase
 var stat_controller: StatController
 
-
+## Locks rotation in place, no movement
 @export var locked: bool = false
+
+## Base rate at which it rotates
 @export var rotation_rate: float = 3.5
+
 var angular_velocity: float
 var prefreeze_a_velocity: float
 
+## Rate at which rotation returns to base rotation_rate
 @export var normalizer_rate: float = 11.0
+
+## This is the spin boost added on bouncing
 @export var bounce_spin_boost: float = 6
+
+## When weapons clash, this is min speed at which it goes the other way
+## Use sparingly for weapons, but makes them bounce back to other side faster
+## Good for combo fast hitting weapons
 @export var flipper_min: float = 1.0
-#@export var mood_trigger: Mood
+
+## Aiming flag overrides base behaviour, makes rotater aim at nearest enemy
 @export var aiming: bool = false
 @export var aim_speed: float = 0.1
 
+## This is direction rotater starts spinning
+## 0 is random, else if -1 or 1 makes it consistent
+@export var spin_dir: float = 0.0
 @export var stat_name: String = "Rotater"
 
-@export var spin_dir: float = 0.0
 
 signal angulize
 
@@ -32,28 +46,22 @@ func _ready():
 		else:
 			spin_dir = 1.0 
 	angulize.emit(spin_dir)
-	
 	connect_signals()
 	set_a_velocity(spin_dir * rotation_rate)
 	rotation_degrees = randf() * 360
 
 func connect_signals():
-	EventManager.critted.connect(critted)
-	
 	var waiting := get_children()
 	while not waiting.size()==0:
 		var node := waiting.pop_back() as Node
 		waiting.append_array(node.get_children())
 		if node is ClashBouncer:
 			node.flip.connect(flipper)
-
 	ball.bounce.connect(spin_bounce_boost)
 	ball.hitstop.connect(hitstop_effect)
 	ball.update_scale.connect(update_scale)
-	
 	stat_controller = ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
-	
 	stat_controller.set_base_stat(stat_name + ".locked", locked)
 	stat_controller.set_base_stat(stat_name + ".rotation_rate", rotation_rate)
 	stat_controller.set_base_stat(stat_name + ".normalizer_rate", normalizer_rate)
@@ -68,42 +76,42 @@ func update_stats(stat, new_val):
 			prefreeze_a_velocity = new_val
 		else:
 			angular_velocity = new_val
-
 	elif stat == stat_name + ".rotation_rate":
 		rotation_rate = new_val
-
 	elif stat == stat_name + ".locked":
 		locked = new_val
-
 	elif stat == stat_name + ".normalizer_rate":
 		normalizer_rate = new_val
-
 	elif stat == stat_name + ".bounce_spin_boost":
 		bounce_spin_boost = new_val
-
-
 	elif stat == stat_name + ".visible":
 		visible = new_val
-
 	elif stat == stat_name + ".scale":
 		base_scale = new_val
 		update_scale()
-
 	elif stat == stat_name + ".flipper_min":
 		flipper_min = new_val
+
 
 func update_scale():
 	scale = ball.ball_scale * base_scale
 
+## Returns vector direction of rotater
+func vec_dir():
+	return Vector2.RIGHT.rotated(rotation)
 
+## Returns angle dir of rotater
+func angle_dir():
+	return Vector2.RIGHT.rotated(rotation).angle()
+
+## Called when weapon flips
 func flipper():
 	if locked:
 		return
 	
-	#Use magnitude to calculate speed then apply flip
+	## Use magnitude to calculate speed then apply flip
 	var speed = max(abs(get_a_velocity()), flipper_min)
 	spin_dir *= -1.0
-	var corrected_val = speed * spin_dir
 	
 	set_a_velocity(speed * spin_dir)
 
@@ -129,10 +137,6 @@ func _physics_process(delta):
 
 	set_a_velocity(new_speed * spin_dir)
 
-func critted(cball):
-	return
-	if cball == ball:
-		set_a_velocity(spin_dir * rotation_rate)
 
 func spin_bounce_boost():
 	var speed = max(0, rotation_rate + bounce_spin_boost)
@@ -147,21 +151,27 @@ func hitstop_effect(truefalse):
 	else:
 		angular_velocity = prefreeze_a_velocity
 
+## Gets the angular velocity
 func get_a_velocity():
 	if ball.freezed:
 		return prefreeze_a_velocity
 	else:
 		return angular_velocity
 
+## Sets the angular velocity
 func set_a_velocity(val):
 	if locked:
 		return
 	stat_controller.set_base_stat(stat_name + ".angular_velocity", val)
 
+## Adds to the angular velocity
 func add_a_velocity(val):
+	if locked:
+		return
 	var speed = abs(get_a_velocity()) + val
 	set_a_velocity(speed * spin_dir)
 
+## Set a velocity to certain strength, keep direction
 func adjust_a_velocity(val):
 	if locked:
 		return

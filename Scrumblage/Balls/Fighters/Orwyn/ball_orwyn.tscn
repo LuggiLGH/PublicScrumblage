@@ -28,7 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://dsq3n5cgykyk8" path="res://Balls/Fighters/Orwyn/RocketLauncher2.png" id="20_ph7ku"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="21_hfasy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="22_32b8m"]
-[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Sounds/VSNames/name_01.wav" id="23_hbmj1"]
+[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="23_hbmj1"]
 [ext_resource type="Texture2D" uid="uid://cd7e87mf7b2o4" path="res://Balls/Fighters/Orwyn/OrwynVS.png" id="24_f56fb"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="25_sb0jn"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="27_ph7ku"]

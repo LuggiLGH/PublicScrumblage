@@ -14,7 +14,7 @@ var tick_count=0
 func _ready():
 	
 	super()
-	meter_manager.set_meter(50)
+	#meter_manager.set_meter(50)
 	ball.data_transfer.connect(process_transfer)
 	
 	lazer_toggle.connect(wall.toggle)
@@ -31,7 +31,7 @@ func set_base(_base_ball):
 	
 	
 func process_transfer(data):
-	if data.get("ID","")=="MAIN_HIT":
+	if data.get("ID","")=="MAIN_HIT" and toggle==false:
 		meter_manager.gain_meter(data["GAIN"])
 		#print(data["GAIN"])
 	
@@ -42,10 +42,11 @@ func hit_process(data):
 	var id = data["ID"]
 	
 	if victim==ball:
-		var multiplier=10
+		var multiplier=15
 		if toggle:
 			multiplier/=4
-		meter_manager.lose_meter(dmg*multiplier)
+		if toggle==true:
+			meter_manager.lose_meter(dmg*multiplier)
 	
 	if attacker==ball:
 		if victim.is_in_group("AntiInteract"):
@@ -93,7 +94,7 @@ func _physics_process(delta):
 		var dir = ball.global_position.direction_to(base_ball.global_position)
 		ball.add_velocity(k_s*-dir)
 		base_ball.add_velocity(k_s*dir/2.0)
-		meter_manager.lose_meter(20*delta) 
+		meter_manager.lose_meter(15*delta) 
 		if meter_manager.is_empty():
 			deactivate()
 	cd.value=meter_manager.meter

@@ -1,3 +1,5 @@
+## Flipper that flips weapon sprite + hitbox when clashing
+
 extends Node2D
 
 @export var disable:bool=false

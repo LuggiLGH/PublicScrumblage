@@ -1,3 +1,5 @@
+res://Assets/
+res://Balls/Fighters/T7/
 res://Balls/Components/
 res://
 res://Particle FX/
@@ -8,7 +10,6 @@ res://Teams/
 res://Balls/
 res://Balls/Fighters/Dante/
 res://UI/
-res://Assets/
 res://Balls/Moods/
 res://Balls/Fighters/BishBosch/
 res://Balls/Fighters/
@@ -19,4 +20,3 @@ res://Balls/Effects/MFD/
 res://Balls/Fighters/Katie/
 res://Balls/Fighters/Hyla/
 res://Balls/Fighters/Beta/
-res://Balls/Fighters/Vee/

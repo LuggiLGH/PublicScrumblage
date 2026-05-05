@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_y11pj"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_18lod"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_abvtr"]
-[ext_resource type="Texture2D" uid="uid://b2l6ugvroky56" path="res://Balls/Fighters/Verdi/VerdiProj2.png" id="5_p02us"]
+[ext_resource type="Texture2D" uid="uid://b2l6ugvroky56" path="res://Balls/Fighters/Ink'/Verdi/VerdiProj2.png" id="5_p02us"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="7_4jebw"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]

@@ -1,7 +1,5 @@
 extends Mood
 
-var trigger_time
-
 @onready var resource = load("res://Balls/Moods/MoodAssets/Centered.png")
 
 func _ready():
@@ -9,12 +7,7 @@ func _ready():
 
 
 func behaviour():
-	trigger_time=Time.get_ticks_usec()
-	var tracktime=trigger_time
-	await STimer.delay(0.3+0.3*randf())
-	if !Global.can_act(ball):
-		return
-	if tracktime!=trigger_time:
+	if super():
 		return
 	
 	ball.bounce.emit()

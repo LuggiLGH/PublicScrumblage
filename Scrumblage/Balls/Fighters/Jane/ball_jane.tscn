@@ -21,7 +21,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_6arsi"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_md3bx"]
 [ext_resource type="PackedScene" uid="uid://cmfamt1jjd60b" path="res://Balls/Moods/mood_sneaky.tscn" id="17_w4mf4"]
-[ext_resource type="AudioStream" uid="uid://bchilfee7sted" path="res://Sounds/VSNames/name_jane.wav" id="21_2rswg"]
+[ext_resource type="AudioStream" uid="uid://bchilfee7sted" path="res://Balls/Fighters/Jane/name_jane.wav" id="21_2rswg"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="21_sv1jp"]
 [ext_resource type="Texture2D" uid="uid://dy4rdmnw4k6at" path="res://Balls/Fighters/Jane/JaneBallBigRender.png" id="22_5c7iw"]
 

@@ -1,8 +1,14 @@
+## Make this script parent to behaviour script
+## This will make the ball seek towards the enemy
+## T7 seeking logic
+
 extends Node
 @onready var behaviour_script:BehaviourScript=get_parent()
+@export var enabled:bool=false
 @export var rotation_strength:float=5
+
 func _physics_process(delta):
-	if HitstopManager.hitstopped:
+	if HitstopManager.hitstopped or !enabled:
 		return
 		
 	var dir_to_enemy: Vector2 = Global.dir_closest_ball(behaviour_script.ball).normalized()

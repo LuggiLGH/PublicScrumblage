@@ -1,3 +1,5 @@
+## Main node that manages ui
+
 extends Control
 @onready var ball:BallBodyBase = $"../.."
 @onready var hit_processor:HitProcessor=$"../../HitProcessor"
@@ -28,7 +30,6 @@ func _ready():
 func update_resistance(value):
 	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))
 
-
 func update_dodge_rate(value):
 	status_displayer.update_wide("res://Assets/Wing.png",int((value)*100))
 
@@ -55,7 +56,7 @@ func meter_change(value):
 	meterbar.value=value
 
 
-func _process(delta):
+func _process(_delta):
 	health_chaser.value=max(healthbar.value,health_chaser.value-0.15)
 	
 func status_visual(callable_str,value):

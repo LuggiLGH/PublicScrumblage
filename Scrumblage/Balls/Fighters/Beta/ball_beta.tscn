@@ -25,7 +25,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_u2d12"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_sswt3"]
 [ext_resource type="Texture2D" uid="uid://bb67pb0qep02p" path="res://Balls/Fighters/Beta/VSARTBeta.png" id="23_5a0qs"]
-[ext_resource type="AudioStream" uid="uid://ccksgdcbf25bo" path="res://Sounds/VSNames/name_beta.wav" id="23_fww6g"]
+[ext_resource type="AudioStream" uid="uid://ccksgdcbf25bo" path="res://Balls/Fighters/Beta/name_beta.wav" id="23_fww6g"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0

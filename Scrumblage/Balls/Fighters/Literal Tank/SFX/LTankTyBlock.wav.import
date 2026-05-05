@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://daltr07e6s7rw"
+path="res://.godot/imported/LTankTyBlock.wav-68b4f2aae2b4b8f8567a6fd5bd148663.sample"
+
+[deps]
+
+source_file="res://Balls/Fighters/Literal Tank/SFX/LTankTyBlock.wav"
+dest_files=["res://.godot/imported/LTankTyBlock.wav-68b4f2aae2b4b8f8567a6fd5bd148663.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

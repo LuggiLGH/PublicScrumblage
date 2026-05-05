@@ -37,12 +37,14 @@ func got_crit(critted):
 func hit_process(data):
 	
 	var attacker = data["ATTACKER"]
-	if attacker==ball and stack==max_stack:
+	var victim = data["VICTIM"]
+	if attacker==ball and stack==max_stack and victim.is_in_group("Main"):
 		set_stack(0)
 
 func halt(dmg,critted):
+	await get_tree().process_frame
 	if stack!=max_stack:
-		set_stack(stack-int(dmg*2))
+		set_stack(stack-int(dmg*1.5))
 
 func gain_speed():
 	set_stack(stack+1)
@@ -72,7 +74,7 @@ func update_scale():
 		$"../StatsUI/BallStatDisplay/BLABEL".text=str(int(scale_val()*100))+"%"
 		sc.set_base_stat("ContactDamager.crit_chance",0.0)
 		sc.set_base_stat("ContactDamager.contact_damage",2+6*pow(scale_val(),1.5))
-	sc.set_base_stat("Ball.normalizer_rate",25+85*scale_val())
+	sc.set_base_stat("Ball.normalizer_speed_up",25+85*scale_val())
 	sc.set_base_stat("ContactDamager.knockback",0.5+400*scale_val())
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",400+1600*scale_val())

@@ -24,10 +24,10 @@
 [ext_resource type="Texture2D" uid="uid://csx8x778uj0ka" path="res://Balls/Fighters/01/01gun.png" id="19_yu6du"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_cobot"]
 [ext_resource type="Texture2D" uid="uid://csvj33h3e8wqh" path="res://Balls/Fighters/01/01VS.png" id="21_1qnd6"]
-[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Sounds/VSNames/name_01.wav" id="21_2wlvj"]
-[ext_resource type="AudioStream" uid="uid://c8xwmqb6s12e6" path="res://Sounds/VSNames/lazer_hardcore_start.wav" id="24_7b3gh"]
-[ext_resource type="AudioStream" uid="uid://dcpoixswj6be8" path="res://Sounds/VSNames/lazer_hardcore_loop.wav" id="24_jj262"]
-[ext_resource type="AudioStream" uid="uid://b5gtd35qqo6o4" path="res://Sounds/VSNames/lazer_hardcore_end.wav" id="26_v3h5u"]
+[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="21_2wlvj"]
+[ext_resource type="AudioStream" uid="uid://c8xwmqb6s12e6" path="res://Balls/Fighters/01/lazer_hardcore_start.wav" id="24_7b3gh"]
+[ext_resource type="AudioStream" uid="uid://dcpoixswj6be8" path="res://Balls/Fighters/01/lazer_hardcore_loop.wav" id="24_jj262"]
+[ext_resource type="AudioStream" uid="uid://b5gtd35qqo6o4" path="res://Balls/Fighters/01/lazer_hardcore_end.wav" id="26_v3h5u"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -112,11 +112,9 @@ texture = ExtResource("8_b7r6n")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1046730069]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_h7n7g")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 1.5
 normalizer_rate = 20.0
 bounce_spin_boost = 10.0
@@ -128,7 +126,6 @@ collision_mask = 64
 script = ExtResource("9_ngm6x")
 ball = NodePath("../..")
 tick_wait = 0.1
-type = ""
 id = "LAZER"
 stat_name = "LazerHitbox"
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xv3kt"]
 [ext_resource type="Texture2D" uid="uid://cbncwc5qwk13j" path="res://Balls/Effects/Burning/Flame.png" id="2_ra1um"]
-[ext_resource type="Script" path="res://Balls/Fighters/Katie-KHV/Fireball_script.gd" id="3_8dsjo"]
+[ext_resource type="Script" uid="uid://b5ij11wjn52ye" path="res://Balls/Fighters/Ink'/Verdi/Fireball_script.gd" id="3_8dsjo"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_cmygu"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_tis8k"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="6_fn1cu"]

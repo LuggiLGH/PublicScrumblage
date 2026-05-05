@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_28iyl"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="15_ipy4t"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="15_kq1fk"]
-[ext_resource type="AudioStream" uid="uid://qs1abn1w7sjj" path="res://Sounds/VSNames/name_dante.wav" id="15_onvyi"]
+[ext_resource type="AudioStream" uid="uid://qs1abn1w7sjj" path="res://Balls/Fighters/Dante/name_dante.wav" id="15_onvyi"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="16_8pvch"]
 [ext_resource type="Texture2D" uid="uid://ddot855flkw6t" path="res://Balls/Fighters/Dante/DanteVs.png" id="17_8wqwa"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="18_bd6ta"]
@@ -44,7 +44,7 @@ angular_damp_mode = 1
 script = ExtResource("1_hhunl")
 velocity = 500.0
 bounce_speed_boost = 300.0
-normalizer_rate = 15.0
+normalizer_speed_up = 10.0
 
 [node name="DanteScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_kq1fk")

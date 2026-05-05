@@ -1,3 +1,5 @@
+## Base node to hold weapon
+## Generic
 extends Node2D
 @export var ball:BallBodyBase
 var stat_controller:StatController

@@ -1,3 +1,5 @@
+## Manager of hitstops
+## Set hitstops here to freeze on hit
 extends Node
 
 signal set_stop
@@ -11,7 +13,7 @@ func _ready():
 func rs():
 	hitstopped=false
 	set_stop.emit(false)
-	
+
 func set_histop(val:float):
 	if Global.team_fight:
 		val=val*0.6

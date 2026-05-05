@@ -1,3 +1,5 @@
+## Gaining meter when dealing damage
+
 extends Node
 @onready var behaviour_script:BehaviourScript=get_parent()
 @export var meter_manager:MeterManager

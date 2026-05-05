@@ -9,7 +9,7 @@ func _ready():
 	super()
 	ball.bounce_wall.connect(bounced.unbind(1))
 	
-var bounce_count=3
+var bounce_count=6
 
 func _physics_process(delta):
 
@@ -17,9 +17,9 @@ func _physics_process(delta):
 		timer += 1
 		if timer == 1:
 			ball.rotation_degrees = randi_range(0,360)
+		ball.rotation_degrees += 6 + ball.velocity/80
 		if ball.velocity > 0.0:
-			ball.rotation_degrees += ball.velocity/80
-			ball.velocity -= 6.0
+			ball.velocity = 1200 - timer*6
 		if timer > 100:
 			%FireHitbox.scale.x -= 0.05
 			%FireHitbox.scale.y -= 0.05
@@ -41,15 +41,19 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var critted = data["CRIT"]
 	if attacker==ball:
+		%FireHitbox.scale = Vector2(1,1)
+		$"../CollisionShape2D".scale = Vector2(1,1)
+		timer = 118 - 20
+		pass
 		#if !critted:
 			#StatusEffectManager.set_effect(victim,"BURNING",fb_dmg,{"SOURCE":attacker})
 		#else:
 			#StatusEffectManager.set_effect(victim,"BURNING",fb_dmg*2,{"SOURCE":attacker})
-		delete()
-		if !victim.is_in_group("Main"):
-			connected.emit(fireball_meter*Global.ALT_SCALE)
-			return
-		connected.emit(fireball_meter)
+		#delete()
+		#if !victim.is_in_group("Main"):
+			#connected.emit(fireball_meter*Global.ALT_SCALE)
+			#return
+		#connected.emit(fireball_meter)
 		
 
 func delete():

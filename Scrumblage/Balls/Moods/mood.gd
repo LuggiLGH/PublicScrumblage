@@ -6,9 +6,12 @@ class_name Mood
 @export var effect_offset:float=100
 var stat_controller:StatController
 var e_time:int
+var tick_check=0.0
+var trigger_time
+var tracktime
+
 signal trigger_behaviour
 signal emote_signal
-var tick_check=0.0
 
 func _enter_tree():
 	ball.bounce.connect(bounce_modify)
@@ -17,6 +20,9 @@ func _enter_tree():
 	
 	stat_controller.set_base_stat("Mood.trigger_chance",trigger_chance)
 	stat_controller.set_base_stat("Mood.disabled",disabled)
+
+func scaled_offset():
+	return effect_offset*stat_controller.get_stat("Ball.ball_scale")
 
 func update_stats(stat_name,new_val):
 	match stat_name:
@@ -30,7 +36,17 @@ func _physics_process(delta):
 
 func bounce_modify():
 	if randf()<trigger_chance and disabled==false and tick_check ==60:
-
 		trigger_behaviour.emit()
+		trigger_time=Time.get_ticks_usec()
+		tracktime=trigger_time
+		await STimer.delay(0.3+0.3*randf())
+		behaviour()
 		tick_check=0.0
 		
+func behaviour():
+	if disabled:
+		return false
+	if !Global.can_act(ball):
+		return false
+	if tracktime!=trigger_time:
+		return false

@@ -1,20 +1,55 @@
+## Hitprocessor recieves the damage data signals from EventManager
+## Processes the data and rest of ball reacts to it
+
 extends Node
 class_name HitProcessor
-@export var immune:bool=false
-@export var crit_immune:bool=false
+
 @export var ball:BallBodyBase
+
+@export_category("Properties")
+## Make ball immune to any damage source
+@export var immune:bool=false
+
+## Make ball immune to crits
+@export var crit_immune:bool=false
+
+## Set the hitstop the object has by default when taking hits
+## Make lower for less important things like minions
 @export var hitstop:float=0.15
+
+## Set hitstop from when it gets hit by crit
 @export var critstop:float=0.45
+
+## Cap damage ball can take
+## I currently use for things that take 1 dmg at a time
 @export var damage_cap:float=999
+
+## Scale damage ball takes
+## Less that 1 counts as damage resistance
 @export var damage_scale:float=1.0
+
+## Scale the knockback force they recieve
 @export var knockback_scale:float=1.0
+
+## Base hurt sfx
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
+
+## Mute damage numbers from appearing
 @export var mute_numbers:bool=false
+
+## Scale meter people can gain off of it
 @export var meter_scale:float=1.0
+
+
 var negated_damage:float=0.0
 var stat_controller:StatController
+## Emitted when ball is damaged
 signal damaged
+## Emitted when set immune
 signal set_immune
+
+func _enter_tree():
+	EventManager.hit.connect(hit_reg)
 
 func _ready():
 	stat_controller=ball.stat_controller
@@ -31,8 +66,11 @@ func _ready():
 func lock_health():
 	health_lock=true
 	stat_controller.set_base_stat("HitProcessor.immune",true)
+	
 var health_lock=false
+
 signal set_damage_scale
+
 func update_stats(stat_name,new_val):
 	match stat_name:
 		"HitProcessor.immune":
@@ -50,13 +88,14 @@ func update_stats(stat_name,new_val):
 		"HitProcessor.knockback_scale":
 			knockback_scale=new_val
 	
-
+## Hit registration called when hit signal emitted
 func hit_reg(data):
+	##If we are immune ignore
 	if immune or health_lock:
 		return
 	negated_damage=0.0
-	#print("RPCEOSS")
-	#print(data)
+	
+	##Extract the data
 	var victim=data.get("VICTIM",null)
 	var attacker=data.get("ATTACKER",null)
 	var dir = data.get("DIRECTION",null)
@@ -76,6 +115,7 @@ func hit_reg(data):
 	var vfx_particle_dir = data.get("VFX_PARTICLE_DIRECTION",Vector2.RIGHT)
 	dmg=min(dmg,damage_cap)
 	
+	##Check if victim is ball
 	if victim==ball:
 		if dir!=null and knockback!=-1.0:
 			
@@ -96,13 +136,10 @@ func hit_reg(data):
 				else:
 					new_knockback = velocity.length() + knockback
 				ball.set_velocity(new_dir * new_knockback)
-			##VFX ON HIT
+		##VFX ON HIT
+		##WIP
 		if vfx_particle!=null:
-			
 			var particle = ParticleSpawner._spawn_particle_effect(load(vfx_particle),ball.global_position,vfx_particle_dir)
-			#print(particle)
-			#particle.reparent(ball)
-			#particle.get_node("CPUParticles2D").amount=round(hitstop*10)
 			
 		ball.got_hit.emit()
 		HitstopManager.set_histop(val_hitstop)
@@ -187,10 +224,10 @@ func hit_reg(data):
 	##If we hit someone
 	elif attacker==ball:
 		if self_knockback!=null and dir!=null:
+			## Knock ourselves away
 			if self_knockback>0.0:
 				await get_tree().physics_frame
 				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
-
 
 
 
@@ -202,5 +239,3 @@ func dmg_update(dmg):
 	dmg = round(dmg*10.0)/10.0
 	return dmg
 	
-func _enter_tree():
-	EventManager.hit.connect(hit_reg)

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dqn4wejd5ppuc"
+path="res://.godot/imported/LtankBang.wav-6319198bec0919e88b3b1bf32dbca1da.sample"
+
+[deps]
+
+source_file="res://Balls/Fighters/Literal Tank/SFX/LtankBang.wav"
+dest_files=["res://.godot/imported/LtankBang.wav-6319198bec0919e88b3b1bf32dbca1da.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

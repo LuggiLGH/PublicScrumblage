@@ -1,3 +1,6 @@
+## Used for hitbox detecting to deal damage
+## Mostly used for weapon hitboxes, but can also use to aoe damage
+
 extends Area2D
 class_name Hitbox
 signal hit_weapon
@@ -6,21 +9,31 @@ signal hit_projectile
 signal hit_hitbox_emit
 signal hit_ball_emit
 
+## Put things to ignore in here
+## By default we ignore teammates but still
 var ignore_list=[]
+
+## Used to ignore something briefly after hitting something
 var ignore_tick={}
+
 @export var ball:BallBodyBase
 var stat_controller:StatController
 
-##Ticks to wait after hitting something for re-detection
 @export var active:bool=true
+## Minimum length of time to wait before a hitbox can hit something again
 @export var tick_wait:float=0.4
+
+## Weapon damage type
+## WEAPON PROJECTILE
+## like ball tagging, can include anything for specific interactions
 @export var type:Array = ["WEAPON"]
-@export var id:String = ""
 
 
+## List of collision objects for dissabling stuff
 var collision_list = []
 @export var stat_name:String="Hitbox"
 
+## Collects our hitboxes and sets base stats
 func _enter_tree():
 	for i in get_children():
 		if i is CollisionShape2D or i is CollisionPolygon2D:
@@ -52,7 +65,9 @@ func update_stats(stat_id,new_val):
 	elif stat_id == stat_name+".collision_scale":
 		for collision in collision_list:
 			collision.set_deferred("scale",new_val)
-			
+
+## Detects stuff automatically while active
+## Detected things are tracked so we have to wait ticks before hitting
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
@@ -65,25 +80,20 @@ func _physics_process(delta):
 		if ignore_tick[i]<=0:
 			ignore_tick.erase(i)
 
+
 func area_check(area):
 	if area is Hitbox and !ignore_tick.keys().has(area) and !ignore_list.has(area):
-		if !area.active:
-			return
 		ignore_tick[area]=tick_wait
 		hit_weapon.emit(area)
 		hit_hitbox_emit.emit(area)
-			
 
 func body_check(body):
 	if body is BallBodyBase and body!=ball:
 		if ignore_tick.keys().has(body) or ignore_list.has(body):
 			return
-		
 		if body.dodges(ball):
 			ignore_tick[body]=Global.DODGE_DURATION
 			return
-	
-		
 		ignore_tick[body]=tick_wait
 		hit_ball.emit(body)
 		hit_ball_emit.emit()
@@ -92,7 +102,6 @@ func body_check(body):
 
 func _on_body_exited(body):
 	return
-	ignore_tick[body]=tick_wait
 	
 func _on_area_entered(area):
 	if HitstopManager.hitstopped:
@@ -108,9 +117,12 @@ func _on_body_entered(body):
 		return
 	body_check(body)
 
+## Function to to check for things and deal damage to things
+## Used in process function, but you can MANUALLY call this
+## Even if hitbox isnt active!
 func detect_tick():
 	for i in get_overlapping_areas():
 		area_check(i)
-			
+	
 	for i in get_overlapping_bodies():
 		body_check(i)

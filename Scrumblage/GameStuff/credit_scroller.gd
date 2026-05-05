@@ -2,7 +2,7 @@
 class_name CreditsRoller
 extends Control
 
-@export var names: Array[String] = ["THX TO MY PATRONS!","MegaDeku","Luke Carpenter","Koi Fyshyerman", "Mole", "Toafey Deal", "L", "DOmUnit", "Desire Delta", "ZelisinHell", "Dex", "Lyra♡Cat♡", "Critatonic"]
+@export var names: Array[String] = ["Syed Zain Haider", "Moss", "MegaDeku", "Luke Carpenter", "Koi Fyshyerman", "Mole", "Toafey Deal", "Luggi", "D0mUnit", "Desire Delta", "ZelisinHell", "dex", "Lyra♡Cat♡", "critatonic"]
 @export var scroll_speed: float = 850.0
 @export var gap_between_names: int = 50
 @export var font_size: int = 54

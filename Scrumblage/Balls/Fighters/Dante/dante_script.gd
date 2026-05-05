@@ -37,10 +37,6 @@ func _process(delta):
 		if i.is_in_group("BlackPool"):
 			check=true
 	
-	if !hidden:
-		
-		sc.set_base_stat("Ball.velocity",lerp(ball.velocity*1.0,500.0,delta*3))
-		print(lerp(ball.velocity*1.0,500.0,delta*2))
 	hide(check)
 
 var hidden=false
@@ -55,12 +51,12 @@ func hide(truefalse:bool):
 		#ball.add_to_group("Invisible")
 		SoundQueue.play("res://Sounds/fast-dark-woosh.wav",0.85+randf()*0.3,0.3)
 		sc.set_base_stat("Ball.velocity",1000)
-		sc.set_base_stat("Ball.normalizer_rate",999)
+		sc.set_base_stat("Ball.normalizer_speed_up",999)
 		ball.set_velocity(ball.get_velocity().normalized()*250)
 	else:
 		
 		#ball.remove_from_group("Invisible")
-		sc.set_base_stat("Ball.normalizer_rate",10)
+		sc.set_base_stat("Ball.normalizer_speed_up",10)
 		ball.set_velocity(ball.get_velocity().normalized()*650)
 	
 	$"../Visuals".visible=!truefalse

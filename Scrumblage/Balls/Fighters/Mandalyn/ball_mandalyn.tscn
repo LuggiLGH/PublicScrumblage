@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_ehu76"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_ylutg"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_ml0ku"]
+[ext_resource type="Texture2D" uid="uid://rj33f4ndycwt" path="res://Balls/Fighters/Mandalyn/Flower.png" id="8_ehu76"]
 [ext_resource type="Texture2D" uid="uid://b77e8nk760c1c" path="res://Balls/Fighters/Mandalyn/mandalyn.png" id="8_ml0ku"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="10_7j21e"]
 [ext_resource type="Texture2D" uid="uid://dd0k7ihjluhik" path="res://Balls/Fighters/Mandalyn/mandalynhurt.png" id="10_ylutg"]
@@ -18,6 +19,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_dg16k"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_vyu38"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ml0ku"]
+[ext_resource type="Texture2D" uid="uid://gwkhee6srdc" path="res://Balls/Fighters/Mandalyn/VSMand_Summer.png" id="20_xisyj"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="22_ylutg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -63,6 +65,9 @@ ball = NodePath("..")
 script = ExtResource("4_ylutg")
 ball = NodePath("..")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1771587910]
+shape = SubResource("CircleShape2D_0xm2m")
+
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_ml0ku")]
 ball = NodePath("..")
 
@@ -75,8 +80,11 @@ texture = ExtResource("10_ylutg")
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1771587910]
-shape = SubResource("CircleShape2D_0xm2m")
+[node name="Flower" type="Sprite2D" parent="Visuals" unique_id=1393998559]
+visible = false
+position = Vector2(-36, -56)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_ehu76")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=48177390 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_7j21e")
@@ -163,6 +171,18 @@ text = "Phishtickz"
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1981925345, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_ml0ku")
 
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" parent_id_path=PackedInt32Array(1981925345, 2081690940) index="1" unique_id=1486660653]
+visible = false
+light_mask = 1024
+layout_mode = 0
+offset_left = -526.0
+offset_top = -410.0
+offset_right = 474.0
+offset_bottom = 990.0
+texture = ExtResource("20_xisyj")
+expand_mode = 4
+stretch_mode = 4
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="0" unique_id=858608945]
 modulate = Color(1, 1, 0, 1)
 grid_value = Vector2(0, -0.63448274)
@@ -181,7 +201,7 @@ process_mode = 1
 
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]
 position = Vector2(321, -2)
-collision_layer = 288
+collision_layer = 292
 mass = 3.0
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0

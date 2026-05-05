@@ -1,16 +1,30 @@
+## Component node that controls behaviours like flipping
+## Must be parent of children
 extends Node
 class_name ClashBouncer
 @onready var hitbox:Hitbox = get_parent()
+
 @export var ball:BallBodyBase
 @export var disable=false
+
+## Cleave makes hitbox not flip from hitting directly
 @export var cleave=false
+
+## This makes weapon ignore clashes (doesnt deflect)
+## Use sparingly
 @export var ignore_clash=false 
-##Use when it is a projectile and we want to change ownership of the hitbox
+
+## Use when it is a projectile and we want to change ownership of the hitbox
 @export var projectile_deflecter = false
 
 @export var stat_name:String="ClashBouncer"
+
 var stat_controller:StatController
+
+## Emitted when rotater should flip
 signal flip
+
+## Emits when clash happens
 signal clash
 
 func _ready():
@@ -20,14 +34,11 @@ func _ready():
 		stat_controller=ball.stat_controller
 		stat_controller.stat_changed.connect(update_stats)
 		stat_controller.set_base_stat(stat_name+".disable",disable)
-		
 		stat_controller.set_base_stat(stat_name + ".cleave", cleave)
 		stat_controller.set_base_stat(stat_name+".ignore_clash",ignore_clash)
 		stat_controller.set_base_stat(stat_name+".projectile_deflecter",projectile_deflecter)
 	
-
 func update_stats(stat,new_val):
-	
 	if stat_name+".disable"==stat:
 		disable=new_val
 	elif stat_name+".ignore_clash"==stat:
@@ -35,18 +46,16 @@ func update_stats(stat,new_val):
 	elif stat_name+".projectile_deflecter"==stat:
 		projectile_deflecter=new_val
 		hitbox.set_collision_mask_value(3,new_val)
-		
 	elif stat == stat_name + ".cleave":
 		cleave = new_val
-			
-			
+
+## Called when weapon hitbox clashes with stuff
 func clash_bounce(weapon_hitbox):
 	if disable:
 		return
 	var enemy_ball = weapon_hitbox.ball
 	if enemy_ball.team==ball.team:
 		return
-	
 	if ignore_clash:
 		return
 	var dir = (enemy_ball.global_position.direction_to(ball.global_position)).normalized()
@@ -55,8 +64,7 @@ func clash_bounce(weapon_hitbox):
 	flip.emit()
 	clash.emit()
 	
-	
-
+## Called when hitting a ball
 func ball_hit(hit_ball:BallBodyBase):
 	if disable:
 		return
@@ -69,13 +77,10 @@ func ball_hit(hit_ball:BallBodyBase):
 			return
 		hit_ball.set_team(ball.team)
 		PopUpManager.pop_text("DEFLECT!",hit_ball.global_position)
-		
 		var dir = (ball.global_position.direction_to(hit_ball.global_position)).normalized()
-		
 		hit_ball.set_velocity(dir*hit_ball.get_velocity().length())
 		SoundQueue.play("res://Sounds/sound-fx-shot-baseball.wav",1.0,0.75)
 		flip.emit()
-		
 	else:
 		if hit_ball.team == ball.team:
 			return

@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	sc.set_base_stat("ContactDamager.contact_damage",3+bonus_damage*(meter_manager.scale_value()))
 	if !countering:
 		sc.set_base_stat("Ball.velocity",600 + bonus_speed*meter_manager.scale_value())
-		sc.set_base_stat("Ball.normalizer_rate",28 + bonus_norm*meter_manager.scale_value())
+		sc.set_base_stat("Ball.normalizer_speed_up",28 + bonus_norm*meter_manager.scale_value())
 		sc.set_base_stat("HitProcessor.damage_scale",1-bonus_reduction*meter_manager.scale_value())
 		
 		meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.25*delta))

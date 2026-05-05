@@ -1,9 +1,14 @@
+## Default animation player needs at least a default and hurt
+## There will be balls that don't use these, it's ok
+## Don't delete the sprites tho
+
 extends AnimationPlayer
 @onready var v_bod:VisualBody=get_parent()
 
 var hurttime
 var ball:BallBodyBase
 @export var visuals:Node2D
+## Plays hurt sprite on being hurt
 @export var hurt_switch:bool=true
 
 func _enter_tree():

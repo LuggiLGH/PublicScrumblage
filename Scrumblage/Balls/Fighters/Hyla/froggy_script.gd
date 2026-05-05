@@ -23,8 +23,6 @@ func drop_powerup():
 	var pu=res.instantiate()
 	pu.team = ball.team
 	pu.hyla = hyla
-	print("HYLA")
-	print(hyla)
 	pu.global_position=ball.global_position
 	
 	ball.get_parent().call_deferred("add_child",pu)

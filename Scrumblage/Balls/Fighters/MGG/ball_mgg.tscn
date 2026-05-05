@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="14_xbquc"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_td0rx"]
 [ext_resource type="Texture2D" uid="uid://c4s3ghbnfc245" path="res://Balls/Fighters/MGG/MGG_Clack5.png" id="15_xcap3"]
-[ext_resource type="AudioStream" uid="uid://bjnoll7g7pxrp" path="res://Sounds/VSNames/name_mgg.wav" id="19_fgtjy"]
+[ext_resource type="AudioStream" uid="uid://bjnoll7g7pxrp" path="res://Balls/Fighters/MGG/name_mgg.wav" id="19_fgtjy"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="19_plfxq"]
 [ext_resource type="Texture2D" uid="uid://c3jte26d5ijba" path="res://Balls/Fighters/MGG/ammoer.png" id="20_fgtjy"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="20_opbpm"]

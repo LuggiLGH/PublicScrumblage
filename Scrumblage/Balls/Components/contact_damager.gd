@@ -1,7 +1,13 @@
+## Script to deal  contact damage
+
 extends Node
 @export var enabled=true
 @export var ball:BallBodyBase
+## How long to wait before retriggering damage
+## Set low since physics based collisions should ideally damage every bounce
+@export var tick_wait:float=0.1
 
+@export_category("Damage Data")
 @export var id:String = ""
 @export var contact_damage:float=1
 @export var knockback:float=1.0
@@ -12,14 +18,15 @@ extends Node
 
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 var ignore_list=[]
-
 var ignore_tick={}
-##Use to prevent multihit grazing
-@export var tick_wait:float=0.1
+
 @export_category("Extra")
+## In case our attacker isn't the direct ball parent
 @export var attacker_export:BallBodyBase=null
 
 var stat_controller:StatController
+
+## Connect to ball's bounces to deal damage
 func _enter_tree():
 	ball.bounce_ball.connect(direct_hit)
 
@@ -51,26 +58,20 @@ func update_stats(stat_name,new_val):
 		"ContactDamager.hitstop_override":
 			hitstop_override=new_val
 			
-			
 func direct_hit(body:BallBodyBase):
 	if body.team==ball.team:
 		return
-	
 	if ignore_list.has(body) or !enabled or ignore_tick.get(body,0.0)>0.0:
 		return
 	if body.dodges(ball):
 		ignore_tick[body]=0.01
 		return
-	
-	
 	ignore_tick[body]=tick_wait
 	var dir = (ball.global_position.direction_to(body.global_position)).normalized()
 	var dealt_damage=contact_damage
-	
 	var attacker = ball
 	if attacker_export!=null:
 		attacker=attacker_export
-	
 	var data_dict={"DAMAGE":dealt_damage,
 		"ATTACKER":attacker,
 		"VICTIM":body,

@@ -1,10 +1,24 @@
+## Use to create after image visual effect
+
 extends Node
+## Active enables the after images
 @export var active:bool=true
 @export var behav_script = get_parent()
+
+## Visual node to duplicate for after images
 @export var visual:VisualBody
+
+## Delay is how long to wait before creating afterimage
 @export var delay:float=0.1
 
+## How much to shrink image to as it fades out
 @export var shrink_scale:float = 0.5
+
+## How long should afterimages last
+@export var duration:float = 0.3
+
+@export var starting_a:float = 0.9
+
 var counter=0.0
 
 func _process(delta: float) -> void:
@@ -28,8 +42,8 @@ func _process(delta: float) -> void:
 		var tween=get_tree().create_tween()
 		tween.set_trans(Tween.TRANS_QUAD)
 		tween.set_ease(Tween.EASE_OUT)
-		visual_new.modulate.a=0.9
-		tween.tween_property(visual_new, "modulate:a", 0.0, 0.3)
-		tween.parallel().tween_property(visual_new, "scale", v_scale*shrink_scale, 0.3)
+		visual_new.modulate.a=starting_a
+		tween.tween_property(visual_new, "modulate:a", 0.0, duration)
+		tween.parallel().tween_property(visual_new, "scale", v_scale*shrink_scale, duration)
 	
 		tween.finished.connect(visual_new.queue_free)

@@ -1,3 +1,4 @@
+## Use for lazerbeam which shoots out in a certain direction
 extends Line2D
 
 @export var lazer_active: bool = false
@@ -9,7 +10,7 @@ extends Line2D
 @export var lazer_width: float = 10
 @export var tick_wait: float = 0.075
 @export_range(0,1) var directional_strength:float = 1.0
-## Knock away or along the bean
+## Knock away or along the beam
 @export var dir_modifier: int = 1
 @export var hitstop_override: float = 0.01
 @export var hurt_sfx: String = "res://Sounds/hurt_sfx.wav"
@@ -18,7 +19,7 @@ extends Line2D
 
 var ignore_tick: Dictionary = {}
 
-# Each segment: {start, dir, distance}
+## Each segment stored as {start, dir, distance}
 var _segments: Array = []
 
 signal detected

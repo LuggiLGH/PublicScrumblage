@@ -10,18 +10,20 @@
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_3cmxd"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_pk7e3"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_lp2o3"]
-[ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="12_i38p2"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_x271c"]
 [ext_resource type="Texture2D" uid="uid://c07lwb45krkeq" path="res://Balls/Fighters/T7/t7_fist.png" id="13_i38p2"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_ve1d4"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_lw8f8"]
+[ext_resource type="PackedScene" uid="uid://c8fk1q8ciub8c" path="res://Balls/Fighters/T7/t7_particles.tscn" id="17_eo4jd"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_qinn1"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="18_jpon5"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_sq02h"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_3y6n8"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_64stc"]
-[ext_resource type="AudioStream" uid="uid://b7shjeugbuclt" path="res://Sounds/VSNames/name_t7.wav" id="20_jcv34"]
+[ext_resource type="AudioStream" uid="uid://b7shjeugbuclt" path="res://Balls/Fighters/T7/name_t7.wav" id="20_jcv34"]
 [ext_resource type="Texture2D" uid="uid://jb4p8p84ew81" path="res://Balls/Fighters/T7/VS7.png" id="21_jcv34"]
 [ext_resource type="AudioStream" uid="uid://60tqai656iu2" path="res://Sounds/rocket_loop.wav" id="22_i38p2"]
+[ext_resource type="Texture2D" uid="uid://c17if2qa17u5a" path="res://Balls/Fighters/T7/VS7_summer.png" id="23_jpon5"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -36,13 +38,13 @@ size = Vector2(73, 121.98724)
 [sub_resource type="CircleShape2D" id="CircleShape2D_jcv34"]
 radius = 40.162174
 
-[sub_resource type="Curve" id="Curve_eo4jd"]
-_data = [Vector2(0.0023809522, 0.4371723), 0.0, 0.21422483, 0, 0, Vector2(0.31666663, 0.61745304), 1.7768372, 1.7768372, 0, 0, Vector2(0.45714283, 0.89886683), 0.8707915, 0.8707915, 0, 0, Vector2(0.9666666, 0.47674614), -3.4817312, -3.4817312, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 5
+[sub_resource type="Curve" id="Curve_23a7j"]
+_data = [Vector2(0, 1), 0.0, 0.45052794, 0, 0, Vector2(0.4380032, 0.6618324), -1.5248622, -1.5248622, 0, 0, Vector2(0.86634463, 0.52417123), -2.8127518, -2.8127518, 0, 0, Vector2(1, 0), -13.541807, 0.0, 0, 0]
+point_count = 4
 
-[sub_resource type="Gradient" id="Gradient_jpon5"]
-offsets = PackedFloat32Array(0, 0.1873385, 0.4638243, 0.71705425, 0.874677, 0.95478034, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 0.607887, 0.6240697, 1, 1, 0.41512835, 0.7565056, 1, 0.91387993, 0.50339836, 0.83457667, 0.96182644, 0.7434339, 0.67809945, 0.9890924, 0.8862745, 0.90564775, 0.955085, 1, 0.6123904, 1, 1, 1, 0)
+[sub_resource type="Gradient" id="Gradient_0aasw"]
+offsets = PackedFloat32Array(0, 0.35629252, 1)
+colors = PackedColorArray(0.13067436, 0.43730518, 0.7316925, 1, 0.30960003, 0.7682667, 0.86, 0.85882354, 1, 1, 1, 0.6901961)
 
 [node name="T7Ball" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -58,6 +60,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_ckjkf")
 bounce_speed_boost = 320.0
+skin = "Summer"
 
 [node name="T7Script" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_jcv34")
@@ -86,11 +89,9 @@ texture = ExtResource("7_23ty5")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_3cmxd")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 4.5
 bounce_spin_boost = 0.0
 aim_speed = 0.7
@@ -147,38 +148,25 @@ hitprocessor = NodePath("../HitProcessor")
 
 [node name="ThrusterPivot" type="Node2D" parent="." unique_id=1192405131]
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="ThrusterPivot" unique_id=1526476342]
-process_mode = 1
-z_index = -1
+[node name="CPUParticles2D" parent="ThrusterPivot" unique_id=2073711723 instance=ExtResource("17_eo4jd")]
 position = Vector2(-61, -34)
-scale = Vector2(0.6, 0.6)
-emitting = false
-amount = 20
-texture = ExtResource("12_i38p2")
-lifetime = 0.3
-direction = Vector2(-1, 0)
-spread = 10.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 700.0
-initial_velocity_max = 1400.0
-angular_velocity_min = -300.0
-angular_velocity_max = 300.0
-scale_amount_min = 0.1
-scale_amount_max = 0.2
-scale_amount_curve = SubResource("Curve_eo4jd")
-color_ramp = SubResource("Gradient_jpon5")
 
-[node name="CPUParticles2D2" type="CPUParticles2D" parent="ThrusterPivot" unique_id=558064253]
+[node name="CPUParticles2D2" parent="ThrusterPivot" unique_id=281381555 instance=ExtResource("17_eo4jd")]
+position = Vector2(-61, 28)
+
+[node name="SummerParticles" type="CPUParticles2D" parent="ThrusterPivot" unique_id=2031191749]
 process_mode = 1
 z_index = -1
-position = Vector2(-61, 32)
+position = Vector2(-61, 0)
 scale = Vector2(0.6, 0.6)
 emitting = false
 amount = 20
-texture = ExtResource("12_i38p2")
-lifetime = 0.3
+texture = ExtResource("18_jpon5")
+lifetime = 0.35000000000000003
+emission_shape = 3
+emission_rect_extents = Vector2(1, 75)
 direction = Vector2(-1, 0)
-spread = 10.0
+spread = 25.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 700.0
 initial_velocity_max = 1400.0
@@ -186,8 +174,8 @@ angular_velocity_min = -300.0
 angular_velocity_max = 300.0
 scale_amount_min = 0.1
 scale_amount_max = 0.2
-scale_amount_curve = SubResource("Curve_eo4jd")
-color_ramp = SubResource("Gradient_jpon5")
+scale_amount_curve = SubResource("Curve_23a7j")
+color_ramp = SubResource("Gradient_0aasw")
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_3y6n8")
@@ -224,6 +212,17 @@ offset_top = -378.0
 offset_right = 513.0
 offset_bottom = 1022.0
 texture = ExtResource("21_jcv34")
+
+[node name="SummerTextureRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=566683461]
+light_mask = 1024
+layout_mode = 0
+offset_left = -539.0
+offset_top = -378.00003
+offset_right = 607.0
+offset_bottom = 1022.0
+texture = ExtResource("23_jpon5")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.80169135, 0.102213845, 0.39096546, 1)

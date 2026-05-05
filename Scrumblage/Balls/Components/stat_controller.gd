@@ -1,13 +1,30 @@
+## VERY IMPORTANT NODE FOR MANAGING PROPERTIES AND ALLOWING BALLS
+## TO INTERACT WITH STATUSES AND EFFECTS CONSISTENTLY
+## CHECK DOC FOR MORE INFO ON HOW TO USE
+
 extends Node
 class_name StatController
 
+## Signal emitted when a stat is updated
+## Connect to this to update your own stats
 signal stat_changed(stat_name, value)
 
+## Base stats stored here
 var base_stats := {}
-var modifiers := {}
-var final_stats := {}
-var stat_aliases := {} #stat => [aliases]
 
+## Modifiers stores here
+var modifiers := {}
+
+## Final stats after calculations stored here
+var final_stats := {}
+
+## Aliases stored here
+## If there are multiple instances of objects using statcontroller,
+## we use aliases to make them all get affected by modifiers equally, while still
+## being distinct
+var stat_aliases := {} 
+
+## Types of ways modifiers affect stuff
 enum ModType { ADD, MUL, OVERRIDE }
 
 class Modifier:
@@ -20,7 +37,7 @@ class Modifier:
 		value = _value
 		id = _id
 
-##Add alias for certain stats so that the stat modifier can share between them
+## Add alias for certain stats so that the stat modifier can share between them
 func add_alias(stat: String, alias: String):
 	if not stat_aliases.has(stat):
 		stat_aliases[stat] = []
@@ -28,7 +45,7 @@ func add_alias(stat: String, alias: String):
 	if alias not in stat_aliases[stat]:
 		stat_aliases[stat].append(alias)
 
-
+## Adds a modifier
 func add_modifier(stat: String, type: int, value, id: String):
 	_apply_modifier(stat, type, value, id)
 
@@ -44,6 +61,7 @@ func _apply_modifier(stat: String, type: int, value, id: String):
 	modifiers[stat].append(Modifier.new(type, value, id))
 	recalculate(stat)
 
+## Removes a modifier
 func remove_modifier(id: String):
 	for stat in modifiers.keys():
 		var arr = modifiers[stat]
@@ -52,7 +70,7 @@ func remove_modifier(id: String):
 				arr.remove_at(i)
 		recalculate(stat)
 
-
+## Calculates base stats against modifiers
 func recalculate(stat: String):
 	var base = base_stats.get(stat, null)
 	if base == null:
@@ -97,7 +115,8 @@ func recalculate(stat: String):
 		final_stats[stat] = final_value
 		stat_changed.emit(stat, final_value)
 
-
+## Sets base stat
+## Use this instead of updating variables directly inscript
 func set_base_stat(stat, value):
 	var is_new = not base_stats.has(stat)
 	base_stats[stat] = value
@@ -114,5 +133,6 @@ func set_base_stat(stat, value):
 
 	recalculate(stat)
 
+## Get calculated version of stat
 func get_stat(stat: String):
 	return final_stats.get(stat, base_stats.get(stat))

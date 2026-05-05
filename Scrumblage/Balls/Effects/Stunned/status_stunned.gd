@@ -7,7 +7,7 @@ var delay=1.0
 func check_apply(ball)->bool:
 	if !super(ball):
 		return false
-	if ball.is_in_group("AntiSleep"):
+	if ball.is_in_group("AntiStun"):
 		return false
 	return true
 	
@@ -15,9 +15,9 @@ func update_scale():
 	cpu_particles_2d.scale = Vector2(1,1)*baller.stat_controller.get_stat("Ball.ball_scale")
 	
 func set_target(ball,value,data):
+	super(ball,value,data)
 	update_scale()
 	SoundQueue.play("res://Sounds/knockedout.wav")
-	super(ball,value,data)
 	ball.update_scale.connect(update_scale)
 	set_counter(value)
 	baller=ball

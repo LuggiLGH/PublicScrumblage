@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bh6uuqxr7be2d"]
+
+[ext_resource type="Script" uid="uid://b5ilm8rs5xk8p" path="res://Particle FX/particle_script.gd" id="1_bewpo"]
+[ext_resource type="Texture2D" uid="uid://buq4n5lofq5q7" path="res://Balls/Fighters/Risette/CrossFlash.png" id="2_johqv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8d61n"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kx5lj"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_icnw2"]
+_limits = [0.0, 2.0, 0.0, 2.0]
+_data = [Vector2(0, 0.36236382), 0.0, 2.5962934, 0, 0, Vector2(0.8731344, 1.6967341), 0.67729414, 0.67729414, 0, 0, Vector2(2, 2), -0.40637654, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ly4c3"]
+colors = PackedColorArray(0.8619698, 0.1302073, 0.99999994, 1, 0, 0.1500001, 1, 0)
+
+[node name="ParticleEffect" type="Node2D" unique_id=1684968850]
+z_index = 100
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_8d61n")
+script = ExtResource("1_bewpo")
+
+[node name="Hit" type="CPUParticles2D" parent="." unique_id=1884634215]
+z_index = -1
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_kx5lj")
+amount = 1
+texture = ExtResource("2_johqv")
+speed_scale = 3.0
+fract_delta = false
+emission_shape = 1
+emission_sphere_radius = 46.0
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_icnw2")
+color_ramp = SubResource("Gradient_ly4c3")

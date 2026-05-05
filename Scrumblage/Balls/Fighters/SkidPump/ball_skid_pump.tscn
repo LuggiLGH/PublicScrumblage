@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_oijes"]
 [ext_resource type="Texture2D" uid="uid://bs78esdvbicxi" path="res://Balls/Fighters/SkidPump/CandyGramFront.png" id="20_0i7a6"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_bj086"]
-[ext_resource type="AudioStream" uid="uid://gff4j4jq7t1b" path="res://Sounds/VSNames/name_skidandpump.wav" id="20_h657e"]
+[ext_resource type="AudioStream" uid="uid://gff4j4jq7t1b" path="res://Balls/Fighters/SkidPump/name_skidandpump.wav" id="20_h657e"]
 [ext_resource type="Script" uid="uid://be81o3uip278y" path="res://Balls/Fighters/SkidPump/candygram_script.gd" id="21_3x2gm"]
 [ext_resource type="Texture2D" uid="uid://cue4yqvo2olqm" path="res://Balls/Fighters/SkidPump/CandyGramBack.png" id="21_ciy54"]
 [ext_resource type="Texture2D" uid="uid://b4nl7cduwngie" path="res://Balls/Fighters/SkidPump/VSSP.png" id="22_eee67"]

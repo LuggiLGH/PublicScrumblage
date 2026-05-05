@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_7e6m6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_uq4i4"]
 [ext_resource type="Texture2D" uid="uid://bc0ibwh6wmfjq" path="res://Balls/Fighters/Katie/katieweapon.png" id="14_t0m3m"]
-[ext_resource type="AudioStream" uid="uid://dxshh4ljluyk8" path="res://Sounds/VSNames/name_katie.wav" id="17_qaflo"]
+[ext_resource type="AudioStream" uid="uid://dxshh4ljluyk8" path="res://Balls/Fighters/Katie/name_katie.wav" id="17_qaflo"]
 [ext_resource type="Texture2D" uid="uid://dvac5qtrxbcor" path="res://Balls/Fighters/Katie/katieVs.png" id="17_t0m3m"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_fksql"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_74kkg"]

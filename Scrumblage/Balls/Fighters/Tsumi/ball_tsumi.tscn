@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_prg5t"]
 [ext_resource type="Script" uid="uid://6rm1v14t7rd4" path="res://Balls/Fighters/Tsumi/tsumi_script.gd" id="2_n4k4t"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_30qay"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_nj33y"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_5ewtr"]
 [ext_resource type="Texture2D" uid="uid://7b12qxsbvuar" path="res://Balls/Fighters/Tsumi/TsumiBattleCircle.png" id="6_5ewtr"]
 [ext_resource type="Texture2D" uid="uid://vo1tnhs6ulho" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleHurt.png" id="7_aqo68"]
@@ -22,7 +23,7 @@
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="21_aqo68"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_pf3nm"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="22_nj33y"]
-[ext_resource type="AudioStream" uid="uid://clyuv7r4u70tf" path="res://Sounds/VSNames/name_tsumi.wav" id="22_pf3nm"]
+[ext_resource type="AudioStream" uid="uid://clyuv7r4u70tf" path="res://Balls/Fighters/Tsumi/name_tsumi.wav" id="22_pf3nm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -52,6 +53,11 @@ bounce_speed_boost = 320.0
 
 [node name="TsumiScript" type="Node" parent="." unique_id=295797837]
 script = ExtResource("2_n4k4t")
+
+[node name="AutoGain" type="Node" parent="TsumiScript" unique_id=1995248267 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("3_nj33y")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 15.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=200061557 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_30qay")
@@ -131,7 +137,6 @@ ball = NodePath("../../../../..")
 damage = 1.0
 knockback = 1.0
 self_knockback = 200.0
-crit_multiplier = 1.0
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2028030198 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("17_ihayh")

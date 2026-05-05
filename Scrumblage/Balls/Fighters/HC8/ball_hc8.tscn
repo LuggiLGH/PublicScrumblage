@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vp4w4"]
 [ext_resource type="Texture2D" uid="uid://cbkjxm1cnwhok" path="res://Balls/Fighters/HC8/HC8.png" id="6_p3mtr"]
 [ext_resource type="Texture2D" uid="uid://dqwussf8awiip" path="res://Balls/Fighters/HC8/Hc8Hurt.png" id="7_dbc1u"]
-[ext_resource type="AudioStream" uid="uid://v2wdn03bexh" path="res://Sounds/VSNames/name_hc8.wav" id="11_dbc1u"]
+[ext_resource type="AudioStream" uid="uid://v2wdn03bexh" path="res://Balls/Fighters/HC8/name_hc8.wav" id="11_dbc1u"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_p3mtr"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="13_dbc1u"]
 [ext_resource type="Texture2D" uid="uid://dv6cq87de1ie2" path="res://Balls/Fighters/HC8/HC8VS.png" id="13_w7ip6"]

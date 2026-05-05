@@ -30,7 +30,7 @@ func hit_process(data):
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker==ball and id == "MAIN_HIT":
-		var gain :float= 20
+		var gain :float= 10
 		if !victim.is_in_group("Main"):
 			gain=gain*Global.ALT_SCALE
 		for i in spawn_list:

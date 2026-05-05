@@ -1,8 +1,16 @@
+## Base node for status effects
+
 extends Node
 class_name StatusEffect
+
 var counter = 0
+
+## Flag that must be enabled for the status to show up in the character's ui
 @export var have_icon :bool=false
+## Icon of the ui element
 @export var icon_effect = "res://Balls/Effects/Burning/Flame.png"
+
+## FLag for special effects for ball stat ui
 @export var have_bstat_effect:bool=false
 @export var bstat_callable = "callable_name"
 

@@ -1,3 +1,5 @@
+##Will decrease health component health over time
+
 extends Node
 @export var drain_per_second:float=10
 var drain_counter:float=0.0

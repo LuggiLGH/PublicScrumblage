@@ -24,7 +24,7 @@
 [ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://FolderFont.tres" id="22_6ye14"]
 [ext_resource type="Texture2D" uid="uid://c2xk4jxx7c3fm" path="res://Assets/mbar_long.png" id="23_6kke4"]
 [ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="24_ecd7t"]
-[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Sounds/VSNames/name_hiro.wav" id="25_sh8uf"]
+[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Balls/Fighters/Hiro/name_hiro.wav" id="25_sh8uf"]
 [ext_resource type="Texture2D" uid="uid://b4nl7cduwngie" path="res://Balls/Fighters/SkidPump/VSSP.png" id="26_lkcl7"]
 [ext_resource type="PackedScene" uid="uid://c3sc5u1d0joxf" path="res://Balls/Fighters/SkidPump/ball_skid.tscn" id="27_vxpxy"]
 [ext_resource type="PackedScene" uid="uid://17w0lu8uu1yr" path="res://Balls/Fighters/SkidPump/ball_pump.tscn" id="28_wr8uy"]

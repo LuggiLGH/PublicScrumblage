@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="12_0lsj4"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="13_duhln"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="14_mftvy"]
-[ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Sounds/VSNames/name_vee.wav" id="15_0n8dm"]
+[ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Balls/Fighters/Vee/name_vee.wav" id="15_0n8dm"]
 [ext_resource type="Texture2D" uid="uid://kdfu2dnmcm8c" path="res://Balls/Fighters/Dave/VSART_dave.png" id="16_tchki"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="19_6hcab"]
 

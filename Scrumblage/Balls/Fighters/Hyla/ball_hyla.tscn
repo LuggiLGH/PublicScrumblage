@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c5dwjabgxu83i" path="res://Balls/Fighters/Hyla/hylaball1.png" id="6_nvgur"]
 [ext_resource type="Texture2D" uid="uid://cw0do8s5rb3du" path="res://Balls/Fighters/Hyla/hylaballhurt.png" id="7_ttwil"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_4kcwp"]
-[ext_resource type="AudioStream" uid="uid://5kd4gp0q8rkk" path="res://Sounds/VSNames/name_hyla.wav" id="12_hvkxw"]
+[ext_resource type="AudioStream" uid="uid://5kd4gp0q8rkk" path="res://Balls/Fighters/Hyla/name_hyla.wav" id="12_hvkxw"]
 [ext_resource type="Texture2D" uid="uid://yfr6ksfbduu6" path="res://Balls/Fighters/Hyla/hylaVSART.png" id="13_hvkxw"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="14_hvkxw"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="15_hvkxw"]

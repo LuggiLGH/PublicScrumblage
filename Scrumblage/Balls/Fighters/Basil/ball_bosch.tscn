@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="17_i24ol"]
 [ext_resource type="Texture2D" uid="uid://utjssv6tgdyf" path="res://Balls/Fighters/Basil/Hiro_Clack1.png" id="18_3jpvj"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="19_6bg8w"]
-[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Sounds/VSNames/name_hiro.wav" id="20_if7r1"]
+[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Balls/Fighters/Hiro/name_hiro.wav" id="20_if7r1"]
 [ext_resource type="Texture2D" uid="uid://qncuonsnlsth" path="res://Balls/Fighters/Basil/Hiro_ClackVSArt.png" id="21_316q8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]

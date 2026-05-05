@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://platcldn43lh" path="res://Balls/Fighters/Paprika/Busting_my_balls.png" id="13_6k15c"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7lxn6"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_uh680"]
-[ext_resource type="AudioStream" uid="uid://dfx5smx6uc2g5" path="res://Sounds/VSNames/name_paprika.wav" id="15_7lxn6"]
+[ext_resource type="AudioStream" uid="uid://dfx5smx6uc2g5" path="res://Balls/Fighters/Paprika/name_paprika.wav" id="15_7lxn6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_8c18o"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]

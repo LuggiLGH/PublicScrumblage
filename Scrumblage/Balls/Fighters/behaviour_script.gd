@@ -1,9 +1,16 @@
 extends Node
 class_name BehaviourScript
+## Reference to ball's stat controller
 var sc :StatController
+
+## Gets reference to ball
+## Make sure behaviour script is child of main ball
 @onready var ball = get_parent()
+
+## Flag that enables/disables the behaviour
 @export var behaviour_active = true
 
+## Set base stuff
 func _ready():
 	sc=ball.stat_controller
 	sc.stat_changed.connect(update_stats)
@@ -11,50 +18,66 @@ func _ready():
 	EventManager._successfully_damaged_.connect(hit_process)
 	ball.tree_exiting.connect(clear_list)
 
-func hit_process(data):
+## This function is called when EventManager emits that something has been damaged.
+## Grab the data and filter to make specific behaviours trigger from damage
+func hit_process(data:Dictionary):
 	return
 
+## Use an await delay(x) to do a wait in code, that's compatible with hitstops
 func delay(seconds:float):
 	await STimer.delay_bs(seconds,self)
 	return
 
-func stall():
-	await STimer.delay(0.1)
-		
-	return
-
+## Update stats
 func update_stats(stat_name,new_val):
 	match stat_name:
+		"Ball.enabled":
+			behaviour_active=new_val and ball.enabled
+			if new_val==true:
+				process_mode=Node.PROCESS_MODE_INHERIT
+			else:
+				process_mode=Node.PROCESS_MODE_DISABLED
 		"BehaviourScript.behaviour_active":
-			behaviour_active=new_val
+			behaviour_active=new_val and ball.enabled
 			if new_val==true:
 				process_mode=Node.PROCESS_MODE_INHERIT
 			else:
 				process_mode=Node.PROCESS_MODE_DISABLED
 
+## Spawn list contains everythig spawned
 var spawn_list = []
-func spawn_thing(res,auto_parent:bool=true)->BallBodyBase:
-	
+var delete_list = []
+
+## Used to spawn other balls into the game
+## Automatically parenting can be disabled for specific behaviours
+## By default they are deleted when ball dies, but can disable too
+func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true)->BallBodyBase:
 	var new_thing = res.instantiate()
 	if auto_parent:
 		ball.get_parent().add_child(new_thing)
+		#call_deferred("add_child",new_thing)
+	new_thing.skin=ball.skin
 	new_thing.hitstop_effect(ball.freezed)
 	new_thing.set_team(ball.team)
 	new_thing.global_position=ball.global_position
-	new_thing.tree_exiting.connect(remove_from_list.bind(new_thing))
+	new_thing.tree_exiting.connect(_remove_from_list.bind(new_thing))
 	spawn_list.append(new_thing)
 	spawn_list_updated.emit()
+	if delete_on_death:
+		delete_list.append(new_thing)
+		new_thing.tree_exiting.connect(_remove_from_dlist.bind(new_thing))
 	return new_thing
 
-func remove_from_list(thing:BallBodyBase):
+func _remove_from_list(thing:BallBodyBase):
 	spawn_list.erase(thing)
 	spawn_list_updated.emit()
+	
+func _remove_from_dlist(thing:BallBodyBase):
+	delete_list.erase(thing)
 
 signal spawn_list_updated
 
+## Called when ball is delete, delete things in delete list
 func clear_list():
-	for i in spawn_list:
+	for i in delete_list:
 		i.queue_free()
-
-
-	

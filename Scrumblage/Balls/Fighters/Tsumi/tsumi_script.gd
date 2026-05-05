@@ -28,29 +28,10 @@ func _ready():
 	super()
 	
 	ball.tree_exiting.connect(clear_summons)
-	EventManager.critter.connect(crit)
 	set_count(1)
 
-func crit(critter):
-	meter_manager.gain_meter(100)
 		
 
-func hit_process(data):
-	var attacker = data.get("ATTACKER",null)
-	var victim = data.get("VICTIM",null)
-	var meter_gain=15
-	if victim.is_in_group("AntiInteract"):
-		return
-		
-	if attacker==ball:
-		if victim.is_in_group("Main"):
-			#if !active:
-			#set_count(count+1)
-			meter_manager.gain_meter(meter_gain)
-		else:
-			#set_count(count+1*Global.ALT_SCALE)
-			meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
-	return
 	
 func set_count(val):
 	count=val

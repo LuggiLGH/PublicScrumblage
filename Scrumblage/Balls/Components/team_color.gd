@@ -1,6 +1,6 @@
 ##THIS SPRITE NODE SET'S IT'S OUTLINE COLOR DEPENDING ON
 ##TEAM OF BALL
-##USE TO OUTLINE THE "BODIES" F THE BALL
+##USE TO OUTLINE THE "BODIES" OF THE BALL
 ##(Weapons don't count)
 extends Sprite2D
 @export var ball:BallBodyBase
@@ -21,3 +21,7 @@ func set_team(t_id:int):
 			modulate=Color(0.794, 0.0, 0.167, 1.0)
 		2:
 			modulate=Color(0.0, 0.336, 0.893, 1.0)
+		4:
+			modulate=Color(0.86, 0.702, 0.0, 1.0)
+		3:
+			modulate=Color(0.248, 0.62, 0.0, 1.0)

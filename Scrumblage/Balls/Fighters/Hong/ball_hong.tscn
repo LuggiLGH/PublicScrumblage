@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_y5rll"]
 [ext_resource type="Script" uid="uid://b8o1uqxrgnrvd" path="res://Balls/Fighters/Hong/hong_script.gd" id="2_kdp5l"]
+[ext_resource type="AudioStream" uid="uid://drx4c2amwrwb7" path="res://Balls/Fighters/Hong/Swap.wav" id="3_1tf1u"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_g2d6p"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_i5urh"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_am3v5"]
@@ -14,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ow8h0b38n8is" path="res://Balls/Fighters/Hong/HongInstall.png" id="8_4b6f1"]
 [ext_resource type="Texture2D" uid="uid://dk8l3jksx36p4" path="res://Balls/Fighters/Hong/Hong.png" id="8_awuvj"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_n0d36"]
+[ext_resource type="Texture2D" uid="uid://csxoc4lwlu1wc" path="res://Balls/Fighters/Hong/odachiSaya.png" id="11_511fm"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_opkln"]
 [ext_resource type="Texture2D" uid="uid://bkmn0iwgy23kn" path="res://Balls/Fighters/Hong/HongOw.png" id="12_4b6f1"]
 [ext_resource type="Texture2D" uid="uid://qkcjnyrsnhq0" path="res://Balls/Fighters/Hong/odachy.png" id="16_cgni5"]
@@ -23,8 +25,9 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_6emqi"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="20_ro0go"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="21_1tf1u"]
-[ext_resource type="AudioStream" uid="uid://br3fu3hfitkiv" path="res://Sounds/VSNames/name_hong.wav" id="21_iacc6"]
+[ext_resource type="AudioStream" uid="uid://br3fu3hfitkiv" path="res://Balls/Fighters/Hong/name_hong.wav" id="21_iacc6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="22_511fm"]
+[ext_resource type="Texture2D" uid="uid://cau4dc5ghxobd" path="res://Balls/Fighters/Hong/Rock.png" id="22_jf8dn"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="24_kggl3"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="26_1tf1u"]
 [ext_resource type="Texture2D" uid="uid://ck804pl8pd5xr" path="res://Balls/Fighters/Hong/cool_awesome_swap_star.png" id="28_oltda"]
@@ -33,6 +36,16 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hs6kp"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_ro0go"]
+_data = [Vector2(0, 0.21150851), 0.0, 2.9259095, 0, 0, Vector2(0.22014926, 0.6967341), 1.1715353, 1.1715353, 0, 0, Vector2(1, 1), -0.08739246, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_1tf1u"]
+colors = PackedColorArray(1, 0, 0.3333335, 1, 0.9897637, 0, 0.2694801, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
@@ -45,6 +58,16 @@ size = Vector2(169.97348, 29.467283)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4b6f1"]
 size = Vector2(102.02844, 11.29352)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qgf6t"]
+
+[sub_resource type="Curve" id="Curve_0mnmk"]
+_data = [Vector2(0, 0.41368586), 0.0, 2.9259095, 0, 0, Vector2(0.4067164, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_68erk"]
+offsets = PackedFloat32Array(0, 0.35546875)
+colors = PackedColorArray(7.7505527, 0, 1.0301907, 1, 1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kggl3"]
 size = Vector2(161.04294, 34.28489)
@@ -76,6 +99,44 @@ velocity = 520.0
 bounce_speed_boost = 440.0
 normalizer_rate = 22.0
 
+[node name="TFlash" type="CPUParticles2D" parent="." unique_id=50423442]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_hs6kp")
+emitting = false
+amount = 1
+texture = ExtResource("8_4b6f1")
+one_shot = true
+speed_scale = 10.0
+explosiveness = 0.8
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Curve_ro0go")
+color_ramp = SubResource("Gradient_1tf1u")
+
+[node name="TFlash2" type="CPUParticles2D" parent="." unique_id=2063272496]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_hs6kp")
+emitting = false
+amount = 1
+texture = ExtResource("8_4b6f1")
+one_shot = true
+speed_scale = 2.0
+explosiveness = 0.8
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_ro0go")
+color_ramp = SubResource("Gradient_1tf1u")
+
+[node name="sfxSubActive" type="AudioStreamPlayer2D" parent="." unique_id=935142131]
+unique_name_in_owner = true
+stream = ExtResource("3_1tf1u")
+volume_db = -2.0
+pitch_scale = 2.0
+
 [node name="WallCast" type="RayCast2D" parent="." unique_id=107952201]
 top_level = true
 collision_mask = 65537
@@ -105,6 +166,23 @@ ball = NodePath("..")
 
 [node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("visuals") instance=ExtResource("5_wptey")]
 visuals = NodePath("..")
+
+[node name="OdachiIdle" type="Sprite2D" parent="Visuals" unique_id=1409958782]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(59.999996, -10.999996)
+rotation = 3.1217616
+scale = Vector2(0.2, 0.175)
+texture = ExtResource("6_ph3u6")
+
+[node name="OdachiUnsheathed" type="Sprite2D" parent="Visuals" unique_id=1272832297]
+unique_name_in_owner = true
+visible = false
+position = Vector2(63.000008, 48)
+rotation = 3.8760495
+scale = Vector2(0.4, 0.267)
+texture = ExtResource("11_511fm")
 
 [node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
 scale = Vector2(0.55, 0.55)
@@ -177,10 +255,31 @@ rotation = -1.7776233
 scale = Vector2(0.45, -0.45)
 texture = ExtResource("6_ph3u6")
 
+[node name="TFlash3" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Odachi" unique_id=2115729917]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_hs6kp")
+position = Vector2(-32.37268, 59.123215)
+rotation = -1.6408486
+scale = Vector2(2.2222219, -2.2222219)
+emitting = false
+amount = 1
+texture = ExtResource("8_4b6f1")
+one_shot = true
+speed_scale = 5.0
+explosiveness = 0.8
+local_coords = true
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.7
+scale_amount_max = 0.7
+scale_amount_curve = SubResource("Curve_ro0go")
+color_ramp = SubResource("Gradient_1tf1u")
+
 [node name="OdachiActive" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=164124106]
 visible = false
-position = Vector2(41.586914, -181.10419)
-rotation = -1.7776233
+position = Vector2(42.1877, -184.86656)
+rotation = -1.8482432
 scale = Vector2(0.45, -0.45)
 texture = ExtResource("16_cgni5")
 
@@ -190,7 +289,6 @@ rotation = -0.25774503
 shape = SubResource("RectangleShape2D_ph3u6")
 
 [node name="Rotater2" type="Node2D" parent="." unique_id=2090243397 node_paths=PackedStringArray("ball")]
-visible = false
 script = ExtResource("9_n0d36")
 ball = NodePath("..")
 rotation_rate = 0.6
@@ -269,13 +367,30 @@ shape = SubResource("RectangleShape2D_4b6f1")
 disabled = true
 
 [node name="Rotater3" type="Node2D" parent="." unique_id=1591192684 node_paths=PackedStringArray("ball")]
-visible = false
 script = ExtResource("9_n0d36")
 ball = NodePath("..")
 rotation_rate = 1.0
 normalizer_rate = 9.0
 bounce_spin_boost = 10.0
 stat_name = "Rotater3"
+
+[node name="RockSpawn" type="CPUParticles2D" parent="Rotater3" unique_id=506476147]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_qgf6t")
+position = Vector2(-82, -4)
+emitting = false
+amount = 1
+texture = ExtResource("22_jf8dn")
+one_shot = true
+explosiveness = 0.8
+local_coords = true
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.6
+scale_amount_max = 0.6
+scale_amount_curve = SubResource("Curve_0mnmk")
+color_ramp = SubResource("Gradient_68erk")
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater3" unique_id=1147448704 node_paths=PackedStringArray("ball")]
 script = ExtResource("19_hs6kp")

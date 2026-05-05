@@ -10,13 +10,22 @@ func _ready():
 	ball.set_collision_layer_value(3,true)
 	sc.set_base_stat("Hitbox.active",true)
 	
-var bounce_count=1
+var bounce_count=3
+var rocktimer = 0
 func bounced():
 	bounce_count-=1
 	if bounce_count<=0:
 		delete()
 		
-		
+func _physics_process(delta):
+	
+	if rocktimer == 0:
+		%TFlash.emitting = true
+	rocktimer += 1
+	
+	if !HitstopManager.hitstopped:
+		if is_instance_valid(%RockSprite):
+			%RockSprite.rotation_degrees += 10
 func hit_process(data):
 	if ball.visible==false:
 		return
@@ -37,11 +46,12 @@ func hit_process(data):
 func delete():
 	if $"../WeaponHitbox".visible==false:
 		return
-	SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
+	SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.6)
 	ball.set_collision_layer_value(3,false)
 	sc.set_base_stat("Hitbox.active",false)
 	danger_zone.detect_tick()
 	animation_player.play("Boom")
+	%RockExplode.emitting = true
 	boom.global_position=ball.global_position
 	$"../WeaponHitbox".visible=false
 	await animation_player.animation_finished

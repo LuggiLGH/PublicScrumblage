@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://c6rphkruglopp"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gdul7"]
+[ext_resource type="Texture2D" uid="uid://cau4dc5ghxobd" path="res://Balls/Fighters/Hong/Rock.png" id="2_6c4x1"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="2_c8ewy"]
+[ext_resource type="Script" uid="uid://bi5b2amsmxpq6" path="res://Balls/Fighters/Hong/spear_script.gd" id="3_88kdh"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="3_wwtds"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="4_6c4x1"]
 [ext_resource type="Texture2D" uid="uid://ber3eknudy7x8" path="res://Balls/Fighters/Hong/spears.png" id="5_c8ewy"]
@@ -9,6 +11,16 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4ultx"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_orh73"]
+_data = [Vector2(0, 0.21150851), 0.0, 2.9259095, 0, 0, Vector2(0.22014926, 0.6967341), 1.1715353, 1.1715353, 0, 0, Vector2(1, 1), -0.08739246, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_k81s6"]
+colors = PackedColorArray(1, 0, 0.3333335, 1, 0.9897637, 0, 0.2694801, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c8ewy"]
 
@@ -31,6 +43,28 @@ freeze_physics = true
 groups = Array[String](["HongSpearBit"])
 velocity = 0.0
 bounce_speed_boost = 0.0
+
+[node name="TFlash" type="CPUParticles2D" parent="." unique_id=996519444]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ultx")
+emitting = false
+amount = 1
+texture = ExtResource("2_6c4x1")
+one_shot = true
+speed_scale = 6.0
+explosiveness = 0.8
+spread = 0.0
+gravity = Vector2(0, 0)
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_orh73")
+color_ramp = SubResource("Gradient_k81s6")
+
+[node name="SpearScript" type="Node" parent="." unique_id=2140429840]
+script = ExtResource("3_88kdh")
 
 [node name="WeaponHitbox" parent="." unique_id=1363265274 node_paths=PackedStringArray("ball") instance=ExtResource("2_c8ewy")]
 collision_layer = 0

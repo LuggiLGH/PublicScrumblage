@@ -1,21 +1,15 @@
 extends Mood
-var trigger_time
 func _ready():
 	trigger_behaviour.connect(behaviour)
 
 var resource = load("res://Balls/Moods/MoodAssets/Cautious.png")
 func behaviour():
-	trigger_time=Time.get_ticks_usec()
-	var tracktime=trigger_time
-	await STimer.delay(0.3+0.3*randf())
-	if !Global.can_act(ball):
-		return
-	if tracktime!=trigger_time:
+	if super():
 		return
 	ball.bounce.emit()
 	
 	var dir = Global.dir_closest_ball(ball)
-	PopUpManager.emote_effect(ball,resource,effect_offset)
+	PopUpManager.emote_effect(ball,resource,scaled_offset())
 	if dir == Vector2.ZERO:
 		return
 		

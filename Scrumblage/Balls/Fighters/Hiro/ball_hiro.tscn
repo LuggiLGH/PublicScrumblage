@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_qfl7y"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_wbdh0"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="21_8tmth"]
-[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Sounds/VSNames/name_hiro.wav" id="21_g66e7"]
+[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Balls/Fighters/Hiro/name_hiro.wav" id="21_g66e7"]
 [ext_resource type="Texture2D" uid="uid://bq72duerxqck7" path="res://Balls/Fighters/Hiro/Hiro_ClackVSArt.png" id="22_g66e7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -119,7 +119,7 @@ shape = SubResource("CapsuleShape2D_s2kti")
 script = ExtResource("11_ab7o1")
 ball = NodePath("../../../../..")
 
-[node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_sedt1")
 ball = NodePath("../../../../..")
 crit_chance = 0.05

@@ -16,6 +16,25 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2sovo"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_anmf2"]
+_data = [Vector2(0, 0.21150851), 0.0, 2.9259095, 0, 0, Vector2(0.22014926, 0.6967341), 1.1715353, 1.1715353, 0, 0, Vector2(1, 1), -0.08739246, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_pkqrw"]
+colors = PackedColorArray(1, 0, 0.3333335, 1, 0.9897637, 0, 0.2694801, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_db5jc"]
+
+[sub_resource type="Curve" id="Curve_2sovo"]
+_data = [Vector2(0.0037313402, 0.33281493), 0.0, 1.6932347, 0, 0, Vector2(0.44402987, 0.5540146), -0.0726591, -0.0726591, 0, 0, Vector2(1, 0.14598536), -0.82275665, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_anmf2"]
+colors = PackedColorArray(1, 1, 1, 1, 0.95288414, 0, 0.09695744, 0)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
 radius = 80.00625
 
@@ -99,6 +118,48 @@ velocity = 400.0
 bounce_speed_boost = 500.0
 normalizer_rate = 13.0
 
+[node name="TFlash" type="CPUParticles2D" parent="." unique_id=541046996]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_2sovo")
+emitting = false
+amount = 1
+texture = ExtResource("7_f0rrs")
+one_shot = true
+speed_scale = 6.0
+explosiveness = 0.8
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 1.2
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_anmf2")
+color_ramp = SubResource("Gradient_pkqrw")
+
+[node name="RockExplode" type="CPUParticles2D" parent="." unique_id=1180254653]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_db5jc")
+emitting = false
+amount = 5
+texture = ExtResource("7_f0rrs")
+lifetime = 3.0
+one_shot = true
+speed_scale = 8.0
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 200.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 0.8
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_2sovo")
+color_ramp = SubResource("Gradient_anmf2")
+
 [node name="RockScript" type="Node" parent="." unique_id=1793087243]
 script = ExtResource("2_ngio3")
 
@@ -120,6 +181,7 @@ script = ExtResource("7_18mf3")
 ball = NodePath("../..")
 
 [node name="RockSprite" type="Sprite2D" parent="WeaponHitbox" unique_id=1348324416]
+unique_name_in_owner = true
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("7_f0rrs")
 
@@ -147,7 +209,6 @@ collision_mask = 32
 script = ExtResource("11_db5jc")
 ball = NodePath("..")
 active = false
-type = ["Explosion"]
 stat_name = "Hitbox2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=643401293]

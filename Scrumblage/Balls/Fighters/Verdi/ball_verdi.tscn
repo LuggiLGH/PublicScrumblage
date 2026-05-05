@@ -1,35 +1,37 @@
 [gd_scene format=3 uid="uid://5p6mgmrs6vus"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_sjgkl"]
-[ext_resource type="AudioStream" uid="uid://b5qx32rag6chy" path="res://Balls/Fighters/Verdi/Sfx/VerdiBling.wav" id="2_rkffw"]
-[ext_resource type="AudioStream" uid="uid://d1a7vndlo2i66" path="res://Balls/Fighters/Verdi/Sfx/VerdiTing.wav" id="3_0out0"]
+[ext_resource type="AudioStream" uid="uid://b5qx32rag6chy" path="res://Balls/Fighters/Ink'/Verdi/Sfx/VerdiBling.wav" id="2_rkffw"]
+[ext_resource type="AudioStream" uid="uid://d1a7vndlo2i66" path="res://Balls/Fighters/Ink'/Verdi/Sfx/VerdiTing.wav" id="3_0out0"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_m8dps"]
 [ext_resource type="AudioStream" uid="uid://cwxtxy1fuqo1f" path="res://Sounds/chiptune-fx-level-up_G_minor.wav" id="3_pcbvl"]
-[ext_resource type="AudioStream" uid="uid://drfr6m6oyhtyv" path="res://Balls/Fighters/Verdi/Sfx/VerdiFinalForm.wav" id="4_pcbvl"]
+[ext_resource type="AudioStream" uid="uid://drfr6m6oyhtyv" path="res://Balls/Fighters/Ink'/Verdi/Sfx/VerdiFinalForm.wav" id="4_pcbvl"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_v2p5p"]
+[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="5_4efnn"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_r2kve"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_cn2c6"]
-[ext_resource type="Script" uid="uid://r6jmt7d4wy8e" path="res://Balls/Fighters/Verdi/verdi_scriptb.gd" id="8_0out0"]
+[ext_resource type="Script" uid="uid://r6jmt7d4wy8e" path="res://Balls/Fighters/Ink'/Verdi/verdi_scriptb.gd" id="8_0out0"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="8_m1qqx"]
-[ext_resource type="Texture2D" uid="uid://bkntnae54tcxo" path="res://Balls/Fighters/Verdi/VerdirSun.png" id="9_lken5"]
+[ext_resource type="Texture2D" uid="uid://bkntnae54tcxo" path="res://Balls/Fighters/Ink'/Verdi/VerdirSun.png" id="9_lken5"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="9_vi0jq"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="10_gl566"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_4umbl"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_sihdr"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_rubiy"]
-[ext_resource type="Texture2D" uid="uid://drn7xciiw88ad" path="res://Balls/Fighters/Verdi/VerdiBallA.png" id="17_pcbvl"]
+[ext_resource type="Texture2D" uid="uid://drn7xciiw88ad" path="res://Balls/Fighters/Ink'/Verdi/VerdiBallA.png" id="17_pcbvl"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="17_ry0dp"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_7tfvf"]
-[ext_resource type="Texture2D" uid="uid://0i24vd63xg45" path="res://Balls/Fighters/Verdi/VerdiBallC.png" id="18_lken5"]
+[ext_resource type="Texture2D" uid="uid://0i24vd63xg45" path="res://Balls/Fighters/Ink'/Verdi/VerdiBallC.png" id="18_lken5"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_3161e"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="21_sjb8f"]
-[ext_resource type="Texture2D" uid="uid://bri87epyi6xdn" path="res://Balls/Fighters/Verdi/Verditree1.png" id="24_lken5"]
-[ext_resource type="Texture2D" uid="uid://dh3g6gxjg8h00" path="res://Balls/Fighters/Verdi/Verditree2.png" id="25_aowhb"]
-[ext_resource type="Texture2D" uid="uid://d28tyyr5kthy6" path="res://Balls/Fighters/Verdi/Verditree3.png" id="26_ret7t"]
-[ext_resource type="Texture2D" uid="uid://bl2nvk4lhrtjf" path="res://Balls/Fighters/Verdi/Verditree4.png" id="27_s0ibv"]
+[ext_resource type="Texture2D" uid="uid://bri87epyi6xdn" path="res://Balls/Fighters/Ink'/Verdi/Verditree1.png" id="24_lken5"]
+[ext_resource type="Texture2D" uid="uid://dh3g6gxjg8h00" path="res://Balls/Fighters/Ink'/Verdi/Verditree2.png" id="25_aowhb"]
+[ext_resource type="Texture2D" uid="uid://d28tyyr5kthy6" path="res://Balls/Fighters/Ink'/Verdi/Verditree3.png" id="26_ret7t"]
+[ext_resource type="Texture2D" uid="uid://bl2nvk4lhrtjf" path="res://Balls/Fighters/Ink'/Verdi/Verditree4.png" id="27_s0ibv"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="28_lken5"]
-[ext_resource type="Texture2D" uid="uid://ircka153uifj" path="res://Balls/Fighters/Verdi/Verdidmgup.png" id="30_pcbvl"]
-[ext_resource type="Texture2D" uid="uid://capmk63ssl3sh" path="res://Balls/Fighters/Verdi/VSVerdi.png" id="33_aowhb"]
-[ext_resource type="AudioStream" uid="uid://8y2gxkm62qby" path="res://Balls/Fighters/Verdi/Sfx/VerdiAnnounce.wav" id="33_lken5"]
+[ext_resource type="Texture2D" uid="uid://ircka153uifj" path="res://Balls/Fighters/Ink'/Verdi/Verdidmgup.png" id="30_pcbvl"]
+[ext_resource type="Texture2D" uid="uid://capmk63ssl3sh" path="res://Balls/Fighters/Ink'/Verdi/VSVerdi.png" id="33_aowhb"]
+[ext_resource type="AudioStream" uid="uid://8y2gxkm62qby" path="res://Balls/Fighters/Ink'/Verdi/Sfx/VerdiAnnounce.wav" id="33_lken5"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -121,6 +123,17 @@ script = ExtResource("8_0out0")
 [node name="Looper" type="Node" parent="VerdiScript" unique_id=812301769]
 script = ExtResource("3_m8dps")
 delay_time = 8.0
+
+[node name="GainHit" type="Node" parent="VerdiScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_v2p5p")
+id = "Sword"
+multiplier = 0.0
+meter_manager = NodePath("../../MeterManager")
+
+[node name="GainHurt" type="Node" parent="VerdiScript" unique_id=682627410 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("5_4efnn")
+multiplier = 0.0
+meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_r2kve")
@@ -397,34 +410,34 @@ name_sound = ExtResource("33_lken5")
 name_text = "Verdi"
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -502.0
+offset_left = -555.0
 offset_top = -350.0
-offset_right = 498.0
+offset_right = 445.0
 offset_bottom = 1050.0
 texture = ExtResource("33_aowhb")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.3002955, 0.7397509, 0.3371165, 1)
-grid_value = Vector2(-1, -0.6413793)
+modulate = Color(0.6973281, 1, 0.24887875, 1)
+grid_value = Vector2(-0.47586206, -0.79310346)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = -145.0
-offset_top = -93.0
-offset_right = -105.0
-offset_bottom = -53.0
-grid_value = Vector2(-1, -0.6413793)
+offset_left = -69.0
+offset_top = -115.0
+offset_right = -29.0
+offset_bottom = -75.0
+grid_value = Vector2(-0.47586206, -0.79310346)
 
 [node name="TextureRect2" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart/StarPoint" index="0" unique_id=749406079]
-offset_left = 77.211365
-offset_top = -68.25
-offset_right = 114.05694
-offset_bottom = -33.25
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 36.845573
+offset_bottom = 35.0
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart/StarPoint" index="1" unique_id=900444360]
-offset_left = 77.211365
-offset_top = -67.25
-offset_right = 114.05694
-offset_bottom = -32.25
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 36.845573
+offset_bottom = 35.0
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.49502975, 0.7475417, 0.5193281, 1)

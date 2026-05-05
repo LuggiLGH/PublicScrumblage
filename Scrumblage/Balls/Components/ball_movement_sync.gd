@@ -1,6 +1,6 @@
-##THIS NODE SHOULD BE A CHILD OF NODE YOU WANT TO AFFECT
-##WILL SYNC ROTATION OF PARENT TO BALL'S VELOCITY
-
+## THIS NODE SHOULD BE A CHILD OF NODE YOU WANT TO AFFECT
+## WILL SYNC ROTATION OF PARENT TO BALL'S VELOCITY
+## Used to make non circular bullets rotate to fit velocity
 extends Node
 @export var ball: BallBodyBase
 @export var min_speed: float = 10.0

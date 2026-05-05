@@ -20,6 +20,7 @@ var treesize = 0
 var inlight = 0
 var treesway = 0
 var treeswing = 0
+var lightcd = 0
 
 @onready var lv = $"../StatsUI/BallStatDisplay/BattleBar/LV"
 @onready var meter_manager = $"../MeterManager"
@@ -40,6 +41,7 @@ func _ready():
 	weapon_hitbox.hit_weapon.connect(mid_gain)
 	#$Looper.trigger.connect(fire_ball)
 	
+	$GainHurt.multiplier=0
 	
 signal hit
 
@@ -100,6 +102,7 @@ func hit_process(data):
 		sc.set_base_stat("Rotater.rotation_rate",12.0)
 		treesway = 20
 		swingex = -80
+		inlight += int((130 - $"../StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar".value)/6)
 		#StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 		#StatusEffectManager.set_effect(victim,"FREEZE",3)
 		#StatusEffectManager.set_effect(victim,"TOXIC",3)
@@ -199,8 +202,12 @@ func _physics_process(delta):
 				%WeaponHitbox4.visible = true
 				EventManager.special_move(ball,load("res://Balls/Fighters/Verdi/VerdiFinal.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
 				level = 4
-		%TreeDmgtext.text = str(int(0.0 + treesize/2) + (level - 1))
-		var treedmg = int(0.0 + treesize/2 + (level - 1))
+		%TreeDmgtext.text = str(min(8,int(0.0 + treesize/2.2) + (level - 1)))
+		var treedmg = min(8,int(0.0 + treesize/2.2) + (level - 1))
+		if treedmg == 8:
+			$"../StatsUI/BallStatDisplay/BattleBar/TreeDmg".modulate = Color("f70004")
+		else:
+			$"../StatsUI/BallStatDisplay/BattleBar/TreeDmg".modulate = Color("ffffff")
 		sc.set_base_stat("HitboxDamager.damage",treedmg )
 		sc.set_base_stat("HitboxDamager2.damage",treedmg )
 		sc.set_base_stat("HitboxDamager3.damage",treedmg )
@@ -219,19 +226,21 @@ func _physics_process(delta):
 		if inrange:
 			ball.velocity = 150.0
 			inlight += 1
+			lightcd += 1
 			if spottype % 2 == 0 or level >= 4:
 				treesize += 0.025
 			else:
 				if meter_manager.meter < 95:
-					meter_manager.gain_meter(0.1)
-			if inlight >= 20:
-				inlight = 0
-				sc.set_base_stat("HealthManager.health",sc.get_stat("HealthManager.health")+0.4)
+					meter_manager.gain_meter(max(0,0.15 - level/50.0))
+			if inlight >= 20 && lightcd > 6:
+				inlight -= 20
+				lightcd = 0
+				sc.set_base_stat("HealthManager.health",sc.get_stat("HealthManager.health")+0.3)
 				if spottype % 2 == 0 or level >= 4:
 					treesize += 1
 					%sfxGrow.playing = true
 				else:
-					meter_manager.gain_meter(10)
+					meter_manager.gain_meter(10 - level*2)
 					SoundQueue.play("res://Sounds/bubble-perc_C.wav",0.0,1.2)
 			if spottimer % 10 <= 4:
 				if spottype % 2 == 0 or level >= 4:
@@ -300,63 +309,6 @@ func closest_ball(ball):
 			closest_dist = d
 			closest = b
 	return closest
-##Fireball hit
-#func fhit(amt:float,fball):
-	#if fball.team==ball.team:
-		#meter_manager.gain_meter(amt*level_scaler())
-	
-#func fire_ball():
-	#var dir = Global.dir_closest_ball(ball)
-	#if dir == Vector2.ZERO or true:
-		#dir = Vector2.RIGHT.rotated(rotater.rotation)
-	#var newf = spawn_thing(f_res)
-	#
-	#var fs=newf.get_node("FireballScript")
-	#fs.fb_dmg=fb_dmg
-	#fs.connected.connect(fhit.bind(newf))
-	#
-	#newf.set_velocity(dir*1050)
-	
-	
-#func level_up():
-	#if level<3:
-		#SoundQueue.play("res://Sounds/chiptune-fx-level-up_G_minor.wav",0.9,1)
-		#HitstopManager.set_histop(0.65)
-		#level+=1
-		#lv.text="LV:"+str(level)
-		#if level==2:
-			#meter_manager.clear_meter()
-			#sc.set_base_stat("WeaponHolder.scale",Vector2(1.35,1.35))
-			#sc.set_base_stat("HitboxDamager.damage",7)
-			#sc.set_base_stat("HitboxDamager.crit_chance",0.065)
-		#
-			#sc.set_base_stat("Ball.bounce_speed_boost",380)
-			#sc.set_base_stat("Rotater.bounce_spin_boost",6)
-			#sc.set_base_stat("Rotater.rotation_rate",3.5)
-			#popup_effect()
-			#$GainHit.multiplier=3*level_scaler()
-		#if level==3:
-			#sc.set_base_stat("WeaponHolder.scale",Vector2(1.85,1.85))
-			#sc.set_base_stat("HitboxDamager.damage",10)
-			#sc.set_base_stat("HitboxDamager.crit_chance",0.12)
-			#sc.set_base_stat("HitboxDamager.self_knockback",400)
-			#sc.set_base_stat("HitboxDamager.self_knockback",0.0)
-			#$GainHit.multiplier=2*level_scaler()
-			#
-		#
-			#sc.set_base_stat("Ball.bounce_speed_boost",420)
-			#sc.set_base_stat("Rotater.bounce_spin_boost",9)
-			#sc.set_base_stat("Rotater.rotation_rate",2)
-			#sc.set_base_stat("Rotater.normalizer_rate",11)
-			#sc.set_base_stat("ClashBouncer.cleave",true)
-			#
-			#sc.set_base_stat("Mood.trigger_chance",0.3)
-#
-			#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
-			#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible=true
-			#popup_effect()
-		#
-	#$GainHurt.multiplier=level_scaler()*2
-			
+
 func popup_effect():
 	return

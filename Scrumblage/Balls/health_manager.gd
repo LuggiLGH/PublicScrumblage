@@ -1,9 +1,17 @@
+## Tracks and manages health
+## Balls without this component won't die, can still "get hit" though
+
 extends Node2D
 class_name HealthManager
 @onready var ball=get_parent()
-@export var defeat_when_0:bool=true
+
 @export var hitprocessor:HitProcessor
+
+## If disabled, won't emit to destroy ball when health == 0
+@export var defeat_when_0:bool=true
+
 var health:int=100
+## Set max health
 @export var max_health:float=100
 
 @export var stat_name:String="HealthManager"
@@ -33,8 +41,8 @@ func _ready():
 
 var decay_val=0
 
+## Called during overtime, health will tick down slow, then fast
 func decay_destruct():
-	
 	decay_val+=1
 	var group_nodes = get_tree().get_nodes_in_group("Main")
 	var check_array = []
@@ -47,7 +55,6 @@ func decay_destruct():
 	update_health(health-1)
 	decay_destruct()
 	
-
 func update_stats(stat,new_val):
 	if stat_name+".health"==stat:
 		health=min(new_val,max_health)
@@ -55,11 +62,11 @@ func update_stats(stat,new_val):
 		health_changed.emit(health)
 	elif stat_name+".max_health"==stat:
 		max_health=new_val
-		
+
+## Called when hurt to update stuff
 func hurt(dmg,critted):
 	if !EventManager.round_ongoing:
 		return
-	
 	stat_controller.set_base_stat(stat_name+".health",max(health-dmg,0))
 	damaged.emit(dmg)
 	health_lost.emit(health)
@@ -72,16 +79,14 @@ func set_max_health(val):
 func update_health(val):
 	stat_controller.set_base_stat(stat_name+".health",val)
 	
-	
-func increase_health(val):
-	
-	stat_controller.set_base_stat(stat_name+".health",health+val)
 
+func increase_health(val):
+	stat_controller.set_base_stat(stat_name+".health",health+val)
 
 func decrease_health(val):
 	stat_controller.set_base_stat(stat_name+".health",health-val)
 	
-	
+## Check if we have died
 func check_dead(health):
 	if health<=0:
 		if defeat_when_0==true:
@@ -90,8 +95,6 @@ func check_dead(health):
 				EventManager.shake.emit(1)
 				EventManager.special_move(ball,null,"res://Sounds/death_boom.mp3")
 				await HitstopManager.resume
-			
 			ball.defeated.emit()
-		
 		zero_health.emit()
 			

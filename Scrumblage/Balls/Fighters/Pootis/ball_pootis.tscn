@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="12_sjqdq"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7uh7o"]
 [ext_resource type="Texture2D" uid="uid://dtl8l1j0p42kp" path="res://Balls/Fighters/Pootis/PootisActive.png" id="13_ircr1"]
-[ext_resource type="AudioStream" uid="uid://ccksgdcbf25bo" path="res://Sounds/VSNames/name_beta.wav" id="14_inrr1"]
+[ext_resource type="AudioStream" uid="uid://ccksgdcbf25bo" path="res://Balls/Fighters/Beta/name_beta.wav" id="14_inrr1"]
 [ext_resource type="Texture2D" uid="uid://dnixt7lwcofi2" path="res://Balls/Fighters/Pootis/PootisRage.png" id="14_r8ct7"]
 [ext_resource type="Texture2D" uid="uid://w3xp3yqour4s" path="res://Balls/Fighters/Pootis/PootisVS.png" id="15_lwbnw"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="15_rrlon"]

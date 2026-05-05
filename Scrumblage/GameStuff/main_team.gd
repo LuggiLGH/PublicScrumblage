@@ -90,9 +90,9 @@ func _ready():
 	team_2=team_2_res.instantiate()
 	add_child(team_2)
 	
-	TTS_WINS=load("res://Sounds/Teams/wins.wav")
-	VERSUS=load("res://Sounds/Teams/versus.wav")
-	TIE=load("res://Sounds/Teams/tie.wav")
+	TTS_WINS=load("res://Balls/Fighters/Teams/wins.wav")
+	VERSUS=load("res://Balls/Fighters/Teams/versus.wav")
+	TIE=load("res://Balls/Fighters/Teams/tie.wav")
 	
 	
 	$VS.visible = true

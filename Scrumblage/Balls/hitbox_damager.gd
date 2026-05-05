@@ -1,31 +1,58 @@
+## Hitbox damager actually emits the damage data on succesful contact
+
 extends Node
 class_name HitboxDamager
 @onready var hitbox:Hitbox = get_parent()
 @export var ball:BallBodyBase
-@export var damage:float=4
-@export_enum("DIRECTION_BASED","VELOCITY_BASED") var knockback_logic = "DIRECTION_BASED"
-@export var knockback:float=120
 
+## Unique specific id for coded interactions
+@export var id:String = ""
+## Damage value
+@export var damage:float=4
+
+## Direction of knockback logic
+## DIRECTION BASED is direction to center of hitbox
+## VELOCITY BASED is based off velocity of ball's direction
+@export_enum("DIRECTION_BASED","VELOCITY_BASED") var knockback_logic = "DIRECTION_BASED"
+
+## Knockback strength forced away from direction
+@export var knockback:float=100
+
+## How strong the knockback sends to direction
+## By default use 1, if a hit is weak/chippy use lower value
 @export_range(0,1) var directional_strength:float = 1.0
+
+## Knocks ball away from target
 @export var self_knockback:float=75
+
+## Chance of critting
 @export var crit_chance:float=0.065
+
+## If critting, how much damage do we do
 @export var crit_multiplier:float=2.0
+
+## If -1 use default hitstop
+## Else we can override
+## Use for small hits from minions that dont matter as much
 @export var hitstop_override:float=-1.0
 
+## SFX to override
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
+
+## Mute damage numbers 
 @export var mute_numbers:bool=false
 var stat_controller:StatController
 
-@export var stat_name:String="HitboxDamager"
-@export var direct_hit_default:bool=true
-signal hit
-signal crit
 
+@export var stat_name:String="HitboxDamager"
+signal hit
 
 @export_category("Extra")
 @export var attacker_export:BallBodyBase=null
 
-
+## If true, we run out damaging script as usualy
+## We can disable this however, so our custom script that handle damage
+@export var direct_hit_default:bool=true
 
 func _ready():
 	hitbox.hit_ball.connect(direct_hit)
@@ -38,7 +65,6 @@ func _ready():
 		stat_controller.set_base_stat(stat_name+".crit_chance",crit_chance)
 		stat_controller.set_base_stat(stat_name+".crit_multiplier",crit_multiplier)
 		stat_controller.set_base_stat(stat_name+".hitstop_override",hitstop_override)
-
 
 func update_stats(stat_id,new_val):
 	if stat_id==stat_name+".damage":
@@ -54,24 +80,20 @@ func update_stats(stat_id,new_val):
 	elif stat_id==stat_name+".hitstop_override":
 		hitstop_override=new_val
 
-
+## This function is called when hitting
 func direct_hit(body:BallBodyBase):
-	
 	if body.team==ball.team or direct_hit_default==false:
 		return
 	var dir 
-	
 	if knockback_logic=="DIRECTION_BASED":
 		dir = (ball.global_position.direction_to(body.global_position)).normalized()
 	elif knockback_logic=="VELOCITY_BASED":
-
 		dir = ball.get_velocity().normalized()
-
 	var dealt_damage=damage
-	
 	var attacker = ball
 	if attacker_export!=null:
 		attacker=attacker_export
+		
 	var data_dict={"DAMAGE":dealt_damage,
 		"ATTACKER":attacker,
 		"VICTIM":body,
@@ -82,13 +104,12 @@ func direct_hit(body:BallBodyBase):
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":crit_multiplier,
 		"TYPE":hitbox.type,
-		"ID":hitbox.id,
+		"ID":id,
 		"SFX":hurt_sfx,
 		"MUTE":mute_numbers}
 	if hitstop_override !=-1:
 		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
-	#print(data_dict)
 	EventManager.hit.emit(data_dict)
-
+	
 	hit.emit()
 	

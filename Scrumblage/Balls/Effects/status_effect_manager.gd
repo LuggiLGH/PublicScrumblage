@@ -1,3 +1,5 @@
+## Globally accessible way to apply status effect
+
 extends Node
 
 var effect_list = {
@@ -15,12 +17,14 @@ var effect_list = {
 	"SHATTER":preload("res://Balls/Effects/Shatter/shatter.tscn"),
 	"INSTAHEAL":preload("res://Balls/Effects/Healing/instant_healing.tscn"),
 	"STUNNED":preload("res://Balls/Effects/Stunned/stunned.tscn"),
+	"GRAPPLED":preload("res://Balls/Effects/Grappled/grappled.tscn")
 }
 
 var effected = {
 	#"BALL" : {"BURNING":null}
 }
 
+## Get list of balls applied to a ball
 func get_effects(ball:BallBodyBase)->Dictionary:
 	var assigned_effects:Dictionary = effected.get(ball,{})
 	var e_list = {}
@@ -30,6 +34,8 @@ func get_effects(ball:BallBodyBase)->Dictionary:
 			e_list[i] = _effect
 	return e_list
 
+## Apply an effect to the ball
+## Type field should match a key in effect_list
 func set_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary={}):
 	var _effects = get_effects(ball)
 	var _efct = _effects.get(type,null)

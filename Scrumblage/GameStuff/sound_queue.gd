@@ -1,3 +1,5 @@
+## Universal way to play sound effects
+
 extends Node
 
 var num_players = 30
@@ -21,6 +23,7 @@ func _on_stream_finished(stream):
 	stream.volume_db = volume_db
 	available.append(stream)
 
+## Play sounds here
 func play(sound_path, pitch = 1.0, volume = 1.0):
 	if sound_path and not recent.has(sound_path):
 		recent_sound(sound_path)

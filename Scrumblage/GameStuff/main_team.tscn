@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://dhxydeefipbdj"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://cqaytwgihnkae" path="res://Teams/FeedingGroundsTeam.tscn" id="2_23ga0"]
+[ext_resource type="PackedScene" uid="uid://beysg2ilg6xni" path="res://Balls/ModdedFighters/ModdedTeams/SmackyBoomyTeam.tscn" id="2_j00ph"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
-[ext_resource type="PackedScene" uid="uid://cbh7xdadponn1" path="res://Teams/FistsOfSteelTeam.tscn" id="3_y6bsw"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
@@ -44,8 +43,8 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_ohrpx")
-team_1_res = ExtResource("2_23ga0")
-team_2_res = ExtResource("3_y6bsw")
+team_1_res = ExtResource("2_j00ph")
+team_2_res = ExtResource("2_j00ph")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -252,3 +251,5 @@ position = Vector2(508, -768)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
+
+[editable path="VS"]

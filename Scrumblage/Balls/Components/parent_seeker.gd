@@ -1,3 +1,5 @@
+## Utility script to make a child follow their parent's position
+
 extends Node2D
 
 @onready var seeked = get_parent()

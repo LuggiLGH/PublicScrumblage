@@ -12,6 +12,8 @@ const HONG_SPEAR = preload("uid://c6rphkruglopp")
 
 func _ready():
 	super()
+	rotater_2.modulate.a = 0
+	rotater_3.modulate.a = 0
 	ball.data_transfer.connect(check_s)
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
 	$"../Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
@@ -27,8 +29,10 @@ func check_s(data):
 			if data.get("RANK",1)!=5:
 				return
 				
-			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Balls/Fighters/Hong/RADIO.mp3")
+			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
+			SoundQueue.play("res://Sounds/RADIO.mp3",0.0,0.6)
 			$"../Visuals/Install".visible=true
+			%TFlash2.emitting = true
 			installed=true
 	else:
 		if data.get("ID","")=="UPDATE_COMBO":
@@ -40,13 +44,14 @@ func check_s(data):
 
 var installed=false
 	
-	
-func spear_special():
-	set_spear(0.3)
-	set_spear(0.15)
-	set_spear(0.0)
-	set_spear(-0.15)
-	set_spear(-0.3)
+var swaptimer = 100
+
+#func spear_special():
+	#set_spear(0.3)
+	#set_spear(0.15)
+	#set_spear(0.0)
+	#set_spear(-0.15)
+	#set_spear(-0.3)
 
 func set_spear(angle_offset):
 	wall_cast.global_position=ball.global_position
@@ -108,43 +113,34 @@ func cycle_weapons():
 	var new_val=randi_range(1,3)
 	while new_val==weapon_index:
 		new_val=randi_range(1,3)
-	
-	SoundQueue.play("res://Balls/Fighters/Hong/Swap.wav")
+	swaptimer = 0
+	SoundQueue.play("res://Balls/Fighters/Hong/Swap.wav",0.0,0.6)
+	%TFlash.emitting = true
 	$"../CPUParticles2D".emitting=true
 	weapon_index=new_val
 	match weapon_index:
 		1:
-			rotater.visible=true
-			rotater_2.visible=false
-			rotater_3.visible=false
 			sc.set_base_stat("Hitbox.collision_disabled",false)
 			sc.set_base_stat("Hitbox2.collision_disabled",true)
 			sc.set_base_stat("Hitbox5.collision_disabled",true)
 			sc.set_base_stat("Hitbox3.collision_disabled",true)
 			ODACHI_SPECIAL()
 		2:
-			rotater.visible=false
-			rotater_2.visible=true
-			rotater_3.visible=false
 			sc.set_base_stat("Hitbox.collision_disabled",true)
 			sc.set_base_stat("Hitbox2.collision_disabled",false)
 			sc.set_base_stat("Hitbox5.collision_disabled",false)
 			sc.set_base_stat("Hitbox3.collision_disabled",true)
-			spear_special()
 		3:
-			rotater.visible=false
-			rotater_2.visible=false
-			rotater_3.visible=true
+			%RockSpawn.emitting = true
 			sc.set_base_stat("Hitbox.collision_disabled",true)
 			sc.set_base_stat("Hitbox2.collision_disabled",true)
 			sc.set_base_stat("Hitbox5.collision_disabled",true)
 			sc.set_base_stat("Hitbox3.collision_disabled",false)
-			rock_throw()
 
 
 var odachi_timer:float=0.0
 func ODACHI_SPECIAL():
-	SoundQueue.play("res://Sounds/wind-slash-sfx_A.wav")
+	SoundQueue.play("res://Sounds/wind-slash-sfx_A.wav",0.0,0.7)
 	rotater.set_a_velocity(rotater.spin_dir*23)
 	odachi.visible=false
 	odachi_active.visible=true
@@ -160,7 +156,6 @@ func ODACHI_SPECIAL():
 	sc.add_modifier("Mood.disabled",2,true,"ODACHISPECIAL")
 	sc.add_modifier("Ball.mass",2,9,"ODACHISPECIAL")
 	odachi_timer=1
-	
 	after_imager.active=true
 	ball.set_velocity(Global.dir_closest_ball(ball)*1400)
 
@@ -193,33 +188,85 @@ func hit_process(data):
 		var eff = effects.get("COMBO",null)
 		if eff != null:
 			eff.hurted(dmg)
-
+var odachiout = 0
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
+	swaptimer += 1
 	
+	match weapon_index:
+		1:
+			rotater.modulate.a = 1.0
+			if swaptimer < 10:
+				rotater.scale = Vector2(0.5 + swaptimer/10.0,0.5 + swaptimer/10.0)
+			else:
+				rotater.scale.x = max(1, rotater.scale.x - 0.01)
+				rotater.scale.y = max(1, rotater.scale.x - 0.01)
+			if rotater_2.modulate.a > 0:
+				rotater_2.modulate.a = max(0,(10 - swaptimer)/10.0)
+			if rotater_3.modulate.a > 0:
+				rotater_3.modulate.a = max(0,(10 - swaptimer)/10.0)
+		2:
+			rotater_2.modulate.a = 1.0
+			if swaptimer < 30 && swaptimer% 5 == 0:
+				%sfxSubActive.playing = true
+				set_spear(-0.3 + swaptimer/50.0)
+			if swaptimer < 10:
+				rotater_2.scale = Vector2(0.5 + swaptimer/10.0,0.5 + swaptimer/10.0)
+			else:
+				rotater_2.scale.x = max(1, rotater.scale.x - 0.01)
+				rotater_2.scale.y = max(1, rotater.scale.x - 0.01)
+			if rotater.modulate.a > 0:
+				rotater.modulate.a = max(0,(10 - swaptimer)/10.0)
+			if rotater_3.modulate.a > 0:
+				rotater_3.modulate.a = max(0,(10 - swaptimer)/10.0)
+		3:
+			rotater_3.modulate.a = 1.0
+			if %RockSpawn.emitting == false && swaptimer < 120:
+				swaptimer = 120
+				rock_throw()
+				%sfxSubActive.playing = true
+			if swaptimer < 10:
+				rotater_3.scale = Vector2(0.5 + swaptimer/10.0,0.5 + swaptimer/10.0)
+			else:
+				rotater_3.scale.x = max(1, rotater.scale.x - 0.01)
+				rotater_3.scale.y = max(1, rotater.scale.x - 0.01)
+			if rotater_2.modulate.a > 0:
+				rotater_2.modulate.a = max(0,(10 - swaptimer)/10.0)
+			if rotater.modulate.a > 0:
+				rotater.modulate.a = max(0,(10 - swaptimer)/10.0)
 	var effects = StatusEffectManager.get_effects(ball)
 	var eff = effects.get("COMBO",null)
 	var gain = 1.0/5.0
 	if eff != null:
 		gain=(eff.current_rank)/5.0
-	
 	gain=pow(gain,2.5)
 	gain=gain*33+2
 	meter_manager.gain_meter(gain*delta)
 	
 	if odachi_timer>0.0:
+		odachiout = -20
 		odachi_timer-=delta
+		%OdachiUnsheathed.visible = true
+		%OdachiIdle.visible = false
 		if odachi_timer<=0.0:
 			odachi.visible=true
 			odachi_active.visible=false
 			sc.remove_modifier("ODACHISPECIAL")
 			
 			after_imager.active=false
-	
+	else:
+		odachiout += 1
+		if %OdachiUnsheathed.visible == true:
+			swaptimer = 2
+			%sfxSubActive.playing = true
+			%TFlash3.emitting = true
+		%OdachiUnsheathed.visible = false
+		%OdachiIdle.visible = !(weapon_index == 1)
+		
 	
 	if odachi_timer>0.0:
 		return
-	if meter_manager.is_full():
+	if meter_manager.is_full() && odachiout > 0:
 		cycle_weapons()
 		meter_manager.clear_meter()

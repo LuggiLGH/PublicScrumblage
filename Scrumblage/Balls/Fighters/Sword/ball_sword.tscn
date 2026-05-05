@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_ir3w0"]
 [ext_resource type="Texture2D" uid="uid://c810l1rdulxcl" path="res://Balls/Fighters/Sword/swordversus.png" id="19_gwubh"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_hidle"]
-[ext_resource type="AudioStream" uid="uid://da2lsi41brwf3" path="res://Sounds/VSNames/name_sword.wav" id="20_gwubh"]
+[ext_resource type="AudioStream" uid="uid://da2lsi41brwf3" path="res://Balls/Fighters/Sword/name_sword.wav" id="20_gwubh"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_p21vl"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_km8i7"]
 [ext_resource type="Texture2D" uid="uid://dl40dh2o5mxw8" path="res://Balls/Fighters/Sword/Ref.png" id="24_16sbe"]

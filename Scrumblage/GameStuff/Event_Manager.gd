@@ -1,35 +1,57 @@
-extends Node
+## Global manager of event signals
+## Hook up to it to trigger when things happen
 
+extends Node
+## Emitted when a hit occurs
 signal hit
+
+## Emitted after calculation when damage is applied
+## This is what BS's HitProcessor connects to
 signal _successfully_damaged_
+
+## Emits when a crit occurs
 signal critted
+
+## Emits when a match ends
 signal match_end
+
+## Emits when someone critted
 signal critter
+
+## Emits when someone has a status applied
 signal status_effected
+
+## Emits to cause screen shake
 signal shake
+
+## Emits at round start, end, winning
 signal round_start
 signal round_end
 signal won
 signal winners
+
+## Emits when a special move triggers
 signal s_move
 
 var round_time:float=99.0
 var round_ongoing=false
 
-
-
+## Calls a special move effect to happen
+## Zooms onto ball and displays a graphic
 func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraphic.png"),sound:String="res://Balls/Fighters/Hiro/Special_Hiro.wav"):
 	s_move.emit(ball.global_position,graphic)
 	await get_tree().create_timer(0.65)
 	if sound!="":
 		SoundQueue.play(sound)
 	
-	
 func start_round():
 	EventManager.round_start.emit()
 	round_ongoing=true
 	round_time=99.0
 	
+## Emits number of fighters
+signal fighter_count_update
+
 func something_died():
 	if !round_ongoing:
 		return
@@ -40,6 +62,8 @@ func something_died():
 			teams_count[i.team]+=1
 		else:
 			teams_count[i.team]=1
+			
+	fighter_count_update.emit(teams_count.size())
 	if teams_count.keys().size()<=1:
 		won.emit()
 		winners.emit(get_tree().get_nodes_in_group("Main"))

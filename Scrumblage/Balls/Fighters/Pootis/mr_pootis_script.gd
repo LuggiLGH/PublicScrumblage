@@ -199,7 +199,7 @@ func charge():
 	charging=true
 	$"../Visuals/Charge".visible=true
 	sc.set_base_stat("Ball.mass",9)
-	sc.set_base_stat("Ball.normalizer_rate",30)
+	sc.set_base_stat("Ball.normalizer_speed_up",30)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	sc.set_base_stat("Ball.velocity",0)
 	after_imager.active=true
@@ -216,7 +216,7 @@ func uncharge():
 	$"../Visuals/Grapple".visible=false
 	sc.set_base_stat("Ball.mass",4)
 	sc.set_base_stat("ContactDamager.enabled",false)
-	sc.set_base_stat("Ball.normalizer_rate",30)
+	sc.set_base_stat("Ball.normalizer_speed_down",30)
 	sc.set_base_stat("HitProcessor.knockback_scale",1.0)
 	sc.set_base_stat("Ball.velocity",200)
 	#sc.set_base_stat("HitProcessor.damage_scale",1)

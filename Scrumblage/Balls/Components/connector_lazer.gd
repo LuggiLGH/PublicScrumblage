@@ -1,32 +1,53 @@
+## Creates lazer beam between 2 points
+
 extends ShapeCast2D
+## Base node where lazer starts
 var ball:BallBodyBase
+
+## Ending node where lazer ends
 var ball_2:BallBodyBase
 var active=false
+
+## Attacker to attribute to lazer
 @export var attacker:BallBodyBase
+
+## Id to give to damage
 @export var damage_id:String = ""
+
+## Visual effect of lazer
 @export var line_2d :Line2D
 var ignore_tick:Dictionary={}
+
+## Damage dealt per tick
 @export var damage:float=1
+
+## Wait time before trigger damage tick
 @export var tick_wait:float=0.1
 
+## SFX when damaging
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
+
 @export var hitstop_override:float=0.01
 @export var knockback:float=100
+
+## How much knockback is towards dir
 @export_range(0,1) var directional_strength:float = 1.0
-##Knock away or towards the bean beamer
+
+## Knock away or towards the bell base
 @export var dir_modifier:int=1
 
-##Knock away flag
+## Flag to make knockback perpendicular to lazer instead of away/towards it
 @export var knockaway : bool = false
 
+## Turn lazer on and off
 func toggle(truefalse):
 	line_2d.visible=truefalse
 	active=truefalse
 	
+func set_lazer_width(val):
+	line_2d.width=val
+	shape.radius = val/2.0
 	
-
-	
-
 func set_wall(turret1,turret2):
 	ball=turret1
 	ball_2=turret2
@@ -36,29 +57,23 @@ var wall_setted=false
 	
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
-		#visible=false
 		return
 	if !wall_setted:
 		visible=false
 		return
-		
 	if !is_instance_valid(ball) or !is_instance_valid(ball_2):
 		toggle(false)
 		queue_free()
 		return
-	
 	if !active:
 		visible=false
 		return
 	visible=true
 	
-	
 	for i in ignore_tick.keys():
 		ignore_tick[i]=ignore_tick[i]-delta
 		if ignore_tick[i]<=0:
 			ignore_tick.erase(i)
-
-
 
 	force_shapecast_update()
 	for i in range(get_collision_count()):
@@ -71,8 +86,6 @@ func _physics_process(delta):
 		ignore_tick[get_collider(i)]=tick_wait
 		tick_to_damage(get_collider(i))
 	
-	
-
 	var p1 = ball.global_position 
 	var p2 = ball_2.global_position 
 	
@@ -107,9 +120,7 @@ func tick_to_damage(body):
 			"DIRECTION":dir,
 			"SFX":hurt_sfx
 			}
-		#print(-t1.global_position.direction_to(t2.global_position))
 		EventManager.hit.emit(data_dict)
-		#
 
 
 func get_knockback_dir(point_a:Vector2, point_b:Vector2, obj_pos:Vector2):

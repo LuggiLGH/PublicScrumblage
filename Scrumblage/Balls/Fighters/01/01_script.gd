@@ -161,11 +161,6 @@ func _physics_process(delta):
 		width = width * lazer_scale
 		lazer_area.scale.y=width
 		lazer_tick+=delta
-		#if lazer_tick>0.25 and behaviour_active:
-			#lazer_tick=0.0
-			#var zapped = lazer_area.get_overlapping_bodies()
-			#for i in zapped:
-				#lazer_area._on_body_entered(i)
 			
 		if lazering:
 			meter_manager.lose_meter(30*delta)

@@ -1,6 +1,12 @@
+## Meter gained when ball takes damage
+
 extends Node
 @onready var behaviour_script:BehaviourScript=get_parent()
+
+## Disable/enable the behaviour
 @export var enabled:bool=true
+
+## Multiplier multipliers the damage taken as meter
 @export var multiplier:float =1.0
 @export var meter_manager:MeterManager
 signal gained

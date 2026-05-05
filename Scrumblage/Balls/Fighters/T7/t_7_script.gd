@@ -21,8 +21,13 @@ func _ready():
 	hit_processor.damaged.connect(slow_down.unbind(1))
 	health_manager.health_lost.connect(check_crush)
 	
-	#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer".clash.connect(gain_windup)
-	
+	if ball.skin=="Summer":
+		$"../Visuals/Hurt".texture=load("res://Balls/Fighters/T7/t7hurt_summer.png")
+		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".texture=load("res://Balls/Fighters/T7/t7_fist_summer.png")
+		$"../Visuals/Default".texture=load("res://Balls/Fighters/T7/t7main_summer.png")
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerTextureRect".visible=true
+		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture = load("res://Balls/Fighters/T7/t7main_summer.png")
 func check_crush(val):
 	if val<=20:
 		crush()
@@ -46,17 +51,26 @@ func windup_scaling():
 		sc.set_base_stat("HitProcessor.damage_scale",0.5)
 		sc.set_base_stat("ClashBouncer.cleave",true)
 		if EventManager.round_ongoing:
-			cpu_particles_2d.emitting=true
-			cpu_particles_2d_2.emitting=true
+			if ball.skin=="Default":
+				cpu_particles_2d.emitting=true
+				cpu_particles_2d_2.emitting=true
+			elif ball.skin=="Summer":
+				summer_particles.emitting=true
 		else:
-			cpu_particles_2d.emitting=false
-			cpu_particles_2d_2.emitting=false
+			if ball.skin=="Default":
+				cpu_particles_2d.emitting=false
+				cpu_particles_2d_2.emitting=false
+			elif ball.skin=="Summer":
+				summer_particles.emitting=false
 	else:
 		sc.set_base_stat("HitboxDamager.self_knockback",75)
 		sc.set_base_stat("HitProcessor.damage_scale",1)
 		sc.set_base_stat("ClashBouncer.cleave",false)
-		cpu_particles_2d.emitting=false
-		cpu_particles_2d_2.emitting=false
+		if ball.skin=="Default":
+			cpu_particles_2d.emitting=false
+			cpu_particles_2d_2.emitting=false
+		elif ball.skin=="Summer":
+			summer_particles.emitting=false
 		
 @onready var rocket_loop = $"../RocketLoop"
 
@@ -108,7 +122,10 @@ func jump():
 	#thrust_count-=1
 	#$"../Rotater".aiming=true
 	thrustering=true
-	
+	if ball.skin=="Default":
+		SoundQueue.play("res://Balls/Fighters/T7/sci-fi-siren_130bpm_F_major.wav")
+	elif ball.skin=="Summer":
+		SoundQueue.play("res://Balls/Fighters/T7/surf-rock-slide-lo-fi.wav")
 	#rocket_loop.volume_db=0
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
@@ -129,6 +146,7 @@ func hit_process(data):
 			meter_manager.gain_meter(gain*Global.ALT_SCALE)
 @onready var cpu_particles_2d =$"../ThrusterPivot/CPUParticles2D"
 @onready var cpu_particles_2d_2 = $"../ThrusterPivot/CPUParticles2D2"
+@onready var summer_particles: CPUParticles2D = $"../ThrusterPivot/SummerParticles"
 
 func clash_gain(area):
 	var gain=7.5

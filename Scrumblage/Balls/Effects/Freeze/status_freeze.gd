@@ -10,6 +10,8 @@ func set_target(ball,value,data):
 	check_freeze()
 	icecube.scale=Vector2(1,1)*baller.ball_scale
 
+
+
 func update(value,data):
 	if freezed:
 		return
@@ -35,6 +37,7 @@ func check_freeze():
 		freeze()
 		
 func freeze():
+	baller.stat_controller.remove_modifier("FREEZE_SLOW")
 	SoundQueue.play("res://Sounds/glass-break-pop_F_minor.wav")
 	baller.stat_controller.add_modifier("ContactDamager.enabled",2,false,"FREEZED")
 	baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"FREEZED")

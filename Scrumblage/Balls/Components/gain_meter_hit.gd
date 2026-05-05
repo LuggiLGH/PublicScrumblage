@@ -1,10 +1,23 @@
+## Gain meter when ball deals damage
+
 extends Node
 @onready var behaviour_script:BehaviourScript=get_parent()
+
+## Enabled makes it gain, disable to stop
 @export var enabled:bool=true
+
+## Make sure the damage id matches this id to gain meter off of it.
+## By default damage id should be blank
 @export var id :String=""
+
+## Multiplier to scale meter off the damage
+## 3 Damage x 2 multiplier, 6 meter
 @export var multiplier:float =1.0
 @export var meter_manager:MeterManager
+
+## Gained emitted every time you gain meter using it
 signal gained
+
 func _ready():
 	EventManager._successfully_damaged_.connect(hit_process)
 

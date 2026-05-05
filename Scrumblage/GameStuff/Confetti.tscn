@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://npp6cmnmok3k"]
 
-[ext_resource type="Texture2D" uid="uid://dc22kypt02qy0" path="res://Assets/12083370.png" id="1_ypucl"]
+[ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="1_ypucl"]
 
 [sub_resource type="Curve" id="Curve_rkbwn"]
 _data = [Vector2(0.003174603, 0.02928257), 0.0, 0.3910178, 0, 0, Vector2(0.57142854, 0.09272814), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.6303074, 0.0, 0, 0]

@@ -81,7 +81,6 @@ func uncounter():
 		counter_arms.visible=false
 		counter_face.visible=false
 		countering=false
-		#sc.remove_modifier("VeeCountering")
 		cooldown=0.0
 
 
@@ -123,9 +122,10 @@ func grapple(victim):
 	$"../Rotater/GrappleTransform/GrabHand".visible=true
 	grappling=victim
 	grappling.tree_exiting.connect(clear_grapple)
-	var b_state_controller:StatController=victim.stat_controller
-	b_state_controller.add_modifier("Global.Enabled",0,false,"VeeGrapple")
-	#b_state_controller.add_modifier("HitProcessor.immune",2,false,"VeeGrapple")
+	grapple_status = StatusEffectManager.set_effect(victim,"GRAPPLED",1,{"GRAPPLER":ball})
+	if grapple_status==null:
+		print("break")
+		return
 	grapple_transform.remote_path=victim.get_path()
 	var dir = ball.global_position.direction_to(victim.global_position)
 	rotater.rotation=dir.angle()
@@ -143,8 +143,10 @@ func grapple(victim):
 	var jump_dir = (ball.get_velocity().normalized()+Vector2.UP*2.0)/3.0
 	ball.set_velocity(jump_dir*(950+400*(meter_manager.meter/100.0)))
 	
+var grapple_status=null
 func free_grabbed():
 	if grappling!=null:
+		grapple_status.clear_grapple()
 		#ball.set_collision_mask_value(5,true)
 		sc.set_base_stat("Ball.mass",1)
 		sc.set_base_stat("Hitbox.collision_disabled",true)
@@ -152,7 +154,6 @@ func free_grabbed():
 		grapple_sprite.visible=false
 		ball.remove_from_group("AntiGrapple")
 	
-		grappling.stat_controller.remove_modifier("VeeGrapple")
 
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null:
@@ -173,7 +174,6 @@ func slam_check(wall):
 			if i.team==ball.team:
 				continue
 			grapple_damage(i)
-		
 		clear_grapple()
 		
 func grab_died():

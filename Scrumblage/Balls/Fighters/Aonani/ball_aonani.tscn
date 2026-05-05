@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_6pbgj"]
 [ext_resource type="Texture2D" uid="uid://d3lpbmom4g50t" path="res://Balls/Fighters/Aonani/Aonani_Hand_2.png" id="16_ee47h"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="16_jnnmf"]
-[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Sounds/VSNames/name_hiro.wav" id="18_4eoji"]
+[ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Balls/Fighters/Hiro/name_hiro.wav" id="18_4eoji"]
 [ext_resource type="Texture2D" uid="uid://l2iws24rs6nx" path="res://Balls/Fighters/Aonani/Queen_Aonani_Entrance_Sprite.png" id="23_i43ro"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]

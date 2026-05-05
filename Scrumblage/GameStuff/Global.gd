@@ -1,14 +1,20 @@
-extends Node
+## Contains utility functions and other doo dads
 
+extends Node
+## Default scaling value of hitting minions vs main enemies
 const ALT_SCALE:float=0.25
+## Default dodge duration
 const DODGE_DURATION:float=0.7
+## Center of map
 var center :Vector2
+## Team fight flag to enable team colors
 var team_fight=false
 var round_remaining:int=0
 
 signal quake_trigger
 
-
+## Rotates a rotater to an angle over a duration
+## Used to aimed shooting
 func rotate_to(rotater:Rotater,target_angle: float, duration: float):
 	var start_angle = rotater.rotation
 	var tween = create_tween()
@@ -21,13 +27,17 @@ func rotate_to(rotater:Rotater,target_angle: float, duration: float):
 		1.0,
 		duration
 	)
+	await tween.finished
+	return
 
+## Check if a ball can act/trigger it's behaviour
+## Not used currently since disables stop running behaviour for me
 func can_act(ball:BallBodyBase):
 	if !is_instance_valid(ball):
 		return false
 	return ball.enabled
-		
 
+## Get direction to closest ball
 func dir_closest_ball(ball,smart=false):
 	if get_tree()==null:
 		return Vector2.ZERO
@@ -56,7 +66,7 @@ func dir_closest_ball(ball,smart=false):
 		future_pos += closest.get_velocity() * 0.15
 	return ball.global_position.direction_to(future_pos)
 
-
+## Get closest ball to ball
 func closest_ball(ball):
 	if get_tree()==null:
 		return Vector2.ZERO
@@ -78,15 +88,12 @@ func closest_ball(ball):
 			closest = b
 	return closest
 
-
-
 func array_unique(array: Array) -> Array:
 	var unique: Array = []
 
 	for item in array:
 		if not unique.has(item):
 			unique.append(item)
-
 	return unique
 
 func get_random_direction() -> Vector2:
@@ -94,5 +101,4 @@ func get_random_direction() -> Vector2:
 		randf_range(-1.0, 1.0),
 		randf_range(-1.0, 1.0)
 	)
-	
 	return dir.normalized()

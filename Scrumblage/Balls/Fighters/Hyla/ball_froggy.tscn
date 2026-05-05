@@ -5,15 +5,13 @@
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="3_yskqx"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_nvxre"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_umj0i"]
+[ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_jf40c"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="9_rraf7"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_kd0fk"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
-radius = 40.0
 
 [node name="FroggyBall" type="RigidBody2D" unique_id=1684814319]
 collision_layer = 112
@@ -28,6 +26,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_36h63")
+ball_scale = 0.575
 groups = Array[String](["Minion"])
 auto_cleave = true
 
@@ -41,12 +40,11 @@ hitstop_override = 0.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1376479016 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_nvxre")
-immune = true
 ball = NodePath("..")
+immune = true
 hitstop = 0.0
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_umj0i")]
-scale = Vector2(0.575, 0.575)
 ball = NodePath("..")
 
 [node name="HealthLabel" parent="." unique_id=970700001 node_paths=PackedStringArray("health_component") instance=ExtResource("9_rraf7")]
@@ -58,7 +56,7 @@ text = "5"
 health_component = NodePath("../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=933649776]
-shape = SubResource("CircleShape2D_0xm2m")
+shape = ExtResource("7_jf40c")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1622740145 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_kd0fk")

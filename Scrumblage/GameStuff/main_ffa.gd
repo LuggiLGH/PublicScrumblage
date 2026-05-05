@@ -16,10 +16,18 @@ var p3: Dictionary = {}
 var p4: Dictionary = {}
 
 func _ready():
+	Global.team_fight = true
 	hor_offseter+=75*2
 	offseter+=15*2
 	super()
-	
+	EventManager.fighter_count_update.connect(arena_update)
+
+func arena_update(val):
+	print(val)
+	if val ==3:
+		target_size=0.9
+	elif val ==2:
+		target_size=0.8
 
 func setup_players():
 	if ball1_res:
@@ -111,6 +119,9 @@ func intro_sequence():
 	SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
 
 	await get_tree().create_timer(1.16).timeout
+	
+	SoundQueue.play("res://Sounds/FFA.wav",1,3)
+	await get_tree().create_timer(1.2).timeout
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	
@@ -240,8 +251,14 @@ func winner_audio(p):
 func sound_names(s1, s2):
 	return
 
+var arena_size=1.0
+var target_size=1.0
 
+	
 func _process(delta):
+	arena_size=lerpf(arena_size,target_size,0.5*delta)
+	$Arena.scale=arena_size*Vector2(1,1)
+	
 	if !sliding:
 		return
 	$Camera2D.add_quake(3)
