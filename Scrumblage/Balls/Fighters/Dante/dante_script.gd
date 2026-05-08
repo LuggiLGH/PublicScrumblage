@@ -56,6 +56,7 @@ func hide(truefalse:bool):
 	else:
 		
 		#ball.remove_from_group("Invisible")
+		sc.set_base_stat("Ball.velocity",500)
 		sc.set_base_stat("Ball.normalizer_speed_up",10)
 		ball.set_velocity(ball.get_velocity().normalized()*650)
 	

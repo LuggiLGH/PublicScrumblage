@@ -24,7 +24,7 @@ var effected = {
 	#"BALL" : {"BURNING":null}
 }
 
-## Get list of balls applied to a ball
+## Get list of effects applied to a ball
 func get_effects(ball:BallBodyBase)->Dictionary:
 	var assigned_effects:Dictionary = effected.get(ball,{})
 	var e_list = {}

@@ -41,6 +41,7 @@ func clear_stuff():
 		i.queue_free()
 
 var health_inc = 3
+
 func mirror_move():
 	meter_manager.clear_meter()
 	var clone:BallBodyBase = spawn_thing(res_mirror)
@@ -51,7 +52,6 @@ func mirror_move():
 	
 	clone.get_node("HealthManager").set_max_health(health_inc)
 	clone.get_node("HealthManager").update_health(health_inc)
-	health_inc+=1
 	
 	var rand_dir=Global.get_random_direction()
 	clone.global_position+=rand_dir*35
@@ -71,17 +71,6 @@ func remove_mirror(mirr):
 	mirror_list.erase(mirr)
 	
 	
-func hit_process(data):
-	var attacker = data["ATTACKER"]
-	var victim = data["VICTIM"]
-	var meter_gain=5
-	if victim.is_in_group("AntiInteract"):
-		return
-	if attacker==ball:
-		if victim.is_in_group("Main"):
-			meter_manager.gain_meter(meter_gain)
-		else:
-			meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
 	
 func add_shield():
 	var newshield=spawn_thing( load("res://Balls/Fighters/Phil/shield_orbiter.tscn"),false)
@@ -91,8 +80,6 @@ func add_shield():
 	
 	newshield.set_team(ball.team)
 	shield_orbiter.add_orbit_thing(newshield)
-	await newshield.ready
-	newshield.set_team(ball.team)
 	item_pool[pool_position]["STR"]+=1
 	update_numbers()
 	
@@ -107,7 +94,7 @@ func mirror_shield():
 		i.get_node("ShieldOrbiter").add_orbit_thing(newshield)
 		
 		item_pool[pool_position]["STR"]+=1
-	update_numbers()
+		update_numbers()
 
 var counter=0.0
 var ponder_counter=0.0
@@ -130,30 +117,30 @@ func done_think():
 	thinking.visible=false
 	
 	##Shield Move
-	if item_pool[pool_position]["ID"]!="SHIELD" and item_pool[pool_position]["ID"]!="TRAFFIC":
+	if item_pool[pool_position]["ID"]!="SHIELD":
 		spawn_something(ball)
 		
 		item_pool[pool_position]["STR"]+=1
 		await get_tree().physics_frame
 		mirror_spawns()
 		
-	elif item_pool[pool_position]["ID"]=="TRAFFIC":
-		var counter=0
-		var current_strength=item_pool[pool_position]["STR"]
-		while counter<current_strength:
-			counter+=1
-			spawn_something(ball)
-		item_pool[pool_position]["STR"]+=1
-		update_numbers()
-		
-		
-		for i in mirror_list:
-			current_strength=item_pool[pool_position]["STR"]
-			var count=0
-			while count<current_strength:
-				count+=1
-				spawn_something(i)
-			item_pool[pool_position]["STR"]+=1
+	#elif item_pool[pool_position]["ID"]=="TRAFFIC":
+		#var counter=0
+		#var current_strength=item_pool[pool_position]["STR"]
+		#while counter<current_strength:
+			#counter+=1
+			#spawn_something(ball)
+		#item_pool[pool_position]["STR"]+=1
+		#update_numbers()
+		#
+		#
+		#for i in mirror_list:
+			#current_strength=item_pool[pool_position]["STR"]
+			#var count=0
+			#while count<current_strength:
+				#count+=1
+				#spawn_something(i)
+			#item_pool[pool_position]["STR"]+=1
 		
 			
 	elif item_pool[pool_position]["ID"]=="SHIELD":
@@ -169,7 +156,7 @@ func _process(delta):
 	if ball.freezed:
 		return
 	
-	meter_manager.gain_meter(5*delta)
+	meter_manager.gain_meter(6*delta)
 	if pondering:
 		ponder_counter+=delta
 		if ponder_counter>1.5:
@@ -218,16 +205,16 @@ func spawn_something(spawner):
 		"BLEACH":
 			clone.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 			clone.get_node("SCRIPT").str=item_pool[pool_position]["STR"]
-		#"TRAFFIC":
+		"TRAFFIC":
 			
-			#clone.get_node("HealthManager").health=item_pool[pool_position]["STR"]
-			#clone.get_node("HealthManager").max_health=item_pool[pool_position]["STR"]
-			#clone.get_node("Visuals").get_node("HealthLabel").text=str(item_pool[pool_position]["STR"])
-			#clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
+			clone.get_node("HealthManager").health=item_pool[pool_position]["STR"]
+			clone.get_node("HealthManager").max_health=item_pool[pool_position]["STR"]
+			clone.get_node("Visuals").get_node("HealthLabel").text=str(item_pool[pool_position]["STR"])
+			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
 			
 				
 		"BOWLING":
-			clone.get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
+			clone.get_node("Visuals").get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
 	
 	

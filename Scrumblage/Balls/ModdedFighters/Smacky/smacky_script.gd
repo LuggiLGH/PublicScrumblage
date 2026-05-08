@@ -34,6 +34,7 @@ func biggify():
 	sc.set_base_stat("Ball.velocity",400)
 	sc.set_base_stat("Ball.bounce_speed_boost",300)
 	sc.set_base_stat("HitboxDamager.damage",8)
+	sc.set_base_stat("ClashBouncer.cleave",true)
 
 ## Resets our stat values to default
 func unbiggify():
@@ -42,6 +43,7 @@ func unbiggify():
 	sc.set_base_stat("Ball.velocity",650)
 	sc.set_base_stat("Ball.bounce_speed_boost",400)
 	sc.set_base_stat("HitboxDamager.damage",4)
+	sc.set_base_stat("ClashBouncer.cleave",false)
 	
 ## Every frame check if we are big
 ## If we are big lose meter and update our scale to match

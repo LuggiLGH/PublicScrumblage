@@ -1,3 +1,4 @@
+## Vee's behaviour script
 extends BehaviourScript
 @onready var health_manager = $"../HealthManager"
 @onready var grapple_transform = $"../Rotater/GrappleTransform"
@@ -6,53 +7,24 @@ extends BehaviourScript
 @onready var danger_zone = $"../DangerZone"
 @onready var counter_arms = $"../CounterArms"
 @onready var counter_face = $"../Visuals/Counter"
-
 @onready var meter_manager = $"../MeterManager"
 
-var fb_dmg=1
+## Who we are grappling
 var grappling:BallBodyBase=null
+## If we are countering
 var countering=false
 
 func _ready():
 	super()
 	counter_arms.visible=false
 	counter_face.visible=false
-	health_manager.health_changed.connect(update_scale)
 	ball.bounce_wall.connect(slam_check)
 	ball.tree_exiting.connect(grab_died)
+	## Looper to trigger counter move
 	$CounterLooper.trigger.connect(counter)
-	
+	## Hitbox of grabbed target
 	sc.set_base_stat("Hitbox.collision_disabled",true)
 
-var cooldown:float=0.0
-
-func _physics_process(delta):
-	if ball.freezed:
-		return
-	if countering:
-		return
-	if grappling!=null:
-		var visual=$"../Visuals/Default".duplicate()
-		get_parent().get_parent().add_child(visual)
-		visual.z_index=-1
-		visual.position=ball.global_position
-				
-		var tween=get_tree().create_tween()
-		tween.set_trans(Tween.TRANS_QUAD)
-		tween.set_ease(Tween.EASE_OUT)
-
-		visual.modulate.a=0.9
-		tween.tween_property(visual, "modulate:a", 0.0, 0.3)
-		tween.parallel().tween_property(visual, "scale", Vector2(0.3, 0.3), 0.3)
-
-		tween.finished.connect(visual.queue_free)
-		return
-		
-	
-	
-	
-	
-		
 	
 func counter():
 	if !Global.can_act(ball) or countering or grappling:
@@ -74,6 +46,7 @@ func counter():
 	await delay(0.6)
 	uncounter()
 	
+	
 func uncounter():
 	if countering==true:
 		sc.remove_modifier("VeeCounter")
@@ -81,7 +54,6 @@ func uncounter():
 		counter_arms.visible=false
 		counter_face.visible=false
 		countering=false
-		cooldown=0.0
 
 
 func hit_process(data):
@@ -89,18 +61,21 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var dmg = data["DAMAGE"]
 	var id = data["ID"]
+		
 	if health_manager.health>0:
+		## If we hit someone, apply burning status
 		if attacker==ball:
 			StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
-			#if countering and attacker.group=="Main":
-				#if danger_zone.get_overlapping_bodies().has(victim):
-					#grapple(victim)
+			## If id of damage is VEEGRAPPLE, do more burn damage
 			if id == "VEEGRAPPLE":
 				var dmg_bonus = data.get("MISC").get("BURN")
-				StatusEffectManager.set_effect(victim,"BURNING",1+max(0,(dmg_bonus/10.0*7.0)),{"SOURCE":ball})
+				await get_tree().process_frame
+				StatusEffectManager.set_effect(victim,"BURNING",dmg_bonus,{"SOURCE":ball})
 		
+		## If we are hit and countering, grapple them
 		if victim==ball:
-			
+			if behaviour_active==false:
+				return
 			if countering:
 				if attacker is BallBodyBase:
 					for thing in danger_zone.get_overlapping_bodies():
@@ -121,11 +96,14 @@ func grapple(victim):
 	uncounter()
 	$"../Rotater/GrappleTransform/GrabHand".visible=true
 	grappling=victim
+	$Afterimager.active=true
 	grappling.tree_exiting.connect(clear_grapple)
+	## Disable enemy while we grab them
 	grapple_status = StatusEffectManager.set_effect(victim,"GRAPPLED",1,{"GRAPPLER":ball})
 	if grapple_status==null:
 		print("break")
 		return
+		
 	grapple_transform.remote_path=victim.get_path()
 	var dir = ball.global_position.direction_to(victim.global_position)
 	rotater.rotation=dir.angle()
@@ -144,17 +122,19 @@ func grapple(victim):
 	ball.set_velocity(jump_dir*(950+400*(meter_manager.meter/100.0)))
 	
 var grapple_status=null
+
+## Releases grabbed target and resets our values
 func free_grabbed():
 	if grappling!=null:
+		$Afterimager.active=false
 		grapple_status.clear_grapple()
-		#ball.set_collision_mask_value(5,true)
 		sc.set_base_stat("Ball.mass",1)
 		sc.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
 		grapple_sprite.visible=false
 		ball.remove_from_group("AntiGrapple")
 	
-
+## If we bounce on ground and are grappling, explode
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null:
 		grappling.tree_exiting.disconnect(clear_grapple)
@@ -175,7 +155,8 @@ func slam_check(wall):
 				continue
 			grapple_damage(i)
 		clear_grapple()
-		
+
+## If thing we are grabbing died somehow, cancel our grab
 func grab_died():
 	free_grabbed()
 	ball.set_collision_mask_value(5,true)
@@ -192,28 +173,27 @@ func grab_died():
 	sc.set_base_stat("HitProcessor.immune",false)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	
-	
+## Function to deal grapple damage to enemy and nearby enemies
 func grapple_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
-	var dmg_bonus = int(10*pow(meter_manager.meter/100.0,1))
-	var data_dict={"DAMAGE":5+dmg_bonus,
+	var dmg_bonus = int(22*pow(meter_manager.meter/100.0,1))
+	var data_dict={"DAMAGE":8+dmg_bonus,
 				"ATTACKER":ball,
 				"VICTIM":victim,
 				"KNOCKBACK":380,
 				"DIRECTION":dir,
 				"SELF_KNOCKBACK":ball.get_velocity().length(),
 				"CRIT_CHANCE":1.0,
-				"CRIT_MULTIPLIER":2,
+				"CRIT_MULTIPLIER":1,
 				"TYPE":["EXPLOSION"],
 				"SFX":"",
 				"ID":"VEEGRAPPLE",
-				"MISC":{"BURN":dmg_bonus}}
-				
-	
-	
+				"MISC":{"BURN":dmg_bonus/2}}
 	EventManager.hit.emit(data_dict)
 
+## Release what we were grappling if it died
 func clear_grapple():
+	$Afterimager.active=false
 	grapple_sprite.visible=false
 	sc.set_base_stat("Ball.gravity_scale",0.0)
 	grappling=null
@@ -229,8 +209,6 @@ func clear_grapple():
 	sc.set_base_stat("Hitbox.collision_disabled",true)
 
 
-func update_scale(value):
-	fb_dmg=int(1)
 
 func health_scale():
 	return 1.0-(health_manager.health/100.0)

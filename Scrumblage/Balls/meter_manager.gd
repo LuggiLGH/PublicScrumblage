@@ -41,7 +41,6 @@ func set_meter(val):
 	meter=max(min(val,max_meter),0)
 	meter_change.emit(meter)
 	
-	
 	if meter==0.0:
 		meter_empty.emit()
 	elif meter>=max_meter:

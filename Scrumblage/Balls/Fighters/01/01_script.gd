@@ -1,29 +1,27 @@
 extends BehaviourScript
 @onready var rotater = $"../Rotater"
+@onready var lazer_collision = $"../Rotater/LazerArea/CollisionShape2D"
+@onready var lazer_area = $"../Rotater/LazerArea"
+@onready var looper: Node = $Looper
 
-var counter=0.0
 var shot_count=3
 var bullet_res = load("res://Balls/Fighters/01/01Bullet.tscn")
-
 var rot_lock=null
 var active=false
 var lazering=false
-@onready var lazer_collision = $"../Rotater/LazerArea/CollisionShape2D"
-@onready var lazer_area = $"../Rotater/LazerArea"
-
-
 
 func _ready():
 	super()
 	lazer_area.visible=false
-	sc=ball.stat_controller
-	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer".flip.connect(clash_inc)
+	## When status affect is applied, connect to this function
 	EventManager.status_effected.connect(status_lazer)
-	
-	
+	## Shoot on timed trigger
+	looper.trigger.connect(shoot)
+
+## While we shoot lazer, if we are afflicted by status effects that disable our behaviour script
+## Hide the lazer
 func status_lazer(data):
 	var victim = data["VICTIM"]
-	var type = data["EFFECT"]
 	var strength = data["STRENGTH"]
 	if victim==ball:
 		if strength != -1:
@@ -38,57 +36,52 @@ func status_lazer(data):
 				sc.set_base_stat("LazerHitbox.collision_disabled",!lazering)
 				lazer_loop.volume_db=3
 
-func clash_inc():
-	if rot_lock!=null:
-		return
-	set_shot_count(shot_count+1)
+@onready var autogain: Node = $Autogain
 
 var lazer_hit=false
 var burntick =0
-func hit_process(data):
-	var attacker = data.get("ATTACKER",null)
-	var victim = data.get("VICTIM",null)
-	var id = data.get("ID",null)
-	var crit = data.get("CRIT",false)
-	if attacker==ball:
-		if id == "melee":
-			var inc = 1
-			if crit:
-				inc = 2
-			set_shot_count(shot_count+inc)
-		
 
+## Called when out lazer starts
+## Disable out shoot trigger loop
+## Set out active flag to true to indicate we are shooting
 func lazer():
 	if active:
 		return
+	looper.active=false
 	active=true
+	autogain.enabled=false
+	
+	## rot_lock is our target angle to aim before firing lazer
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=false
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
 	rot_lock = dir.angle()
-	
 	sc.set_base_stat("Rotater.rotation_rate",0)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Ball.velocity",25)
 	sc.set_base_stat("Mood.disabled",true)
 	
-	counter=0.0
 	lazer_scale = 0.0
 	
 	$"../Visuals/Lazering".visible=true
 	$"../CPUParticles2D".emitting=true
 	Global.rotate_to(rotater,rot_lock,0.8)
 	SoundQueue.play("res://Sounds/laser-power-up_B_minor.wav",0.9,0.8)
+	
+	## Power up and wait delay before releasing lazer
 	await delay(2.2)
 	
+	## Check if we can fire before enabling things
+	if !Global.can_act(ball):
+		lazer_end()
+		return
+	
+	## Enable our collisions 
 	sc.set_base_stat("LazerHitbox.collision_disabled",false)
 	$"../CPUParticles2D".emitting=false
 	rotater.aiming=true
 	rotater.aim_speed=0.01
-	if !Global.can_act(ball):
-		lazer_end()
-		return
 	lazer_sound()
 	
 	lazering=true
@@ -111,6 +104,7 @@ func lazer():
 @onready var lazer_loop = $"../LazerLoop"
 @onready var lazer_ender = $"../LazerEnd"
 
+## Lazer sfx setip
 func lazer_sound():
 	lazer_start.play()
 	await lazer_start.finished
@@ -118,16 +112,17 @@ func lazer_sound():
 	await lazer_loop.finished
 	lazer_ender.play()
 
-
+## Function when lazer ends
+## Disables evernthing
 func lazer_end():
 	
+	autogain.enabled=true
+	looper.active=true
 	sc.set_base_stat("LazerHitbox.collision_disabled",true)
 	$"../LazerLoop".stop()
 	rot_lock=null
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=true
-	set_shot_count(3)
 	rotater.aiming=false
-	counter=0.0
 	lazering=false
 	$"../Visuals/Lazering".visible=false
 	lazer_collision.disabled=true
@@ -151,17 +146,22 @@ var lazer_scale = 0.0
 @onready var meter_manager = $"../MeterManager"
 
 var lazer_tick=0.0
+
+
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
+	## If sequence is active dynamically calculate visual for lazer
 	if active:
 		var t := Time.get_ticks_msec() / 1000.0
 		var width = base_width + sin(t * speed) * amplitude
 		width = width * lazer_scale
 		lazer_area.scale.y=width
 		lazer_tick+=delta
-			
+		
+		## If lazer beam is firing, lose meter and adjust the aiming strength of rotater.
+		## rotater.aim_speed is not tracked by stat_controller so we adjust directly
 		if lazering:
 			meter_manager.lose_meter(30*delta)
 			
@@ -169,33 +169,30 @@ func _physics_process(delta):
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
+		## While not shooting lazer, check if meter is full to trigger lazer
 		if meter_manager.meter==meter_manager.max_meter and lazering==false and rot_lock==null:
 			lazer()
 	
-	if !active:
-		meter_manager.gain_meter(3.5*delta) 
-		counter+=delta
-		if counter>3.9:
-			shoot()
-	
+	## If we are shooting lazer, add velocity pushback on ball opposite to direction
+	## Of the rotater
 	if lazering:
-		var dir = -Vector2.RIGHT.rotated(rotater.rotation)
+		var dir = -rotater.vec_dir()
 		ball.add_velocity(dir*650*delta)
 
 	lazer_hit=false
 
+## If bullet connects, gain meter
 func bullet_connect(amt:float,bullet):
 	if active:
 		return
 	if bullet.team==ball.team:
 		meter_manager.gain_meter(amt)
 
+## Script for shooting bullets and aiming
 func shoot():
 	if active==true:
 		return
-	var dir = Global.dir_closest_ball(ball)
-	if dir == Vector2.ZERO:
-		dir = Vector2.RIGHT.rotated(rotater.rotation)
+	var dir = Global.dir_closest_ball(ball,rotater.vec_dir())
 	rot_lock = dir.angle()
 	var diff = wrapf(rot_lock - rotater.rotation, -PI, PI)
 	if sign(sc.get_stat("Rotater.angular_velocity"))!=sign(diff):
@@ -206,7 +203,6 @@ func shoot():
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 		
-	counter=0.0
 	Global.rotate_to(rotater,rot_lock,0.07)
 	await delay(0.07)
 	
@@ -224,23 +220,17 @@ func shoot():
 	shoot_end()
 		
 func shoot_end():
-	
 	sc.set_base_stat("Rotater.locked",false)
 	rot_lock=null
 	sc.set_base_stat("Rotater.rotation_rate",2.6)
 	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
 
-func set_shot_count(val):
-	shot_count=3
-	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".text=str(shot_count)
-	
 func scale_val():
 	return pow((min(float(shot_count),20)/20.0),2)
 
+## Spawns bullet
 func shoot_bullet():
-	
 	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.7)
-	set_shot_count(shot_count-1)
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
 	var newb = spawn_thing(bullet_res)
 	newb.set_velocity(dir*1550)

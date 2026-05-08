@@ -3,7 +3,7 @@ var team
 var timer:float=0.0
 var str=1
 func _ready():
-	var val = 0.5
+	var val = 0.8
 	val = val + 0.075*str
 	scale=Vector2(val,val)
 	await STimer.delay(4.0)
@@ -13,7 +13,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	timer+=delta
-	if timer>0.125:
+	if timer>0.15:
 		timer=0.0
 		heal()
 

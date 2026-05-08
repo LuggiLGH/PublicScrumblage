@@ -6,6 +6,7 @@ var level = 1
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var rotater = $"../Rotater"
 @onready var hit_processor = $"../HitProcessor"
+@onready var clash_bouncer: ClashBouncer = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer"
 
 var f_res = load("res://Balls/Fighters/Hiro/Fireball.tscn")
 var counter: float = 0.0
@@ -15,34 +16,35 @@ var fb_dmg = 4
 func _ready():
 	super()
 	sc = ball.stat_controller
-	weapon_hitbox.hit_weapon.connect(mid_gain)
+	clash_bouncer.clash.connect(mid_gain)
 	$Looper.trigger.connect(fire_ball)
 	$GainHurt.multiplier = level_scaler() * 2.5
 
-
+## Calculates how to scale meter gain
+## Based off level
 func level_scaler() -> float:
 	var scale = 1.0
 	if level != 3:
 		scale = pow(float(3 - level) / 3.0, 1.3)
 	return scale
 
-
-func _physics_process(delta):
+## Check if meter is full to level up
+func _physics_process(_delta):
 	if HitstopManager.hitstopped:
 		return
 	if meter_manager.is_full():
 		level_up()
 
-
-func mid_gain(area):
+## Gain meter off clashes
+func mid_gain():
 	meter_manager.gain_meter(7.5 * level_scaler())
 
-
+## If fireball hits, gain meter
 func fhit(amt: float, fball):
 	if fball.team == ball.team:
 		meter_manager.gain_meter(amt * level_scaler())
 
-
+## Cast fireball
 func fire_ball():
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO or true:
@@ -53,7 +55,7 @@ func fire_ball():
 	fs.connected.connect(fhit.bind(newf))
 	newf.set_velocity(dir * 1050)
 
-
+## Update attributes based off level
 func level_up():
 	if level >= 3:
 		return
@@ -69,7 +71,6 @@ func level_up():
 		sc.set_base_stat("Ball.bounce_speed_boost", 380)
 		sc.set_base_stat("Rotater.bounce_spin_boost", 6)
 		sc.set_base_stat("Rotater.rotation_rate", 3.5)
-		popup_effect()
 		$GainHit.multiplier = 3 * level_scaler()
 	if level == 3:
 		sc.set_base_stat("WeaponHolder.scale", Vector2(1.85, 1.85))
@@ -86,9 +87,4 @@ func level_up():
 		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible = false
 		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible = true
 		$GainHit.multiplier = 2 * level_scaler()
-		popup_effect()
 	$GainHurt.multiplier = level_scaler() * 2
-
-
-func popup_effect():
-	return

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/Components/animation_player.tscn" id="5_ko6sb"]
 [ext_resource type="Texture2D" uid="uid://7i8m00sfwo1g" path="res://Balls/Fighters/Tsumi/Dworg.png" id="6_xkmxf"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="7_wwpao"]
-[ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Fighters/Paprika/HealthClone.gd" id="8_if0xs"]
+[ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Components/HealthClone.gd" id="8_if0xs"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="10_xkmxf"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_u3u7l"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_cwylp"]

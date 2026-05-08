@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cshaeh3rsgqsk" path="res://Balls/Fighters/Phil/shield.png" id="2_7rj7f"]
 [ext_resource type="Texture2D" uid="uid://g2bv656cksuf" path="res://Balls/Fighters/Phil/philthinking.png" id="2_o3i0t"]
 [ext_resource type="Script" uid="uid://dl1vrhyngax44" path="res://Balls/Fighters/Phil/phil_script.gd" id="2_tm0tn"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_oxy4l"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="3_uly0g"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_7xr27"]
 [ext_resource type="Texture2D" uid="uid://oojdxebvmvvi" path="res://Balls/Fighters/Phil/Phil.png" id="6_orr1p"]
@@ -45,11 +46,17 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4skmn")
-velocity = 580.0
+velocity = 600.0
 bounce_speed_boost = 400.0
 
 [node name="PhilScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_tm0tn")
+
+[node name="GainHit" type="Node" parent="PhilScript" unique_id=594405743 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("3_oxy4l")
+id = "PhilContact"
+multiplier = 5.0
+meter_manager = NodePath("../../MeterManager")
 
 [node name="ShieldOrbiter" type="Node2D" parent="." unique_id=1279070742]
 script = ExtResource("2_3xi2y")
@@ -74,6 +81,7 @@ expand_mode = 1
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_uly0g")
 ball = NodePath("..")
+id = "PhilContact"
 contact_damage = 3.0
 knockback = 35.0
 self_knockback = 25.0

@@ -1,5 +1,4 @@
 extends Mood
-var trigger_time
 func _ready():
 	trigger_behaviour.connect(behaviour)
 

@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://cfdks8du6qnqo" path="res://Balls/Fighters/01/01_script.gd" id="2_5l0mj"]
 [ext_resource type="Texture2D" uid="uid://bw34p0ixx34w2" path="res://Balls/Fighters/01/laserorb.png" id="2_v3h5u"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_vsyc3"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_yu6du"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_q0ri8"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_s8j5m"]
 [ext_resource type="Texture2D" uid="uid://d888lywoiyua" path="res://Balls/Fighters/01/01Main.png" id="6_jj262"]
 [ext_resource type="Texture2D" uid="uid://bft57gpgekywk" path="res://Balls/Fighters/01/01Hurt.png" id="7_5dsrn"]
 [ext_resource type="Texture2D" uid="uid://bsp54wwq74msm" path="res://Balls/Fighters/01/01Blast.png" id="8_b7r6n"]
@@ -68,6 +70,18 @@ groups = Array[String](["Main", "Robot"])
 velocity = 500.0
 bounce_speed_boost = 400.0
 
+[node name="01Script" type="Node" parent="." unique_id=454580055]
+script = ExtResource("2_5l0mj")
+
+[node name="Looper" type="Node" parent="01Script" unique_id=332379536]
+script = ExtResource("3_yu6du")
+delay_time = 3.9
+
+[node name="Autogain" type="Node" parent="01Script" unique_id=433179568 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_s8j5m")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 3.5
+
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=196745771]
 emitting = false
 texture = ExtResource("2_v3h5u")
@@ -84,9 +98,6 @@ radial_accel_curve = SubResource("Curve_b7r6n")
 scale_amount_min = 0.06
 scale_amount_max = 0.08
 scale_amount_curve = SubResource("Curve_yu6du")
-
-[node name="01Script" type="Node" parent="." unique_id=454580055]
-script = ExtResource("2_5l0mj")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1702066021 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_vsyc3")
@@ -126,7 +137,7 @@ collision_mask = 64
 script = ExtResource("9_ngm6x")
 ball = NodePath("../..")
 tick_wait = 0.1
-id = "LAZER"
+type = ["LAZER"]
 stat_name = "LazerHitbox"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/LazerArea" unique_id=376407214]
@@ -189,7 +200,6 @@ rotater = NodePath("../..")
 position = Vector2(114.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
-id = "melee"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=59426571]
 position = Vector2(9, 0)
@@ -281,7 +291,7 @@ offset_bottom = 972.0
 texture = ExtResource("21_1qnd6")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.08045116, 0.60859066, 1, 1)
+modulate = Color(0.08045116, 0.6392074, 1, 1)
 grid_value = Vector2(-0.4827586, 0.48965517)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]

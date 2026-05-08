@@ -2,4 +2,6 @@ extends Control
 
 
 func slide_winner():
-	$CreditScroller.roll()
+	var cs = get_node("CreditScroller")
+	if cs != null:
+		cs.roll()

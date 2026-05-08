@@ -2,6 +2,8 @@
 
 extends ShapeCast2D
 ## Base node where lazer starts
+## This is repurposed from katie's turret lazers so you may
+## need to make your own for what you need
 var ball:BallBodyBase
 
 ## Ending node where lazer ends

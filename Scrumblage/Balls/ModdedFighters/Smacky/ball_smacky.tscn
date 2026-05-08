@@ -29,7 +29,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cibg1"]
-size = Vector2(26, 90)
+size = Vector2(26, 106.01999)
 
 [node name="SmackyBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -101,12 +101,12 @@ ball = NodePath("../../../..")
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
-position = Vector2(1.9999695, 0)
-scale = Vector2(0.7, 0.7)
+position = Vector2(7.9999695, 0)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("12_liq7j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(21.979996, 0)
+position = Vector2(33.969994, -3.5012798e-07)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_cibg1")
 

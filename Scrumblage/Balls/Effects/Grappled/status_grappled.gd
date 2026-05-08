@@ -8,12 +8,14 @@ func check_apply(ball)->bool:
 		return false
 	return true
 
-func set_target(ball,value,data):
+func set_target(ball:BallBodyBase,value,data):
 	super(ball,value,data)
 	set_counter(value)
 	baller=ball
 	var grappler = data["GRAPPLER"]
 	grappler.tree_exiting.connect(clear_grapple)
+	ball.stat_controller.add_modifier("Ball.collision_disabled",2,true,"GRAPPLED")
+	ball.stat_controller.add_modifier("Global.Enabled",2,false,"GRAPPLED")
 
 func clear_grapple():
 	ungrapple()

@@ -1,13 +1,22 @@
 ## Use for lazerbeam which shoots out in a certain direction
 extends Line2D
-
+## Is lazer active
 @export var lazer_active: bool = false
+## How far lazers can go
 @export var max_length: float = 9999
 @export var ball: BallBodyBase
 @export var id: String
 @export var damage: float = 1
 @export var knockback: float = 1
 @export var lazer_width: float = 10
+
+## Chance of critting
+@export var crit_chance:float=0.0
+
+## If critting, how much damage do we do
+@export var crit_multiplier:float=2.0
+## Time must pass before you can take damage from lazer
+## After getting hit
 @export var tick_wait: float = 0.075
 @export_range(0,1) var directional_strength:float = 1.0
 ## Knock away or along the beam
@@ -17,6 +26,7 @@ extends Line2D
 ## How many times the laser bounces off walls (0 = no bouncing)
 @export var max_bounces: int = 0
 
+@export var mute_numbers:bool=false
 var ignore_tick: Dictionary = {}
 
 ## Each segment stored as {start, dir, distance}
@@ -34,13 +44,13 @@ func update_laser() -> void:
 	var start := global_position
 	var dir := Vector2.RIGHT.rotated(global_rotation).normalized()
 	var remaining_length := max_length
-
+	
 	add_point(to_local(start))
 
 	for _bounce in range(max_bounces + 1):
 		var query := PhysicsRayQueryParameters2D.create(start, start + dir * remaining_length)
 		query.exclude = [ball]
-		query.collision_mask = 1
+		query.collision_mask = 1 | (1 << 16)
 
 		var result := space.intersect_ray(query)
 		var end_point: Vector2
@@ -60,10 +70,8 @@ func update_laser() -> void:
 		if not hit_wall or _bounce == max_bounces:
 			break
 
-		# Reflect direction off the wall normal
 		dir = dir.bounce(result.normal).normalized()
 		remaining_length -= seg_distance
-		# Step slightly off the wall to avoid self-intersection
 		start = end_point + dir * 0.5
 
 func _process(delta: float) -> void:
@@ -117,15 +125,18 @@ func lazer_hit(body, seg_dir: Vector2) -> void:
 		var dir := seg_dir * dir_modifier
 		
 		var data_dict := {
-			"DAMAGE": damage,
-			"VICTIM": body,
-			"KNOCKBACK": knockback,
-			"DIRECTION": dir,
-			"DIR_STRENGTH": directional_strength,
-			"HITSTOP_OVERRIDE": hitstop_override,
-			"TYPE": ["LAZER"],
-			"SFX": hurt_sfx,
-			"ID": id
+			"ATTACKER":ball,
+			"VICTIM":body,
+			"KNOCKBACK":knockback,
+			"DAMAGE":damage,
+			"DIRECTION":dir,
+			"DIR_STRENGTH":directional_strength,
+			"CRIT_CHANCE":crit_chance,
+			"CRIT_MULTIPLIER":crit_multiplier,
+			"TYPE":["LAZER"],
+			"ID":id,
+			"SFX":hurt_sfx,
+			"MUTE":mute_numbers
 		}
 
 		EventManager.hit.emit(data_dict)

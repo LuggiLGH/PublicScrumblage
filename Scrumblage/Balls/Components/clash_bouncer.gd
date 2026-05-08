@@ -27,6 +27,9 @@ signal flip
 ## Emits when clash happens
 signal clash
 
+## Emits when deflection occurs
+signal deflected
+
 func _ready():
 	hitbox.hit_weapon.connect(clash_bounce)
 	hitbox.hit_ball.connect(ball_hit)
@@ -81,6 +84,7 @@ func ball_hit(hit_ball:BallBodyBase):
 		hit_ball.set_velocity(dir*hit_ball.get_velocity().length())
 		SoundQueue.play("res://Sounds/sound-fx-shot-baseball.wav",1.0,0.75)
 		flip.emit()
+		deflected.emit(hit_ball)
 	else:
 		if hit_ball.team == ball.team:
 			return

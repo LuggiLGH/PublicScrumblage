@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3gp46qjxq4s8"]
 
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="1_raopq"]
-[ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Fighters/Paprika/HealthClone.gd" id="2_7hugx"]
+[ext_resource type="Script" uid="uid://daad7g8kmuxcq" path="res://Balls/Components/HealthClone.gd" id="2_7hugx"]
 
 [node name="HealthLabel" type="Label" unique_id=467195688]
 z_index = 3

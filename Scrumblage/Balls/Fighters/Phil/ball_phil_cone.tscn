@@ -18,6 +18,7 @@ radius = 55.0
 [node name="PhilConeBall" type="RigidBody2D" unique_id=1403036725]
 collision_layer = 112
 collision_mask = 17
+mass = 2.0
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
 gravity_scale = 0.0
 can_sleep = false
@@ -28,7 +29,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4xk15")
-ball_scale = 0.7
+ball_scale = 0.75
 groups = Array[String](["Turret", "AntiStatus"])
 velocity = 1.0
 bounce_speed_boost = 10.0
@@ -45,16 +46,18 @@ crit_multiplier = 999.0
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_rgeji")
 ball = NodePath("..")
+crit_immune = true
 hitstop = 0.01
 critstop = 0.01
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_4xk15")]
 ball = NodePath("..")
 
-[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 position = Vector2(0, -7)
 scale = Vector2(0.6, 0.58)
 texture = ExtResource("5_fluvl")
+ball = NodePath("../..")
 
 [node name="Default" parent="Visuals" index="2" unique_id=550018196]
 position = Vector2(0, -6)
