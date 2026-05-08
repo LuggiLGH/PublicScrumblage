@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://cj1r5h66i6jx3"]
 
 [ext_resource type="Script" uid="uid://ctmonysa1h70t" path="res://GameStuff/main_ffa.gd" id="1_knffn"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_d4edx"]
-[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_mfegb"]
 [ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="3_f0wgs"]
-[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="4_2erjc"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
 [ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="6_jy7he"]
@@ -77,10 +74,10 @@ radius = 55.0
 
 [node name="MainFFA" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_knffn")
-ball3_res = ExtResource("2_d4edx")
+ball3_res = ExtResource("3_f0wgs")
 ball4_res = ExtResource("3_f0wgs")
-ball1_res = ExtResource("4_2erjc")
-ball2_res = ExtResource("2_mfegb")
+ball1_res = ExtResource("3_f0wgs")
+ball2_res = ExtResource("3_f0wgs")
 
 [node name="Background" type="ColorRect" parent="." unique_id=951433066]
 light_mask = 0
@@ -224,30 +221,30 @@ position = Vector2(0, 0.923645)
 script = ExtResource("8_6awak")
 
 [node name="Deleter" type="Area2D" parent="Arena" unique_id=2063575567]
-visible = false
-position = Vector2(98, 1384)
+position = Vector2(133, 1650)
 rotation = -1.5707964
+scale = Vector2(1.2, 1.2)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("9_3s3n0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Deleter" unique_id=1037128193]
-position = Vector2(-165.00002, 564)
+position = Vector2(369, -131.99994)
 shape = SubResource("RectangleShape2D_4c57u")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Arena/Deleter" unique_id=578517917]
-position = Vector2(1860, 564.00006)
+position = Vector2(2394, -131.99988)
 shape = SubResource("RectangleShape2D_4c57u")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Arena/Deleter" unique_id=142467797]
-position = Vector2(760, -528)
+position = Vector2(1294, -1224)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Arena/Deleter" unique_id=596107679]
-position = Vector2(759.9999, 1706)
+position = Vector2(1293.9999, 1010.00006)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 

@@ -1,1 +1,7 @@
 res://default_bus_layout.tres
+res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn
+res://Balls/Effects/Petrify/petrify.gdshader
+res://SketchFont.tres
+res://Balls/Fighters/Kordell/ball_kordell.tres
+res://GameStuff/main.gdshader
+res://Balls/Fighters/Ball.gd

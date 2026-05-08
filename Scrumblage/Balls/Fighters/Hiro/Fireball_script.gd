@@ -26,10 +26,7 @@ func hit_process(data):
 		else:
 			StatusEffectManager.set_effect(victim,"BURNING",fb_dmg*2,{"SOURCE":attacker})
 		delete()
-		if !victim.is_in_group("Main"):
-			connected.emit(fireball_meter*Global.ALT_SCALE)
-			return
-		connected.emit(fireball_meter)
+		connected.emit(fireball_meter*victim.get_value_scale())
 		
 
 func delete():

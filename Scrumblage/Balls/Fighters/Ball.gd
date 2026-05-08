@@ -110,6 +110,8 @@ var team :int
 @export var bounce_sfx:String="res://Sounds/chopwoodz-bounce.wav"
 
 @export_category("Special Properties")
+
+@export var value_scale:float=1.0
 ## Autocleave makes weapons against it automatically cleave through it.
 ## I use it for really tiny props that can be hit by weapons but shouldn't affect trajectories.
 @export var auto_cleave:bool=false
@@ -207,6 +209,7 @@ func _enter_tree():
 	
 	##Set base values in stat_controller
 	stat_controller.set_base_stat("Ball.ball_scale",ball_scale)
+	stat_controller.set_base_stat("Ball.value_scale",value_scale)
 	stat_controller.set_base_stat("Ball.velocity",velocity)
 	stat_controller.set_base_stat("Ball.bounce_speed_boost",bounce_speed_boost)
 	stat_controller.set_base_stat("Ball.normalizer_speed_up", normalizer_speed_up)
@@ -224,6 +227,14 @@ func destruction():
 ##Behaviour script reference for the mian script that controls ball
 var behaviour_script:BehaviourScript
 
+## Use to get scaling value of ball for abilities and meter scaling
+func get_value_scale():
+	var val = value_scale
+	if !is_in_group("Main"):
+		val*=Global.ALT_SCALE
+	if is_in_group("AntiInteract"):
+		val *= 0.0
+	return val
 
 func _ready():
 	max_contacts_reported=10
@@ -261,7 +272,9 @@ func update_stats(stat_name,new_val):
 		"Ball.wall_collide":
 			wall_collide=new_val
 			update_collisions()
-			
+		
+		"Ball.value_scale":
+			value_scale=new_val
 		"Ball.velocity":
 			velocity=new_val
 		"Ball.dodge_rate":

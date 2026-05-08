@@ -104,14 +104,8 @@ func hit_process(data):
 		if !active:
 			return
 		else:
-			var mul=1.0
-			if !victim.is_in_group("Main"):
-				mul=Global.ALT_SCALE
-			#await delay(0.6)
-			#if !active or !Global.can_act(ball):
-				#return
-			#meter_manager.lose_meter(25*mul)
-			#charge_end()
+			var mul=victim.get_value_scale()
+				
 	elif victim==ball:
 		kiss_cd+=1.0
 		

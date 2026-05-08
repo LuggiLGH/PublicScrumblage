@@ -26,17 +26,11 @@ func hit_process(data):
 			bite_time=0.3
 			SoundQueue.play("res://Sounds/teeth-chomp-fx.wav",1,0.3)
 			EventManager.shake.emit(0.2)
-			if victim.is_in_group("Main"):
-				bite_strength+=1.5
-			else:
-				bite_strength+=Global.ALT_SCALE
+			bite_strength+=1.5*victim.get_value_scale()
 			update_bs()
 		else:
 			var meter_gain=5
-			if victim.is_in_group("Main"):
-				meter_manager.gain_meter(meter_gain)
-			else:
-				meter_manager.gain_meter(meter_gain*Global.ALT_SCALE)
+			meter_manager.gain_meter(meter_gain*victim.get_value_scale())
 		
 
 var bite_strength = 5

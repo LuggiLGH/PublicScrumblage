@@ -74,11 +74,6 @@ func hit_process(data):
 		stab_gain/=2.0
 	if victim.is_in_group("AntiInteract"):
 		return
-	if !victim.is_in_group("Main"):
-		meter_manager.gain_meter(stab_gain*Global.ALT_SCALE)
-		if stealthed:
-			stealthed_mod+=1*Global.ALT_SCALE
-	else:
-		meter_manager.gain_meter(stab_gain)
-		if stealthed:
-			stealthed_mod+=1
+	meter_manager.gain_meter(stab_gain*victim.get_value_scale())
+	if stealthed:
+		stealthed_mod+=1*victim.get_value_scale()

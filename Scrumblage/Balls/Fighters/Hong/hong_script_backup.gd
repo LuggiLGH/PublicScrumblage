@@ -39,6 +39,7 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var id = data["ID"]
+	var meter_scale = victim.get_value_scale()
 	var type = data["TYPE"]
 	var ratio=7.0
 	
@@ -52,45 +53,24 @@ func hit_process(data):
 	if victim.is_in_group("AntiInteract"):
 		return
 		
-	if attacker==ball and victim.is_in_group("Main"):
-		if type.has("WEAPON"):
-			if id=="ODACHI":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain)
-				meter_manager.gain_meter((big_meter_gain)*bonus_calc())
-				success()
-			elif id=="SLAM":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain)
-				if weapon_index==2:
-					success()
-				meter_manager.gain_meter((big_meter_gain)*bonus_calc())
-			elif id=="SPEAR":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain)
-				success()
-				meter_manager.gain_meter((big_meter_gain)*bonus_calc())
-			elif id=="DRILL":
-				StatusEffectManager.set_effect(ball,"COMBO",drill_gain)
-			else:
-				StatusEffectManager.set_effect(ball,"COMBO",hit_gain)
-				meter_manager.gain_meter((mid_meter_gain)*bonus_calc())
 				
-	if attacker==ball and !victim.is_in_group("Main"):
-		var scaler = Global.ALT_SCALE
+	if attacker==ball:
 		if type.has("WEAPON"):
 			if id=="ODACHI":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain*scaler)
-				meter_manager.gain_meter((big_meter_gain*scaler)*bonus_calc())
+				StatusEffectManager.set_effect(ball,"COMBO",big_gain*meter_scale)
+				meter_manager.gain_meter((big_meter_gain*meter_scale)*bonus_calc())
 			
 			elif id=="SLAM":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain*scaler)
-				meter_manager.gain_meter((big_meter_gain*scaler)*bonus_calc())
+				StatusEffectManager.set_effect(ball,"COMBO",big_gain*meter_scale)
+				meter_manager.gain_meter((big_meter_gain*meter_scale)*bonus_calc())
 			elif id=="SPEAR":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain*scaler)
-				meter_manager.gain_meter((big_meter_gain*scaler)*bonus_calc())
+				StatusEffectManager.set_effect(ball,"COMBO",big_gain*meter_scale)
+				meter_manager.gain_meter((big_meter_gain*meter_scale)*bonus_calc())
 			elif id=="DRILL":
-				StatusEffectManager.set_effect(ball,"COMBO",drill_gain*scaler)
+				StatusEffectManager.set_effect(ball,"COMBO",drill_gain*meter_scale)
 			else:
-				StatusEffectManager.set_effect(ball,"COMBO",hit_gain*scaler)
-				meter_manager.gain_meter((mid_meter_gain*scaler)*bonus_calc())
+				StatusEffectManager.set_effect(ball,"COMBO",hit_gain*meter_scale)
+				meter_manager.gain_meter((mid_meter_gain*meter_scale)*bonus_calc())
 		
 
 var rand_add:float=0.0

@@ -90,9 +90,7 @@ func decrease_health(val):
 func check_dead(health):
 	if health<=0:
 		if defeat_when_0==true:
-			if special_dead:
-				return
-			if ball.is_in_group("Main") and EventManager.round_time>0:
+			if !special_dead and ball.is_in_group("Main") and EventManager.round_time>0:
 				special_dead=true
 				ball.pre_defeated.emit()
 				EventManager.shake.emit(1)

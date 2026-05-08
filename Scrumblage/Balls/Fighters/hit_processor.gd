@@ -199,9 +199,9 @@ func hit_reg(data):
 		dmg=dmg_update(dmg)
 		if dmg>=1.0:
 			dmg = int(dmg)
-		
 			
-		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"METER_SCALE":meter_scale,"MISC":misc,"NEGATED_DMG":negated_damage}
+			
+		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"MISC":misc,"NEGATED_DMG":negated_damage}
 		
 		
 		EventManager._successfully_damaged_.emit(success_data)

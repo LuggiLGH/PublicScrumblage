@@ -43,9 +43,7 @@ func hit_process(data):
 	
 	if victim.is_in_group("AntiInteract"):
 		return
-	var val=1.0
-	if !victim.is_in_group("Main"):
-		val=val*Global.ALT_SCALE
+	var val=1.0*victim.get_value_scale()
 		
 	if attacker==ball and type.has("WEAPON") and fist_active==false:
 		increase_stack(val)

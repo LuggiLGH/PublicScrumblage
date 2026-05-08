@@ -11,9 +11,5 @@ func hit_thing(data):
 		return
 	
 	if attacker==ball:
-		if victim.is_in_group("Main"):
-			#if !active:
-			tsumi.set_count(tsumi.count+1)
-		else:
-			tsumi.set_count(tsumi.count+1*Global.ALT_SCALE)
+		tsumi.set_count(tsumi.count+1*victim.get_value_scale())
 	return

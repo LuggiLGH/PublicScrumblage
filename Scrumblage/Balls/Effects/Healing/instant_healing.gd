@@ -6,7 +6,11 @@ var tick_delay=0.5
 
 func set_target(ball,value,data):
 	super(ball,value,data)
+	baller = ball
+	
+	gpu_particles_2d.global_position=baller.global_position
 	heal(ball,value)
+	
 		
 func heal(ball,value):
 	var sc :StatController=ball.stat_controller

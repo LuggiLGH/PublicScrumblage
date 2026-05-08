@@ -176,7 +176,7 @@ func grab_died():
 ## Function to deal grapple damage to enemy and nearby enemies
 func grapple_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
-	var dmg_bonus = int(22*pow(meter_manager.meter/100.0,1))
+	var dmg_bonus = int(22*meter_manager.scale_value())
 	var data_dict={"DAMAGE":8+dmg_bonus,
 				"ATTACKER":ball,
 				"VICTIM":victim,
@@ -188,7 +188,7 @@ func grapple_damage(victim):
 				"TYPE":["EXPLOSION"],
 				"SFX":"",
 				"ID":"VEEGRAPPLE",
-				"MISC":{"BURN":dmg_bonus/2}}
+				"MISC":{"BURN":1+4*meter_manager.scale_value()}}
 	EventManager.hit.emit(data_dict)
 
 ## Release what we were grappling if it died

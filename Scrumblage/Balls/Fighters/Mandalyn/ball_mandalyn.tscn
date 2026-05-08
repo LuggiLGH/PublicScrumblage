@@ -217,9 +217,8 @@ enabled = false
 groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 900.0
 bounce_speed_boost = 560.0
-normalizer_rate = 70.0
-bouncable = false
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
+bouncable = false
 
 [node name="Visuals" parent="FistBall/FistBall" unique_id=1576511086 node_paths=PackedStringArray("ball") instance=ExtResource("5_ml0ku")]
 ball = NodePath("..")
@@ -279,9 +278,9 @@ ignore_clash = true
 
 [node name="HitProcessor" type="Node" parent="FistBall/FistBall" unique_id=1787017578 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_ylutg")
+ball = NodePath("..")
 immune = true
 crit_immune = true
-ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponHitbox" method="_on_hiro_ball_body_exited"]

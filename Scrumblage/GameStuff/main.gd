@@ -48,6 +48,7 @@ func _ready():
 	await intro_sequence()
 
 	EventManager.start_round()
+	
 
 func setup_players():
 	if ball1_res:

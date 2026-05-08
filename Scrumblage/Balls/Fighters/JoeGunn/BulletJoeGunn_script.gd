@@ -15,12 +15,10 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	if attacker==ball:
 		delete()
-		if !victim.is_in_group("Main"):
-			if !victim.is_in_group("AntiInteract"):
-				connected.emit(meter_gain*Global.ALT_SCALE)
-				
-			return
-		connected.emit(meter_gain)
+		if !victim.is_in_group("AntiInteract"):
+			connected.emit(meter_gain*victim.get_value_scale())
+			
+		
 		
 
 func delete():

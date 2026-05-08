@@ -1,4 +1,5 @@
 Node
+CanvasModulate
 Sprite2D
 CPUParticles2D
 Node2D
@@ -11,4 +12,3 @@ AudioStreamPlayer2D
 HBoxContainer
 VBoxContainer
 ColorRect
-ScrollContainer

@@ -34,26 +34,8 @@ func sfx_scrape():
 
 @onready var weapon_holder = $"../Rotater/WeaponHolder"
 
-func hit_process(data):
-	var attacker=data["ATTACKER"]
-	var victim = data["VICTIM"]
-	var damage = data["DAMAGE"]
-	if attacker==ball:
-		if victim.is_in_group("AntiInteract"):
-			return
-		var mod=0.75
-		if !victim.is_in_group("Main"):
-			mod=Global.ALT_SCALE
-		#if alive:
-			#meter_manager.gain_meter(damage*mod)
-			#update_sword()
 
-#func update_sword():
-	#weapon_holder.scale=Vector2(1,1)*(0.3+(0.45*meter_scale()))
-	#dmg=8+(8*meter_manager.meter/float(meter_manager.max_meter))
-	#sc.set_base_stat("Ball.velocity",620-200*meter_scale())
-	#sc.set_base_stat("HitboxDamager.knockback",300+200*meter_scale())
-	#sc.set_base_stat("Rotater.bounce_spin_boost",7-6.9*(meter_manager.meter/float(meter_manager.max_meter)))
+			
 @onready var cd: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/CD"
 
 func meter_scale():

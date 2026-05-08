@@ -9,5 +9,4 @@ func start_timer():
 	start=true
 
 func _process(delta):
-	if start:
-		text=str(int(round(EventManager.round_time)))
+	text=str(int(round(EventManager.round_time)))

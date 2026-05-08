@@ -109,7 +109,6 @@ angular_damp_mode = 1
 script = ExtResource("1_xaxfc")
 groups = Array[String](["Minion"])
 bounce_speed_boost = 360.0
-normalizer_rate = 28.0
 
 [node name="VeeScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_eaxni")

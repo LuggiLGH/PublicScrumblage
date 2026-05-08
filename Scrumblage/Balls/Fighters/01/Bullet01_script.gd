@@ -1,5 +1,7 @@
 extends BehaviourScript
 @onready var hitbox = $"../BulletHitbox"
+@onready var hit_gain: Node = $HitGain
+
 signal connected
 var fb_dmg=2
 var meter_gain :float = 6.5
@@ -10,18 +12,6 @@ func _ready():
 func bounced():
 	ball.set_wall_collide(false)
 
-func hit_process(data):
-	var attacker=data["ATTACKER"]
-	var victim = data["VICTIM"]
-	if victim.is_in_group("AntiInteract"):
-		return
-	if attacker==ball:
-		delete()
-		if !victim.is_in_group("Main"):
-			connected.emit(meter_gain*Global.ALT_SCALE)
-				
-			return
-		connected.emit(meter_gain)
 		
 
 func delete():

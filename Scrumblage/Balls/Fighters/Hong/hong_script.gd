@@ -172,12 +172,8 @@ func hit_process(data):
 	if attacker==ball or spawn_list.has(attacker):
 		if attacker.team!=ball.team:
 			return
-		var scaler=1.0
-		
-		if !victim.is_in_group("Main"):
-			scaler=Global.ALT_SCALE
 			
-		StatusEffectManager.set_effect(ball,"COMBO",dmg*10*scaler)
+		StatusEffectManager.set_effect(ball,"COMBO",dmg*10*victim.get_value_scale())
 		
 		if attacker.is_in_group("HongSpearBit"):
 			attacker.queue_free()

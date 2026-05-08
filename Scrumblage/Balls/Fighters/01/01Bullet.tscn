@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_v62of"]
 [ext_resource type="Script" uid="uid://bce3kf2vdryh0" path="res://Balls/Fighters/01/Bullet01_script.gd" id="2_ok6m1"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_b48wt"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_gpmom"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_hovgp"]
 [ext_resource type="Texture2D" uid="uid://c25nsl7ahina6" path="res://Assets/326-3268104_clip-art-black-and-white-download-cannon-ball-clipart-circle.png" id="5_ok6m1"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_6wejk"]
@@ -32,10 +33,13 @@ script = ExtResource("1_v62of")
 groups = Array[String](["Projectile"])
 velocity = 1500.0
 bounce_speed_boost = 0.0
-normalizer_rate = 30.0
 
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
 script = ExtResource("2_ok6m1")
+
+[node name="HitGain" type="Node" parent="BulletScript" unique_id=372844731]
+script = ExtResource("3_gpmom")
+multiplier = 1.625
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_b48wt")
@@ -45,8 +49,6 @@ ball = NodePath("..")
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-type = "PROJECTILE"
-id = "01Bullet"
 
 [node name="Sprite2D" type="Sprite2D" parent="BulletHitbox" unique_id=209735902]
 scale = Vector2(0.1, 0.1)

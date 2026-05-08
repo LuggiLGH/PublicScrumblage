@@ -37,7 +37,6 @@ func prehit(body:BallBodyBase):
 		"CRIT_CHANCE":crit_chance,
 		"CRIT_MULTIPLIER":hitbox_damager.crit_multiplier,
 		"TYPE":hitbox.type,
-		"ID":hitbox.id,
 		"SFX":"res://Sounds/hurt_sfx.wav"}
 			
 	EventManager.hit.emit(data_dict)
@@ -77,11 +76,7 @@ func hit_process(data):
 	if attacker==ball:
 		if victim.is_in_group("AntiInteract"):
 			return
-		if victim.is_in_group("Main"):
-			meter_manager.gain_meter(gain_m)
-			
-		else:
-			meter_manager.gain_meter(gain_m*Global.ALT_SCALE)
+		meter_manager.gain_meter(gain_m*victim.get_value_scale())
 
 var sleep_gain:float=0.5
 
@@ -106,10 +101,7 @@ func _physics_process(delta):
 						continue
 					slept.append(i)
 					
-					if i.is_in_group("Main"):
-						sleep_amount+=sleep_gain
-					else:
-						sleep_amount+=sleep_gain*Global.ALT_SCALE
+					sleep_amount+=sleep_gain*i.get_value_scale()
 					sleep_text()
 	
 	var dir = Global.dir_closest_ball(ball)

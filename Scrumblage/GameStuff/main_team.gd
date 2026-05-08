@@ -82,6 +82,7 @@ func winner_display():
 
 
 func _ready():
+	EventManager.round_time=123
 	hor_offseter+=75
 	offseter+=15
 	Global.team_fight = true

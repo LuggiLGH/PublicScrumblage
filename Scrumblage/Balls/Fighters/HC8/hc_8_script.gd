@@ -24,15 +24,13 @@ func _ready():
 func hit_process(data):
 	var victim = data["VICTIM"]
 	var attacker = data["ATTACKER"]
-	var damage = data["DAMAGE"]
 	var id = data["ID"]
 	
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker==ball and id == "MAIN_HIT":
 		var gain :float= 10
-		if !victim.is_in_group("Main"):
-			gain=gain*Global.ALT_SCALE
+		gain=gain*victim.get_value_scale()
 		for i in spawn_list:
 			i.data_transfer.emit({"ID":"MAIN_HIT","GAIN":gain})
 	

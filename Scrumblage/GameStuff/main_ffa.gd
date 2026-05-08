@@ -19,8 +19,25 @@ func _ready():
 	Global.team_fight = true
 	hor_offseter+=75*2
 	offseter+=15*2
-	super()
+	
 	EventManager.fighter_count_update.connect(arena_update)
+	EventManager.round_time=123
+	
+	$VS.visible = true
+	$Winner.visible = false
+
+	EventManager.won.connect(winner_display)
+
+	setup_players()
+	setup_stats()
+	
+	var arts = get_tree().get_nodes_in_group("SplashArt")
+	setup_splash_arts(arts)
+	setup_names(arts)
+	setup_quotes()
+
+	await intro_sequence()
+	EventManager.start_round()
 
 func arena_update(val):
 	print(val)
@@ -127,9 +144,8 @@ func intro_sequence():
 	
 	p1["SFX_NAME"] = arts[0].name_sound
 	p2["SFX_NAME"] = arts[1].name_sound
-	p3["SFX_NAME"] = arts[2].name_sound
-	p4["SFX_NAME"] = arts[3].name_sound
-
+	p3["SFX_NAME"] = arts[3].name_sound
+	p4["SFX_NAME"] = arts[2].name_sound
 
 	slide_out_and_back($VS/Left, $VS/Left.global_position + Vector2(-offsetter,0))
 	slide_out_and_back($VS/LeftLower, $VS/LeftLower.global_position + Vector2(0,offsetter))
@@ -238,6 +254,7 @@ func get_winner(nodes):
 
 
 func winner_audio(p):
+	print(p)
 	
 	audio_stream_player.stream = p["SFX_NAME"]
 	audio_stream_player.play()

@@ -13,22 +13,14 @@ func _ready():
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
-	var dmg = data["DAMAGE"]
 	var type=data["TYPE"]
 	if type.has("STATUS_EFFECT"):
 		return
 		
 	if victim==ball:
 		meter_gain_rate=base_gain_rate
-	elif attacker==ball:
-		if victim.is_in_group("AntiInteract"):
-			return
+	
 		
-		#if victim.is_in_group("Main"):
-			#meter_manager.gain_meter(15)
-		#else:
-			#meter_manager.gain_meter(15*Global.ALT_SCALE)
-			
 		
 		
 func _process(delta):

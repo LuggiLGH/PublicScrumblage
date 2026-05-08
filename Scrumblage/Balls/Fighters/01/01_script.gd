@@ -236,5 +236,6 @@ func shoot_bullet():
 	newb.set_velocity(dir*1550)
 	newb.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".global_position
 	
+	newb.behaviour_script.hit_gain.meter_manager = meter_manager
 	var script=newb.get_node("BulletScript")
 	script.connected.connect(bullet_connect.bind(newb))

@@ -140,20 +140,14 @@ func hit_process(data):
 		return
 	var gain=15
 	if attacker==ball:
-		if victim.is_in_group("Main"):
-			meter_manager.gain_meter(gain)
-		else:
-			meter_manager.gain_meter(gain*Global.ALT_SCALE)
+		meter_manager.gain_meter(gain*victim.get_value_scale())
 @onready var cpu_particles_2d =$"../ThrusterPivot/CPUParticles2D"
 @onready var cpu_particles_2d_2 = $"../ThrusterPivot/CPUParticles2D2"
 @onready var summer_particles: CPUParticles2D = $"../ThrusterPivot/SummerParticles"
 
 func clash_gain(area):
 	var gain=7.5
-	if area.ball.is_in_group("Main"):
-		meter_manager.gain_meter(gain)
-	else:
-		meter_manager.gain_meter(gain*Global.ALT_SCALE)
+	meter_manager.gain_meter(gain*area.get_value_scale())
 
 
 func crush():

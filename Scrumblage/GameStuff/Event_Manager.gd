@@ -36,6 +36,7 @@ signal s_move
 var round_time:float=99.0
 var round_ongoing=false
 
+
 ## Calls a special move effect to happen
 ## Zooms onto ball and displays a graphic
 func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraphic.png"),sound:String="res://Balls/Fighters/Hiro/Special_Hiro.wav"):
@@ -47,7 +48,7 @@ func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraph
 func start_round():
 	EventManager.round_start.emit()
 	round_ongoing=true
-	round_time=99.0
+	
 	
 ## Emits number of fighters
 signal fighter_count_update

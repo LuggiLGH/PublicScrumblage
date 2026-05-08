@@ -51,10 +51,7 @@ func hit_process(data):
 			StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 			
 		if !victim.is_in_group("Soul"):
-			if victim.is_in_group("Main"):
-				meter_manager.gain_meter(flame_meter_gain)
-			else:
-				meter_manager.gain_meter(flame_meter_gain*Global.ALT_SCALE)
+			meter_manager.gain_meter(flame_meter_gain*victim.get_value_scale())
 				
 	elif attacker==ball and fireball_orbiter.rotation_speed<=rotation_speed:
 		fireball_orbiter.rotation_speed*=-1.0
