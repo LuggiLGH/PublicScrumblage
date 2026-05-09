@@ -134,6 +134,7 @@ func lazer_hit(body, seg_dir: Vector2) -> void:
 			"CRIT_CHANCE":crit_chance,
 			"CRIT_MULTIPLIER":crit_multiplier,
 			"TYPE":["LAZER"],
+			"HITSTOP_OVERRIDE":hitstop_override,
 			"ID":id,
 			"SFX":hurt_sfx,
 			"MUTE":mute_numbers

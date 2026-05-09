@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_fgnek"]
 [ext_resource type="Script" uid="uid://b3v0vfrqyxxf4" path="res://Balls/ball_stat_display_duo.gd" id="20_jli3n"]
 [ext_resource type="Texture2D" uid="uid://om13dxsm6lye" path="res://Assets/hbar_thin.png" id="21_a5y58"]
-[ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://FolderFont.tres" id="22_6ye14"]
+[ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://Fonts/FolderFont.tres" id="22_6ye14"]
 [ext_resource type="Texture2D" uid="uid://c2xk4jxx7c3fm" path="res://Assets/mbar_long.png" id="23_6kke4"]
 [ext_resource type="Texture2D" uid="uid://cw0tg30wrvs36" path="res://Balls/Fighters/Hiro/Hiro_Clack1.png" id="24_ecd7t"]
 [ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Balls/Fighters/Hiro/name_hiro.wav" id="25_sh8uf"]

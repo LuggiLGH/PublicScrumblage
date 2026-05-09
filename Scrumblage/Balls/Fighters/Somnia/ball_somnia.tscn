@@ -21,7 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://srwsiqvojdin" path="res://Balls/Fighters/Somnia/name_somnia.wav" id="20_w10pd"]
 [ext_resource type="Texture2D" uid="uid://cv1tixptmx0i" path="res://Balls/Fighters/Somnia/SomniaVs.png" id="21_67cli"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_gqo1w"]
-[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="22_noe3p"]
+[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="22_noe3p"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0

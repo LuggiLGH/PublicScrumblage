@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_cu6rl"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="3_lrndr"]
 [ext_resource type="Texture2D" uid="uid://5blgn4icnjbi" path="res://Balls/Fighters/Tsumi/Tablet.png" id="5_imaar"]
-[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://SketchFont.tres" id="6_kkq2m"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="6_kkq2m"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_r56ly"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_l701y"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="10_o3wh4"]

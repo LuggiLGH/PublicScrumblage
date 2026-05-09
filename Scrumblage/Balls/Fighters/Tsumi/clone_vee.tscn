@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="7_7h18c"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_bl0st"]
 [ext_resource type="Texture2D" uid="uid://co4nshy3bkge3" path="res://Balls/Fighters/Tsumi/Clone_vee.png" id="9_eaxni"]
-[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://SketchFont.tres" id="10_fynub"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="10_fynub"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="13_m4mt8"]
 [ext_resource type="Texture2D" uid="uid://dilapj1benihd" path="res://Balls/Fighters/Vee/grabhand.png" id="14_dvoc0"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="15_ck5k4"]

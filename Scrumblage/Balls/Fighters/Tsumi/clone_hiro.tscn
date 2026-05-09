@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_vhxy6"]
 [ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="5_nkud6"]
 [ext_resource type="Texture2D" uid="uid://ctpmlgxoomc6h" path="res://Balls/Fighters/Tsumi/Clone_Hiro_Clack1.png" id="6_rdyw8"]
-[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://SketchFont.tres" id="9_nkud6"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="9_nkud6"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_qelvv"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_cxmt8"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_368d8"]

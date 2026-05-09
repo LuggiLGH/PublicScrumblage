@@ -31,7 +31,7 @@
 [ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="23_hbmj1"]
 [ext_resource type="Texture2D" uid="uid://cd7e87mf7b2o4" path="res://Balls/Fighters/Orwyn/OrwynVS.png" id="24_f56fb"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="25_sb0jn"]
-[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="27_ph7ku"]
+[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="27_ph7ku"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0

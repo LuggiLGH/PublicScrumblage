@@ -19,14 +19,17 @@ func set_active(truefalse):
 	lazer_line.lazer_active = truefalse
 	
 	if truefalse:
-		sc.set_base_stat("Rotater.rotation_rate", 0.75)
+		rotater.adjust_a_velocity(2.2)
+		sc.set_base_stat("Rotater.rotation_rate", 0.5)
+		sc.set_base_stat("Rotater.normalizer_rate", 0.65)
 		sc.set_base_stat("Rotater2.rotation_rate", 7)
 		sc.set_base_stat("Ball.velocity", 50.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 10.0)
 	else:
 		sc.set_base_stat("Rotater.rotation_rate", 2)
+		sc.set_base_stat("Rotater.normalizer_rate", 6)
 		sc.set_base_stat("Rotater2.rotation_rate", 3)
-		sc.set_base_stat("Ball.velocity", 240.0)
+		sc.set_base_stat("Ball.velocity", 220.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 200.0)
 
 
@@ -48,7 +51,7 @@ func _physics_process(delta):
 			set_active(true)
 			lazer_sprite.visible=true
 	else:
-		cd -= delta * 1.5
+		cd -= delta * 1.85
 		if cd <= 0.0:
 			set_active(false)
 			lazer_sprite.visible=false

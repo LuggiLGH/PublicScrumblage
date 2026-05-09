@@ -90,7 +90,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 script = ExtResource("6_ym8du")
 ball = NodePath("..")
 rotation_rate = 2.0
-normalizer_rate = 3.0
+normalizer_rate = 2.0
 bounce_spin_boost = 0.0
 spin_dir = 1.0
 
@@ -105,6 +105,7 @@ rotater = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("9_enixm")]
 position = Vector2(78.04001, 0)
+collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../../..")
 
@@ -118,12 +119,15 @@ scale = Vector2(0.3, 0.3)
 texture = ExtResource("13_bxgn6")
 
 [node name="Lazer" type="Line2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon" unique_id=244733734 node_paths=PackedStringArray("ball")]
+visible = false
 position = Vector2(-123.19992, 1.0770476e-05)
 rotation = 3.1415925
 scale = Vector2(3.333333, 3.333333)
 points = PackedVector2Array(0, 0, 100, 0)
 script = ExtResource("2_i43ro")
 ball = NodePath("../../../../../../..")
+damage = 0.5
+tick_wait = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 position = Vector2(-15.040009, 0)
@@ -151,8 +155,8 @@ ball = NodePath("..")
 rotation_rate = 3.0
 normalizer_rate = 5.0
 bounce_spin_boost = 0.0
-stat_name = "Rotater2"
 spin_dir = -1.0
+stat_name = "Rotater2"
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater2" unique_id=949528183 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_bxgn6")
@@ -208,6 +212,7 @@ ball = NodePath("..")
 script = ExtResource("14_7cog4")
 hitprocessor = NodePath("../HitProcessor")
 max_health = 130.0
+overhealth = 5.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("15_6pbgj")

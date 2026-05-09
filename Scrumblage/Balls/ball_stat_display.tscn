@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ccl75mln754qd" path="res://Assets/mbar.png" id="2_8j3cl"]
 [ext_resource type="Texture2D" uid="uid://bfmt6rfvrdbms" path="res://Assets/hbar.png" id="3_4hbh5"]
 [ext_resource type="SystemFont" uid="uid://bxrthawt77otl" path="res://SystemFont.tres" id="3_fos7q"]
-[ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://FolderFont.tres" id="3_jklxh"]
+[ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://Fonts/FolderFont.tres" id="3_jklxh"]
 [ext_resource type="Texture2D" uid="uid://dlbvkn6bn0xx2" path="res://Assets/jane.png" id="4_jklxh"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="6_t2r4s"]
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="7_t2r4s"]
@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="13_8w5aq"]
 [ext_resource type="Texture2D" uid="uid://dfpqng34pkdfm" path="res://Assets/VsTemplate.png" id="13_ocmt4"]
 [ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="14_fos7q"]
-[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="15_ocmt4"]
+[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="15_ocmt4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
 font = ExtResource("3_fos7q")
@@ -160,6 +160,15 @@ tint_progress = Color(0.76, 0.1368, 0.33414662, 1)
 position = Vector2(5.0000005, 4.0000005)
 rotation = 0.13677461
 
+[node name="Frail" type="TextureProgressBar" parent="BattleBar/Healthbar" unique_id=1096384234]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 11.0
+offset_right = 564.0
+offset_bottom = 97.0
+texture_progress = ExtResource("3_4hbh5")
+tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
+
 [node name="Healthbar" type="TextureProgressBar" parent="BattleBar/Healthbar" unique_id=1875357996]
 layout_mode = 0
 offset_left = 84.0
@@ -169,13 +178,6 @@ offset_bottom = 97.0
 value = 100.0
 texture_progress = ExtResource("3_4hbh5")
 tint_progress = Color(0, 0.72, 0.54, 1)
-
-[node name="Frail" type="TextureProgressBar" parent="BattleBar/Healthbar/Healthbar" unique_id=1096384234]
-layout_mode = 0
-offset_right = 480.0
-offset_bottom = 86.0
-texture_progress = ExtResource("3_4hbh5")
-tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
 
 [node name="HealthLabel" type="Label" parent="BattleBar/Healthbar/Healthbar" unique_id=1229604741]
 layout_mode = 0

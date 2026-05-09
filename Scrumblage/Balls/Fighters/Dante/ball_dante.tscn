@@ -15,9 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="15_ipy4t"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="15_kq1fk"]
 [ext_resource type="AudioStream" uid="uid://qs1abn1w7sjj" path="res://Balls/Fighters/Dante/name_dante.wav" id="15_onvyi"]
-[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="16_8pvch"]
+[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="16_8pvch"]
 [ext_resource type="Texture2D" uid="uid://ddot855flkw6t" path="res://Balls/Fighters/Dante/DanteVs.png" id="17_8wqwa"]
-[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="18_bd6ta"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="18_bd6ta"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0

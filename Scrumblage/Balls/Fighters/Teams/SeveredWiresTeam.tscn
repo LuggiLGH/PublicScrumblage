@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bme4n5wgf684l" path="res://Balls/team.gd" id="1_w1d6t"]
 [ext_resource type="PackedScene" uid="uid://bg42ux7vs0uyj" path="res://Balls/Fighters/Teams/win_bubble_team.tscn" id="3_2kdpx"]
-[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="4_ga6e7"]
+[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="4_ga6e7"]
 [ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="4_w1d6t"]
 [ext_resource type="AudioStream" uid="uid://dktitawaxulsn" path="res://Balls/Fighters/Teams/severedwires_teamname.wav" id="5_2kdpx"]
 [ext_resource type="PackedScene" uid="uid://du0d0vqft0wc7" path="res://Balls/Fighters/HC8/ball_hc8.tscn" id="5_ga6e7"]

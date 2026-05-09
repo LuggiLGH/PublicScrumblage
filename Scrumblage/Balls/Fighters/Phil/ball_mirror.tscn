@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_4hkw6"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_bevgd"]
 [ext_resource type="Texture2D" uid="uid://bocws7v4hy0xc" path="res://Balls/Fighters/Phil/whitemirror.png" id="7_y2qjc"]
-[ext_resource type="LabelSettings" uid="uid://bqldsemudjwcs" path="res://OutlineInvertFont.tres" id="9_bevgd"]
+[ext_resource type="LabelSettings" uid="uid://bqldsemudjwcs" path="res://Fonts/OutlineInvertFont.tres" id="9_bevgd"]
 [ext_resource type="Texture2D" uid="uid://bj10woy1yqsh3" path="res://Balls/Fighters/Phil/PhilMirror.png" id="9_y2qjc"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="11_6bqbs"]
 

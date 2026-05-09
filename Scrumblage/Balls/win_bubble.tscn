@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="1_skmew"]
 [ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="2_5moqw"]
-[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="3_5moqw"]
+[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="3_5moqw"]
 
 [node name="WinBubble" type="Node2D" unique_id=347726285]
 z_index = 15

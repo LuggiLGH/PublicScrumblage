@@ -5,7 +5,7 @@ extends BehaviourScript
 @export var max_length: float = 1500.0
 
 var battery = 0.0
-var max_battery = 2
+var max_battery = 1.4
 var laser_active = false
 
 var base_script
@@ -38,4 +38,4 @@ func _process(delta):
 
 	
 func dynamic_width():
-	return 55*pow(battery/max_battery,1.8) 
+	return 35*pow(battery/max_battery,2) 

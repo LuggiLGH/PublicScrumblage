@@ -23,7 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://c2xk4jxx7c3fm" path="res://Assets/mbar_long.png" id="21_aihf8"]
 [ext_resource type="Texture2D" uid="uid://om13dxsm6lye" path="res://Assets/hbar_thin.png" id="22_cla7j"]
 [ext_resource type="Texture2D" uid="uid://58iikslvixpg" path="res://Balls/ModdedFighters/LadyLucky/ladyluckyicon.png" id="23_46bnx"]
-[ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://FolderFont.tres" id="24_xid3f"]
+[ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://Fonts/FolderFont.tres" id="24_xid3f"]
 [ext_resource type="AudioStream" uid="uid://hg3fl4u6hfpb" path="res://Balls/ModdedFighters/LadyLucky/ladynlucky.wav" id="25_wgxhq"]
 [ext_resource type="Texture2D" uid="uid://cgfxy63vwhrce" path="res://Balls/ModdedFighters/LadyLucky/ladylucky.png" id="26_ex2kh"]
 [ext_resource type="PackedScene" uid="uid://dd056qt7btqd1" path="res://Balls/ModdedFighters/LadyLucky/spot_light.tscn" id="27_ephtf"]

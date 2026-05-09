@@ -13,7 +13,6 @@ var effect_list = {
 	"COMBO":preload("res://Balls/Effects/Combo/combo.tscn"),
 	"PETRIFY":preload("res://Balls/Effects/Petrify/petrify.tscn"),
 	"SPOOKED":preload("res://Balls/Effects/Spooked/spooked.tscn"),
-	"BARRIER":preload("res://Balls/Effects/Barrier/barrier.tscn"),
 	"SHATTER":preload("res://Balls/Effects/Shatter/shatter.tscn"),
 	"INSTAHEAL":preload("res://Balls/Effects/Healing/instant_healing.tscn"),
 	"STUNNED":preload("res://Balls/Effects/Stunned/stunned.tscn"),

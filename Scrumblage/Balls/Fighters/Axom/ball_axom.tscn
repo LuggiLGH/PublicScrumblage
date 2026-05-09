@@ -22,7 +22,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="16_ackxd"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="17_t7xax"]
 [ext_resource type="Texture2D" uid="uid://c7w42t6fr7rqe" path="res://Balls/Fighters/Axom/Axom_VS.png" id="19_iwe6b"]
-[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="23_wkkb8"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="23_wkkb8"]
 [ext_resource type="AudioStream" uid="uid://br6un8h3pu0hr" path="res://Balls/Fighters/Axom/name_axom.wav" id="24_j7vwv"]
 [ext_resource type="Texture2D" uid="uid://best7133458si" path="res://Balls/Fighters/Axom/TeethMove.png" id="25_j7vwv"]
 

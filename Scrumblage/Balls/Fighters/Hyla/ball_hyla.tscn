@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_4kcwp"]
 [ext_resource type="AudioStream" uid="uid://5kd4gp0q8rkk" path="res://Balls/Fighters/Hyla/name_hyla.wav" id="12_hvkxw"]
 [ext_resource type="Texture2D" uid="uid://yfr6ksfbduu6" path="res://Balls/Fighters/Hyla/hylaVSART.png" id="13_hvkxw"]
-[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://OutlineFont.tres" id="14_hvkxw"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="14_hvkxw"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="15_hvkxw"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="17_4smkb"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_k0tf4"]

@@ -97,7 +97,7 @@ func _physics_process(delta):
 	
 	if thrustering:
 		
-		sc.set_base_stat("HitboxDamager.crit_chance",0.3)
+		sc.set_base_stat("HitboxDamager.crit_chance",1)
 		var dir = Global.dir_closest_ball(ball)
 		if dir == Vector2.ZERO:
 			return
@@ -123,15 +123,24 @@ func jump():
 	#thrust_count-=1
 	#$"../Rotater".aiming=true
 	thrustering=true
-	if ball.skin=="Default":
-		SoundQueue.play("res://Balls/Fighters/T7/sci-fi-siren_130bpm_F_major.wav")
-	elif ball.skin=="Summer":
-		SoundQueue.play("res://Balls/Fighters/T7/surf-rock-slide-lo-fi.wav")
+	power_sound()
 	#rocket_loop.volume_db=0
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		return
-	#ball.set_velocity(dir*(ball.get_velocity().length()))
+		
+func power_sound():
+	if can_sound==false:
+		return
+	can_sound=false
+	if ball.skin=="Default":
+		SoundQueue.play("res://Balls/Fighters/T7/sci-fi-siren_130bpm_F_major.wav")
+	elif ball.skin=="Summer":
+		SoundQueue.play("res://Balls/Fighters/T7/surf-rock-slide-lo-fi.wav")
+	await delay(2.5)
+	can_sound=true
+
+var can_sound=true
 
 func hit_process(data):
 	var attacker = data.get("ATTACKER",null)

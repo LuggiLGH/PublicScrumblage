@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bg42ux7vs0uyj" path="res://Balls/Fighters/Teams/win_bubble_team.tscn" id="3_jvek3"]
 [ext_resource type="PackedScene" uid="uid://cy7jciygke7j0" path="res://Balls/Fighters/Hong/ball_hong.tscn" id="3_wxum5"]
 [ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="4_jvek3"]
-[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="6_g0pu5"]
+[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="6_g0pu5"]
 
 [node name="TeamBase" type="Node" unique_id=2062444987 node_paths=PackedStringArray("ball1", "ball2")]
 script = ExtResource("1_8ke65")

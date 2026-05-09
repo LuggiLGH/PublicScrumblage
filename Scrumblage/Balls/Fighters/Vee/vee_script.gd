@@ -70,6 +70,8 @@ func hit_process(data):
 			if id == "VEEGRAPPLE":
 				var dmg_bonus = data.get("MISC").get("BURN")
 				await get_tree().process_frame
+				if !is_instance_valid(victim):
+					return
 				StatusEffectManager.set_effect(victim,"BURNING",dmg_bonus,{"SOURCE":ball})
 		
 		## If we are hit and countering, grapple them

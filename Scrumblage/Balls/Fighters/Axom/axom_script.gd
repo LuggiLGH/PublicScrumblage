@@ -53,12 +53,14 @@ func _physics_process(delta):
 			
 	else:
 		meter_manager.lose_meter(22.5*delta)
+		var speed_t = clamp(meter_manager.meter / 100.0, 0.0, 1.0)
+		var swim_speed = lerp(200.0, 850.0, speed_t)
+		sc.set_base_stat("Ball.velocity", swim_speed)
+		
 		if meter_manager.is_empty():
 			swim(false)
 			i_frame=i_frame_length
 			sc.set_base_stat("HitProcessor.immune",true)
-			#bite_strength+=3
-			#health_label.text=str(bite_strength)
 
 	if bite_time>0:
 		bite_time=max(0,bite_time-delta)

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bme4n5wgf684l" path="res://Balls/team.gd" id="1_yqd8r"]
 [ext_resource type="AudioStream" uid="uid://bd8gx2v6g6ape" path="res://Balls/Fighters/Teams/washingmachine_teamname.wav" id="2_yqd8r"]
 [ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="4_gqujg"]
-[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="4_yqd8r"]
+[ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="4_yqd8r"]
 [ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="5_yqd8r"]
 [ext_resource type="PackedScene" uid="uid://bg42ux7vs0uyj" path="res://Balls/Fighters/Teams/win_bubble_team.tscn" id="6_syftm"]
 

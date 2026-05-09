@@ -12,6 +12,13 @@ func _ready():
 func bounced():
 	ball.set_wall_collide(false)
 
+
+		
+func hit_process(data):
+	var attacker=data["ATTACKER"]
+	if attacker==ball:
+		delete()
+		
 		
 
 func delete():

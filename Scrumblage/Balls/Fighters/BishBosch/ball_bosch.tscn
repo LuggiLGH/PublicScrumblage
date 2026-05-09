@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_vyx30"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="16_i6ya1"]
 [ext_resource type="Texture2D" uid="uid://blkere2drjvfb" path="res://Balls/Fighters/BishBosch/Hiro_Clack1.png" id="17_wuijy"]
-[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Meter_bar_font.tres" id="18_f3odd"]
+[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="18_f3odd"]
 [ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Balls/Fighters/Hiro/name_hiro.wav" id="19_w74sy"]
 [ext_resource type="Texture2D" uid="uid://buqlgn866i2xg" path="res://Balls/Fighters/BishBosch/Hiro_ClackVSArt.png" id="20_jh5pl"]
 

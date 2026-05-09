@@ -11,6 +11,7 @@ signal meter_full
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped or !enabled:
 		return
-	meter_manager.gain_meter(gain_rate*delta)
-	if meter_manager.meter>=100:
-		meter_full.emit()
+	if gain_rate<0.0:
+		meter_manager.lose_meter(abs(gain_rate))
+	else:
+		meter_manager.gain_meter(gain_rate*delta)
