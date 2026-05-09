@@ -4,6 +4,8 @@ class_name Mood
 @export var ball:BallBodyBase
 @export var trigger_chance:float=0.2
 @export var effect_offset:float=100
+
+@export var stat_name: String = "Mood"
 var stat_controller:StatController
 var e_time:int
 var tick_check=0.0
@@ -18,18 +20,18 @@ func _enter_tree():
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 	
-	stat_controller.set_base_stat("Mood.trigger_chance",trigger_chance)
-	stat_controller.set_base_stat("Mood.disabled",disabled)
+	stat_controller.set_base_stat(stat_name+".trigger_chance",trigger_chance)
+	stat_controller.set_base_stat(stat_name+".disabled",disabled)
+	
 
 func scaled_offset():
 	return effect_offset*stat_controller.get_stat("Ball.ball_scale")
 
 func update_stats(stat_name,new_val):
-	match stat_name:
-		"Mood.disabled":
-			disabled=new_val
-		"Mood.trigger_chance":
-			trigger_chance=new_val
+	if stat_name == stat_name+".disabled":
+		disabled=new_val
+	elif stat_name== stat_name+".trigger_chance":
+		trigger_chance=new_val
 
 func _physics_process(delta):
 	tick_check=min(60,tick_check+1)

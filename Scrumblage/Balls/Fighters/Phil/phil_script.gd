@@ -212,7 +212,6 @@ func spawn_something(spawner):
 			clone.get_node("Visuals").get_node("HealthLabel").text=str(item_pool[pool_position]["STR"])
 			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]
 			
-				
 		"BOWLING":
 			clone.get_node("Visuals").get_node("StrLabel").text=str(item_pool[pool_position]["STR"])
 			clone.get_node("ContactDamager").contact_damage=item_pool[pool_position]["STR"]

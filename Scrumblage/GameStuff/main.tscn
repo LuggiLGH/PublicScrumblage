@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="2_0xn6e"]
-[ext_resource type="PackedScene" uid="uid://ywyejmpvdqiu" path="res://Balls/Fighters/Kordell/ball_kordell.tscn" id="3_0xn6e"]
+[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="2_0xn6e"]
+[ext_resource type="PackedScene" uid="uid://b5mjyoykg0o81" path="res://Balls/ModdedFighters/LadyLucky/ball_lady.tscn" id="3_es2f0"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
 [ext_resource type="Texture2D" uid="uid://cxvt850wq3qyv" path="res://Assets/Cloud_Test.png" id="4_ryguw"]
@@ -44,7 +44,7 @@ size = Vector2(2180, 241.99992)
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
 ball1_res = ExtResource("2_0xn6e")
-ball2_res = ExtResource("3_0xn6e")
+ball2_res = ExtResource("3_es2f0")
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1220041842]
 z_index = -99

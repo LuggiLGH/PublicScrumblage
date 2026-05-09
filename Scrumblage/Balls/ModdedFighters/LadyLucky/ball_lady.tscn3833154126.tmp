@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://dn0utxqegxyp2"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_dxpbu"]
+[ext_resource type="Script" uid="uid://byiy3n3bxjey5" path="res://Balls/ModdedFighters/LadyLucky/ladylucky_script.gd" id="2_dxpbu"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_c25u0"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_lklaw"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_xs1my"]
+[ext_resource type="Texture2D" uid="uid://dw6hxvlv8mb87" path="res://Balls/ModdedFighters/LadyLucky/ladyidle.png" id="6_omtnl"]
+[ext_resource type="Texture2D" uid="uid://bkexn12eurbju" path="res://Balls/ModdedFighters/LadyLucky/ladyhurt.png" id="7_57w5p"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="8_n0uoa"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="9_h3p18"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="10_f6bn8"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_w33v7"]
+[ext_resource type="Texture2D" uid="uid://c11tntfiytslb" path="res://Balls/ModdedFighters/LadyLucky/ladyweapon.png" id="12_ontih"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_ai3j6"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_yap5i"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="15_syc2x"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_rror8"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_fys5b"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_7rjqe"]
+[ext_resource type="Texture2D" uid="uid://c2xk4jxx7c3fm" path="res://Assets/mbar_long.png" id="19_lklaw"]
+[ext_resource type="Texture2D" uid="uid://dw0riwruy8k8t" path="res://Balls/ModdedFighters/Smacky/Smacky.png" id="19_nsbse"]
+[ext_resource type="AudioStream" uid="uid://e32lcme03dmb" path="res://Balls/ModdedFighters/Smacky/name_smacky.wav" id="20_fwc8b"]
+[ext_resource type="Texture2D" uid="uid://om13dxsm6lye" path="res://Assets/hbar_thin.png" id="20_xs1my"]
+[ext_resource type="Texture2D" uid="uid://cgfxy63vwhrce" path="res://Balls/ModdedFighters/LadyLucky/ladylucky.png" id="21_3n0em"]
+[ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://FolderFont.tres" id="21_omtnl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cibg1"]
+size = Vector2(14, 166)
+
+[node name="LadyBall" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_dxpbu")
+bounce_speed_boost = 320.0
+
+[node name="LadyScript" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_dxpbu")
+
+[node name="GainHit" type="Node" parent="LadyScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("3_c25u0")
+id = "Sword"
+multiplier = 20.0
+meter_manager = NodePath("../../MeterManager")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_lklaw")
+ball = NodePath("..")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_xs1my")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+texture = ExtResource("6_omtnl")
+
+[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+texture = ExtResource("7_57w5p")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
+script = ExtResource("8_n0uoa")
+ball = NodePath("..")
+rotation_rate = 4.5
+bounce_spin_boost = 4.0
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
+position = Vector2(76, 0)
+script = ExtResource("9_h3p18")
+ball = NodePath("../..")
+
+[node name="WeaponFlipper" type="Node2D" parent="Rotater/WeaponHolder" unique_id=811104591 node_paths=PackedStringArray("rotater")]
+script = ExtResource("10_f6bn8")
+rotater = NodePath("../..")
+
+[node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("11_w33v7")]
+position = Vector2(51.04, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
+position = Vector2(-1, 0)
+
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
+position = Vector2(21.960007, 5)
+rotation = 0.025918605
+scale = Vector2(0.54285717, 0.5428571)
+texture = ExtResource("12_ontih")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
+position = Vector2(38.96, 3)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_cibg1")
+
+[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
+script = ExtResource("13_ai3j6")
+ball = NodePath("../../../../..")
+cleave = true
+
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_yap5i")
+ball = NodePath("../../../../..")
+id = "Sword"
+directional_strength = 0.179
+
+[node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("15_syc2x")]
+ball = NodePath("..")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("16_rror8")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 50.0
+
+[node name="MeterManager" type="Node" parent="." unique_id=315959434]
+script = ExtResource("17_fys5b")
+
+[node name="StatsUI" type="Node" parent="." unique_id=137483384]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("18_7rjqe")]
+offset_left = 44.0
+offset_top = 143.0
+offset_right = 84.0
+offset_bottom = 183.0
+
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+text = "SMACKY THE TEMPLATE"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+text = "SMACKY SMACK SMALL.
+THEN SMACK BIG!
+USE SMACKY AS TEMPLATE FOR MELEE FIGHTERS!"
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Template"
+
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="1" unique_id=368834551]
+offset_left = 98.0
+offset_right = 465.0
+texture_under = ExtResource("19_lklaw")
+texture_progress = ExtResource("19_lklaw")
+
+[node name="HealthChaser" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="0" unique_id=656825114]
+texture_under = ExtResource("20_xs1my")
+texture_progress = ExtResource("20_xs1my")
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="1" unique_id=1875357996]
+texture_progress = ExtResource("20_xs1my")
+
+[node name="Frail" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="0" unique_id=1096384234]
+texture_progress = ExtResource("20_xs1my")
+
+[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="1" unique_id=1229604741]
+offset_left = 14.0
+offset_top = -11.0
+offset_right = 136.0
+offset_bottom = 47.0
+
+[node name="Healthbar2" type="Control" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="2" unique_id=1686931396]
+anchors_preset = 0
+offset_left = 227.0
+offset_right = 267.0
+offset_bottom = 40.0
+
+[node name="HealthChaser" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar2" index="0"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 11.0
+offset_right = 564.0
+offset_bottom = 97.0
+step = 0.01
+value = 100.0
+texture_under = ExtResource("20_xs1my")
+texture_progress = ExtResource("20_xs1my")
+tint_under = Color(0.13870001, 0.18145, 0.19, 1)
+tint_progress = Color(0.76, 0.1368, 0.33414662, 1)
+
+[node name="Weapons" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar2/HealthChaser" index="0"]
+position = Vector2(5.0000005, 4.0000005)
+rotation = 0.13677461
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar2" index="1"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 11.0
+offset_right = 564.0
+offset_bottom = 97.0
+value = 100.0
+texture_progress = ExtResource("20_xs1my")
+tint_progress = Color(0, 0.72, 0.54, 1)
+
+[node name="Frail" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar2/Healthbar" index="0"]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 86.0
+texture_progress = ExtResource("20_xs1my")
+tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
+
+[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar2/Healthbar" index="1"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -11.0
+offset_right = 136.0
+offset_bottom = 47.0
+text = "100"
+label_settings = ExtResource("21_omtnl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("19_nsbse")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("20_fwc8b")
+name_text = "SMACKY"
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -433.0
+offset_top = -355.0
+offset_right = 829.0
+offset_bottom = 1045.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("21_3n0em")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.03661562, 0.30190566, 0.48344257, 1)
+grid_value = Vector2(-0.99310344, 0.9724138)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
+offset_left = -144.0
+offset_top = 141.0
+offset_right = -104.0
+offset_bottom = 181.0
+grid_value = Vector2(-0.99310344, 0.9724138)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.50980395, 0.50980395, 0.50980395, 1)
+text = "\"SMACKY\""
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
+[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

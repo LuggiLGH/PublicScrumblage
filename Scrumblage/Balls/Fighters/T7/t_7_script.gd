@@ -27,7 +27,8 @@ func _ready():
 		$"../Visuals/Default".texture=load("res://Balls/Fighters/T7/t7main_summer.png")
 		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
 		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerTextureRect".visible=true
-		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture = load("res://Balls/Fighters/T7/t7main_summer.png")
+		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/SummerWeapon".visible=true
+		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
 func check_crush(val):
 	if val<=20:
 		crush()
@@ -147,7 +148,7 @@ func hit_process(data):
 
 func clash_gain(area):
 	var gain=7.5
-	meter_manager.gain_meter(gain*area.get_value_scale())
+	meter_manager.gain_meter(gain*area.ball.get_value_scale())
 
 
 func crush():

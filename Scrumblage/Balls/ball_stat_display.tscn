@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://c02icu7mfdkdx" path="res://Assets/FolderDescription.png" id="8_xnscd"]
 [ext_resource type="Script" uid="uid://ius8p7a0fle7" path="res://GameStuff/splashart.gd" id="9_v81r7"]
 [ext_resource type="Script" uid="uid://cpnf3mthdow5k" path="res://Balls/status_displayer.gd" id="10_ocmt4"]
-[ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Balls/Fighters/Mandalyn/name_mandalyn.wav" id="10_xnscd"]
-[ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="11_iwjtb"]
 [ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="11_xnscd"]
+[ext_resource type="AudioStream" uid="uid://e32lcme03dmb" path="res://Balls/ModdedFighters/Smacky/name_smacky.wav" id="12_ocmt4"]
 [ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="13_8w5aq"]
+[ext_resource type="Texture2D" uid="uid://dfpqng34pkdfm" path="res://Assets/VsTemplate.png" id="13_ocmt4"]
 [ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="14_fos7q"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://win_quote_font.tres" id="15_ocmt4"]
 
@@ -223,16 +223,16 @@ offset_top = -57.0
 offset_right = 1303.0
 offset_bottom = -57.0
 script = ExtResource("9_v81r7")
-name_sound = ExtResource("10_xnscd")
+name_sound = ExtResource("12_ocmt4")
 
 [node name="TextureRect" type="TextureRect" parent="VsSplash/SPLASHART" unique_id=1997730014]
 light_mask = 1024
 layout_mode = 0
-offset_left = -526.0
+offset_left = -566.0
 offset_top = -410.0
-offset_right = 474.0
+offset_right = 514.0
 offset_bottom = 990.0
-texture = ExtResource("11_iwjtb")
+texture = ExtResource("13_ocmt4")
 expand_mode = 4
 stretch_mode = 4
 
