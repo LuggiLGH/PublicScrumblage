@@ -21,5 +21,5 @@ func hit_process(data):
 	if victim==behaviour_script.ball:
 		meter_manager.gain_meter(dmg*multiplier)
 	
-		gained.emit()
+		gained.emit(meter_manager.meter)
 	

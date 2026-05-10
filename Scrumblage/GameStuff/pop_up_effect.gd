@@ -14,3 +14,7 @@ func animate():
 
 func set_text(text):
 	$Label.text=text
+
+func _ready() -> void:
+	
+	light_mask=0

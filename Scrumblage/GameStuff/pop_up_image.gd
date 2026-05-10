@@ -37,3 +37,6 @@ func emote():
 	await emote_tween.finished
 	queue_free()
 	
+func _ready() -> void:
+	
+	light_mask=0

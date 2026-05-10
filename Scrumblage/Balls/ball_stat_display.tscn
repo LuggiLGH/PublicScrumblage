@@ -169,6 +169,15 @@ offset_bottom = 97.0
 texture_progress = ExtResource("3_4hbh5")
 tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
 
+[node name="Overhealth" type="TextureProgressBar" parent="BattleBar/Healthbar" unique_id=138407658]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 11.0
+offset_right = 564.0
+offset_bottom = 97.0
+texture_progress = ExtResource("3_4hbh5")
+tint_progress = Color(0, 0.69803923, 0.7254902, 1)
+
 [node name="Healthbar" type="TextureProgressBar" parent="BattleBar/Healthbar" unique_id=1875357996]
 layout_mode = 0
 offset_left = 84.0

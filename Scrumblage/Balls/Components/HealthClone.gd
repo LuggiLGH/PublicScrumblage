@@ -7,15 +7,13 @@ const OVERHEALTHFONT = preload("uid://dsnvdmonkoeq8")
 const OUTLINE_INVERT_FONT = preload("uid://bqldsemudjwcs")
 
 func update_font():
-	if health_component.armor>0:
-		label_settings=OUTLINE_INVERT_FONT
-		return
 	if health_component.overhealth>0.0:
-		label_settings=OVERHEALTHFONT
+		label_settings = OVERHEALTHFONT
 		return
 	label_settings = OUTLINE_FONT
 
 func _enter_tree():
+	light_mask=0
 	if health_component==null:
 		queue_free()
 		return
@@ -34,12 +32,19 @@ func immune_set(truefalse):
 func _ready():
 	if health_component==null:
 		return
-	health_component.overhealth_changed.connect(update_font)
+	health_component.overhealth_changed.connect(update_font.unbind(1))
+	health_component.health_changed.connect(update_font.unbind(1))
 	update_health(health_component.health)
+	update_font()
 	
 func update_health(val):
-	if val>=1 or val==0:
-		val=int(floor(val))
-	else:
-		val = floor(val*10.0)/10.0
-	text=str(val)
+	if health_component.overhealth > 0:
+		val = health_component.overhealth
+		if val >= 1 or val == 0:
+			val = int(floor(val))
+		else:
+			val = floor(val * 10.0) / 10.0
+			
+	elif health_component.armor > 0:
+		val = health_component.armor
+	text = str(val)

@@ -18,7 +18,7 @@ func _ready():
 ## Connecting the gained signal lets us check if our meter is every full from it
 ## To trigger a spawn. We use spawn_thing
 ## Check boomyboomer to see what boomer's code looks like
-func spawn():
+func spawn(value):
 	if meter_manager.is_full():
 		var new_thing = spawn_thing(BOOMYBOOMER)
 		meter_manager.clear_meter()

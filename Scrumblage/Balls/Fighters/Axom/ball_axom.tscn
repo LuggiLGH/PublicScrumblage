@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://nr2ava3vlru6" path="res://Balls/Fighters/Axom/axom_script.gd" id="2_8taed"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_tbgl5"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_f71bn"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="5_paf82"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="5_j7vwv"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_xhc4q"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="6_57p8m"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="6_j7vwv"]
@@ -56,7 +56,6 @@ script = ExtResource("1_ulrvk")
 ball_scale = 1.1
 velocity = 320.0
 bounce_speed_boost = 600.0
-normalizer_rate = 30.0
 
 [node name="AxomScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_8taed")
@@ -77,7 +76,7 @@ ball = NodePath("..")
 
 [node name="Visuals2" type="Node2D" parent="." unique_id=487229136 node_paths=PackedStringArray("ball")]
 visible = false
-script = ExtResource("5_paf82")
+script = ExtResource("5_j7vwv")
 ball = NodePath("..")
 
 [node name="PointLight2D" type="PointLight2D" parent="Visuals2" unique_id=424015137]

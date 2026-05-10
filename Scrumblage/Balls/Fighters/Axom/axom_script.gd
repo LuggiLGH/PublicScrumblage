@@ -53,8 +53,7 @@ func _physics_process(delta):
 			
 	else:
 		meter_manager.lose_meter(22.5*delta)
-		var speed_t = clamp(meter_manager.meter / 100.0, 0.0, 1.0)
-		var swim_speed = lerp(200.0, 850.0, speed_t)
+		var swim_speed = lerp(200.0, 1050.0, meter_manager.scale_value())
 		sc.set_base_stat("Ball.velocity", swim_speed)
 		
 		if meter_manager.is_empty():
@@ -93,7 +92,7 @@ func swim(truefalse:bool):
 		ball.add_to_group("Invisible")
 		swimming=true
 		#sc.set_base_stat("Mood.disabled",true)
-		sc.set_base_stat("Ball.velocity",850)
+		sc.set_base_stat("Ball.velocity",1050)
 		sc.set_base_stat("HitProcessor.immune",true)
 		ball.set_collision_layer_value(5,false)
 		ball.set_collision_layer_value(6,false)

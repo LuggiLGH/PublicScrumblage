@@ -212,7 +212,8 @@ ball = NodePath("..")
 script = ExtResource("14_7cog4")
 hitprocessor = NodePath("../HitProcessor")
 max_health = 130.0
-overhealth = 5.0
+overhealth = 50.0
+armor = 3
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("15_6pbgj")

@@ -21,6 +21,7 @@ func _ready():
 	EventManager.critted.connect(crit_visual)
 
 func hurt_visual():
+	
 	if hurt_switch:
 		play("Hurt")
 	

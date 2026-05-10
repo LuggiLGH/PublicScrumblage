@@ -146,8 +146,23 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("2_iedn4")
 
 [node name="HealthLabel" parent="." unique_id=1931190732 instance=ExtResource("7_l4iio")]
+light_mask = 0
 offset_left = -43.0
 offset_top = 43.0
 offset_right = 43.0
 offset_bottom = 112.0
 metadata/_edit_use_anchors_ = true
+
+[node name="Armor" type="PointLight2D" parent="." unique_id=1949969604]
+visible = false
+scale = Vector2(0.6, 0.6)
+color = Color(0.8672927, 0.65544546, 0.4769438, 1)
+blend_mode = 2
+texture = ExtResource("2_iedn4")
+
+[node name="Overhealth" type="PointLight2D" parent="." unique_id=2070691592]
+visible = false
+scale = Vector2(0.6, 0.6)
+color = Color(0.5288358, 0.8772193, 0.99327904, 1)
+blend_mode = 2
+texture = ExtResource("2_iedn4")

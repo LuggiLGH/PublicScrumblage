@@ -1,4 +1,3 @@
-## Main node that manages ui
 extends Control
 @onready var ball:BallBodyBase = $"../.."
 @onready var hit_processor:HitProcessor=$"../../HitProcessor"
@@ -10,7 +9,7 @@ extends Control
 @export var health_label:Node
 @export var health_chaser:TextureProgressBar
 @onready var status_displayer: Control = $BattleBar/StatusDisplayer
-
+@onready var overhealth: TextureProgressBar = $BattleBar/Healthbar/Overhealth
 signal max_health
 var frail_amount: float = 0.0
 
@@ -23,7 +22,7 @@ func _ready():
 	health_manager.health_setted.connect(health_setted)
 	health_manager.hitprocessor.set_damage_scale.connect(update_resistance)
 	ball.set_dodge_rate.connect(update_dodge_rate)
-	
+	health_manager.armor_changed.connect(_update_bar_color.unbind(1))
 	health_manager.overhealth_changed.connect(_update_bar_color.unbind(1))
 	hit_processor.set_immune.connect(_update_bar_color.unbind(1))
 
@@ -34,53 +33,83 @@ func update_dodge_rate(value):
 	status_displayer.update_wide("res://Assets/Wing.png",int((value)*100))
 
 func health_setted():
-	healthbar.max_value = health_manager.max_health
-	frailbar.max_value = health_manager.max_health
-	health_chaser.max_value = health_manager.max_health
-	health_chaser.value = health_manager.max_health
+	var display_max = health_manager.max_health + max(health_manager.overhealth, 0.0)
+	healthbar.max_value = display_max
+	frailbar.max_value = display_max
+	health_chaser.max_value = display_max
+	overhealth.max_value = display_max
+	health_chaser.value = display_max
 
 func _update_bar_color():
 	if hit_processor.immune:
-		healthbar.tint_progress = Color("bda926ff")
-	elif health_manager.overhealth > 0:
-		healthbar.tint_progress = Color("2a8fff")
-		
+		healthbar.tint_progress = Color("ced537ff")
+	#elif health_manager.overhealth > 0:
+		#healthbar.tint_progress = Color("2a8fff")
+	#elif health_manager.armor > 0:
+		#healthbar.tint_progress = Color("d96d30ff")
 	else:
-		healthbar.tint_progress = Color("00b88a")
-
-
+		healthbar.tint_progress = Color("00a569ff")
 
 func health_changed(health):
 	health_label.text = str(health)
 	_update_bars(health)
 
 func _update_bars(health: float):
-	# Frailbar always equals current health (drawn behind healthbar)
-	frailbar.value = health
-	# Healthbar is visually reduced by frail_amount, floored at 0
-	var frail_sub = frail_amount
-	if health_manager.overhealth>0.0:
-		frail_sub=0.0
-	healthbar.value = max(health - frail_sub, 0.0)
+	## max_value of healthbar
+	## effectively where we sit at
+	var current_size = health_manager.health + health_manager.overhealth
+	## By dividing current size by max_health
+	var scaled = current_size / health_manager.max_health
+	
+	var display_max = max(current_size,health_manager.max_health)
+	
+	healthbar.max_value = display_max
+	frailbar.max_value = display_max
+	health_chaser.max_value = display_max
+	overhealth.max_value = display_max
+	
+	
+	var overhealth_val = health_manager.overhealth
+	
+	var sub_frail = frail_amount
+	var display_overhealth = overhealth_val
+	var display_health = health_manager.health
+	
+	if sub_frail>0.0:
+		## Lower overhealth by frail value
+		## If it's positive, then we ussed up subfrail
+		## If negative, we have leftovers
+		display_overhealth -= sub_frail
+		if display_overhealth>0:
+			sub_frail=0.0
+		else:
+			sub_frail=abs(display_overhealth)
+			display_overhealth=0.0
+	
+	if sub_frail>0.0:
+		display_health-=sub_frail
+	
+	overhealth.value = health + display_overhealth
+	healthbar.value = display_health
+	
+	frailbar.value = health + overhealth_val
+
 
 func meter_change(value):
 	meterbar.value = value
 
 func _process(_delta):
-	health_chaser.value = max(healthbar.value, health_chaser.value - 0.15)
+	var target = overhealth.value if health_manager.overhealth > 0.0 else healthbar.value
+	health_chaser.value = max(target, health_chaser.value - 0.15)
 
 func status_visual(callable_str, value):
 	Callable(self, callable_str).call(value)
 
-
 ## EVERYTHING UNDER HERE IS SPECIFIC SPECIAL VISUAL EFFECTS FOR STATUS
-
-
 func purple_bar(value):
 	if value == -1:
 		frail_amount = 0.0
 	else:
 		frail_amount = value
-	# Refresh bars with current health
 	if health_manager:
 		_update_bars(health_manager.health)

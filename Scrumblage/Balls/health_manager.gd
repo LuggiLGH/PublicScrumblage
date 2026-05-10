@@ -14,8 +14,9 @@ var health:int=100
 ## Set max health
 @export var max_health:float=100
 @export var overhealth:float=0.0
+@export var armor:int=0
 
-@export var stat_name:String="HealthManager"
+var stat_name:String="HealthManager"
 
 signal health_lost
 signal health_changed
@@ -24,9 +25,13 @@ signal set_enable
 signal damaged
 signal health_setted
 signal overhealth_changed 
+signal armor_changed
 var stat_controller:StatController
 
 
+func set_armor(val):
+	stat_controller.set_base_stat(stat_name+".armor",val)
+	
 func set_overhealth(val):
 	stat_controller.set_base_stat(stat_name+".overhealth",val)
 	
@@ -42,6 +47,7 @@ func _ready():
 	stat_controller.set_base_stat(stat_name+".health",health)
 	stat_controller.set_base_stat(stat_name+".max_health",max_health)
 	stat_controller.set_base_stat(stat_name+".overhealth",overhealth)
+	stat_controller.set_base_stat(stat_name+".armor",armor)
 	
 	EventManager.round_end.connect(decay_destruct)
 
@@ -71,6 +77,9 @@ func update_stats(stat,new_val):
 	elif stat_name+".overhealth"==stat:
 		overhealth=new_val
 		overhealth_changed.emit(overhealth)
+	elif stat_name+".armor"==stat:
+		armor=new_val
+		armor_changed.emit(armor)
 
 func hurt(dmg, critted):
 	if !EventManager.round_ongoing:
@@ -81,6 +90,9 @@ func hurt(dmg, critted):
 		stat_controller.set_base_stat(stat_name + ".overhealth", max(overhealth - dmg, 0))
 		if overflow > 0:
 			stat_controller.set_base_stat(stat_name + ".health", max(health - overflow, 0))
+	elif armor > 0:
+		stat_controller.set_base_stat(stat_name + ".armor", max(armor - 1, 0))
+	
 	else:
 		stat_controller.set_base_stat(stat_name + ".health", max(health - dmg, 0))
 	

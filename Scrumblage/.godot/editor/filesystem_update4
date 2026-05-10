@@ -32,3 +32,14 @@ res://Balls/health_label.tscn
 res://Fonts/OutlineInvertFont.tres
 res://Balls/Fighters/Axom/axom_script.gd
 res://Balls/Fighters/Vee/vee_script.gd
+res://Balls/Fighters/visuals.tscn
+res://Balls/visual_ball.gd
+res://Balls/visual_player.gd
+res://Balls/Fighters/Axom/ball_axom.tscn
+res://GameStuff/pop_up_image.gd
+res://GameStuff/pop_up_effect.gd
+res://GameStuff/pop_up_image.tscn
+res://GameStuff/pop_up_effect.tscn
+res://Balls/ModdedFighters/Boomy/boomy_script.gd
+res://Balls/Fighters/Hyla/hyla_script.gd
+res://Balls/Components/meter_GainHurt.gd

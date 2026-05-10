@@ -19,7 +19,7 @@ func _ready():
 	ball.bounce.connect(gain_speed)
 	hit_processor.damaged.connect(halt)
 	update_scale()
-	$GainHurt.gained.connect(update_scale)
+	$GainHurt.gained.connect(update_scale.unbind(1))
 	
 	
 func powerup_boost(data):

@@ -11,6 +11,7 @@ process_mode = 3
 script = ExtResource("1_8o1mx")
 
 [node name="Label" type="Label" parent="." unique_id=1158800306]
+light_mask = 0
 z_index = 6
 offset_left = -40.0
 offset_top = -35.0
