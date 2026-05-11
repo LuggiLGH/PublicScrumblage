@@ -10,20 +10,21 @@ var ball:BallBodyBase
 @export var visuals:Node2D
 ## Plays hurt sprite on being hurt
 @export var hurt_switch:bool=true
+signal current_visual
 
 func _enter_tree():
 	ball=visuals.ball
 	
 func _ready():
-	
+	current_visual.emit("Default")
 	play("Default")
 	ball.got_hit.connect(hurt_visual)
 	EventManager.critted.connect(crit_visual)
 
 func hurt_visual():
-	
 	if hurt_switch:
 		play("Hurt")
+		current_visual.emit("Hurt")
 	
 	hurttime=Time.get_ticks_usec()
 	var tracktime=hurttime
@@ -35,6 +36,7 @@ func hurt_visual():
 	if tracktime!=hurttime:
 		return
 	play("Default")
+	current_visual.emit("Default")
 	
 func crit_visual(body):
 	if body==ball:

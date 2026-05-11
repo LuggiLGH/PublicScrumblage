@@ -5,10 +5,15 @@ var hit_processor:HitProcessor
 const OUTLINE_FONT = preload("uid://cup76ope8qaow")
 const OVERHEALTHFONT = preload("uid://dsnvdmonkoeq8")
 const OUTLINE_INVERT_FONT = preload("uid://bqldsemudjwcs")
+const ARMORFONT = preload("uid://1jlg0bquv8ko")
+
 
 func update_font():
 	if health_component.overhealth>0.0:
 		label_settings = OVERHEALTHFONT
+		return
+	if health_component.armor>0:
+		label_settings = ARMORFONT
 		return
 	label_settings = OUTLINE_FONT
 
@@ -19,7 +24,9 @@ func _enter_tree():
 		return
 	if disable:
 		return
-	health_component.health_changed.connect(update_health)
+	health_component.health_changed.connect(update_health.unbind(1))
+	health_component.armor_changed.connect(update_health.unbind(1))
+	health_component.overhealth_changed.connect(update_health.unbind(1))
 	hit_processor=health_component.hitprocessor
 	hit_processor.set_immune.connect(immune_set)
 
@@ -32,12 +39,14 @@ func immune_set(truefalse):
 func _ready():
 	if health_component==null:
 		return
+	health_component.armor_changed.connect(update_font.unbind(1))
 	health_component.overhealth_changed.connect(update_font.unbind(1))
 	health_component.health_changed.connect(update_font.unbind(1))
-	update_health(health_component.health)
+	update_health()
 	update_font()
 	
-func update_health(val):
+func update_health():
+	var val = health_component.health
 	if health_component.overhealth > 0:
 		val = health_component.overhealth
 		if val >= 1 or val == 0:

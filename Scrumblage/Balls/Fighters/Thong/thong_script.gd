@@ -114,7 +114,7 @@ func charge():
 		return
 	charge_hit_list.clear()
 	triggered=true
-	sc.set_base_stat("Mood.trigger_chance",0)
+	sc.set_base_stat("Mood.disabled",true)
 	await delay(0.4)
 	SoundQueue.play("res://Sounds/acceleration-sfx_G_minor.wav")
 	await delay(0.4)
@@ -132,7 +132,7 @@ func charge_start():
 	active=true
 	weapon.visible=false
 	weapon_2.visible=true
-	sc.set_base_stat("Ball.velocity",1300)
+	sc.set_base_stat("Ball.velocity",1200)
 	sc.set_base_stat("Rotater.rotation_rate",0.01)
 	sc.set_base_stat("Rotater.normalizer_rate",100)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
@@ -162,7 +162,7 @@ func charge_end():
 	sc.set_base_stat("HitboxDamager.self_knockback",150.0)
 	sc.set_base_stat("HitboxDamager.knockback",100.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
-	sc.set_base_stat("Mood.trigger_chance",0.2)
+	sc.set_base_stat("Mood.disabled",false)
 
 
 func _physics_process(delta):

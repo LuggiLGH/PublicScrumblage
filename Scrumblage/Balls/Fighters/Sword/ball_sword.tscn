@@ -69,7 +69,6 @@ script = ExtResource("1_iri5v")
 ball_scale = 0.85
 velocity = 1000.0
 bounce_speed_boost = 0.0
-normalizer_rate = 100.0
 bounce_sfx = "res://Sounds/earclack_bounce.wav"
 grav_ignore_ceiling = false
 
@@ -84,13 +83,14 @@ knockback_scale = 0.0
 [node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_gwubh")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals2" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals2/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("6_0umjq")
 
-[node name="Hurt" parent="Visuals2" index="3" unique_id=1323781346]
-visible = true
+[node name="Hurt" parent="Visuals2" index="3" unique_id=81481545]
 position = Vector2(0.2154696, -1.1920929e-07)
+
+[node name="Hurt" parent="Visuals2/Hurt" index="0" unique_id=1323781346]
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("6_0umjq")
 
@@ -107,11 +107,9 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = ExtResource("6_iri5v")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_d3edf")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 6.3
 normalizer_rate = 10.0
 bounce_spin_boost = 0.0
@@ -147,7 +145,7 @@ damage = 1
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.0
-hurt_sfx = "res://Sounds/sword_stab.wav"
+hurt_sfx = "res://Balls/Fighters/Sword/sword_stab.wav"
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
@@ -193,7 +191,7 @@ visible = false
 [node name="HealthChaser" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="0" unique_id=656825114]
 visible = false
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="1" unique_id=1875357996]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="4" unique_id=1875357996]
 texture_progress = null
 
 [node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="0" unique_id=1229604741]
@@ -241,7 +239,7 @@ texture = ExtResource("19_gwubh")
 expand_mode = 0
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.30516887, 0.5487712, 0.185938, 1)
+modulate = Color(0.30516887, 0.5628931, 0.19770625, 1)
 grid_value = Vector2(-0.97931033, -0.99310344)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

@@ -31,9 +31,6 @@ class_name HitProcessor
 ## Scale the knockback force they recieve
 @export var knockback_scale:float=1.0
 
-## Base hurt sfx
-@export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
-
 ## Mute damage numbers from appearing
 @export var mute_numbers:bool=false
 
@@ -88,6 +85,7 @@ func update_stats(stat_name,new_val):
 		"HitProcessor.knockback_scale":
 			knockback_scale=new_val
 	
+signal hit_data_extend
 ## Hit registration called when hit signal emitted
 func hit_reg(data):
 	##If we are immune ignore
@@ -201,25 +199,14 @@ func hit_reg(data):
 			dmg = int(dmg)
 			
 			
-		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"MISC":misc,"NEGATED_DMG":negated_damage}
+		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"MISC":misc,
+		"NEGATED_DMG":negated_damage,"SFX":sfx}
+		
 		
 		
 		EventManager._successfully_damaged_.emit(success_data)
-		
-		##PLAYING HIT NOISE
-		if dmg!=0.0 or true:
-			if !critted:
-				var volume_mod=1.0
-				var pitch_mod=1.0
-				##If no sfx were sent, we dont play sound
-				##Else we play the sound they sent
-				if sfx!="":
-					if reduced:
-						volume_mod=0.65
-						pitch_mod=0.7
-				
-					SoundQueue.play(sfx,pitch_mod+0.25*(randf()-0.5),volume_mod)
-			damaged.emit(dmg,critted)
+		damaged.emit(dmg,critted)
+		hit_data_extend.emit(data)
 			
 	##If we hit someone
 	elif attacker==ball:

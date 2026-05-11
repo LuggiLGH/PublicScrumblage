@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="3_f0wgs"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
-[ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="6_jy7he"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o3q2s"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_6awak"]
 [ext_resource type="Script" uid="uid://d3iu3bhlkx5eo" path="res://GameStuff/vs_solo.gd" id="8_jy7he"]
+[ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="8_rsqdb"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="9_3s3n0"]
 [ext_resource type="Texture2D" uid="uid://ctv1h2ph2jvwf" path="res://Assets/VS.png" id="9_o3q2s"]
 [ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="10_6awak"]
@@ -248,11 +248,8 @@ position = Vector2(1293.9999, 1010.00006)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
-[node name="Logo" type="Sprite2D" parent="Arena" unique_id=1782689407]
-modulate = Color(0.1554558, 0.29072946, 0.34404546, 1)
-z_index = -4
-position = Vector2(23.000061, -606)
-texture = ExtResource("6_jy7he")
+[node name="Logo" parent="Arena" unique_id=203095243 instance=ExtResource("8_rsqdb")]
+position = Vector2(23, -605)
 
 [node name="Timer" type="Label" parent="Arena" unique_id=1077334379]
 offset_left = 517.0

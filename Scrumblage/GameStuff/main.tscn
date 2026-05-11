@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://d22t6qhvrlu8d" path="res://Balls/Fighters/Aonani/ball_aonani.tscn" id="2_0xn6e"]
-[ext_resource type="PackedScene" uid="uid://cfdryaktdtpi4" path="res://Balls/Fighters/Dante/ball_dante.tscn" id="3_0xn6e"]
+[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="2_es2f0"]
+[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="3_dnuga"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
 [ext_resource type="Texture2D" uid="uid://cxvt850wq3qyv" path="res://Assets/Cloud_Test.png" id="4_ryguw"]
@@ -15,11 +15,12 @@
 [ext_resource type="PackedScene" uid="uid://dg2dcbdi6lnbm" path="res://GameStuff/scoreboard.tscn" id="7_074og"]
 [ext_resource type="Script" uid="uid://dcitm4q0u0fny" path="res://sun_follow.gd" id="7_lswn8"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="13_es2f0"]
 [ext_resource type="PackedScene" uid="uid://g0mkg3jdl6rv" path="res://GameStuff/VSSolo.tscn" id="15_82xsv"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="16_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="16_82xsv"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
-[ext_resource type="Texture2D" uid="uid://c6f57vbyexmfe" path="res://Assets/Logo.png" id="19_cegan"]
+[ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="22_dnuga"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
 font_size = 84
@@ -43,8 +44,8 @@ size = Vector2(2180, 241.99992)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_0xn6e")
-ball2_res = ExtResource("3_0xn6e")
+ball1_res = ExtResource("2_es2f0")
+ball2_res = ExtResource("3_dnuga")
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1220041842]
 z_index = -99
@@ -141,6 +142,8 @@ offset_right = 1160.0
 offset_bottom = 812.92365
 texture = ExtResource("1_4c57u")
 
+[node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("13_es2f0")]
+
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=1021243580]
 position = Vector2(606.25, -410)
 rotation = -1.5707964
@@ -233,6 +236,7 @@ position = Vector2(352, 576)
 position = Vector2(958, 576)
 
 [node name="VS" parent="." unique_id=1286987048 instance=ExtResource("15_82xsv")]
+visible = false
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("16_82xsv")]
 offset_top = 717.0
@@ -258,10 +262,8 @@ position = Vector2(912.668, 704.4554)
 [node name="CritEffect" parent="." unique_id=507308382 instance=ExtResource("16_2cqfq")]
 position = Vector2(508, -768)
 
-[node name="Logo" type="Sprite2D" parent="." unique_id=823801172]
-modulate = Color(0, 0, 0, 1)
+[node name="Logo" parent="." unique_id=203095243 instance=ExtResource("22_dnuga")]
 position = Vector2(668, 78)
-texture = ExtResource("19_cegan")
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

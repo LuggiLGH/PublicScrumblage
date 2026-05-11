@@ -44,6 +44,7 @@ func _ready():
 	setup_splash_arts(arts)
 	setup_names(arts)
 	setup_quotes()
+	
 
 	await intro_sequence()
 

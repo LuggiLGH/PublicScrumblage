@@ -6,8 +6,10 @@ extends BehaviourScript
 @onready var aggressive = $"../Aggressive"
 @onready var danger_zone = $"../DangerZone"
 @onready var counter_arms = $"../CounterArms"
-@onready var counter_face = $"../Visuals/Counter"
 @onready var meter_manager = $"../MeterManager"
+
+@onready var default: Node2D = $"../Visuals/Default"
+
 
 ## Who we are grappling
 var grappling:BallBodyBase=null
@@ -17,15 +19,22 @@ var countering=false
 func _ready():
 	super()
 	counter_arms.visible=false
-	counter_face.visible=false
 	ball.bounce_wall.connect(slam_check)
 	ball.tree_exiting.connect(grab_died)
 	## Looper to trigger counter move
 	$CounterLooper.trigger.connect(counter)
 	## Hitbox of grabbed target
 	sc.set_base_stat("Hitbox.collision_disabled",true)
+	if ball.skin == "Summer":
+		$"../Visuals/Default/Default/SummerGlasses".visible=true
+		$"../Visuals/Default/Grapple/SummerGlasses".visible=true
+		
+		$"../Visuals/Hurt/Hurt".texture = load("res://Balls/Fighters/Vee/summerveeHurt.png")
+		$"../Visuals/Default/Counter".texture = load("res://Balls/Fighters/Vee/summerveeGrappleCharge.png")
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerRect".visible=true
+		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture = load("res://Balls/Fighters/Vee/summerveeGrappleCharge.png")
 
-	
 func counter():
 	if !Global.can_act(ball) or countering or grappling:
 		return
@@ -37,11 +46,11 @@ func counter():
 	
 	sc.add_modifier("HitProcessor.crit_immune",2,true,"VeeCounter")
 	sc.add_modifier("Ball.velocity",1,0.65,"VeeCounter")
-	meter_manager.gain_meter(8.5)
+	meter_manager.gain_meter(5)
 	countering=true
 	#sc.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
 	counter_arms.visible=true
-	counter_face.visible=true
+	default.set_visual("Counter")
 	sc.set_base_stat("HitProcessor.damage_scale",0.01)
 	await delay(0.6)
 	uncounter()
@@ -52,7 +61,7 @@ func uncounter():
 		sc.remove_modifier("VeeCounter")
 		sc.set_base_stat("HitProcessor.damage_scale",1)
 		counter_arms.visible=false
-		counter_face.visible=false
+		default.set_visual("Default")
 		countering=false
 
 
@@ -84,9 +93,8 @@ func hit_process(data):
 						if thing.team==attacker.team and !thing.is_in_group("AntiGrapple") and !thing.is_in_group("AntiInteract"):
 							grapple(thing)
 							return
-			meter_manager.gain_meter(dmg*0.8)
+			meter_manager.gain_meter(dmg*1.1)
 		
-@onready var grapple_sprite = $"../Visuals/Grapple"
 
 
 
@@ -117,7 +125,8 @@ func grapple(victim):
 	sc.set_base_stat("Mood.disabled",true)
 	#ball.set_collision_mask_value(5,false)
 	sc.set_base_stat("Ball.mass",3)
-	grapple_sprite.visible=true
+	default.set_visual("Grapple")
+	
 	sc.set_base_stat("Hitbox.collision_disabled",false)
 	await get_tree().physics_frame
 	var jump_dir = (ball.get_velocity().normalized()+Vector2.UP*2.0)/3.0
@@ -133,7 +142,7 @@ func free_grabbed():
 		sc.set_base_stat("Ball.mass",1)
 		sc.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
-		grapple_sprite.visible=false
+		default.set_visual("Default")
 		ball.remove_from_group("AntiGrapple")
 	
 ## If we bounce on ground and are grappling, explode
@@ -196,7 +205,7 @@ func grapple_damage(victim):
 ## Release what we were grappling if it died
 func clear_grapple():
 	$Afterimager.active=false
-	grapple_sprite.visible=false
+	default.set_visual("Default")
 	sc.set_base_stat("Ball.gravity_scale",0.0)
 	grappling=null
 	countering=false

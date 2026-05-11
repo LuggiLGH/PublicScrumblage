@@ -75,11 +75,9 @@ texture = ExtResource("7_kco4o")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=150280537]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=981824042 node_paths=PackedStringArray("ball", "hitbox", "clash_bouncer")]
+[node name="Rotater" type="Node2D" parent="." unique_id=981824042 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_c5tsb")
 ball = NodePath("..")
-hitbox = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox")
-clash_bouncer = NodePath("WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer")
 rotation_rate = 1.0
 normalizer_rate = 7.0
 bounce_spin_boost = 3.0
@@ -106,8 +104,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=518562976 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_u5lsm")
 ball = NodePath("../../../../..")
-damage = 2
-knockback = 100.0
+damage = 3.0
 self_knockback = 150.0
 crit_chance = 0.0
 
@@ -179,7 +176,7 @@ offset_bottom = 983.0
 texture = ExtResource("18_mc603")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.10218723, 0.27163422, 0.81617403, 1)
+modulate = Color(0.06507827, 0.49765012, 0.8293698, 1)
 grid_value = Vector2(-0.66206896, 0.69655174)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="5" unique_id=2127130666]

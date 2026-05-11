@@ -4,5 +4,3 @@
 
 [node name="Grappled" type="Node" unique_id=1998345100]
 script = ExtResource("1_ge5xt")
-have_icon = true
-icon_effect = "res://Balls/Effects/Sleeping/Sleep.png"

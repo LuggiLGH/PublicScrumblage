@@ -6,15 +6,19 @@ extends BehaviourScript
 var charging:bool=false
 
 func _ready() -> void:
+	
 	super()
 	looper.trigger.connect(charge)
 	ball.bounce_wall.connect(slam_check)
 	
-	ball.bounce.connect(shake)
-	
-func shake():
-	Global.quake_trigger.emit(0.25)
-
+	if ball.skin == "Summer":
+		$"../Visuals/Default/Default".texture = load("res://Balls/Fighters/Pootis/PootisMainSummer.png")
+		$"../Visuals/Hurt/Hurt".texture = load("res://Balls/Fighters/Pootis/PootisHurtSummer.png")
+		$"../Visuals/Charge".texture = load("res://Balls/Fighters/Pootis/PootisActiveSummer.png")
+		$"../Visuals/Grapple/Glasses".visible=true
+		$"../Visuals/GrappleTaunt".texture = load("res://Balls/Fighters/Pootis/PootisActiveSummer.png")
+		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture = load("res://Balls/Fighters/Pootis/PootisActiveSummer.png")
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/Summer".visible=true
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
@@ -22,9 +26,9 @@ func _physics_process(delta: float) -> void:
 	if charging:
 		sc.set_base_stat("Ball.bounce_speed_boost",ball.get_velocity().length())
 		if !super_charging:
-			sc.set_base_stat("ContactDamager.contact_damage",charge_dmg*ball.get_velocity().length()/charge_velo)
-			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,2)))
-			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,3))
+			sc.set_base_stat("ContactDamager.contact_damage",charge_dmg*pow(ball.get_velocity().length()/charge_velo,1))
+			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.5)))
+			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,6.5))
 		else:
 			sc.set_base_stat("ContactDamager.contact_damage",0.0)
 			sc.set_base_stat("ContactDamager.knockback",1)
@@ -32,8 +36,17 @@ func _physics_process(delta: float) -> void:
 		
 		if ball.get_velocity().length()<50:
 			uncharge()
+	else:
+		if boom_value < 1:
+			boom_value += delta
+			collision_shape_2d.shape.radius = boom_value*1000
+			sc.set_base_stat("BOOM.damage",8*(1.0-boom_value))
+			sc.set_base_stat("BOOM.knockback",700*(1.0-boom_value))
+			if boom_value>=1:
+				sc.set_base_stat("ExplodeHitbox.active",false)
 			
-var charge_dmg = 8
+			
+var charge_dmg = 10
 var charge_velo = 1600
 var charge_knockback = 600
 var crit_rate = 1
@@ -83,7 +96,6 @@ func grapple(victim):
 	SoundQueue.play("res://Sounds/hurt_sfx.wav")
 	ball.add_to_group("AntiGrapple")
 	uncharge()
-	$"../Visuals/Grapple".visible=true
 	
 	after_imager.active=true
 	grappling=victim
@@ -94,16 +106,20 @@ func grapple(victim):
 	grapple_transform.remote_path=victim.get_path()
 	var dir = ball.global_position.direction_to(victim.global_position)
 	
+	sc.set_base_stat("Ball.freeze_physics",true)
 	sc.set_base_stat("HitProcessor.immune",true)
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Mood.disabled",true)
 	#ball.set_collision_mask_value(5,false)
-	sc.set_base_stat("Ball.mass",9)
-	EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Balls/Fighters/Pootis/POOTIS_BUSTER.mp3")
+	sc.set_base_stat("Ball.mass",99)
+	EventManager.special_move(ball,null,"res://Balls/Fighters/Pootis/POOTIS_BUSTER.mp3")
 	pootis_point.start()
 	ball.set_velocity(ball.get_velocity().normalized())
 	$"../Visuals/GrappleTaunt".visible=true
 	await pootis_point.finish
+	SoundQueue.play("res://Balls/Fighters/Pootis/deep_jump.wav",0.7,0.65)
+	$"../Visuals/Grapple".visible=true
+	sc.set_base_stat("Ball.freeze_physics",false)
 	MusicManager.pause_music()
 	$"../AudioStreamPlayer2D".play()
 	$"../AudioStreamPlayer2D".volume_db=0
@@ -135,7 +151,9 @@ func slam_check(wall):
 		#var bodies = danger_zone.get_overlapping_bodies()
 		#bodies.erase(ball)
 		#bodies.erase(grappling)
+		super_boom.ignore_tick[grappling]=3.0
 		grapple_damage(grappling)
+		boom_aoe()
 		free_grabbed()
 		#
 		#for i in bodies:
@@ -151,7 +169,7 @@ func slam_check(wall):
 
 func grapple_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
-	var data_dict={"DAMAGE":30,
+	var data_dict={"DAMAGE":40,
 				"ATTACKER":ball,
 				"VICTIM":victim,
 				"KNOCKBACK":380,
@@ -163,6 +181,18 @@ func grapple_damage(victim):
 				"SFX":"",
 				"ID":"VEEGRAPPLE"}
 	EventManager.hit.emit(data_dict)
+
+@onready var super_boom: Hitbox = $"../SuperBoom"
+@onready var collision_shape_2d: CollisionShape2D = $"../SuperBoom/CollisionShape2D"
+@onready var boom_damager: HitboxDamager = $"../SuperBoom/HitboxDamager"
+var boom_value = 1.0
+
+func boom_aoe():
+	await HitstopManager.resume
+	super_boom.global_position=ball.global_position
+	sc.set_base_stat("ExplodeHitbox.active",true)
+	boom_value=0
+	$"../SuperBoom/CPUParticles2D".emitting=true
 
 
 func free_grabbed():
@@ -189,8 +219,16 @@ func charge():
 	if meter_manager.is_full():
 		meter_manager.set_meter(75)
 		super_charging=true
+		$AfterImager.delay = 0.01
+		$AfterImager.duration = 0.4
+		$AfterImager.starting_a = 0.9
+		
+		sc.set_base_stat("HitProcessor.immune",true)
 		#$"../Visuals/Grapple".visible=true
 	else:
+		$AfterImager.delay = 0.03
+		$AfterImager.duration = 0.3
+		$AfterImager.starting_a = 0.6
 		super_charging=false
 		
 		
@@ -207,6 +245,7 @@ func charge():
 	dir = ball.get_velocity().normalized()
 	ball.set_velocity(dir*1600)
 	sc.set_base_stat("HitProcessor.knockback_scale",0.0)
+	
 	#sc.set_base_stat("HitProcessor.damage_scale",0.5)
 	
 func uncharge():
@@ -223,3 +262,4 @@ func uncharge():
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",150)
 	after_imager.active=false
+	sc.set_base_stat("HitProcessor.immune",false)

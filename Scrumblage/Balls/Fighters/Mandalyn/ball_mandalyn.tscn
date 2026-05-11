@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_vyu38"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ml0ku"]
 [ext_resource type="Texture2D" uid="uid://gwkhee6srdc" path="res://Balls/Fighters/Mandalyn/VSMand_Summer.png" id="20_xisyj"]
+[ext_resource type="Texture2D" uid="uid://fjqd3pxvgp3t" path="res://Balls/Fighters/Mandalyn/VSMand.png" id="21_ehu76"]
+[ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Balls/Fighters/Mandalyn/name_mandalyn.wav" id="21_ylutg"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="22_ylutg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -71,20 +73,24 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_ml0ku")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_ml0ku")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Flower" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1051378823]
+visible = false
+position = Vector2(-80, -83.63636)
+texture = ExtResource("8_ehu76")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("10_ylutg")
+
+[node name="Flower" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="0" unique_id=436280589]
+visible = false
+position = Vector2(-80, -83.63636)
+texture = ExtResource("8_ehu76")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
-
-[node name="Flower" type="Sprite2D" parent="Visuals" unique_id=1393998559]
-visible = false
-position = Vector2(-36, -56)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_ehu76")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=48177390 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_7j21e")
@@ -171,14 +177,20 @@ text = "Phishtickz"
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1981925345, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_ml0ku")
 
-[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" parent_id_path=PackedInt32Array(1981925345, 2081690940) index="1" unique_id=1486660653]
-visible = false
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1981925345, 2023632038) index="0" unique_id=2081690940]
+name_sound = ExtResource("21_ylutg")
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_bottom = 1067.0
+texture = ExtResource("21_ehu76")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1486660653]
 light_mask = 1024
 layout_mode = 0
-offset_left = -526.0
-offset_top = -410.0
-offset_right = 474.0
-offset_bottom = 990.0
+offset_left = -457.0
+offset_top = -317.0
+offset_right = 551.0
+offset_bottom = 1018.0
 texture = ExtResource("20_xisyj")
 expand_mode = 4
 stretch_mode = 4
@@ -227,11 +239,11 @@ ball = NodePath("..")
 scale = Vector2(0.7, 0.7)
 ball = NodePath("../..")
 
-[node name="Default" parent="FistBall/FistBall/Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="FistBall/FistBall/Visuals/Default" parent_id_path=PackedInt32Array(1576511086, 809842482) index="0" unique_id=550018196]
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("15_ylutg")
 
-[node name="Hurt" parent="FistBall/FistBall/Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="FistBall/FistBall/Visuals/Hurt" parent_id_path=PackedInt32Array(1576511086, 81481545) index="0" unique_id=1323781346]
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("15_ylutg")
 

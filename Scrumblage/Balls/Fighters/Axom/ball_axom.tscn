@@ -170,7 +170,7 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("15_ljl0p")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 115.0
+max_health = 110.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("16_ackxd")

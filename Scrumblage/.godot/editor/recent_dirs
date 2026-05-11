@@ -1,5 +1,8 @@
-res://
+res://GameStuff/
+res://UI/
 res://Balls/Components/
+res://Fonts/
+res://
 res://Assets/
 res://Balls/Fighters/T7/
 res://Particle FX/
@@ -8,7 +11,6 @@ res://Balls/Effects/
 res://Balls/Fighters/Hong/
 res://Balls/
 res://Balls/Fighters/Dante/
-res://UI/
 res://Balls/Moods/
 res://Balls/Fighters/BishBosch/
 res://Balls/Fighters/
@@ -18,4 +20,3 @@ res://Balls/Fighters/Phil/
 res://Balls/Effects/MFD/
 res://Balls/Fighters/Katie/
 res://Balls/Fighters/Hyla/
-res://Balls/Fighters/Beta/

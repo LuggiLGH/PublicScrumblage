@@ -13,17 +13,31 @@ var magnistrength = 0.01
 
 func _ready():
 	super()
+	
+	if ball.skin=="Summer":
+		$"../Visuals/Default/Default/Flower".visible=true
+		$"../Visuals/Hurt/Hurt/Flower".visible=true
+		$"../Visuals/Default/Default".texture=load("res://Balls/Fighters/Mandalyn/mandalyn_summer.png")
+		$"../Visuals/Hurt/Hurt".texture = load("res://Balls/Fighters/Mandalyn/mandalynhurt_summer.png")
+		$"../FistBall/FistBall/Visuals/Default/Default".texture = load("res://Balls/Fighters/Mandalyn/mandalynfist_summer.png")
+		$"../FistBall/FistBall/Visuals/Hurt/Hurt".texture = load("res://Balls/Fighters/Mandalyn/mandalynfist_summer.png")
+		$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon".texture=load("res://Balls/Fighters/Mandalyn/mandalynfist_summer.png")
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
+		
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerRect".visible=true
+		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture=load("res://Balls/Fighters/Mandalyn/mandalyn_summer.png")
+		
 	$"../FistBall/FistBall".bounce.connect(shake)
 	sc.set_base_stat("ContactDamager.enabled",false)
 
-
 	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
-	#preset()
-	
 	await get_tree().process_frame
 	
 	fist_ball.set_team(ball.team)
 	deactivate_fist()
+	
+		
+		
 func shake():
 	Global.quake_trigger.emit(0.25)
 #
@@ -31,6 +45,7 @@ func shake():
 #func check(stat_name,new_val):
 	#match stat_name:
 		#"Global.enabled":
+		
 			#fist_ball.visible=fist_active and new_val
 				#
 

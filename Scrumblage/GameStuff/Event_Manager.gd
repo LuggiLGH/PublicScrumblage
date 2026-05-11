@@ -35,7 +35,12 @@ signal s_move
 
 var round_time:float=99.0
 var round_ongoing=false
+var skin_mode = "Summer"
 
+signal round_set
+
+func _ready() -> void:
+	round_set.emit()
 
 ## Calls a special move effect to happen
 ## Zooms onto ball and displays a graphic

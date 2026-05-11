@@ -29,8 +29,6 @@ func _ready():
 	ball.update_scale.connect(update_scale)
 	ball.pre_defeated.connect(shake_start)
 	
-@onready var overhealth: PointLight2D = $Overhealth
-@onready var armor: PointLight2D = $Armor
 
 ## Update stats
 func update_stats(stat_name,new_val):
@@ -39,13 +37,6 @@ func update_stats(stat_name,new_val):
 			base_scale=new_val
 			update_scale()
 	
-	if "HealthManager.overhealth"==stat_name:
-		if overhealth:
-			overhealth.visible=new_val>0.0
-			
-	elif "HealthManager.armor"==stat_name:
-		if armor:
-			armor.visible=new_val>0.0
 
 
 

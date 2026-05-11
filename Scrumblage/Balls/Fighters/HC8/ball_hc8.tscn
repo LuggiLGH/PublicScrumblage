@@ -39,7 +39,6 @@ script = ExtResource("1_y84c7")
 ball_scale = 1.1
 velocity = 520.0
 bounce_speed_boost = 420.0
-normalizer_rate = 25.0
 
 [node name="HC8Script" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_vp4w4")
@@ -73,7 +72,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_54kjw")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 115.0
+max_health = 110.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_vo8gr")

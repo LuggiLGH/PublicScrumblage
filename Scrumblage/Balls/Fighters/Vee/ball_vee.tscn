@@ -12,8 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_n7cwa"]
 [ext_resource type="Texture2D" uid="uid://d2r0gvwwlbrq3" path="res://Balls/Fighters/Vee/veescrumble2.png" id="7_x2qs7"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_tf6wp"]
-[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="9_y3p7l"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_j7bam"]
+[ext_resource type="Texture2D" uid="uid://dygca2w026eek" path="res://Balls/Fighters/Vee/glasses.png" id="11_c8kan"]
 [ext_resource type="Texture2D" uid="uid://djg3clqrnxixo" path="res://Balls/Fighters/Vee/scrumveecounter.png" id="11_idre6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_n7cwa"]
 [ext_resource type="Texture2D" uid="uid://dilapj1benihd" path="res://Balls/Fighters/Vee/grabhand.png" id="12_8e4o0"]
@@ -25,13 +25,14 @@
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="20_y3p7l"]
 [ext_resource type="Texture2D" uid="uid://cpxtc0a23uilq" path="res://Balls/Fighters/Vee/VSVee.png" id="21_idre6"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="23_480dr"]
+[ext_resource type="Texture2D" uid="uid://c6vx3clha7yqj" path="res://Balls/Fighters/Vee/summerveeVs.png" id="24_0qm6e"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tf6wp"]
-radius = 203.08865
+radius = 229.00873
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7bam"]
 radius = 66.0303
@@ -114,6 +115,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_uvjfo")
 bounce_speed_boost = 360.0
+skin = "Summer"
 
 [node name="VeeScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_x2qs7")
@@ -121,7 +123,7 @@ script = ExtResource("2_x2qs7")
 [node name="CounterLooper" type="Node" parent="VeeScript" unique_id=701216414]
 script = ExtResource("3_idre6")
 delay_time = 3.0
-added_rand_time = 5.5
+added_rand_time = 5.0
 
 [node name="Afterimager" type="Node" parent="VeeScript" unique_id=1305688005 node_paths=PackedStringArray("behav_script", "visual")]
 script = ExtResource("4_c8kan")
@@ -137,7 +139,7 @@ collision_mask = 96
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1220572935]
 shape = SubResource("CircleShape2D_tf6wp")
-debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
+debug_color = Color(0.77, 0.385, 0.5775, 0.039215688)
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_tf6wp")
@@ -159,31 +161,41 @@ texture = ExtResource("5_j7bam")
 [node name="DottedLines" type="Sprite2D" parent="CounterArms" unique_id=248526365]
 modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
 position = Vector2(96.15385, -63.46154)
+scale = Vector2(1.15, 1.15)
 texture = ExtResource("3_y1l3w")
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_n7cwa")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_uvjfo")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("7_x2qs7")
+[node name="SummerGlasses" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1965473565]
+visible = false
+position = Vector2(0, -80)
+texture = ExtResource("11_c8kan")
 
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
+[node name="Grapple" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=868006031]
+visible = false
+position = Vector2(1.2154694, 1)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("12_480dr")
 
-[node name="Counter" type="Sprite2D" parent="Visuals" unique_id=2054706701]
+[node name="SummerGlasses" type="Sprite2D" parent="Visuals/Default/Grapple" unique_id=500717762]
+position = Vector2(0, -80)
+texture = ExtResource("11_c8kan")
+
+[node name="Counter" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=2054706701]
 visible = false
 position = Vector2(1.2154694, 1)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_idre6")
 
-[node name="Grapple" type="Sprite2D" parent="Visuals" unique_id=868006031]
-visible = false
-position = Vector2(1.2154694, 1)
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("12_480dr")
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("7_x2qs7")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=1654624486 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_tf6wp")
@@ -223,13 +235,6 @@ script = ExtResource("14_y3p7l")
 ball = NodePath("../../..")
 self_knockback = 0.0
 crit_chance = 0.0
-
-[node name="HealthLabel2" parent="." unique_id=1128609305 node_paths=PackedStringArray("health_component") instance=ExtResource("9_y3p7l")]
-offset_left = -62.0
-offset_top = 47.0
-offset_right = 61.0
-offset_bottom = 116.0
-health_component = NodePath("../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -273,6 +278,18 @@ offset_top = -433.0
 offset_right = 518.0
 offset_bottom = 967.0
 texture = ExtResource("21_idre6")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2134587115]
+visible = false
+light_mask = 1024
+layout_mode = 0
+offset_left = -482.0
+offset_top = -433.0
+offset_right = 518.0
+offset_bottom = 1278.0
+texture = ExtResource("24_0qm6e")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.72348416, 0.13950461, 0.740535, 1)

@@ -127,7 +127,6 @@ points = PackedVector2Array(0, 0, 100, 0)
 script = ExtResource("2_i43ro")
 ball = NodePath("../../../../../../..")
 damage = 0.5
-tick_wait = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 position = Vector2(-15.040009, 0)
@@ -212,7 +211,7 @@ ball = NodePath("..")
 script = ExtResource("14_7cog4")
 hitprocessor = NodePath("../HitProcessor")
 max_health = 130.0
-overhealth = 50.0
+overhealth = 10.0
 armor = 3
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
@@ -230,8 +229,7 @@ offset_bottom = 183.0
 text = "AONANI THE QUEEN"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Levels-up from fighting.
-Reaching LV.3 unlocks his MASTER SWORD!"
+text = "Her royal highness"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "StarDustJarr"

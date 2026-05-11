@@ -47,8 +47,8 @@ func bounce_modify():
 		
 func behaviour():
 	if disabled:
-		return false
+		return true
 	if !Global.can_act(ball):
-		return false
+		return true
 	if tracktime!=trigger_time:
-		return false
+		return true

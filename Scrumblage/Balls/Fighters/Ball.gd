@@ -183,6 +183,7 @@ func dodge_effect():
 
 ## Set up main elements
 func _enter_tree():
+	skin = EventManager.skin_mode
 	##Trigger something died in EventManager when we leave tree
 	tree_exiting.connect(EventManager.something_died)
 	

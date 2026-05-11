@@ -95,6 +95,7 @@ func body_check(body):
 			ignore_tick[body]=Global.DODGE_DURATION
 			return
 		ignore_tick[body]=tick_wait
+		
 		hit_ball.emit(body)
 		hit_ball_emit.emit()
 		return true

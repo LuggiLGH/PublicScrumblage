@@ -9,12 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_f3dx1"]
 [ext_resource type="Texture2D" uid="uid://bcpt2dagutkhm" path="res://Balls/Fighters/Paprika/PaprikaMain.png" id="7_8offi"]
 [ext_resource type="Texture2D" uid="uid://dk7gq57t50l71" path="res://Balls/Fighters/Paprika/Paprikaow.png" id="8_7lxn6"]
+[ext_resource type="Texture2D" uid="uid://dxla2gp6f8diu" path="res://Balls/Fighters/Paprika/Default_hat.png" id="9_n51o8"]
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="11_8offi"]
 [ext_resource type="Texture2D" uid="uid://platcldn43lh" path="res://Balls/Fighters/Paprika/Busting_my_balls.png" id="13_6k15c"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7lxn6"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_uh680"]
 [ext_resource type="AudioStream" uid="uid://dfx5smx6uc2g5" path="res://Balls/Fighters/Paprika/name_paprika.wav" id="15_7lxn6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_8c18o"]
+[ext_resource type="Texture2D" uid="uid://54urnjcsg0cm" path="res://Balls/Fighters/Paprika/Busting_my_balls_summer.png" id="15_n4in7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -51,7 +53,7 @@ meter_manager = NodePath("../../MeterManager")
 [node name="Autogain" type="Node" parent="PaprikaScript" unique_id=36597701 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_7lxn6")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 20.0
+gain_rate = 22.5
 
 [node name="GainHitClone" type="Node" parent="PaprikaScript" unique_id=1996509668 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_8offi")
@@ -77,11 +79,21 @@ ball = NodePath("..")
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("7_8offi")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="SummerHat" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=440853954]
+visible = false
+position = Vector2(10.90909, -98.181816)
+texture = ExtResource("9_n51o8")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("8_7lxn6")
+
+[node name="SummerHat" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="0" unique_id=1644871948]
+visible = false
+position = Vector2(10.90909, -98.181816)
+texture = ExtResource("9_n51o8")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -124,6 +136,18 @@ name_text = "Paprika"
 offset_left = -471.0
 offset_right = 529.0
 texture = ExtResource("13_6k15c")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=374728102]
+visible = false
+light_mask = 1024
+layout_mode = 0
+offset_left = -507.0
+offset_top = -313.0
+offset_right = 623.0
+offset_bottom = 1087.0
+texture = ExtResource("15_n4in7")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.29655358, 0.5491345, 0.19376068, 1)

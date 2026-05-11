@@ -12,6 +12,16 @@ var lazering=false
 
 func _ready():
 	super()
+	if ball.skin=="Summer":
+		$"../Visuals/Default/Default".texture=load("res://Balls/Fighters/01/01ballsummer1.png")
+		$"../Visuals/Default/Lazering".texture = load("res://Balls/Fighters/01/01ballsummer3.png")
+		$"../Visuals/Hurt/Hurt".texture=load("res://Balls/Fighters/01/01ballsummer2.png")
+		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".texture=load("res://Balls/Fighters/01/01gunsummer.png")
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerRect".visible=true
+		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture=load("res://Balls/Fighters/01/01ballsummer1.png")
+		
+		
 	lazer_area.visible=false
 	## When status affect is applied, connect to this function
 	EventManager.status_effected.connect(status_lazer)
@@ -64,7 +74,9 @@ func lazer():
 	
 	lazer_scale = 0.0
 	
-	$"../Visuals/Lazering".visible=true
+	$"../Visuals/Default".set_visual("Lazering")
+	
+	
 	$"../CPUParticles2D".emitting=true
 	Global.rotate_to(rotater,rot_lock,0.8)
 	SoundQueue.play("res://Sounds/laser-power-up_B_minor.wav",0.9,0.8)
@@ -124,7 +136,7 @@ func lazer_end():
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=true
 	rotater.aiming=false
 	lazering=false
-	$"../Visuals/Lazering".visible=false
+	$"../Visuals/Default".set_visual("Default")
 	lazer_collision.disabled=true
 	var retract_tween := create_tween()
 	sc.set_base_stat("Rotater.rotation_rate",2.6)

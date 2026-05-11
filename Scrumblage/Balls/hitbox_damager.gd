@@ -50,8 +50,8 @@ signal hit
 @export_category("Extra")
 @export var attacker_export:BallBodyBase=null
 
-## If true, we run out damaging script as usualy
-## We can disable this however, so our custom script that handle damage
+## If true, we run our damaging script as usual
+## We can disable this however, so our custom script can handle the damage
 @export var direct_hit_default:bool=true
 
 func _ready():
@@ -82,6 +82,7 @@ func update_stats(stat_id,new_val):
 
 ## This function is called when hitting
 func direct_hit(body:BallBodyBase):
+	
 	if body.team==ball.team or direct_hit_default==false:
 		return
 	var dir 
