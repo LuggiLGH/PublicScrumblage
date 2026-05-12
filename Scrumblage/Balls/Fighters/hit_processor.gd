@@ -125,7 +125,7 @@ func hit_reg(data):
 			##Direction we influence to our target direction
 			
 			var body_dir = velocity.normalized()
-			new_dir = body_dir.lerp(dir,directional_strength).normalized()
+			new_dir = body_dir.lerp(dir,directional_strength*knockback_scale).normalized()
 			
 			if knockback!=0.0:
 				var new_knockback

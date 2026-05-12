@@ -11,14 +11,7 @@ func _ready() -> void:
 	looper.trigger.connect(charge)
 	ball.bounce_wall.connect(slam_check)
 	
-	if ball.skin == "Summer":
-		$"../Visuals/Default/Default".texture = load("res://Balls/Fighters/Pootis/PootisMainSummer.png")
-		$"../Visuals/Hurt/Hurt".texture = load("res://Balls/Fighters/Pootis/PootisHurtSummer.png")
-		$"../Visuals/Charge".texture = load("res://Balls/Fighters/Pootis/PootisActiveSummer.png")
-		$"../Visuals/Grapple/Glasses".visible=true
-		$"../Visuals/GrappleTaunt".texture = load("res://Balls/Fighters/Pootis/PootisActiveSummer.png")
-		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture = load("res://Balls/Fighters/Pootis/PootisActiveSummer.png")
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/Summer".visible=true
+
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
@@ -28,7 +21,7 @@ func _physics_process(delta: float) -> void:
 		if !super_charging:
 			sc.set_base_stat("ContactDamager.contact_damage",charge_dmg*pow(ball.get_velocity().length()/charge_velo,1))
 			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.5)))
-			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,6.5))
+			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,5.5))
 		else:
 			sc.set_base_stat("ContactDamager.contact_damage",0.0)
 			sc.set_base_stat("ContactDamager.knockback",1)
@@ -46,8 +39,8 @@ func _physics_process(delta: float) -> void:
 				sc.set_base_stat("ExplodeHitbox.active",false)
 			
 			
-var charge_dmg = 10
-var charge_velo = 1600
+var charge_dmg = 9
+var charge_velo = 1700
 var charge_knockback = 600
 var crit_rate = 1
 
@@ -71,7 +64,7 @@ var grappling
 func clear_grapple():
 	
 	$"../Camera2D".enabled=false
-	$"../Visuals/Grapple".visible=false
+	default.set_visual("Default")
 	super_charging=false
 	uncharge()
 	after_imager.active=false
@@ -86,6 +79,7 @@ func clear_grapple():
 @onready var grapple_transform: RemoteTransform2D =$"../GrappleTransform"
 
 @onready var pootis_point: Node2D = $"../PootisPoint"
+@onready var default: Node2D = $"../Visuals/Default"
 
 func grapple(victim):
 	if grappling!=null:
@@ -115,16 +109,16 @@ func grapple(victim):
 	EventManager.special_move(ball,null,"res://Balls/Fighters/Pootis/POOTIS_BUSTER.mp3")
 	pootis_point.start()
 	ball.set_velocity(ball.get_velocity().normalized())
-	$"../Visuals/GrappleTaunt".visible=true
+	default.set_visual("GrappleTaunt")
+	
 	await pootis_point.finish
 	SoundQueue.play("res://Balls/Fighters/Pootis/deep_jump.wav",0.7,0.65)
-	$"../Visuals/Grapple".visible=true
+	default.set_visual("Grapple")
 	sc.set_base_stat("Ball.freeze_physics",false)
 	MusicManager.pause_music()
 	$"../AudioStreamPlayer2D".play()
 	$"../AudioStreamPlayer2D".volume_db=0
 	sc.set_base_stat("Ball.gravity_scale",2)
-	$"../Visuals/GrappleTaunt".visible=false
 	ball.set_velocity(Vector2.UP*(3100))
 	
 	$"../Camera2D".enabled=true
@@ -197,7 +191,7 @@ func boom_aoe():
 
 func free_grabbed():
 	if grappling!=null:
-		$"../Visuals/Grapple".visible=false
+		default.set_visual("Default")
 		$"../Camera2D".enabled=false
 		
 		
@@ -224,8 +218,9 @@ func charge():
 		$AfterImager.starting_a = 0.9
 		
 		sc.set_base_stat("HitProcessor.immune",true)
-		#$"../Visuals/Grapple".visible=true
 	else:
+		
+		sc.set_base_stat("HitProcessor.damage_scale",0.5)
 		$AfterImager.delay = 0.03
 		$AfterImager.duration = 0.3
 		$AfterImager.starting_a = 0.6
@@ -235,7 +230,7 @@ func charge():
 	
 	
 	charging=true
-	$"../Visuals/Charge".visible=true
+	default.set_visual("Charge")
 	sc.set_base_stat("Ball.mass",9)
 	sc.set_base_stat("Ball.normalizer_speed_up",30)
 	sc.set_base_stat("ContactDamager.enabled",true)
@@ -243,22 +238,21 @@ func charge():
 	after_imager.active=true
 	var dir = Global.dir_closest_ball(ball)
 	dir = ball.get_velocity().normalized()
-	ball.set_velocity(dir*1600)
+	ball.set_velocity(dir*charge_velo)
 	sc.set_base_stat("HitProcessor.knockback_scale",0.0)
 	
 	#sc.set_base_stat("HitProcessor.damage_scale",0.5)
 	
 func uncharge():
 	charging=false
-	$"../Visuals/Charge".visible=false
-	
-	$"../Visuals/Grapple".visible=false
+	default.set_visual("Default")
 	sc.set_base_stat("Ball.mass",4)
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Ball.normalizer_speed_down",30)
 	sc.set_base_stat("HitProcessor.knockback_scale",1.0)
 	sc.set_base_stat("Ball.velocity",200)
 	#sc.set_base_stat("HitProcessor.damage_scale",1)
+	sc.set_base_stat("HitProcessor.damage_scale",1)
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",150)
 	after_imager.active=false

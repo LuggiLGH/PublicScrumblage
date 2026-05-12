@@ -19,8 +19,13 @@
 [ext_resource type="Texture2D" uid="uid://dilapj1benihd" path="res://Balls/Fighters/Vee/grabhand.png" id="12_8e4o0"]
 [ext_resource type="Texture2D" uid="uid://cvk6vak5ksqj7" path="res://Balls/Fighters/Vee/veegrapple.png" id="12_480dr"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_idre6"]
+[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="12_nqyva"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="12_uu42g"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="13_2vimc"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="14_wy84q"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_y3p7l"]
+[ext_resource type="Texture2D" uid="uid://bo3tqo45c3bym" path="res://Balls/Fighters/Vee/summerveeGrappleCharge.png" id="16_uu42g"]
+[ext_resource type="Texture2D" uid="uid://cnwmwgc8ne3hd" path="res://Balls/Fighters/Vee/summerveeHurt.png" id="18_5iuia"]
 [ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Balls/Fighters/Vee/name_vee.wav" id="20_n7cwa"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="20_y3p7l"]
 [ext_resource type="Texture2D" uid="uid://cpxtc0a23uilq" path="res://Balls/Fighters/Vee/VSVee.png" id="21_idre6"]
@@ -170,29 +175,43 @@ ball = NodePath("..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_uvjfo")
 
-[node name="SummerGlasses" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1965473565]
+[node name="SummerGlasses" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1965473565 node_paths=PackedStringArray("ball")]
 visible = false
 position = Vector2(0, -80)
 texture = ExtResource("11_c8kan")
+script = ExtResource("12_uu42g")
+ball = NodePath("../../../..")
 
 [node name="Grapple" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=868006031]
 visible = false
 position = Vector2(1.2154694, 1)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("12_480dr")
+script = ExtResource("14_wy84q")
+locked_visual = true
 
-[node name="SummerGlasses" type="Sprite2D" parent="Visuals/Default/Grapple" unique_id=500717762]
+[node name="SummerGlasses" type="Sprite2D" parent="Visuals/Default/Grapple" unique_id=500717762 node_paths=PackedStringArray("ball")]
 position = Vector2(0, -80)
 texture = ExtResource("11_c8kan")
+script = ExtResource("12_uu42g")
+ball = NodePath("../../../..")
 
 [node name="Counter" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=2054706701]
 visible = false
 position = Vector2(1.2154694, 1)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_idre6")
+script = ExtResource("14_wy84q")
+locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("16_uu42g")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_x2qs7")
+dict_skin = Dictionary[String, Texture]({
+"Hurt": ExtResource("18_5iuia")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -267,6 +286,9 @@ text = "Ari"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_uvjfo")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("16_uu42g")
+})
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("20_n7cwa")
@@ -279,7 +301,7 @@ offset_right = 518.0
 offset_bottom = 967.0
 texture = ExtResource("21_idre6")
 
-[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2134587115]
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2134587115 node_paths=PackedStringArray("ball_stat_display")]
 visible = false
 light_mask = 1024
 layout_mode = 0
@@ -290,6 +312,8 @@ offset_bottom = 1278.0
 texture = ExtResource("24_0qm6e")
 expand_mode = 4
 stretch_mode = 4
+script = ExtResource("12_nqyva")
+ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.72348416, 0.13950461, 0.740535, 1)

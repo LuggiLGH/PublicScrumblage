@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_4xk15"]
 [ext_resource type="Texture2D" uid="uid://bqa4d3uxqimx6" path="res://Balls/Fighters/Phil/trafficwhite.png" id="5_fluvl"]
 [ext_resource type="Texture2D" uid="uid://bli6gsp38hb3o" path="res://Balls/Fighters/Phil/traffic.png" id="6_4xk15"]
+[ext_resource type="Texture2D" uid="uid://dumjjh6jhrygs" path="res://Balls/Fighters/Phil/summerroadconewhite.png" id="6_fluvl"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="8_i8o0h"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -58,12 +59,17 @@ position = Vector2(0, -7)
 scale = Vector2(0.6, 0.58)
 texture = ExtResource("5_fluvl")
 ball = NodePath("../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("6_fluvl")
+})
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals" index="2" unique_id=809842482]
 position = Vector2(0, -6)
-texture = ExtResource("6_4xk15")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Default" parent="Visuals/Default" index="0" unique_id=550018196]
 texture = ExtResource("6_4xk15")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]

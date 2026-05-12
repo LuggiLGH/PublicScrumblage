@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 	if counter>delay:
 		counter=0.0
 		var visual_new=visual.duplicate(0)
-		if visual_new.get_node("HealthLabel")!=null:
+		if visual_new.get_node_or_null("HealthLabel")!=null:
 			visual_new.get_node("HealthLabel").queue_free()
 		
 		var v_scale = visual_new.scale

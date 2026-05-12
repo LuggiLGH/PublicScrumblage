@@ -5,6 +5,9 @@ signal connected
 
 func _ready():
 	super()
+	if ball.skin=="Summer":
+		%TFlash.texture=load("res://Balls/Fighters/Hong/summer_Rock.png")
+		%RockExplode.texture=load("res://Balls/Fighters/Hong/summer_Rock.png")
 	await get_tree().create_timer(0.1).timeout
 	ball.bounce_wall.connect(bounced.unbind(1))
 	ball.set_collision_layer_value(3,true)

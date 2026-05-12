@@ -6,9 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_mc603"]
 [ext_resource type="Texture2D" uid="uid://ccf3kkiuox7ib" path="res://Balls/Fighters/Thong/orbthong2.png" id="6_84qb3"]
 [ext_resource type="Texture2D" uid="uid://dlux8ipj4g8fp" path="res://Balls/Fighters/Thong/orbthong1.png" id="6_kco4o"]
+[ext_resource type="Texture2D" uid="uid://brgoogvb35y2y" path="res://Balls/Fighters/Thong/orbthong1-beach.png" id="6_un6mj"]
 [ext_resource type="Texture2D" uid="uid://bu0uru5tk7mbd" path="res://Balls/Fighters/Thong/orbthong3.png" id="7_kco4o"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_p3oce"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_c5tsb"]
+[ext_resource type="Texture2D" uid="uid://b46odvfk78sgu" path="res://Balls/Fighters/Thong/orbthong3-beach.png" id="9_r0of5"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_6n68y"]
+[ext_resource type="Texture2D" uid="uid://g811mbmav2ty" path="res://Balls/Fighters/Thong/orbthong2-beach.png" id="11_38qey"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_kco4o"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_yqs0i"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_7ixcl"]
@@ -18,8 +22,12 @@
 [ext_resource type="Texture2D" uid="uid://derl6snxkfe50" path="res://Balls/Fighters/Thong/VSART-thong2.png" id="18_mc603"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_awm7j"]
 [ext_resource type="AudioStream" uid="uid://d13cycrfci2kj" path="res://Balls/Fighters/Thong/name_thong.wav" id="19_awwtl"]
+[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="19_kco4o"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="19_mc603"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="19_molpb"]
+[ext_resource type="Texture2D" uid="uid://dt2el5lcmn82m" path="res://Balls/Fighters/Thong/orbfloss-beach.png" id="20_24om8"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_yi2te"]
+[ext_resource type="Texture2D" uid="uid://neeb1h4e2npr" path="res://Balls/Fighters/Thong/VSART-thong5.png" id="26_obl10"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -57,20 +65,31 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_mc603")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_kco4o")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("6_un6mj")
+})
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("6_84qb3")
-
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
-
-[node name="Kiss" type="Sprite2D" parent="Visuals" unique_id=1463884509]
+[node name="Kiss" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1463884509]
 visible = false
 position = Vector2(1.2154696, 0.9999999)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("7_kco4o")
+script = ExtResource("8_p3oce")
+locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_r0of5")
+})
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("6_84qb3")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("11_38qey")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=150280537]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -111,17 +130,27 @@ crit_chance = 0.0
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1878178012]
 position = Vector2(-1, 0)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=151684998]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=151684998 node_paths=PackedStringArray("ball")]
 position = Vector2(12.959961, -38.999996)
 rotation = 0.20492426
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("15_mc603")
+script = ExtResource("19_molpb")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("20_24om8")
+})
 
-[node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=450572364]
+[node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=450572364 node_paths=PackedStringArray("ball")]
 visible = false
 position = Vector2(8.959961, -1)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("15_mc603")
+script = ExtResource("19_molpb")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("20_24om8")
+})
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=139739985]
 position = Vector2(183.95999, -2)
@@ -162,6 +191,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_kco4o")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("6_un6mj")
+})
 metadata/_edit_use_anchors_ = true
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1948559442, 2023632038) index="0" unique_id=2081690940]
@@ -174,6 +206,19 @@ offset_top = -417.0
 offset_right = 508.0
 offset_bottom = 983.0
 texture = ExtResource("18_mc603")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1521371534 node_paths=PackedStringArray("ball_stat_display")]
+light_mask = 1024
+layout_mode = 0
+offset_left = -480.0
+offset_top = -343.0
+offset_right = 472.0
+offset_bottom = 1057.0
+texture = ExtResource("26_obl10")
+expand_mode = 4
+stretch_mode = 4
+script = ExtResource("19_kco4o")
+ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.06507827, 0.49765012, 0.8293698, 1)

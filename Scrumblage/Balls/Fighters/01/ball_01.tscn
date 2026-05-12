@@ -11,13 +11,17 @@
 [ext_resource type="Texture2D" uid="uid://bft57gpgekywk" path="res://Balls/Fighters/01/01Hurt.png" id="7_5dsrn"]
 [ext_resource type="Texture2D" uid="uid://bsp54wwq74msm" path="res://Balls/Fighters/01/01Blast.png" id="8_b7r6n"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_h7n7g"]
+[ext_resource type="Texture2D" uid="uid://7be1pghdgaq7" path="res://Balls/Fighters/01/01ballsummer1.png" id="9_j35w1"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="9_ngm6x"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_vosdl"]
 [ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="11_1qnd6"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_ggajd"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_wg65w"]
+[ext_resource type="Texture2D" uid="uid://balgksik41ill" path="res://Balls/Fighters/01/01ballsummer3.png" id="12_go8mv"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_tq48m"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="13_1qnd6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_blq6g"]
+[ext_resource type="Texture2D" uid="uid://bauw14lp8aaxg" path="res://Balls/Fighters/01/01ballsummer2.png" id="14_2a3jm"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="15_n1ox0"]
 [ext_resource type="Script" uid="uid://drhn6w30sbyxh" path="res://Balls/Components/parent_seeker.gd" id="16_ngm6x"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="18_5l0mj"]
@@ -29,8 +33,11 @@
 [ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="21_2wlvj"]
 [ext_resource type="AudioStream" uid="uid://c8xwmqb6s12e6" path="res://Balls/Fighters/01/lazer_hardcore_start.wav" id="24_7b3gh"]
 [ext_resource type="AudioStream" uid="uid://dcpoixswj6be8" path="res://Balls/Fighters/01/lazer_hardcore_loop.wav" id="24_jj262"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="26_2a3jm"]
 [ext_resource type="AudioStream" uid="uid://b5gtd35qqo6o4" path="res://Balls/Fighters/01/lazer_hardcore_end.wav" id="26_v3h5u"]
 [ext_resource type="Texture2D" uid="uid://105gup5tegny" path="res://Balls/Fighters/01/VSART_3.png" id="27_0e1xe"]
+[ext_resource type="Texture2D" uid="uid://dgphhx2oljkof" path="res://Balls/Fighters/01/01gunsummer.png" id="27_7arvj"]
+[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="34_ra67j"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -109,14 +116,24 @@ ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_jj262")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_j35w1")
+})
 
 [node name="Lazering" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=654089420]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("8_b7r6n")
+script = ExtResource("11_wg65w")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("12_go8mv")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_5dsrn")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("14_2a3jm")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -238,11 +255,16 @@ label_settings = ExtResource("15_n1ox0")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1068405007]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1068405007 node_paths=PackedStringArray("ball")]
 position = Vector2(31.960007, 0)
 rotation = -1.5707964
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("19_yu6du")
+script = ExtResource("26_2a3jm")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("27_7arvj")
+})
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1079331193 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_k8fak")
@@ -278,6 +300,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_jj262")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_j35w1")
+})
 metadata/_edit_use_anchors_ = true
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1663641561, 2023632038) index="0" unique_id=2081690940]
@@ -291,8 +316,7 @@ offset_right = 409.0
 offset_bottom = 972.0
 texture = ExtResource("21_1qnd6")
 
-[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2110317710]
-visible = false
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2110317710 node_paths=PackedStringArray("ball_stat_display")]
 light_mask = 1024
 layout_mode = 0
 offset_left = -591.0
@@ -302,6 +326,8 @@ offset_bottom = 972.0
 texture = ExtResource("27_0e1xe")
 expand_mode = 4
 stretch_mode = 4
+script = ExtResource("34_ra67j")
+ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.08045116, 0.6392074, 1, 1)

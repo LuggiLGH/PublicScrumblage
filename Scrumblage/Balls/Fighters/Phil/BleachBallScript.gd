@@ -10,8 +10,9 @@ func _ready():
 	
 func spawn_field():
 	var bath = bb.instantiate()
-	
 	bath.str=str
-	ball.get_parent().add_child(bath)
 	bath.global_position=ball.global_position
 	bath.team=ball.team
+	bath.ball=ball
+	
+	ball.get_parent().add_child(bath)

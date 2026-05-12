@@ -1,8 +1,8 @@
+Node
 Sprite2D
 Control
 Node2D
 CPUParticles2D
-Node
 CollisionShape2D
 Area2D
 PointLight2D

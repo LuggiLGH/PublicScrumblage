@@ -64,3 +64,5 @@ hitprocessor = NodePath("../HitProcessor")
 max_health = 5.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]

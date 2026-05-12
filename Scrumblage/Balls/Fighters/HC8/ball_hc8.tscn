@@ -6,11 +6,15 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_rc77h"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vp4w4"]
 [ext_resource type="Texture2D" uid="uid://cbkjxm1cnwhok" path="res://Balls/Fighters/HC8/HC8.png" id="6_p3mtr"]
+[ext_resource type="Texture2D" uid="uid://bwrglt1u2phxh" path="res://Balls/Fighters/HC8/Summerdefault.png" id="7_a28hh"]
 [ext_resource type="Texture2D" uid="uid://dqwussf8awiip" path="res://Balls/Fighters/HC8/Hc8Hurt.png" id="7_dbc1u"]
+[ext_resource type="Texture2D" uid="uid://ctuc5m3rq4d05" path="res://Balls/Fighters/HC8/SummerOwch.png" id="9_ecl0l"]
 [ext_resource type="AudioStream" uid="uid://v2wdn03bexh" path="res://Balls/Fighters/HC8/name_hc8.wav" id="11_dbc1u"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_p3mtr"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="13_dbc1u"]
 [ext_resource type="Texture2D" uid="uid://dv6cq87de1ie2" path="res://Balls/Fighters/HC8/HC8VS.png" id="13_w7ip6"]
+[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="15_f74d3"]
+[ext_resource type="Texture2D" uid="uid://cbekilrt5hsjx" path="res://Balls/Fighters/HC8/Summerhc8vs.png" id="16_vcbxw"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_54kjw"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_vo8gr"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_kravo"]
@@ -57,11 +61,17 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_vp4w4")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_p3mtr")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_a28hh")
+})
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_dbc1u")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_ecl0l")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -97,6 +107,9 @@ text = "KaceyDeeCee"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_p3mtr")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_a28hh")
+})
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("11_dbc1u")
@@ -106,6 +119,19 @@ name_text = "HC8"
 offset_left = -490.0
 offset_right = 510.0
 texture = ExtResource("13_w7ip6")
+
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1581606477 node_paths=PackedStringArray("ball_stat_display")]
+light_mask = 1024
+layout_mode = 0
+offset_left = -529.0
+offset_top = -410.0
+offset_right = 471.0
+offset_bottom = 990.0
+texture = ExtResource("16_vcbxw")
+expand_mode = 4
+stretch_mode = 4
+script = ExtResource("15_f74d3")
+ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.6360013, 0.86974156, 0.1793076, 1)

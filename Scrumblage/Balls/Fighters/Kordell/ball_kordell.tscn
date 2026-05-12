@@ -7,12 +7,16 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vwy3f"]
 [ext_resource type="Texture2D" uid="uid://c8f6gedbndxho" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt.png" id="6_whpig"]
 [ext_resource type="Texture2D" uid="uid://4p6sje282n5l" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_2.png" id="7_1v6kp"]
+[ext_resource type="Texture2D" uid="uid://ncltf4r26mix" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_02_summer.png" id="9_if688"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_2rdh1"]
+[ext_resource type="Texture2D" uid="uid://cesbv50gq7ynq" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_01_summer.png" id="10_3akcr"]
 [ext_resource type="Texture2D" uid="uid://wibdbkjruo5s" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_.png" id="11_1v6kp"]
 [ext_resource type="AudioStream" uid="uid://d308aasysxux1" path="res://Balls/Fighters/Kordell/name_kordell.wav" id="11_3akcr"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_dfwhn"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_acdci"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_3akcr"]
+[ext_resource type="Texture2D" uid="uid://06dycv5gh6fd" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_summer.png" id="15_c202n"]
+[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="16_bjfhv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -38,7 +42,6 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_sdwlo")
 velocity = 900.0
-normalizer_rate = 35.0
 
 [node name="Ability" type="Node" parent="." unique_id=443599600]
 
@@ -72,11 +75,17 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_vwy3f")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_whpig")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("10_3akcr")
+})
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_1v6kp")
+dict_skin = Dictionary[String, Texture]({
+"Kordell": ExtResource("9_if688")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -112,6 +121,9 @@ text = "Kseg507 "
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(410816553, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_whpig")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("10_3akcr")
+})
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(410816553, 2023632038) index="0" unique_id=2081690940]
 offset_left = 1345.0
@@ -127,6 +139,19 @@ offset_top = -267.0
 offset_right = 564.0
 offset_bottom = 1133.0
 texture = ExtResource("11_1v6kp")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=242034999 node_paths=PackedStringArray("ball_stat_display")]
+light_mask = 1024
+layout_mode = 0
+offset_left = -436.0
+offset_top = -267.0
+offset_right = 564.0
+offset_bottom = 1133.0
+texture = ExtResource("15_c202n")
+expand_mode = 4
+stretch_mode = 4
+script = ExtResource("16_bjfhv")
+ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.29815143, 0.056306068, 0.29546142, 1)

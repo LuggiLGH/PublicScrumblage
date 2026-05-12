@@ -10,6 +10,7 @@ var cd = 0.0
 func _ready():
 	super()
 	lazer_line.detected.connect(piece_check)
+	
 
 func piece_check(body):
 	if spawn_list.has(body):
@@ -17,26 +18,30 @@ func piece_check(body):
 
 func set_active(truefalse):
 	lazer_line.lazer_active = truefalse
+	if truefalse==true:
+		SoundQueue.play("res://Balls/Fighters/Aonani/zap-frozentime.wav")
 	
 	if truefalse:
 		rotater.adjust_a_velocity(2.2)
 		sc.set_base_stat("Rotater.rotation_rate", 0.5)
-		sc.set_base_stat("Rotater.normalizer_rate", 0.65)
-		sc.set_base_stat("Rotater2.rotation_rate", 7)
+		sc.set_base_stat("Rotater.normalizer_rate", 0.55)
+		sc.set_base_stat("Rotater2.rotation_rate", 8.8)
 		sc.set_base_stat("Ball.velocity", 50.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 10.0)
+		sc.set_base_stat("ClashBouncer2.projectile_deflecter",true)
 	else:
 		sc.set_base_stat("Rotater.rotation_rate", 2)
 		sc.set_base_stat("Rotater.normalizer_rate", 6)
 		sc.set_base_stat("Rotater2.rotation_rate", 3)
 		sc.set_base_stat("Ball.velocity", 220.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 200.0)
+		sc.set_base_stat("ClashBouncer2.projectile_deflecter",false)
 
 
 const piece_resource = preload("uid://605o8hh86qpb")
 
 @onready var meter_manager = $"../MeterManager"
-@onready var lazer_sprite: Sprite2D = $"../Visuals/Lazer"
+@onready var default: Node2D = $"../Visuals/Default"
 
 
 func _physics_process(delta):
@@ -49,22 +54,17 @@ func _physics_process(delta):
 		cd += delta
 		if cd > 5.25:
 			set_active(true)
-			lazer_sprite.visible=true
+			default.set_visual("Lazer")
+			
 	else:
 		cd -= delta * 1.85
 		if cd <= 0.0:
 			set_active(false)
-			lazer_sprite.visible=false
-	
+			default.set_visual("Default")
 	
 	if meter_manager.is_full():
 		spawnthing()
 	
-	
-	
-	
-
-
 
 func spawnthing():
 	meter_manager.clear_meter()

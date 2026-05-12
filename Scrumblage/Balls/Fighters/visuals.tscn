@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="3_kck4t"]
 [ext_resource type="Script" uid="uid://dxat6ohk7h87y" path="res://Balls/visual_player.gd" id="4_y7y56"]
 [ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="5_7m2cm"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="7_iedn4"]
 [ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="7_l4iio"]
 
 [sub_resource type="Animation" id="Animation_y7y56"]
@@ -75,6 +76,22 @@ tracks/2/keys = {
 "values": [Color(1, 1, 1, 1), Color(0.7919591, 0, 0.292265, 1), Color(1, 1, 1, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_5268p"]
+resource_name = "HurtFlash"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
+"transitions": PackedFloat32Array(1, 0.53588665, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.7919591, 0, 0.292265, 1), Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_kck4t"]
 length = 0.001
 tracks/0/type = "value"
@@ -118,6 +135,7 @@ tracks/2/keys = {
 _data = {
 &"Default": SubResource("Animation_y7y56"),
 &"Hurt": SubResource("Animation_iedn4"),
+&"HurtFlash": SubResource("Animation_5268p"),
 &"RESET": SubResource("Animation_kck4t")
 }
 
@@ -131,7 +149,6 @@ script = ExtResource("3_kck4t")
 visuals = NodePath("..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=984181658 node_paths=PackedStringArray("visuals")]
-process_mode = 3
 libraries/ = SubResource("AnimationLibrary_5268p")
 script = ExtResource("4_y7y56")
 visuals = NodePath("..")
@@ -142,6 +159,7 @@ script = ExtResource("5_7m2cm")
 [node name="Default" type="Sprite2D" parent="Default" unique_id=550018196]
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("2_iedn4")
+script = ExtResource("7_iedn4")
 
 [node name="Hurt" type="Node2D" parent="." unique_id=81481545]
 visible = false
@@ -151,6 +169,7 @@ script = ExtResource("5_7m2cm")
 position = Vector2(0.21546958, -1.1920929e-07)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("2_iedn4")
+script = ExtResource("7_iedn4")
 
 [node name="HealthLabel" parent="." unique_id=1931190732 instance=ExtResource("7_l4iio")]
 light_mask = 0

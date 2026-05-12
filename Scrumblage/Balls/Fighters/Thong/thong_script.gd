@@ -30,12 +30,11 @@ func kiss_check(b:BallBodyBase):
 	if randf()<chance:
 		kiss(b)
 
+@onready var default: Node2D = $"../Visuals/Default"
+
 func kiss(b:BallBodyBase):
 	kiss_cd=2.0
-	#if ball.stat_controller.get_stat("HealthManager.health")<b.stat_controller.get_stat("HealthManager.health"):
-		#return
-	#kiss_ignore.append(b)
-	$"../Visuals/Kiss".visible=true
+	default.set_visual("Kiss")
 	HitstopManager.set_histop(0.2)
 	SoundQueue.play("res://Sounds/kiss-sfx.wav")
 	
@@ -51,10 +50,11 @@ func kiss(b:BallBodyBase):
 		kiss_sprite.rotation = deg_to_rad(randf_range(-25, 25))
 	
 	if b.scene_file_path=="res://Balls/Fighters/Phil/ball_phil.tscn":
-		b.get_node("Visuals").get_node("Ugh").visible=true
+		b.data_transfer.emit({"ID":"KISSED"})
 		kiss_sprite.position=Vector2(50,40)
 	await HitstopManager.resume
-	$"../Visuals/Kiss".visible=false
+	
+	default.set_visual("Default")
 	return
 
 	

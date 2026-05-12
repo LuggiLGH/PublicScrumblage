@@ -53,14 +53,15 @@ var delete_list = []
 ## By default they are deleted when ball dies, but can disable too
 func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true)->BallBodyBase:
 	var new_thing = res.instantiate()
+	new_thing.skin=ball.skin
 	if auto_parent:
 		ball.get_parent().add_child(new_thing)
 		#call_deferred("add_child",new_thing)
-	new_thing.skin=ball.skin
 	new_thing.hitstop_effect(ball.freezed)
 	new_thing.set_team(ball.team)
 	new_thing.global_position=ball.global_position
 	new_thing.tree_exiting.connect(_remove_from_list.bind(new_thing))
+	new_thing.skin=ball.skin
 	spawn_list.append(new_thing)
 	spawn_list_updated.emit()
 	if delete_on_death:

@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_jivgf"]
 [ext_resource type="Texture2D" uid="uid://e5wpjlt2jcjc" path="res://Balls/Fighters/Phil/bleachwhite.png" id="3_icwem"]
 [ext_resource type="Script" uid="uid://c11u2y5nynsy3" path="res://Balls/Fighters/Phil/BleachBallScript.gd" id="5_2l1uc"]
+[ext_resource type="Texture2D" uid="uid://cdo728p44oye8" path="res://Balls/Fighters/Phil/summerdetergentwhite.png" id="5_677oa"]
 [ext_resource type="Texture2D" uid="uid://o08t61x8je3g" path="res://Balls/Fighters/Phil/bleach.png" id="5_jivgf"]
+[ext_resource type="Texture2D" uid="uid://tmv78p6y025b" path="res://Balls/Fighters/Phil/summerdetergent.png" id="6_icwem"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="6_jivgf"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -32,14 +34,26 @@ script = ExtResource("5_2l1uc")
 [node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_jivgf")]
 ball = NodePath("..")
 
-[node name="TeamColor" parent="Visuals2" index="0" unique_id=1460291321]
+[node name="TeamColor" parent="Visuals2" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 position = Vector2(5.9000096, -9.350007)
 scale = Vector2(0.58, 0.58)
 texture = ExtResource("3_icwem")
+ball = NodePath("../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("5_677oa")
+})
 
-[node name="Default" parent="Visuals2" index="2" unique_id=550018196]
+[node name="AnimationPlayer" parent="Visuals2" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals2" index="2" unique_id=809842482]
 position = Vector2(5.900009, -9.350006)
+
+[node name="Default" parent="Visuals2/Default" index="0" unique_id=550018196]
 texture = ExtResource("5_jivgf")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("6_icwem")
+})
 
 [node name="HealthLabel" parent="Visuals2" index="4" unique_id=1931190732]
 visible = false

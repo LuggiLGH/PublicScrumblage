@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_xngd6"]
 [ext_resource type="Texture2D" uid="uid://gacnxp4ymev" path="res://Balls/Fighters/HC8/Hc8Heal.png" id="8_2xg1i"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="9_2otcg"]
+[ext_resource type="Texture2D" uid="uid://b3vk7kij4vt14" path="res://Balls/Fighters/HC8/SummerHc8Heal.png" id="9_b347i"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="9_y2rf7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -34,10 +35,10 @@ ball_scale = 0.8
 groups = Array[String](["Minion", "Robot"])
 velocity = 250.0
 bounce_speed_boost = 300.0
+value_scale = 0.0
 
 [node name="Area2D" parent="." unique_id=1698723786 instance=ExtResource("2_2xg1i")]
 damage_id = "HC8BEAM"
-directional_strength = 0.2
 
 [node name="Line2D" parent="Area2D" index="0" unique_id=301426990]
 default_color = Color(0.44257334, 0.9125085, 0.17976436, 1)
@@ -64,11 +65,14 @@ script = ExtResource("9_y2rf7")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_xngd6")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
-texture = ExtResource("8_2xg1i")
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_2xg1i")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_b347i")
+})
 
 [node name="CD" type="TextureProgressBar" parent="." unique_id=522581436]
 self_modulate = Color(0.21453226, 0.6369067, 0.18440732, 0.7411765)

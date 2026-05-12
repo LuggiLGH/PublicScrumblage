@@ -116,26 +116,11 @@ func move_ball(clone):
 func remove_clone(clone):
 	spawn_list.erase(clone)
 
-func _physics_process(delta):
-	if stack>4:
-		time+=1
-		if  stack==max_stack:
-			time=0.0
-			
-			var visual=$"../Visuals/Default".duplicate()
-			get_parent().get_parent().add_child(visual)
-			visual.z_index=-1
-			visual.position=ball.global_position
-			
-			var tween=get_tree().create_tween()
-			tween.set_trans(Tween.TRANS_QUAD)
-			tween.set_ease(Tween.EASE_OUT)
-			visual.modulate.a=0.9
-			
-			tween.tween_property(visual, "modulate:a", 0.0, 0.1+0.4*pow(scale_val(),2))
-			tween.parallel().tween_property(visual, "scale", Vector2(0.15, 0.15), 0.1+0.4*pow(scale_val(),2))
+@onready var after_imager: Node = $AfterImager
 
-			tween.finished.connect(visual.queue_free)
+func _physics_process(delta):
+	after_imager.active=stack>4
+	after_imager.delay = 0.05 + 0.1 * pow(1.0 - (stack/max_stack),1.5)
 	
 	if meter_manager.is_full():
 		activate()

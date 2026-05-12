@@ -42,9 +42,7 @@ func hit_process(data):
 	var id = data["ID"]
 	
 	if victim==ball:
-		var multiplier=15
-		if toggle:
-			multiplier/=4
+		var multiplier=4
 		if toggle==true:
 			meter_manager.lose_meter(dmg*multiplier)
 	

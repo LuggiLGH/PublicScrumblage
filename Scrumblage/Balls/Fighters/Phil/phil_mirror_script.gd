@@ -23,4 +23,4 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
-		StatusEffectManager.set_effect(victim,"ELECTRO",1)
+		StatusEffectManager.set_effect(victim,"ELECTRO",2)

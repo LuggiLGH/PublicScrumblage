@@ -5,6 +5,7 @@
 extends Sprite2D
 @export var ball:BallBodyBase
 @export var visuals:Node2D
+@export var dict_skin:Dictionary[String,Texture]={}
 
 func _enter_tree():
 	if visuals!=null and ball==null:
@@ -14,6 +15,11 @@ func _ready():
 	ball.team_setted.connect(set_team)
 	if !Global.team_fight:
 		visible=false
+	dict_skin["Default"]=texture
+	ball.set_skin.connect(set_visual)
+
+func set_visual():
+	texture=dict_skin.get(ball.skin,dict_skin["Default"])
 	
 func set_team(t_id:int):
 	match t_id:

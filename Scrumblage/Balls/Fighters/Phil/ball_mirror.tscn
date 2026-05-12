@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_4hkw6"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_bevgd"]
 [ext_resource type="Texture2D" uid="uid://bocws7v4hy0xc" path="res://Balls/Fighters/Phil/whitemirror.png" id="7_y2qjc"]
+[ext_resource type="Texture2D" uid="uid://d2vn1akgvo2y5" path="res://Balls/Fighters/Phil/summervoidbarrier.png" id="9_3xm3t"]
 [ext_resource type="LabelSettings" uid="uid://bqldsemudjwcs" path="res://Fonts/OutlineInvertFont.tres" id="9_bevgd"]
 [ext_resource type="Texture2D" uid="uid://bj10woy1yqsh3" path="res://Balls/Fighters/Phil/PhilMirror.png" id="9_y2qjc"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="11_6bqbs"]
@@ -34,7 +35,6 @@ angular_damp_mode = 1
 script = ExtResource("1_lx858")
 groups = Array[String](["Mirror", "AntiStatus"])
 velocity = 0.01
-normalizer_rate = 15.0
 
 [node name="PhilMirrorScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_bevgd")
@@ -53,24 +53,28 @@ crit_chance = 0.065
 
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_4hkw6")
-crit_immune = true
 ball = NodePath("..")
+crit_immune = true
 damage_cap = 1.0
 
-[node name="Visuals2" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_bevgd")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_bevgd")]
 ball = NodePath("..")
 
-[node name="TeamColor" parent="Visuals2" index="0" unique_id=1460291321]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 scale = Vector2(0.58, 0.58)
 texture = ExtResource("7_y2qjc")
+ball = NodePath("../..")
 
-[node name="Default" parent="Visuals2" index="2" unique_id=550018196]
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("9_y2qjc")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_3xm3t")
+})
 
-[node name="Hurt" parent="Visuals2" index="3" unique_id=1323781346]
-texture = ExtResource("9_y2qjc")
-
-[node name="HealthLabel" parent="Visuals2" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 offset_top = 26.0
 offset_bottom = 95.0
 label_settings = ExtResource("9_bevgd")
@@ -99,4 +103,4 @@ shape = SubResource("CircleShape2D_bevgd")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 
-[editable path="Visuals2"]
+[editable path="Visuals"]

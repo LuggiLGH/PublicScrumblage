@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_0ev28"]
 [ext_resource type="Texture2D" uid="uid://dkde4wtifomh8" path="res://Balls/Fighters/HC8/Hc8Freeze.png" id="8_y2mx3"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="9_eb8kd"]
+[ext_resource type="Texture2D" uid="uid://db4m8h326r2aq" path="res://Balls/Fighters/HC8/SummerHc8Freeze.png" id="9_m2qsp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -34,6 +35,7 @@ ball_scale = 0.8
 groups = Array[String](["Minion", "Robot"])
 velocity = 250.0
 bounce_speed_boost = 300.0
+value_scale = 0.0
 
 [node name="Area2D" parent="." unique_id=1698723786 instance=ExtResource("2_m2qsp")]
 damage_id = "HC8BEAM"
@@ -63,11 +65,14 @@ script = ExtResource("6_fpw01")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_0ev28")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
-texture = ExtResource("8_y2mx3")
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_y2mx3")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_m2qsp")
+})
 
 [node name="CD" type="TextureProgressBar" parent="." unique_id=522581436]
 self_modulate = Color(0.04760474, 0.7400164, 0.7829599, 0.7411765)

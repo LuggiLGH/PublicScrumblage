@@ -9,6 +9,8 @@ var weapon_index=1
 const ROCK = preload("uid://ch5qgkujeyu5c")
 @onready var wall_cast = $"../WallCast"
 const HONG_SPEAR = preload("uid://c6rphkruglopp")
+@onready var default: Node2D = $"../Visuals/Default"
+
 
 func _ready():
 	super()
@@ -18,6 +20,13 @@ func _ready():
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
 	$"../Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
 	$"../Rotater3/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
+	
+	if ball.skin=="Summer":
+		%RockSpawn.texture=load("res://Balls/Fighters/Hong/summer_Rock.png")
+		%TFlash.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
+		%TFlash2.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
+		
+
 
 func clashed(area):
 	StatusEffectManager.set_effect(ball,"COMBO",10)
@@ -31,14 +40,14 @@ func check_s(data):
 				
 			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
 			SoundQueue.play("res://Sounds/RADIO.mp3",0.0,0.6)
-			$"../Visuals/Install".visible=true
+			default.set_visual("Install")
 			%TFlash2.emitting = true
 			installed=true
 	else:
 		if data.get("ID","")=="UPDATE_COMBO":
 			if data.get("RANK",1)<4:
 					
-				$"../Visuals/Install".visible=false
+				default.set_visual("Default")
 				installed=false
 		
 
@@ -70,7 +79,7 @@ func set_spear(angle_offset):
 var spawnables=[]
 
 func spear_lifetime(spear):
-	await delay(5.0)
+	await delay(4.0)
 	if !is_instance_valid(spear):
 		return
 	spear.stat_controller.set_base_stat(".collision_disabled",true)
@@ -140,11 +149,12 @@ func cycle_weapons():
 
 var odachi_timer:float=0.0
 func ODACHI_SPECIAL():
+	if odachi_active.visible:
+		return
 	SoundQueue.play("res://Sounds/wind-slash-sfx_A.wav",0.0,0.7)
 	rotater.set_a_velocity(rotater.spin_dir*23)
 	odachi.visible=false
 	odachi_active.visible=true
-	
 	sc.add_modifier("Hitprocessor.knockback_scale",1,0.0,"ODACHISPECIAL")
 	sc.add_modifier("Ball.velocity",1,0.4,"ODACHISPECIAL")
 	sc.add_modifier("ClashBouncer.ignore_clash",2,true,"ODACHISPECIAL")
@@ -157,7 +167,9 @@ func ODACHI_SPECIAL():
 	sc.add_modifier("Ball.mass",2,9,"ODACHISPECIAL")
 	odachi_timer=1
 	after_imager.active=true
-	ball.set_velocity(Global.dir_closest_ball(ball)*1400)
+	var dir = Global.dir_closest_ball(ball,Vector2.RIGHT.rotated(rotater.rotation))
+
+	ball.set_velocity(dir*1400)
 
 @onready var after_imager: Node = $AfterImager
 
@@ -179,11 +191,14 @@ func hit_process(data):
 			attacker.queue_free()
 		
 	if victim==ball:
-		dmg*=1
+		dmg*=1.15
 		var effects = StatusEffectManager.get_effects(ball)
 		var eff = effects.get("COMBO",null)
 		if eff != null:
 			eff.hurted(dmg)
+
+
+
 var odachiout = 0
 func _physics_process(delta):
 	if HitstopManager.hitstopped:

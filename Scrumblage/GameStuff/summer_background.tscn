@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ck71cia82gqol"]
 
 [ext_resource type="Texture2D" uid="uid://dqymrn1w4mtha" path="res://GameStuff/Beach_Assets/Grid(Bitch)(Separate).png" id="1_xgr1o"]
-[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/skin_hider.gd" id="2_gad4w"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="2_gad4w"]
 [ext_resource type="Texture2D" uid="uid://bfxyx7p1ymcyk" path="res://GameStuff/Beach_Assets/Beach_Props.png" id="3_uhrj4"]
 [ext_resource type="Texture2D" uid="uid://bt3qqd7w6vya6" path="res://GameStuff/Beach_Assets/Waves.png" id="4_h3dxa"]
 

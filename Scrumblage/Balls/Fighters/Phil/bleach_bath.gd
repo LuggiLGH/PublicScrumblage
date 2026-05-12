@@ -2,12 +2,16 @@ extends Area2D
 var team
 var timer:float=0.0
 var str=1
+var ball:BallBodyBase
 func _ready():
+	if ball.skin=="Summer":
+		$Sprite2D.modulate=Color("ffffff8d")
 	var val = 0.8
-	val = val + 0.075*str
+	val = val + 0.085*str
 	scale=Vector2(val,val)
 	await STimer.delay(4.0)
 	queue_free()
+	
 
 func _physics_process(delta):
 	if HitstopManager.hitstopped:

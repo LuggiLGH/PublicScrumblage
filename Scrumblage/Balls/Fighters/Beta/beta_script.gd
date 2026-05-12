@@ -49,6 +49,8 @@ var ability_damage = 4
 func scaler():
 	return (meter_manager.meter/100.0)
 	
+@onready var default: Node2D = $"../Visuals/Default"
+
 var runthrough=true
 func ability():
 	if active==false:
@@ -56,8 +58,7 @@ func ability():
 			#ball.set_collision_mask_value(5,false)
 			#ball.set_collision_layer_value(1,true)
 			ball.bouncable=false
-		
-		$"../Visuals/Rampage".visible=true
+		default.set_visual("Rampage")
 		ball.bounce_sfx = "res://Sounds/heavy_bounce.wav"
 		active=true
 		sc.set_base_stat("ContactDamage.enabled",true)
@@ -82,7 +83,7 @@ func ability_end():
 		#ball.set_collision_mask_value(5,true)
 		#ball.set_collision_layer_value(1,false)
 		ball.bouncable=true
-	$"../Visuals/Rampage".visible=false
+	default.set_visual("Default")
 	ball.bounce_sfx="res://Sounds/chopwoodz-bounce.wav"
 	sc.set_base_stat("ContactDamage.enabled",false)
 	sc.set_base_stat("Ball.mass",3)

@@ -93,7 +93,7 @@ func lazer():
 	sc.set_base_stat("LazerHitbox.collision_disabled",false)
 	$"../CPUParticles2D".emitting=false
 	rotater.aiming=true
-	rotater.aim_speed=0.01
+	rotater.aim_speed=0.011
 	lazer_sound()
 	
 	lazering=true
@@ -177,7 +177,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter(30*delta)
 			
-			rotater.aim_speed=max(0.003,rotater.aim_speed-0.0021*delta)
+			rotater.aim_speed=max(0.003,rotater.aim_speed-0.002*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:

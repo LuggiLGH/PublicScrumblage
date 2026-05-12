@@ -25,15 +25,6 @@ func _ready():
 	$CounterLooper.trigger.connect(counter)
 	## Hitbox of grabbed target
 	sc.set_base_stat("Hitbox.collision_disabled",true)
-	if ball.skin == "Summer":
-		$"../Visuals/Default/Default/SummerGlasses".visible=true
-		$"../Visuals/Default/Grapple/SummerGlasses".visible=true
-		
-		$"../Visuals/Hurt/Hurt".texture = load("res://Balls/Fighters/Vee/summerveeHurt.png")
-		$"../Visuals/Default/Counter".texture = load("res://Balls/Fighters/Vee/summerveeGrappleCharge.png")
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerRect".visible=true
-		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture = load("res://Balls/Fighters/Vee/summerveeGrappleCharge.png")
 
 func counter():
 	if !Global.can_act(ball) or countering or grappling:
@@ -93,7 +84,7 @@ func hit_process(data):
 						if thing.team==attacker.team and !thing.is_in_group("AntiGrapple") and !thing.is_in_group("AntiInteract"):
 							grapple(thing)
 							return
-			meter_manager.gain_meter(dmg*1.1)
+			meter_manager.gain_meter(dmg*1.2)
 		
 
 
@@ -138,7 +129,8 @@ var grapple_status=null
 func free_grabbed():
 	if grappling!=null:
 		$Afterimager.active=false
-		grapple_status.clear_grapple()
+		if grapple_status:
+			grapple_status.clear_grapple()
 		sc.set_base_stat("Ball.mass",1)
 		sc.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()

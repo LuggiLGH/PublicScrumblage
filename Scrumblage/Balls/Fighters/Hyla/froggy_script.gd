@@ -6,13 +6,21 @@ var sprite_list = [
 	load("res://Balls/Fighters/Hyla/frog2.png"),
 	load("res://Balls/Fighters/Hyla/frog3.png")
 ]
+
+var summer_sprite_list = [
+	load("res://Balls/Fighters/Hyla/summerfrog1.png"),
+	load("res://Balls/Fighters/Hyla/summerfrog2.png"),
+	load("res://Balls/Fighters/Hyla/summerfrog3.png")
+]
 func _ready():
-	var resource = sprite_list.pick_random()
-	$"../Visuals/Default".texture=resource
-	
-	$"../Visuals/Hurt".texture=resource
 	super()
 	ball.tree_exiting.connect(drop_powerup)
+	var resource = sprite_list.pick_random()
+	if ball.skin=="Summer":
+		resource = summer_sprite_list.pick_random()
+		
+	$"../Visuals/Default/Default".texture=resource
+	$"../Visuals/Hurt/Hurt".texture=resource
 	await delay(0.5)
 	sc.set_base_stat("HitProcessor.immune",false)
 	

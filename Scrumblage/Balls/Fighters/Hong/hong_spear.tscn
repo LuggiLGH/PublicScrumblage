@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="3_wwtds"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="4_6c4x1"]
 [ext_resource type="Texture2D" uid="uid://ber3eknudy7x8" path="res://Balls/Fighters/Hong/spears.png" id="5_c8ewy"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_4ultx"]
+[ext_resource type="Texture2D" uid="uid://pvglxjfvbd8i" path="res://Balls/Fighters/Hong/summer_spears.png" id="9_orh73"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -70,7 +72,6 @@ script = ExtResource("3_88kdh")
 collision_layer = 0
 collision_mask = 32
 ball = NodePath("..")
-type = ""
 
 [node name="ClashBouncer" type="Node" parent="WeaponHitbox" unique_id=632758763 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_wwtds")
@@ -90,11 +91,16 @@ stat_name = "HitboxDamager1"
 [node name="WeaponVisual" type="Node2D" parent="WeaponHitbox" unique_id=1498293088]
 scale = Vector2(1.0000001, 1.0000001)
 
-[node name="Spears" type="Sprite2D" parent="WeaponHitbox/WeaponVisual" unique_id=837950611]
+[node name="Spears" type="Sprite2D" parent="WeaponHitbox/WeaponVisual" unique_id=837950611 node_paths=PackedStringArray("ball")]
 position = Vector2(52.999992, 2.9999998)
 rotation = 1.5707964
 scale = Vector2(-0.3, 0.3)
 texture = ExtResource("5_c8ewy")
+script = ExtResource("8_4ultx")
+ball = NodePath("../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_orh73")
+})
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WeaponHitbox" unique_id=799394941]
 position = Vector2(3.9999998, 0)

@@ -5,17 +5,37 @@ extends BehaviourScript
 @export var max_length: float = 1500.0
 
 var battery = 0.0
-var max_battery = 1.4
+var max_battery = 1.65
 var laser_active = false
 
 var base_script
 
+var rand_textures = [
+	"res://Balls/Fighters/Aonani/Ao_Crystal_Piece.png",
+	"res://Balls/Fighters/Aonani/Ao_Crystal_Piece_2.png",
+	"res://Balls/Fighters/Aonani/Ao_Crystal_Piece_3.png",
+	"res://Balls/Fighters/Aonani/Ao_Crystal_Piece_4.png",
+]
+
+var rand_textures_summer = [
+	"res://Balls/Fighters/Aonani/Beach_Crystal_Piece.png",
+	"res://Balls/Fighters/Aonani/Beach_Crystal_Piece_2.png",
+	"res://Balls/Fighters/Aonani/Beach_Crystal_Piece_3.png",
+	"res://Balls/Fighters/Aonani/Beach_Crystal_Piece_4.png"
+]
 
 func _ready():
 	super()
+	if ball.skin=="Default":
+		$"../Visuals/Default/Default".texture = load(rand_textures.pick_random())
+	elif ball.skin=="Summer":
+		$"../Visuals/Default/Default".texture = load(rand_textures_summer.pick_random())
+	
 	
 
 func lazer_fill():
+	if battery==0.0:
+		SoundQueue.play("res://Balls/Fighters/Aonani/crystal-bell-note-thin.wav")
 	battery = max_battery
 	set_lazer(true)
 
@@ -34,6 +54,8 @@ func _process(delta):
 		battery -= delta
 		if battery <= 0.0:
 			lazer.lazer_active=false
+			
+			
 
 
 	

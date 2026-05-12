@@ -33,7 +33,20 @@ func _ready():
 	super()
 	update_numbers()
 	tree_exiting.connect(clear_stuff)
+	if ball.skin=="Default":
+		ball.data_transfer.connect(kiss_check)
+	elif ball.skin == "Summer":
+		$"../StatsUI/BallStatDisplay/Bowling".texture = load("res://Balls/Fighters/Phil/summerbowlingball.png")
+		$"../StatsUI/BallStatDisplay/Bleach".texture = load("res://Balls/Fighters/Phil/summerdetergent.png")
+		$"../StatsUI/BallStatDisplay/Shield".texture = load("res://Balls/Fighters/Phil/summershield.png")
+		$"../StatsUI/BallStatDisplay/Traffic".texture = load("res://Balls/Fighters/Phil/summerroadcone.png")
 
+func kiss_check(data):
+	if data.get("ID","")=="KISSED":
+		default.set_visual("Ugh")
+		await HitstopManager.resume
+		default.set_visual("Default")
+		
 func clear_stuff():
 	for i in mirror_list:
 		i.queue_free()
@@ -52,7 +65,7 @@ func mirror_move():
 	
 	clone.get_node("HealthManager").set_max_health(health_inc)
 	clone.get_node("HealthManager").update_health(health_inc)
-	
+	health_inc+=1
 	var rand_dir=Global.get_random_direction()
 	clone.global_position+=rand_dir*35
 	mirror_list.append(clone)
@@ -99,18 +112,18 @@ func mirror_shield():
 var counter=0.0
 var ponder_counter=0.0
 var pondering = false
+@onready var default: Node2D = $"../Visuals/Default"
 
 func think():
 	sc.set_base_stat("Mood.disabled",true)
-	think_sprite.visible=true
+	default.set_visual("Pondering")
 	thinking.visible=true
 	think_icon.texture=item_pool[pool_position]["ICON"]
-@onready var think_sprite = $"../Visuals/Pondering"
 
 func done_think():
 	sc.set_base_stat("Mood.disabled",false)
 	pondering=false
-	think_sprite.visible=false
+	default.set_visual("Default")
 	
 	finished_pondering.emit()
 	sc.set_base_stat("Mood.disabled",false)

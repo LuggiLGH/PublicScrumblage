@@ -148,8 +148,7 @@ func intro_sequence():
 
 	await get_tree().create_timer(0.55).timeout
 	sliding = false
-
-	MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
+	EventManager.start_music()
 
 	await get_tree().create_timer(1.65).timeout
 
@@ -160,7 +159,7 @@ func winner_display():
 	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
 	
 	await get_tree().create_timer(0.8).timeout
-	SoundQueue.play("res://Music/hit it win.mp3",1,0.7)
+	EventManager.win_stinger()
 	await get_tree().create_timer(2.65).timeout
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)

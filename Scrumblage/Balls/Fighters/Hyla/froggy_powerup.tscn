@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dgguufp1xgmr1"]
 
 [ext_resource type="Script" uid="uid://do4rv1m55l4hp" path="res://Balls/Fighters/Hyla/froggy_powerup.gd" id="1_jojf8"]
-[ext_resource type="Texture2D" uid="uid://ddud2tkb11vw2" path="res://Balls/Fighters/Hyla/Froggies.png" id="2_ygwmi"]
+[ext_resource type="Texture2D" uid="uid://xj7842fo0s5i" path="res://Balls/Fighters/Hyla/BOOST.png" id="2_tp5kt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qbenj"]
 radius = 40.0
@@ -18,9 +18,8 @@ collision_mask = 16
 shape = SubResource("CircleShape2D_qbenj")
 
 [node name="Default" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=1285937860]
-modulate = Color(0, 0.6862745, 0.7490196, 0.69803923)
 z_index = -1
-scale = Vector2(0.58, 0.58)
-texture = ExtResource("2_ygwmi")
+scale = Vector2(0.325, 0.325)
+texture = ExtResource("2_tp5kt")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

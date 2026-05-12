@@ -170,6 +170,8 @@ func dodges(source_ball):
 ## Emitted when we dodge
 signal dodged
 
+signal set_skin
+
 ## Effect that's played when dodging
 func dodge_effect():
 	await get_tree().process_frame
@@ -183,7 +185,6 @@ func dodge_effect():
 
 ## Set up main elements
 func _enter_tree():
-	skin = EventManager.skin_mode
 	##Trigger something died in EventManager when we leave tree
 	tree_exiting.connect(EventManager.something_died)
 	
@@ -250,6 +251,10 @@ func _ready():
 			break
 		
 	readied.emit()
+	
+	if groups.has("Main"):
+		skin = EventManager.skin_mode
+	set_skin.emit()
 	
 		
 ## Emitted when we are readied, means our variables and stuff are ready to be referenced

@@ -3,14 +3,19 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_87gt4"]
 [ext_resource type="Script" uid="uid://dm1xbr6n45ovq" path="res://Balls/Fighters/Hyla/hyla_script.gd" id="2_785y2"]
 [ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="3_nvgur"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_b0ewi"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="4_mijve"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_kdqjb"]
 [ext_resource type="Texture2D" uid="uid://c5dwjabgxu83i" path="res://Balls/Fighters/Hyla/hylaball1.png" id="6_nvgur"]
-[ext_resource type="Texture2D" uid="uid://cw0do8s5rb3du" path="res://Balls/Fighters/Hyla/hylaballhurt.png" id="7_ttwil"]
+[ext_resource type="Texture2D" uid="uid://jkoqcpkhvckj" path="res://Balls/Fighters/Hyla/summerhylaball1.png" id="7_ttwil"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_4kcwp"]
+[ext_resource type="Texture2D" uid="uid://cw0do8s5rb3du" path="res://Balls/Fighters/Hyla/hylaballhurt.png" id="9_ca11m"]
+[ext_resource type="Texture2D" uid="uid://nwd63gk042oq" path="res://Balls/Fighters/Hyla/summerhylaballhurt.png" id="10_b0ewi"]
 [ext_resource type="AudioStream" uid="uid://5kd4gp0q8rkk" path="res://Balls/Fighters/Hyla/name_hyla.wav" id="12_hvkxw"]
 [ext_resource type="Texture2D" uid="uid://yfr6ksfbduu6" path="res://Balls/Fighters/Hyla/hylaVSART.png" id="13_hvkxw"]
+[ext_resource type="Texture2D" uid="uid://byda45af6sga5" path="res://Balls/Fighters/Hyla/VSARTalt2.png" id="13_nvgur"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="14_hvkxw"]
+[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="14_ttwil"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="15_hvkxw"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="17_4smkb"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_k0tf4"]
@@ -47,6 +52,12 @@ script = ExtResource("3_nvgur")
 multiplier = 2.75
 meter_manager = NodePath("../../MeterManager")
 
+[node name="AfterImager" type="Node" parent="HylaScript" unique_id=237357676 node_paths=PackedStringArray("behav_script", "visual")]
+script = ExtResource("4_b0ewi")
+active = false
+behav_script = NodePath("..")
+visual = NodePath("../../Visuals")
+
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_mijve")
 ball = NodePath("..")
@@ -61,11 +72,17 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("8_4kcwp")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_nvgur")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_ttwil")
+})
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("7_ttwil")
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("9_ca11m")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("10_b0ewi")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -101,6 +118,9 @@ text = "Gazoogaloo"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_nvgur")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_ttwil")
+})
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("12_hvkxw")
@@ -113,6 +133,20 @@ offset_right = 587.00006
 offset_bottom = 1156.0
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("13_hvkxw")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1935570564 node_paths=PackedStringArray("ball_stat_display")]
+light_mask = 1024
+layout_mode = 0
+offset_left = -371.00006
+offset_top = -243.99997
+offset_right = 579.5883
+offset_bottom = 1116.0
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("13_nvgur")
+expand_mode = 4
+stretch_mode = 4
+script = ExtResource("14_ttwil")
+ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.7451154, 0.08657987, 0.2942966, 1)

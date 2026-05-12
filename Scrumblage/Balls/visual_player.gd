@@ -12,6 +12,8 @@ var ball:BallBodyBase
 @export var hurt_switch:bool=true
 signal current_visual
 
+@onready var default: Node2D = $"../Default"
+
 func _enter_tree():
 	ball=visuals.ball
 	
@@ -22,9 +24,13 @@ func _ready():
 	EventManager.critted.connect(crit_visual)
 
 func hurt_visual():
-	if hurt_switch:
-		play("Hurt")
-		current_visual.emit("Hurt")
+	for i in default.get_children():
+		if i.visible==true:
+			if i.locked_visual==false and hurt_switch:
+				play("Hurt")
+			else:
+				play("HurtFlash")
+	current_visual.emit("Hurt")
 	
 	hurttime=Time.get_ticks_usec()
 	var tracktime=hurttime

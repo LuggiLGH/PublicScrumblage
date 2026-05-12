@@ -10,12 +10,16 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_7xr27"]
 [ext_resource type="Texture2D" uid="uid://oojdxebvmvvi" path="res://Balls/Fighters/Phil/Phil.png" id="6_orr1p"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_meupe"]
+[ext_resource type="Texture2D" uid="uid://cb0mi76gw0xgt" path="res://Balls/Fighters/Phil/summerIdle.png" id="10_gop1c"]
 [ext_resource type="Texture2D" uid="uid://cw1a4vkpdbw6k" path="res://Balls/Fighters/Phil/PhilOw.png" id="10_jnfyr"]
 [ext_resource type="Texture2D" uid="uid://b0cn7f4c3uy1i" path="res://Balls/Fighters/Phil/PhilKissed.png" id="11_d1dow"]
 [ext_resource type="Texture2D" uid="uid://cigxptdere5gn" path="res://Balls/Fighters/Phil/PhilWise.png" id="11_meupe"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="11_tm0tn"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_trsip"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="12_orr1p"]
+[ext_resource type="Texture2D" uid="uid://d3embqrkiq4qd" path="res://Balls/Fighters/Phil/summerthink.png" id="13_f2aqs"]
 [ext_resource type="Texture2D" uid="uid://cqw467od6pyjl" path="res://Balls/Fighters/Phil/bowling.png" id="15_rem26"]
+[ext_resource type="Texture2D" uid="uid://cpl6sipatq0a5" path="res://Balls/Fighters/Phil/summergurt.png" id="16_f2aqs"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="16_jnfyr"]
 [ext_resource type="Texture2D" uid="uid://o08t61x8je3g" path="res://Balls/Fighters/Phil/bleach.png" id="16_pj186"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="17_d1dow"]
@@ -23,6 +27,8 @@
 [ext_resource type="AudioStream" uid="uid://dcghvlqja8mrg" path="res://Balls/Fighters/Phil/name_phil.wav" id="17_xo3yp"]
 [ext_resource type="Texture2D" uid="uid://83nh7gn7svqm" path="res://Balls/Fighters/Phil/VSPhil.png" id="18_d1dow"]
 [ext_resource type="Texture2D" uid="uid://bli6gsp38hb3o" path="res://Balls/Fighters/Phil/traffic.png" id="18_jnfyr"]
+[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="18_oxy4l"]
+[ext_resource type="Texture2D" uid="uid://sgele23beyhp" path="res://Balls/Fighters/Phil/VSARTsummer.png" id="18_w0fch"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_yndsc"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ykrum"]
 
@@ -94,26 +100,37 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_meupe")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_orr1p")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("10_gop1c")
+})
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("10_jnfyr")
-
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
-
-[node name="Pondering" type="Sprite2D" parent="Visuals" unique_id=656393294]
+[node name="Pondering" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=656393294]
 visible = false
 position = Vector2(0.21546973, 0)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_meupe")
+script = ExtResource("11_trsip")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("13_f2aqs")
+})
 
-[node name="Ugh" type="Sprite2D" parent="Visuals" unique_id=1409337739]
+[node name="Ugh" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=1409337739]
 visible = false
 position = Vector2(0.21546973, 0)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_d1dow")
+script = ExtResource("11_trsip")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("10_jnfyr")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("16_f2aqs")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -151,6 +168,9 @@ text = "Phil's Pills"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_orr1p")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("13_f2aqs")
+})
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940]
 name_sound = ExtResource("17_xo3yp")
@@ -163,6 +183,20 @@ offset_right = 585.99994
 offset_bottom = 1044.0
 scale = Vector2(0.91, 0.91)
 texture = ExtResource("18_d1dow")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=857511237 node_paths=PackedStringArray("ball_stat_display")]
+light_mask = 1024
+layout_mode = 0
+offset_left = -414.00006
+offset_top = -355.99997
+offset_right = 585.99994
+offset_bottom = 1044.0
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("18_w0fch")
+expand_mode = 4
+stretch_mode = 4
+script = ExtResource("18_oxy4l")
+ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.79501, 0.528212, 0.011828481, 1)

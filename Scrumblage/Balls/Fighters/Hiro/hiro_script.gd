@@ -18,7 +18,7 @@ func _ready():
 	sc = ball.stat_controller
 	clash_bouncer.clash.connect(mid_gain)
 	$Looper.trigger.connect(fire_ball)
-	$GainHurt.multiplier = level_scaler() * 2.5
+	$GainHurt.multiplier = level_scaler() * 6
 
 ## Calculates how to scale meter gain
 ## Based off level
@@ -71,7 +71,9 @@ func level_up():
 		sc.set_base_stat("Ball.bounce_speed_boost", 380)
 		sc.set_base_stat("Rotater.bounce_spin_boost", 6)
 		sc.set_base_stat("Rotater.rotation_rate", 3.5)
-		$GainHit.multiplier = 3 * level_scaler()
+		$GainHit.multiplier = 3.5 * level_scaler()
+		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible = false
+		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid".visible = true
 	if level == 3:
 		sc.set_base_stat("WeaponHolder.scale", Vector2(1.85, 1.85))
 		sc.set_base_stat("HitboxDamager.damage", 10)
@@ -84,7 +86,7 @@ func level_up():
 		sc.set_base_stat("Rotater.normalizer_rate", 11)
 		sc.set_base_stat("ClashBouncer.cleave", true)
 		sc.set_base_stat("Mood.trigger_chance", 0.3)
-		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible = false
+		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid".visible = false
 		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible = true
 		$GainHit.multiplier = 2 * level_scaler()
 	$GainHurt.multiplier = level_scaler() * 2

@@ -36,7 +36,6 @@ script = ExtResource("1_1xth8")
 groups = Array[String](["Turret", "Robot", "Minion"])
 velocity = 0.0
 bounce_speed_boost = 0.0
-normalizer_rate = 100.0
 
 [node name="TurretScript" type="Node" parent="." unique_id=40028709]
 script = ExtResource("2_p1pah")
@@ -52,11 +51,11 @@ ball = NodePath("..")
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
 scale = Vector2(0.475, 0.475)
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 scale = Vector2(0.425, 0.425)
 texture = ExtResource("6_p1pah")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 scale = Vector2(0.425, 0.425)
 texture = ExtResource("6_p1pah")
 
@@ -91,7 +90,6 @@ ball = NodePath("../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=1005858534 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_bo0qj")
 ball = NodePath("../../../..")
-damage = 4.0
 knockback = 0.3
 self_knockback = 0.0
 crit_chance = 0.0

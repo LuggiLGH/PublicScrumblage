@@ -40,7 +40,24 @@ var skin_mode = "Summer"
 signal round_set
 
 func _ready() -> void:
+	await get_tree().process_frame
 	round_set.emit()
+	
+
+func start_music():
+	match skin_mode:
+		"Summer":
+			MusicManager.play_music(load("res://Music/Beach Where OCs Go to Ball Lab.mp3"), 1.0, true)
+		"Default":
+			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
+		
+func win_stinger():
+	match skin_mode:
+		"Summer":
+			SoundQueue.play("res://Music/Beach Where OCs Go to WIN.mp3", 1.0, 0.25)
+		"Default":
+			SoundQueue.play("res://Music/hit it win.mp3",1,0.7)
+		
 
 ## Calls a special move effect to happen
 ## Zooms onto ball and displays a graphic
