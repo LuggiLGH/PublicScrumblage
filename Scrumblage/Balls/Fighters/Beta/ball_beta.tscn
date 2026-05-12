@@ -207,13 +207,17 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("7_5pxsb")
 })
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 offset_left = 1697.0
 offset_top = -74.0
 offset_right = 1697.0
 offset_bottom = -74.0
 name_sound = ExtResource("23_fww6g")
 name_text = "Beta"
+splasharts = {
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("SummerRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 texture = ExtResource("23_5a0qs")

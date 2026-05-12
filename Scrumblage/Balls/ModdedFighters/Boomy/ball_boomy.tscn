@@ -58,10 +58,10 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_m4e6n")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("7_r65ny")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_r65ny")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
@@ -112,6 +112,7 @@ offset_top = -433.0
 offset_right = 518.0
 offset_bottom = 967.0
 texture = ExtResource("13_p7g0q")
+always_flag = true
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.72348416, 0.13950461, 0.740535, 1)

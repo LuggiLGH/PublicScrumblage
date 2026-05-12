@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://dfpqng34pkdfm" path="res://Assets/VsTemplate.png" id="13_ocmt4"]
 [ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="14_fos7q"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="15_ocmt4"]
-[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="17_dgdbg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
 font = ExtResource("3_fos7q")
@@ -246,7 +245,7 @@ theme_override_constants/separation = 6
 
 [node name="VsSplash" type="Node" parent="." unique_id=2023632038]
 
-[node name="SPLASHART" type="Control" parent="VsSplash" unique_id=2081690940]
+[node name="SPLASHART" type="Control" parent="VsSplash" unique_id=2081690940 node_paths=PackedStringArray("ball_stat_display", "splasharts")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 1303.0
@@ -254,9 +253,13 @@ offset_top = -57.0
 offset_right = 1303.0
 offset_bottom = -57.0
 script = ExtResource("9_v81r7")
+ball_stat_display = NodePath("../..")
 name_sound = ExtResource("12_ocmt4")
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
-[node name="TextureRect" type="TextureRect" parent="VsSplash/SPLASHART" unique_id=1997730014 node_paths=PackedStringArray("ball_stat_display")]
+[node name="TextureRect" type="TextureRect" parent="VsSplash/SPLASHART" unique_id=1997730014]
 light_mask = 1024
 layout_mode = 0
 offset_left = -566.0
@@ -266,9 +269,6 @@ offset_bottom = 990.0
 texture = ExtResource("13_ocmt4")
 expand_mode = 4
 stretch_mode = 4
-script = ExtResource("17_dgdbg")
-skin_name = "Default"
-ball_stat_display = NodePath("../../..")
 
 [node name="AlignmentChart" parent="VsSplash/SPLASHART" unique_id=1935891313 instance=ExtResource("11_xnscd")]
 layout_mode = 0

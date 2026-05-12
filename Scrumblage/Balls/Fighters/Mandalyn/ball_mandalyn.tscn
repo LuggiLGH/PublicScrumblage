@@ -28,7 +28,6 @@
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="22_ylutg"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="23_m1elr"]
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="27_4jyc3"]
-[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="29_7j21e"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -127,12 +126,13 @@ ball = NodePath("../../..")
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=912902566]
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual" unique_id=1638252001]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual" unique_id=1638252001 node_paths=PackedStringArray("ball")]
 process_mode = 3
 position = Vector2(4.0000153, 0)
 scale = Vector2(0.63, 0.63)
 texture = ExtResource("15_ylutg")
 script = ExtResource("16_4jyc3")
+ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("27_4jyc3")
 })
@@ -209,14 +209,18 @@ texture = ExtResource("8_ehu76")
 script = ExtResource("23_m1elr")
 ball = NodePath("../../../../..")
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1981925345, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1981925345, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("21_ylutg")
+splasharts = {
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("SummerRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_bottom = 1067.0
 texture = ExtResource("21_ehu76")
 
-[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1486660653 node_paths=PackedStringArray("ball_stat_display")]
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1486660653]
 light_mask = 1024
 layout_mode = 0
 offset_left = -557.0
@@ -226,8 +230,6 @@ offset_bottom = 1018.0
 texture = ExtResource("20_xisyj")
 expand_mode = 4
 stretch_mode = 4
-script = ExtResource("29_7j21e")
-ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="0" unique_id=858608945]
 modulate = Color(1, 1, 0, 1)

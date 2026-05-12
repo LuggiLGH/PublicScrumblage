@@ -158,6 +158,7 @@ name_text = "SMACKY"
 offset_left = -547.0
 offset_right = 453.0
 texture = ExtResource("20_24aji")
+always_flag = true
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.03661562, 0.30190566, 0.48344257, 1)

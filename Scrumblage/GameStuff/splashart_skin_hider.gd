@@ -1,6 +1,7 @@
 extends CanvasItem
 
 @export var skin_name:="Summer"
+@export var always_flag:bool=false
 var ball:BallBodyBase
 @export var ball_stat_display: Control
 
@@ -13,5 +14,5 @@ func _ready() -> void:
 
 func set_visual():
 	if ball:
-		visible=skin_name==ball.skin
-	visible=skin_name==EventManager.skin_mode
+		visible=(skin_name==ball.skin) or (always_flag)
+	visible=(skin_name==EventManager.skin_mode) or (always_flag)

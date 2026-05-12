@@ -71,7 +71,7 @@ func level_up():
 		sc.set_base_stat("Ball.bounce_speed_boost", 380)
 		sc.set_base_stat("Rotater.bounce_spin_boost", 6)
 		sc.set_base_stat("Rotater.rotation_rate", 3.5)
-		$GainHit.multiplier = 3.5 * level_scaler()
+		$GainHit.multiplier = 3.25 * level_scaler()
 		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible = false
 		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid".visible = true
 	if level == 3:
