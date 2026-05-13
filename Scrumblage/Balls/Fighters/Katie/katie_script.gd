@@ -62,7 +62,7 @@ func ability():
 		return
 	
 	meter_manager.clear_meter()
-	var clone:BallBodyBase = turret_types[turret_type].instantiate()
+	var clone:BallBodyBase = spawn_thing(turret_types[turret_type],false)
 	clone.global_position=ball.global_position
 	var rand_dir=ball.global_position.direction_to(Global.center)
 	rand_dir=-rand_dir

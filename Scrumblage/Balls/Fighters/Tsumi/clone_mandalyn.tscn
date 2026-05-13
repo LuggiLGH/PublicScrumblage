@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_0esne"]
 [ext_resource type="Texture2D" uid="uid://diajt14ha5whh" path="res://Balls/Fighters/Tsumi/Mandaclone3.png" id="13_5k0dw"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="14_cp4cq"]
+[ext_resource type="Texture2D" uid="uid://71lvrgbufx10" path="res://Balls/Fighters/Tsumi/Mandaclone.png" id="15_cp4cq"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_tya8g"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_0epvh"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="17_4jjih"]
@@ -102,11 +103,12 @@ ball = NodePath("..")
 [node name="TeamColor" parent="FistBall/FistBall/Visuals" index="0" unique_id=1460291321]
 scale = Vector2(0.7, 0.7)
 
-[node name="Default" parent="FistBall/FistBall/Visuals" index="2" unique_id=809842482]
-scale = Vector2(0.6, 0.6)
+[node name="AnimationPlayer" parent="FistBall/FistBall/Visuals" index="1" unique_id=984181658]
+hurt_switch = false
 
-[node name="Hurt" parent="FistBall/FistBall/Visuals" index="3" unique_id=81481545]
-scale = Vector2(0.63, 0.63)
+[node name="Default" parent="FistBall/FistBall/Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("13_5k0dw")
 
 [node name="HealthLabel" parent="FistBall/FistBall/Visuals" index="4" unique_id=1931190732]
 visible = false
@@ -161,6 +163,12 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=1119033798 node_paths=PackedStringArray("ball") instance=ExtResource("14_cp4cq")]
 ball = NodePath("..")
 
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(1119033798, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("15_cp4cq")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(1119033798, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("15_cp4cq")
+
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 label_settings = ExtResource("9_cp4cq")
 health_component = NodePath("../../HealthManager")
@@ -186,8 +194,6 @@ ball = NodePath("../../..")
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual" unique_id=1960059993]
 process_mode = 3
-top_level = true
-position = Vector2(146, 0)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("13_5k0dw")
 

@@ -8,7 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_hpth3"]
 [ext_resource type="Texture2D" uid="uid://cmwr62ef5iyby" path="res://Balls/Fighters/Okina/Okina_Default.png" id="5_i1v7n"]
 [ext_resource type="Texture2D" uid="uid://bc3mdxgfj7r8n" path="res://Balls/Fighters/Okina/Okina_Hurt.png" id="6_medgf"]
+[ext_resource type="Texture2D" uid="uid://bpqktqdhmlqxi" path="res://Balls/Fighters/Okina/Beach_Okina_Default.png" id="8_gmv1x"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_clhvo"]
+[ext_resource type="Texture2D" uid="uid://fbop0p0fkvm3" path="res://Balls/Fighters/Okina/Beach_Okina_flower_hurt.png" id="9_ragxr"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="10_3cqef"]
+[ext_resource type="Texture2D" uid="uid://ckmtstfti7ty0" path="res://Balls/Fighters/Okina/Beach_Okina_Hurt_2.png" id="10_6kau3"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_yffcm"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_cmpak"]
 [ext_resource type="Texture2D" uid="uid://bbke5k1qk4qvy" path="res://Balls/Fighters/Okina/Okina_Sword.png" id="11_oe6ft"]
@@ -18,11 +22,15 @@
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_p52be"]
 [ext_resource type="Texture2D" uid="uid://bpausigd8vnbt" path="res://Assets/Star.png" id="15_4mmw7"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_7b4sf"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="18_3cqef"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_ak8om"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_4000h"]
 [ext_resource type="Texture2D" uid="uid://k6v4o75eqmmu" path="res://Balls/Fighters/Okina/OkinaVS.png" id="19_medgf"]
+[ext_resource type="Texture2D" uid="uid://cd13syvlemmuk" path="res://Balls/Fighters/Okina/Beach_Okina_sword_weapon_concretepillar_headass.png" id="19_xv76a"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_84keq"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="21_ord4w"]
+[ext_resource type="Texture2D" uid="uid://ch0e8ij85ugby" path="res://Balls/Fighters/Okina/Beach_Okina_barnacle_particle.png" id="21_xv76a"]
+[ext_resource type="Texture2D" uid="uid://m2mi16f4c6nd" path="res://Balls/Fighters/Okina/Beach_Okina_OCBL_3-1.png" id="24_jiax5"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -76,8 +84,8 @@ sub_emitter_mode = 1
 sub_emitter_frequency = 100.0
 
 [sub_resource type="Curve" id="Curve_ord4w"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3033033, 0.08333337), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 0.4451902), 0.0, 1.5367635, 0, 0, Vector2(0.2901786, 0.72259516), 0.0, 0.0, 0, 0, Vector2(0.7857143, 0.4809844), -1.4317678, -1.4317678, 0, 0, Vector2(1, 0), -0.22049211, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="CurveTexture" id="CurveTexture_4mmw7"]
 curve = SubResource("Curve_ord4w")
@@ -96,6 +104,23 @@ scale_curve = SubResource("CurveTexture_4mmw7")
 sub_emitter_mode = 4
 sub_emitter_amount_at_start = 1
 
+[sub_resource type="CurveTexture" id="CurveTexture_qqvq3"]
+curve = SubResource("Curve_ord4w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5ads6"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(50, 50, 1)
+angle_min = -89.99999
+angle_max = 90.000015
+direction = Vector3(0.65, -1, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 450.0
+angular_velocity_min = -360.0
+angular_velocity_max = 359.99997
+gravity = Vector3(0, 98, 0)
+scale_curve = SubResource("CurveTexture_qqvq3")
+
 [node name="OkinaBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
 collision_mask = 17
@@ -109,8 +134,9 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_wpiek")
-velocity = 280.0
-bounce_speed_boost = 200.0
+velocity = 200.0
+bounce_speed_boost = 260.0
+normalizer_speed_down = 25.0
 
 [node name="OkinaScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_i1v7n")
@@ -134,11 +160,31 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_hpth3")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("5_i1v7n")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("8_gmv1x")
+})
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=76039529 node_paths=PackedStringArray("ball")]
+visible = false
+position = Vector2(87.27272, -89.090904)
+texture = ExtResource("9_ragxr")
+script = ExtResource("10_3cqef")
+ball = NodePath("../../../..")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_medgf")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("10_6kau3")
+})
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="0" unique_id=867182889 node_paths=PackedStringArray("ball")]
+visible = false
+position = Vector2(75.97187, -85.454544)
+texture = ExtResource("9_ragxr")
+script = ExtResource("10_3cqef")
+ball = NodePath("../../../..")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -169,10 +215,15 @@ position = Vector2(-1, 0)
 [node name="Marker2D" type="Marker2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=764592909]
 position = Vector2(349, -41)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
 position = Vector2(175.99997, 0)
 rotation = 1.5707964
 texture = ExtResource("11_oe6ft")
+script = ExtResource("18_3cqef")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("19_xv76a")
+})
 
 [node name="SparkleFollow" type="GPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1052116413]
 position = Vector2(349, -41)
@@ -207,6 +258,17 @@ one_shot = true
 explosiveness = 0.62
 process_material = SubResource("ParticleProcessMaterial_jiax5")
 
+[node name="BarnacleBase" type="GPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1966808693]
+position = Vector2(295, -0.9999924)
+rotation = -0.078903146
+emitting = false
+amount = 5
+texture = ExtResource("21_xv76a")
+lifetime = 0.2
+one_shot = true
+explosiveness = 0.16
+process_material = SubResource("ParticleProcessMaterial_5ads6")
+
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_on5wb")
 ball = NodePath("../../../../..")
@@ -240,10 +302,15 @@ offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="1" unique_id=1921250255]
-text = "Hiro the Hero"
+text = "OKINA THE "
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="3" unique_id=794553254]
-text = "Level up "
+text = "Sword so heavy, it only deals damage when manually swung.
+Over the match they spawn portals which refresh their swing.
+"
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Okina"
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="1" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
@@ -253,6 +320,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("5_i1v7n")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("8_gmv1x")
+})
 metadata/_edit_use_anchors_ = true
 
 [node name="CD" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(508223044, 846234039) index="5" unique_id=1278954078]
@@ -268,13 +338,32 @@ fill_mode = 4
 texture_progress = ExtResource("21_ord4w")
 tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
 
-[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" parent_id_path=PackedInt32Array(508223044, 2081690940) index="0" unique_id=1997730014]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(508223044, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_text = "Okina"
+splasharts = {
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("TextureRect2")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -371.0
 offset_top = -326.0
 offset_right = 629.0
 offset_bottom = 1074.0
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_medgf")
+
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1242601161]
+light_mask = 1024
+layout_mode = 0
+offset_left = -610.0
+offset_top = -392.0
+offset_right = 694.4446
+offset_bottom = 1216.8889
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("24_jiax5")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(508223044, 1935891313) index="0" unique_id=858608945]
 modulate = Color(1, 0.43190196, 0.031290665, 1)

@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://g40uhj8s70ym" path="res://Balls/Fighters/Katie/bullet_script.gd" id="2_6jqc4"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_dngjb"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_8seh5"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_uih4l"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_8serr"]
 [ext_resource type="Texture2D" uid="uid://lva5qer3rily" path="res://Balls/Fighters/Katie/whitebullet.png" id="5_8serr"]
-[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="6_0rsmw"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_goqd4"]
+[ext_resource type="Texture2D" uid="uid://c77e1ykdjo7mq" path="res://Balls/Fighters/Katie/OCBL_katiebeach_turretblue_bullet_4.png" id="7_0rsmw"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_1wmry"]
 [ext_resource type="Texture2D" uid="uid://ut6b65jifuy1" path="res://Balls/Fighters/Katie/bluebullet.png" id="7_8serr"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="8_0rsmw"]
@@ -37,7 +37,6 @@ script = ExtResource("1_oqd6i")
 groups = Array[String](["Projectile"])
 velocity = 2500.0
 bounce_speed_boost = 0.0
-normalizer_rate = 15.0
 wall_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=1538254061]
@@ -47,22 +46,30 @@ script = ExtResource("2_6jqc4")
 script = ExtResource("3_dngjb")
 ball = NodePath("..")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=487229136 node_paths=PackedStringArray("ball")]
-script = ExtResource("4_uih4l")
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_8serr")]
 ball = NodePath("..")
 
-[node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=1460291321 node_paths=PackedStringArray("visuals")]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
 rotation = 1.5707964
-scale = Vector2(1.2, 1.1)
+scale = Vector2(1.02, 1.02)
 texture = ExtResource("5_8serr")
-script = ExtResource("6_0rsmw")
-visuals = NodePath("..")
 
-[node name="BSprite" type="Sprite2D" parent="Visuals" unique_id=550018196]
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 rotation = 1.5707964
+scale = Vector2(0.9, 0.9)
 texture = ExtResource("7_8serr")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_0rsmw")
+})
 
-[node name="BallMovementSync" type="Node" parent="Visuals" unique_id=1940698476 node_paths=PackedStringArray("ball")]
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+disable = true
+
+[node name="BallMovementSync" type="Node" parent="Visuals" unique_id=127782483 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_0rsmw")
 ball = NodePath("../..")
 
@@ -95,3 +102,5 @@ shape = SubResource("CircleShape2D_75wk7")
 [connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]
 [connection signal="body_entered" from="BulletHitbox" to="BulletHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="BulletHitbox" to="BulletHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

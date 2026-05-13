@@ -93,9 +93,7 @@ func spear_lifetime(spear):
 
 
 func rock_throw():
-	var dir = Global.dir_closest_ball(ball)
-	if dir == Vector2.ZERO or true:
-		dir = Vector2.RIGHT.rotated(rotater.rotation)
+	var dir = Vector2.RIGHT.rotated(rotater.rotation)
 	var newf = spawn_thing(ROCK)
 
 	newf.set_velocity(dir*850)
@@ -167,7 +165,9 @@ func ODACHI_SPECIAL():
 	sc.add_modifier("Ball.mass",2,9,"ODACHISPECIAL")
 	odachi_timer=1
 	after_imager.active=true
-	var dir = Global.dir_closest_ball(ball,Vector2.RIGHT.rotated(rotater.rotation))
+	var dir = Global.dir_closest_ball(ball)
+	if dir==Vector2(0,0):
+		dir = Vector2.RIGHT.rotated(rotater.rotation)
 
 	ball.set_velocity(dir*1400)
 

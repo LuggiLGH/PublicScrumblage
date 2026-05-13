@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://daamkaq7wocud" path="res://Balls/Effects/Electrocute/status_electrocuted.gd" id="1_vtgyl"]
 [ext_resource type="Texture2D" uid="uid://cu5a5f11pdy4i" path="res://Balls/Effects/Electrocute/Lightning.png" id="2_axulh"]
 
+[sub_resource type="Gradient" id="Gradient_s6bxu"]
+colors = PackedColorArray(0.8211899, 0.7803306, 0.1290529, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xftvi"]
+gradient = SubResource("Gradient_s6bxu")
+
 [sub_resource type="Curve" id="Curve_vtgyl"]
 _limits = [-200.0, 200.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -37,6 +43,7 @@ linear_accel_curve = SubResource("CurveTexture_axulh")
 scale_min = 0.099999994
 scale_max = 0.29999998
 scale_curve = SubResource("CurveTexture_nhl54")
+color_ramp = SubResource("GradientTexture1D_xftvi")
 
 [node name="Electrocuted" type="Node" unique_id=1455675050 node_paths=PackedStringArray("gpu_particles_2d")]
 script = ExtResource("1_vtgyl")

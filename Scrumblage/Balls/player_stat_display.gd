@@ -43,7 +43,8 @@ func _update_bar_color():
 		healthbar.tint_progress = Color("00b88a")
 
 
-
+func purple_bar(value):
+	$BattleBar/Healthbar.purple_bar(value)
 
 func meter_change(value):
 	meterbar.value = value

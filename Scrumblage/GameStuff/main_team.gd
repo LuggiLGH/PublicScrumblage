@@ -22,7 +22,7 @@ var p2a: Dictionary = {}
 var p2b: Dictionary = {}
 var team_duration=0.7
 
-var TEAM = load("res://Sounds/Teams/team.wav")
+var TEAM = load("res://Sounds/TeamAudio/team.wav")
 
 
 
@@ -91,9 +91,9 @@ func _ready():
 	team_2=team_2_res.instantiate()
 	add_child(team_2)
 	
-	TTS_WINS=load("res://Balls/Fighters/Teams/wins.wav")
-	VERSUS=load("res://Balls/Fighters/Teams/versus.wav")
-	TIE=load("res://Balls/Fighters/Teams/tie.wav")
+	TTS_WINS=load("res://Sounds/TeamAudio/wins.wav")
+	VERSUS=load("res://Sounds/TeamAudio/versus.wav")
+	TIE=load("res://Sounds/TeamAudio/tie.wav")
 	
 	
 	$VS.visible = true

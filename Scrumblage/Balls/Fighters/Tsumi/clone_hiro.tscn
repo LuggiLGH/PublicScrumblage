@@ -76,10 +76,10 @@ critstop = 0.0
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_1kdai")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_rdyw8")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_rdyw8")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
@@ -108,7 +108,6 @@ rotater = NodePath("../..")
 position = Vector2(51.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
-id = "SWORD"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 rotation = 1.5707964

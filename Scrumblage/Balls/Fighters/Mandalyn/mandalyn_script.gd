@@ -105,6 +105,9 @@ func preset():
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 
 func activate_fist():
+	if ball.skin=="Summer" and !$"../FistBall/FistBall/Flowers"==null:
+		$"../FistBall/FistBall/Flowers".emitting=true
+		$"../FistBall/FistBall/Flowers/Grass".emitting=true
 	#$"../FistBall/FistBall".set_collision_layer_value(5,false)
 	#$"../FistBall/FistBall".set_collision_mask_value(5,false)
 	#$"../ContactDamager".enabled=true
@@ -157,6 +160,9 @@ func update_scale():
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
 	
 func deactivate_fist():
+	if ball.skin=="Summer" and !$"../FistBall/FistBall/Flowers"==null:
+		$"../FistBall/FistBall/Flowers".emitting=false
+		$"../FistBall/FistBall/Flowers/Grass".emitting=false
 	sc.set_base_stat("ContactDamager.enabled",false)
 	magnistrength=0.01
 	update_scale()
@@ -187,6 +193,7 @@ var g_meter=7.5
 var l_meter=22.5
 
 func _physics_process(delta):
+
 	if ball.freezed:
 		return
 	if fist_active:

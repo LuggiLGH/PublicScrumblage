@@ -14,7 +14,6 @@ func _spawn_particle_effect(particle_effect:PackedScene, pos:Vector2, dir = Vect
 			
 	var facing = - 1 if dir.x < 0 else 1
 	obj.global_position = pos
-	print(obj.global_position)
 	if facing < 0:
 		obj.rotation = (dir * Vector2( - 1, - 1)).angle()
 	else :

@@ -22,6 +22,7 @@ var stuff_time = {}
 @onready var weapon: Sprite2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon"
 @onready var weapon_spawn: Sprite2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponSpawn"
 
+@onready var auto_gain: Node = $AutoGain
 
 		
 func _ready():
@@ -37,6 +38,7 @@ func set_count(val):
 	count=val
 	var valer = count+5
 	count_label.text="Sketch Rate: "+str(int(valer*10)/10.0)+"/s"
+	auto_gain.gain_rate = 5+count
 	
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
@@ -50,7 +52,6 @@ func _physics_process(delta):
 	else:
 		
 		set_count(count+15/100.0*delta)
-		meter_manager.gain_meter((5+(count))*delta) 
 	
 	if meter_manager.is_full():
 		summon_stuff()

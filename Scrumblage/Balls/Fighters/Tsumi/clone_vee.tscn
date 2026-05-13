@@ -8,8 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://8e558jpoofuq" path="res://Balls/Fighters/Tsumi/VeeBlock.png" id="6_fynub"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="7_7h18c"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_bl0st"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_eaxni"]
+[ext_resource type="Texture2D" uid="uid://d2r0gvwwlbrq3" path="res://Balls/Fighters/Vee/veescrumble2.png" id="9_070ar"]
 [ext_resource type="Texture2D" uid="uid://co4nshy3bkge3" path="res://Balls/Fighters/Tsumi/Clone_vee.png" id="9_eaxni"]
-[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="10_fynub"]
+[ext_resource type="Texture2D" uid="uid://cnwmwgc8ne3hd" path="res://Balls/Fighters/Vee/summerveeHurt.png" id="10_0aru6"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="13_m4mt8"]
 [ext_resource type="Texture2D" uid="uid://dilapj1benihd" path="res://Balls/Fighters/Vee/grabhand.png" id="14_dvoc0"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="15_ck5k4"]
@@ -138,6 +140,37 @@ ball = NodePath("..")
 hitstop = 0.0
 critstop = 0.0
 
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("8_bl0st")]
+ball = NodePath("")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("9_eaxni")
+
+[node name="Grapple" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=760769517]
+visible = false
+position = Vector2(1.2154694, 1)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_eaxni")
+script = ExtResource("8_eaxni")
+locked_visual = true
+
+[node name="Counter" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=361766686]
+visible = false
+position = Vector2(1.2154694, 1)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_eaxni")
+script = ExtResource("8_eaxni")
+locked_visual = true
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("9_070ar")
+dict_skin = Dictionary[String, Texture]({
+"Hurt": ExtResource("10_0aru6")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("")
+
 [node name="CounterArms" type="Sprite2D" parent="." unique_id=1761056221]
 z_index = 1
 position = Vector2(-50, 34)
@@ -148,31 +181,6 @@ texture = ExtResource("6_fynub")
 modulate = Color(0.95, 0.95, 0.95, 0.36078432)
 position = Vector2(96.15385, -63.46154)
 texture = ExtResource("7_7h18c")
-
-[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("8_bl0st")]
-ball = NodePath("..")
-
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
-texture = ExtResource("9_eaxni")
-
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("9_eaxni")
-
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-label_settings = ExtResource("10_fynub")
-health_component = NodePath("../../HealthManager")
-
-[node name="Counter" type="Sprite2D" parent="Visuals" unique_id=2054706701]
-visible = false
-position = Vector2(1.2154694, 1)
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("9_eaxni")
-
-[node name="Grapple" type="Sprite2D" parent="Visuals" unique_id=868006031]
-visible = false
-position = Vector2(1.2154694, 1)
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("9_eaxni")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=1654624486 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_m4mt8")

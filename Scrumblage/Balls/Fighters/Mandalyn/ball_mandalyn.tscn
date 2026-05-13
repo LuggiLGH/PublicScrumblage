@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="22_ylutg"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="23_m1elr"]
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="27_4jyc3"]
+[ext_resource type="Texture2D" uid="uid://c5n28yhpukp1x" path="res://Assets/Scratchy.png" id="29_7j21e"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -45,6 +46,60 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
 radius = 75.0
+
+[sub_resource type="Gradient" id="Gradient_4jyc3"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7j21e"]
+gradient = SubResource("Gradient_4jyc3")
+
+[sub_resource type="Curve" id="Curve_7j21e"]
+_data = [Vector2(0, 0.2777778), 0.0, 0.5185248, 0, 0, Vector2(1, 0), -1.895785, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_m7y2l"]
+curve = SubResource("Curve_7j21e")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ao6b0"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 82.32
+angle_min = 1.0728835e-05
+angle_max = 20.000011
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+angular_velocity_min = -80.000015
+angular_velocity_max = 79.999985
+gravity = Vector3(0, -65, 0)
+scale_curve = SubResource("CurveTexture_m7y2l")
+color_ramp = SubResource("GradientTexture1D_7j21e")
+
+[sub_resource type="Gradient" id="Gradient_vto5e"]
+offsets = PackedFloat32Array(0, 0.44852942, 0.8544118, 1)
+colors = PackedColorArray(0.25519356, 0.54470026, 0, 1, 0.31852585, 0.58511096, 0, 0.8002303, 0.21312872, 0.4567256, 0.20860943, 0.43382353, 0.22399995, 0.48, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_m7y2l"]
+gradient = SubResource("Gradient_vto5e")
+
+[sub_resource type="Curve" id="Curve_vto5e"]
+_data = [Vector2(0, 0.19927537), 0.0, -0.03424707, 0, 0, Vector2(1, 0), -0.5048523, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ao6b0"]
+curve = SubResource("Curve_vto5e")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dt5u4"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 48.08
+angle_min = -179.99998
+angle_max = 180.00002
+gravity = Vector3(0, 0, 0)
+scale_max = 1.3
+scale_curve = SubResource("CurveTexture_ao6b0")
+color_ramp = SubResource("GradientTexture1D_m7y2l")
 
 [node name="MandalynBall" type="RigidBody2D" unique_id=220243503]
 collision_layer = 112
@@ -85,7 +140,6 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="Flower" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1051378823 node_paths=PackedStringArray("ball")]
-visible = false
 position = Vector2(-80, -83.63636)
 texture = ExtResource("8_ehu76")
 script = ExtResource("23_m1elr")
@@ -152,6 +206,14 @@ vertical_alignment = 1
 [node name="AntiRotate" type="Node" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon" unique_id=1454848811 node_paths=PackedStringArray("target")]
 script = ExtResource("19_7j21e")
 target = NodePath("..")
+
+[node name="BeachFlower" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon" unique_id=1067151272 node_paths=PackedStringArray("ball")]
+z_index = 1
+position = Vector2(-79.36508, -77.77779)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("8_ehu76")
+script = ExtResource("23_m1elr")
+ball = NodePath("../../../../../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=2085475009]
 position = Vector2(4, 0)
@@ -285,6 +347,14 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("27_4jyc3")
 })
 
+[node name="BeachFlower" type="Sprite2D" parent="FistBall/FistBall/Visuals/Default/Default" index="0" unique_id=164315418 node_paths=PackedStringArray("ball")]
+z_index = 1
+position = Vector2(-79.41586, -77.77777)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("8_ehu76")
+script = ExtResource("23_m1elr")
+ball = NodePath("../../../..")
+
 [node name="Hurt" parent="FistBall/FistBall/Visuals/Hurt" parent_id_path=PackedInt32Array(1576511086, 81481545) index="0" unique_id=1323781346]
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("15_ylutg")
@@ -338,6 +408,21 @@ script = ExtResource("4_ylutg")
 ball = NodePath("..")
 immune = true
 crit_immune = true
+
+[node name="Flowers" type="GPUParticles2D" parent="FistBall/FistBall" unique_id=1591724156]
+z_index = -1
+amount = 10
+texture = ExtResource("8_ehu76")
+lifetime = 0.7
+process_material = SubResource("ParticleProcessMaterial_ao6b0")
+
+[node name="Grass" type="GPUParticles2D" parent="FistBall/FistBall/Flowers" unique_id=878014627]
+z_index = -1
+emitting = false
+amount = 12
+texture = ExtResource("29_7j21e")
+lifetime = 0.7
+process_material = SubResource("ParticleProcessMaterial_dt5u4")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponHitbox" method="_on_hiro_ball_body_exited"]

@@ -13,14 +13,7 @@ func _ready():
 	EventManager.critter.connect(crit_effect)
 	meter_manager.meter_full.connect(duplicate_power)
 	
-	if ball.skin=="Summer":
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerRect".visible=true
-		$"../Visuals/Default/Default".texture = load("res://Balls/Fighters/Paprika/Default_1.png")
-		$"../Visuals/Hurt/Hurt".texture = load("res://Balls/Fighters/Paprika/Hurt_1.png")
-		$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture = load("res://Balls/Fighters/Paprika/Default_1.png")
-		$"../Visuals/Default/Default/SummerHat".visible=true
-		$"../Visuals/Hurt/Hurt/SummerHat".visible=true
+	
 func bounce_gain():
 	return
 	meter_manager.gain_meter(5)
@@ -59,7 +52,8 @@ func duplicate_power():
 	clone.bounce_wall.connect(bounce_gain_mini.unbind(1))
 	for i in spawn_list:
 		i.get_node("ContactDamager").ignore_list=spawn_list
-	
+	if ball.skin=="Summer":
+		clone.get_node("ContactDamager").hurt_sfx="res://Balls/Fighters/Paprika/Gull.wav"
 	clone.get_node("HealthManager").max_health=(max(1,int(health_manager.health/2.0)))
 	clone.get_node("HealthManager").update_health(max(1,int(health_manager.health/2.0)))
 	await clone.ready

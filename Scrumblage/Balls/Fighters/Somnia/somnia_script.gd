@@ -16,6 +16,10 @@ func _ready():
 	super()
 	hitbox.hit_ball.connect(prehit)
 	sleep_text()
+	if ball.skin:
+		$"../VisionRotater/PointLight2D".texture=load("res://Balls/Fighters/Somnia/VisionConeOcean.png")
+		$"../VisionRotater/PointLight2D".color=Color(0.28, 0.11, 0.009, 1.0)
+
 
 ##Override onhit for hitbox to make sleeping targets get critted.
 func prehit(body:BallBodyBase):
@@ -47,9 +51,9 @@ var flashing=0.0
 func flash():
 	SoundQueue.play("res://Sounds/synthwave-pack-music-box-synth_C_minor.wav",1,0.6)
 	slept.clear()
-	point_light_2d.energy=1.0
+	point_light_2d.energy=2
 	var tween = create_tween()
-	tween.tween_property(point_light_2d,"energy",0.2,0.5)
+	tween.tween_property(point_light_2d,"energy",0.6,0.5)
 	flashing=0.3
 	sleep_strength=sleep_val()
 	sleep_text()

@@ -117,7 +117,6 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="Ugh" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=1409337739]
-visible = false
 position = Vector2(0.21546973, 0)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_d1dow")
@@ -172,9 +171,12 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("13_f2aqs")
 })
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("17_xo3yp")
 name_text = "Phil"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -414.00006

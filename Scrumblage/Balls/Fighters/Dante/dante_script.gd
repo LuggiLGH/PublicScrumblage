@@ -14,15 +14,14 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type=data["TYPE"]
-	if type.has("STATUS_EFFECT"):
-		return
+	var dmg = data["DAMAGE"]
 		
 	if victim==ball:
-		meter_gain_rate=base_gain_rate
+		print(meter_gain_rate)
+		meter_gain_rate= max(base_gain_rate,meter_gain_rate-dmg*1.65)
+		print(meter_gain_rate)
 	
-		
-		
-		
+
 func _process(delta):
 	var check=false
 	for i in detector.get_overlapping_areas():
@@ -63,6 +62,7 @@ func hide(truefalse:bool):
 
 var meter_gain_rate =7.5
 var base_gain_rate=meter_gain_rate
+
 func _physics_process(delta):
 	build_rate.text = str(int(meter_gain_rate*10)/10.0)+" meter/s"
 	if HitstopManager.hitstopped:

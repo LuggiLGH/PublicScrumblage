@@ -10,7 +10,6 @@ signal hit_hitbox_emit
 signal hit_ball_emit
 
 ## Put things to ignore in here
-## By default we ignore teammates but still
 var ignore_list=[]
 
 ## Used to ignore something briefly after hitting something

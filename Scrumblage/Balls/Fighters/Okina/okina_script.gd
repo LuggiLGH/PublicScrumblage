@@ -17,6 +17,7 @@ var drain_counter=0.0
 
 func _ready():
 	super()
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/SparkleFollow".visible=false
 	sc = ball.stat_controller
 	#health_manager.zero_health.connect(diecheck)
 	await get_tree().physics_frame
@@ -25,11 +26,18 @@ func _ready():
 	scrape_sfx.trigger.connect(sfx_scrape)
 	#update_sword()
 
+@onready var summer_base: GPUParticles2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BarnacleBase"
 
 func sfx_scrape():
 	SoundQueue.play("res://Sounds/metallic-spark-fast-attack-hi-hats.wav",0.4+0.07*randf()+0.1*swing_scale(),0.2+0.5*swing_scale())
-	cpu_particles_2d.amount_ratio=swing_scale()*0.5+0.5
-	cpu_particles_2d.emitting=true
+	
+	if ball.skin=="Default":
+		cpu_particles_2d.amount_ratio=swing_scale()*0.5+0.5
+		cpu_particles_2d.emitting=true
+	
+	elif ball.skin=="Summer":
+		summer_base.emitting=true
+	
 	rotater.set_a_velocity(sign(rotater.get_a_velocity())*max(1.4,abs(rotater.get_a_velocity())))
 
 @onready var weapon_holder = $"../Rotater/WeaponHolder"
@@ -51,7 +59,7 @@ func _physics_process(delta):
 	sc.set_base_stat("HitboxDamager.self_knockback",max(25,int(self_knockbak_amount*swing_scale())))
 	
 	sc.set_base_stat("HitboxDamager.crit_chance",0.12*pow(swing_scale(),1.2))
-	#print(swing_scale())
+
 	sc.set_base_stat("ClashBouncer.projectile_deflecter",swing_scale()>10.75)
 	sc.set_base_stat("ClashBouncer.ignore_clash",dmg_calc>1)
 	weapon.modulate = lerp(Color.WHITE,Color.RED,swing_scale())
@@ -61,7 +69,6 @@ func _physics_process(delta):
 	
 	if ball.freezed==true:
 		return
-	#print(0.5-0.4*swing_scale())
 	scrape_sfx.set_delay(0.5-0.42*pow(swing_scale(),0.2))
 	
 	
@@ -74,7 +81,7 @@ func _physics_process(delta):
 func swing():
 	rotater.set_a_velocity(-sign(rotater.get_a_velocity())*(swingval))
 	
-	ball.set_velocity(ball.get_velocity().normalized()*(ball.get_velocity().length()+575))
+	ball.set_velocity(ball.get_velocity().normalized()*(ball.get_velocity().length()+675))
 	
 	cd.value=swing_cd
 
@@ -107,5 +114,5 @@ func update_lists():
 		
 
 func swing_scale():
-	print(rotater.get_a_velocity())
+	#print(rotater.get_a_velocity())
 	return min(1.0,abs(abs(rotater.get_a_velocity())-abs(rotater.rotation_rate))/swingval)

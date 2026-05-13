@@ -38,10 +38,10 @@ func stuncheck(data):
 			gpu_particles_2d.emitting=true
 		
 		baller.set_velocity(baller.get_velocity().normalized())
-		baller.stat_controller.add_modifier("Ball.velocity",2,1,"STUNSTOP")
-		baller.stat_controller.add_modifier("Rotater.angular_velocity",2,0.1,"STUNSTOP")
+		baller.stat_controller.add_modifier("Ball.velocity",2,1,"STUNSTOP"+str(name))
+		baller.stat_controller.add_modifier("Rotater.angular_velocity",2,0.1,"STUNSTOP"+str(name))
 		
-		baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"STUNSTOP")
+		baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"STUNSTOP"+str(name))
 
 func electrocute(ball:BallBodyBase,strength:int):
 	ongoing_stuns+=1
@@ -55,7 +55,7 @@ func electrocute(ball:BallBodyBase,strength:int):
 	await STimer.delay(0.2+0.05*strength)
 	if !is_instance_valid(ball):
 		return
-	ball.stat_controller.remove_modifier("STUNSTOP")
+	ball.stat_controller.remove_modifier("STUNSTOP"+str(name))
 	ongoing_stuns-=1
 	if ongoing_stuns<=0:
 		print("hi")

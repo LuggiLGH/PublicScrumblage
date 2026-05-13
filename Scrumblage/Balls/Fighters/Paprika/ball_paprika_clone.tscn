@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_2rq7d"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_twlvd"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_ti82t"]
+[ext_resource type="Texture2D" uid="uid://b4wb36x8x8fso" path="res://Balls/Fighters/Paprika/Seagull_1.png" id="6_8khdb"]
 [ext_resource type="Texture2D" uid="uid://c6pmi1ktgp06n" path="res://Balls/Fighters/Paprika/PaprikaClone.png" id="6_duo83"]
+[ext_resource type="Texture2D" uid="uid://c1wh66ywuday3" path="res://Balls/Fighters/Paprika/Seagull_wing.png" id="7_hvmsd"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="8_8ig4o"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_1ifyc"]
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="11_duo83"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_vgmxk"]
@@ -54,8 +57,21 @@ ball = NodePath("..")
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_duo83")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("6_8khdb")
+})
+
+[node name="Wing" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=50242945 node_paths=PackedStringArray("ball")]
+z_index = -1
+position = Vector2(-6.818182, 36.36364)
+texture = ExtResource("7_hvmsd")
+script = ExtResource("8_8ig4o")
+ball = NodePath("../../../..")
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_duo83")

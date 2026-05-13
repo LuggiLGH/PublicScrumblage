@@ -10,7 +10,7 @@ func _ready():
 	super()
 	
 	meter_manager.meter_empty.connect(stealth_end)
-	
+	looper.trigger.connect(sapper)
 	
 func stealth_activate():
 	if stealthed==false:
@@ -51,7 +51,11 @@ func stealth_end():
 	sc.set_base_stat("Rotater.rotation_rate",7)
 	
 
+@onready var cd: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/CD"
+@onready var looper: Node = $Looper
+
 func _physics_process(delta):
+	cd.value=clampf(looper.timer/looper.target_time,0.0,1.0)*100
 	if HitstopManager.hitstopped:
 		return
 	if stealthed:
@@ -61,8 +65,15 @@ func _physics_process(delta):
 	
 	if meter_manager.is_full():
 		stealth_activate()
+const JANE_SAPPER = preload("uid://d2p6udvyv7elk")
+
+func sapper():
+	var sapper = spawn_thing(JANE_SAPPER)
+	sapper.set_velocity(Global.get_random_direction()*650)
 
 func hit_process(data):
+	if stealthed:
+		return
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
 	var stab_gain=30
@@ -70,8 +81,6 @@ func hit_process(data):
 	if attacker!=ball:
 		return
 	
-	if stealthed:
-		stab_gain/=2.0
 	if victim.is_in_group("AntiInteract"):
 		return
 	meter_manager.gain_meter(stab_gain*victim.get_value_scale())

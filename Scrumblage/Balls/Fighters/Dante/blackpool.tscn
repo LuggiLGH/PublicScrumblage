@@ -27,13 +27,12 @@ freeze_physics = true
 groups = Array[String]([])
 velocity = 0.0
 bounce_speed_boost = 0.0
-normalizer_rate = 0.0
 wall_collide = false
 
 [node name="Blackpool" type="Sprite2D" parent="." unique_id=1149044166]
 self_modulate = Color(0, 0, 0, 1)
 clip_children = 2
-z_index = -1
+z_index = -4
 texture = ExtResource("1_o52gh")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Blackpool" unique_id=1745476802]

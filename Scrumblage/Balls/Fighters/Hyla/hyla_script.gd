@@ -8,8 +8,8 @@ extends BehaviourScript
 
 
 var froggy_resource = load("res://Balls/Fighters/Hyla/ball_froggy.tscn")
-var stack:int=0
-var max_stack=20
+var stack:float=0
+var max_stack=25
 var time:float=0.0
 
 func _ready():
@@ -25,7 +25,7 @@ func _ready():
 func powerup_boost(data):
 	var id = data["ID"]
 	if id=="HYLAPOWER":
-		set_stack(stack+8)
+		set_stack(stack+10)
 		ball.speed_bounce_boost()
 	return
 
@@ -44,7 +44,7 @@ func hit_process(data):
 func halt(dmg,critted):
 	await get_tree().process_frame
 	if stack!=max_stack:
-		set_stack(stack-int(dmg*1.5))
+		set_stack(stack-dmg*1.65)
 
 func gain_speed():
 	set_stack(stack+1)
@@ -69,7 +69,8 @@ func update_scale():
 	if stack==max_stack:
 		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX"
 		sc.set_base_stat("ContactDamager.crit_chance",1.0)
-		sc.set_base_stat("ContactDamager.contact_damage",10)
+		sc.set_base_stat("ContactDamager.crit_multiplier",1.0)
+		sc.set_base_stat("ContactDamager.contact_damage",15)
 	else:
 		$"../StatsUI/BallStatDisplay/BLABEL".text=str(int(scale_val()*100))+"%"
 		sc.set_base_stat("ContactDamager.crit_chance",0.0)

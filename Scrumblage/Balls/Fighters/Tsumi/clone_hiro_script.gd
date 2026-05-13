@@ -45,8 +45,3 @@ func _ready():
 	
 	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
 	
-
-func mid_gain(area):
-	return
-	
-	

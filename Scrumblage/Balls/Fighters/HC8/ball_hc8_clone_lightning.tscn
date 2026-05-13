@@ -41,7 +41,7 @@ value_scale = 0.0
 damage_id = "HC8BEAM"
 
 [node name="Line2D" parent="Area2D" index="0" unique_id=301426990]
-default_color = Color(0.8764598, 0.7896695, 0.17967585, 1)
+default_color = Color(1, 0.90783334, 0.20999998, 1)
 
 [node name="HC8Script" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_0o72k")

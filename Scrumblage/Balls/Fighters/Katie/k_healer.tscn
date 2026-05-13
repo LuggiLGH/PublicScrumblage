@@ -5,14 +5,13 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_ja6us"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_72353"]
 [ext_resource type="Texture2D" uid="uid://6yccr38l4ef7" path="res://Balls/Fighters/Katie/turret3.png" id="5_odkee"]
+[ext_resource type="Texture2D" uid="uid://dspxbqj6uueaf" path="res://Balls/Fighters/Katie/OCBL_katiebeach_turretgreen.png" id="6_hryrk"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="7_u1eqa"]
+[ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_vnr8g"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="9_vnr8g"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]
 friction = 0.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
-radius = 55.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tahpy"]
 radius = 236.03389
@@ -29,10 +28,10 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_6pxrk")
+ball_scale = 0.75
 groups = Array[String](["Turret", "Robot", "Minion"])
 velocity = 0.0
 bounce_speed_boost = 0.0
-normalizer_rate = 100.0
 
 [node name="TurretScript" type="Node" parent="." unique_id=1181027193]
 script = ExtResource("2_hryrk")
@@ -45,16 +44,17 @@ knockback_scale = 0.0
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_72353")]
 ball = NodePath("..")
 
-[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
-scale = Vector2(0.475, 0.475)
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
-scale = Vector2(0.425, 0.425)
-texture = ExtResource("5_odkee")
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-scale = Vector2(0.425, 0.425)
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("5_odkee")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("6_hryrk")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 offset_top = -34.0
@@ -62,7 +62,7 @@ offset_bottom = 35.0
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=417507002]
-shape = SubResource("CircleShape2D_0xm2m")
+shape = ExtResource("7_vnr8g")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1913695471 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("7_u1eqa")

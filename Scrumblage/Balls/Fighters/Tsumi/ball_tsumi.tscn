@@ -6,7 +6,9 @@
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_nj33y"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_5ewtr"]
 [ext_resource type="Texture2D" uid="uid://7b12qxsbvuar" path="res://Balls/Fighters/Tsumi/TsumiBattleCircle.png" id="6_5ewtr"]
+[ext_resource type="Texture2D" uid="uid://vrrep25pbqut" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleSummer.png" id="7_56p7p"]
 [ext_resource type="Texture2D" uid="uid://vo1tnhs6ulho" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleHurt.png" id="7_aqo68"]
+[ext_resource type="Texture2D" uid="uid://b6thlj7obwgqs" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleHurtSummer.png" id="9_niit4"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="10_dxpuj"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_e1wti"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_fm3nw"]
@@ -14,8 +16,11 @@
 [ext_resource type="Texture2D" uid="uid://k6aaroaeggui" path="res://Balls/Fighters/Tsumi/SketchSpawn.png" id="12_aqo68"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_sre75"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_ufsib"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="15_xgtjo"]
+[ext_resource type="Texture2D" uid="uid://0i362808e4l5" path="res://Balls/Fighters/Tsumi/SketchBattleWeapon1Summer.png" id="16_8ngd8"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_kep4w"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="17_ihayh"]
+[ext_resource type="Texture2D" uid="uid://bgahubxakerny" path="res://Balls/Fighters/Tsumi/SketchBattleWeapon2Summer.png" id="18_8ngd8"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="18_eb3uy"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_qulqa"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_d5bkh"]
@@ -24,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_pf3nm"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="22_nj33y"]
 [ext_resource type="AudioStream" uid="uid://clyuv7r4u70tf" path="res://Balls/Fighters/Tsumi/name_tsumi.wav" id="22_pf3nm"]
+[ext_resource type="Texture2D" uid="uid://b68hc8nvvuhru" path="res://Balls/Fighters/Tsumi/VSART_Tsumi_Summer.png" id="28_gulf4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -72,10 +78,16 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 scale = Vector2(0.235, 0.235)
 texture = ExtResource("6_5ewtr")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_56p7p")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 scale = Vector2(0.235, 0.235)
 texture = ExtResource("7_aqo68")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_niit4")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -106,20 +118,30 @@ ball = NodePath("../../../..")
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1962489649]
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=107608018]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=107608018 node_paths=PackedStringArray("ball")]
 process_mode = 3
 position = Vector2(10, 0)
 rotation = 1.587204
 scale = Vector2(0.175, 0.175)
 texture = ExtResource("11_n4k4t")
+script = ExtResource("15_xgtjo")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("16_8ngd8")
+})
 
-[node name="WeaponSpawn" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=436136775]
+[node name="WeaponSpawn" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=436136775 node_paths=PackedStringArray("ball")]
 process_mode = 3
 visible = false
 position = Vector2(0, -2)
 rotation = 1.587204
 scale = Vector2(0.175, 0.175)
 texture = ExtResource("12_aqo68")
+script = ExtResource("15_xgtjo")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("18_8ngd8")
+})
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=221019905]
 position = Vector2(4.880005, 3.444458e-07)
@@ -164,6 +186,9 @@ text = "BrodTsumi"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_5ewtr")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_56p7p")
+})
 
 [node name="Count" type="Label" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=1196784314]
 process_mode = 3
@@ -178,16 +203,32 @@ text = "Sketch Rate:"
 label_settings = ExtResource("21_aqo68")
 vertical_alignment = 1
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(824293210, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(824293210, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("22_pf3nm")
 name_text = "Tsumi"
+splasharts = {
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("SummerRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -528.0
-offset_top = -447.0
+offset_top = -399.0
 offset_right = 472.0
-offset_bottom = 953.0
+offset_bottom = 1001.0
 texture = ExtResource("20_aqo68")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=558930454]
+light_mask = 1024
+layout_mode = 0
+offset_left = -528.0
+offset_top = -399.0
+offset_right = 472.0
+offset_bottom = 1001.0
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("28_gulf4")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(824293210, 1935891313) index="0" unique_id=858608945]
 modulate = Color(1, 1, 0, 1)

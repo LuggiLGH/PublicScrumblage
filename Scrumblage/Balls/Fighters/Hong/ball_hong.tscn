@@ -213,6 +213,9 @@ texture = ExtResource("15_54wu0")
 script = ExtResource("11_e1ktj")
 ball = NodePath("../../../..")
 
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
 [node name="OdachiIdle" type="Sprite2D" parent="Visuals" unique_id=721068454]
 unique_name_in_owner = true
 visible = false
@@ -518,13 +521,23 @@ text = "TyrantRaveEX / DexterKW"
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_awuvj")
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
+[node name="Hat" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=573717957 node_paths=PackedStringArray("ball")]
+position = Vector2(78, 47)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_ek1x4")
+script = ExtResource("11_e1ktj")
+ball = NodePath("../../../../..")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 offset_left = 1332.0
 offset_top = 5.0
 offset_right = 1332.0
 offset_bottom = 5.0
 name_sound = ExtResource("21_iacc6")
 name_text = "Hong"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -456.0
