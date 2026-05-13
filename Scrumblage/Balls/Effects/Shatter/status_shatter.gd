@@ -42,7 +42,7 @@ func _process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	set_counter(counter-max(1,counter/5)*delta)
+	set_counter(counter-1/1.2*delta)
 	if counter<=0:
 		queue_free()
 		return

@@ -21,11 +21,12 @@ func _ready():
 	$"../Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
 	$"../Rotater3/WeaponHolder/WeaponFlipper/WeaponHitbox".hit_weapon.connect(clashed)
 	
+func update_skin():
 	if ball.skin=="Summer":
 		%RockSpawn.texture=load("res://Balls/Fighters/Hong/summer_Rock.png")
 		%TFlash.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
 		%TFlash2.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
-		
+	
 
 
 func clashed(area):
@@ -39,7 +40,7 @@ func check_s(data):
 				return
 				
 			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
-			SoundQueue.play("res://Sounds/RADIO.mp3",0.0,0.6)
+			SoundQueue.play("res://Balls/Fighters/Hong/RADIO.mp3",0.0,0.6)
 			default.set_visual("Install")
 			%TFlash2.emitting = true
 			installed=true
@@ -153,7 +154,7 @@ func ODACHI_SPECIAL():
 	rotater.set_a_velocity(rotater.spin_dir*23)
 	odachi.visible=false
 	odachi_active.visible=true
-	sc.add_modifier("Hitprocessor.knockback_scale",1,0.0,"ODACHISPECIAL")
+	sc.add_modifier("HitProcessor.knockback_scale",2,0.0,"ODACHISPECIAL")
 	sc.add_modifier("Ball.velocity",1,0.4,"ODACHISPECIAL")
 	sc.add_modifier("ClashBouncer.ignore_clash",2,true,"ODACHISPECIAL")
 	sc.add_modifier("HitboxDamager.damage",0,1,"ODACHISPECIAL")
@@ -191,7 +192,7 @@ func hit_process(data):
 			attacker.queue_free()
 		
 	if victim==ball:
-		dmg*=1.15
+		dmg*=3.5
 		var effects = StatusEffectManager.get_effects(ball)
 		var eff = effects.get("COMBO",null)
 		if eff != null:

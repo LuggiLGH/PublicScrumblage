@@ -29,7 +29,8 @@ func set_base(_base_ball):
 	#wall.attacker=_base_ball
 	
 	
-	
+@onready var hit_processor: HitProcessor = $"../HitProcessor"
+
 func process_transfer(data):
 	if data.get("ID","")=="MAIN_HIT" and toggle==false:
 		meter_manager.gain_meter(data["GAIN"])
@@ -41,10 +42,9 @@ func hit_process(data):
 	var dmg = data["DAMAGE"]
 	var id = data["ID"]
 	
-	if victim==ball:
-		var multiplier=4
-		if toggle==true:
-			meter_manager.lose_meter(dmg*multiplier)
+	if victim==ball and toggle:
+		var multiplier=5
+		meter_manager.lose_meter(dmg*multiplier)
 	
 	if attacker==ball:
 		if victim.is_in_group("AntiInteract"):
@@ -61,12 +61,14 @@ func activate():
 	SoundQueue.play("res://Sounds/ting_C_major.wav",1,0.7)
 	toggle=true
 	lazer_toggle.emit(toggle)
+	sc.set_base_stat("HitProcessor.immune",false)
 
 func deactivate():
 	if clone_list.size()==0:
 		return
 	toggle=false
 	lazer_toggle.emit(toggle)
+	sc.set_base_stat("HitProcessor.immune",true)
 
 func remove_clone(clone):
 	clone_list.erase(clone)
@@ -92,7 +94,7 @@ func _physics_process(delta):
 		var dir = ball.global_position.direction_to(base_ball.global_position)
 		ball.add_velocity(k_s*-dir)
 		base_ball.add_velocity(k_s*dir/2.0)
-		meter_manager.lose_meter(15*delta) 
+		meter_manager.lose_meter(20*delta) 
 		if meter_manager.is_empty():
 			deactivate()
 	cd.value=meter_manager.meter

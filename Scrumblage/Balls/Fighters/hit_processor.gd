@@ -48,6 +48,7 @@ signal set_immune
 func _enter_tree():
 	EventManager.hit.connect(hit_reg)
 
+
 func _ready():
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)

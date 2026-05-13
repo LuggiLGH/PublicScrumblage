@@ -71,7 +71,7 @@ func _update_bars():
 	healthbar.value = display_health
 	overhealth.value = display_health +display_armor+ display_overhealth
 
-	frailbar.value = display_health + overhealth_val + display_armor
+	frailbar.value =  health_manager.health + overhealth_val + display_armor
 	
 @onready var plate_manager: Control = $PlateManager
 

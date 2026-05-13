@@ -15,4 +15,4 @@ func _ready() -> void:
 func set_visual():
 	if ball:
 		visible=(skin_name==ball.skin) or (always_flag)
-	visible=(skin_name==EventManager.skin_mode) or (always_flag)
+	visible=(skin_name==Global.skin_mode) or (always_flag)

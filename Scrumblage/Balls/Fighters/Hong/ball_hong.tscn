@@ -21,9 +21,11 @@
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_opkln"]
 [ext_resource type="Texture2D" uid="uid://dhlr2x3h4p8if" path="res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png" id="11_qgf6t"]
 [ext_resource type="Texture2D" uid="uid://bkmn0iwgy23kn" path="res://Balls/Fighters/Hong/HongOw.png" id="12_4b6f1"]
+[ext_resource type="Texture2D" uid="uid://bm3xpq8kq8pkr" path="res://Balls/Fighters/Hong/hong_summer_assetts_3_1.png" id="13_446bh"]
 [ext_resource type="Texture2D" uid="uid://c4e6e0ifrmt45" path="res://Balls/Fighters/Hong/hong_summer_assetts_3_3.png" id="15_54wu0"]
 [ext_resource type="Texture2D" uid="uid://qkcjnyrsnhq0" path="res://Balls/Fighters/Hong/odachy.png" id="16_cgni5"]
 [ext_resource type="Texture2D" uid="uid://sfyggw05kwf7" path="res://Balls/Fighters/Hong/hong_summer_assetts_2_3.png" id="16_rg7b5"]
+[ext_resource type="Texture2D" uid="uid://c0ui5q8o8th23" path="res://Balls/Fighters/Hong/hong_summer_assetts_3_4.png" id="17_rg7b5"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_px4bg"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_0vs2d"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="19_hs6kp"]
@@ -42,7 +44,6 @@
 [ext_resource type="Texture2D" uid="uid://bskxj3h5jpg01" path="res://Balls/Fighters/Hong/summer_HongKanobo.png" id="30_wtyap"]
 [ext_resource type="Texture2D" uid="uid://bcpkxm6scquic" path="res://Balls/Fighters/Hong/HONG_VSART.png" id="31_511fm"]
 [ext_resource type="Texture2D" uid="uid://dd42tg2akwwwx" path="res://Balls/Fighters/Hong/hong_lifeguard_vsart.png" id="31_jf8dn"]
-[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="31_qgf6t"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -62,7 +63,7 @@ colors = PackedColorArray(1, 0, 0.3333335, 1, 0.9897637, 0, 0.2694801, 0)
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ph3u6"]
-size = Vector2(208.88977, 20.027014)
+size = Vector2(199.475, 18.47765)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cgni5"]
 size = Vector2(152.75844, 29.467283)
@@ -189,6 +190,12 @@ texture = ExtResource("10_ek1x4")
 script = ExtResource("11_e1ktj")
 ball = NodePath("../../../..")
 
+[node name="HongSummerAssetts31" type="Sprite2D" parent="Visuals/Default/Default" index="1" unique_id=1391807829 node_paths=PackedStringArray("ball")]
+position = Vector2(-25.454544, 127.27273)
+texture = ExtResource("13_446bh")
+script = ExtResource("11_e1ktj")
+ball = NodePath("../../../..")
+
 [node name="Install" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=178354306]
 unique_name_in_owner = true
 visible = false
@@ -210,6 +217,12 @@ dict_skin = Dictionary[String, Texture]({
 visible = false
 position = Vector2(-9.482674, -56.363632)
 texture = ExtResource("15_54wu0")
+script = ExtResource("11_e1ktj")
+ball = NodePath("../../../..")
+
+[node name="HongSummerAssetts34" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="1" unique_id=2034550763 node_paths=PackedStringArray("ball")]
+position = Vector2(3.2446005, 103.63636)
+texture = ExtResource("17_rg7b5")
 script = ExtResource("11_e1ktj")
 ball = NodePath("../../../..")
 
@@ -321,7 +334,7 @@ script = ExtResource("11_e1ktj")
 ball = NodePath("../../../../../../..")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1658344543]
-position = Vector2(125.52031, 26.163984)
+position = Vector2(129.87473, 24.214977)
 rotation = -0.25774503
 shape = SubResource("RectangleShape2D_ph3u6")
 
@@ -491,7 +504,7 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_px4bg")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 115.0
+max_health = 110.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_0vs2d")
@@ -536,7 +549,8 @@ offset_bottom = 5.0
 name_sound = ExtResource("21_iacc6")
 name_text = "Hong"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("TextureRect2")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -547,7 +561,7 @@ offset_bottom = 912.0
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("31_511fm")
 
-[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=358986828 node_paths=PackedStringArray("ball_stat_display")]
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=358986828]
 light_mask = 1024
 layout_mode = 0
 offset_left = -484.0
@@ -558,8 +572,6 @@ scale = Vector2(1.15, 1.15)
 texture = ExtResource("31_jf8dn")
 expand_mode = 4
 stretch_mode = 4
-script = ExtResource("31_qgf6t")
-ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.1251746, 0.123088345, 0.93986565, 1)

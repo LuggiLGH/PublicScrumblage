@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://l2t6mwmcq51" path="res://Balls/Fighters/Jane/JaneBallMain.png" id="6_2rswg"]
 [ext_resource type="Texture2D" uid="uid://bd3hvnli1dci4" path="res://Balls/Fighters/Jane/JaneBallHurt.png" id="7_5c7iw"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_lng6t"]
+[ext_resource type="Texture2D" uid="uid://ck8nnkdru3n0l" path="res://Balls/Fighters/Jane/janeIdle.png" id="7_mknpr"]
+[ext_resource type="Texture2D" uid="uid://c6kmtf570mjs0" path="res://Balls/Fighters/Jane/janeHurt.png" id="9_8pq0h"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="10_cpyx8"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_5rliu"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_w4mf4"]
@@ -21,6 +23,7 @@
 [ext_resource type="AudioStream" uid="uid://bchilfee7sted" path="res://Balls/Fighters/Jane/name_jane.wav" id="21_2rswg"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="21_sv1jp"]
 [ext_resource type="Texture2D" uid="uid://dy4rdmnw4k6at" path="res://Balls/Fighters/Jane/JaneBallBigRender.png" id="22_5c7iw"]
+[ext_resource type="Texture2D" uid="uid://dorvcokp27rq7" path="res://Balls/Fighters/Jane/zdhndfghsdfgfdgj.png" id="24_lng6t"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -30,7 +33,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2rswg"]
-size = Vector2(25.584766, 93.97224)
+size = Vector2(17.801533, 85.401794)
 
 [node name="JaneBall" type="RigidBody2D" unique_id=417938260]
 collision_layer = 112
@@ -53,7 +56,7 @@ script = ExtResource("2_5c7iw")
 
 [node name="Looper" type="Node" parent="JaneScript" unique_id=1403349728]
 script = ExtResource("3_sv1jp")
-delay_time = 15.0
+delay_time = 12.5
 
 [node name="HitProcessor" type="Node" parent="." unique_id=16646563 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_fl1jp")
@@ -67,9 +70,15 @@ ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(1931958084, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_2rswg")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_mknpr")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(1931958084, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_5c7iw")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("9_8pq0h")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -99,13 +108,13 @@ collision_mask = 32
 ball = NodePath("../../../../..")
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" unique_id=873721749]
-position = Vector2(-13.688, 10)
+position = Vector2(-14.688004, 10.000004)
 rotation = 0.33982408
-scale = Vector2(0.7, 0.873)
+scale = Vector2(0.7, 0.872)
 texture = ExtResource("13_sv1jp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" unique_id=61894055]
-position = Vector2(-9.974388, 10.708685)
+position = Vector2(-14.366516, 10.207199)
 rotation = 1.9326662
 shape = SubResource("RectangleShape2D_2rswg")
 debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
@@ -113,6 +122,7 @@ debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" unique_id=1214245365 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_20ry3")
 ball = NodePath("../../../../../..")
+damage = 5.0
 self_knockback = 110.0
 crit_chance = 0.0
 crit_multiplier = 3.0
@@ -168,13 +178,25 @@ tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
 name_sound = ExtResource("21_2rswg")
 name_text = "Jane"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("SummerRect")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -449.0
 offset_right = 551.0
 texture = ExtResource("22_5c7iw")
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1127781842]
+light_mask = 1024
+layout_mode = 0
+offset_left = -597.0
+offset_top = -260.0
+offset_right = 447.0
+offset_bottom = 1140.0
+texture = ExtResource("24_lng6t")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.29815143, 0.056306068, 0.29546142, 1)

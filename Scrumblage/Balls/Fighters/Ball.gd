@@ -253,7 +253,7 @@ func _ready():
 	readied.emit()
 	
 	if groups.has("Main"):
-		skin = EventManager.skin_mode
+		skin = Global.skin_mode
 	set_skin.emit()
 	
 		

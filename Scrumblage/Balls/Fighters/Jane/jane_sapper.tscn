@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2p6udvyv7elk"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_5sk2b"]
-[ext_resource type="Texture2D" uid="uid://cu5a5f11pdy4i" path="res://Balls/Effects/Electrocute/Lightning.png" id="2_5sk2b"]
+[ext_resource type="PackedScene" uid="uid://6aa35bhrg15f" path="res://Balls/Effects/Electrocute/ElectroParticle.tscn" id="2_5sk2b"]
 [ext_resource type="Script" uid="uid://bavgeq5q48sgv" path="res://Balls/Fighters/Jane/sapper_script.gd" id="2_jp2m3"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_m3v16"]
 [ext_resource type="Texture2D" uid="uid://b6lnxjr2eq6or" path="res://Balls/Fighters/Jane/SapperWhite.png" id="3_jp2m3"]
@@ -10,49 +10,6 @@
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
-
-[sub_resource type="Gradient" id="Gradient_m3v16"]
-offsets = PackedFloat32Array(0, 0.51420456)
-colors = PackedColorArray(0.08116437, 0.9999996, 0.8615207, 1, 0.8211899, 0.7803306, 0.1290529, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_xftvi"]
-gradient = SubResource("Gradient_m3v16")
-
-[sub_resource type="Curve" id="Curve_jp2m3"]
-_limits = [-200.0, 200.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_axulh"]
-curve = SubResource("Curve_jp2m3")
-
-[sub_resource type="Curve" id="Curve_yxe2v"]
-_data = [Vector2(0, 0.6094705), 0.0, 1.153386, 0, 0, Vector2(0.19325843, 0.9335605), -1.126308, -1.126308, 0, 0, Vector2(0.45393258, 0), -10.315468, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_nhl54"]
-curve = SubResource("Curve_yxe2v")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gmjvt"]
-particle_flag_disable_z = true
-emission_shape = 1
-emission_sphere_radius = 36.7
-angle_min = 1.0728835e-05
-angle_max = 1.0728835e-05
-direction = Vector3(0, -1, 0)
-spread = 180.0
-initial_velocity_min = 700.0
-initial_velocity_max = 900.0
-angular_velocity_min = -10.000016
-angular_velocity_max = 9.999984
-gravity = Vector3(0, 98, 0)
-linear_accel_min = -500.0
-linear_accel_max = -2.2351742e-06
-linear_accel_curve = SubResource("CurveTexture_axulh")
-scale_min = 0.099999994
-scale_max = 0.29999998
-scale_curve = SubResource("CurveTexture_nhl54")
-color_ramp = SubResource("GradientTexture1D_xftvi")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
 radius = 37.01351
@@ -78,14 +35,7 @@ velocity = 0.0
 bounce_speed_boost = 430.0
 normalizer_speed_down = 15.0
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=831084879]
-emitting = false
-amount = 4
-texture = ExtResource("2_5sk2b")
-lifetime = 0.3
-explosiveness = 0.49
-visibility_rect = Rect2(-110, -220, 220, 300)
-process_material = SubResource("ParticleProcessMaterial_gmjvt")
+[node name="GPUParticles2D" parent="." unique_id=879643417 instance=ExtResource("2_5sk2b")]
 
 [node name="SapperScript" type="Node" parent="." unique_id=48364605]
 script = ExtResource("2_jp2m3")

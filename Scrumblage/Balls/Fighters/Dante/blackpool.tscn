@@ -71,6 +71,6 @@ texture = ExtResource("3_1xktn")
 
 [node name="Loop" type="Node" parent="." unique_id=615461693]
 script = ExtResource("4_6hbod")
-delay_time = 0.125
+delay_time = 0.15
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1864100962]

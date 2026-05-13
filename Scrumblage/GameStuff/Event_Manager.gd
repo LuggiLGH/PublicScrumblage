@@ -35,7 +35,6 @@ signal s_move
 
 var round_time:float=99.0
 var round_ongoing=false
-var skin_mode = "Summer"
 
 signal round_set
 
@@ -45,14 +44,14 @@ func _ready() -> void:
 	
 
 func start_music():
-	match skin_mode:
+	match Global.skin_mode:
 		"Summer":
 			MusicManager.play_music(load("res://Music/Beach Where OCs Go to Ball Lab.mp3"), 1.0, true)
 		"Default":
 			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
 		
 func win_stinger():
-	match skin_mode:
+	match Global.skin_mode:
 		"Summer":
 			SoundQueue.play("res://Music/Beach Where OCs Go to WIN.mp3", 1.0, 0.25)
 		"Default":

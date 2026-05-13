@@ -352,6 +352,7 @@ offset_right = 629.0
 offset_bottom = 1074.0
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_medgf")
+script = null
 
 [node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1242601161]
 light_mask = 1024

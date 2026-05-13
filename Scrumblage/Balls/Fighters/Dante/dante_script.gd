@@ -3,7 +3,7 @@ extends BehaviourScript
 const BLACKPOOL = preload("uid://bwy8pgobgedg7")
 @onready var detector = $"../Detector"
 
-var duration:float=5
+var duration:float=7.5
 
 func _ready():
 	super()
@@ -17,9 +17,7 @@ func hit_process(data):
 	var dmg = data["DAMAGE"]
 		
 	if victim==ball:
-		print(meter_gain_rate)
-		meter_gain_rate= max(base_gain_rate,meter_gain_rate-dmg*1.65)
-		print(meter_gain_rate)
+		meter_gain_rate= max(base_gain_rate,meter_gain_rate-dmg*1.75)
 	
 
 func _process(delta):
@@ -84,10 +82,10 @@ func create_pool():
 	
 	SoundQueue.play("res://Sounds/dark-techno-fx-dark-shot.wav",1,0.65)
 	var new_pool = BLACKPOOL.instantiate()
-	ball.get_parent().add_child(new_pool)
 	new_pool.global_position=ball.global_position
 	new_pool.ball=ball
 	new_pool.duration = duration
+	ball.get_parent().add_child(new_pool)
 	ball.tree_exiting.connect(new_pool.queue_free)
 	duration+=2.5
 	void_duration.text=str(duration)

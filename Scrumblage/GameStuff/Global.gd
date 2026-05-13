@@ -13,6 +13,11 @@ var round_remaining:int=0
 
 signal quake_trigger
 
+var game_mode:GAME_MODES = GAME_MODES.ONEVONE
+
+var skin_mode = "Summer"
+enum GAME_MODES {ONEVONE,DUO,FFA}
+
 ## Rotates a rotater to an angle over a duration
 ## Used to aimed shooting
 func rotate_to(rotater:Rotater,target_angle: float, duration: float):

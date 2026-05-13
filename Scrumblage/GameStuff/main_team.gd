@@ -82,6 +82,8 @@ func winner_display():
 
 
 func _ready():
+	
+	Global.game_mode=Global.GAME_MODES.DUO
 	EventManager.round_time=123
 	hor_offseter+=75
 	offseter+=15

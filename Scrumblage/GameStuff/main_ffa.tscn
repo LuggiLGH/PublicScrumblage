@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://cj1r5h66i6jx3"]
 
 [ext_resource type="Script" uid="uid://ctmonysa1h70t" path="res://GameStuff/main_ffa.gd" id="1_knffn"]
-[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="3_f0wgs"]
+[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="2_mfegb"]
+[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="3_d4edx"]
+[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="4_f0wgs"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
+[ext_resource type="PackedScene" uid="uid://du0d0vqft0wc7" path="res://Balls/Fighters/HC8/ball_hc8.tscn" id="5_2erjc"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o3q2s"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_6awak"]
@@ -32,7 +35,7 @@ bounce = 1.0
 size = Vector2(1040, 2264)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
-size = Vector2(3927.5, 650)
+size = Vector2(7643.424, 650)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5vtv2"]
 size = Vector2(3913.0762, 650)
@@ -74,10 +77,10 @@ radius = 55.0
 
 [node name="MainFFA" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_knffn")
-ball3_res = ExtResource("3_f0wgs")
-ball4_res = ExtResource("3_f0wgs")
-ball1_res = ExtResource("3_f0wgs")
-ball2_res = ExtResource("3_f0wgs")
+ball3_res = ExtResource("2_mfegb")
+ball4_res = ExtResource("3_d4edx")
+ball1_res = ExtResource("4_f0wgs")
+ball2_res = ExtResource("5_2erjc")
 
 [node name="Background" type="ColorRect" parent="." unique_id=951433066]
 light_mask = 0
@@ -190,17 +193,17 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="LeftWall" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1248243036]
-position = Vector2(268.07635, -504)
+position = Vector2(2019, -503.9999)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="RightWayy" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=503166024]
-position = Vector2(136.3263, 1693)
+position = Vector2(1994.2882, 1693)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="LeftWall2" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=312675012]
-position = Vector2(2288.0764, 549)
+position = Vector2(6037, 549.0002)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_5vtv2")
 debug_color = Color(0, 0.6, 0.69803923, 0)

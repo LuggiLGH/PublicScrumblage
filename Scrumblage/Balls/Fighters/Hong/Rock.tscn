@@ -230,6 +230,7 @@ knockback = 240.0
 self_knockback = 0.0
 crit_chance = 1.0
 crit_multiplier = 1.0
+stat_name = "HitboxDamager2"
 
 [node name="Boom" type="Node2D" parent="." unique_id=896163103]
 top_level = true

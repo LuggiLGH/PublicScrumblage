@@ -16,6 +16,8 @@ var p3: Dictionary = {}
 var p4: Dictionary = {}
 
 func _ready():
+	
+	Global.game_mode=Global.GAME_MODES.FFA
 	Global.team_fight = true
 	hor_offseter+=75*2
 	offseter+=15*2

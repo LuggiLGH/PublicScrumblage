@@ -1,49 +1,7 @@
 [gd_scene format=3 uid="uid://bqg1gwhhmy62p"]
 
 [ext_resource type="Script" uid="uid://daamkaq7wocud" path="res://Balls/Effects/Electrocute/status_electrocuted.gd" id="1_vtgyl"]
-[ext_resource type="Texture2D" uid="uid://cu5a5f11pdy4i" path="res://Balls/Effects/Electrocute/Lightning.png" id="2_axulh"]
-
-[sub_resource type="Gradient" id="Gradient_s6bxu"]
-colors = PackedColorArray(0.8211899, 0.7803306, 0.1290529, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_xftvi"]
-gradient = SubResource("Gradient_s6bxu")
-
-[sub_resource type="Curve" id="Curve_vtgyl"]
-_limits = [-200.0, 200.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_axulh"]
-curve = SubResource("Curve_vtgyl")
-
-[sub_resource type="Curve" id="Curve_ej023"]
-_data = [Vector2(0, 0.6094705), 0.0, 1.153386, 0, 0, Vector2(0.19325843, 0.9335605), -1.126308, -1.126308, 0, 0, Vector2(0.45393258, 0), -10.315468, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_nhl54"]
-curve = SubResource("Curve_ej023")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kqel2"]
-particle_flag_disable_z = true
-emission_shape = 1
-emission_sphere_radius = 36.7
-angle_min = 1.0728835e-05
-angle_max = 1.0728835e-05
-direction = Vector3(0, -1, 0)
-spread = 180.0
-initial_velocity_min = 700.0
-initial_velocity_max = 900.0
-angular_velocity_min = -10.000016
-angular_velocity_max = 9.999984
-gravity = Vector3(0, 98, 0)
-linear_accel_min = -500.0
-linear_accel_max = -2.2351742e-06
-linear_accel_curve = SubResource("CurveTexture_axulh")
-scale_min = 0.099999994
-scale_max = 0.29999998
-scale_curve = SubResource("CurveTexture_nhl54")
-color_ramp = SubResource("GradientTexture1D_xftvi")
+[ext_resource type="PackedScene" uid="uid://6aa35bhrg15f" path="res://Balls/Effects/Electrocute/ElectroParticle.tscn" id="2_s6bxu"]
 
 [node name="Electrocuted" type="Node" unique_id=1455675050 node_paths=PackedStringArray("gpu_particles_2d")]
 script = ExtResource("1_vtgyl")
@@ -51,12 +9,4 @@ gpu_particles_2d = NodePath("GPUParticles2D")
 have_icon = true
 icon_effect = "res://Balls/Effects/Electrocute/ElectrocuteIcon.png"
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1993217312]
-emitting = false
-amount = 3
-texture = ExtResource("2_axulh")
-lifetime = 0.3
-one_shot = true
-explosiveness = 0.6
-visibility_rect = Rect2(-110, -220, 220, 300)
-process_material = SubResource("ParticleProcessMaterial_kqel2")
+[node name="GPUParticles2D" parent="." unique_id=879643417 instance=ExtResource("2_s6bxu")]

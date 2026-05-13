@@ -11,6 +11,8 @@ var base_scale
 func _ready():
 	base_scale=dante_shadow.scale
 	blackpool.scale=0.5*Vector2(1,1)
+	if ball.skin=="Summer":
+		$Blackpool/DanteShadow.texture=load("res://Balls/Fighters/Dante/Summer_DanteShadow.png")
 	var tween = create_tween()
 	tween.tween_property(blackpool,"scale",Vector2(max_scale,max_scale),0.7)
 	tween.set_ease(Tween.EASE_IN_OUT)

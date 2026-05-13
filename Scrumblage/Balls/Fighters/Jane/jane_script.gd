@@ -17,14 +17,10 @@ func stealth_activate():
 		ball.add_to_group("Invisible")
 		stealthed_mod=0.0
 		stealthed=true
-		#sc.set_base_stat("HitProcessor.immune",true)
 		sc.set_base_stat("Ball.dodge_rate",1)
-		#ball.set_collision_layer_value(6,false)
-		#ball.set_collision_layer_value(7,false)
 		ball.set_modulate(Color("ffffff7e"))
-		sc.set_base_stat("Ball.velocity",1000)
+		sc.set_base_stat("Ball.velocity",900)
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
-		#sc.set_base_stat("ClashBouncer.ignore_clash",true)
 		
 		sneaky.aggress=true
 		sc.set_base_stat("Mood.trigger_chance",0.3)
@@ -36,12 +32,8 @@ func stealth_end():
 	ball.remove_from_group("Invisible")
 	
 	sc.set_base_stat("Ball.dodge_rate",0.0)
-	#sc.set_base_stat("HitProcessor.immune",false)
 	stealthed=false
 	
-	#sc.set_base_stat("ClashBouncer.ignore_clash",false)
-	#ball.set_collision_layer_value(6,true)
-	#ball.set_collision_layer_value(7,true)
 	ball.set_modulate(Color("ffffff"))
 	sc.set_base_stat("Ball.velocity",700)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
@@ -61,7 +53,7 @@ func _physics_process(delta):
 	if stealthed:
 		meter_manager.lose_meter(20*delta)
 	else:
-		meter_manager.gain_meter(2*delta) 
+		meter_manager.gain_meter(3*delta) 
 	
 	if meter_manager.is_full():
 		stealth_activate()
@@ -72,17 +64,20 @@ func sapper():
 	sapper.set_velocity(Global.get_random_direction()*650)
 
 func hit_process(data):
-	if stealthed:
-		return
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
-	var stab_gain=30
+	var critted = data["CRIT"]
+	var stab_gain=40
 	
 	if attacker!=ball:
 		return
 	
 	if victim.is_in_group("AntiInteract"):
 		return
-	meter_manager.gain_meter(stab_gain*victim.get_value_scale())
+	
 	if stealthed:
-		stealthed_mod+=1*victim.get_value_scale()
+		if critted:
+			meter_manager.clear_meter()
+	else:
+		
+		meter_manager.gain_meter(stab_gain*victim.get_value_scale())

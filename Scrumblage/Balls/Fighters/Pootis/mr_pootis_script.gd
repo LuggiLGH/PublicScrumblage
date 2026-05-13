@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		if boom_value < 1:
 			boom_value += delta
-			collision_shape_2d.shape.radius = boom_value*1000
+			collision_shape_2d.shape.radius = boom_value*1200
 			sc.set_base_stat("BOOM.damage",8*(1.0-boom_value))
 			sc.set_base_stat("BOOM.knockback",700*(1.0-boom_value))
 			if boom_value>=1:
@@ -63,7 +63,8 @@ var grappling
 
 func clear_grapple():
 	
-	$"../Camera2D".enabled=false
+	if Global.game_mode==Global.GAME_MODES.ONEVONE:
+		$"../Camera2D".enabled=false
 	default.set_visual("Default")
 	super_charging=false
 	uncharge()
@@ -104,7 +105,6 @@ func grapple(victim):
 	sc.set_base_stat("HitProcessor.immune",true)
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Mood.disabled",true)
-	#ball.set_collision_mask_value(5,false)
 	sc.set_base_stat("Ball.mass",99)
 	EventManager.special_move(ball,null,"res://Balls/Fighters/Pootis/POOTIS_BUSTER.mp3")
 	pootis_point.start()
@@ -112,29 +112,43 @@ func grapple(victim):
 	default.set_visual("GrappleTaunt")
 	
 	await pootis_point.finish
+	ball.set_collision_mask_layer(5,false)
+	ball.set_collision_layer_value(5,false)
 	SoundQueue.play("res://Balls/Fighters/Pootis/deep_jump.wav",0.7,0.65)
 	default.set_visual("Grapple")
 	sc.set_base_stat("Ball.freeze_physics",false)
-	MusicManager.pause_music()
-	$"../AudioStreamPlayer2D".play()
-	$"../AudioStreamPlayer2D".volume_db=0
+	
 	sc.set_base_stat("Ball.gravity_scale",2)
 	ball.set_velocity(Vector2.UP*(3100))
 	
-	$"../Camera2D".enabled=true
-	$"../Camera2D".make_current()
+	if Global.game_mode==Global.GAME_MODES.ONEVONE:
+		MusicManager.pause_music()
+		$"../AudioStreamPlayer2D".play()
+		$"../AudioStreamPlayer2D".volume_db=0
+		$"../Camera2D".enabled=true
+		$"../Camera2D".make_current()
+	
+	
 	await delay(0.25)
 	while ball.get_velocity().y<0:
 		await delay(0.1)
 	if grappling!=null:
 		await delay(0.5)
-		SoundQueue.play("res://Balls/Fighters/Pootis/Heavy_battlecry05.wav")
 		
+		SoundQueue.play("res://Balls/Fighters/Pootis/Heavy_battlecry05.wav")
+	
+	ball.set_collision_mask_value(5,true)
+	ball.set_collision_layer_value(5,true)
+
+
 
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null:
-		MusicManager.resume_music()
-		$"../AudioStreamPlayer2D".volume_db=-80
+		
+		if Global.game_mode==Global.GAME_MODES.ONEVONE:
+			MusicManager.resume_music()
+			$"../AudioStreamPlayer2D".volume_db=-80
+			
 		Global.quake_trigger.emit(1)
 		grappling.tree_exiting.disconnect(clear_grapple)
 		$"../Boom2".global_position=ball.global_position
@@ -192,10 +206,10 @@ func boom_aoe():
 func free_grabbed():
 	if grappling!=null:
 		default.set_visual("Default")
-		$"../Camera2D".enabled=false
+		if Global.game_mode==Global.GAME_MODES.ONEVONE:
+			$"../Camera2D".enabled=false
 		
 		
-		#ball.set_collision_mask_value(5,true)
 		sc.set_base_stat("Ball.mass",4)
 		sc.set_base_stat("Hitbox.collision_disabled",true)
 		grapple_transform.remote_path=NodePath()
@@ -244,6 +258,7 @@ func charge():
 	#sc.set_base_stat("HitProcessor.damage_scale",0.5)
 	
 func uncharge():
+	
 	charging=false
 	default.set_visual("Default")
 	sc.set_base_stat("Ball.mass",4)

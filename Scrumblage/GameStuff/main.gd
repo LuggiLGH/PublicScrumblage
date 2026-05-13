@@ -32,6 +32,8 @@ var p2: Dictionary = {}
 
 
 func _ready():
+	
+	Global.game_mode=Global.GAME_MODES.ONEVONE
 	$VS.visible = true
 	$Winner.visible = false
 

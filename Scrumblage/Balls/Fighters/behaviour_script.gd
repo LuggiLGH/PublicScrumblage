@@ -17,7 +17,10 @@ func _ready():
 	sc.set_base_stat("BehaviourScript.behaviour_active",true)
 	EventManager._successfully_damaged_.connect(hit_process)
 	ball.tree_exiting.connect(clear_list)
+	ball.set_skin.connect(update_skin)
 
+func update_skin():
+	return
 ## This function is called when EventManager emits that something has been damaged.
 ## Grab the data and filter to make specific behaviours trigger from damage
 func hit_process(data:Dictionary):

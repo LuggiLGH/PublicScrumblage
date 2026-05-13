@@ -49,7 +49,6 @@
 [ext_resource type="AudioStream" uid="uid://c4mfqb7koiaa1" path="res://Sounds/operatic.wav" id="42_tmres"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="43_v8n7y"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="44_083c4"]
-[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="47_7heit"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -58,8 +57,8 @@ friction = 0.0
 radius = 1000.0
 
 [sub_resource type="Curve" id="Curve_v8n7y"]
-_limits = [0.0, 100.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 99.6939, 0, 0, Vector2(1, 100), 98.50022, 0.0, 0, 0]
+_limits = [0.0, 120.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 99.6939, 0, 0, Vector2(1, 120), 98.50022, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_083c4"]
@@ -415,9 +414,12 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("18_lmy5w")
 })
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("35_tmres")
 name_text = "Mr. Pootis"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -472.0
@@ -427,7 +429,7 @@ offset_bottom = 835.7999
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("15_lwbnw")
 
-[node name="Summer" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=959540526 node_paths=PackedStringArray("ball_stat_display")]
+[node name="Summer" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=959540526]
 visible = false
 light_mask = 1024
 layout_mode = 0
@@ -439,8 +441,6 @@ scale = Vector2(1.2, 1.2)
 texture = ExtResource("39_083c4")
 expand_mode = 4
 stretch_mode = 4
-script = ExtResource("47_7heit")
-ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.1042305, 0.42862913, 1, 1)
