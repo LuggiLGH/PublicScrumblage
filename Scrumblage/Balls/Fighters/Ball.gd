@@ -377,7 +377,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 				rate = normalizer_speed_down
 			var new_speed = move_toward(current_speed,velocity,rate * 20 * state.step)
 
-			vel = vel.normalized() * new_speed
+			vel = vel.normalized() * max(new_speed,0.001)
 
 	state.linear_velocity = vel
 	prefreeze_l_velocity=state.linear_velocity 

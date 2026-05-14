@@ -89,7 +89,8 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Rotater" type="Node2D" parent="." unique_id=1569215835 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_cpyx8")
 ball = NodePath("..")
-rotation_rate = 7.0
+rotation_rate = 8.5
+bounce_spin_boost = 4.5
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=234687357 node_paths=PackedStringArray("ball")]
 position = Vector2(76.56, 0)
@@ -160,9 +161,12 @@ text = "SilentManJoe"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(859076928, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_2rswg")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_mknpr")
+})
 
 [node name="CD" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(859076928, 846234039) index="5" unique_id=789238541]
-modulate = Color(0.07, 0.07, 0.07, 0.5372549)
+modulate = Color(0.07, 0.07, 0.07, 0.78039217)
 layout_mode = 0
 offset_left = 523.0
 offset_top = 30.0

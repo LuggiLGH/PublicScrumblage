@@ -14,6 +14,8 @@ var tick_count=0
 func _ready():
 	
 	super()
+	ball.add_to_group("AntiGrapple")
+
 	#meter_manager.set_meter(50)
 	ball.data_transfer.connect(process_transfer)
 	
@@ -84,7 +86,7 @@ func _physics_process(delta):
 		return
 	
 	if !toggle:
-		meter_manager.gain_meter(15*delta)
+		meter_manager.gain_meter(12.5*delta)
 		if meter_manager.is_full():
 			activate()
 		

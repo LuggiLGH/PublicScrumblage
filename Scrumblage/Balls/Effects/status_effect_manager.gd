@@ -36,6 +36,8 @@ func get_effects(ball:BallBodyBase)->Dictionary:
 ## Apply an effect to the ball
 ## Type field should match a key in effect_list
 func set_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary={}):
+	if !is_instance_valid(ball):
+		return
 	var _effects = get_effects(ball)
 	var _efct = _effects.get(type,null)
 	if _efct == null:

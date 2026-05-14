@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://d3iu3bhlkx5eo" path="res://GameStuff/vs_solo.gd" id="8_jy7he"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="8_rsqdb"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="9_3s3n0"]
+[ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="9_d4edx"]
 [ext_resource type="Texture2D" uid="uid://ctv1h2ph2jvwf" path="res://Assets/VS.png" id="9_o3q2s"]
 [ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="10_6awak"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="10_hx6af"]
@@ -50,7 +51,7 @@ size = Vector2(221, 2264)
 size = Vector2(2180, 241.99992)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
-font_size = 72
+font_size = 80
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_vivmo"]
@@ -174,6 +175,21 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("7_o3q2s")
 
+[node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("9_d4edx")]
+clip_children = 2
+offset_left = -775.0
+offset_top = -547.0
+offset_right = 345.0
+offset_bottom = 250.10144
+scale = Vector2(1.38, 1.38)
+
+[node name="BeachProps" parent="Arena/SummerBackground" index="0" unique_id=1704509834]
+position = Vector2(477, 372.10144)
+scale = Vector2(2, 2.1508753)
+
+[node name="Waves" parent="Arena/SummerBackground/WavesEffect" parent_id_path=PackedInt32Array(1390674956, 1818812613) index="0" unique_id=608350187]
+scale = Vector2(1.003, 1.4)
+
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
 position = Vector2(10.25, -926)
 rotation = -1.5707964
@@ -256,9 +272,9 @@ position = Vector2(23, -605)
 
 [node name="Timer" type="Label" parent="Arena" unique_id=1077334379]
 offset_left = 517.0
-offset_top = -680.0
+offset_top = -670.0
 offset_right = 699.0
-offset_bottom = -545.0
+offset_bottom = -535.0
 text = "99"
 label_settings = SubResource("LabelSettings_7mycd")
 horizontal_alignment = 1
@@ -566,3 +582,5 @@ shape = SubResource("CircleShape2D_2erjc")
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
+
+[editable path="Arena/SummerBackground"]

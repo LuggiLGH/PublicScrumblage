@@ -57,8 +57,8 @@ friction = 0.0
 radius = 1000.0
 
 [sub_resource type="Curve" id="Curve_v8n7y"]
-_limits = [0.0, 120.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 99.6939, 0, 0, Vector2(1, 120), 98.50022, 0.0, 0, 0]
+_limits = [0.0, 150.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 127.922295, 0, 0, Vector2(1, 150), 98.50022, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_083c4"]
@@ -418,7 +418,8 @@ dict_skin = Dictionary[String, Texture]({
 name_sound = ExtResource("35_tmres")
 name_text = "Mr. Pootis"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("Summer")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -430,7 +431,6 @@ scale = Vector2(1.2, 1.2)
 texture = ExtResource("15_lwbnw")
 
 [node name="Summer" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=959540526]
-visible = false
 light_mask = 1024
 layout_mode = 0
 offset_left = -472.0

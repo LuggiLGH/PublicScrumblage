@@ -11,7 +11,7 @@ func _ready() -> void:
 	looper.trigger.connect(charge)
 	ball.bounce_wall.connect(slam_check)
 	
-
+var charge_time:float=0.0
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
@@ -26,13 +26,13 @@ func _physics_process(delta: float) -> void:
 			sc.set_base_stat("ContactDamager.contact_damage",0.0)
 			sc.set_base_stat("ContactDamager.knockback",1)
 			sc.set_base_stat("ContactDamager.crit_chance",0)
-		
-		if ball.get_velocity().length()<50:
+		charge_time+=delta
+		if ball.get_velocity().length()<50 and charge_time>0.15:
 			uncharge()
 	else:
 		if boom_value < 1:
 			boom_value += delta
-			collision_shape_2d.shape.radius = boom_value*1200
+			collision_shape_2d.shape.radius = boom_value*1500
 			sc.set_base_stat("BOOM.damage",8*(1.0-boom_value))
 			sc.set_base_stat("BOOM.knockback",700*(1.0-boom_value))
 			if boom_value>=1:
@@ -62,7 +62,8 @@ var super_charging=false
 var grappling
 
 func clear_grapple():
-	
+	ball.remove_from_group("AntiGrapple")
+	ball.remove_from_group("AntiStatus")
 	if Global.game_mode==Global.GAME_MODES.ONEVONE:
 		$"../Camera2D".enabled=false
 	default.set_visual("Default")
@@ -90,6 +91,7 @@ func grapple(victim):
 	looper.timer=0.0
 	SoundQueue.play("res://Sounds/hurt_sfx.wav")
 	ball.add_to_group("AntiGrapple")
+	ball.add_to_group("AntiStatus")
 	uncharge()
 	
 	after_imager.active=true
@@ -112,7 +114,7 @@ func grapple(victim):
 	default.set_visual("GrappleTaunt")
 	
 	await pootis_point.finish
-	ball.set_collision_mask_layer(5,false)
+	ball.set_collision_mask_value(5,false)
 	ball.set_collision_layer_value(5,false)
 	SoundQueue.play("res://Balls/Fighters/Pootis/deep_jump.wav",0.7,0.65)
 	default.set_visual("Grapple")
@@ -137,13 +139,11 @@ func grapple(victim):
 		
 		SoundQueue.play("res://Balls/Fighters/Pootis/Heavy_battlecry05.wav")
 	
-	ball.set_collision_mask_value(5,true)
-	ball.set_collision_layer_value(5,true)
 
 
 
 func slam_check(wall):
-	if wall.name=="Ground" and grappling!=null:
+	if wall.name=="Ground" and grappling!=null and ball.get_velocity().y<0:
 		
 		if Global.game_mode==Global.GAME_MODES.ONEVONE:
 			MusicManager.resume_music()
@@ -155,6 +155,8 @@ func slam_check(wall):
 		$"../Boom2/AnimationPlayer".play("Boom")
 		SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
 		
+		ball.set_collision_mask_value(5,true)
+		ball.set_collision_layer_value(5,true)
 		looper.active=true
 		#var bodies = danger_zone.get_overlapping_bodies()
 		#bodies.erase(ball)
@@ -224,6 +226,7 @@ func free_grabbed():
 func charge():
 	if charging or grappling:
 		return
+	charge_time=0.0
 	if meter_manager.is_full():
 		meter_manager.set_meter(75)
 		super_charging=true
@@ -252,8 +255,9 @@ func charge():
 	after_imager.active=true
 	var dir = Global.dir_closest_ball(ball)
 	dir = ball.get_velocity().normalized()
-	ball.set_velocity(dir*charge_velo)
 	sc.set_base_stat("HitProcessor.knockback_scale",0.0)
+	await get_tree().physics_frame
+	ball.set_velocity(dir*charge_velo)
 	
 	#sc.set_base_stat("HitProcessor.damage_scale",0.5)
 	

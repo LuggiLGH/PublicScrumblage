@@ -75,7 +75,29 @@ func _update_bars():
 	
 @onready var plate_manager: Control = $PlateManager
 
+
+func health_setted():
+	var display_max = health_manager.max_health + max(health_manager.overhealth, 0.0)
+	healthbar.max_value = display_max
+	frailbar.max_value = display_max
+	health_chaser.max_value = display_max
+	overhealth.max_value = display_max
+	health_chaser.value = display_max
+
+func _update_bar_color():
+	if not ball_stat_display.hit_processor.immune:
+		healthbar.tint_progress = Color("00b88a")
+
 	
+func _process(_delta):
+	var target = healthbar.value
+	health_chaser.value = max(target, health_chaser.value - 0.15)
+	
+	if ball_stat_display.hit_processor.immune:
+		var hue = fmod(Time.get_ticks_msec() / 300.0 * 0.25, 1.0)
+		healthbar.tint_progress = Color.from_hsv(hue, 0.85, 1.0)
+
+
 ## EVERYTHING UNDER HERE IS SPECIFIC SPECIAL VISUAL EFFECTS FOR STATUS
 func purple_bar(value):
 	if value == -1:

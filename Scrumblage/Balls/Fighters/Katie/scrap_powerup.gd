@@ -8,8 +8,9 @@ var katie
 func _ready():
 	await get_tree().physics_frame
 	active=true
-	if !is_instance_valid(katie):
-		return
+	
+	katie.tree_exiting.connect(queue_free)
+	
 	if katie.skin=="Summer":
 		$Area2D/CollisionShape2D/Default.texture=load("res://Balls/Fighters/Katie/beachkatie_wreckage.png")
 

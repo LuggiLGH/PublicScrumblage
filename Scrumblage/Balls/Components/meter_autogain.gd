@@ -15,3 +15,5 @@ func _physics_process(delta: float) -> void:
 		meter_manager.lose_meter(abs(gain_rate))
 	else:
 		meter_manager.gain_meter(gain_rate*delta)
+		if meter_manager.meter>=meter_manager.max_meter:
+			meter_full.emit()

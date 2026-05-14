@@ -36,6 +36,7 @@ bounce_speed_boost = 430.0
 normalizer_speed_down = 15.0
 
 [node name="GPUParticles2D" parent="." unique_id=879643417 instance=ExtResource("2_5sk2b")]
+one_shot = false
 
 [node name="SapperScript" type="Node" parent="." unique_id=48364605]
 script = ExtResource("2_jp2m3")

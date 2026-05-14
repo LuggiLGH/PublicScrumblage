@@ -9,6 +9,9 @@ func _ready():
 
 
 func drop_powerup():
+	
+	if !is_instance_valid(katie):
+		return
 	var pu=res.instantiate()
 	pu.team = ball.team
 	pu.katie=katie

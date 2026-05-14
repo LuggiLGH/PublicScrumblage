@@ -14,21 +14,23 @@ func _ready():
 	
 func stealth_activate():
 	if stealthed==false:
+		SoundQueue.play("res://Balls/Fighters/Jane/Spy_cloak.wav",1,0.5)
 		ball.add_to_group("Invisible")
 		stealthed_mod=0.0
 		stealthed=true
 		sc.set_base_stat("Ball.dodge_rate",1)
 		ball.set_modulate(Color("ffffff7e"))
-		sc.set_base_stat("Ball.velocity",900)
+		sc.set_base_stat("Ball.velocity",1050)
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
 		sc.set_base_stat("Mood.trigger_chance",0.3)
-		sc.set_base_stat("Rotater.rotation_rate",8)
 		
 
 
 func stealth_end():
+	
+	SoundQueue.play("res://Balls/Fighters/Jane/Spy_uncloak.wav",1,0.5)
 	ball.remove_from_group("Invisible")
 	
 	sc.set_base_stat("Ball.dodge_rate",0.0)
@@ -40,7 +42,6 @@ func stealth_end():
 	
 	sneaky.aggress=false
 	sc.set_base_stat("Mood.trigger_chance",0.1)
-	sc.set_base_stat("Rotater.rotation_rate",7)
 	
 
 @onready var cd: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/CD"

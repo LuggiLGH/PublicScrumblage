@@ -46,9 +46,11 @@ scale_curve = SubResource("CurveTexture_nhl54")
 color_ramp = SubResource("GradientTexture1D_xftvi")
 
 [node name="GPUParticles2D" type="GPUParticles2D" unique_id=879643417]
+emitting = false
 amount = 4
 texture = ExtResource("1_h40uf")
 lifetime = 0.3
+one_shot = true
 explosiveness = 0.49
 visibility_rect = Rect2(-110, -220, 220, 300)
 process_material = SubResource("ParticleProcessMaterial_gmjvt")

@@ -118,6 +118,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=2077913699 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_uq4i4")
 ball = NodePath("../../../../..")
+damage = 3.0
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1582419570]
 position = Vector2(-1, 0)
