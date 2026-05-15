@@ -1,7 +1,6 @@
 extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var rotater = $"../Rotater"
-@onready var health_label = $"../StatsUI/BallStatDisplay/BattleBar/HealthLabel"
 
 var bite_time:float=0.0
 var i_frame:float=0.0
@@ -12,30 +11,30 @@ func _ready():
 	update_bs()
 
 func update_bs():
-	health_label.text=str(int(bite_strength*10)/10.0)
+	$"../StatsUI/BallStatDisplay/BattleBar/HealthLabel".text=str(int(bite_strength*10)/10.0)
 	sc.set_base_stat("SplashDamager.damage",floor(bite_strength))
+
+
 func hit_process(data):
-	
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
 
 	if attacker==ball:
 		if type.has( "CONTACT"):
-			$"../Visuals/Bite".visible=true
+			$"../Visuals/Default".set_visual("Bite")
 			bite_time=0.3
 			SoundQueue.play("res://Sounds/teeth-chomp-fx.wav",1,0.3)
 			EventManager.shake.emit(0.2)
 			bite_strength+=1.5*victim.get_value_scale()
 			update_bs()
-		else:
-			var meter_gain=5
-			meter_manager.gain_meter(meter_gain*victim.get_value_scale())
-		
+
 
 var bite_strength = 5
 
 var swimming=false
+var meter_gain_rate=7
+var meter_lose_rate=22.5
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
@@ -46,14 +45,14 @@ func _physics_process(delta):
 			i_frame-=delta
 			if i_frame<=0:
 				sc.set_base_stat("HitProcessor.immune",false)
-		meter_manager.gain_meter(7*delta)
+		meter_manager.gain_meter(meter_gain_rate*delta)
 		if meter_manager.is_full():
 			swim(true)
 			
 			
 	else:
-		meter_manager.lose_meter(22.5*delta)
-		var swim_speed = lerp(200.0, 1050.0, meter_manager.scale_value())
+		meter_manager.lose_meter(meter_lose_rate*delta)
+		var swim_speed = lerp(100.0, 1050.0, meter_manager.scale_value())
 		sc.set_base_stat("Ball.velocity", swim_speed)
 		
 		if meter_manager.is_empty():
@@ -64,12 +63,11 @@ func _physics_process(delta):
 	if bite_time>0:
 		bite_time=max(0,bite_time-delta)
 		if bite_time==0:
-			
-			$"../Visuals/Bite".visible=false
+			$"../Visuals/Default".set_visual("Default")
 	
 	if swimming:
 		
-		var interval = lerp(0.1, 1.1,  pow(clamp(meter_manager.meter / 100.0, 0.0, 1.0),1.25))
+		var interval = interval_calc()
 		timer -= delta
 		
 		if timer <= 0.0:
@@ -79,9 +77,15 @@ func _physics_process(delta):
 			use_a = !use_a
 			
 			if use_a:
-				SoundQueue.play("res://Sounds/pixel-bass-bit-jaw_G.wav")
+				SoundQueue.play("res://Sounds/pixel-bass-bit-jaw_G.wav",dive_pitch,dive_volume)
 			else:
-				SoundQueue.play("res://Sounds/pixel-bass-bit-jaw_G.wav",1.05)
+				SoundQueue.play("res://Sounds/pixel-bass-bit-jaw_G.wav",dive_pitch+0.05,dive_volume)
+				
+func interval_calc():
+	return lerp(0.1, 1.1,  pow(clamp(meter_manager.meter / 100.0, 0.0, 1.0),1.25))
+
+var dive_pitch=1.0
+var dive_volume=1.0
 var timer=0.0
 var use_a := true
 	
@@ -122,10 +126,12 @@ func swim(truefalse:bool):
 		rotater.visible=true
 		sc.set_base_stat("Hitbox.collision_disabled",false)
 		$"../SplashHitbox".detect_tick()
-		HitstopManager.set_histop(0.4)
+		HitstopManager.set_histop(hitstop_emerge)
 		teeth_move.modulate.a=1
 		var tween=create_tween()
 		tween.tween_property(teeth_move,"modulate:a",0.0,0.5)
 		SoundQueue.play("res://Sounds/water-splashing-sound-effect.wav",0.6,1.3)
 	
-@onready var teeth_move = $"../TeethMove"
+@onready var teeth_move = $"../SplashHitbox/TeethMove"
+
+var hitstop_emerge = 0.4

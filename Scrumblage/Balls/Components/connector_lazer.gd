@@ -29,7 +29,7 @@ var ignore_tick:Dictionary={}
 ## SFX when damaging
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 
-@export var hitstop_override:float=0.01
+@export_range(0,1) var hitstop_scale:float=0.1
 @export var knockback:float=100
 
 ## How much knockback is towards dir
@@ -114,7 +114,7 @@ func tick_to_damage(body):
 		var data_dict={"DAMAGE":damage,
 			"ATTACKER":atker,
 			"VICTIM":body,
-			"HITSTOP_OVERRIDE":hitstop_override,
+			"HITSTOP_SCALE":hitstop_scale,
 			"TYPE":["LAZER"],
 			"ID":damage_id,
 			"KNOCKBACK":knockback,

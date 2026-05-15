@@ -22,6 +22,7 @@ func trap(victim):
 	sc.set_base_stat("Ball.collision_disabled",true)
 	ball.z_index=1
 	attached = victim
+	attached.tree_exiting.connect(func del():queue_free())
 	$"../GPUParticles2D".emitting=false
 	
 	await delay(delaay_tick)

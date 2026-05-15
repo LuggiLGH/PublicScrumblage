@@ -13,12 +13,8 @@ class_name HitProcessor
 ## Make ball immune to crits
 @export var crit_immune:bool=false
 
-## Set the hitstop the object has by default when taking hits
-## Make lower for less important things like minions
-@export var hitstop:float=0.15
-
-## Set hitstop from when it gets hit by crit
-@export var critstop:float=0.45
+## Scale hitstop and critstop
+@export_range(0,1) var hitstop_scale:float=1.0
 
 ## Cap damage ball can take
 ## I currently use for things that take 1 dmg at a time
@@ -54,8 +50,7 @@ func _ready():
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat("HitProcessor.immune",immune)
 	stat_controller.set_base_stat("HitProcessor.crit_immune",crit_immune)
-	stat_controller.set_base_stat("HitProcessor.hitstop",hitstop)
-	stat_controller.set_base_stat("HitProcessor.critstop",critstop)
+	stat_controller.set_base_stat("HitProcessor.hitstop_scale",hitstop_scale)
 	stat_controller.set_base_stat("HitProcessor.damage_scale",damage_scale)
 	stat_controller.set_base_stat("HitProcessor.knockback_scale",knockback_scale)
 	
@@ -76,10 +71,8 @@ func update_stats(stat_name,new_val):
 			set_immune.emit(immune)
 		"HitProcessor.crit_immune":
 			crit_immune=new_val
-		"HitProcessor.hitstop":
-			hitstop=new_val
-		"HitProcessor.critstop":
-			critstop=new_val
+		"HitProcessor.hitstop_scale":
+			hitstop_scale=new_val
 		"HitProcessor.damage_scale":
 			damage_scale=new_val
 			set_damage_scale.emit(new_val)
@@ -103,7 +96,6 @@ func hit_reg(data):
 	var crit_chance = data.get("CRIT_CHANCE",0.0)
 	var crit_multiplier = data.get("CRIT_MULTIPLIER",null)
 	var dmg = data.get("DAMAGE",0.0)
-	var val_hitstop = data.get("HITSTOP_OVERRIDE",hitstop)
 	var type = data.get("TYPE",[])
 	var sfx = data.get("SFX","")
 	var id = data.get("ID","")
@@ -141,7 +133,6 @@ func hit_reg(data):
 			var particle = ParticleSpawner._spawn_particle_effect(load(vfx_particle),ball.global_position,vfx_particle_dir)
 			
 		ball.got_hit.emit()
-		HitstopManager.set_histop(val_hitstop)
 		var critted=false
 		var reduced=false
 		##Check if it crits
@@ -158,7 +149,7 @@ func hit_reg(data):
 					
 				if dmg!=0.0 and !is_muted(mute_num):
 					PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
-				HitstopManager.set_histop(critstop)
+				
 			else:
 				##If it doesnt crit check if it does damage
 				if dmg!=0.0:
@@ -200,6 +191,12 @@ func hit_reg(data):
 			dmg = int(dmg)
 			
 			
+		var val_hitstop = Global.hitstop
+		if critted:
+			val_hitstop = Global.critstop
+		val_hitstop *= data.get("HITSTOP_SCALE",hitstop_scale)
+		HitstopManager.set_histop(val_hitstop)
+		
 		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"MISC":misc,
 		"NEGATED_DMG":negated_damage,"SFX":sfx}
 		

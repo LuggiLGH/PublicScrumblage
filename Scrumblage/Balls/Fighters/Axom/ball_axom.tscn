@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ulrvk"]
 [ext_resource type="Script" uid="uid://nr2ava3vlru6" path="res://Balls/Fighters/Axom/axom_script.gd" id="2_8taed"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_tbgl5"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_dr214"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_f71bn"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="5_j7vwv"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_xhc4q"]
@@ -17,7 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="9_lxlsa"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_i3jd3"]
 [ext_resource type="Texture2D" uid="uid://307d1hs1e6ee" path="res://Balls/Fighters/Axom/Summer_Axom_Hurt.png" id="10_wkkb8"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_gfeb0"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="11_sqjl2"]
+[ext_resource type="Texture2D" uid="uid://ctfl63a8dlnvk" path="res://Balls/Fighters/Axom/Summer_Axom_Bite.png" id="12_gfeb0"]
 [ext_resource type="Texture2D" uid="uid://40a8t3x6cv0d" path="res://Balls/Fighters/Axom/Axom_Tail.png" id="12_paf82"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="14_8c4s6"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="15_ljl0p"]
@@ -40,7 +43,7 @@ radius = 70.0
 radius = 52.463715
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_paf82"]
-radius = 289.00174
+radius = 270.0
 
 [node name="AxomBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -63,15 +66,20 @@ bounce_speed_boost = 600.0
 [node name="AxomScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_8taed")
 
+[node name="GainTailHit" type="Node" parent="AxomScript" unique_id=1308705088 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("3_dr214")
+id = "AxomTail"
+multiplier = 5.0
+meter_manager = NodePath("../../MeterManager")
+
 [node name="ContactDamager" type="Node" parent="." unique_id=753650981 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_tbgl5")
 ball = NodePath("..")
 contact_damage = 4.0
 knockback = 350.0
 self_knockback = 200.0
-crit_chance = 0.12
+crit_chance = 0.08
 crit_multiplier = 1.5
-hitstop_override = 0.23
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_f71bn")
@@ -101,6 +109,17 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("9_lgjes")
 })
 
+[node name="Bite" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(1403742806, 809842482) index="1" unique_id=1695905493]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_y4s0r")
+script = ExtResource("11_gfeb0")
+locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("12_gfeb0")
+})
+
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(1403742806, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_h0gmx")
 dict_skin = Dictionary[String, Texture]({
@@ -109,12 +128,6 @@ dict_skin = Dictionary[String, Texture]({
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
-
-[node name="Bite" type="Sprite2D" parent="Visuals" unique_id=1591112031]
-visible = false
-position = Vector2(1.2154696, 0.9999999)
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("8_y4s0r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -165,12 +178,12 @@ projectile_deflecter = true
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("11_sqjl2")
 ball = NodePath("../../../../..")
+id = "AxomTail"
 damage = 1.0
 knockback = 1.0
 directional_strength = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
-hitstop_override = 0.05
 hurt_sfx = "res://Sounds/smackerel.wav"
 
 [node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("14_8c4s6")]
@@ -243,17 +256,17 @@ splasharts = {
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -506.0
 offset_top = -297.0
-offset_right = 309.0
+offset_right = 367.0
 offset_bottom = 1103.0
 texture = ExtResource("19_iwe6b")
 
 [node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1462979393]
 light_mask = 1024
 layout_mode = 0
-offset_left = -750.0
-offset_top = -181.0
-offset_right = 801.0
-offset_bottom = 1781.0
+offset_left = -720.0
+offset_top = -105.0
+offset_right = 730.0
+offset_bottom = 1857.0
 texture = ExtResource("28_s4ovk")
 expand_mode = 4
 stretch_mode = 4
@@ -293,11 +306,11 @@ crit_chance = 1.0
 crit_multiplier = 1.0
 stat_name = "SplashDamager"
 
-[node name="TeethMove" type="Sprite2D" parent="." unique_id=1550247487]
+[node name="TeethMove" type="Sprite2D" parent="SplashHitbox" unique_id=1550247487]
 modulate = Color(1, 1, 1, 0)
 z_index = -1
-position = Vector2(2, 0.49999666)
-scale = Vector2(1, 1.0956025)
+position = Vector2(1.6666666, 0.4166639)
+scale = Vector2(0.8333333, 0.9130021)
 texture = ExtResource("25_j7vwv")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

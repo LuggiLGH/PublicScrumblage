@@ -18,7 +18,8 @@ func _ready():
 	sc = ball.stat_controller
 	clash_bouncer.clash.connect(mid_gain)
 	$Looper.trigger.connect(fire_ball)
-	$GainHurt.multiplier = level_scaler() * 6
+	if get_node_or_null("GainHurt")!=null:
+		$GainHurt.multiplier = level_scaler() * 6
 
 ## Calculates how to scale meter gain
 ## Based off level

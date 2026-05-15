@@ -3,11 +3,12 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 var active:bool=false
 var spawn_pool = {
-	#"Vee":preload("res://Balls/Fighters/Tsumi/clone_vee.tscn"),
+	#"Vee":preload("res://Balls/Fighters/Tsumi/CloneVee/clone_vee.tscn"),
 	"Tablet":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
-	"Mandalyn":preload("res://Balls/Fighters/Tsumi/clone_mandalyn.tscn"),
-	"Hiro":preload("res://Balls/Fighters/Tsumi/clone_hiro.tscn"),
-	#"Beta":preload("res://Balls/Fighters/Tsumi/clone_beta.tscn"),
+	"Mandalyn":preload("res://Balls/Fighters/Tsumi/CloneMandalyn/clone_mandalyn.tscn"),
+	"Hiro":preload("res://Balls/Fighters/Tsumi/CloneHiro/clone_hiro.tscn"),
+	#"Beta":preload("res://Balls/Fighters/Tsumi/CloneBeta/clone_beta.tscn"),
+	"Axom":preload("res://Balls/Fighters/Tsumi/CloneAxom/clone_axom.tscn")
 }
 ##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
 
@@ -29,16 +30,14 @@ func _ready():
 	super()
 	
 	ball.tree_exiting.connect(clear_summons)
-	set_count(1)
+	set_count(5)
 
-		
 
 	
 func set_count(val):
 	count=val
-	var valer = count+5
-	count_label.text="Sketch Rate: "+str(int(valer*10)/10.0)+"/s"
-	auto_gain.gain_rate = 5+count
+	count_label.text="Sketch Rate: "+str(int(count*10)/10.0)+"/s"
+	auto_gain.gain_rate = count
 	
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
@@ -51,7 +50,7 @@ func _physics_process(delta):
 			#set_count(base_count)
 	else:
 		
-		set_count(count+15/100.0*delta)
+		set_count(count+20/100.0*delta)
 	
 	if meter_manager.is_full():
 		summon_stuff()
@@ -84,13 +83,7 @@ func summon_stuff():
 	sc.set_base_stat("Rotater.locked",false)
 	weapon.visible=true
 	weapon_spawn.visible=false
-	#clear_summons()
-	#if active==true:
-		#return
-		
-	#set_count(count+4)
-	#active=true
-	#spawn_value=count
+	
 	if my_stuff.size()>=3:
 		var oldest =""
 		for i in stuff_time.keys():

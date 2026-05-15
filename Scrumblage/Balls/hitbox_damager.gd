@@ -34,7 +34,7 @@ class_name HitboxDamager
 ## If -1 use default hitstop
 ## Else we can override
 ## Use for small hits from minions that dont matter as much
-@export var hitstop_override:float=-1.0
+@export_range(0,1) var hitstop_scale:float=1.0
 
 ## SFX to override
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
@@ -64,7 +64,7 @@ func _ready():
 		stat_controller.set_base_stat(stat_name+".self_knockback",self_knockback)
 		stat_controller.set_base_stat(stat_name+".crit_chance",crit_chance)
 		stat_controller.set_base_stat(stat_name+".crit_multiplier",crit_multiplier)
-		stat_controller.set_base_stat(stat_name+".hitstop_override",hitstop_override)
+		stat_controller.set_base_stat(stat_name+".hitstop_scale",hitstop_scale)
 
 func update_stats(stat_id,new_val):
 	if stat_id==stat_name+".damage":
@@ -77,8 +77,8 @@ func update_stats(stat_id,new_val):
 		crit_chance=new_val
 	elif stat_id==stat_name+".crit_multiplier":
 		crit_multiplier=new_val
-	elif stat_id==stat_name+".hitstop_override":
-		hitstop_override=new_val
+	elif stat_id==stat_name+".hitstop_scale":
+		hitstop_scale=new_val
 
 ## This function is called when hitting
 func direct_hit(body:BallBodyBase):
@@ -108,8 +108,8 @@ func direct_hit(body:BallBodyBase):
 		"ID":id,
 		"SFX":hurt_sfx,
 		"MUTE":mute_numbers}
-	if hitstop_override !=-1:
-		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
+	if hitstop_scale !=-1:
+		data_dict["HITSTOP_SCALE"]=hitstop_scale
 	EventManager.hit.emit(data_dict)
 	
 	hit.emit()

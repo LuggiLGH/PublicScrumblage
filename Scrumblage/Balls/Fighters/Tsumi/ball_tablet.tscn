@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="14_ypiyw"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="15_q044l"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_7aa02"]
-[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="16_kkq2m"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="16_kkq2m"]
 [ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="16_o3wh4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -48,15 +48,22 @@ script = ExtResource("2_imaar")
 [node name="HitProcessor" type="Node" parent="." unique_id=200061557 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_cu6rl")
 ball = NodePath("..")
+hitstop_scale = 0.46
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("3_lrndr")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 scale = Vector2(0.23, 0.23)
 texture = ExtResource("5_imaar")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 scale = Vector2(0.23, 0.23)
 texture = ExtResource("5_imaar")
 
@@ -71,6 +78,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 script = ExtResource("9_r56ly")
 ball = NodePath("..")
 rotation_rate = 3.0
+bounce_spin_boost = 7.5
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1515657571 node_paths=PackedStringArray("ball")]
 position = Vector2(71.92, 0)
@@ -107,8 +115,9 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=565489254 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_q044l")
 ball = NodePath("../../../../..")
-damage = 4.0
+damage = 3.0
 crit_chance = 0.0
+hitstop_scale = 0.422
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2028030198 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("16_7aa02")

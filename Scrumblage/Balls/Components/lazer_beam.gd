@@ -21,7 +21,7 @@ extends Line2D
 @export_range(0,1) var directional_strength:float = 1.0
 ## Knock away or along the beam
 @export var dir_modifier: int = 1
-@export var hitstop_override: float = 0.01
+@export_range(0,1) var hitstop_scale:float=0.1
 @export var hurt_sfx: String = "res://Sounds/hurt_sfx.wav"
 ## How many times the laser bounces off walls (0 = no bouncing)
 @export var max_bounces: int = 0
@@ -134,7 +134,7 @@ func lazer_hit(body, seg_dir: Vector2) -> void:
 			"CRIT_CHANCE":crit_chance,
 			"CRIT_MULTIPLIER":crit_multiplier,
 			"TYPE":["LAZER"],
-			"HITSTOP_OVERRIDE":hitstop_override,
+			"HITSTOP_SCALE":hitstop_scale,
 			"ID":id,
 			"SFX":hurt_sfx,
 			"MUTE":mute_numbers

@@ -44,7 +44,7 @@ func explode():
 	SoundQueue.play("res://Assets/deltarune explosion.mp3")
 	gpu_particles_2d.emitting=false
 	
-	EventManager.hit.emit({"ATTACKER":fire_source,"VICTIM":baller,"TYPE":["STATUS_EFFECT"],"CRIT_CHANCE":1,"CRIT_MULTIPLIER":1,"DAMAGE":counter,"HITSTOP_OVERRIDE":0.5,
+	EventManager.hit.emit({"ATTACKER":fire_source,"VICTIM":baller,"TYPE":["STATUS_EFFECT"],"CRIT_CHANCE":1,"CRIT_MULTIPLIER":1,"DAMAGE":counter,"HITSTOP_SCALE":0.5,
 	"ID":"STATUS_BURNING"})
 	
 	
@@ -86,7 +86,7 @@ func burn(ball):
 		return
 	if !is_instance_valid(ball):
 		return
-	EventManager.hit.emit({"VICTIM":ball,"TYPE":["STATUS_EFFECT"],"DAMAGE":1,"HITSTOP_OVERRIDE":0.01,"SFX":"res://Sounds/lighter.wav",
+	EventManager.hit.emit({"VICTIM":ball,"TYPE":["STATUS_EFFECT"],"DAMAGE":1,"HITSTOP_SCALE":0.01,"SFX":"res://Sounds/lighter.wav",
 	"ID":"STATUS_BURNING"})
 	
 	set_counter(counter-1)

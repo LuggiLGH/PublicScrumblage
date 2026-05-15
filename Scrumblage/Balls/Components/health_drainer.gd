@@ -1,12 +1,14 @@
 ##Will decrease health component health over time
 
 extends Node
+@export var active:bool=true
 @export var drain_per_second:float=10
+
 var drain_counter:float=0.0
 @onready var health_manager = get_parent()
 
 func _physics_process(delta):
-	if HitstopManager.hitstopped:
+	if HitstopManager.hitstopped or !active:
 		return
 	drain_counter+=delta
 	if drain_counter>(1.0/drain_per_second):

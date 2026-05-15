@@ -14,7 +14,8 @@ extends Node
 @export var self_knockback:float=1.0
 @export var crit_chance:float=0.0
 @export var crit_multiplier:float=2.0
-@export var hitstop_override:float=-1.0
+@export_range(0,1) var hitstop_scale:float=1.0
+
 
 @export var hurt_sfx:String="res://Sounds/hurt_sfx.wav"
 var ignore_list=[]
@@ -39,7 +40,7 @@ func _ready():
 	stat_controller.set_base_stat("ContactDamager.self_knockback",self_knockback)
 	stat_controller.set_base_stat("ContactDamager.crit_chance",crit_chance)
 	stat_controller.set_base_stat("ContactDamager.crit_multiplier",crit_multiplier)
-	stat_controller.set_base_stat("ContactDamager.hitstop_override",hitstop_override)
+	stat_controller.set_base_stat("ContactDamager.hitstop_scale",hitstop_scale)
 	
 func update_stats(stat_name,new_val):
 	match stat_name:
@@ -55,8 +56,8 @@ func update_stats(stat_name,new_val):
 			crit_chance=new_val
 		"ContactDamager.crit_multiplier":
 			crit_multiplier=new_val
-		"ContactDamager.hitstop_override":
-			hitstop_override=new_val
+		"ContactDamager.hitstop_scale":
+			hitstop_scale=new_val
 			
 func direct_hit(body:BallBodyBase):
 	if body.team==ball.team:
@@ -83,8 +84,8 @@ func direct_hit(body:BallBodyBase):
 		"TYPE":["CONTACT"],
 		"SFX":hurt_sfx,
 		"ID":id}
-	if hitstop_override !=-1:
-		data_dict["HITSTOP_OVERRIDE"]=hitstop_override
+	if hitstop_scale !=-1:
+		data_dict["HITSTOP_SCALE"]=hitstop_scale
 	await get_tree().physics_frame
 	EventManager.hit.emit(data_dict)
 	

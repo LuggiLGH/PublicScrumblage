@@ -167,7 +167,7 @@ func drill_tick(delta):
 		"CRIT_MULTIPLIER":1.5,
 		"TYPE":["WEAPON"],
 		"ID":"DRILL",
-		"HITSTOP_OVERRIDE":0.1}
+		"HITSTOP_SCALE":0.1}
 	var hit=false
 	for body in areas:
 		if !(body is BallBodyBase):
@@ -223,7 +223,7 @@ func slam(areas):
 		"TYPE":["WEAPON"],
 		"ID":"SLAM",
 		"SFX":"res://Sounds/sword-hit-fx_B_minor.wav",
-		"HITSTOP_OVERRIDE":0.35}
+		"HITSTOP_SCALE":0.35}
 	var hit=false
 	for body in areas:
 		if !(body is BallBodyBase):
@@ -326,7 +326,7 @@ func o_swing(areas):
 		"TYPE":["WEAPON"],
 		"ID":"ODACHI",
 		"SFX":"res://Sounds/sword-hit-fx_B_minor.wav",
-		"HITSTOP_OVERRIDE":0.35}
+		"HITSTOP_SCALE":0.35}
 	var hit=false
 	for body in areas:
 		if !(body is BallBodyBase):
@@ -349,7 +349,7 @@ func spear_hit(areas):
 		"TYPE":["WEAPON"],
 		"ID":"SPEAR",
 		"SFX":"res://Sounds/sword-hit-fx_B_minor.wav",
-		"HITSTOP_OVERRIDE":0.35}
+		"HITSTOP_SCALE":0.35}
 	var hit=false
 	for body in areas:
 		if !(body is BallBodyBase):

@@ -42,7 +42,7 @@ func damage_tick():
 				"CRIT_CHANCE":0.0,
 				"CRIT_MULTIPLIER":2,
 				"TYPE":["Projectile"],
-				"HITSTOP_OVERRIDE":hitstop_value}
+				"HITSTOP_SCALE":hitstop_value}
 					
 				EventManager.hit.emit(data_dict)
 				hit=true

@@ -17,7 +17,7 @@ func boom(data):
 		var data_dict={"DAMAGE":5,
 			"VICTIM":ball,
 			"TYPE":["SELF_DAMAGE"],
-			"HITSTOP_OVERRIDE":0.0,
+			"HITSTOP_SCALE":0.0,
 			"MUTE":true}
 		EventManager.hit.emit(data_dict)
 		

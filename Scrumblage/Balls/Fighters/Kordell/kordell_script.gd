@@ -21,7 +21,7 @@ var zip_data = {
 	"CRIT_CHANCE":1.0,
 	"CRIT_MULTIPLIER":1,
 	"DAMAGE":5,
-	"HITSTOP_OVERRIDE":0.45
+	"HITSTOP_SCALE":0.45
 }
 
 var blitz_count: int = 4

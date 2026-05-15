@@ -26,11 +26,11 @@ func hit_process(data):
 		#meter_manager.gain_meter(12-9*pow(scaler(),1.3))
 		update_scale()
 		
-		
+var beta_scale = 1.3
+var scl=0.4
 func update_scale():
-	var scl=0.4
 	
-	sc.set_base_stat("Ball.ball_scale",(1.3+scl*scaler()))
+	sc.set_base_stat("Ball.ball_scale",(beta_scale+scl*scaler()))
 	
 	aggressive.effect_offset=80*(1+scl*scaler())
 	#sc.set_base_stat("HitProcessor.damage_scale",1.0-0.3*scaler())
@@ -106,7 +106,7 @@ var gain_meter_rate=4
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
-	if active and !ball.freezed:
+	if active:
 		meter_manager.lose_meter(lose_meter_rate*delta)
 		update_scale()
 		if meter_manager.meter==0.0:

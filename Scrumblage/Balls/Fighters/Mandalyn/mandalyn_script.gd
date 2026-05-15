@@ -10,15 +10,19 @@ var fist_active=false
 var distance_check=false
 
 var magnistrength = 0.01
+func upd():
+	fist_ball.stat_controller.set_base_stat("Ball.ball_scale",ball.ball_scale)
 
 func _ready():
 	super()
+	ball.update_scale.connect(upd)
+	
 	
 	$"../FistBall/FistBall".bounce.connect(shake)
 	sc.set_base_stat("ContactDamager.enabled",false)
-
-	$"../FistBall/FistBall/WeaponHitbox".ignore_list.append(ball)
+	$"../FistBall/FistBall/Scaler/WeaponHitbox".ignore_list.append(ball)
 	await get_tree().process_frame
+	upd()
 	
 	fist_ball.set_team(ball.team)
 	deactivate_fist()

@@ -54,6 +54,8 @@ func _ready():
 	
 
 func setup_players():
+	if ball1_res==ball2_res:
+		Global.team_fight=true
 	if ball1_res:
 		var b1 = ball1_res.instantiate()
 		b1.global_position = spawnpos_1.global_position
@@ -67,6 +69,7 @@ func setup_players():
 		add_child(b2)
 		b2.set_team(2)
 		p2["BALL"] = b2
+	
 
 
 func setup_stats():

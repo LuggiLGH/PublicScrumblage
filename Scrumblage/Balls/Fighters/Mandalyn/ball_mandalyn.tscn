@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="23_m1elr"]
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="27_4jyc3"]
 [ext_resource type="Texture2D" uid="uid://c5n28yhpukp1x" path="res://Assets/Scratchy.png" id="29_7j21e"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="30_vto5e"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -381,28 +382,6 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FistBall/FistBall" unique_id=1845432964]
 shape = SubResource("CircleShape2D_duo83")
 
-[node name="WeaponHitbox" parent="FistBall/FistBall" unique_id=1111210933 node_paths=PackedStringArray("ball") instance=ExtResource("11_vto5e")]
-collision_mask = 32
-ball = NodePath("..")
-tick_wait = 0.7
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FistBall/FistBall/WeaponHitbox" unique_id=992023905]
-rotation = 1.5707964
-shape = SubResource("CircleShape2D_ylutg")
-debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
-
-[node name="HitFlipper" type="Node" parent="FistBall/FistBall/WeaponHitbox" unique_id=1673917141 node_paths=PackedStringArray("ball")]
-script = ExtResource("12_m7y2l")
-ball = NodePath("../..")
-knockback = 240.0
-crit_chance = 0.0
-crit_multiplier = 0.0
-
-[node name="ClashBouncer" type="Node" parent="FistBall/FistBall/WeaponHitbox" unique_id=1105650484 node_paths=PackedStringArray("ball")]
-script = ExtResource("15_ml0ku")
-ball = NodePath("../..")
-ignore_clash = true
-
 [node name="HitProcessor" type="Node" parent="FistBall/FistBall" unique_id=1787017578 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_ylutg")
 ball = NodePath("..")
@@ -424,6 +403,32 @@ texture = ExtResource("29_7j21e")
 lifetime = 0.7
 process_material = SubResource("ParticleProcessMaterial_dt5u4")
 
+[node name="Scaler" type="Node2D" parent="FistBall/FistBall" unique_id=1815022286 node_paths=PackedStringArray("ball")]
+script = ExtResource("30_vto5e")
+ball = NodePath("..")
+
+[node name="WeaponHitbox" parent="FistBall/FistBall/Scaler" unique_id=1111210933 node_paths=PackedStringArray("ball") instance=ExtResource("11_vto5e")]
+collision_mask = 32
+ball = NodePath("../..")
+tick_wait = 0.7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FistBall/FistBall/Scaler/WeaponHitbox" unique_id=992023905]
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_ylutg")
+debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
+
+[node name="HitboxDamager" type="Node" parent="FistBall/FistBall/Scaler/WeaponHitbox" unique_id=1673917141 node_paths=PackedStringArray("ball")]
+script = ExtResource("12_m7y2l")
+ball = NodePath("../../..")
+knockback = 240.0
+crit_chance = 0.0
+crit_multiplier = 0.0
+
+[node name="ClashBouncer" type="Node" parent="FistBall/FistBall/Scaler/WeaponHitbox" unique_id=1105650484 node_paths=PackedStringArray("ball")]
+script = ExtResource("15_ml0ku")
+ball = NodePath("../../..")
+ignore_clash = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponHitbox" method="_on_hiro_ball_body_exited"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_area_entered"]
@@ -431,11 +436,11 @@ process_material = SubResource("ParticleProcessMaterial_dt5u4")
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponHitbox" to="Rotater/WeaponHolder/WeaponHitbox" method="_on_body_exited"]
 [connection signal="body_entered" from="FistBall/FistBall" to="FistBall/FistBall" method="_on_body_entered"]
-[connection signal="area_entered" from="FistBall/FistBall/WeaponHitbox" to="FistBall/FistBall/WeaponHitbox" method="_on_area_entered"]
-[connection signal="area_exited" from="FistBall/FistBall/WeaponHitbox" to="FistBall/FistBall/WeaponHitbox" method="_on_area_exited"]
-[connection signal="body_entered" from="FistBall/FistBall/WeaponHitbox" to="MandalynScript" method="_on_weapon_hitbox_body_entered"]
-[connection signal="body_entered" from="FistBall/FistBall/WeaponHitbox" to="FistBall/FistBall/WeaponHitbox" method="_on_body_entered"]
-[connection signal="body_exited" from="FistBall/FistBall/WeaponHitbox" to="FistBall/FistBall/WeaponHitbox" method="_on_body_exited"]
+[connection signal="area_entered" from="FistBall/FistBall/Scaler/WeaponHitbox" to="FistBall/FistBall/Scaler/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="FistBall/FistBall/Scaler/WeaponHitbox" to="FistBall/FistBall/Scaler/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="FistBall/FistBall/Scaler/WeaponHitbox" to="MandalynScript" method="_on_weapon_hitbox_body_entered"]
+[connection signal="body_entered" from="FistBall/FistBall/Scaler/WeaponHitbox" to="FistBall/FistBall/Scaler/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="FistBall/FistBall/Scaler/WeaponHitbox" to="FistBall/FistBall/Scaler/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]

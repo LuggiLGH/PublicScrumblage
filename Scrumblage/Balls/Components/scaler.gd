@@ -9,6 +9,7 @@ func _ready():
 func set_ball(balll):
 	ball=balll
 	ball.update_scale.connect(update_scale)
+	update_scale()
 
 
 
