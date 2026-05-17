@@ -83,8 +83,6 @@ signal hit_data_extend
 ## Hit registration called when hit signal emitted
 func hit_reg(data):
 	##If we are immune ignore
-	if immune or health_lock:
-		return
 	negated_damage=0.0
 	
 	##Extract the data
@@ -108,6 +106,9 @@ func hit_reg(data):
 	
 	##Check if victim is ball
 	if victim==ball:
+		
+		if immune or health_lock:
+			return
 		if dir!=null and knockback!=-1.0:
 			
 			var velocity = ball.get_velocity()

@@ -46,14 +46,14 @@ func can_act(ball:BallBodyBase):
 	return ball.enabled
 
 ## Get direction to closest ball
-func dir_closest_ball(ball,smart=false):
+func dir_closest_ball(ball,default_val =Vector2.ZERO):
 	if get_tree()==null:
-		return Vector2.ZERO
+		return default_val
 	var group = get_tree().get_nodes_in_group("Main").duplicate()
 	group.erase(ball)
 
 	if group.is_empty():
-		return Vector2.ZERO
+		return default_val
 	var closest = null
 	var closest_dist = INF
 
@@ -67,11 +67,10 @@ func dir_closest_ball(ball,smart=false):
 			closest = b
 
 	if closest == null:
-		return Vector2.ZERO
+		return default_val
 
 	var future_pos = closest.global_position
-	if smart:
-		future_pos += closest.get_velocity() * 0.15
+
 	return ball.global_position.direction_to(future_pos)
 
 ## Get closest ball to ball

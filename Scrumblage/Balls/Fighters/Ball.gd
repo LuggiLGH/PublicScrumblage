@@ -126,6 +126,10 @@ var team :int
 @export var delete_on_defeat:bool=true
 
 @export_category("Boundaries")
+
+## The object will collide with other balls
+@export var ball_collide:bool=true
+
 ## The object will collide with walls of arenas.
 ## Usually disabled for projectiles to fly out.
 @export var wall_collide:bool=true
@@ -219,6 +223,7 @@ func _enter_tree():
 	stat_controller.set_base_stat("Ball.gravity_scale",gravity_scale)
 	stat_controller.set_base_stat("Ball.dodge_rate",dodge_rate)
 	stat_controller.set_base_stat("Ball.wall_collide",wall_collide)
+	stat_controller.set_base_stat("Ball.ball_collide",ball_collide)
 	stat_controller.set_base_stat("Global.Enabled",enabled)
 
 ##Delete our object if delete_on_defeat is enabled
@@ -278,7 +283,9 @@ func update_stats(stat_name,new_val):
 		"Ball.wall_collide":
 			wall_collide=new_val
 			update_collisions()
-		
+		"Ball.ball_collide":
+			ball_collide=new_val
+			update_collisions()
 		"Ball.value_scale":
 			value_scale=new_val
 		"Ball.velocity":
@@ -318,11 +325,13 @@ func update_stats(stat_name,new_val):
 
 ## Update our colllisions based off gravity and grav_ignore_ceiling.
 func update_collisions():
+	
+	set_collision_layer_value(5,ball_collide)
+	set_collision_mask_value(5,ball_collide)
+	set_collision_mask_value(1,wall_collide)
 	if gravity_scale==0.0:
-		set_collision_mask_value(1,wall_collide)
 		set_collision_mask_value(17,wall_collide)
 	else:
-		set_collision_mask_value(1,wall_collide)
 		set_collision_mask_value(17,!grav_ignore_ceiling)
 
 ## Use this function to set the team.

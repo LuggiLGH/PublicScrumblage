@@ -157,30 +157,29 @@ position = Vector2(600, 495.92365)
 script = ExtResource("5_23ga0")
 
 [node name="Deleter" type="Area2D" parent="Arena" unique_id=2063575567]
-visible = false
 position = Vector2(98, 1384)
 rotation = -1.5707964
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("6_y6bsw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Deleter" unique_id=1037128193]
-position = Vector2(-165.00002, 564)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Deleter" unique_id=1037128193 groups=["DeleterBottom"]]
+position = Vector2(-165.00002, 466.00006)
 shape = SubResource("RectangleShape2D_4c57u")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Arena/Deleter" unique_id=578517917]
-position = Vector2(1860, 564.00006)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Arena/Deleter" unique_id=578517917 groups=["DeleterTop"]]
+position = Vector2(1860, 466.00012)
 shape = SubResource("RectangleShape2D_4c57u")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Arena/Deleter" unique_id=142467797]
-position = Vector2(760, -528)
+position = Vector2(760, -625.99994)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Arena/Deleter" unique_id=596107679]
-position = Vector2(759.9999, 1706)
+position = Vector2(759.9999, 1608)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 

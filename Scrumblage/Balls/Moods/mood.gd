@@ -27,10 +27,10 @@ func _enter_tree():
 func scaled_offset():
 	return effect_offset*stat_controller.get_stat("Ball.ball_scale")
 
-func update_stats(stat_name,new_val):
-	if stat_name == stat_name+".disabled":
+func update_stats(_stat_name,new_val):
+	if _stat_name == stat_name+".disabled":
 		disabled=new_val
-	elif stat_name== stat_name+".trigger_chance":
+	elif _stat_name== stat_name+".trigger_chance":
 		trigger_chance=new_val
 
 func _physics_process(delta):
@@ -38,7 +38,6 @@ func _physics_process(delta):
 
 func bounce_modify():
 	if randf()<trigger_chance and disabled==false and tick_check ==60:
-		trigger_behaviour.emit()
 		trigger_time=Time.get_ticks_usec()
 		tracktime=trigger_time
 		await STimer.delay(0.3+0.3*randf())

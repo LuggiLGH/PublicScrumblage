@@ -19,6 +19,8 @@ var base_amplitude :float= 0.0
 var max_amplitude := 50.0
 var base_speed :float= 0.0
 var max_speed :float= 50.0
+@onready var default: Node2D = $Default
+@onready var hurt: Node2D = $Hurt
 
 
 func _ready():
@@ -28,6 +30,11 @@ func _ready():
 	stat_controller.set_base_stat("Visuals.scale",scale)
 	ball.update_scale.connect(update_scale)
 	ball.pre_defeated.connect(shake_start)
+	
+	default.setted.connect(priority_set)
+func priority_set():
+	default.visible=true
+	hurt.visible=false
 	
 
 ## Update stats

@@ -4,17 +4,21 @@
 [ext_resource type="Script" uid="uid://b8o86a7okthts" path="res://Balls/Fighters/T7/t_7_script.gd" id="2_jcv34"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_eolxa"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_3kbld"]
+[ext_resource type="Texture2D" uid="uid://dpojm64gvdubi" path="res://Balls/Fighters/T7/t7main_summer.png" id="6_23a7j"]
 [ext_resource type="Texture2D" uid="uid://b8uoo8bhejg8q" path="res://Balls/Fighters/T7/t7main.png" id="6_i38p2"]
 [ext_resource type="Texture2D" uid="uid://c88gvtqla5xy6" path="res://Balls/Fighters/T7/t7_ph.png" id="7_23ty5"]
 [ext_resource type="Texture2D" uid="uid://d33oh08oalmcw" path="res://Balls/Fighters/T7/t7hurt.png" id="7_eo4jd"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_7ea3n"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_3cmxd"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_pk7e3"]
+[ext_resource type="Texture2D" uid="uid://clvs7t4bcd6ws" path="res://Balls/Fighters/T7/t7hurt_summer.png" id="10_v56i5"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_lp2o3"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_x271c"]
 [ext_resource type="Texture2D" uid="uid://dqpjdpr3dduxc" path="res://Balls/Fighters/T7/t7_fist_summer.png" id="13_23a7j"]
 [ext_resource type="Texture2D" uid="uid://c07lwb45krkeq" path="res://Balls/Fighters/T7/t7_fist.png" id="13_i38p2"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_ve1d4"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_lw8f8"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="16_v56i5"]
 [ext_resource type="PackedScene" uid="uid://c8fk1q8ciub8c" path="res://Balls/Fighters/T7/t7_particles.tscn" id="17_eo4jd"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_qinn1"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="18_jpon5"]
@@ -73,19 +77,27 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_3kbld")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_i38p2")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("6_23a7j")
+})
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("7_eo4jd")
-
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
-
-[node name="Default2" type="Sprite2D" parent="Visuals" unique_id=646569972]
+[node name="Phos" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=139710482]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("7_23ty5")
+script = ExtResource("8_7ea3n")
+locked_visual = true
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("7_eo4jd")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("10_v56i5")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -114,16 +126,21 @@ ball = NodePath("../../../..")
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
 position = Vector2(-39.039978, 1)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("13_i38p2")
+script = ExtResource("16_v56i5")
+skin_name = "Default"
+ball = NodePath("../../../../../..")
 
-[node name="SummerWeapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=763170916]
+[node name="SummerWeapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=763170916 node_paths=PackedStringArray("ball")]
 visible = false
 position = Vector2(-39.039978, 7)
 scale = Vector2(0.6, -0.6)
 texture = ExtResource("13_23a7j")
+script = ExtResource("16_v56i5")
+ball = NodePath("../../../../../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 position = Vector2(-40.98951, -13.97677)
@@ -209,10 +226,17 @@ text = "Glislock"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_i38p2")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("6_23a7j")
+})
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("20_jcv34")
 name_text = "T7"
+splasharts = {
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("SummerTextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -487.0
@@ -224,10 +248,10 @@ texture = ExtResource("21_jcv34")
 [node name="SummerTextureRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=566683461]
 light_mask = 1024
 layout_mode = 0
-offset_left = -539.0
+offset_left = -552.0
 offset_top = -378.00003
-offset_right = 607.0
-offset_bottom = 1022.0
+offset_right = 627.0
+offset_bottom = 1089.0
 texture = ExtResource("23_jpon5")
 expand_mode = 4
 stretch_mode = 4

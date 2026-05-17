@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://fofapo0io3pu"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_h5ex5"]
+[ext_resource type="Script" uid="uid://i3pds2rnxo5r" path="res://Balls/Fighters/Raylah/friendling_script.gd" id="2_w17x5"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="3_0l2ow"]
+[ext_resource type="Texture2D" uid="uid://dwtrljjqusn8t" path="res://Balls/Fighters/Raylah/Mace_-_Deactivated.png" id="4_yxfsu"]
+[ext_resource type="Texture2D" uid="uid://c0adevcsklt0j" path="res://Balls/Fighters/Raylah/Mace_-_Activated.png" id="5_qjajk"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="6_6nyxu"]
+[ext_resource type="Texture2D" uid="uid://c3dxqdhiqepkd" path="res://Balls/Fighters/Mandalyn/mandalynfist.png" id="7_ggrtv"]
+[ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="8_o8q1s"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="9_a4wgv"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="10_jt62b"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
+radius = 75.0
+
+[node name="Friendling" type="RigidBody2D" unique_id=1796693387]
+collision_layer = 16
+collision_mask = 16
+mass = 21.0
+physics_material_override = SubResource("PhysicsMaterial_ylutg")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_h5ex5")
+ball_scale = 0.01
+groups = Array[String](["Projectile"])
+velocity = 200.0
+bounce_speed_boost = 0.0
+bounce_sfx = "res://Sounds/heavy_bounce.wav"
+wall_collide = false
+
+[node name="FriendlingScript" type="Node" parent="." unique_id=1904802406]
+script = ExtResource("2_w17x5")
+thrown_velocity = 900.0
+bounce_to_enemy = true
+damage = 8.0
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("3_0l2ow")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("4_yxfsu")
+
+[node name="Awaken" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=963425528]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_qjajk")
+script = ExtResource("6_6nyxu")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("7_ggrtv")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("8_o8q1s")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=464037801]
+shape = SubResource("CircleShape2D_duo83")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=991229323 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_a4wgv")
+ball = NodePath("..")
+immune = true
+crit_immune = true
+
+[node name="ContactDamager" type="Node" parent="." unique_id=1642846782 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_jt62b")
+ball = NodePath("..")
+contact_damage = 2.0
+knockback = 100.0
+self_knockback = 65.0
+crit_multiplier = 1.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]

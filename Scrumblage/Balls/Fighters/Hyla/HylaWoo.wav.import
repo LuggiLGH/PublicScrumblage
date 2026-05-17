@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://3jllgc3c2xqu"
-path="res://.godot/imported/HylaWoo.wav-5677d11d54080f8100a88ddce99bfd9d.sample"
+path="res://.godot/imported/HylaWoo.wav-cb9bb5e53f4d22cc2d732d6fd7a94279.sample"
 
 [deps]
 
-source_file="res://Sounds/HylaWoo.wav"
-dest_files=["res://.godot/imported/HylaWoo.wav-5677d11d54080f8100a88ddce99bfd9d.sample"]
+source_file="res://Balls/Fighters/Hyla/HylaWoo.wav"
+dest_files=["res://.godot/imported/HylaWoo.wav-cb9bb5e53f4d22cc2d732d6fd7a94279.sample"]
 
 [params]
 

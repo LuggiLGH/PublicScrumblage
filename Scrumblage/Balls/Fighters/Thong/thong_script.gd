@@ -114,7 +114,6 @@ func charge():
 		return
 	charge_hit_list.clear()
 	triggered=true
-	sc.set_base_stat("Mood.disabled",true)
 	await delay(0.4)
 	SoundQueue.play("res://Sounds/acceleration-sfx_G_minor.wav")
 	await delay(0.4)
@@ -127,12 +126,14 @@ func charge():
 	charge_start()
 	
 func charge_start():
+	
 	$"../Rotater/WeaponHolder".position=Vector2(20,0)
 	sc.set_base_stat("HitProcessor.immune",true)
 	active=true
 	weapon.visible=false
 	weapon_2.visible=true
 	sc.set_base_stat("Ball.velocity",1200)
+	sc.set_base_stat("Ball.normalizer_speed_up",100)
 	sc.set_base_stat("Rotater.rotation_rate",0.01)
 	sc.set_base_stat("Rotater.normalizer_rate",100)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
@@ -143,6 +144,7 @@ func charge_start():
 	sc.set_base_stat("HitboxDamager.self_knockback",500.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",1)
 	
+	sc.set_base_stat("Mood.disabled",true)
 	
 	
 func charge_end():
@@ -153,6 +155,7 @@ func charge_end():
 	weapon.visible=true
 	weapon_2.visible=false
 	sc.set_base_stat("Ball.velocity",500)
+	sc.set_base_stat("Ball.normalizer_speed_up",20)
 	sc.set_base_stat("Rotater.rotation_rate",1)
 	sc.set_base_stat("Rotater.normalizer_rate",7)
 	sc.set_base_stat("Rotater.bounce_spin_boost",3)
@@ -174,7 +177,7 @@ func _physics_process(delta):
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(35*delta)
+		meter_manager.lose_meter(30*delta)
 		if meter_manager.meter<=0:
 			charge_end()
 			

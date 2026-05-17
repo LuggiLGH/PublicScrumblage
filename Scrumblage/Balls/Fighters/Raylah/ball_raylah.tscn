@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://2dtcw8lokrkp"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_achks"]
+[ext_resource type="Script" uid="uid://ddanqaaf40lwh" path="res://Balls/Fighters/Raylah/raylah_script.gd" id="2_h2phi"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_tcm1r"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_t1rf7"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_g4sby"]
+[ext_resource type="Texture2D" uid="uid://hn37y0eeivwb" path="res://Balls/Fighters/Raylah/Raylah_-_Default.png" id="8_7qcel"]
+[ext_resource type="Texture2D" uid="uid://do875aap01kf8" path="res://Balls/Fighters/Raylah/Raylah_-_Yell.png" id="9_jne0m"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="9_xxk40"]
+[ext_resource type="Texture2D" uid="uid://ckir25ujl6mri" path="res://Balls/Fighters/Raylah/Raylah_-_Hurt.png" id="11_7qcel"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="14_p86do"]
+[ext_resource type="Texture2D" uid="uid://c1hej23d3c8dk" path="res://Balls/Fighters/Raylah/Raylah_Render_Crop_-_Ball.png" id="15_h2phi"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="19_rqtmc"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="23_2nym1"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="24_oi5ny"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="25_d1yjg"]
+[ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Balls/Fighters/Vee/name_vee.wav" id="26_u3bx5"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="29_jlbth"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h2phi"]
+radius = 74.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[node name="RaylahBall" type="RigidBody2D" unique_id=1403036725]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_achks")
+velocity = 600.0
+bounce_speed_boost = 300.0
+skin = "Summer"
+
+[node name="RaylahScript" type="Node" parent="." unique_id=815719418]
+script = ExtResource("2_h2phi")
+
+[node name="Looper" type="Node" parent="RaylahScript" unique_id=1557082647]
+script = ExtResource("3_tcm1r")
+delay_time = 4.0
+added_rand_time = 1.0
+
+[node name="Looper2" type="Node" parent="RaylahScript" unique_id=760817370]
+script = ExtResource("3_tcm1r")
+delay_time = 10.0
+added_rand_time = 3.0
+
+[node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_t1rf7")
+ball = NodePath("..")
+contact_damage = 2.0
+knockback = 35.0
+self_knockback = 25.0
+
+[node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_g4sby")
+ball = NodePath("..")
+
+[node name="AreaCheck" type="Area2D" parent="." unique_id=765597892]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCheck" unique_id=1327836287]
+shape = SubResource("CircleShape2D_h2phi")
+debug_color = Color(0.8081644, 0.40570903, 0.22991115, 0.41960785)
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("9_xxk40")]
+ball = NodePath("..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("8_7qcel")
+
+[node name="Yell" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=868006031]
+visible = false
+position = Vector2(1.2154694, 1)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_jne0m")
+script = ExtResource("14_p86do")
+locked_visual = true
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("11_7qcel")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="Rotater" type="Node2D" parent="." unique_id=1654624486 node_paths=PackedStringArray("ball")]
+script = ExtResource("19_rqtmc")
+ball = NodePath("..")
+rotation_rate = 1.5
+normalizer_rate = 9.0
+bounce_spin_boost = 0.0
+
+[node name="GrappleTransform" type="RemoteTransform2D" parent="Rotater" unique_id=1212145753]
+position = Vector2(152, 0)
+update_rotation = false
+update_scale = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("23_2nym1")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="." unique_id=2056518451]
+script = ExtResource("24_oi5ny")
+
+[node name="StatsUI" type="Node" parent="." unique_id=2135162914]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=2045748137 instance=ExtResource("25_d1yjg")]
+offset_left = -123.0
+offset_top = 126.0
+offset_right = -83.0
+offset_bottom = 166.0
+
+[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="1" unique_id=1921250255]
+text = "RAYLAH"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
+offset_bottom = 362.0
+text = "Counter-grapples enemies with her flame-arm.
+Taking damage makes her next grapple stronger."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Ari"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("8_7qcel")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_sound = ExtResource("26_u3bx5")
+name_text = "Raylah"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -497.0
+offset_top = -411.0
+offset_right = 562.0
+offset_bottom = 967.0
+texture = ExtResource("15_h2phi")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.72348416, 0.13950461, 0.740535, 1)
+grid_value = Vector2(0.3448276, 0.3586207)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
+offset_left = 50.0
+offset_top = 52.0
+offset_right = 90.0
+offset_bottom = 92.0
+grid_value = Vector2(0.3448276, 0.3586207)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
+text = "\"Ughh... I need a drink.\""
+
+[node name="Aggressive" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
+script = ExtResource("29_jlbth")
+ball = NodePath("..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

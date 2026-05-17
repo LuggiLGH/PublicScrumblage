@@ -9,7 +9,7 @@ extends BehaviourScript
 
 var froggy_resource = load("res://Balls/Fighters/Hyla/ball_froggy.tscn")
 var stack:float=0
-var max_stack=25
+var max_stack=20
 var time:float=0.0
 
 func _ready():
@@ -25,7 +25,7 @@ func _ready():
 func powerup_boost(data):
 	var id = data["ID"]
 	if id=="HYLAPOWER":
-		set_stack(stack+10)
+		set_stack(stack+8)
 		ball.speed_bounce_boost()
 	return
 
@@ -44,7 +44,7 @@ func hit_process(data):
 func halt(dmg,critted):
 	await get_tree().process_frame
 	if stack!=max_stack:
-		set_stack(stack-dmg*1.65)
+		set_stack(stack-dmg*1.5)
 
 func gain_speed():
 	set_stack(stack+1)
@@ -61,7 +61,7 @@ func set_stack(val):
 	var was_below = stack<max_stack
 	stack=max(min(max_stack,val),0)
 	if was_below and stack==max_stack:
-		SoundQueue.play("res://Balls/Fighters/HylaWoo.wav",1,1.15)
+		SoundQueue.play("res://Balls/Fighters/Hyla/HylaWoo.wav",1,1.15)
 	update_scale()
 	
 
@@ -70,12 +70,15 @@ func update_scale():
 		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX"
 		sc.set_base_stat("ContactDamager.crit_chance",1.0)
 		sc.set_base_stat("ContactDamager.crit_multiplier",1.0)
-		sc.set_base_stat("ContactDamager.contact_damage",15)
+		sc.set_base_stat("ContactDamager.contact_damage",20)
+		after_imager.delay = 0.01
+	
 	else:
 		$"../StatsUI/BallStatDisplay/BLABEL".text=str(int(scale_val()*100))+"%"
 		sc.set_base_stat("ContactDamager.crit_chance",0.0)
-		sc.set_base_stat("ContactDamager.contact_damage",2+6*pow(scale_val(),1.5))
-	sc.set_base_stat("Ball.normalizer_speed_up",25+85*scale_val())
+		sc.set_base_stat("ContactDamager.contact_damage",2+4*pow(scale_val(),1.5))
+		after_imager.delay = 0.045
+	sc.set_base_stat("Ball.normalizer_speed_up",25+155*scale_val())
 	sc.set_base_stat("ContactDamager.knockback",0.5+400*scale_val())
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",400+1600*scale_val())
@@ -120,8 +123,7 @@ func remove_clone(clone):
 @onready var after_imager: Node = $AfterImager
 
 func _physics_process(delta):
-	after_imager.active=stack>4
-	after_imager.delay = 0.05 + 0.1 * pow(1.0 - (stack/max_stack),1.5)
+	after_imager.active=stack>7
 	
 	if meter_manager.is_full():
 		activate()

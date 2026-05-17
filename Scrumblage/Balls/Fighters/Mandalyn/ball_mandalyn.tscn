@@ -312,7 +312,7 @@ process_mode = 1
 
 [node name="FistBall" type="RigidBody2D" parent="FistBall" unique_id=1907697304]
 position = Vector2(321, -2)
-collision_layer = 292
+collision_layer = 36
 mass = 3.0
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
@@ -396,8 +396,8 @@ lifetime = 0.7
 process_material = SubResource("ParticleProcessMaterial_ao6b0")
 
 [node name="Grass" type="GPUParticles2D" parent="FistBall/FistBall/Flowers" unique_id=878014627]
+visible = false
 z_index = -1
-emitting = false
 amount = 12
 texture = ExtResource("29_7j21e")
 lifetime = 0.7
@@ -421,6 +421,7 @@ debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
 script = ExtResource("12_m7y2l")
 ball = NodePath("../../..")
 knockback = 240.0
+self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
 

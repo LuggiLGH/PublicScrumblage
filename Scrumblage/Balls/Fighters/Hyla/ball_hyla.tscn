@@ -57,6 +57,7 @@ script = ExtResource("4_b0ewi")
 active = false
 behav_script = NodePath("..")
 visual = NodePath("../../Visuals")
+delay = 0.04
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_mijve")
@@ -110,8 +111,8 @@ text = "HYLA THE FROG GIRL"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
 offset_bottom = 362.0
-text = "Becomes bouncier with every rebound. Nothing will slow them down at max speed.
-Collecting frogs will boost and heal!"
+text = "Becomes bouncier and bouncier, but taking damage will slow them down. That is, unless they reach MAXSPEED.
+Collecting frogs will power them up."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Gazoogaloo"
@@ -122,9 +123,12 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("7_ttwil")
 })
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("12_hvkxw")
 name_text = "Hyla"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -412.99994
@@ -149,15 +153,13 @@ script = ExtResource("14_ttwil")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.7451154, 0.08657987, 0.2942966, 1)
-grid_value = Vector2(0.8206897, 0.33793104)
+modulate = Color(0.9062069, 0.0662069, 0.037241377, 1)
+grid_value = Vector2(0.94482756, 0)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
-offset_left = 119.0
-offset_top = 49.0
-offset_right = 159.0
-offset_bottom = 89.0
-grid_value = Vector2(0.8206897, 0.33793104)
+offset_left = 137.0
+offset_right = 177.0
+grid_value = Vector2(0.94482756, 0)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.40784314, 0.9372549, 0.5529412, 1)

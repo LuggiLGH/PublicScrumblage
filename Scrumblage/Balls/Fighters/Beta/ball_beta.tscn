@@ -195,7 +195,7 @@ offset_bottom = 39.0
 text = "BETA THE BOULDER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="3" unique_id=794553254]
-text = "Gains size, damage and resistance passively over time.
+text = "Grows in size passively over time.
 At max size he goes into a rampage!"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
@@ -225,10 +225,11 @@ texture = ExtResource("23_5a0qs")
 [node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=112119201 node_paths=PackedStringArray("ball_stat_display")]
 light_mask = 1024
 layout_mode = 0
-offset_left = -590.0
-offset_top = -402.0
-offset_right = 490.0
-offset_bottom = 1105.0
+offset_left = -436.0
+offset_top = -379.00003
+offset_right = 487.0
+offset_bottom = 1075.0
+rotation = 0.085542485
 texture = ExtResource("26_7eicf")
 expand_mode = 4
 stretch_mode = 4

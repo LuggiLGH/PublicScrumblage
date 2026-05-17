@@ -82,6 +82,8 @@ func _physics_process(delta):
 
 func area_check(area):
 	if area is Hitbox and !ignore_tick.keys().has(area) and !ignore_list.has(area):
+		if area.active==false:
+			return
 		ignore_tick[area]=tick_wait
 		hit_weapon.emit(area)
 		hit_hitbox_emit.emit(area)

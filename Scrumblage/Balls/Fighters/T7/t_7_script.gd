@@ -21,14 +21,14 @@ func _ready():
 	hit_processor.damaged.connect(slow_down.unbind(1))
 	health_manager.health_lost.connect(check_crush)
 	
-	if ball.skin=="Summer":
-		$"../Visuals/Hurt".texture=load("res://Balls/Fighters/T7/t7hurt_summer.png")
-		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".texture=load("res://Balls/Fighters/T7/t7_fist_summer.png")
-		$"../Visuals/Default".texture=load("res://Balls/Fighters/T7/t7main_summer.png")
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerTextureRect".visible=true
-		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/SummerWeapon".visible=true
-		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
+	#if ball.skin=="Summer":
+		#$"../Visuals/Hurt".texture=load("res://Balls/Fighters/T7/t7hurt_summer.png")
+		#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".texture=load("res://Balls/Fighters/T7/t7_fist_summer.png")
+		#$"../Visuals/Default".texture=load("res://Balls/Fighters/T7/t7main_summer.png")
+		#$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
+		#$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerTextureRect".visible=true
+		#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/SummerWeapon".visible=true
+		#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
 func check_crush(val):
 	if val<=20:
 		crush()
@@ -159,11 +159,12 @@ func clash_gain(area):
 	var gain=7.5
 	meter_manager.gain_meter(gain*area.ball.get_value_scale())
 
+@onready var default: Node2D = $"../Visuals/Default"
 
 func crush():
 	if crushed:
 		return
 	SoundQueue.play("res://Sounds/chiptune-fx-level-up_G_minor.wav",1,0.4)
 	HitstopManager.set_histop(0.5)
-	$"../Visuals/Default2".visible=true
+	default.set_visual("Phos")
 	crushed=true
