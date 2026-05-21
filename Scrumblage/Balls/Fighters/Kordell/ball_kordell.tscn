@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_acdci"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_3akcr"]
 [ext_resource type="Texture2D" uid="uid://06dycv5gh6fd" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_summer.png" id="15_c202n"]
-[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="16_bjfhv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -125,13 +124,16 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("10_3akcr")
 })
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(410816553, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(410816553, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 offset_left = 1345.0
 offset_top = 210.0
 offset_right = 1345.0
 offset_bottom = 210.0
 name_sound = ExtResource("11_3akcr")
 name_text = "Kordell"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -436.0
@@ -140,7 +142,7 @@ offset_right = 564.0
 offset_bottom = 1133.0
 texture = ExtResource("11_1v6kp")
 
-[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=242034999 node_paths=PackedStringArray("ball_stat_display")]
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=242034999]
 light_mask = 1024
 layout_mode = 0
 offset_left = -436.0
@@ -150,8 +152,6 @@ offset_bottom = 1133.0
 texture = ExtResource("15_c202n")
 expand_mode = 4
 stretch_mode = 4
-script = ExtResource("16_bjfhv")
-ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.29815143, 0.056306068, 0.29546142, 1)

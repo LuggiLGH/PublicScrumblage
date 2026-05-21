@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_18mf3"]
 [ext_resource type="Texture2D" uid="uid://cau4dc5ghxobd" path="res://Balls/Fighters/Hong/Rock.png" id="7_f0rrs"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_anmf2"]
+[ext_resource type="Texture2D" uid="uid://c50tt4nybywmk" path="res://Balls/Fighters/Hong/summer_Rock-white.png" id="8_pkqrw"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="9_db5jc"]
 [ext_resource type="Texture2D" uid="uid://3c80lkc45jrw" path="res://Balls/Fighters/Hong/summer_Rock.png" id="9_pkqrw"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="9_wqaci"]
@@ -118,6 +119,7 @@ script = ExtResource("1_gho44")
 groups = Array[String](["Projectile"])
 velocity = 400.0
 bounce_speed_boost = 500.0
+ball_collide = false
 
 [node name="TFlash" type="CPUParticles2D" parent="." unique_id=541046996]
 unique_name_in_owner = true
@@ -180,6 +182,9 @@ scale = Vector2(0.625, 0.625)
 texture = ExtResource("5_ngio3")
 script = ExtResource("7_18mf3")
 ball = NodePath("../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("8_pkqrw")
+})
 
 [node name="RockSprite" type="Sprite2D" parent="WeaponHitbox" unique_id=1348324416 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true

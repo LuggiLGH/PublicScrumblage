@@ -12,6 +12,8 @@ var team_fight=false
 var round_remaining:int=0
 
 signal quake_trigger
+signal credit_scroller
+signal art_showcase
 
 var game_mode:GAME_MODES = GAME_MODES.ONEVONE
 

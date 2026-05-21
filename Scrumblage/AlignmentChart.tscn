@@ -13,6 +13,7 @@ font_size = 36
 outline_size = 4
 
 [node name="AlignmentChart" type="Control" unique_id=1935891313 node_paths=PackedStringArray("star_point")]
+light_mask = 0
 z_index = 1
 layout_mode = 3
 anchors_preset = 0
@@ -23,6 +24,7 @@ star_point = NodePath("StarPoint")
 
 [node name="Chart" type="TextureRect" parent="." unique_id=858608945 node_paths=PackedStringArray("star_point")]
 modulate = Color(0.26666668, 0.26666668, 0.26666668, 1)
+light_mask = 0
 z_index = 1
 layout_mode = 0
 offset_left = -145.0
@@ -37,6 +39,7 @@ star_point = NodePath("../StarPoint")
 
 [node name="Octogon" type="TextureRect" parent="Chart" unique_id=1976510263]
 self_modulate = Color(0.15, 0.15, 0.15, 0.7254902)
+light_mask = 0
 z_index = -1
 layout_mode = 1
 offset_left = -53.0
@@ -47,6 +50,7 @@ texture = ExtResource("2_w73hh")
 expand_mode = 1
 
 [node name="STABILITY" type="Label" parent="." unique_id=1411069510]
+light_mask = 0
 layout_mode = 0
 offset_left = -251.0
 offset_top = -117.0
@@ -62,6 +66,7 @@ label_settings = SubResource("LabelSettings_v40yh")
 horizontal_alignment = 1
 
 [node name="CHAOS" type="Label" parent="." unique_id=831338025]
+light_mask = 0
 layout_mode = 0
 offset_left = 92.0
 offset_top = -127.0
@@ -78,6 +83,7 @@ label_settings = SubResource("LabelSettings_v40yh")
 horizontal_alignment = 1
 
 [node name="Scaler" type="Label" parent="." unique_id=1396805152]
+light_mask = 0
 layout_mode = 0
 offset_left = -79.0
 offset_top = -196.0
@@ -88,6 +94,7 @@ label_settings = SubResource("LabelSettings_v40yh")
 horizontal_alignment = 1
 
 [node name="Executor" type="Label" parent="." unique_id=662815704]
+light_mask = 0
 layout_mode = 0
 offset_left = -106.0
 offset_top = 148.0
@@ -98,6 +105,7 @@ label_settings = SubResource("LabelSettings_v40yh")
 horizontal_alignment = 1
 
 [node name="StarPoint" type="Control" parent="." unique_id=2127130666]
+light_mask = 0
 z_index = 1
 anchors_preset = 0
 offset_right = 40.0

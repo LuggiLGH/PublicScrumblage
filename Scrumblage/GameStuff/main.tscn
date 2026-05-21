@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://c1brlbs5mrdl0" path="res://Balls/Fighters/Hyla/ball_hyla.tscn" id="2_es2f0"]
-[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="3_dnuga"]
+[ext_resource type="PackedScene" uid="uid://d22t6qhvrlu8d" path="res://Balls/Fighters/Aonani/ball_aonani.tscn" id="2_es2f0"]
+[ext_resource type="PackedScene" uid="uid://2gtes4xs5okb" path="res://Balls/ModdedFighters/Shooty/ball_shooty.tscn" id="3_es2f0"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
 [ext_resource type="Texture2D" uid="uid://cxvt850wq3qyv" path="res://Assets/Cloud_Test.png" id="4_ryguw"]
@@ -45,7 +45,7 @@ size = Vector2(2180, 241.99992)
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
 ball1_res = ExtResource("2_es2f0")
-ball2_res = ExtResource("3_dnuga")
+ball2_res = ExtResource("3_es2f0")
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1220041842]
 z_index = -99
@@ -237,7 +237,12 @@ position = Vector2(352, 576)
 position = Vector2(958, 576)
 
 [node name="VS" parent="." unique_id=1286987048 instance=ExtResource("15_82xsv")]
-visible = false
+
+[node name="CommunityArt" parent="VS" index="7" unique_id=1879221597]
+offset_left = 125.0
+offset_top = 0.0
+offset_right = 1180.0
+offset_bottom = 1004.0
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("16_82xsv")]
 offset_top = 717.0
@@ -270,3 +275,4 @@ position = Vector2(668, 78)
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
 
 [editable path="Arena/Scoreboard"]
+[editable path="VS"]

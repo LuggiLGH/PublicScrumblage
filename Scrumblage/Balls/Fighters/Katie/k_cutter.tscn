@@ -24,6 +24,7 @@ size = Vector2(212, 20)
 
 [node name="KatieCutter" type="RigidBody2D" unique_id=2124472312]
 collision_layer = 112
+mass = 12.0
 physics_material_override = SubResource("PhysicsMaterial_j2hm2")
 gravity_scale = 0.0
 can_sleep = false

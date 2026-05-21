@@ -226,7 +226,8 @@ vertical_alignment = 1
 name_sound = ExtResource("21_g66e7")
 name_text = "Hiro"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("TextureRect2")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]

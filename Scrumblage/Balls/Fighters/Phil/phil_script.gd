@@ -65,7 +65,7 @@ func mirror_move():
 	
 	clone.get_node("HealthManager").set_max_health(health_inc)
 	clone.get_node("HealthManager").update_health(health_inc)
-	health_inc+=1
+	#health_inc+=1
 	var rand_dir=Global.get_random_direction()
 	clone.global_position+=rand_dir*35
 	mirror_list.append(clone)
@@ -169,7 +169,7 @@ func _process(delta):
 	if ball.freezed:
 		return
 	
-	meter_manager.gain_meter(6*delta)
+	meter_manager.gain_meter(7*delta)
 	if pondering:
 		ponder_counter+=delta
 		if ponder_counter>1.5:

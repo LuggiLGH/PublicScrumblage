@@ -8,6 +8,8 @@
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="5_bqm6n"]
 [ext_resource type="Texture2D" uid="uid://ppe2ljws0l8n" path="res://Assets/VS_2.png" id="6_613s1"]
 [ext_resource type="PackedScene" uid="uid://ytksf4py1d38" path="res://GameStuff/credit_scroller.tscn" id="8_ulvbn"]
+[ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art.tscn" id="9_jy8nj"]
+[ext_resource type="Texture2D" uid="uid://daw58hicgmrhf" path="res://Assets/Fetti.png" id="10_6qy76"]
 
 [sub_resource type="Gradient" id="Gradient_vivmo"]
 colors = PackedColorArray(0.5322423, 0.5322424, 0.5322422, 1, 0.7919991, 0.79199916, 0.7919991, 1)
@@ -27,6 +29,34 @@ colors = PackedColorArray(0, 0, 0, 1, 0.20048258, 0.20048258, 0.20048258, 1, 0.5
 gradient = SubResource("Gradient_2cqfq")
 fill_from = Vector2(0.45982906, 0)
 fill_to = Vector2(0.47350428, 1)
+
+[sub_resource type="Gradient" id="Gradient_jyetf"]
+offsets = PackedFloat32Array(0, 0.25449103, 0.5, 0.7754491, 1)
+colors = PackedColorArray(0.84759426, 0.09202937, 9.62615e-08, 1, 0.026952257, 0, 0.9379149, 1, 0.8028424, 0.002012828, 0.9697029, 1, 0.45681143, 0.73039854, 0, 1, 0.9, 0.69, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_24w15"]
+gradient = SubResource("Gradient_jyetf")
+
+[sub_resource type="Curve" id="Curve_c8h1e"]
+_data = [Vector2(0, 0.15883672), 0.0, 0.0, 0, 0, Vector2(0.29500002, 0.22147655), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.2304252, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_yhgym"]
+curve = SubResource("Curve_c8h1e")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ydvge"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(100, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 1200.0
+angular_velocity_min = -150.00002
+angular_velocity_max = 149.99998
+gravity = Vector3(0, 200, 0)
+scale_curve = SubResource("CurveTexture_yhgym")
+color_initial_ramp = SubResource("GradientTexture1D_24w15")
 
 [node name="VS" type="Control" unique_id=17376053]
 z_index = 8
@@ -180,7 +210,27 @@ volume_db = 5.0
 [node name="CreditScroller" parent="." unique_id=894832924 instance=ExtResource("8_ulvbn")]
 layout_mode = 0
 offset_left = -800.90894
-offset_top = -489.0909
+offset_top = -515.4545
 offset_right = 649.09106
-offset_bottom = -376.0909
+offset_bottom = -402.45453
 scale = Vector2(1.1, 1.1)
+
+[node name="CommunityArt" parent="." unique_id=1879221597 instance=ExtResource("9_jy8nj")]
+layout_mode = 0
+offset_left = -566.3636
+offset_top = -412.72726
+offset_right = 488.6364
+offset_bottom = 591.2727
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1524507354]
+z_index = 4096
+position = Vector2(-33.636353, -570.90906)
+rotation = -3.1415925
+emitting = false
+amount = 35
+texture = ExtResource("10_6qy76")
+lifetime = 2.0
+one_shot = true
+explosiveness = 0.8
+randomness = 0.3
+process_material = SubResource("ParticleProcessMaterial_ydvge")

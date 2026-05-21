@@ -192,7 +192,7 @@ func hit_process(data):
 			attacker.queue_free()
 		
 	if victim==ball:
-		dmg*=3.5
+		dmg*=3
 		var effects = StatusEffectManager.get_effects(ball)
 		var eff = effects.get("COMBO",null)
 		if eff != null:

@@ -154,24 +154,13 @@ func hit_reg(data):
 			else:
 				##If it doesnt crit check if it does damage
 				if dmg!=0.0:
-					if damage_scale<1.0 and !type.has("STATUS_EFFECT"):
-						var reduced_dmg=(dmg*damage_scale)
-						
-						negated_damage = dmg-reduced_dmg
-						
-						
-						var rounded_dmg=round(reduced_dmg)
-						var is_smaller_than_1 = reduced_dmg<1
-						
-						if (is_smaller_than_1 and reduced_dmg<dmg) or (!is_smaller_than_1 and rounded_dmg<dmg):
-							reduced=true
-							dmg=reduced_dmg
-							dmg=dmg_update(dmg)
-							if !is_muted(mute_num):
-								PopUpManager.damage_number(dmg, ball.global_position,"REDUCED")
-						else:
-							if !is_muted(mute_num):
-								PopUpManager.damage_number(dmg, ball.global_position)
+					if damage_scale < 1.0 and !type.has("STATUS_EFFECT"):
+						var reduced_dmg = dmg * damage_scale
+						negated_damage = dmg - reduced_dmg
+						dmg = reduced_dmg  # always apply the scale
+						if !is_muted(mute_num):
+							var label = "REDUCED" if reduced_dmg < dmg else ""
+							PopUpManager.damage_number(dmg, ball.global_position, label)
 					elif damage_scale>1.0 and !type.has("STATUS_EFFECT"):
 						var multiplied_dmg=dmg*damage_scale
 						dmg=multiplied_dmg
@@ -188,14 +177,15 @@ func hit_reg(data):
 							PopUpManager.damage_number(dmg, ball.global_position)
 						
 		dmg=dmg_update(dmg)
-		if dmg>=1.0:
-			dmg = int(dmg)
+		#if dmg>=1.0:
+			#dmg = int(dmg)
 			
 			
 		var val_hitstop = Global.hitstop
 		if critted:
 			val_hitstop = Global.critstop
-		val_hitstop *= data.get("HITSTOP_SCALE",hitstop_scale)
+		val_hitstop *= data.get("HITSTOP_SCALE",1.0)
+		val_hitstop *= hitstop_scale
 		HitstopManager.set_histop(val_hitstop)
 		
 		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"MISC":misc,

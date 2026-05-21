@@ -209,7 +209,7 @@ dict_skin = Dictionary[String, Texture]({
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_x2qs7")
 dict_skin = Dictionary[String, Texture]({
-"Hurt": ExtResource("18_5iuia")
+"Summer": ExtResource("18_5iuia")
 })
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]

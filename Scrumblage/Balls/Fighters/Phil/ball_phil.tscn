@@ -52,7 +52,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4skmn")
-velocity = 600.0
+velocity = 550.0
 bounce_speed_boost = 400.0
 
 [node name="PhilScript" type="Node" parent="." unique_id=815719418]
@@ -61,7 +61,7 @@ script = ExtResource("2_tm0tn")
 [node name="GainHit" type="Node" parent="PhilScript" unique_id=594405743 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_oxy4l")
 id = "PhilContact"
-multiplier = 5.0
+multiplier = 3.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="ShieldOrbiter" type="Node2D" parent="." unique_id=1279070742]
@@ -88,7 +88,7 @@ expand_mode = 1
 script = ExtResource("3_uly0g")
 ball = NodePath("..")
 id = "PhilContact"
-contact_damage = 3.0
+contact_damage = 4.0
 knockback = 35.0
 self_knockback = 25.0
 crit_chance = 0.065
@@ -117,6 +117,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="Ugh" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=1409337739]
+visible = false
 position = Vector2(0.21546973, 0)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_d1dow")
@@ -175,7 +176,8 @@ dict_skin = Dictionary[String, Texture]({
 name_sound = ExtResource("17_xo3yp")
 name_text = "Phil"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Summer": NodePath("SummerRect")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]

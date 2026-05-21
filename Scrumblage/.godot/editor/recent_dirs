@@ -1,11 +1,12 @@
+res://Balls/Components/
+res://GameStuff/
+res://Balls/Fighters/Okina/
 res://Balls/Fighters/Raylah/
 res://Balls/Fighters/Axom/
 res://Balls/Effects/Electrocute/
 res://Balls/Fighters/Jane/
-res://GameStuff/
 res://Balls/Fighters/Pootis/
 res://UI/
-res://Balls/Components/
 res://Fonts/
 res://
 res://Assets/
@@ -19,4 +20,3 @@ res://Balls/Fighters/Dante/
 res://Balls/Moods/
 res://Balls/Fighters/BishBosch/
 res://Balls/Fighters/
-res://Balls/Fighters/Sword/

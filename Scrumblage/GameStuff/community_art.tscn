@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://df152gwirwy4o"]
+
+[ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="1_4gywe"]
+
+[sub_resource type="SystemFont" id="SystemFont_ukoup"]
+font_names = PackedStringArray("Bradley Hand ITC")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_10ktq"]
+font = SubResource("SystemFont_ukoup")
+font_size = 80
+outline_size = 9
+
+[sub_resource type="LabelSettings" id="LabelSettings_ukoup"]
+font = SubResource("SystemFont_ukoup")
+font_size = 60
+outline_size = 5
+
+[node name="CommunityArt" type="TextureRect" unique_id=1879221597]
+z_index = 999
+offset_left = 124.0
+offset_top = 22.0
+offset_right = 1179.0
+offset_bottom = 1026.0
+texture = ExtResource("1_4gywe")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=310163347]
+modulate = Color(1, 1, 1, 0.80784315)
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -191.0
+offset_top = -158.0
+offset_right = 216.0
+offset_bottom = -1012.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=931481901]
+layout_mode = 0
+offset_left = -54.0
+offset_top = -153.0
+offset_right = 1158.0
+offset_bottom = -53.0
+scale = Vector2(1, 1.4)
+text = "COMMUNITY ART SHOWCASE!!!"
+label_settings = SubResource("LabelSettings_10ktq")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1173713481]
+modulate = Color(1, 1, 1, 0.80784315)
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = 945.0
+offset_right = 183.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label2" type="Label" parent="." unique_id=1309479628]
+layout_mode = 0
+offset_left = -54.0
+offset_top = 946.0
+offset_right = 1158.0
+offset_bottom = 1063.0
+text = "frankypook"
+label_settings = SubResource("LabelSettings_ukoup")
+horizontal_alignment = 1

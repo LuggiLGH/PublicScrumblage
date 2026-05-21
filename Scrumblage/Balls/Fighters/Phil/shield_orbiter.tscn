@@ -40,6 +40,8 @@ freeze_physics = true
 groups = Array[String](["Orbiter", "AntiGrapple", "AntiStatus", "AntiInteract"])
 velocity = 0.0
 bounce_speed_boost = 0.0
+ball_collide = false
+wall_collide = false
 metadata/_custom_type_script = "uid://ckpfcnw0bipfi"
 
 [node name="WeaponHitbox" parent="." unique_id=940235122 node_paths=PackedStringArray("ball") instance=ExtResource("2_ou1vn")]

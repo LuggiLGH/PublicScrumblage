@@ -69,9 +69,13 @@ func _process(delta):
 	set_counter(counter-delta*lose_value)
 		
 	if counter<=0.0:
-		baller.stat_controller.remove_modifier("FREEZED")
-		baller.stat_controller.remove_modifier("FREEZE_SLOW")
 		queue_free()
+
+func on_leave():
+	super()
+	baller.stat_controller.remove_modifier("FREEZED")
+	baller.stat_controller.remove_modifier("FREEZE_SLOW")
+	
 		
 func scaler():
 	return min(1.0,counter/10.0)

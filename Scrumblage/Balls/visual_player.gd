@@ -26,6 +26,7 @@ func _ready():
 func hurt_visual():
 	for i in default.get_children():
 		if i.visible==true:
+			visuals.add_quake(0.7)
 			if i.locked_visual==false and hurt_switch:
 				play("Hurt")
 			else:

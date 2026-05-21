@@ -42,13 +42,12 @@ script = ExtResource("2_2rq7d")
 ball = NodePath("..")
 id = "CloneHit"
 knockback = 0.1
-hitstop_override = 0.0
+hitstop_scale = 0.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1250026638 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_twlvd")
 ball = NodePath("..")
-hitstop = 0.0
-critstop = 0.0
+hitstop_scale = 0.0
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_ti82t")]
 scale = Vector2(0.8, 0.8)

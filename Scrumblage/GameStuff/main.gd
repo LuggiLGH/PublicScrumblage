@@ -175,8 +175,7 @@ func winner_display():
 	$Winner.modulate.a = 0.0
 	var wtween = get_tree().create_tween()
 	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-
-	$VS.slide_winner()
+	Global.credit_scroller.emit()
 	if winner == null:
 		$Winner/Label.text = "TIE"
 		audio_stream_player.stream = TIE
@@ -209,7 +208,8 @@ func winner_display():
 		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(p2)
-		
+	await get_tree().create_timer(3.2).timeout
+	Global.art_showcase.emit()
 
 
 func get_winner(nodes):

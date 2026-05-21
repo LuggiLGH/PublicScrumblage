@@ -330,6 +330,7 @@ velocity = 900.0
 bounce_speed_boost = 560.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 bouncable = false
+ball_collide = false
 
 [node name="Visuals" parent="FistBall/FistBall" unique_id=1576511086 node_paths=PackedStringArray("ball") instance=ExtResource("5_ml0ku")]
 ball = NodePath("..")

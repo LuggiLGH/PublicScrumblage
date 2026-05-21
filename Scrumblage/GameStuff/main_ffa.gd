@@ -183,8 +183,7 @@ func winner_display():
 	$Winner.modulate.a = 0.0
 	var wtween = get_tree().create_tween()
 	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-
-	$VS.slide_winner()
+	Global.credit_scroller.emit()
 	if winner == null:
 		$Winner/Label.text = "TIE"
 		audio_stream_player.stream = TIE

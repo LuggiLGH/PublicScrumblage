@@ -10,7 +10,7 @@ class_name HealthManager
 ## If disabled, won't emit to destroy ball when health == 0
 @export var defeat_when_0:bool=true
 
-var health:int=100
+var health:float=100
 ## Set max health
 @export var max_health:float=100
 @export var overhealth:float=0.0

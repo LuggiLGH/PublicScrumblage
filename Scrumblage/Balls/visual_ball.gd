@@ -9,7 +9,7 @@ var quake := 0.0
 var original_position: Vector2
 var stat_controller:StatController
 var base_scale=Vector2(1,1)
-
+var quake_offset := Vector2.ZERO
 var time=0.0
 var shake_factor := 0.0
 
@@ -30,8 +30,8 @@ func _ready():
 	stat_controller.set_base_stat("Visuals.scale",scale)
 	ball.update_scale.connect(update_scale)
 	ball.pre_defeated.connect(shake_start)
-	
 	default.setted.connect(priority_set)
+	
 func priority_set():
 	default.visible=true
 	hurt.visible=false
@@ -47,8 +47,6 @@ func update_stats(stat_name,new_val):
 
 
 
-
-## Do shake
 func shake_start():
 	shake_factor=0.7
 	var tween = create_tween()
@@ -57,22 +55,20 @@ func shake_start():
 	tween.set_trans(Tween.TRANS_QUAD)
 
 func _process(delta):
-	time+=delta
+	time += delta
 	var amplitude = lerp(base_amplitude, max_amplitude, shake_factor)
 	var speed = lerp(base_speed, max_speed, shake_factor)
-	var offset_x = sin(time * speed) * amplitude
-	position = original_position+ Vector2(offset_x, 0)
+	var shake_offset = Vector2(sin(time * speed) * amplitude, 0)
+	position = original_position + shake_offset + quake_offset  # combine both
 
+func _physics_process(delta):
+	if quake <= 0.0:
+		quake_offset = Vector2.ZERO
+		return
+	quake_offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * max_offset * min(quake, 1.5)
+	quake = max(quake - delta * 10, 0.0)
 func update_scale():
 	scale=ball.ball_scale*base_scale
 	
 func add_quake(amount: float):
 	quake = max(quake, amount)
-
-func _physics_process(delta):
-	if quake <= 0.0:
-		position = original_position
-		return
-	var offset = Vector2(randf_range(-1.0, 1.0),randf_range(-1.0, 1.0)) * max_offset*min(quake,1.5)
-	position = original_position + offset
-	quake = max(quake - delta*10, 0.0)

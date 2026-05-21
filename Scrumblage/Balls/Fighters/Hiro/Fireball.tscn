@@ -5,10 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="1_pe4xr"]
 [ext_resource type="Script" uid="uid://6rr6yeb14mw7" path="res://Balls/Fighters/Hiro/Fireball_script.gd" id="2_6em01"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="2_av7es"]
-[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="6_0n3pp"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_0n3pp"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_6em01"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_75wk7"]
-[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_gebf5"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="7_gebf5"]
 [ext_resource type="Texture2D" uid="uid://cbncwc5qwk13j" path="res://Balls/Effects/Burning/Flame.png" id="8_x17le"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -36,11 +36,11 @@ scale_min = 0.29999998
 scale_max = 0.39999998
 scale_curve = SubResource("CurveTexture_nhl54")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
-radius = 50.039986
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
 radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
+radius = 50.039986
 
 [node name="Fireball" type="RigidBody2D" unique_id=1457474136]
 collision_layer = 6
@@ -56,6 +56,7 @@ script = ExtResource("1_d2ti1")
 groups = Array[String](["Projectile"])
 velocity = 820.0
 bounce_speed_boost = 0.0
+ball_collide = false
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1564694052]
 z_index = -1
@@ -74,39 +75,47 @@ script = ExtResource("2_6em01")
 script = ExtResource("2_av7es")
 ball = NodePath("..")
 
-[node name="FireHitbox" parent="." unique_id=1327119416 node_paths=PackedStringArray("ball") instance=ExtResource("1_pe4xr")]
-collision_layer = 0
-collision_mask = 64
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_0n3pp")]
 ball = NodePath("..")
 
-[node name="TeamColor" type="Sprite2D" parent="FireHitbox" unique_id=1976479679 node_paths=PackedStringArray("ball")]
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("6_0n3pp")
-script = ExtResource("7_gebf5")
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.496, 0.496)
 ball = NodePath("../..")
 
-[node name="Sprite2D" type="Sprite2D" parent="FireHitbox" unique_id=1348324416]
-scale = Vector2(0.5, 0.5)
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("1_2untn")
-
-[node name="FireballHitProjectile" type="Node" parent="FireHitbox" unique_id=1980972544 node_paths=PackedStringArray("ball")]
-script = ExtResource("6_6em01")
-ball = NodePath("../..")
-crit_chance = 0.1
-crit_multiplier = 1.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FireHitbox" unique_id=188002948]
-shape = SubResource("CircleShape2D_6em01")
-debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
-
-[node name="ClashBouncer" type="Node" parent="FireHitbox" unique_id=1669915008 node_paths=PackedStringArray("ball")]
-script = ExtResource("7_75wk7")
-ball = NodePath("../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=928203522]
 shape = SubResource("CircleShape2D_75wk7")
 
+[node name="Scaler" type="Node2D" parent="." unique_id=521411794]
+script = ExtResource("7_gebf5")
+
+[node name="FireHitbox" parent="Scaler" unique_id=1327119416 node_paths=PackedStringArray("ball") instance=ExtResource("1_pe4xr")]
+collision_layer = 0
+collision_mask = 64
+ball = NodePath("../..")
+
+[node name="FireballHitProjectile" type="Node" parent="Scaler/FireHitbox" unique_id=1980972544 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_6em01")
+ball = NodePath("../../..")
+crit_chance = 0.1
+crit_multiplier = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/FireHitbox" unique_id=188002948]
+shape = SubResource("CircleShape2D_6em01")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="Scaler/FireHitbox" unique_id=1669915008 node_paths=PackedStringArray("ball")]
+script = ExtResource("7_75wk7")
+ball = NodePath("../../..")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="area_entered" from="FireHitbox" to="FireHitbox" method="_on_area_entered"]
-[connection signal="body_entered" from="FireHitbox" to="FireHitbox" method="_on_body_entered"]
-[connection signal="body_exited" from="FireHitbox" to="FireHitbox" method="_on_body_exited"]
+[connection signal="area_entered" from="Scaler/FireHitbox" to="Scaler/FireHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Scaler/FireHitbox" to="Scaler/FireHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Scaler/FireHitbox" to="Scaler/FireHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

@@ -176,16 +176,22 @@ signal dodged
 
 signal set_skin
 
+var dodge_scale:float=1.0
+
 ## Effect that's played when dodging
 func dodge_effect():
 	await get_tree().process_frame
 	PopUpManager.pop_text("DODGED",global_position)
-	HitstopManager.set_histop(0.35)
+	HitstopManager.set_histop(0.35*dodge_scale)
+	dodge_scale=0.0
 	SoundQueue.play("res://Sounds/teleport.wav")
 	visible=false
 	dodged.emit()
 	await HitstopManager.resume
 	visible=true
+
+func _physics_process(delta: float) -> void:
+	dodge_scale=clampf(dodge_scale+delta*0.5,0,1)
 
 ## Set up main elements
 func _enter_tree():

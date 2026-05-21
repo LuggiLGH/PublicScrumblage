@@ -56,4 +56,6 @@ func update_health():
 			
 	elif health_component.armor > 0:
 		val = health_component.armor
+	if val == floor(val):
+		val = int(val)
 	text = str(val)

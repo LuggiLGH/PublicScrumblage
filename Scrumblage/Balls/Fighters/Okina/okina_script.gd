@@ -29,7 +29,7 @@ func _ready():
 @onready var summer_base: GPUParticles2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BarnacleBase"
 
 func sfx_scrape():
-	SoundQueue.play("res://Sounds/metallic-spark-fast-attack-hi-hats.wav",0.4+0.07*randf()+0.1*swing_scale(),0.2+0.5*swing_scale())
+	SoundQueue.play("res://Sounds/metallic-spark-fast-attack-hi-hats.wav",0.4+0.07*randf()+0.1*swing_scale(),0.1+0.3*swing_scale())
 	
 	if ball.skin=="Default":
 		cpu_particles_2d.amount_ratio=swing_scale()*0.5+0.5
@@ -60,7 +60,7 @@ func _physics_process(delta):
 	
 	sc.set_base_stat("HitboxDamager.crit_chance",0.12*pow(swing_scale(),1.2))
 
-	sc.set_base_stat("ClashBouncer.projectile_deflecter",swing_scale()>10.75)
+	#sc.set_base_stat("ClashBouncer.projectile_deflecter",swing_scale()>10.75)
 	sc.set_base_stat("ClashBouncer.ignore_clash",dmg_calc>1)
 	weapon.modulate = lerp(Color.WHITE,Color.RED,swing_scale())
 	
@@ -72,7 +72,7 @@ func _physics_process(delta):
 	scrape_sfx.set_delay(0.5-0.42*pow(swing_scale(),0.2))
 	
 	
-	swing_cd+=15*delta
+	swing_cd+=20*delta
 	if swing_cd>=100:
 		swing()
 		swing_cd=0
@@ -81,9 +81,11 @@ func _physics_process(delta):
 func swing():
 	rotater.set_a_velocity(-sign(rotater.get_a_velocity())*(swingval))
 	
-	ball.set_velocity(ball.get_velocity().normalized()*(ball.get_velocity().length()+675))
-	
+	ball.set_velocity(ball.get_velocity().normalized()*(ball.get_velocity().length()+525))
+	sc.set_base_stat("Ball.bounce_speed_boost",0.0)
 	cd.value=swing_cd
+	await delay(0.7)
+	sc.set_base_stat("Ball.bounce_speed_boost",260)
 
 @onready var cpu_particles_2d = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/SparkleBase"
 

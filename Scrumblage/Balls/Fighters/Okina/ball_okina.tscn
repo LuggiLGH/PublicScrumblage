@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="21_ord4w"]
 [ext_resource type="Texture2D" uid="uid://ch0e8ij85ugby" path="res://Balls/Fighters/Okina/Beach_Okina_barnacle_particle.png" id="21_xv76a"]
 [ext_resource type="Texture2D" uid="uid://m2mi16f4c6nd" path="res://Balls/Fighters/Okina/Beach_Okina_OCBL_3-1.png" id="24_jiax5"]
+[ext_resource type="AudioStream" uid="uid://b346lo4f8okxt" path="res://Balls/Fighters/Okina/name_okina.wav" id="30_5ads6"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -134,9 +135,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_wpiek")
-velocity = 200.0
+velocity = 150.0
 bounce_speed_boost = 260.0
-normalizer_speed_down = 25.0
 
 [node name="OkinaScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_i1v7n")
@@ -193,7 +193,7 @@ health_component = NodePath("../../HealthManager")
 script = ExtResource("9_clhvo")
 ball = NodePath("..")
 rotation_rate = 0.2
-normalizer_rate = 4.2
+normalizer_rate = 3.7
 bounce_spin_boost = 0.01
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
@@ -302,11 +302,11 @@ offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="1" unique_id=1921250255]
-text = "OKINA THE "
+text = "OKINA THE SOULFORGE"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="3" unique_id=794553254]
-text = "Sword so heavy, it only deals damage when manually swung.
-Over the match they spawn portals which refresh their swing.
+text = "Sword so heavy, it only damages when swung manually.
+Over the match they spawn portals which also trigger swings.
 "
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
@@ -339,6 +339,7 @@ texture_progress = ExtResource("21_ord4w")
 tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(508223044, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_sound = ExtResource("30_5ads6")
 name_text = "Okina"
 splasharts = {
 "Default": NodePath("TextureRect"),
@@ -352,7 +353,6 @@ offset_right = 629.0
 offset_bottom = 1074.0
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("19_medgf")
-script = null
 
 [node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1242601161]
 light_mask = 1024

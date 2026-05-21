@@ -52,7 +52,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_75fcu")
 ball_scale = 1.1
-velocity = 540.0
+velocity = 520.0
 
 [node name="SomniaScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_ak8ts")
@@ -88,6 +88,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="VisionRotater" type="Node2D" parent="." unique_id=34708902]
 
 [node name="PointLight2D" type="PointLight2D" parent="VisionRotater" unique_id=639722101]
+z_index = -1
 position = Vector2(992.49994, -5.666667)
 scale = Vector2(2.7730496, 3)
 color = Color(0.08415843, 0.27874264, 0.20616633, 1)
@@ -219,8 +220,8 @@ light_mask = 1024
 layout_mode = 0
 offset_left = -494.0
 offset_top = -391.0
-offset_right = 540.7368
-offset_bottom = 1066.8948
+offset_right = 570.2106
+offset_bottom = 1113.2106
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("22_iodn5")
 expand_mode = 4

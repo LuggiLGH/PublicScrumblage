@@ -42,7 +42,7 @@ func teleport(thing):
 	
 	var exit = valid_list.pick_random()
 	thing.global_position=exit.global_position
-	SoundQueue.play("res://Sounds/video-game-fx-shot-portal-crossing-4.wav",0.7,1)
+	SoundQueue.play("res://Sounds/video-game-fx-shot-portal-crossing-4.wav",0.7,0.6)
 	if thing==okina:
 		exit.behaviour_script.deactivate(0)
 	else:
@@ -62,8 +62,8 @@ func activate():
 	if !full or enabled or portals_valid().size()<=1:
 		return
 	enabled=true
-	$"../Visuals/Default".enabled=true
-
+	$"../Visuals/Default/Default/SimpleRotate".enabled=true
+	
 func portals_valid():
 	var portals=[]
 	for i in portal_list:
@@ -82,4 +82,4 @@ func deactivate(value):
 func deactivate_visual():
 	full=meter_manager.meter==100
 	enabled=false
-	$"../Visuals/Default".enabled=false
+	$"../Visuals/Default/Default/SimpleRotate".enabled=false

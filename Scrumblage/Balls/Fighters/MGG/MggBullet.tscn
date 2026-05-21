@@ -5,10 +5,9 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_cqwvc"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_tq3f3"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_srg7g"]
-[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="7_m4tid"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_m4tid"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_s4ky5"]
 [ext_resource type="Texture2D" uid="uid://lva5qer3rily" path="res://Balls/Fighters/Katie/whitebullet.png" id="8_fmrft"]
-[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="9_fufii"]
 [ext_resource type="Texture2D" uid="uid://cgl766kfyj54i" path="res://Assets/bullet.png" id="10_m4tid"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="11_2fhr6"]
 [ext_resource type="Texture2D" uid="uid://dyherfw2m4p6x" path="res://Balls/Fighters/MGG/Bullet2.png" id="11_fmrft"]
@@ -60,7 +59,6 @@ damage = 1.0
 knockback = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
-hitstop_override = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
 shape = SubResource("CircleShape2D_d0mkl")
@@ -73,34 +71,38 @@ ball = NodePath("../..")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
 shape = SubResource("CircleShape2D_75wk7")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1425669623 node_paths=PackedStringArray("ball")]
-script = ExtResource("7_m4tid")
-ball = NodePath("..")
-
-[node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=595891706 node_paths=PackedStringArray("visuals")]
-position = Vector2(3.2499962, -3.4638972e-14)
-rotation = 1.5707964
-scale = Vector2(1.3, 1.3)
-texture = ExtResource("8_fmrft")
-script = ExtResource("9_fufii")
-visuals = NodePath("..")
-
-[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=973301612]
-position = Vector2(1.2499962, 0)
-rotation = 1.5707964
-texture = ExtResource("10_m4tid")
-
-[node name="Burning" type="Sprite2D" parent="Visuals" unique_id=493833549]
-visible = false
-position = Vector2(1.2499962, 0)
-rotation = 1.5707964
-texture = ExtResource("11_fmrft")
+[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("7_m4tid")]
 
 [node name="BallMovementSync" type="Node" parent="Visuals" unique_id=1935402339 node_paths=PackedStringArray("ball")]
 script = ExtResource("11_2fhr6")
 ball = NodePath("../..")
 
+[node name="TeamColor" parent="Visuals" index="1" unique_id=1460291321]
+rotation = 1.5707964
+scale = Vector2(1.18, 1.1)
+texture = ExtResource("8_fmrft")
+
+[node name="AnimationPlayer" parent="Visuals" index="2" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+rotation = 1.5707964
+scale = Vector2(1, 1)
+texture = ExtResource("10_m4tid")
+
+[node name="Burning" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=493833549]
+visible = false
+position = Vector2(1.2499962, 0)
+rotation = 1.5707964
+texture = ExtResource("11_fmrft")
+
+[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732]
+visible = false
+disable = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]
 [connection signal="body_entered" from="BulletHitbox" to="BulletHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="BulletHitbox" to="BulletHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]
