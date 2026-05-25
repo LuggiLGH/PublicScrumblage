@@ -1,5 +1,5 @@
 extends Control
-@onready var community_art: TextureRect = $CommunityArt
+@onready var community_art: Control = $CommunityArt
 
 func _ready() -> void:
 	Global.credit_scroller.connect(slide_winner)

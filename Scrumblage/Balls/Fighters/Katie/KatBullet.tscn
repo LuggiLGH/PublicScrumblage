@@ -37,6 +37,7 @@ script = ExtResource("1_oqd6i")
 groups = Array[String](["Projectile"])
 velocity = 2500.0
 bounce_speed_boost = 0.0
+ball_collide = false
 wall_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=1538254061]
@@ -85,7 +86,7 @@ knockback = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
-hitstop_override = 0.05
+hitstop_scale = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=1019237498]
 shape = SubResource("CircleShape2D_d0mkl")

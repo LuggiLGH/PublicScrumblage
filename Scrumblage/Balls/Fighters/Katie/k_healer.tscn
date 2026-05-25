@@ -33,6 +33,7 @@ ball_scale = 0.75
 groups = Array[String](["Turret", "Robot", "Minion"])
 velocity = 0.0
 bounce_speed_boost = 0.0
+normalizer_speed_down = 50.0
 
 [node name="TurretScript" type="Node" parent="." unique_id=1181027193]
 script = ExtResource("2_hryrk")
@@ -40,6 +41,7 @@ script = ExtResource("2_hryrk")
 [node name="HitProcessor" type="Node" parent="." unique_id=960353784 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_ja6us")
 ball = NodePath("..")
+hitstop_scale = 0.0
 knockback_scale = 0.0
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_72353")]

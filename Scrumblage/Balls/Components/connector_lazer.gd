@@ -41,6 +41,9 @@ var ignore_tick:Dictionary={}
 ## Flag to make knockback perpendicular to lazer instead of away/towards it
 @export var knockaway : bool = false
 
+## Emits thing we detected, regardless of team
+signal detected
+
 ## Turn lazer on and off
 func toggle(truefalse):
 	line_2d.visible=truefalse
@@ -100,14 +103,14 @@ func _physics_process(delta):
 
 func tick_to_damage(body):
 	if body is BallBodyBase and body!=ball:
-		if body.team==ball.team:
-			return
 		if !is_instance_valid(ball) or !is_instance_valid(ball_2):
 			return
 		var dir = dir_modifier * ball.global_position.direction_to(ball_2.global_position)
 		if knockaway:
 			dir =get_knockback_dir(ball.global_position,ball_2.global_position,body.global_position)
-	
+		if body.team==ball.team:
+			detected.emit(body)
+			return
 		var atker = attacker
 		if attacker==null:
 			atker = ball

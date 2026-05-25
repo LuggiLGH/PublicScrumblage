@@ -1,5 +1,5 @@
 ## Used for hitbox detecting to deal damage
-## Mostly used for weapon hitboxes, but can also use to aoe damage
+## Mostly used for weapon hitboxes, but can also use to apply aoe damage
 
 extends Area2D
 class_name Hitbox
@@ -31,6 +31,7 @@ var stat_controller:StatController
 ## List of collision objects for dissabling stuff
 var collision_list = []
 @export var stat_name:String="Hitbox"
+
 
 ## Collects our hitboxes and sets base stats
 func _enter_tree():

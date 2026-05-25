@@ -34,6 +34,7 @@ groups = Array[String](["Projectile", "Trap"])
 velocity = 0.0
 bounce_speed_boost = 430.0
 normalizer_speed_down = 15.0
+ball_collide = false
 
 [node name="GPUParticles2D" parent="." unique_id=879643417 instance=ExtResource("2_5sk2b")]
 one_shot = false

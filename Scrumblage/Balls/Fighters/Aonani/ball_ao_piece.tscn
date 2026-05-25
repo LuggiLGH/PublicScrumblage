@@ -67,6 +67,7 @@ id = "AONLAZER"
 damage = 0.5
 tick_wait = 0.1
 directional_strength = 0.3
+hitstop_scale = 0.048
 
 [node name="Sprite2D" type="Sprite2D" parent="Rotater" unique_id=513970656]
 visible = false

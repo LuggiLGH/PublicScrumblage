@@ -9,8 +9,8 @@ var turret_types:Dictionary = {"Shooter":preload("res://Balls/Fighters/Katie/k_t
 
 }
 var my_turrets:Array = []
-
 func _ready():
+	
 	super()
 	
 	weapon_hitbox.hit_ball.connect(hit_turret)

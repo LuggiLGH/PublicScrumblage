@@ -1,5 +1,5 @@
 extends BehaviourScript
-@onready var hitbox = $"../BulletHitbox"
+@onready var hitbox = $"../Scaler/BulletHitbox"
 @onready var hit_gain: Node = $HitGain
 
 signal connected

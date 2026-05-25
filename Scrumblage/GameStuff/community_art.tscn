@@ -16,62 +16,69 @@ font = SubResource("SystemFont_ukoup")
 font_size = 60
 outline_size = 5
 
-[node name="CommunityArt" type="TextureRect" unique_id=1879221597]
+[node name="Control" type="Control" unique_id=562241288]
 z_index = 999
-offset_left = 124.0
-offset_top = 22.0
-offset_right = 1179.0
-offset_bottom = 1026.0
-texture = ExtResource("1_4gywe")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=310163347]
-modulate = Color(1, 1, 1, 0.80784315)
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -191.0
-offset_top = -158.0
-offset_right = 216.0
-offset_bottom = -1012.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Label" type="Label" parent="." unique_id=931481901]
 layout_mode = 0
-offset_left = -54.0
-offset_top = -153.0
-offset_right = 1158.0
-offset_bottom = -53.0
+offset_left = 70.0
+offset_top = -131.0
+offset_right = 1282.0
+offset_bottom = -31.0
 scale = Vector2(1, 1.4)
 text = "COMMUNITY ART SHOWCASE!!!"
 label_settings = SubResource("LabelSettings_10ktq")
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=1173713481]
+[node name="ColorRect" type="ColorRect" parent="Label" unique_id=310163347]
 modulate = Color(1, 1, 1, 0.80784315)
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -224.0
-offset_top = 945.0
-offset_right = 183.0
-offset_bottom = 11.0
+offset_left = -137.0
+offset_top = -3.5714264
+offset_right = 136.0
+offset_bottom = -2.8571396
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Label2" type="Label" parent="." unique_id=1309479628]
 layout_mode = 0
-offset_left = -54.0
-offset_top = 946.0
-offset_right = 1158.0
-offset_bottom = 1063.0
-text = "frankypook"
+offset_left = 70.0
+offset_top = 968.0
+offset_right = 1282.0
+offset_bottom = 1085.0
+text = "CyllieTopHat"
 label_settings = SubResource("LabelSettings_ukoup")
 horizontal_alignment = 1
+
+[node name="ColorRect2" type="ColorRect" parent="Label2" unique_id=1173713481]
+modulate = Color(1, 1, 1, 0.80784315)
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -1.0
+offset_right = 237.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CommunityArt" type="TextureRect" parent="." unique_id=1879221597]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 22.0
+offset_right = 1179.0
+offset_bottom = 956.0
+texture = ExtResource("1_4gywe")
+expand_mode = 2
+stretch_mode = 5

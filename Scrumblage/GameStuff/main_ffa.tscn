@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://cj1r5h66i6jx3"]
 
 [ext_resource type="Script" uid="uid://ctmonysa1h70t" path="res://GameStuff/main_ffa.gd" id="1_knffn"]
-[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="2_mfegb"]
-[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="3_d4edx"]
-[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="4_f0wgs"]
+[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_d4edx"]
+[ext_resource type="PackedScene" uid="uid://cfdryaktdtpi4" path="res://Balls/Fighters/Dante/ball_dante.tscn" id="3_f0wgs"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="4_2erjc"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
-[ext_resource type="PackedScene" uid="uid://du0d0vqft0wc7" path="res://Balls/Fighters/HC8/ball_hc8.tscn" id="5_2erjc"]
+[ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="5_gcfj0"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o3q2s"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_6awak"]
+[ext_resource type="Script" uid="uid://c1uymxce1klyb" path="res://GameStuff/arena.gd" id="8_gcfj0"]
 [ext_resource type="Script" uid="uid://d3iu3bhlkx5eo" path="res://GameStuff/vs_solo.gd" id="8_jy7he"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="8_rsqdb"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="9_3s3n0"]
@@ -24,6 +25,8 @@
 [ext_resource type="PackedScene" uid="uid://ytksf4py1d38" path="res://GameStuff/credit_scroller.tscn" id="14_fugnb"]
 [ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="14_o6adk"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="15_u15jl"]
+[ext_resource type="Texture2D" uid="uid://daw58hicgmrhf" path="res://Assets/Fetti.png" id="21_2erjc"]
+[ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art.tscn" id="22_gcfj0"]
 [ext_resource type="Script" uid="uid://bdcyhurqgtnl8" path="res://GameStuff/healthpack.gd" id="24_mfegb"]
 [ext_resource type="Texture2D" uid="uid://no40flgv05au" path="res://Assets/HealFrame.png" id="25_d4edx"]
 [ext_resource type="Texture2D" uid="uid://df0x5qx4hwj5h" path="res://Assets/Healthkit.png" id="26_f0wgs"]
@@ -73,15 +76,43 @@ gradient = SubResource("Gradient_2cqfq")
 fill_from = Vector2(0.45982906, 0)
 fill_to = Vector2(0.47350428, 1)
 
+[sub_resource type="Gradient" id="Gradient_0kwm5"]
+offsets = PackedFloat32Array(0, 0.25449103, 0.5, 0.7754491, 1)
+colors = PackedColorArray(0.84759426, 0.09202937, 9.62615e-08, 1, 0.026952257, 0, 0.9379149, 1, 0.8028424, 0.002012828, 0.9697029, 1, 0.45681143, 0.73039854, 0, 1, 0.9, 0.69, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_24w15"]
+gradient = SubResource("Gradient_0kwm5")
+
+[sub_resource type="Curve" id="Curve_ppvn2"]
+_data = [Vector2(0, 0.15883672), 0.0, 0.0, 0, 0, Vector2(0.29500002, 0.22147655), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.2304252, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_yhgym"]
+curve = SubResource("Curve_ppvn2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_otn1a"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(100, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 35.0
+initial_velocity_min = 400.0
+initial_velocity_max = 1200.0
+angular_velocity_min = -150.00002
+angular_velocity_max = 149.99998
+gravity = Vector3(0, 200, 0)
+scale_curve = SubResource("CurveTexture_yhgym")
+color_initial_ramp = SubResource("GradientTexture1D_24w15")
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_2erjc"]
 radius = 55.0
 
 [node name="MainFFA" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_knffn")
-ball3_res = ExtResource("2_mfegb")
-ball4_res = ExtResource("3_d4edx")
-ball1_res = ExtResource("4_f0wgs")
-ball2_res = ExtResource("5_2erjc")
+ball3_res = ExtResource("2_d4edx")
+ball4_res = ExtResource("3_f0wgs")
+ball1_res = ExtResource("4_2erjc")
+ball2_res = ExtResource("5_gcfj0")
 
 [node name="Background" type="ColorRect" parent="." unique_id=951433066]
 light_mask = 0
@@ -148,6 +179,7 @@ color = Color(0.3853808, 0.3415174, 0, 1)
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
 position = Vector2(651, 497)
+script = ExtResource("8_gcfj0")
 
 [node name="StageBorder2" type="ColorRect" parent="Arena" unique_id=170767445]
 light_mask = 0
@@ -499,11 +531,31 @@ volume_db = 5.0
 
 [node name="CreditScroller" parent="VS" unique_id=894832924 instance=ExtResource("14_fugnb")]
 layout_mode = 0
-offset_left = -800.90894
-offset_top = -529.09094
-offset_right = 649.09106
-offset_bottom = -416.09094
+offset_left = -800.909
+offset_top = -572.4243
+offset_right = 649.091
+offset_bottom = -459.42432
 scale = Vector2(1.1, 1.1)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="VS" unique_id=1778694370]
+z_index = 4096
+position = Vector2(-7.4999084, -657.4999)
+rotation = -3.1415925
+emitting = false
+amount = 35
+texture = ExtResource("21_2erjc")
+lifetime = 2.0
+one_shot = true
+explosiveness = 0.8
+randomness = 0.3
+process_material = SubResource("ParticleProcessMaterial_otn1a")
+
+[node name="CommunityArt" parent="VS" unique_id=562241288 instance=ExtResource("22_gcfj0")]
+layout_mode = 0
+offset_left = -657.5002
+offset_top = -474.49988
+offset_right = 397.49982
+offset_bottom = 529.5001
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12

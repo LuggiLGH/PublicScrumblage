@@ -1,7 +1,5 @@
-res://Balls/Bosses/main_boss.tscn
+res://GameStuff/main.tscn
 res://Balls/Effects/Petrify/petrify.gdshader
 res://Fonts/SketchFont.tres
 res://Balls/Fighters/Kordell/ball_kordell.tres
 res://GameStuff/main.gdshader
-res://Balls/Fighters/MGG/MggBullet.tscn
-res://GameStuff/main_team.tscn

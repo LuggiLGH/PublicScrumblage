@@ -14,6 +14,7 @@ var tick_count=0
 func _ready():
 	
 	super()
+	deactivate()
 	ball.add_to_group("AntiGrapple")
 
 	#meter_manager.set_meter(50)
@@ -96,7 +97,7 @@ func _physics_process(delta):
 		var dir = ball.global_position.direction_to(base_ball.global_position)
 		ball.add_velocity(k_s*-dir)
 		base_ball.add_velocity(k_s*dir/2.0)
-		meter_manager.lose_meter(20*delta) 
+		meter_manager.lose_meter(15*delta) 
 		if meter_manager.is_empty():
 			deactivate()
 	cd.value=meter_manager.meter

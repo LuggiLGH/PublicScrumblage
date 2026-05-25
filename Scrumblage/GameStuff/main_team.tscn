@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://dhxydeefipbdj"]
+[gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://ds0h6vx61y1px" path="res://Balls/Teams/BaywatchTeam.tscn" id="2_f2bt1"]
-[ext_resource type="PackedScene" uid="uid://dpj46fe1bkeww" path="res://Balls/Teams/HeavenlyBustersTeam.tscn" id="3_dxr5s"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_f2bt1"]
+[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="3_dxr5s"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
@@ -45,8 +45,10 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_ohrpx")
-team_1_res = ExtResource("2_f2bt1")
-team_2_res = ExtResource("3_dxr5s")
+ball1a_res = ExtResource("2_f2bt1")
+ball1b_res = ExtResource("3_dxr5s")
+ball2a_res = ExtResource("2_f2bt1")
+ball2b_res = ExtResource("2_f2bt1")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -227,7 +229,12 @@ position = Vector2(1043, 349)
 position = Vector2(1043, 713)
 
 [node name="VS" parent="." unique_id=17376053 instance=ExtResource("11_8sfp1")]
-visible = false
+
+[node name="SplashName" parent="VS/Left" parent_id_path=PackedInt32Array(17376053, 227121065) index="1" unique_id=135383489]
+text = "TEAMONE"
+
+[node name="SplashName" parent="VS/Right" parent_id_path=PackedInt32Array(17376053, 57685616) index="2" unique_id=1993259528]
+text = "TEAMTWO"
 
 [node name="CommunityArt" parent="VS" index="8" unique_id=1879221597]
 offset_left = -545.45447

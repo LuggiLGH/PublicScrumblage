@@ -149,7 +149,7 @@ ball = NodePath("../../../..")
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
-position = Vector2(-23, 0)
+position = Vector2(-26, 0)
 rotation = 3.1415927
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("13_bxgn6")
@@ -161,13 +161,14 @@ dict_skin = Dictionary[String, Texture]({
 
 [node name="Lazer" type="Line2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon" unique_id=244733734 node_paths=PackedStringArray("ball")]
 visible = false
-position = Vector2(-123.19992, 1.0770476e-05)
+position = Vector2(-83.19977, 7.273564e-06)
 rotation = 3.1415925
 scale = Vector2(3.333333, 3.333333)
 points = PackedVector2Array(0, 0, 100, 0)
 script = ExtResource("2_i43ro")
 ball = NodePath("../../../../../../..")
 knockback = 50.0
+tick_wait = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 position = Vector2(-15.040009, 0)
@@ -179,6 +180,7 @@ script = ExtResource("11_mgns8")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
+ignorable = true
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_ofkfo")
@@ -237,6 +239,7 @@ script = ExtResource("11_mgns8")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
+ignorable = true
 stat_name = "ClashBouncer2"
 
 [node name="HitboxDamager" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1658482355 node_paths=PackedStringArray("ball")]

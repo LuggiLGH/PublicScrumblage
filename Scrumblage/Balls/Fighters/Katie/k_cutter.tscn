@@ -20,7 +20,7 @@
 friction = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pt76i"]
-size = Vector2(212, 20)
+size = Vector2(237, 20)
 
 [node name="KatieCutter" type="RigidBody2D" unique_id=2124472312]
 collision_layer = 112
@@ -39,6 +39,7 @@ ball_scale = 0.75
 groups = Array[String](["Turret", "Robot", "Minion"])
 velocity = 0.0
 bounce_speed_boost = 0.0
+normalizer_speed_down = 50.0
 
 [node name="TurretScript" type="Node" parent="." unique_id=40028709]
 script = ExtResource("2_p1pah")
@@ -46,6 +47,7 @@ script = ExtResource("2_p1pah")
 [node name="HitProcessor" type="Node" parent="." unique_id=1540307419 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_20xh2")
 ball = NodePath("..")
+hitstop_scale = 0.0
 knockback_scale = 0.0
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_pt76i")]
@@ -106,9 +108,9 @@ position = Vector2(185, 0)
 rotation = -3.1415927
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponHitbox/WeaponVisual2" unique_id=575924371 node_paths=PackedStringArray("ball")]
-position = Vector2(22, 2.0000029)
+position = Vector2(2, 2.0000048)
 rotation = -0.018933592
-scale = Vector2(-0.6, 0.6)
+scale = Vector2(-0.7, 0.7)
 texture = ExtResource("13_vv4oh")
 script = ExtResource("13_boejm")
 ball = NodePath("../../../../..")
@@ -117,7 +119,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=120079735]
-position = Vector2(161, -0.5000025)
+position = Vector2(183.5, -0.5000044)
 rotation = 3.1415925
 shape = SubResource("RectangleShape2D_pt76i")
 

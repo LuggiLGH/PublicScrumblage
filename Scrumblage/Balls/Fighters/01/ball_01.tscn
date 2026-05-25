@@ -169,10 +169,11 @@ script = ExtResource("13_blq6g")
 ball = NodePath("../../..")
 damage = 1
 knockback = 1.0
+directional_strength = 0.5
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 0.0
-hitstop_override = 0.02
+hitstop_scale = 0.1
 hurt_sfx = "res://Sounds/laser-sfx_B_major.wav"
 stat_name = "LazerDamager"
 
@@ -181,7 +182,7 @@ light_mask = 0
 z_index = -1
 offset_left = 66.0
 offset_top = -125.03589
-offset_right = 1432.0
+offset_right = 2241.0
 offset_bottom = 124.96411
 scale = Vector2(1, 1.2237129)
 pivot_offset = Vector2(683, 125)
@@ -191,15 +192,15 @@ color = Color(0.22348815, 0.83637875, 0.855265, 1)
 light_mask = 0
 layout_mode = 0
 offset_left = -126.99997
-offset_right = 1549.7499
+offset_right = 2550.9998
 offset_bottom = 250.0
 scale = Vector2(0.8, 0.8)
 pivot_offset = Vector2(683, 125)
 color = Color(0.7962705, 0.9978631, 0.95161635, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="Rotater/LazerArea" unique_id=1989491909]
-position = Vector2(761.5, -2.2649765e-05)
-scale = Vector2(10.867187, 2.390625)
+position = Vector2(1149.5, -2.2649765e-05)
+scale = Vector2(16.929686, 2.390625)
 blend_mode = 1
 texture = ExtResource("11_1qnd6")
 

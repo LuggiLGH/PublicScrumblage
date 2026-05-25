@@ -28,14 +28,12 @@ func set_active(truefalse):
 		sc.set_base_stat("Rotater2.rotation_rate", 8.8)
 		sc.set_base_stat("Ball.velocity", 50.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 10.0)
-		sc.set_base_stat("ClashBouncer2.projectile_deflecter",true)
 	else:
 		sc.set_base_stat("Rotater.rotation_rate", 2)
 		sc.set_base_stat("Rotater.normalizer_rate", 6)
 		sc.set_base_stat("Rotater2.rotation_rate", 3)
 		sc.set_base_stat("Ball.velocity", 220.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 200.0)
-		sc.set_base_stat("ClashBouncer2.projectile_deflecter",false)
 
 
 const piece_resource = preload("uid://605o8hh86qpb")

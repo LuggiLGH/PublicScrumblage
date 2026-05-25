@@ -52,7 +52,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	if stealthed:
-		meter_manager.lose_meter(20*delta)
+		meter_manager.lose_meter(22.5*delta)
 	else:
 		meter_manager.gain_meter(3*delta) 
 	

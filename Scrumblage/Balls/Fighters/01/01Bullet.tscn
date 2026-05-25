@@ -35,6 +35,7 @@ script = ExtResource("1_v62of")
 groups = Array[String](["Projectile"])
 velocity = 1500.0
 bounce_speed_boost = 0.0
+ball_collide = false
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_hiem3")]
 ball = NodePath("..")

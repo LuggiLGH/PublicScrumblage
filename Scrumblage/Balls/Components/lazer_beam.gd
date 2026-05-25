@@ -35,6 +35,22 @@ var _segments: Array = []
 signal detected
 signal bounce_point
 
+func _ready() -> void:
+	EventManager.status_effected.connect(status_check)
+
+
+func status_check(data):
+	var victim = data["VICTIM"]
+	var strength = data["STRENGTH"]
+	if victim==ball:
+		if strength != -1:
+			if ball.behaviour_script.behaviour_active==false:
+				visible=false
+		else:
+			
+			if ball.behaviour_script.behaviour_active==true:
+				visible=true
+
 func update_laser() -> void:
 	clear_points()
 	width = lazer_width

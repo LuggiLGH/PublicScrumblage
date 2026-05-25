@@ -41,13 +41,16 @@ func _ready():
 	await intro_sequence()
 	EventManager.start_round()
 
-func arena_update(val):
-	print(val)
-	if val ==3:
-		target_size=0.9
-	elif val ==2:
-		target_size=0.8
 
+@onready var arena: Node2D = $Arena
+
+func arena_update(val):
+	if val ==3:
+		arena.arena_update(0.9)
+	elif val ==2:
+		arena.arena_update(0.8)
+		
+		
 func setup_players():
 	if ball1_res:
 		var b1 = ball1_res.instantiate()
@@ -244,7 +247,9 @@ func winner_display():
 		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(p4)
-		
+	
+	await get_tree().create_timer(3.2).timeout
+	Global.art_showcase.emit()
 
 
 func get_winner(nodes):
@@ -269,13 +274,9 @@ func winner_audio(p):
 func sound_names(s1, s2):
 	return
 
-var arena_size=1.0
-var target_size=1.0
 
 	
 func _process(delta):
-	arena_size=lerpf(arena_size,target_size,0.5*delta)
-	$Arena.scale=arena_size*Vector2(1,1)
 	
 	if !sliding:
 		return
