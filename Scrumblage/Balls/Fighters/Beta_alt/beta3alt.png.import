@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3b8f1lu58aaf"
-path="res://.godot/imported/beta.png-44b1a06243833be3540a3cd381cc944c.ctex"
+uid="uid://dyydyuws8pe3e"
+path="res://.godot/imported/beta3alt.png-9a121389f5d61cf1c855082abbba97ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Beta_alt/beta.png"
-dest_files=["res://.godot/imported/beta.png-44b1a06243833be3540a3cd381cc944c.ctex"]
+source_file="res://Balls/Fighters/Beta_alt/beta3alt.png"
+dest_files=["res://.godot/imported/beta3alt.png-9a121389f5d61cf1c855082abbba97ac.ctex"]
 
 [params]
 

@@ -51,9 +51,8 @@ func update_chart_color():
 		blended = base+(horiz_color - base) * wx + (vert_color - base) * wy
 	else:
 		blended = base
-
 	var dist = Vector2(x, y).length()
-	var factor = 1.0 + (1.0 - dist)
+	var factor = 1.0 + dist * (1.0 - dist)
 	blended.r = clamp(blended.r * factor, 0, 1)
 	blended.g = clamp(blended.g * factor, 0, 1)
 	blended.b = clamp(blended.b * factor, 0, 1)

@@ -19,8 +19,11 @@ func _ready() -> void:
 	health_changed(health_manager.health)
 	
 func health_changed(health):
+	
+	health = floor(health * 10.0) / 10.0
 	if health == floor(health):
 		health = int(health)
+	
 	health_label.text = str(health)
 	_update_bars()
 	

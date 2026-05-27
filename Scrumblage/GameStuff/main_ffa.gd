@@ -17,6 +17,7 @@ var p4: Dictionary = {}
 
 func _ready():
 	
+	await loop_pause()
 	Global.game_mode=Global.GAME_MODES.FFA
 	Global.team_fight = true
 	hor_offseter+=75*2

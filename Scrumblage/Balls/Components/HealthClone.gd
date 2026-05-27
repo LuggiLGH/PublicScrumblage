@@ -49,13 +49,15 @@ func update_health():
 	var val = health_component.health
 	if health_component.overhealth > 0:
 		val = health_component.overhealth
-		if val >= 1 or val == 0:
-			val = int(floor(val))
-		else:
-			val = floor(val * 10.0) / 10.0
 			
 	elif health_component.armor > 0:
 		val = health_component.armor
+	
+	val = floor(val * 10.0) / 10.0
 	if val == floor(val):
 		val = int(val)
+	
+	#if val >= 1 or val == 0:
+		#val = int(floor(val))
+	#else:
 	text = str(val)

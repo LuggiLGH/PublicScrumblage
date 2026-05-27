@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kujj35pvqwuq"
-path="res://.godot/imported/beta2.png-b5c036269239ee10cfb23d853a05aae7.ctex"
+path="res://.godot/imported/beta2alt.png-e907c7d5c4580202e8e9908bea11ef0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Beta_alt/beta2.png"
-dest_files=["res://.godot/imported/beta2.png-b5c036269239ee10cfb23d853a05aae7.ctex"]
+source_file="res://Balls/Fighters/Beta_alt/beta2alt.png"
+dest_files=["res://.godot/imported/beta2alt.png-e907c7d5c4580202e8e9908bea11ef0c.ctex"]
 
 [params]
 

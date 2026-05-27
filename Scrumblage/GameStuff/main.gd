@@ -1,6 +1,8 @@
 class_name VSBase
 extends Node2D
-
+## IF TRUE, PAUSES GAME FROM RUNNING AUTOMATICALLY
+## TOOL TO HELP WITH RECORDING STUFF
+@export var space_to_play:bool=false
 @export var ball1_res: Resource
 @export var ball2_res: Resource
 
@@ -30,9 +32,15 @@ var quotes = []
 var p1: Dictionary = {}
 var p2: Dictionary = {}
 
-
+func loop_pause():
+	if space_to_play:
+		var loop = true
+		while loop:
+			await get_tree().create_timer(0.1).timeout
+			if Input.is_key_pressed(KEY_SPACE):
+				loop=false
 func _ready():
-	
+	await loop_pause()
 	Global.game_mode=Global.GAME_MODES.ONEVONE
 	$VS.visible = true
 	$Winner.visible = false

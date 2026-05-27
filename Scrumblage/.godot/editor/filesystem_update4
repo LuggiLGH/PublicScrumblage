@@ -1,5 +1,14 @@
-res://GameStuff/main.tscn
+res://Balls/Fighters/Beta_alt/ball_beta_alt.tscn
 res://Balls/Effects/Petrify/petrify.gdshader
 res://Fonts/SketchFont.tres
 res://Balls/Fighters/Kordell/ball_kordell.tres
 res://GameStuff/main.gdshader
+res://Balls/Fighters/Beta_alt/altbeta_script.gd
+res://GameStuff/main.tscn
+res://default_bus_layout.tres
+res://AlignmentChart.tscn
+res://alignment_chart_visual.gd
+res://GameStuff/main.gd
+res://GameStuff/main_ffa.gd
+res://GameStuff/main_ffa.tscn
+res://GameStuff/main_team.gd
