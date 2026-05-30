@@ -96,7 +96,7 @@ func add_shield():
 	item_pool[pool_position]["STR"]+=1
 	update_numbers()
 	
-	
+
 func mirror_shield():
 	for i in mirror_list:
 		var newshield= spawn_thing(load("res://Balls/Fighters/Phil/shield_orbiter.tscn"),false)

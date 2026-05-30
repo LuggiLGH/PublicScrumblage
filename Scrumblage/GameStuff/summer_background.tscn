@@ -24,6 +24,7 @@ texture = ExtResource("1_xgr1o")
 script = ExtResource("2_gad4w")
 
 [node name="BeachProps" type="Sprite2D" parent="." unique_id=1704509834]
+visible = false
 position = Vector2(477, 346)
 scale = Vector2(2, 2)
 texture = ExtResource("3_uhrj4")

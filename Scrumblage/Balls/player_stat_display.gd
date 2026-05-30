@@ -1,4 +1,6 @@
 extends Control
+
+class_name BStatDisplay
 @onready var ball:BallBodyBase = $"../.."
 @onready var hit_processor:HitProcessor=$"../../HitProcessor"
 @onready var health_manager:HealthManager=$"../../HealthManager"
@@ -14,8 +16,11 @@ extends Control
 
 signal max_health
 
-func _ready():
+func group_add():
 	add_to_group("BStats")
+	
+func _ready():
+	group_add()
 	if !health_manager:
 		return
 	meter_manager.meter_change.connect(meter_change)

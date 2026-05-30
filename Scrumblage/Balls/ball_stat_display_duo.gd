@@ -14,8 +14,11 @@ extends Control
 
 signal max_health
 
-func _ready():
+func group_add():
 	add_to_group("BStats")
+	
+func _ready():
+	group_add()
 	if !health_manager:
 		return
 	healthbar.health_manager=health_manager

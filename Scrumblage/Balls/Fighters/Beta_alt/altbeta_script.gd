@@ -2,6 +2,7 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 @onready var aggressive = $"../Aggressive"
 
+@onready var looper: Node = $looper
 
 var active=false
 func _ready():
@@ -10,6 +11,7 @@ func _ready():
 
 	ball.bounce.connect(shake)
 	update_scale()
+	looper.trigger.connect(spawn_betaling)
 	
 func shake():
 	if active==false:
@@ -17,7 +19,6 @@ func shake():
 	Global.quake_trigger.emit(0.25)
 	
 func hit_process(data):
-	
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball and active==false:
@@ -29,27 +30,32 @@ var beta_scale = 1.3
 var scl=0.4
 var peak_scale := 0.0
 var base_speed := 360.0
-var min_speed := 30.0  # floor so it never gets too sluggish
-
+var min_speed := 30.0 
+var additional_damage :=0.0
 func update_scale():
 	var s = peak_scale / 100.0
 	sc.set_base_stat("Ball.ball_scale", beta_scale + scl * s)
 	
 	aggressive.effect_offset = 80 * (1 + scl * s)
-	sc.set_base_stat("HitProcessor.damage_scale", 1.0 - min(0.9,0.5 * s))
-	
-	var resistance = min(s * 0.9, 0.9)
-	sc.set_base_stat("HitProcessor.damage_resistance", resistance)
+	#sc.set_base_stat("HitProcessor.damage_scale", 1.0 - min(0.5,0.5 * s))
+	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.35*scaler())
 	
 	var speed = max(base_speed / (1.0 + s * 0.5), min_speed)
 	if not active:
 		sc.set_base_stat("Ball.velocity", speed)
-	
+	additional_damage = floor(s)
+	print(additional_damage)
 	if active:
-		sc.set_base_stat("HitboxDamager.damage", ability_damage)
+		sc.set_base_stat("HitboxDamager.damage", ability_damage+additional_damage)
 	else:
-		sc.set_base_stat("HitboxDamager.damage", base_damage)
-		
+		sc.set_base_stat("HitboxDamager.damage", base_damage+additional_damage)
+const BALL_BALTMINION = preload("uid://bsd3phtfung5n")
+@onready var health_manager: HealthManager = $"../HealthManager"
+
+func spawn_betaling():
+	if health_manager.health<78:
+		var thing=spawn_thing(BALL_BALTMINION)
+
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
@@ -124,7 +130,7 @@ func ability_end():
 	
 var lose_meter_rate := 12.5
 var burst_timer := 0.0
-var burst_interval: = 1.2 
-var burst_duration := 0.3 
+var burst_interval: = 1.5 
+var burst_duration := 0.2
 var base_rate: = 2.0
-var burst_rate: = 10.0
+var burst_rate: = 20.0

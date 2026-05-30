@@ -45,9 +45,6 @@ func _ready():
 		stat_controller.set_base_stat(stat_name+".ignore_clash",ignore_clash)
 		stat_controller.set_base_stat(stat_name+".projectile_deflecter",projectile_deflecter)
 		
-
-
-	
 func update_stats(stat,new_val):
 	if stat_name+".disable"==stat:
 		disable=new_val
@@ -71,7 +68,7 @@ func clash_bounce(weapon_hitbox:Hitbox):
 		return
 	if ignore_clash:
 		return
-	
+	print(weapon_hitbox.ball)
 	var dir = (enemy_ball.global_position.direction_to(ball.global_position)).normalized()
 	ball.set_velocity(dir*ball.get_velocity().length())
 	SoundQueue.play("res://Sounds/collision-epee_B_minor.wav",1.0,1)

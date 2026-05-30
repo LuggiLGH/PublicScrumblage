@@ -48,13 +48,13 @@ var heat_active=false
 @onready var overclock_sprite = $"../Visuals/Overclock"
 
 func overclock():
-	
+	sc.set_base_stat("Hitbox2.active",true)
 	heat_active=true
 	weapon_flipper.modulate=Color("fc835b")
 	current_shoots=0.0
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".visible=true
 	sc.set_base_stat("Hitbox2.active",true)
-	sc.set_base_stat("ClashBouncer",false)
+	sc.set_base_stat("ClashBouncer.ignorable",true)
 	overclock_sprite.visible=true
 
 func overclock_end():
@@ -62,12 +62,12 @@ func overclock_end():
 	speed_stacks=0
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".visible=false
 	sc.set_base_stat("Hitbox2.active",false)
-	sc.set_base_stat("ClashBouncer",true)
+	sc.set_base_stat("ClashBouncer.ignorable",false)
 	overclock_sprite.visible=false
 
-var cooldown = 0.9
+var cooldown = 0.7
 var speed_stacks=0
-var fastest_rate=0.2
+var fastest_rate=0.1
 #var overclock_rate=0.08
 var accel_rate = 1
 
@@ -133,10 +133,9 @@ func shoot_bullet(burning=false):
 		weapon_flipper.modulate = Color("fc835b")
 		burning_bullet_list.append(newb)
 		newb.tree_exiting.connect(delete_bullet.bind(newb))
-		start_velo=2500
+		start_velo=3000
 		newb.get_node("BulletScript").bounce_count=2
-		newb.velocity=2200
-		newb.get_node("Visuals").get_node("Burning").visible=true
+		newb.get_node("Visuals").get_node("Default").get_node("Burning").visible=true
 	newb.set_velocity(dir*start_velo)
 	ball.add_velocity(-dir * 200)
 	if abs(rotater.angular_velocity)<=3:
@@ -160,12 +159,12 @@ func shoot_bullet(burning=false):
 		weapon_flipper.modulate = Color("fc835b")
 		burning_bullet_list.append(newb2)
 		newb2.tree_exiting.connect(delete_bullet.bind(newb2))
-		start_velo=2500
+		start_velo=4000
 		newb2.get_node("BulletScript").bounce_count=2
 		newb2.velocity=2200
 		newb2.set_velocity(dir2*start_velo)
 		ball.add_velocity(-dir2 * 200)
-		newb2.get_node("Visuals").get_node("Burning").visible=true
+		newb2.get_node("Visuals").get_node("Default").get_node("Burning").visible=true
 		if abs(rotater.angular_velocity)<=5:
 			rotater.add_a_velocity(1)
 			

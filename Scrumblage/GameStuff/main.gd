@@ -39,6 +39,7 @@ func loop_pause():
 			await get_tree().create_timer(0.1).timeout
 			if Input.is_key_pressed(KEY_SPACE):
 				loop=false
+
 func _ready():
 	await loop_pause()
 	Global.game_mode=Global.GAME_MODES.ONEVONE
@@ -216,6 +217,13 @@ func winner_display():
 		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(p2)
+	#
+	#var b = (load("res://Balls/Fighters/Beta_alt/ball_beta_alt.tscn").instantiate())
+	#add_child(b)
+	#b.global_position = $Spawnpos1.global_position
+	#b.get_node("StatsUI").queue_free()
+	#EventManager.round_ongoing=false
+	
 	await get_tree().create_timer(3.2).timeout
 	Global.art_showcase.emit()
 

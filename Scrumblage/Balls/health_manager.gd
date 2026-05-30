@@ -107,14 +107,14 @@ func hurt(data):
 		pitch_mod=0.7
 	
 	var calc_dmg = dmg
-	if overhealth > 0 and calc_dmg>0 and !type.has("STATUS_EFFECT"):
+	if overhealth > 0 and calc_dmg>0 and !valid_type(type):
 		stat_controller.set_base_stat(stat_name + ".overhealth", max(overhealth - calc_dmg, 0))
 		
 		calc_dmg = dmg - overhealth
 		if sfx=="res://Sounds/hurt_sfx.wav":
 			sfx = "res://Sounds/industrial-metal-clang-harsh.wav"
 			
-	if armor > 0 and calc_dmg>0 and !type.has("STATUS_EFFECT"):
+	if armor > 0 and calc_dmg>0 and !valid_type(type):
 		stat_controller.set_base_stat(stat_name + ".armor", max(armor - 1, 0))
 		calc_dmg=0
 		if sfx=="res://Sounds/hurt_sfx.wav":
@@ -129,6 +129,12 @@ func hurt(data):
 	damaged.emit(dmg)
 	health_lost.emit(health)
 	health_changed.emit(health)
+	
+	ball.got_hit.emit()
+
+func valid_type(type:Array):
+	return type.has("STATUS_EFFECT") or type.has("PIERCING_DAMAGE")
+
 
 func set_max_health(val):
 	max_health=val

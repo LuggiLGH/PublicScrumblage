@@ -1,7 +1,7 @@
-Control
-CanvasModulate
 Node2D
 Node
+Control
+CanvasModulate
 GPUParticles2D
 ColorRect
 Label

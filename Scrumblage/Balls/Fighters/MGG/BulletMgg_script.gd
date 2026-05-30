@@ -6,6 +6,7 @@ var meter_gain :float = 6.5
 var bounce_count=1
 func _ready():
 	super()
+	
 	ball.bounce_wall.connect(bounced.unbind(1))
 	
 func bounced():

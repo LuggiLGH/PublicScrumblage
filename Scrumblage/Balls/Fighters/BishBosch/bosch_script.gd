@@ -27,12 +27,10 @@ func spawn_saw():
 	var dir = Vector2.RIGHT.rotated(rotater.rotation)
 	var newf = spawn_thing(res)
 	
-	await newf.ready
 	newf.set_velocity(dir*800)
 	
 	var script = newf.get_node("SawbladeScript")
 	vacumn.connect(script.vacc)
-	
 		
 func _physics_process(delta):
 	if HitstopManager.hitstopped:

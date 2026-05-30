@@ -297,6 +297,9 @@ offset_top = 240.0
 offset_right = -437.0
 offset_bottom = 280.0
 
+[node name="Chart" parent="VsSplash/SPLASHART/AlignmentChart" index="0" unique_id=858608945]
+modulate = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
 [node name="WinSpeech" type="Node" parent="." unique_id=1137886210]
 
 [node name="WinBubble" type="Node2D" parent="WinSpeech" unique_id=347726285]

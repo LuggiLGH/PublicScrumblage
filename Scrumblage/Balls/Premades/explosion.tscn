@@ -96,6 +96,7 @@ groups = Array[String]([])
 velocity = 0.0
 bounce_speed_boost = 0.0
 bouncable = false
+ball_collide = false
 wall_collide = false
 
 [node name="ExplosionScript" type="Node" parent="." unique_id=815719418]

@@ -61,6 +61,9 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_fgf5u")]
 ball = NodePath("..")
 
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("5_xcap3")
 
@@ -234,7 +237,7 @@ scale = Vector2(0.92, 0.92)
 texture = ExtResource("21_dhksa")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.88639486, 0.06506853, 0.038962737, 1)
+modulate = Color(0.88537747, 0.06499384, 0.038918015, 1)
 grid_value = Vector2(0.9655172, 0.0068965517)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]

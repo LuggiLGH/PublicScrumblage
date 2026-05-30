@@ -36,8 +36,9 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_wvth6")
 groups = Array[String](["Projectile", "AntiDeflect"])
-velocity = 1000.0
+velocity = 3500.0
 bounce_speed_boost = 0.0
+ball_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
 script = ExtResource("2_n8daj")
@@ -57,8 +58,10 @@ script = ExtResource("6_srg7g")
 ball = NodePath("../..")
 damage = 1.0
 knockback = 0.0
+directional_strength = 0.215
 self_knockback = 0.0
 crit_chance = 0.0
+hitstop_scale = 0.108
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
 shape = SubResource("CircleShape2D_d0mkl")
@@ -67,22 +70,21 @@ debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
 [node name="ClashBouncer" type="Node" parent="BulletHitbox" unique_id=968759462 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_s4ky5")
 ball = NodePath("../..")
+ignorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
 shape = SubResource("CircleShape2D_75wk7")
 
-[node name="Visuals" parent="." unique_id=487229136 instance=ExtResource("7_m4tid")]
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_m4tid")]
+ball = NodePath("..")
 
-[node name="BallMovementSync" type="Node" parent="Visuals" unique_id=1935402339 node_paths=PackedStringArray("ball")]
-script = ExtResource("11_2fhr6")
-ball = NodePath("../..")
-
-[node name="TeamColor" parent="Visuals" index="1" unique_id=1460291321]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 rotation = 1.5707964
 scale = Vector2(1.18, 1.1)
 texture = ExtResource("8_fmrft")
+ball = NodePath("../..")
 
-[node name="AnimationPlayer" parent="Visuals" index="2" unique_id=984181658]
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
 hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
@@ -96,9 +98,13 @@ position = Vector2(1.2499962, 0)
 rotation = 1.5707964
 texture = ExtResource("11_fmrft")
 
-[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732]
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
 visible = false
 disable = true
+
+[node name="BallMovementSync" type="Node" parent="Visuals" unique_id=1935402339 node_paths=PackedStringArray("ball")]
+script = ExtResource("11_2fhr6")
+ball = NodePath("../..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]

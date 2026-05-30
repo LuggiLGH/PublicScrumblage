@@ -125,7 +125,7 @@ var team :int
 ## Flag that deletes ball object on defeat.
 @export var delete_on_defeat:bool=true
 
-@export_category("Boundaries")
+@export_category("Physics")
 
 ## The object will collide with other balls
 @export var ball_collide:bool=true
@@ -137,6 +137,8 @@ var team :int
 ## Flag will make ball jump past ceiling when it has a gravity value
 @export var grav_ignore_ceiling:bool = true
 
+
+@export_category("Misc")
 ## Id a ball can have to enable/disable alternate looks or behaviours
 ## Reference this flag in behaviour script!
 @export var skin:String = "Default"

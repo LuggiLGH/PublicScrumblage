@@ -73,6 +73,8 @@ func _process(delta):
 
 func on_leave():
 	super()
+	if is_instance_valid(baller)==false:
+		return
 	baller.stat_controller.remove_modifier("FREEZED")
 	baller.stat_controller.remove_modifier("FREEZE_SLOW")
 	

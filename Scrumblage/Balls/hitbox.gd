@@ -47,8 +47,9 @@ func _enter_tree():
 
 		stat_controller.set_base_stat(stat_name+".tick_wait",tick_wait)
 		stat_controller.set_base_stat(stat_name+".active",active)
-		stat_controller.set_base_stat(stat_name+".collision_disabled",collision_list[0].disabled)
-		stat_controller.set_base_stat(stat_name+".collision_scale",collision_list[0].scale)
+		if collision_list.size()>0:
+			stat_controller.set_base_stat(stat_name+".collision_disabled",collision_list[0].disabled)
+			stat_controller.set_base_stat(stat_name+".collision_scale",collision_list[0].scale)
 
 func update_stats(stat_id,new_val):
 	if stat_id == stat_name+".active":

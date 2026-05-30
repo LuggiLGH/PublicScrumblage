@@ -1,8 +1,6 @@
-[gd_scene format=3 uid="uid://dcq7yvyc2rpyt"]
+[gd_scene format=3 uid="uid://d3rn4u0mek160"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_rf748"]
-[ext_resource type="PackedScene" uid="uid://ds0h6vx61y1px" path="res://Balls/Teams/BaywatchTeam.tscn" id="2_q2xdp"]
-[ext_resource type="PackedScene" uid="uid://dpj46fe1bkeww" path="res://Balls/Teams/HeavenlyBustersTeam.tscn" id="3_dtlii"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_2g1vc"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_cwe3f"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="6_medjr"]
@@ -98,8 +96,6 @@ color_initial_ramp = SubResource("GradientTexture1D_24w15")
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_rf748")
-team_1_res = ExtResource("2_q2xdp")
-team_2_res = ExtResource("3_dtlii")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0

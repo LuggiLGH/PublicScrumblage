@@ -133,7 +133,6 @@ func hit_reg(data):
 		if vfx_particle!=null:
 			var particle = ParticleSpawner._spawn_particle_effect(load(vfx_particle),ball.global_position,vfx_particle_dir)
 			
-		ball.got_hit.emit()
 		var critted=false
 		var reduced=false
 		##Check if it crits
