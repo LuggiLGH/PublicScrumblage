@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_l4mo1"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_sj1e5"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_usgql"]
-[ext_resource type="Texture2D" uid="uid://d3b8f1lu58aaf" path="res://Balls/Fighters/Beta_alt/betaalt.png" id="6_7wvrt"]
-[ext_resource type="Texture2D" uid="uid://dyydyuws8pe3e" path="res://Balls/Fighters/Beta_alt/beta3alt.png" id="8_qvnnk"]
+[ext_resource type="Texture2D" uid="uid://dnrja3v084otl" path="res://Balls/Fighters/Beta_alt/betaaltboss.png" id="7_t4oes"]
+[ext_resource type="Texture2D" uid="uid://q5lgta040uge" path="res://Balls/Fighters/Beta_alt/beta3altboss.png" id="8_7eooa"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="9_104dh"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="13_xc2vp"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="14_vvfev"]
@@ -21,9 +21,9 @@
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="21_ti66b"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="22_ocxjq"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="23_6iral"]
-[ext_resource type="Texture2D" uid="uid://gb4fgva2e0ag" path="res://Balls/Fighters/Beta_alt/not_beta_2.png" id="23_l4mo1"]
 [ext_resource type="PackedScene" uid="uid://7meckvgvv1kl" path="res://GameStuff/BossStuff/boss_stat_display.tscn" id="23_lvkx8"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="24_isl1g"]
+[ext_resource type="Texture2D" uid="uid://b8crouxug0gpm" path="res://Balls/Fighters/Beta_alt/not_beta_2 - Copy.png" id="24_yt1xn"]
 [ext_resource type="AudioStream" uid="uid://ch56as1p2w6vm" path="res://Balls/Fighters/Beta_alt/name_beta.wav" id="25_e7g8j"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -35,6 +35,9 @@ size = Vector2(61.538, 88.462)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6d571"]
 size = Vector2(52.915916, 79.616)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sj1e5"]
+size = Vector2(40.524284, 46.47345)
 
 [node name="AltBetaBall" type="RigidBody2D" unique_id=1651906983]
 collision_layer = 112
@@ -75,17 +78,17 @@ ball = NodePath("..")
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("6_7wvrt")
+texture = ExtResource("7_t4oes")
 
 [node name="Rampage" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=2113720760]
 visible = false
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("8_qvnnk")
+texture = ExtResource("8_7eooa")
 script = ExtResource("9_104dh")
 locked_visual = true
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-texture = ExtResource("6_7wvrt")
+texture = ExtResource("7_t4oes")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 rotation = 0.05353478
@@ -149,21 +152,26 @@ ball = NodePath("../../../..")
 position = Vector2(0, -8.7422904e-08)
 
 [node name="Weapon4" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/WeaponVisual" unique_id=216008777]
-position = Vector2(230, 40.999985)
-rotation = 1.9750066
+position = Vector2(222, -53.000015)
+rotation = 1.1248941
 scale = Vector2(0.2450346, 0.2450346)
 texture = ExtResource("18_ijsi0")
 
 [node name="Weapon3" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/WeaponVisual" unique_id=514091813]
-position = Vector2(230, 29)
-rotation = 1.7197547
+position = Vector2(199.00002, 89.99999)
+rotation = 2.4874156
 scale = Vector2(0.36, 0.36)
 texture = ExtResource("18_ijsi0")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=10042346]
-position = Vector2(229.99998, 30.999979)
-rotation = 0.1274356
+position = Vector2(202.99998, 90.99999)
+rotation = 0.7987112
 shape = SubResource("RectangleShape2D_6d571")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=1689759573]
+position = Vector2(218.49997, -52.50002)
+rotation = -0.5706377
+shape = SubResource("RectangleShape2D_sj1e5")
 
 [node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=440996576 node_paths=PackedStringArray("ball")]
 script = ExtResource("19_axn3s")
@@ -218,7 +226,7 @@ offset_bottom = 76.0
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
 offset_top = -20.0
 offset_bottom = 110.0
-texture = ExtResource("6_7wvrt")
+texture = ExtResource("7_t4oes")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 offset_left = 1697.0
@@ -236,7 +244,7 @@ offset_left = -429.0
 offset_top = -401.0
 offset_right = 634.0
 offset_bottom = 981.0
-texture = ExtResource("23_l4mo1")
+texture = ExtResource("24_yt1xn")
 
 [node name="AlignmentChart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1935891313]
 visible = false
