@@ -269,7 +269,7 @@ func _physics_process(delta):
 				sc.set_base_stat("HitboxBullet.active",false)
 			bulletstorm -= 1
 		if ultimate <= 0:
-			meter_manager.gain_meter(0.05 + 1.75*(ultimatestack/100.0 )+ 0.1*(1.0-(current_hp/100.0)) )
+			meter_manager.gain_meter(0.04 + 1.75*(ultimatestack/100.0 )+ 0.1*(1.0-(current_hp/100.0)) )
 		if hitcru:
 			sc.set_base_stat("Hitbox.active",false)
 			if $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".scale.x > 0.0:
