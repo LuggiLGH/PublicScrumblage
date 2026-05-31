@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_yt1xn"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="2_7eooa"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="2_sj1e5"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_t4oes"]
 [ext_resource type="Script" uid="uid://drg52e1tr56vw" path="res://Balls/Fighters/Beta_alt/altbeta_script.gd" id="3_lvkx8"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_l4mo1"]
@@ -50,8 +51,8 @@ particle_flag_disable_z = true
 emission_shape = 1
 emission_sphere_radius = 80.0
 gravity = Vector3(0, 20, 0)
-scale_min = 0.29999998
-scale_max = 0.5
+scale_min = 0.19999999
+scale_max = 0.39999998
 scale_curve = SubResource("CurveTexture_wa7vk")
 color_ramp = SubResource("GradientTexture1D_usgql")
 
@@ -81,12 +82,15 @@ script = ExtResource("1_yt1xn")
 velocity = 360.0
 normalizer_speed_down = 30.0
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1629763131]
+[node name="Scaler" type="Node2D" parent="." unique_id=15116225 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_sj1e5")
+ball = NodePath("..")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Scaler" unique_id=1629763131]
 z_index = -1
-amount = 6
+amount = 12
 texture = ExtResource("2_7eooa")
 lifetime = 2.0
-explosiveness = 0.34
 process_material = SubResource("ParticleProcessMaterial_qvnnk")
 
 [node name="ContactDamage" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]
@@ -234,7 +238,7 @@ trigger_chance = 0.3
 [node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("22_ocxjq")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 2000.0
+max_health = 500.0
 
 [node name="Decreaser" type="Node" parent="HealthManager" unique_id=1549778634]
 script = ExtResource("20_yt1xn")
@@ -306,7 +310,9 @@ grid_value = Vector2(0, 0.33793104)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(444730092, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.31764707, 0.4862745, 0.30588236, 1)
-text = "\"Sorry little but I need back. to get back.\""
+offset_top = -76.0
+offset_bottom = 303.0
+text = "\"GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET\""
 
 [node name="BossDisplay" parent="StatsUI" unique_id=750446237 node_paths=PackedStringArray("meterbar", "health_chaser") instance=ExtResource("23_lvkx8")]
 offset_left = 164.0

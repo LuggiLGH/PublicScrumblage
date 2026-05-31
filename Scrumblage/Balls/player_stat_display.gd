@@ -15,6 +15,7 @@ class_name BStatDisplay
 @onready var armor: TextureProgressBar = $BattleBar/Healthbar/Armor
 
 signal max_health
+signal readied
 
 func group_add():
 	add_to_group("BStats")
@@ -28,6 +29,7 @@ func _ready():
 	health_manager.hitprocessor.set_damage_scale.connect(update_resistance)
 	ball.set_dodge_rate.connect(update_dodge_rate)
 	hit_processor.set_immune.connect(_update_bar_color.unbind(1))
+	readied.emit()
 
 func update_resistance(value):
 	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))

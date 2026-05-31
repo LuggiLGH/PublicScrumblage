@@ -38,14 +38,65 @@ var round_ongoing=false
 
 signal round_set
 
+var extra_lives :Dictionary = {}
+var downed:Array = []
+
+signal update_extra_lives
+
+func set_extra_lives(ball:BallBodyBase,count:int):
+	extra_lives[ball]=count
+	update_extra_lives.emit(ball,count)
+
 func _ready() -> void:
 	await get_tree().process_frame
 	round_set.emit()
-	
 
-func process_death(ball:BallBodyBase):
-	ball.queue_free()
+func log_revived(ball:BallBodyBase):
+	downed.erase(ball)
+
+func log_downed(ball:BallBodyBase):
+	downed.append(ball)
 	
+	var team_checker:Dictionary = {}
+	for i in get_tree().get_nodes_in_group("Main"):
+		if !team_checker.keys().has(i.team):
+			team_checker[i.team]=[]
+		team_checker[i.team].append(i)
+	
+	var down_count=0
+	for i in downed:
+		if i.team==ball.team:
+			down_count+=1
+	if team_checker[ball.team].size()==down_count:
+		var id = ball.team
+		for i in downed:
+			if i.team==id:
+				i.queue_free()
+
+func check_downeds():
+	var team_checker:Dictionary = {}
+	for i in get_tree().get_nodes_in_group("Main"):
+		if !team_checker.keys().has(i.team):
+			team_checker[i.team]=[]
+		team_checker[i.team].append(i)
+	for i in team_checker.keys():
+		var check=false
+		for x in team_checker[i]:
+			if !x.reviving:
+				check=true
+		if check==false:
+			for x in team_checker[i]:
+				x.queue_free()
+				
+func process_death(ball:BallBodyBase):
+	var x_lives = extra_lives.get(ball,0)
+	if x_lives>0:
+		set_extra_lives(ball,x_lives-1)
+		ball.revive_sequence()
+	else:
+		ball.queue_free()
+		await get_tree().process_frame
+		check_downeds()
 	
 func start_music():
 	match Global.skin_mode:

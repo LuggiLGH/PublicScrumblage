@@ -60,7 +60,7 @@ func dir_closest_ball(ball,default_val =Vector2.ZERO):
 	var closest_dist = INF
 
 	for b:BallBodyBase in group:
-		if b.team == ball.team or b.is_in_group("Invisible")or b.is_in_group("Petrified") or b.enabled==false:
+		if b.team == ball.team or b.is_in_group("Invisible")or b.is_in_group("Petrified") or b.enabled==false or b.reviving:
 			continue
 
 		var d = ball.global_position.distance_to(b.global_position)
@@ -88,7 +88,7 @@ func closest_ball(ball):
 	var closest_dist = INF
 
 	for b:BallBodyBase in group:
-		if b.team == ball.team or b.is_in_group("Invisible")or b.is_in_group("Petrified") or b.enabled==false:
+		if b.team == ball.team or b.is_in_group("Invisible")or b.is_in_group("Petrified") or b.enabled==false or b.reviving:
 			continue
 
 		var d = ball.global_position.distance_to(b.global_position)

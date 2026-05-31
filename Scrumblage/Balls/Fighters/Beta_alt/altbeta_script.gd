@@ -8,7 +8,6 @@ var active=false
 func _ready():
 	super()
 	sc=ball.stat_controller
-	meter_manager.meter=99
 	ball.bounce.connect(shake)
 	update_scale()
 	looper.trigger.connect(spawn_betaling)
@@ -38,13 +37,12 @@ func update_scale():
 	
 	aggressive.effect_offset = 80 * (1 + scl * s)
 	#sc.set_base_stat("HitProcessor.damage_scale", 1.0 - min(0.5,0.5 * s))
-	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.5*scaler())
+	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.65*scaler())
 	
 	var speed = max(base_speed / (1.0 + s * 0.5), min_speed)
 	if not active:
 		sc.set_base_stat("Ball.velocity", speed)
 	additional_damage = floor(s)
-	print(additional_damage)
 	if active:
 		sc.set_base_stat("HitboxDamager.damage", ability_damage+additional_damage)
 	else:
@@ -53,7 +51,7 @@ const BALL_BALTMINION = preload("uid://bsd3phtfung5n")
 @onready var health_manager: HealthManager = $"../HealthManager"
 
 func spawn_betaling():
-	if health_manager.health<78:
+	if health_manager.health<250:
 		var thing=spawn_thing(BALL_BALTMINION)
 
 func _physics_process(delta):
@@ -85,6 +83,7 @@ func scaler():
 var runthrough=true
 func ability():
 	if active==false:
+		SoundQueue.play("res://Balls/Fighters/Beta_alt/beta raor.wav")
 		if runthrough:
 			ball.bouncable=false
 		default.set_visual("Rampage")
@@ -97,7 +96,7 @@ func ability():
 		sc.set_base_stat("Rotater.rotation_rate",10)
 		sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 		sc.set_base_stat("Ball.velocity",750)
-		sc.set_base_stat("HitboxDamager.crit_chance",0.25)
+		sc.set_base_stat("HitboxDamager.crit_chance",0.0)
 		sc.set_base_stat("Ball.self_knockback",0.0)
 		sc.set_base_stat("HitboxDamager.knockback",10.0)
 		sc.set_base_stat("HitboxDamager.self_knockback",0.0)

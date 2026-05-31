@@ -45,7 +45,7 @@ var boss_music = {
 }
 
 func _ready():
-	offseter = 146.0
+	offseter = 150.0
 	Global.game_mode=Global.GAME_MODES.DUO
 	EventManager.round_time = 180
 	Global.team_fight = true
@@ -86,6 +86,7 @@ func _ready():
 		MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
 
 	EventManager.start_round()
+	
 
 func setup_names(arts):
 	#$VS/Left/FlameLeft/SplashName.text = raid_team.team_name.to_upper()
@@ -98,6 +99,7 @@ func setup_team():
 		add_child(b)
 		b.set_team(1)
 		p1a["BALL"] = b
+		EventManager.set_extra_lives(b,1)
 
 	if ball1b_res:
 		var b = ball1b_res.instantiate()
@@ -105,6 +107,7 @@ func setup_team():
 		add_child(b)
 		b.set_team(1)
 		p1b["BALL"] = b
+		EventManager.set_extra_lives(b,1)
 
 	if ball1c_res:
 		var b = ball1c_res.instantiate()
@@ -112,6 +115,7 @@ func setup_team():
 		add_child(b)
 		b.set_team(1)
 		p1c["BALL"] = b
+		EventManager.set_extra_lives(b,1)
 
 func setup_boss():
 	if boss_res:
@@ -313,16 +317,13 @@ func setup_stats():
 			continue
 		
 		i.scale=Vector2(1,1)*1.15
-		i.position = b_stat_marker.position + Vector2(
-			0,
-			counter* offseter
-		)
+		i.position = b_stat_marker.position + Vector2(0,counter* offseter)
 		counter+=1
 	
 	
 	
 	#print(boss_stats)
-	boss_stats.position = Vector2(-55, -128)
+	boss_stats.position = Vector2(-55, -115)
 
 func setup_quotes():
 	quotes = get_tree().get_nodes_in_group("TeamWinQuote")

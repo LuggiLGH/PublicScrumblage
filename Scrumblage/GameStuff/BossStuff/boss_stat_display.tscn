@@ -45,7 +45,7 @@ offset_top = 311.0
 offset_right = 40.0
 offset_bottom = 351.0
 script = ExtResource("1_06dbq")
-status_displayer = NodePath("BattleBar/StatusDisplayer")
+status_displayer = NodePath("DescriptionBox/StatusDisplayer")
 
 [node name="DescriptionBox" type="Control" parent="." unique_id=624450934]
 light_mask = 0
@@ -101,6 +101,23 @@ label_settings = SubResource("LabelSettings_hh7eg")
 horizontal_alignment = 2
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="StatusDisplayer" type="Control" parent="DescriptionBox" unique_id=1807674758]
+light_mask = 0
+anchors_preset = 0
+offset_left = -97.0
+offset_top = 453.0
+offset_right = -97.0
+offset_bottom = 453.0
+script = ExtResource("13_oswna")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DescriptionBox/StatusDisplayer" unique_id=1943492850]
+light_mask = 0
+layout_mode = 0
+offset_top = 2.0
+offset_right = 511.0
+offset_bottom = 48.0
+theme_override_constants/separation = 6
 
 [node name="BattleBar" type="Control" parent="." unique_id=846234039]
 light_mask = 0
@@ -235,29 +252,12 @@ vertical_alignment = 1
 [node name="Icon" type="TextureRect" parent="BattleBar" unique_id=735791092]
 light_mask = 0
 layout_mode = 0
-offset_left = -92.0
-offset_top = -80.0
-offset_right = 38.0
-offset_bottom = 50.0
-scale = Vector2(1.2, 1.2)
+offset_left = -91.0
+offset_top = -99.0
+offset_right = 39.0
+offset_bottom = 31.0
+scale = Vector2(1.1, 1.1)
 pivot_offset = Vector2(55, 55)
 texture = ExtResource("12_06dbq")
 expand_mode = 1
 script = ExtResource("13_v2ws6")
-
-[node name="StatusDisplayer" type="Control" parent="BattleBar" unique_id=1807674758]
-light_mask = 0
-anchors_preset = 0
-offset_left = 50.0
-offset_top = 45.0
-offset_right = 50.0
-offset_bottom = 45.0
-script = ExtResource("13_oswna")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="BattleBar/StatusDisplayer" unique_id=1943492850]
-light_mask = 0
-layout_mode = 0
-offset_top = 2.0
-offset_right = 511.0
-offset_bottom = 48.0
-theme_override_constants/separation = 6

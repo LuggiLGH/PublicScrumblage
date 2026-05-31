@@ -200,6 +200,19 @@ func dodge_effect():
 func _physics_process(delta: float) -> void:
 	dodge_scale=clampf(dodge_scale+delta*0.5,0,1)
 
+const REVIVE_SYSTEM = preload("uid://bxcky5aigg02k")
+var reviving=false
+
+
+func revive_sequence():
+	stat_controller.set_base_stat("Global.Enabled",false)
+	reviving=true
+	var add=REVIVE_SYSTEM.instantiate()
+	add.ball=self
+	EventManager.log_downed(self)
+	add_child(add)
+	
+
 ## Set up main elements
 func _enter_tree():
 	##Trigger something died in EventManager when we leave tree
@@ -241,6 +254,9 @@ func _enter_tree():
 
 ##Delete our object if delete_on_defeat is enabled
 func destruction():
+	if reviving:
+		return
+		
 	if delete_on_defeat:
 		EventManager.process_death(self)
 
@@ -277,7 +293,6 @@ func _ready():
 		
 ## Emitted when we are readied, means our variables and stuff are ready to be referenced
 signal readied
-
 ## Update our variables based off stat_controller
 func update_stats(stat_name,new_val):
 	match stat_name:
@@ -377,6 +392,15 @@ func set_velocity(val):
 ## Function to add velocity value
 func add_velocity(val):
 	stat_controller.set_base_stat("Ball.linear_velocity",get_velocity()+val)
+
+signal revive
+func revive_function():
+	stat_controller.set_base_stat("HealthManager.health",stat_controller.get_stat("HealthManager.max_health"))
+	reviving=false
+	stat_controller.set_base_stat("Global.Enabled",true)
+	EventManager.log_revived(self)
+	revive.emit()
+	SoundQueue.play("res://Sounds/power-up_F_major.wav")
 
 ## Function called every physics frame
 ## Uses normalizer rate to make the physics velocity match velocity variable

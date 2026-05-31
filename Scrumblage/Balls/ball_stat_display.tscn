@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://cpnf3mthdow5k" path="res://Balls/status_displayer.gd" id="10_ocmt4"]
 [ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="11_xnscd"]
 [ext_resource type="Script" uid="uid://db6o5mlii3s5b" path="res://GameStuff/icon_skin_swapper.gd" id="12_0hkb3"]
+[ext_resource type="PackedScene" uid="uid://c25x7u31xmpjq" path="res://Balls/xtra_lives.tscn" id="12_dgdbg"]
 [ext_resource type="AudioStream" uid="uid://e32lcme03dmb" path="res://Balls/ModdedFighters/Smacky/name_smacky.wav" id="12_ocmt4"]
 [ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="13_8w5aq"]
 [ext_resource type="Texture2D" uid="uid://dfpqng34pkdfm" path="res://Assets/VsTemplate.png" id="13_ocmt4"]
@@ -21,6 +22,7 @@
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="15_ocmt4"]
 
 [sub_resource type="SystemFont" id="SystemFont_nmyaw"]
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
 font = SubResource("SystemFont_nmyaw")
@@ -247,6 +249,10 @@ pivot_offset = Vector2(55, 55)
 texture = ExtResource("4_jklxh")
 expand_mode = 1
 script = ExtResource("12_0hkb3")
+
+[node name="XtraLives" parent="BattleBar" unique_id=230147484 node_paths=PackedStringArray("stat_controller") instance=ExtResource("12_dgdbg")]
+position = Vector2(-3, 99)
+stat_controller = NodePath("../..")
 
 [node name="StatusDisplayer" type="Control" parent="BattleBar" unique_id=1807674758]
 light_mask = 0

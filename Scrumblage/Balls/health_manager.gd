@@ -58,6 +58,7 @@ func _ready():
 	stat_controller.add_alias("HealthManager.armor", "HealthManager.armor")
 	
 	EventManager.round_end.connect(decay_destruct)
+	ball.revive.connect(revive_function)
 
 
 var decay_val=0
@@ -175,3 +176,8 @@ func check_dead(health):
 		zero_health.emit()
 			
 var special_dead = false
+
+
+func revive_function():
+	special_dead=false
+	return

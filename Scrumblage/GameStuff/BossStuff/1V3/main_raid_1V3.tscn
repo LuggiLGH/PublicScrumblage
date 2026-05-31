@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
 [ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_urx6i"]
 [ext_resource type="PackedScene" uid="uid://bo3ssenkwo76p" path="res://Balls/Fighters/Beta_alt/ball_beta_alt.tscn" id="2_uwdm0"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="3_spedn"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
+[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="4_urx6i"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o44fx"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_2rbr1"]
@@ -26,7 +28,7 @@ bounce = 1.0
 size = Vector2(1040, 2264)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
-size = Vector2(3927.5, 650)
+size = Vector2(8034.5, 650)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5vtv2"]
 size = Vector2(3913.0762, 650)
@@ -106,9 +108,9 @@ fill_to = Vector2(0.47350428, 1)
 [node name="MainRaid" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_h2w3j")
 boss_res = ExtResource("2_uwdm0")
-ball1a_res = ExtResource("2_urx6i")
+ball1a_res = ExtResource("3_spedn")
 ball1b_res = ExtResource("2_urx6i")
-ball1c_res = ExtResource("2_urx6i")
+ball1c_res = ExtResource("4_urx6i")
 
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
@@ -154,17 +156,26 @@ light_mask = 0
 z_index = -7
 offset_left = -141.0
 offset_top = -99.07637
-offset_right = 1483.0
-offset_bottom = 1093.9236
+offset_right = 1485.0
+offset_bottom = 1058.9236
+color = Color(0.7817457, 0.88292295, 0.86553365, 1)
+
+[node name="StageBorder2" type="ColorRect" parent="Arena/StageBorder2" unique_id=1948539731]
+light_mask = 0
+layout_mode = 0
+offset_left = 818.0
+offset_top = 1155.0
+offset_right = 1626.0
+offset_bottom = 1625.0
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 
 [node name="StageBackground" type="TextureRect" parent="Arena" unique_id=73240295]
 light_mask = 32
 z_index = -7
 offset_left = -104.0
-offset_top = 77.92363
+offset_top = 62.92363
 offset_right = 1443.0
-offset_bottom = 1059.9236
+offset_bottom = 1027.9236
 texture = ExtResource("7_o44fx")
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
@@ -175,7 +186,7 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Cieling" type="CollisionShape2D" parent="Arena/Ciel" unique_id=1649028588]
-position = Vector2(-15.0000305, 0)
+position = Vector2(0, 83)
 shape = SubResource("RectangleShape2D_lbak1")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -186,17 +197,17 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="LeftWall" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1248243036]
-position = Vector2(268.07635, -429)
+position = Vector2(2147.0764, -428.9999)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="RightWayy" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=503166024]
-position = Vector2(136.3263, 1768)
+position = Vector2(2189.8264, 1768)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="LeftWall2" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=312675012]
-position = Vector2(2288.0764, 549)
+position = Vector2(6195.076, 549.00037)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_5vtv2")
 debug_color = Color(0, 0.6, 0.69803923, 0)
@@ -208,7 +219,7 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Ground" type="CollisionShape2D" parent="Arena/Ground" unique_id=510655395]
-position = Vector2(-1593.9235, 654.99994)
+position = Vector2(-1561.9235, 654.99994)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -244,7 +255,7 @@ shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
-position = Vector2(-137, 971)
+position = Vector2(-137, 946)
 
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
 position = Vector2(655, 771)
@@ -294,19 +305,20 @@ offset_bottom = 1281.0
 metadata/_edit_use_anchors_ = true
 
 [node name="SplashName" type="Label" parent="VS/Left/FlameLeft" unique_id=610936717]
+visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.07857256
 anchor_top = 0.43815637
 anchor_right = 0.07857256
-anchor_bottom = 0.4381564
+anchor_bottom = 0.0017528868
 offset_left = 332.5534
 offset_top = 491.30255
 offset_right = 1642.5535
 offset_bottom = 1392.3025
 theme_override_fonts/font = SubResource("FontVariation_741lk")
-text = "TEAMNAME"
+text = "RAIDBOSS"
 label_settings = SubResource("LabelSettings_q68gq")
 horizontal_alignment = 1
 autowrap_mode = 1
@@ -415,7 +427,7 @@ anchors_preset = -1
 anchor_left = -0.01272168
 anchor_top = 1.5425928
 anchor_right = -0.01272168
-anchor_bottom = 1.5425928
+anchor_bottom = -0.19191617
 offset_left = 93.08252
 offset_top = -370.00003
 offset_right = 1403.0825
