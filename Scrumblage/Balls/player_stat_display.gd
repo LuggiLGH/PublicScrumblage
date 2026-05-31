@@ -9,7 +9,7 @@ class_name BStatDisplay
 @onready var frailbar:Node = $BattleBar/Healthbar/Frail
 @export var meterbar:Node
 @export var health_chaser:TextureProgressBar
-@onready var status_displayer: Control = $BattleBar/StatusDisplayer
+@export var status_displayer: Control
 @onready var overhealth: TextureProgressBar = $BattleBar/Healthbar/Overhealth
 
 @onready var armor: TextureProgressBar = $BattleBar/Healthbar/Armor

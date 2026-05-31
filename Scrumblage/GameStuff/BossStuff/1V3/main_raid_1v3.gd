@@ -45,6 +45,7 @@ var boss_music = {
 }
 
 func _ready():
+	offseter = 146.0
 	Global.game_mode=Global.GAME_MODES.DUO
 	EventManager.round_time = 180
 	Global.team_fight = true
@@ -266,7 +267,7 @@ func winner_display():
 		.set_ease(Tween.EASE_OUT)
 		boss_banner_tween.parallel().tween_property(boss_banner, 'position:y', boss_banner.position.y - 65, 0.5)
 		await get_tree().create_timer(0.5)
-		boss_quotes[4].fade_in()
+		boss_quotes[3].fade_in()
 
 		#var tween = get_tree().create_tween()
 		#tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Boss, "global_position", $VS/Boss.global_position + Vector2(0, -offsetter), delay)
@@ -311,7 +312,7 @@ func setup_stats():
 			i.visible=false
 			continue
 		
-		#i.scale=Vector2(1,1)*1.1
+		i.scale=Vector2(1,1)*1.15
 		i.position = b_stat_marker.position + Vector2(
 			0,
 			counter* offseter
@@ -321,7 +322,7 @@ func setup_stats():
 	
 	
 	#print(boss_stats)
-	boss_stats.position = Vector2(-75, -225)
+	boss_stats.position = Vector2(-55, -128)
 
 func setup_quotes():
 	quotes = get_tree().get_nodes_in_group("TeamWinQuote")

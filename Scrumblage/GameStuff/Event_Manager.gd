@@ -43,6 +43,10 @@ func _ready() -> void:
 	round_set.emit()
 	
 
+func process_death(ball:BallBodyBase):
+	ball.queue_free()
+	
+	
 func start_music():
 	match Global.skin_mode:
 		"Summer":

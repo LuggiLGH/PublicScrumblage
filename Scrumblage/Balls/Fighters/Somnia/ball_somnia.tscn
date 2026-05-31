@@ -36,7 +36,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ak8ts"]
-size = Vector2(120, 38)
+size = Vector2(118, 30)
 
 [node name="SomniaBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -95,7 +95,7 @@ scale = Vector2(2.7730496, 3)
 color = Color(0.08415843, 0.27874264, 0.20616633, 1)
 energy = 0.6
 blend_mode = 1
-range_item_cull_mask = 33
+range_item_cull_mask = 32
 texture = ExtResource("15_ak8ts")
 
 [node name="Area2D" type="Area2D" parent="VisionRotater" unique_id=392973005]
@@ -155,7 +155,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(112, 0)
+position = Vector2(111, 0)
 shape = SubResource("RectangleShape2D_ak8ts")
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
@@ -221,8 +221,8 @@ light_mask = 1024
 layout_mode = 0
 offset_left = -494.0
 offset_top = -391.0
-offset_right = 570.2106
-offset_bottom = 1113.2106
+offset_right = 507.0526
+offset_bottom = 1057.4211
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("22_iodn5")
 expand_mode = 4

@@ -2,20 +2,17 @@
 
 [ext_resource type="Script" uid="uid://ump2riesa4lk" path="res://GameStuff/BossStuff/boss_stat_display.gd" id="1_06dbq"]
 [ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="2_emmkr"]
-[ext_resource type="SystemFont" uid="uid://bxrthawt77otl" path="res://SystemFont.tres" id="3_j5koa"]
 [ext_resource type="Texture2D" uid="uid://c02icu7mfdkdx" path="res://Assets/FolderDescription.png" id="4_g6ybo"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="5_xkxel"]
+[ext_resource type="FontFile" uid="uid://cx73pa2hqwjkg" path="res://Assets/ua-cadet.ttf" id="6_gj8kt"]
 [ext_resource type="Texture2D" uid="uid://s0mky8uigg8h" path="res://GameStuff/BossStuff/bossbarmeter.png" id="6_jltqy"]
 [ext_resource type="Script" uid="uid://bxxpfuddxn8uk" path="res://UI/ui_healthbar.gd" id="7_ub5yd"]
 [ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://Fonts/FolderFont.tres" id="9_68e4q"]
 [ext_resource type="Texture2D" uid="uid://rslgmbtxn6ow" path="res://GameStuff/BossStuff/bossbar.png" id="9_v2ws6"]
 [ext_resource type="PackedScene" uid="uid://6ouldejokie4" path="res://UI/plate_manager.tscn" id="10_tltsl"]
+[ext_resource type="Texture2D" uid="uid://dlbvkn6bn0xx2" path="res://Assets/jane.png" id="12_06dbq"]
 [ext_resource type="Script" uid="uid://cpnf3mthdow5k" path="res://Balls/status_displayer.gd" id="13_oswna"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
-font = ExtResource("3_j5koa")
-font_size = 34
-font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
+[ext_resource type="Script" uid="uid://db6o5mlii3s5b" path="res://GameStuff/icon_skin_swapper.gd" id="13_v2ws6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_t2r4s"]
 line_spacing = -3.0
@@ -33,7 +30,13 @@ font = SubResource("SystemFont_xnscd")
 font_size = 34
 font_color = Color(0.9025, 0.95, 0.95, 0.6901961)
 
-[node name="BossDisplay" type="Control" unique_id=750446237]
+[sub_resource type="LabelSettings" id="LabelSettings_jltqy"]
+font = ExtResource("6_gj8kt")
+font_size = 34
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="BossDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("status_displayer")]
 process_mode = 1
 z_index = -5
 layout_mode = 3
@@ -42,6 +45,7 @@ offset_top = 311.0
 offset_right = 40.0
 offset_bottom = 351.0
 script = ExtResource("1_06dbq")
+status_displayer = NodePath("BattleBar/StatusDisplayer")
 
 [node name="DescriptionBox" type="Control" parent="." unique_id=624450934]
 light_mask = 0
@@ -59,18 +63,6 @@ offset_right = 636.0
 offset_bottom = 178.0
 texture = ExtResource("2_emmkr")
 stretch_mode = 2
-
-[node name="Name" type="Label" parent="DescriptionBox" unique_id=1921250255]
-light_mask = 0
-layout_mode = 0
-offset_left = 14.0
-offset_top = -1.0
-offset_right = 629.0
-offset_bottom = 57.0
-scale = Vector2(0.95, 1)
-text = "Lorem Ipsum Name"
-label_settings = SubResource("LabelSettings_fvh37")
-vertical_alignment = 1
 
 [node name="FolderDescription" type="TextureRect" parent="DescriptionBox" unique_id=579873522]
 modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
@@ -119,6 +111,7 @@ offset_right = 57.0
 offset_bottom = 104.0
 
 [node name="BBBack" type="TextureRect" parent="BattleBar" unique_id=170438548]
+visible = false
 light_mask = 0
 layout_mode = 0
 offset_left = -17.0
@@ -128,6 +121,7 @@ offset_bottom = 110.0
 texture = ExtResource("5_xkxel")
 
 [node name="Meterbar" type="TextureProgressBar" parent="BattleBar" unique_id=368834551]
+visible = false
 light_mask = 0
 layout_mode = 0
 offset_left = -23.0
@@ -142,9 +136,9 @@ tint_progress = Color(0.08548313, 0.81983453, 0.80986327, 1)
 [node name="Healthbar" type="Control" parent="BattleBar" unique_id=634706039 node_paths=PackedStringArray("ball_stat_display")]
 light_mask = 0
 anchors_preset = 0
-offset_top = -6.0
+offset_top = -87.0
 offset_right = 40.0
-offset_bottom = 34.0
+offset_bottom = -47.0
 script = ExtResource("7_ub5yd")
 ball_stat_display = NodePath("../..")
 
@@ -153,7 +147,7 @@ light_mask = 0
 layout_mode = 0
 offset_left = -6.0
 offset_top = 11.0
-offset_right = 1127.0
+offset_right = 1452.0
 offset_bottom = 75.0
 step = 0.01
 value = 100.0
@@ -203,17 +197,18 @@ light_mask = 0
 layout_mode = 0
 offset_left = -6.0
 offset_top = 11.0
-offset_right = 1127.0
+offset_right = 1452.0
 offset_bottom = 75.0
 value = 100.0
 texture_progress = ExtResource("9_v2ws6")
 tint_progress = Color(0, 0.72, 0.54, 1)
 
 [node name="HealthLabel" type="Label" parent="BattleBar/Healthbar/Healthbar" unique_id=1229604741]
+visible = false
 layout_mode = 0
 offset_left = 30.0
 offset_top = 2.0
-offset_right = 152.0
+offset_right = 1387.0
 offset_bottom = 60.0
 text = "100"
 label_settings = ExtResource("9_68e4q")
@@ -225,13 +220,38 @@ visible = false
 light_mask = 0
 layout_mode = 0
 
+[node name="Name" type="Label" parent="BattleBar" unique_id=1322474825]
+light_mask = 0
+layout_mode = 0
+offset_left = 73.0
+offset_top = -60.0
+offset_right = 688.0
+offset_bottom = -2.0
+scale = Vector2(1.85, 1.948)
+text = "Lorem Ipsum Name"
+label_settings = SubResource("LabelSettings_jltqy")
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="BattleBar" unique_id=735791092]
+light_mask = 0
+layout_mode = 0
+offset_left = -92.0
+offset_top = -80.0
+offset_right = 38.0
+offset_bottom = 50.0
+scale = Vector2(1.2, 1.2)
+pivot_offset = Vector2(55, 55)
+texture = ExtResource("12_06dbq")
+expand_mode = 1
+script = ExtResource("13_v2ws6")
+
 [node name="StatusDisplayer" type="Control" parent="BattleBar" unique_id=1807674758]
 light_mask = 0
 anchors_preset = 0
-offset_left = 92.0
-offset_top = 76.0
-offset_right = 92.0
-offset_bottom = 76.0
+offset_left = 50.0
+offset_top = 45.0
+offset_right = 50.0
+offset_bottom = 45.0
 script = ExtResource("13_oswna")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="BattleBar/StatusDisplayer" unique_id=1943492850]

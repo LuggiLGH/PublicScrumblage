@@ -93,7 +93,6 @@ func update_stats(stat_id,new_val):
 
 ## This function is called when hitting
 func direct_hit(body:BallBodyBase):
-	
 	if body.team==ball.team or direct_hit_default==false:
 		return
 	var dir 

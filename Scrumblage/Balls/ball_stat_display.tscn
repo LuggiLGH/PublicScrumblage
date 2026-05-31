@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cflklnmh6xyd" path="res://Balls/player_stat_display.gd" id="1_ylipr"]
 [ext_resource type="Texture2D" uid="uid://ccl75mln754qd" path="res://Assets/mbar.png" id="2_8j3cl"]
 [ext_resource type="Texture2D" uid="uid://bfmt6rfvrdbms" path="res://Assets/hbar.png" id="3_4hbh5"]
-[ext_resource type="SystemFont" uid="uid://bxrthawt77otl" path="res://SystemFont.tres" id="3_fos7q"]
 [ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://Fonts/FolderFont.tres" id="3_jklxh"]
 [ext_resource type="Texture2D" uid="uid://dlbvkn6bn0xx2" path="res://Assets/jane.png" id="4_jklxh"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="6_t2r4s"]
@@ -21,8 +20,10 @@
 [ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="14_fos7q"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="15_ocmt4"]
 
+[sub_resource type="SystemFont" id="SystemFont_nmyaw"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_fvh37"]
-font = ExtResource("3_fos7q")
+font = SubResource("SystemFont_nmyaw")
 font_size = 34
 font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
 
@@ -42,7 +43,7 @@ font = SubResource("SystemFont_xnscd")
 font_size = 34
 font_color = Color(0.9025, 0.95, 0.95, 0.6901961)
 
-[node name="BallStatDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("meterbar", "health_chaser")]
+[node name="BallStatDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("meterbar", "health_chaser", "status_displayer")]
 process_mode = 1
 z_index = -5
 layout_mode = 3
@@ -53,6 +54,7 @@ offset_bottom = 351.0
 script = ExtResource("1_ylipr")
 meterbar = NodePath("BattleBar/Meterbar")
 health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
+status_displayer = NodePath("BattleBar/StatusDisplayer")
 
 [node name="DescriptionBox" type="Control" parent="." unique_id=624450934]
 light_mask = 0

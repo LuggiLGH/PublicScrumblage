@@ -8,7 +8,7 @@ var active=false
 func _ready():
 	super()
 	sc=ball.stat_controller
-
+	meter_manager.meter=99
 	ball.bounce.connect(shake)
 	update_scale()
 	looper.trigger.connect(spawn_betaling)
@@ -26,10 +26,10 @@ func hit_process(data):
 			return
 		update_scale()
 		
-var beta_scale = 1.3
-var scl=0.4
+var beta_scale = 1.65
+var scl=0.5
 var peak_scale := 0.0
-var base_speed := 360.0
+var base_speed := 260.0
 var min_speed := 30.0 
 var additional_damage :=0.0
 func update_scale():
@@ -38,7 +38,7 @@ func update_scale():
 	
 	aggressive.effect_offset = 80 * (1 + scl * s)
 	#sc.set_base_stat("HitProcessor.damage_scale", 1.0 - min(0.5,0.5 * s))
-	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.35*scaler())
+	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.5*scaler())
 	
 	var speed = max(base_speed / (1.0 + s * 0.5), min_speed)
 	if not active:
@@ -103,7 +103,6 @@ func ability():
 		sc.set_base_stat("HitboxDamager.self_knockback",0.0)
 		sc.set_base_stat("HitProcessor.knockback_scale",0.0)
 		
-		sc.set_base_stat("Mood.disabled",true)
 		sc.set_base_stat("ClashBouncer.disable",true)
 		
 		
@@ -115,7 +114,7 @@ func ability_end():
 	sc.set_base_stat("ContactDamage.enabled",false)
 	sc.set_base_stat("Ball.mass",3)
 	sc.set_base_stat("ClashBouncer.cleave",false)
-	sc.set_base_stat("Rotater.rotation_rate",0.8)
+	sc.set_base_stat("Rotater.rotation_rate",0.65)
 	sc.set_base_stat("Rotater.bounce_spin_boost",6.0)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.00)
 	sc.set_base_stat("Ball.velocity",360)
@@ -125,7 +124,6 @@ func ability_end():
 	sc.set_base_stat("HitboxDamager.self_knockback",35.0)
 	active=false
 	
-	sc.set_base_stat("Mood.disabled",false)
 	sc.set_base_stat("ClashBouncer.disable",false)
 	
 var lose_meter_rate := 12.5

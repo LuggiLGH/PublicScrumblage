@@ -27,7 +27,7 @@ func set_target(ball,value,data):
 @onready var explosion = $Node2D
 
 func set_source(source):
-	
+	print(source)
 	fire_source=source
 	$Node2D/DangerZone.ball=source
 

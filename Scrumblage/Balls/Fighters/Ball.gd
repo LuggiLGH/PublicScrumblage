@@ -190,10 +190,10 @@ func dodge_effect():
 	HitstopManager.set_histop(0.35*dodge_scale)
 	dodge_scale=0.0
 	SoundQueue.play("res://Sounds/teleport.wav")
+	dodged.emit()
 	if !default_dodge_effect:
 		return
 	visible=false
-	dodged.emit()
 	await HitstopManager.resume
 	visible=true
 
@@ -242,7 +242,7 @@ func _enter_tree():
 ##Delete our object if delete_on_defeat is enabled
 func destruction():
 	if delete_on_defeat:
-		queue_free()
+		EventManager.process_death(self)
 
 ##Behaviour script reference for the mian script that controls ball
 var behaviour_script:BehaviourScript

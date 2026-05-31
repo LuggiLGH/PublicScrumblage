@@ -137,14 +137,14 @@ scale = Vector2(-1, 1)
 position = Vector2(1450, 153)
 scale = Vector2(-1, 1)
 
-[node name="Background2" type="ColorRect" parent="." unique_id=1048778335]
+[node name="Background3" type="ColorRect" parent="." unique_id=252041783]
 light_mask = 0
 z_index = -10
-offset_left = -362.0
-offset_top = -409.0
-offset_right = 1638.0
-offset_bottom = 91.0
-color = Color(0.004168845, 0.15445107, 0.2517364, 1)
+offset_left = -1200.0
+offset_top = -937.0
+offset_right = 2221.0
+offset_bottom = 1659.0
+color = Color(0.08340659, 0.15797052, 0.18096778, 1)
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
 position = Vector2(-23, -62.92363)
@@ -155,16 +155,16 @@ z_index = -7
 offset_left = -141.0
 offset_top = -99.07637
 offset_right = 1483.0
-offset_bottom = 1121.9236
+offset_bottom = 1093.9236
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 
 [node name="StageBackground" type="TextureRect" parent="Arena" unique_id=73240295]
 light_mask = 32
 z_index = -7
 offset_left = -104.0
-offset_top = -0.07637024
+offset_top = 77.92363
 offset_right = 1443.0
-offset_bottom = 1070.9236
+offset_bottom = 1059.9236
 texture = ExtResource("7_o44fx")
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
@@ -175,7 +175,7 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Cieling" type="CollisionShape2D" parent="Arena/Ciel" unique_id=1649028588]
-position = Vector2(63, 0)
+position = Vector2(-15.0000305, 0)
 shape = SubResource("RectangleShape2D_lbak1")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -208,7 +208,7 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Ground" type="CollisionShape2D" parent="Arena/Ground" unique_id=510655395]
-position = Vector2(-1605.9235, 654.99994)
+position = Vector2(-1593.9235, 654.99994)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -244,7 +244,7 @@ shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
 [node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
-position = Vector2(-58, 1010)
+position = Vector2(-137, 971)
 
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
 position = Vector2(655, 771)
@@ -368,7 +368,6 @@ z_index = 1
 position = Vector2(1021, 903)
 
 [node name="Boss" type="Node2D" parent="VS" unique_id=948556515]
-visible = false
 light_mask = 0
 
 [node name="BossBanner" type="ColorRect" parent="VS/Boss" unique_id=1908205310]
@@ -502,9 +501,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -625.0
+offset_left = -922.3999
 offset_top = -675.0
-offset_right = 585.0
+offset_right = 816.0
 offset_bottom = 675.0
 grow_horizontal = 2
 grow_vertical = 2

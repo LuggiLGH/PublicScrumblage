@@ -39,7 +39,7 @@ func _ready():
 	#$Looper.trigger.connect(fire_ball)
 	ball.dodged.connect(weaved)
 	$GainHurt.multiplier=0
-	
+
 func update_skin():
 	
 	if Global.skin_mode == "Summer":
@@ -167,7 +167,7 @@ func hit_process(data):
 			%sfxFlash2.playing = true
 			%TCross2.emitting = true
 			ultimatestack += 1 * victim.get_value_scale()
-			swingex = -75 * victim.get_value_scale()
+			swingex = -65 * victim.get_value_scale()
 			
 		%Fx1.position = closest_ball(ball).position
 		fx1pos = closest_ball(ball).position
@@ -187,9 +187,6 @@ func hit_process(data):
 						#%sfxFlash.playing = true
 						#_customhitfx(0,0.2)
 				
-			if meter_manager.meter >= 85:
-				hitpan = true
-				hitcru = true
 	#if victim==ball:
 		#swingex = -60
 		#StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
@@ -212,9 +209,18 @@ var hongball = null
 func _physics_process(delta):
 	
 	%Katiestack.text = "x" + str(1 + floor(ultimatestack*10)/10.0)
-	if HitstopManager.hitstopped:
-		return
 	
+	
+	if dodged > 0:
+		dodged -= 1
+		if dodged > 20:
+			ball.position += ball.get_velocity()/45.0
+		ball.position += ball.get_velocity()/125.0
+	
+	if (meter_manager.meter >= 90 && hitcru == false):
+		hitpan = true
+		hitcru = true
+
 	#sc.set_base_stat("Rotater.bounce_spin_boost",0)
 	var pos = ball.position 
 	
@@ -234,11 +240,6 @@ func _physics_process(delta):
 	
 	$"../Visuals/AnimationPlayer".hurt_switch=ultimate<=0
 	
-	if dodged > 0:
-		dodged -= 1
-		if dodged > 20:
-			ball.position += ball.get_velocity()/45.0
-		ball.position += ball.get_velocity()/125.0
 	if is_instance_valid(closest_ball(ball)):
 		opos = closest_ball(ball).position
 		if closest_ball(ball).name == "HongBall" && theduel == 200:
@@ -268,7 +269,7 @@ func _physics_process(delta):
 				sc.set_base_stat("HitboxBullet.active",false)
 			bulletstorm -= 1
 		if ultimate <= 0:
-			meter_manager.gain_meter(0.03 + ultimatestack/100.0 + 0.16 - current_hp/625)
+			meter_manager.gain_meter(0.05 + 1.75*(ultimatestack/100.0 )+ 0.1*(1.0-(current_hp/100.0)) )
 		if hitcru:
 			sc.set_base_stat("Hitbox.active",false)
 			if $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".scale.x > 0.0:
@@ -528,15 +529,17 @@ func _physics_process(delta):
 			sc.set_base_stat("ClashBouncer2.ignore_clash",true)
 			sc.set_base_stat("Ball.velocity",380 + 500*(clampf(abs(swingex)/50.0,0.0,1.0)))
 			sc.set_base_stat("Rotater.rotation_rate",13)
+			sc.set_base_stat("Hitbox.tick_wait",0.2)
 			
 			%Weapon.visible = false
 			%Swinger.visible = true
 			
-			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Swinger/Swinger3".visible= rotater.get_a_velocity(true)>10
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Swinger/Swinger3".visible= rotater.get_a_velocity(true)>11.5
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Swinger/Swinger2".visible= rotater.get_a_velocity(true)>10
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Swinger/Swinger2".visible= rotater.get_a_velocity(true)>8
-			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Swinger/Swinger2".visible= rotater.get_a_velocity(true)>6
 					
 		else:
+			sc.set_base_stat("Hitbox.tick_wait",0.4)
 			sc.set_base_stat("HitProcessor.knockback_scale",1)
 			after_imager.active=false
 			sc.set_base_stat("Ball.mass",1)

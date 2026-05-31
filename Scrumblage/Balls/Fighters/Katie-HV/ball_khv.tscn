@@ -123,10 +123,10 @@ colors = PackedColorArray(1, 1, 1, 1, 0.95, 0.95, 0.95, 0)
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r2kve"]
-size = Vector2(20, 13.6155)
+size = Vector2(22.51675, 17.025862)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3161e"]
-size = Vector2(16.595123, 18.301937)
+size = Vector2(15.252243, 16.77581)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7tfvf"]
 blend_mode = 1
@@ -522,7 +522,8 @@ shape = SubResource("CircleShape2D_0xm2m")
 script = ExtResource("19_od1on")
 ball = NodePath("..")
 rotation_rate = 1.0
-normalizer_rate = 16.0
+normalizer_rate = 20.0
+bounce_spin_boost = 6.2
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -538,34 +539,14 @@ position = Vector2(51.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(48.96, 56.999992)
-rotation = 1.5707964
-scale = Vector2(1.1983949, 5.5797467)
-shape = SubResource("RectangleShape2D_r2kve")
-
-[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
-script = ExtResource("23_iby8q")
-ball = NodePath("../../../../..")
-cleave = true
-
-[node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
-script = ExtResource("24_e8jj8")
-ball = NodePath("../../../../..")
-id = "Crusaber"
-knockback = 180.0
-self_knockback = 45.0
-crit_chance = 0.0
-crit_multiplier = 1.5
-
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
 unique_name_in_owner = true
-position = Vector2(14.610008, 66.600006)
+position = Vector2(19.610016, 68.600006)
 rotation = 1.5707964
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("25_dmlus")
 
 [node name="Swinger" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=150009208]
@@ -593,6 +574,26 @@ rotation = 1.5707964
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("26_in34j")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
+position = Vector2(52.46, 58.508022)
+rotation = 1.5707964
+scale = Vector2(1.1983949, 5.5797467)
+shape = SubResource("RectangleShape2D_r2kve")
+
+[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
+script = ExtResource("23_iby8q")
+ball = NodePath("../../../../..")
+cleave = true
+
+[node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
+script = ExtResource("24_e8jj8")
+ball = NodePath("../../../../..")
+id = "Crusaber"
+knockback = 180.0
+self_knockback = 45.0
+crit_chance = 0.0
+crit_multiplier = 1.5
+
 [node name="WeaponHitbox2" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=402590979 node_paths=PackedStringArray("ball") instance=ExtResource("22_hjtpe")]
 position = Vector2(51.04, 0)
 collision_layer = 0
@@ -601,7 +602,7 @@ ball = NodePath("../../../..")
 stat_name = "Hitbox2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=1513623995]
-position = Vector2(-208.24046, -70.92154)
+position = Vector2(-207.54, -70)
 rotation = 0.6263174
 scale = Vector2(3.8668838, 4.961055)
 shape = SubResource("RectangleShape2D_3161e")
@@ -631,7 +632,7 @@ position = Vector2(-1, 0)
 [node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/WeaponVisual2" unique_id=996699945]
 position = Vector2(-204.04001, -69.000015)
 rotation = 2.211208
-scale = Vector2(0.525, 0.532)
+scale = Vector2(0.51, 0.517)
 texture = ExtResource("9_3161e")
 
 [node name="TCross2" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/WeaponVisual2/Weapon2" unique_id=1377837060]
@@ -678,6 +679,7 @@ collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../../..")
 active = false
+tick_wait = 0.8
 stat_name = "HitboxBullet"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=2080672707]
@@ -691,6 +693,7 @@ script = ExtResource("23_iby8q")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
+ignorable = true
 stat_name = "BulletClash"
 
 [node name="HitFlipper" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1842802879 node_paths=PackedStringArray("ball")]
@@ -805,6 +808,7 @@ collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../../..")
 active = false
+tick_wait = 0.8
 stat_name = "HitboxBullet"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox3" unique_id=359272636]
@@ -818,6 +822,7 @@ script = ExtResource("23_iby8q")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
+ignorable = true
 stat_name = "BulletClash"
 
 [node name="HitFlipper" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox3" unique_id=325687980 node_paths=PackedStringArray("ball")]
@@ -830,7 +835,7 @@ directional_strength = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.5
-hitstop_scale = 0.7
+hitstop_scale = 0.465
 hurt_sfx = ""
 stat_name = "Bullet"
 
@@ -843,6 +848,7 @@ collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../../..")
 active = false
+tick_wait = 0.8
 stat_name = "HitboxBullet"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox4" unique_id=271098499]
@@ -856,6 +862,7 @@ script = ExtResource("23_iby8q")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
+ignorable = true
 stat_name = "BulletClash"
 
 [node name="HitFlipper" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox4" unique_id=385879410 node_paths=PackedStringArray("ball")]
@@ -868,7 +875,7 @@ directional_strength = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.5
-hitstop_scale = 0.7
+hitstop_scale = 0.465
 hurt_sfx = ""
 stat_name = "Bullet"
 
@@ -880,6 +887,7 @@ collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../../..")
 active = false
+tick_wait = 0.8
 stat_name = "HitboxBullet"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox5" unique_id=154249404]
@@ -893,6 +901,7 @@ script = ExtResource("23_iby8q")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
+ignorable = true
 stat_name = "BulletClash"
 
 [node name="HitFlipper" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox5" unique_id=924949295 node_paths=PackedStringArray("ball")]
@@ -905,7 +914,7 @@ directional_strength = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.5
-hitstop_scale = 0.7
+hitstop_scale = 0.465
 hurt_sfx = ""
 stat_name = "Bullet"
 
@@ -917,6 +926,7 @@ collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../../..")
 active = false
+tick_wait = 0.8
 stat_name = "HitboxBullet"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox6" unique_id=1155482357]
@@ -930,6 +940,7 @@ script = ExtResource("23_iby8q")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
+ignorable = true
 stat_name = "BulletClash"
 
 [node name="HitFlipper" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox6" unique_id=1616646631 node_paths=PackedStringArray("ball")]
@@ -942,7 +953,7 @@ directional_strength = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.5
-hitstop_scale = 0.7
+hitstop_scale = 0.465
 hurt_sfx = ""
 stat_name = "Bullet"
 
@@ -954,6 +965,7 @@ collision_layer = 0
 collision_mask = 32
 ball = NodePath("../../../..")
 active = false
+tick_wait = 0.8
 stat_name = "HitboxBullet"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=2112433305]
@@ -967,6 +979,7 @@ script = ExtResource("23_iby8q")
 ball = NodePath("../../../../..")
 cleave = true
 ignore_clash = true
+ignorable = true
 stat_name = "BulletClash"
 
 [node name="HitFlipper" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=1376107292 node_paths=PackedStringArray("ball")]
@@ -979,7 +992,7 @@ directional_strength = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.5
-hitstop_scale = 0.7
+hitstop_scale = 0.465
 hurt_sfx = ""
 stat_name = "Bullet"
 
@@ -1006,8 +1019,8 @@ offset_bottom = 183.0
 text = "KATIE THE ARSENAL"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Hits from their suitcase builds stacks of COMBO RUSH.
-On full meter they let loose!"
+text = "When their meter is full, they activate their COMBO RUSH.
+Hits from their suitcase extend their next COMBO RUSH chain."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "InklessBrush"
