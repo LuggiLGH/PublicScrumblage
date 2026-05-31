@@ -44,10 +44,18 @@ func _ready():
 	health_setted.emit()
 	EventManager._successfully_damaged_.connect(hurt)
 	stat_controller.stat_changed.connect(update_stats)
+	
 	stat_controller.set_base_stat(stat_name+".health",health)
+	stat_controller.add_alias("HealthManager.health", "HealthManager.health")
+	
 	stat_controller.set_base_stat(stat_name+".max_health",max_health)
+	stat_controller.add_alias("HealthManager.max_health", "HealthManager.max_health")
+	
 	stat_controller.set_base_stat(stat_name+".overhealth",overhealth)
+	stat_controller.add_alias("HealthManager.overhealth", "HealthManager.overhealth")
+	
 	stat_controller.set_base_stat(stat_name+".armor",armor)
+	stat_controller.add_alias("HealthManager.armor", "HealthManager.armor")
 	
 	EventManager.round_end.connect(decay_destruct)
 

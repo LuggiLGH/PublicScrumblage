@@ -53,6 +53,7 @@ angular_damp_mode = 1
 script = ExtResource("1_75fcu")
 ball_scale = 1.1
 velocity = 520.0
+bounce_speed_boost = 400.0
 
 [node name="SomniaScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_ak8ts")
@@ -228,7 +229,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.000338567, 0.8922866, 0.6868225, 1)
+modulate = Color(0.00033801098, 0.8908212, 0.6856945, 1)
 grid_value = Vector2(-0.95862067, 0.0068965517)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

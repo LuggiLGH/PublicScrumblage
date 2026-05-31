@@ -27,7 +27,10 @@ func _ready():
 	stat_controller=ball.stat_controller
 	original_position = position
 	stat_controller.stat_changed.connect(update_stats)
+	
 	stat_controller.set_base_stat("Visuals.scale",scale)
+	stat_controller.add_alias("Visuals.scale", "Visuals.scale")
+	
 	ball.update_scale.connect(update_scale)
 	ball.pre_defeated.connect(shake_start)
 	default.setted.connect(priority_set)

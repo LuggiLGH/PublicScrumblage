@@ -43,14 +43,24 @@ func _enter_tree():
 		stat_controller=ball.stat_controller
 		stat_controller.stat_changed.connect(update_stats)
 		stat_controller.set_base_stat(stat_name+".monitoring",monitoring)
+		stat_controller.add_alias(stat_name+".monitoring", "Hitbox.monitoring")
+		
 		stat_controller.set_base_stat(stat_name+".monitorable",monitorable)
+		stat_controller.add_alias(stat_name+".monitorable", "Hitbox.monitorable")
 
 		stat_controller.set_base_stat(stat_name+".tick_wait",tick_wait)
+		stat_controller.add_alias(stat_name+".tick_wait", "Hitbox.tick_wait")
+		
 		stat_controller.set_base_stat(stat_name+".active",active)
+		stat_controller.add_alias(stat_name+".active", "Hitbox.active")
+		
 		if collision_list.size()>0:
 			stat_controller.set_base_stat(stat_name+".collision_disabled",collision_list[0].disabled)
+			stat_controller.add_alias(stat_name+".collision_disabled", "Hitbox.collision_disabled")
+			
 			stat_controller.set_base_stat(stat_name+".collision_scale",collision_list[0].scale)
-
+			stat_controller.add_alias(stat_name+".collision_scale", "Hitbox.collision_scale")
+	
 func update_stats(stat_id,new_val):
 	if stat_id == stat_name+".active":
 		active=new_val

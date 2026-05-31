@@ -42,7 +42,7 @@ script = ExtResource("1_rv5vs")
 groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 150.0
 bounce_speed_boost = 0.0
-normalizer_rate = 80.0
+ball_collide = false
 wall_collide = false
 
 [node name="OrwFlameScript" type="Node" parent="." unique_id=12117130]
@@ -52,8 +52,6 @@ script = ExtResource("2_cv3mp")
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-type = "PROJECTILE"
-id = "ORWYN_MM"
 
 [node name="FireballHitProjectile" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_ikq0c")
@@ -63,7 +61,6 @@ knockback_logic = "VELOCITY_BASED"
 knockback = 0.2
 self_knockback = 0.0
 crit_chance = 0.0
-hitstop_override = 0.0
 mute_numbers = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]

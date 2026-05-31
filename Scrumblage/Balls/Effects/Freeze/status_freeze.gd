@@ -49,6 +49,7 @@ func freeze():
 	baller.stat_controller.add_modifier("Ball.dodge_rate",1,0.0,"FREEZED")
 	baller.stat_controller.add_modifier("Ball.bounce_speed_boost",1,0.1,"FREEZED")
 
+	baller.stat_controller.add_modifier("Ball.dodge_rate",2,0,"FREEZED")
 func update_slow():
 	baller.stat_controller.remove_modifier("FREEZE_SLOW")
 	baller.stat_controller.add_modifier("Ball.velocity",1,1.0-(0.7*scaler()),"FREEZE_SLOW")

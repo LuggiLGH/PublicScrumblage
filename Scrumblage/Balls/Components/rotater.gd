@@ -62,13 +62,28 @@ func connect_signals():
 	ball.update_scale.connect(update_scale)
 	stat_controller = ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
+	
 	stat_controller.set_base_stat(stat_name + ".locked", locked)
+	stat_controller.add_alias(stat_name + ".locked", "Rotater.locked")
+	
 	stat_controller.set_base_stat(stat_name + ".rotation_rate", rotation_rate)
+	stat_controller.add_alias(stat_name + ".rotation_rate", "Rotater.rotation_rate")
+	
 	stat_controller.set_base_stat(stat_name + ".normalizer_rate", normalizer_rate)
+	stat_controller.add_alias(stat_name + ".normalizer_rate", "Rotater.normalizer_rate")
+	
 	stat_controller.set_base_stat(stat_name + ".bounce_spin_boost", bounce_spin_boost)
+	stat_controller.add_alias(stat_name + ".bounce_spin_boost", "Rotater.bounce_spin_boost")
+	
 	stat_controller.set_base_stat(stat_name + ".visible", visible)
+	stat_controller.add_alias(stat_name + ".visible", "Rotater.visible")
+	
 	stat_controller.set_base_stat(stat_name + ".scale", scale)
+	stat_controller.add_alias(stat_name + ".scale", "Rotater.scale")
+	
 	stat_controller.set_base_stat(stat_name + ".flipper_min", flipper_min)
+	stat_controller.add_alias(stat_name + ".flipper_min", "Rotater.flipper_min")
+	
 
 func update_stats(stat, new_val):
 	if stat == stat_name + ".angular_velocity":
@@ -152,10 +167,14 @@ func hitstop_effect(truefalse):
 		angular_velocity = prefreeze_a_velocity
 
 ## Gets the angular velocity
-func get_a_velocity():
+func get_a_velocity(absolute=false):
 	if ball.freezed:
+		if absolute:
+			return abs(prefreeze_a_velocity)
 		return prefreeze_a_velocity
 	else:
+		if absolute:
+			return abs(angular_velocity)
 		return angular_velocity
 
 ## Sets the angular velocity

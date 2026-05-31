@@ -60,11 +60,22 @@ func _ready():
 		stat_controller=ball.stat_controller
 		stat_controller.stat_changed.connect(update_stats)
 		stat_controller.set_base_stat(stat_name+".damage",damage)
+		stat_controller.add_alias("HitboxDamager.damage", "HitboxDamager.damage")
+		
 		stat_controller.set_base_stat(stat_name+".knockback",knockback)
+		stat_controller.add_alias("HitboxDamager.knockback", "HitboxDamager.knockback")
+		
 		stat_controller.set_base_stat(stat_name+".self_knockback",self_knockback)
+		stat_controller.add_alias("HitboxDamager.self_knockback", "HitboxDamager.self_knockback")
+		
 		stat_controller.set_base_stat(stat_name+".crit_chance",crit_chance)
+		stat_controller.add_alias("HitboxDamager.crit_chance", "HitboxDamager.crit_chance")
+		
 		stat_controller.set_base_stat(stat_name+".crit_multiplier",crit_multiplier)
+		stat_controller.add_alias("HitboxDamager.crit_multiplier", "HitboxDamager.crit_multiplier")
+		
 		stat_controller.set_base_stat(stat_name+".hitstop_scale",hitstop_scale)
+		stat_controller.add_alias("HitboxDamager.hitstop_scale", "HitboxDamager.hitstop_scale")
 
 func update_stats(stat_id,new_val):
 	if stat_id==stat_name+".damage":

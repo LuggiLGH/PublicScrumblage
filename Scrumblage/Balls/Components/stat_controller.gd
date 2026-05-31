@@ -121,16 +121,6 @@ func set_base_stat(stat, value):
 	var is_new = not base_stats.has(stat)
 	base_stats[stat] = value
 	
-	if is_new:
-		var parts = stat.split(".")
-		if parts.size() == 2:
-			var instance = parts[0]
-			var stat_name = parts[1]
-			var type = instance.rstrip("0123456789")
-			var group_stat = type + "." + stat_name
-			
-			add_alias(stat, group_stat)
-
 	recalculate(stat)
 
 ## Get calculated version of stat

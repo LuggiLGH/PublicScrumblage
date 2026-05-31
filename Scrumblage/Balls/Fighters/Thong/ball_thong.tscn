@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_qrwmo"]
 [ext_resource type="Script" uid="uid://w5tlcyhx2lyn" path="res://Balls/Fighters/Thong/thong_script.gd" id="2_84qb3"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="3_p3oce"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_svjnw"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_mc603"]
 [ext_resource type="Texture2D" uid="uid://ccf3kkiuox7ib" path="res://Balls/Fighters/Thong/orbthong2.png" id="6_84qb3"]
@@ -57,6 +58,14 @@ bounce_speed_boost = 240.0
 
 [node name="ThongScript" type="Node" parent="." unique_id=436679222]
 script = ExtResource("2_84qb3")
+
+[node name="AfterImager" type="Node" parent="ThongScript" unique_id=895215890 node_paths=PackedStringArray("behav_script", "visual")]
+script = ExtResource("3_p3oce")
+active = false
+behav_script = NodePath("..")
+visual = NodePath("../../Visuals")
+delay = 0.075
+duration = 0.8
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1359034977 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_svjnw")
@@ -225,7 +234,7 @@ script = ExtResource("19_kco4o")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.06507827, 0.49765012, 0.8293698, 1)
+modulate = Color(0.064983, 0.49692157, 0.82815564, 1)
 grid_value = Vector2(-0.66206896, 0.69655174)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="5" unique_id=2127130666]

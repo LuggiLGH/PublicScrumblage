@@ -39,11 +39,21 @@ func _ready():
 	if ball!=null:
 		stat_controller=ball.stat_controller
 		stat_controller.stat_changed.connect(update_stats)
+		
 		stat_controller.set_base_stat(stat_name+".disable",disable)
+		stat_controller.add_alias("ClashBouncer.disable", "ClashBouncer.disable")
+		
 		stat_controller.set_base_stat(stat_name + ".cleave", cleave)
+		stat_controller.add_alias("ClashBouncer.cleave", "ClashBouncer.cleave")
+		
 		stat_controller.set_base_stat(stat_name+".ignorable",ignorable)
+		stat_controller.add_alias("ClashBouncer.ignorable", "ClashBouncer.ignorable")
+		
 		stat_controller.set_base_stat(stat_name+".ignore_clash",ignore_clash)
+		stat_controller.add_alias("ClashBouncer.ignore_clash", "ClashBouncer.ignore_clash")
+		
 		stat_controller.set_base_stat(stat_name+".projectile_deflecter",projectile_deflecter)
+		stat_controller.add_alias("ClashBouncer.projectile_deflecter", "ClashBouncer.projectile_deflecter")
 		
 func update_stats(stat,new_val):
 	if stat_name+".disable"==stat:

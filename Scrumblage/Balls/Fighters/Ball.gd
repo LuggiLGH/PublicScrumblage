@@ -125,6 +125,9 @@ var team :int
 ## Flag that deletes ball object on defeat.
 @export var delete_on_defeat:bool=true
 
+## Disable default dodge visual for custom implementations!
+@export var default_dodge_effect:bool=true
+
 @export_category("Physics")
 
 ## The object will collide with other balls
@@ -187,6 +190,8 @@ func dodge_effect():
 	HitstopManager.set_histop(0.35*dodge_scale)
 	dodge_scale=0.0
 	SoundQueue.play("res://Sounds/teleport.wav")
+	if !default_dodge_effect:
+		return
 	visible=false
 	dodged.emit()
 	await HitstopManager.resume

@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_0g11s"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_xk85k"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_dtrgx"]
-[ext_resource type="Texture2D" uid="uid://bttimu0qpxiwa" path="res://Balls/Fighters/Orwyn/RocketHead.png" id="9_4304y"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="10_4304y"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="11_2aklk"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="11_xk85k"]
@@ -111,7 +110,7 @@ script = ExtResource("1_4ttog")
 groups = Array[String](["Projectile"])
 velocity = 500.0
 bounce_speed_boost = 0.0
-normalizer_rate = 30.0
+ball_collide = false
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=561384601]
 position = Vector2(1, -1)
@@ -139,7 +138,6 @@ rotation_strength = 1.75
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-id = "ORWYN_ROCKET"
 stat_name = "HitboxRocket"
 
 [node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
@@ -148,7 +146,6 @@ ball = NodePath("../..")
 knockback = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
-hitstop_override = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
 shape = SubResource("CircleShape2D_d0mkl")
@@ -160,12 +157,8 @@ ball = NodePath("..")
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
 scale = Vector2(0.45, 0.45)
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals" index="2" unique_id=809842482]
 scale = Vector2(0.7, 0.891)
-texture = ExtResource("9_4304y")
-
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("9_4304y")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
 visible = false

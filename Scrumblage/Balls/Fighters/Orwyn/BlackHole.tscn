@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="4_tmqhc"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_he14x"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_k5ns0"]
-[ext_resource type="Texture2D" uid="uid://3x4saljarmdv" path="res://Balls/Fighters/Orwyn/blackhoule.png" id="7_tmqhc"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="9_ewxj8"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_rg53j"]
 
@@ -47,7 +46,7 @@ script = ExtResource("1_v1ybm")
 groups = Array[String](["Projectile"])
 velocity = 75.0
 bounce_speed_boost = 0.0
-normalizer_rate = 15.0
+ball_collide = false
 
 [node name="BHScript" type="Node" parent="." unique_id=1793087243]
 script = ExtResource("2_tmqhc")
@@ -59,7 +58,7 @@ shape = ExtResource("3_tmqhc")
 z_index = -1
 amount = 24
 texture = ExtResource("4_tmqhc")
-lifetime = 1.4000000000000001
+lifetime = 1.4
 speed_scale = 1.5
 local_coords = true
 emission_shape = 6
@@ -78,14 +77,12 @@ color_ramp = SubResource("Gradient_ylwou")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_he14x")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals" index="2" unique_id=809842482]
 position = Vector2(-1, 0)
 scale = Vector2(0.475, 0.475)
-texture = ExtResource("7_tmqhc")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals" index="3" unique_id=81481545]
 scale = Vector2(0.475, 0.475)
-texture = ExtResource("7_tmqhc")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
 visible = false
@@ -96,7 +93,6 @@ collision_layer = 0
 collision_mask = 64
 ball = NodePath("..")
 tick_wait = 0.1
-type = "AREA"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHitbox" unique_id=188002948]
 shape = SubResource("CircleShape2D_6em01")
@@ -110,7 +106,6 @@ knockback = 0.5
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.0
-hitstop_override = 0.0
 
 [node name="ClashBouncer" type="Node" parent="WeaponHitbox" unique_id=1669915008 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_rg53j")

@@ -5,8 +5,6 @@
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_k3355"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_ogjwr"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_6gwwu"]
-[ext_resource type="Texture2D" uid="uid://dw6hxvlv8mb87" path="res://Balls/ModdedFighters/LadyLucky/ladyidle.png" id="6_8gljq"]
-[ext_resource type="Texture2D" uid="uid://bkexn12eurbju" path="res://Balls/ModdedFighters/LadyLucky/ladyhurt.png" id="7_2atjb"]
 [ext_resource type="Texture2D" uid="uid://b0hxwmmol6edx" path="res://Balls/ModdedFighters/LadyLucky/ladyDowned.png" id="8_gjj51"]
 [ext_resource type="Texture2D" uid="uid://ccfa8lu7psiw4" path="res://Balls/ModdedFighters/LadyLucky/ladySmooch.png" id="9_wgsq2"]
 [ext_resource type="Texture2D" uid="uid://dtr3v4jk34d5b" path="res://Balls/ModdedFighters/LadyLucky/ladyBlushy.png" id="10_ni40v"]
@@ -104,12 +102,6 @@ ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
-
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
-texture = ExtResource("6_8gljq")
-
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("7_2atjb")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -219,13 +211,13 @@ texture_progress = ExtResource("21_aihf8")
 texture_under = ExtResource("22_cla7j")
 texture_progress = ExtResource("22_cla7j")
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="1" unique_id=1875357996]
+[node name="Frail" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="1" unique_id=1096384234]
 texture_progress = ExtResource("22_cla7j")
 
-[node name="Frail" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="0" unique_id=1096384234]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="4" unique_id=1875357996]
 texture_progress = ExtResource("22_cla7j")
 
-[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="1" unique_id=1229604741]
+[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="0" unique_id=1229604741]
 offset_left = 14.0
 offset_top = -11.0
 offset_right = 136.0
@@ -286,9 +278,12 @@ label_settings = ExtResource("24_xid3f")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("25_wgxhq")
 name_text = "LADY&LUCKY"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -386.99997
@@ -299,7 +294,7 @@ scale = Vector2(0.9, 0.9)
 texture = ExtResource("26_ex2kh")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.30380517, 0.09173622, 0.58295304, 1)
+modulate = Color(0.29913846, 0.09032708, 0.5739984, 1)
 grid_value = Vector2(0.49655172, 1.0068965)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

@@ -14,11 +14,27 @@ var sc :StatController
 func _ready():
 	sc=ball.stat_controller
 	sc.stat_changed.connect(update_stats)
+	sc.add_alias("BehaviourScript.behaviour_active", "BehaviourScript.behaviour_active")
 	sc.set_base_stat("BehaviourScript.behaviour_active",true)
 	EventManager._successfully_damaged_.connect(hit_process)
 	ball.tree_exiting.connect(clear_list)
 	ball.set_skin.connect(update_skin)
 
+## GOES THROUGH TREE AND REPLACE ANY TEXTURES WITH A NEW TEXTURE
+func replace_texture_recursive(node, old_tex, new_tex):
+	# If node has a texture property
+	if "texture" in node:
+		if node.texture == old_tex:
+			node.texture = new_tex
+	# Scan children
+	for child in node.get_children():
+		replace_texture_recursive(
+			child,
+			old_tex,
+			new_tex
+		)
+		
+		
 func update_skin():
 	return
 ## This function is called when EventManager emits that something has been damaged.

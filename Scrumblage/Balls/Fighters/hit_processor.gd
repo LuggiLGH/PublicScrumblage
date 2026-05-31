@@ -49,10 +49,19 @@ func _ready():
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat("HitProcessor.immune",immune)
+	stat_controller.add_alias("HitProcessor.immune", "HitProcessor.immune")
+	
 	stat_controller.set_base_stat("HitProcessor.crit_immune",crit_immune)
+	stat_controller.add_alias("HitProcessor.crit_immune", "HitProcessor.crit_immune")
+	
 	stat_controller.set_base_stat("HitProcessor.hitstop_scale",hitstop_scale)
+	stat_controller.add_alias("HitProcessor.hitstop_scale", "HitProcessor.hitstop_scale")
+	
 	stat_controller.set_base_stat("HitProcessor.damage_scale",damage_scale)
+	stat_controller.add_alias("HitProcessor.damage_scale", "HitProcessor.damage_scale")
+	
 	stat_controller.set_base_stat("HitProcessor.knockback_scale",knockback_scale)
+	stat_controller.add_alias("HitProcessor.knockback_scale", "HitProcessor.knockback_scale")
 	
 	EventManager.round_end.connect(lock_health)
 	

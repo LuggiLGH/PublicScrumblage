@@ -35,12 +35,26 @@ func _ready():
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
 	stat_controller.set_base_stat("ContactDamager.enabled",enabled)
+	stat_controller.add_alias("ContactDamager.enabled", "ContactDamager.enabled")
+	
 	stat_controller.set_base_stat("ContactDamager.contact_damage",contact_damage)
+	stat_controller.add_alias("ContactDamager.contact_damage", "ContactDamager.contact_damage")
+	
 	stat_controller.set_base_stat("ContactDamager.knockback",knockback)
+	stat_controller.add_alias("ContactDamager.knockback", "ContactDamager.knockback")
+	
 	stat_controller.set_base_stat("ContactDamager.self_knockback",self_knockback)
+	stat_controller.add_alias("ContactDamager.self_knockback", "ContactDamager.self_knockback")
+	
 	stat_controller.set_base_stat("ContactDamager.crit_chance",crit_chance)
+	stat_controller.add_alias("ContactDamager.crit_chance", "ContactDamager.crit_chance")
+	
 	stat_controller.set_base_stat("ContactDamager.crit_multiplier",crit_multiplier)
+	stat_controller.add_alias("ContactDamager.crit_multiplier", "ContactDamager.crit_multiplier")
+	
 	stat_controller.set_base_stat("ContactDamager.hitstop_scale",hitstop_scale)
+	stat_controller.add_alias("ContactDamager.hitstop_scale", "ContactDamager.hitstop_scale")
+	
 	
 func update_stats(stat_name,new_val):
 	match stat_name:
