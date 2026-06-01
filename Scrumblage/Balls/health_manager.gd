@@ -10,7 +10,7 @@ class_name HealthManager
 ## If disabled, won't emit to destroy ball when health == 0
 @export var defeat_when_0:bool=true
 
-var health:float=100
+@export var health:float=-1
 ## Set max health
 @export var max_health:float=100
 @export var overhealth:float=0.0
@@ -36,7 +36,8 @@ func set_overhealth(val):
 	stat_controller.set_base_stat(stat_name+".overhealth",val)
 	
 func _ready():
-	health=max_health
+	if health==-1:
+		health=max_health
 	stat_controller=ball.stat_controller
 	await get_tree().process_frame
 	health_changed.emit(health)

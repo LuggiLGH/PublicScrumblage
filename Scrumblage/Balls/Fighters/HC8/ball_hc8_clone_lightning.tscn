@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_gcgo7"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="4_0kd1k"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_0dcq2"]
+[ext_resource type="Script" uid="uid://dwugsh8m74ff8" path="res://Balls/hurt_sfx_player.gd" id="6_0dcq2"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_wiwhy"]
 [ext_resource type="Texture2D" uid="uid://caa0iqec6jyog" path="res://Balls/Fighters/HC8/Hc8Electric.png" id="8_gcgo7"]
 [ext_resource type="Texture2D" uid="uid://bn4474rp4bbwy" path="res://Balls/Fighters/HC8/SummerHc8Electric.png" id="9_0kd1k"]
@@ -54,6 +55,10 @@ script = ExtResource("3_gcgo7")
 ball = NodePath("..")
 mute_numbers = true
 meter_scale = 0.1
+
+[node name="HurtSFXPlayer" type="Node" parent="HitProcessor" unique_id=2112252572 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_0dcq2")
+ball = NodePath("../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")

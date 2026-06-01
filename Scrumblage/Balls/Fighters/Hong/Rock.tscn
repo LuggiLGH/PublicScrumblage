@@ -210,6 +210,7 @@ debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
 [node name="ClashBouncer" type="Node" parent="WeaponHitbox" unique_id=1669915008 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_riqi1")
 ball = NodePath("../..")
+ignorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=928203522]
 shape = SubResource("CircleShape2D_75wk7")

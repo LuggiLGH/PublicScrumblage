@@ -272,6 +272,7 @@ func get_value_scale():
 		val *= 0.0
 	return val
 
+
 func _ready():
 	max_contacts_reported=10
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)

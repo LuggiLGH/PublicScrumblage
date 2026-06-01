@@ -2,6 +2,7 @@ extends Node
 class_name BehaviourScript
 ## Reference to ball's stat controller
 var sc :StatController
+var creator_script:BehaviourScript
 
 ## Gets reference to ball
 ## Make sure behaviour script is child of main ball
@@ -83,6 +84,9 @@ func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true)->BallBodyB
 	new_thing.skin=ball.skin
 	spawn_list.append(new_thing)
 	spawn_list_updated.emit()
+	for i in new_thing.get_children():
+		if i is BehaviourScript:
+			i.creator_script=self
 	if delete_on_death:
 		delete_list.append(new_thing)
 		new_thing.tree_exiting.connect(_remove_from_dlist.bind(new_thing))

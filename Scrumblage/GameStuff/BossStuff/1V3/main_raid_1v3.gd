@@ -7,6 +7,7 @@ extends VSBase
 
 var raid_team : TeamRaid_1v3
 
+signal begin_banner
 signal begin_intro
 
 @onready var spawnpos_1a: Marker2D = $Spawnpos1
@@ -41,8 +42,11 @@ var boss_won : bool = false
 var boss_quotes = []
 
 var boss_music = {
-	'???': load("res://GameStuff/BossStuff/Sound/cannonBall.mp3")
+	'???': load("res://GameStuff/BossStuff/Sound/cannonBall.mp3"),
+	'BETA???' : load("res://Balls/Fighters/Beta_alt/GET GET GET BACK(InGameVer).mp3")
 }
+
+var unique_banner : bool = false
 
 func _ready():
 	offseter = 150.0
@@ -53,7 +57,6 @@ func _ready():
 	TTS_WINS=load("res://Sounds/TeamAudio/wins.wav")
 	VERSUS=load("res://Sounds/TeamAudio/versus.wav")
 	TIE=load("res://Sounds/TeamAudio/tie.wav")
-	
 	
 	$VS.visible = true
 	$Winner.visible = false
@@ -86,10 +89,8 @@ func _ready():
 		MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
 
 	EventManager.start_round()
-	
 
 func setup_names(arts):
-	#$VS/Left/FlameLeft/SplashName.text = raid_team.team_name.to_upper()
 	boss_name.text = arts[3].name_text.to_upper()
 	
 func setup_team():
@@ -127,6 +128,10 @@ func setup_boss():
 		begin_intro.connect(Callable(b2.behaviour_script, 'start_intro'))
 		if b2.behaviour_script.has_method("camera_shake"):
 			b2.behaviour_script.shake_camera.connect(camera_shake)
+		if b2.behaviour_script.has_method("open_banner"):
+			unique_banner = true
+			$VS/Boss.visible = false
+			begin_banner.connect(Callable(b2.behaviour_script, 'open_banner'))
 
 func camera_shake(shake_amount : float):
 	$Camera2D.add_quake(shake_amount)
@@ -157,39 +162,42 @@ func setup_splash_arts(arts):
 			art.alignment_chart.queue_free()
 
 func sound_boss():
-	audio_stream_player.stream = RAID_MODE
-	audio_stream_player.play()
+	#audio_stream_player.stream = RAID_MODE
+	#audio_stream_player.play()
 	await get_tree().create_timer(2.5).timeout
 
-	
-	var boss_banner_tween = get_tree().create_tween()
-	boss_banner.size.y = 450
-	boss_banner_tween.tween_property(boss_banner, 'size:y', 550, 0.3).set_trans(Tween.TRANS_QUAD)\
-	.set_ease(Tween.EASE_OUT)
-	boss_banner_tween.parallel().tween_property(boss_banner, 'position:y', boss_banner.position.y - 65, 0.3)
-	boss_banner_tween.parallel().tween_property(alert, 'modulate:a', 0.5, 0.3)
-	boss_banner_tween.tween_property(alert, 'modulate:a', 0.0, 0.3)
-	
-	audio_stream_player.stream = ALERT
-	audio_stream_player.play()
-	
-	await get_tree().create_timer(0.8).timeout
-	
-	var alert2_tween = get_tree().create_tween()
-	alert2_tween.tween_property(alert, 'modulate:a', 0.5, 0.3)
-	alert2_tween.tween_property(alert, 'modulate:a', 0.0, 0.3)
-	
-	audio_stream_player.play()
-	
-	await get_tree().create_timer(0.8).timeout
-	
-	var alert3_tween = get_tree().create_tween()
-	alert3_tween.tween_property(alert, 'modulate:a', 0.5, 0.3)
-	alert3_tween.tween_property(alert, 'modulate:a', 0.0, 0.3)
-	
-	audio_stream_player.play()
+	if unique_banner:
+		begin_banner.emit()
+		await p2['BALL'].behaviour_script.banner_finished
+	else:
+		var boss_banner_tween = get_tree().create_tween()
+		boss_banner.size.y = 450
+		boss_banner_tween.tween_property(boss_banner, 'size:y', 550, 0.3).set_trans(Tween.TRANS_QUAD)\
+		.set_ease(Tween.EASE_OUT)
+		boss_banner_tween.parallel().tween_property(boss_banner, 'position:y', boss_banner.position.y - 65, 0.3)
+		boss_banner_tween.parallel().tween_property(alert, 'modulate:a', 0.5, 0.3)
+		boss_banner_tween.tween_property(alert, 'modulate:a', 0.0, 0.3)
+		
+		audio_stream_player.stream = ALERT
+		audio_stream_player.play()
+		
+		await get_tree().create_timer(0.8).timeout
+		
+		var alert2_tween = get_tree().create_tween()
+		alert2_tween.tween_property(alert, 'modulate:a', 0.5, 0.3)
+		alert2_tween.tween_property(alert, 'modulate:a', 0.0, 0.3)
+		
+		audio_stream_player.play()
+		
+		await get_tree().create_timer(0.8).timeout
+		
+		var alert3_tween = get_tree().create_tween()
+		alert3_tween.tween_property(alert, 'modulate:a', 0.5, 0.3)
+		alert3_tween.tween_property(alert, 'modulate:a', 0.0, 0.3)
+		
+		audio_stream_player.play()
 
-	await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.8).timeout
 
 func intro_sequence():
 	await get_tree().create_timer(0.2).timeout
@@ -201,8 +209,7 @@ func intro_sequence():
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 
-	#p1["SFX_NAME"] = raid_team.team_audio
-	p2["SFX_NAME"] = arts[3].name_sound # boss name
+	p2["SFX_NAME"] = arts[3].name_sound
 	
 	await sound_boss()
 
@@ -233,9 +240,8 @@ func winner_display():
 		SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
 		
 		await get_tree().create_timer(0.8).timeout
-		SoundQueue.play("res://Music/hit it win.mp3",1,0.7)
+		SoundQueue.play("res://Balls/Fighters/Beta_alt/GET GET GET BACK(Win...).mp3",1,0.7)
 		await get_tree().create_timer(2.65).timeout
-
 
 	var delay = 0.85
 
@@ -273,11 +279,7 @@ func winner_display():
 		await get_tree().create_timer(0.5)
 		boss_quotes[3].fade_in()
 
-		#var tween = get_tree().create_tween()
-		#tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Boss, "global_position", $VS/Boss.global_position + Vector2(0, -offsetter), delay)
-
 		await get_tree().create_timer(1.1).timeout
-		#SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(p2)
 
@@ -304,13 +306,14 @@ func winner_audio(p):
 func setup_stats():
 	var counter := 0
 	var boss_stats
-	for i in get_tree().get_nodes_in_group("BStats"):
+	var bstats= get_tree().get_nodes_in_group("BStats")
+	var boss = get_tree().get_first_node_in_group("BossStat").get_node("DescriptionBox")
+	for i in bstats:
 		i.get_node("DescriptionBox").visible = false
-
+		
 	boss_stats=get_tree().get_first_node_in_group("BossStat")
 	
 	for i in get_tree().get_nodes_in_group("BStats"):
-		print(i)
 		
 		if i.ball==boss_stats.ball:
 			i.visible=false
@@ -319,11 +322,10 @@ func setup_stats():
 		i.scale=Vector2(1,1)*1.15
 		i.position = b_stat_marker.position + Vector2(0,counter* offseter)
 		counter+=1
-	
-	
-	
-	#print(boss_stats)
+
 	boss_stats.position = Vector2(-55, -115)
+	
+	boss.position = Vector2(724, 1100)
 
 func setup_quotes():
 	quotes = get_tree().get_nodes_in_group("TeamWinQuote")
@@ -331,7 +333,5 @@ func setup_quotes():
 	for i in quotes:
 		i.reparent(self)
 		
-	#quotes[0].global_position = $WinQuoteLeft.global_position
-	
 	boss_quotes = get_tree().get_nodes_in_group("WinQuote")
 	boss_quotes[0].global_position = $WinQuoteRight.global_position

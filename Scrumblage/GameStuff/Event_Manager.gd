@@ -101,7 +101,7 @@ func process_death(ball:BallBodyBase):
 func start_music():
 	match Global.skin_mode:
 		"Summer":
-			MusicManager.play_music(load("res://Music/Beach Where OCs Go to Ball Lab2.mp3"), 1.0, true)
+			MusicManager.play_music(load("res://Music/Beach Where OCs Go to Ball Lab.mp3"), 1.0, true)
 		"Default":
 			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
 		

@@ -211,6 +211,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=775494507]
+light_mask = 0
 z_index = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0

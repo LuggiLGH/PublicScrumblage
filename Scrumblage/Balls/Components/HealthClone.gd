@@ -44,6 +44,8 @@ func _ready():
 	health_component.health_changed.connect(update_font.unbind(1))
 	update_health()
 	update_font()
+	await get_tree().process_frame
+	visible = !health_component.ball.is_in_group("Boss")
 	
 func update_health():
 	var val = health_component.health

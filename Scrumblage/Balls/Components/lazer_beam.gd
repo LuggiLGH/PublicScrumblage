@@ -49,7 +49,7 @@ func status_check(data):
 		else:
 			
 			if ball.behaviour_script.behaviour_active==true:
-				visible=true
+				visible=lazer_active
 
 func update_laser() -> void:
 	clear_points()

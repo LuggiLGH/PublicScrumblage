@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_dnuga"]
-[ext_resource type="PackedScene" uid="uid://bo3ssenkwo76p" path="res://Balls/Fighters/Beta_alt/ball_beta_alt.tscn" id="3_ejy2k"]
+[ext_resource type="PackedScene" uid="uid://oile2fv84yyx" path="res://Balls/Fighters/BishBosch/ball_bosch.tscn" id="2_dnuga"]
+[ext_resource type="PackedScene" uid="uid://2dtcw8lokrkp" path="res://Balls/Fighters/Raylah/ball_raylah.tscn" id="3_dnuga"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
 [ext_resource type="Texture2D" uid="uid://cxvt850wq3qyv" path="res://Assets/Cloud_Test.png" id="4_ryguw"]
@@ -46,7 +46,7 @@ size = Vector2(2180, 241.99992)
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
 ball1_res = ExtResource("2_dnuga")
-ball2_res = ExtResource("3_ejy2k")
+ball2_res = ExtResource("3_dnuga")
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1220041842]
 z_index = -99
@@ -147,8 +147,8 @@ texture = ExtResource("1_4c57u")
 [node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("13_es2f0")]
 clip_children = 2
 
-[node name="WavesEffect" parent="Arena/SummerBackground" index="1" unique_id=1818812613]
-visible = false
+[node name="BeachProps" parent="Arena/SummerBackground" index="0" unique_id=1704509834]
+visible = true
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=1021243580]
 position = Vector2(606.25, -410)
@@ -242,7 +242,6 @@ position = Vector2(352, 576)
 position = Vector2(958, 576)
 
 [node name="VS" parent="." unique_id=1286987048 instance=ExtResource("15_82xsv")]
-visible = false
 
 [node name="CommunityArt" parent="VS" index="7" unique_id=1879221597]
 offset_right = 1055.0

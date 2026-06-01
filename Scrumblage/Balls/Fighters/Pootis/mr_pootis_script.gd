@@ -110,12 +110,12 @@ func grapple(victim):
 	sc.set_base_stat("Ball.mass",99)
 	EventManager.special_move(ball,null,"res://Balls/Fighters/Pootis/POOTIS_BUSTER.mp3")
 	pootis_point.start()
+	
+	sc.set_base_stat("Ball.ball_collide",false)
 	ball.set_velocity(ball.get_velocity().normalized())
 	default.set_visual("GrappleTaunt")
 	
 	await pootis_point.finish
-	ball.set_collision_mask_value(5,false)
-	ball.set_collision_layer_value(5,false)
 	SoundQueue.play("res://Balls/Fighters/Pootis/deep_jump.wav",0.7,0.65)
 	default.set_visual("Grapple")
 	sc.set_base_stat("Ball.freeze_physics",false)
@@ -154,9 +154,7 @@ func slam_check(wall):
 		$"../Boom2".global_position=ball.global_position
 		$"../Boom2/AnimationPlayer".play("Boom")
 		SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
-		
-		ball.set_collision_mask_value(5,true)
-		ball.set_collision_layer_value(5,true)
+		sc.set_base_stat("Ball.ball_collide",true)
 		looper.active=true
 		#var bodies = danger_zone.get_overlapping_bodies()
 		#bodies.erase(ball)

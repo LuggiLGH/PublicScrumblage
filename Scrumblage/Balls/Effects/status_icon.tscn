@@ -9,6 +9,7 @@ stacked_outline_count = 1
 stacked_outline_0/size = 10
 
 [node name="StatusIcon" type="TextureRect" unique_id=1330638537]
+light_mask = 32768
 custom_minimum_size = Vector2(84, 46)
 offset_right = 84.0
 offset_bottom = 46.0
@@ -18,6 +19,7 @@ stretch_mode = 5
 script = ExtResource("2_7a6rp")
 
 [node name="NumVal" type="Label" parent="." unique_id=1900042399]
+light_mask = 32768
 layout_mode = 0
 offset_left = -2.0
 offset_top = -3.0

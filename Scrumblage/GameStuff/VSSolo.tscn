@@ -59,6 +59,7 @@ scale_curve = SubResource("CurveTexture_yhgym")
 color_initial_ramp = SubResource("GradientTexture1D_24w15")
 
 [node name="VS" type="Control" unique_id=1286987048]
+light_mask = 0
 z_index = 8
 layout_mode = 3
 anchors_preset = 0
@@ -67,15 +68,19 @@ offset_bottom = 188.0
 script = ExtResource("1_nlqay")
 
 [node name="VsSpawn1" type="Marker2D" parent="." unique_id=186208671]
+light_mask = 0
 position = Vector2(360, 210)
 
 [node name="VsSpawn2" type="Marker2D" parent="." unique_id=50966787]
+light_mask = 0
 position = Vector2(972, 210)
 
 [node name="Left" type="Node2D" parent="." unique_id=1009873069]
+light_mask = 0
 
 [node name="FlameLeft" type="ColorRect" parent="Left" unique_id=1563876614]
 clip_children = 1
+light_mask = 0
 offset_left = -239.0
 offset_top = -543.0
 offset_right = 840.0
@@ -83,6 +88,7 @@ offset_bottom = 1281.0
 rotation = 0.18041053
 
 [node name="VS" type="Sprite2D" parent="Left/FlameLeft" unique_id=565668873]
+light_mask = 0
 z_index = 2
 position = Vector2(1027.4558, 851.45917)
 rotation = -0.18041053
@@ -90,6 +96,7 @@ texture = ExtResource("1_n15j0")
 
 [node name="Flame" type="Sprite2D" parent="Left/FlameLeft" unique_id=2144612302]
 modulate = Color(1, 0, 0, 1)
+light_mask = 0
 position = Vector2(1073.1218, 826.74713)
 rotation = -0.18041053
 scale = Vector2(3, 3.6810813)
@@ -99,7 +106,7 @@ vframes = 5
 script = ExtResource("3_nlqay")
 
 [node name="NoiseLight" type="PointLight2D" parent="Left/FlameLeft" unique_id=1225008428]
-light_mask = 1024
+light_mask = 0
 position = Vector2(627.2278, 864.5926)
 scale = Vector2(1.7599533, 3.2155328)
 color = Color(0.85, 0.663, 0.70351666, 1)
@@ -110,6 +117,7 @@ texture = SubResource("NoiseTexture2D_2cqfq")
 script = ExtResource("4_f0g2r")
 
 [node name="PointLight2D" type="PointLight2D" parent="Left/FlameLeft" unique_id=969246468]
+light_mask = 0
 position = Vector2(631.8462, 1036.3718)
 scale = Vector2(13.9654875, 27.533302)
 color = Color(0.9999997, 0.16648796, 0.23776194, 1)
@@ -117,6 +125,7 @@ range_item_cull_mask = 1024
 texture = SubResource("GradientTexture2D_yaehf")
 
 [node name="SplashName" type="Label" parent="Left" unique_id=79025752]
+light_mask = 0
 offset_left = 26.0
 offset_top = -191.0
 offset_right = 77.0
@@ -126,13 +135,16 @@ horizontal_alignment = 1
 autowrap_mode = 1
 
 [node name="ACMarker" type="Marker2D" parent="Left" unique_id=620890681]
+light_mask = 0
 z_index = 1
 position = Vector2(278, 903)
 
 [node name="Right" type="Node2D" parent="." unique_id=1646486292]
+light_mask = 0
 
 [node name="FlameRight" type="ColorRect" parent="Right" unique_id=1265638543]
 clip_children = 1
+light_mask = 0
 offset_left = 856.99994
 offset_top = -542.99994
 offset_right = 1936.0
@@ -141,6 +153,7 @@ rotation = 0.18041053
 
 [node name="Flame" type="Sprite2D" parent="Right/FlameRight" unique_id=1918085606]
 modulate = Color(0, 0.5666666, 1, 1)
+light_mask = 0
 position = Vector2(-5.0904236, 1023.4062)
 rotation = -0.18041053
 scale = Vector2(3, 3.6810818)
@@ -150,7 +163,7 @@ vframes = 5
 script = ExtResource("3_nlqay")
 
 [node name="NoiseLight" type="PointLight2D" parent="Right/FlameRight" unique_id=834763343]
-light_mask = 1024
+light_mask = 0
 position = Vector2(450.78113, 911.0063)
 scale = Vector2(1.7599533, 3.215533)
 color = Color(0.74, 0.805, 1, 1)
@@ -161,7 +174,7 @@ texture = SubResource("NoiseTexture2D_2cqfq")
 script = ExtResource("4_f0g2r")
 
 [node name="PointLight2D" type="PointLight2D" parent="Right/FlameRight" unique_id=646174107]
-light_mask = 1024
+light_mask = 0
 position = Vector2(446.54553, 1083.6045)
 scale = Vector2(13.965487, 27.533304)
 color = Color(0.004681678, 0.50590795, 0.7754403, 1)
@@ -169,16 +182,19 @@ range_item_cull_mask = 1024
 texture = SubResource("GradientTexture2D_yaehf")
 
 [node name="VS" type="Sprite2D" parent="Right/FlameRight" unique_id=525221650]
+light_mask = 0
 z_index = 2
 position = Vector2(36.799335, 1032.1487)
 rotation = -0.18041053
 texture = ExtResource("6_5ppat")
 
 [node name="ACMarker" type="Marker2D" parent="Right" unique_id=538589727]
+light_mask = 0
 z_index = 1
 position = Vector2(1021, 903)
 
 [node name="SplashName" type="Label" parent="Right" unique_id=1953755512]
+light_mask = 0
 offset_left = 1231.0
 offset_top = -190.0
 offset_right = 1271.0
@@ -191,6 +207,7 @@ autowrap_mode = 1
 volume_db = 12.0
 
 [node name="CreditScroller" parent="." unique_id=894832924 instance=ExtResource("6_abl6m")]
+light_mask = 0
 layout_mode = 0
 offset_left = -77.0
 offset_top = -113.0
@@ -198,6 +215,7 @@ offset_right = 1373.0
 offset_bottom = 0.0
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=196925334]
+light_mask = 0
 z_index = 4096
 position = Vector2(650, -183)
 rotation = -3.1415925

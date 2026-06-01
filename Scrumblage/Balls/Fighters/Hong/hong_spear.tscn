@@ -45,6 +45,8 @@ freeze_physics = true
 groups = Array[String](["HongSpearBit"])
 velocity = 0.0
 bounce_speed_boost = 0.0
+ball_collide = false
+wall_collide = false
 
 [node name="TFlash" type="CPUParticles2D" parent="." unique_id=996519444]
 unique_name_in_owner = true
@@ -76,6 +78,7 @@ ball = NodePath("..")
 [node name="ClashBouncer" type="Node" parent="WeaponHitbox" unique_id=632758763 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_wwtds")
 ball = NodePath("../..")
+ignorable = true
 
 [node name="HitboxDamager" type="Node" parent="WeaponHitbox" unique_id=910052121 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_6c4x1")
@@ -85,7 +88,6 @@ knockback = 0.8
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.0
-hitstop_override = 0.0
 stat_name = "HitboxDamager1"
 
 [node name="WeaponVisual" type="Node2D" parent="WeaponHitbox" unique_id=1498293088]

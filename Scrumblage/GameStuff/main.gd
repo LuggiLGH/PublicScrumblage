@@ -177,9 +177,9 @@ func winner_display():
 	
 	
 	$VS/Left/FlameLeft/VS.visible = false
-
-	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
-	
+#
+	#SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
+	#
 	await get_tree().create_timer(0.8).timeout
 	EventManager.win_stinger()
 	await get_tree().create_timer(2.65).timeout
@@ -192,7 +192,7 @@ func winner_display():
 	$Winner.modulate.a = 0.0
 	var wtween = get_tree().create_tween()
 	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	Global.credit_scroller.emit()
+	#Global.credit_scroller.emit()
 	if winner == null:
 		$Winner/Label.text = "TIE"
 		audio_stream_player.stream = TIE
@@ -206,11 +206,11 @@ func winner_display():
 
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
-	
-		await get_tree().create_timer(1.1).timeout
-		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
-		await get_tree().create_timer(1.5).timeout
-		winner_audio(p1)
+	#
+		#await get_tree().create_timer(1.1).timeout
+		#SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
+		#await get_tree().create_timer(1.5).timeout
+		#winner_audio(p1)
 
 	elif is_p2_winner(winner):
 		$VS/Right.visible = true
@@ -220,24 +220,16 @@ func winner_display():
 
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)
-		
-		await get_tree().create_timer(1.1).timeout
-		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
-		await get_tree().create_timer(1.5).timeout
-		winner_audio(p2)
-	## SPecial code
-	var b = (load("res://Balls/Fighters/Beta_alt/ball_beta_alt.tscn").instantiate())
-	add_child(b)
-	b.global_position = $Spawnpos1.global_position
-	b.get_node("StatsUI").queue_free()
-	#EventManager.round_ongoing=true
-	SoundQueue.play("res://Balls/Fighters/Beta_alt/beta raor.wav")
-	EventManager.shake.emit(3)
+		#
+		#await get_tree().create_timer(1.1).timeout
+		#SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
+		#await get_tree().create_timer(1.5).timeout
+		#winner_audio(p2)
 	
 	
 	
 	await get_tree().create_timer(3.2).timeout
-	Global.art_showcase.emit()
+	#Global.art_showcase.emit()
 
 
 func get_winner(nodes):

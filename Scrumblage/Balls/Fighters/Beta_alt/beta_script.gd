@@ -68,7 +68,7 @@ func ability():
 		sc.set_base_stat("Rotater.rotation_rate",10)
 		sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 		sc.set_base_stat("Ball.velocity",750)
-		sc.set_base_stat("HitboxDamager.crit_chance",0.25)
+		sc.set_base_stat("HitboxDamager.crit_chance",0.3)
 		sc.set_base_stat("Ball.self_knockback",0.0)
 		sc.set_base_stat("HitboxDamager.knockback",10.0)
 		sc.set_base_stat("HitboxDamager.self_knockback",0.0)

@@ -45,6 +45,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_du5mb")
+velocity = 400.0
 bounce_speed_boost = 320.0
 
 [node name="BoschScript" type="Node" parent="." unique_id=802057626]

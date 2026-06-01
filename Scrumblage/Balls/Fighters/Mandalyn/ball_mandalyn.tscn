@@ -265,6 +265,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="BeachFlower" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=1784875076 node_paths=PackedStringArray("ball")]
+light_mask = 32768
 z_index = 1
 position = Vector2(31, 27)
 scale = Vector2(0.5, 0.5)

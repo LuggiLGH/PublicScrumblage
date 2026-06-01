@@ -90,6 +90,7 @@ meter_manager = NodePath("../../MeterManager")
 gain_rate = 3.5
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=196745771]
+light_mask = 0
 emitting = false
 texture = ExtResource("2_v3h5u")
 speed_scale = 1.5
@@ -332,7 +333,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.08045116, 0.6392074, 1, 1)
+modulate = Color(0.07446919, 0.5916789, 0.96609265, 1)
 grid_value = Vector2(-0.4827586, 0.48965517)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]

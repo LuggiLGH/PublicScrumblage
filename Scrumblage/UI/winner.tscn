@@ -5,6 +5,7 @@ font_size = 115
 outline_size = 15
 
 [node name="Winner" type="ColorRect" unique_id=219818636]
+light_mask = 32768
 z_index = 10
 offset_left = -126.0
 offset_top = 684.0
@@ -13,6 +14,7 @@ offset_bottom = 838.0
 color = Color(0, 0, 0, 0.77254903)
 
 [node name="Label" type="Label" parent="." unique_id=964600105]
+light_mask = 32768
 layout_mode = 0
 offset_left = 236.0
 offset_top = -4.0

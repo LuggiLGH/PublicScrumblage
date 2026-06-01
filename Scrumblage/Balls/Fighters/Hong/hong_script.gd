@@ -186,13 +186,13 @@ func hit_process(data):
 		if attacker.team!=ball.team:
 			return
 			
-		StatusEffectManager.set_effect(ball,"COMBO",dmg*10*victim.get_value_scale())
+		StatusEffectManager.set_effect(ball,"COMBO",dmg*12.5*victim.get_value_scale())
 		
 		if attacker.is_in_group("HongSpearBit"):
 			attacker.queue_free()
 		
 	if victim==ball:
-		dmg*=3
+		dmg*=2.5
 		var effects = StatusEffectManager.get_effects(ball)
 		var eff = effects.get("COMBO",null)
 		if eff != null:

@@ -8,7 +8,7 @@ var drain_counter:float=0.0
 @onready var health_manager = get_parent()
 
 func _physics_process(delta):
-	if HitstopManager.hitstopped or !active:
+	if HitstopManager.hitstopped or !active or !EventManager.round_ongoing:
 		return
 	drain_counter+=delta
 	if drain_counter>(1.0/drain_per_second):

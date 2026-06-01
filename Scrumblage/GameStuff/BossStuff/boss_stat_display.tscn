@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://7meckvgvv1kl"]
 
 [ext_resource type="Script" uid="uid://ump2riesa4lk" path="res://GameStuff/BossStuff/boss_stat_display.gd" id="1_06dbq"]
-[ext_resource type="Texture2D" uid="uid://dwp6m8dg2vcgn" path="res://Assets/Folder2.png" id="2_emmkr"]
 [ext_resource type="Texture2D" uid="uid://c02icu7mfdkdx" path="res://Assets/FolderDescription.png" id="4_g6ybo"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="5_xkxel"]
 [ext_resource type="FontFile" uid="uid://cx73pa2hqwjkg" path="res://Assets/ua-cadet.ttf" id="6_gj8kt"]
@@ -14,11 +13,6 @@
 [ext_resource type="Script" uid="uid://cpnf3mthdow5k" path="res://Balls/status_displayer.gd" id="13_oswna"]
 [ext_resource type="Script" uid="uid://db6o5mlii3s5b" path="res://GameStuff/icon_skin_swapper.gd" id="13_v2ws6"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_t2r4s"]
-line_spacing = -3.0
-font_size = 34
-font_color = Color(0.90639853, 0.9514076, 0.9512939, 1)
-
 [sub_resource type="SystemFont" id="SystemFont_xnscd"]
 font_names = PackedStringArray("Calibri")
 font_italic = true
@@ -27,8 +21,8 @@ subpixel_positioning = 0
 [sub_resource type="LabelSettings" id="LabelSettings_hh7eg"]
 line_spacing = -3.0
 font = SubResource("SystemFont_xnscd")
-font_size = 34
-font_color = Color(0.9025, 0.95, 0.95, 0.6901961)
+font_size = 36
+font_color = Color(0, 0, 0, 0.6901961)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jltqy"]
 font = ExtResource("6_gj8kt")
@@ -38,6 +32,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="BossDisplay" type="Control" unique_id=750446237 node_paths=PackedStringArray("status_displayer")]
 process_mode = 1
+light_mask = 0
 z_index = -5
 layout_mode = 3
 anchors_preset = 0
@@ -55,48 +50,41 @@ offset_top = -475.0
 offset_right = 239.0
 offset_bottom = -435.0
 
-[node name="Folder" type="TextureRect" parent="DescriptionBox" unique_id=281327603]
-modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
-light_mask = 0
-layout_mode = 0
-offset_right = 636.0
-offset_bottom = 178.0
-texture = ExtResource("2_emmkr")
-stretch_mode = 2
-
 [node name="FolderDescription" type="TextureRect" parent="DescriptionBox" unique_id=579873522]
 modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
 light_mask = 0
 layout_mode = 0
-offset_top = 178.0
-offset_right = 636.0
-offset_bottom = 415.0
+offset_top = 1.0
+offset_right = 772.0
+offset_bottom = 456.0
 texture = ExtResource("4_g6ybo")
-stretch_mode = 2
 
-[node name="Description" type="Label" parent="DescriptionBox" unique_id=794553254]
+[node name="Description" type="RichTextLabel" parent="DescriptionBox" unique_id=1737318353]
 light_mask = 0
 layout_mode = 0
 offset_left = 15.0
-offset_top = 183.0
-offset_right = 627.0
-offset_bottom = 406.0
+offset_top = 23.0
+offset_right = 760.0
+offset_bottom = 427.0
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
 text = "Power descriptions and stuff yadd  
 asdnaljdjsajdajldlnalnsnl
 asdlasdandlnaslnlnalsndnlasklnd
 asbkdajkdjnasjnalsdk
 laklmsmkdmkl"
-label_settings = SubResource("LabelSettings_t2r4s")
-autowrap_mode = 3
 
 [node name="Credit" type="Label" parent="DescriptionBox/Description" unique_id=522021847]
 light_mask = 0
 layout_mode = 0
-offset_left = 45.0
-offset_top = 190.0
-offset_right = 613.0
-offset_bottom = 229.0
-text = "@IDTAGPERSON"
+offset_left = 177.0
+offset_top = 398.0
+offset_right = 745.0
+offset_bottom = 437.0
 label_settings = SubResource("LabelSettings_hh7eg")
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -105,19 +93,21 @@ autowrap_mode = 3
 [node name="StatusDisplayer" type="Control" parent="DescriptionBox" unique_id=1807674758]
 light_mask = 0
 anchors_preset = 0
-offset_left = -97.0
-offset_top = 453.0
-offset_right = -97.0
-offset_bottom = 453.0
+offset_left = 12.0
+offset_top = -19.0
+offset_right = 12.0
+offset_bottom = -19.0
 script = ExtResource("13_oswna")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DescriptionBox/StatusDisplayer" unique_id=1943492850]
 light_mask = 0
 layout_mode = 0
+offset_left = 242.0
 offset_top = 2.0
-offset_right = 511.0
+offset_right = 753.0
 offset_bottom = 48.0
 theme_override_constants/separation = 6
+alignment = 2
 
 [node name="BattleBar" type="Control" parent="." unique_id=846234039]
 light_mask = 0
@@ -185,6 +175,7 @@ offset_left = -6.0
 offset_top = 11.0
 offset_right = 1127.0
 offset_bottom = 75.0
+value = 100.0
 texture_progress = ExtResource("9_v2ws6")
 tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
 
@@ -206,6 +197,7 @@ offset_left = -6.0
 offset_top = 11.0
 offset_right = 1127.0
 offset_bottom = 75.0
+value = 100.0
 texture_progress = ExtResource("9_v2ws6")
 tint_progress = Color(0.90658665, 0.4826057, 0.20829412, 1)
 
@@ -215,7 +207,7 @@ layout_mode = 0
 offset_left = -6.0
 offset_top = 11.0
 offset_right = 1452.0
-offset_bottom = 75.0
+offset_bottom = 89.0
 value = 100.0
 texture_progress = ExtResource("9_v2ws6")
 tint_progress = Color(0, 0.72, 0.54, 1)
