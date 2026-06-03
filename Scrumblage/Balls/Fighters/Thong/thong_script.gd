@@ -72,6 +72,7 @@ func status_handle(data):
 				sc.set_base_stat("HitProcessor.immune",active)
 				
 
+@onready var after_imager: Node = $AfterImager
 
 
 func clash_gain():
@@ -127,6 +128,7 @@ func charge():
 	
 func charge_start():
 	
+	after_imager.active=true
 	$"../Rotater/WeaponHolder".position=Vector2(20,0)
 	sc.set_base_stat("HitProcessor.immune",true)
 	active=true
@@ -148,6 +150,8 @@ func charge_start():
 	
 	
 func charge_end():
+	
+	after_imager.active=false
 	$"../Rotater/WeaponHolder".position=Vector2(76,0)
 	sc.set_base_stat("HitProcessor.immune",false)
 	triggered=false

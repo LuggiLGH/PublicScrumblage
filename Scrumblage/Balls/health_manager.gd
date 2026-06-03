@@ -31,6 +31,11 @@ var stat_controller:StatController
 
 func set_armor(val):
 	stat_controller.set_base_stat(stat_name+".armor",val)
+
+
+func add_armor(val):
+	stat_controller.set_base_stat(stat_name+".armor",armor+val)
+	
 	
 func set_overhealth(val):
 	stat_controller.set_base_stat(stat_name+".overhealth",val)

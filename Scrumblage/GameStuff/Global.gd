@@ -78,12 +78,12 @@ func dir_closest_ball(ball,default_val =Vector2.ZERO):
 ## Get closest ball to ball
 func closest_ball(ball):
 	if get_tree()==null:
-		return Vector2.ZERO
+		return null
 	var group = get_tree().get_nodes_in_group("Main").duplicate()
 	group.erase(ball)
 
 	if group.is_empty():
-		return Vector2.ZERO
+		return null
 	var closest = null
 	var closest_dist = INF
 

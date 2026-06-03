@@ -64,7 +64,7 @@ script = ExtResource("3_p3oce")
 active = false
 behav_script = NodePath("..")
 visual = NodePath("../../Visuals")
-delay = 0.075
+delay = 0.04
 duration = 0.8
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1359034977 node_paths=PackedStringArray("ball")]

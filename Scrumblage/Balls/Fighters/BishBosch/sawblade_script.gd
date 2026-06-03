@@ -19,7 +19,6 @@ func bounce():
 		switch_mode()
 
 
-@onready var damage_area = $"../FireHitbox/DOT"
 
 
 func _physics_process(delta):

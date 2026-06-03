@@ -6,7 +6,9 @@ extends Node
 @export var behav_script = get_parent()
 
 ## Visual node to duplicate for after images
-@export var visual:VisualBody
+@export var visual:CanvasItem
+
+@export var copy_visiblity:bool=true
 
 ## Delay is how long to wait before creating afterimage
 @export var delay:float=0.1
@@ -34,11 +36,17 @@ func _process(delta: float) -> void:
 		if visual_new.get_node_or_null("HealthLabel")!=null:
 			visual_new.get_node("HealthLabel").queue_free()
 		
-		var v_scale = visual_new.scale
 		behav_script.ball.get_parent().add_child(visual_new)
 		visual_new.z_index=-1
-		visual_new.position=behav_script.ball.global_position
-		visual_new.get_node("AnimationPlayer").queue_free()
+		if copy_visiblity:
+			visual_new.visible = visual.is_visible_in_tree()
+		else:
+			visual_new.visible=true
+		visual_new.global_transform=visual.get_global_transform()
+		var v_scale = visual_new.scale
+
+		if visual_new is VisualBody:
+			visual_new.get_node("AnimationPlayer").queue_free()
 		var tween=get_tree().create_tween()
 		tween.set_trans(Tween.TRANS_QUAD)
 		tween.set_ease(Tween.EASE_OUT)
