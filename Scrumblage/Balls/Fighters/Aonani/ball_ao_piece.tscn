@@ -31,7 +31,7 @@ angular_damp_mode = 1
 script = ExtResource("1_fdq24")
 ball_scale = 0.75
 groups = Array[String](["Turret", "AntiInteract", "AntiStatus"])
-velocity = 135.0
+velocity = 100.0
 bounce_speed_boost = 50.0
 bouncable = false
 
@@ -65,7 +65,6 @@ script = ExtResource("9_716fl")
 ball = NodePath("../../..")
 id = "AONLAZER"
 damage = 0.5
-tick_wait = 0.1
 directional_strength = 0.3
 hitstop_scale = 0.048
 

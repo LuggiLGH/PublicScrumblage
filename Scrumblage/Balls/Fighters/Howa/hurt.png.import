@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ftfxlsdrjdu1"
-path="res://.godot/imported/Fireball.png-08b0776540b2872cb0a20a1ae7dd955d.ctex"
+uid="uid://btx23xe8lew8l"
+path="res://.godot/imported/hurt.png-cebd1c68642725ebc64682b303a60e78.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Howa/Fireball.png"
-dest_files=["res://.godot/imported/Fireball.png-08b0776540b2872cb0a20a1ae7dd955d.ctex"]
+source_file="res://Balls/Fighters/Howa/hurt.png"
+dest_files=["res://.godot/imported/hurt.png-cebd1c68642725ebc64682b303a60e78.ctex"]
 
 [params]
 

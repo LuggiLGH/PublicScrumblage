@@ -33,6 +33,11 @@ signal winners
 ## Emits when a special move triggers
 signal s_move
 
+## Signal thats emitted when behaviourscripts spawn stuff
+## Arguement is a data dictionary
+## EventManager.thing_spawned.emit(ball,new_thing)
+signal thing_spawned
+
 var round_time:float=99.0
 var round_ongoing=false
 

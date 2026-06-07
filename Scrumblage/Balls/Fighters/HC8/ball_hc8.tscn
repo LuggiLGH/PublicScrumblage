@@ -53,7 +53,6 @@ script = ExtResource("2_p3mtr")
 ball = NodePath("..")
 id = "MAIN_HIT"
 contact_damage = 2.0
-hitstop_override = 0.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_rc77h")
@@ -139,7 +138,7 @@ script = ExtResource("15_f74d3")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.6360013, 0.86974156, 0.1793076, 1)
+modulate = Color(0.630095, 0.86166465, 0.17764245, 1)
 grid_value = Vector2(-0.4827586, -0.97931033)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

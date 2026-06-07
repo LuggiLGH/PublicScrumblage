@@ -15,12 +15,15 @@ func hit_process(data):
 			"ID":"STATUS_FRAGILE","VFX_PARTICLE":"res://Particle FX/ShatterFx.tscn"})
 			queue_free()
 			
-func set_target(ball,value,data):
-	super(ball,value,data)
+var _apply_time := 0.0
+
+func set_target(ball, value, data):
+	super(ball, value, data)
 	baller = ball
+	_apply_time = Time.get_ticks_msec() / 1000.0
 	SoundQueue.play("res://Sounds/arcade-type-fx-dark-stab.wav")
 	set_counter(value)
-	
+
 
 
 func update(value,data):
@@ -41,9 +44,12 @@ func check_apply(ball)->bool:
 func _process(delta):
 	if HitstopManager.hitstopped:
 		return
-	
-	set_counter(counter-1/1.2*delta)
-	if counter<=0:
+
+	var elapsed = Time.get_ticks_msec() / 1000.0 - _apply_time
+	if elapsed < 1.0:
+		return
+
+	set_counter(counter - 1.5 * delta)
+	if counter <= 0:
 		queue_free()
 		return
-	

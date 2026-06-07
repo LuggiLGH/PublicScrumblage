@@ -47,7 +47,6 @@ func hide(truefalse:bool):
 		#ball.remove_from_group("Invisible")
 		sc.set_base_stat("Ball.velocity",500)
 		sc.set_base_stat("Ball.normalizer_speed_up",10)
-		ball.set_velocity(ball.get_velocity().normalized()*650)
 	
 	$"../Visuals".visible=!truefalse
 	ball.set_collision_mask_value(5,!truefalse)
@@ -58,7 +57,7 @@ func hide(truefalse:bool):
 	
 @onready var build_rate = $"../StatsUI/BallStatDisplay/BattleBar/BuildRate"
 
-var meter_gain_rate =7.5
+var meter_gain_rate =10
 var base_gain_rate=meter_gain_rate
 
 func _physics_process(delta):
@@ -66,7 +65,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	meter_gain_rate+=3*delta
+	meter_gain_rate+=2.5*delta
 	
 	meter_manager.gain_meter(meter_gain_rate*delta)
 	

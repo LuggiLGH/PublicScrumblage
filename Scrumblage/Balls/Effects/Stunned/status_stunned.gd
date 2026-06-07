@@ -21,20 +21,20 @@ func set_target(ball,value,data):
 	ball.update_scale.connect(update_scale)
 	set_counter(value)
 	baller=ball
-	baller.stat_controller.add_modifier("ContactDamager.enabled",2,false,"SLEEPING")
+	baller.stat_controller.add_modifier("ContactDamager.enabled",2,false,"STUNNED")
 	
-	baller.stat_controller.add_modifier("HitProcessor.immune",2,false,"SLEEPING")
-	baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"SLEEPING")
-	baller.stat_controller.add_modifier("BehaviourScript.behaviour_active",2,false,"SLEEPING")
-	baller.stat_controller.add_modifier("Rotater.bounce_spin_boost",1,0.1,"SLEEPING")
+	baller.stat_controller.add_modifier("HitProcessor.immune",2,false,"STUNNED")
+	baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"STUNNED")
+	baller.stat_controller.add_modifier("BehaviourScript.behaviour_active",2,false,"STUNNED")
+	baller.stat_controller.add_modifier("Rotater.bounce_spin_boost",1,0.1,"STUNNED")
 	
-	baller.stat_controller.add_modifier("Mood.disabled",2,true,"SLEEPING")
+	baller.stat_controller.add_modifier("Mood.disabled",2,true,"STUNNED")
 	
-	baller.stat_controller.add_modifier("Rotater.aiming",2,false,"SLEEPING")
-	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,(0.1),"SLEEPING")
-	baller.stat_controller.add_modifier("Ball.velocity",1,0.1,"SLEEPING")
-	baller.stat_controller.add_modifier("Ball.bounce_speed_boost",1,0.0,"SLEEPING")
-	
+	baller.stat_controller.add_modifier("Rotater.aiming",2,false,"STUNNED")
+	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,(0.1),"STUNNED")
+	baller.stat_controller.add_modifier("Ball.velocity",1,0.1,"STUNNED")
+	baller.stat_controller.add_modifier("Ball.bounce_speed_boost",1,0.0,"STUNNED")
+	baller.set_velocity(baller.get_velocity().normalized())
 	if cpu_particles_2d.emitting!=true:
 		cpu_particles_2d.emitting=true
 	
@@ -51,7 +51,7 @@ func unstun():
 	var done=true
 	await STimer.delay(0.15)
 	if is_instance_valid(baller):
-		baller.stat_controller.remove_modifier("SLEEPING")
+		baller.stat_controller.remove_modifier("STUNNED")
 	queue_free()
 	
 var done=false

@@ -94,7 +94,9 @@ func _process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
 	visible = lazer_active
-	if lazer_active:
+	if ball.behaviour_script!=null:
+		visible=ball.behaviour_script.behaviour_active and lazer_active
+	if visible:
 		update_laser()
 		lazer_process()
 

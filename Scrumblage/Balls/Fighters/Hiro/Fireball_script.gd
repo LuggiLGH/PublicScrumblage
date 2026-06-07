@@ -2,7 +2,7 @@ extends BehaviourScript
 @onready var hit_processor = $"../HitProcessor"
 @onready var fire_hitbox = $"../Scaler/FireHitbox"
 signal connected
-var fb_dmg=5
+var fb_dmg=3
 
 func _ready():
 	super()
@@ -16,7 +16,7 @@ func bounced():
 		
 		
 func hit_process(data):
-	var fireball_meter:float=40
+	var fireball_meter:float=25
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critted = data["CRIT"]

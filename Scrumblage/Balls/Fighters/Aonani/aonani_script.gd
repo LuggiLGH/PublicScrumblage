@@ -46,7 +46,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	meter_manager.gain_meter(7.5*delta)
+	meter_manager.gain_meter(6.5*delta)
 	
 	if !lazer_line.lazer_active:
 		cd += delta

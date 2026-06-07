@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdkor02rm1c1d"
-path="res://.godot/imported/Hiro_ClackVSArt.png-2886275a490e563b8015c6268d9ddfa8.ctex"
+uid="uid://m8h5beehdhia"
+path="res://.godot/imported/Hiro_ClackVSArt.png-997fd4b1ea596bada4e2294600cc8d67.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Howa/Hiro_ClackVSArt.png"
-dest_files=["res://.godot/imported/Hiro_ClackVSArt.png-2886275a490e563b8015c6268d9ddfa8.ctex"]
+source_file="res://Balls/Fighters/Olive/Hiro_ClackVSArt.png"
+dest_files=["res://.godot/imported/Hiro_ClackVSArt.png-997fd4b1ea596bada4e2294600cc8d67.ctex"]
 
 [params]
 

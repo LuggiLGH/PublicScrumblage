@@ -37,9 +37,10 @@ func set_target(ball,value,data):
 	
 	baller.stat_controller.add_modifier("Rotater.aiming",2,false,"SLEEPING")
 	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,(0.1),"SLEEPING")
+	baller.stat_controller.add_modifier("Rotater.normalizer_rate",2,30,"SLEEPING")
 	baller.stat_controller.add_modifier("Ball.velocity",1,0.1,"SLEEPING")
 	baller.stat_controller.add_modifier("Ball.dodge_rate",2,0,"SLEEPING")
-	baller.stat_controller.add_modifier("Ball.normalizer_speed_down",2,50,"SLEEPING")
+	baller.stat_controller.add_modifier("Ball.normalizer_speed_down",2,100,"SLEEPING")
 	baller.stat_controller.add_modifier("Ball.bounce_speed_boost",1,0.0,"SLEEPING")
 	
 	if gpu_particles_2d.emitting!=true:

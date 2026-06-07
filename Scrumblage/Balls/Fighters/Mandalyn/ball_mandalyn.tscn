@@ -391,6 +391,7 @@ immune = true
 crit_immune = true
 
 [node name="Flowers" type="GPUParticles2D" parent="FistBall/FistBall" unique_id=1591724156]
+visible = false
 z_index = -1
 amount = 10
 texture = ExtResource("8_ehu76")

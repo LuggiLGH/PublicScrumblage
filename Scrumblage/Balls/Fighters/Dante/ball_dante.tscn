@@ -54,7 +54,7 @@ script = ExtResource("2_kq1fk")
 
 [node name="MeterHit" type="Node" parent="DanteScript" unique_id=1153831768 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_8wqwa")
-multiplier = 7.5
+multiplier = 10.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
@@ -178,7 +178,6 @@ offset_right = 539.99994
 offset_bottom = 1102.0
 scale = Vector2(0.91, 0.91)
 texture = ExtResource("17_8wqwa")
-script = null
 
 [node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1229707613]
 light_mask = 1024
@@ -193,7 +192,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.86698574, 1, 0.24862517, 1)
+modulate = Color(0.8253816, 1, 0.23669437, 1)
 grid_value = Vector2(-0.33793104, -0.6758621)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]

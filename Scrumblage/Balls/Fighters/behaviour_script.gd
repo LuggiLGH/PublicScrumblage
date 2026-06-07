@@ -71,7 +71,8 @@ var delete_list = []
 ## Used to spawn other balls into the game
 ## Automatically parenting can be disabled for specific behaviours
 ## By default they are deleted when ball dies, but can disable too
-func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true)->BallBodyBase:
+## Additional data is stuff you can tag to data emitted when objet created
+func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true,additional_data:Dictionary={})->BallBodyBase:
 	var new_thing = res.instantiate()
 	new_thing.skin=ball.skin
 	if auto_parent:
@@ -90,6 +91,9 @@ func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true)->BallBodyB
 	if delete_on_death:
 		delete_list.append(new_thing)
 		new_thing.tree_exiting.connect(_remove_from_dlist.bind(new_thing))
+	var spawn_data = {"SPAWNER":ball,"SPAWNED":new_thing}
+	spawn_data.merge(additional_data)
+	EventManager.thing_spawned.emit(spawn_data)
 	return new_thing
 
 func _remove_from_list(thing:BallBodyBase):

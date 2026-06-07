@@ -16,7 +16,7 @@ func _ready():
 	super()
 	hitbox.hit_ball.connect(prehit)
 	sleep_text()
-	if ball.skin:
+	if ball.skin == "Summer":
 		$"../VisionRotater/PointLight2D".texture=load("res://Balls/Fighters/Somnia/VisionConeOcean.png")
 		$"../VisionRotater/PointLight2D".color=Color(0.28, 0.11, 0.009, 1.0)
 

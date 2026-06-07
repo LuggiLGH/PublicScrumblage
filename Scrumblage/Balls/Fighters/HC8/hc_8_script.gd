@@ -50,7 +50,7 @@ func _physics_process(delta):
 			#spawn_clone()
 			#counter=0.0
 
-	meter_manager.gain_meter(5*delta) 
+	meter_manager.gain_meter(5.75*delta) 
 	
 	if meter_manager.is_full():
 		meter_manager.clear_meter()

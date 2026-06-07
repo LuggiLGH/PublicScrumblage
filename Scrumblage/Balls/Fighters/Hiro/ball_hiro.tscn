@@ -63,7 +63,7 @@ script = ExtResource("2_nbph8")
 
 [node name="Looper" type="Node" parent="HiroScript" unique_id=812301769]
 script = ExtResource("3_wbdh0")
-delay_time = 8.0
+delay_time = 7.0
 
 [node name="GainHit" type="Node" parent="HiroScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_8tmth")

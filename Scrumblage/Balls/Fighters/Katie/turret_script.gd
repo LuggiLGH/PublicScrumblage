@@ -27,7 +27,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	counter+=delta
-	if counter>5:
+	if counter>4:
 		counter=0.0
 		var count=3
 		while count>0:

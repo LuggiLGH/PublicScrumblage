@@ -34,8 +34,10 @@ func _ready():
 	sc = ball.stat_controller
 
 func hit_process(data):
+	
 	if data["ATTACKER"] != ball:
 		return
+	
 	if data["ID"] != "BLITZ":
 		return
 	
@@ -49,6 +51,9 @@ func hit_process(data):
 		meter_manager.meter = 75
 		in_a_row += 1
 		hit_confirm = true
+	else:
+		meter_manager.meter = min(75,meter_manager.meter+4*15*victim.get_value_scale())
+	
 	update_scale()
 
 func update_scale():

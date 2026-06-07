@@ -30,12 +30,12 @@ func sfx2():
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
 
 func gravity_grab():
+	
+	if ability_active:
+		return
 	animation_player.play("Pull")
 
 func tug_guy():
-	if ability_active:
-		return
-		
 	health_manager.add_armor(1)
 	var guy = Global.closest_ball(ball)
 	if guy==null:
@@ -46,10 +46,12 @@ func tug_guy():
 	await delay(2.65)
 	drag_target=null
 var drag_target:BallBodyBase
+@onready var default: Node2D = $"../Visuals/Default"
 
 func trigger_ability():
 	if ability_active:
 		return
+	default.set_visual("Special")
 	SoundQueue.play("res://Balls/Fighters/Howa/ut99-nether-animal-echo-sound_F#.wav")
 	ability_active=true
 	afterimager.active=true
@@ -66,15 +68,17 @@ func trigger_ability():
 	sc.set_base_stat("Rotater.rotation_rate",0.1)
 	sc.set_base_stat("Rotater.normalizer_rate",6)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0)
-	sc.set_base_stat("HitboxSoul.tick_wait",0.1)
+	sc.set_base_stat("HitboxSoul.tick_wait",0.15)
 	sc.set_base_stat("HitboxDamagerSoul.damage",5)
-	sc.set_base_stat("HitboxDamagerSoul.directional_strength",0.0)
+	sc.set_base_stat("HitboxDamagerSoul.directional_strength",0.25)
 	rotater.adjust_a_velocity(20)
 	minisword.visible=false
 	update_visuals()
 
 func end_ability():
 	set_soul(0.0)
+	
+	default.set_visual("Default")
 	ability_active=false
 	afterimager.active=false
 	danger_zone.visible=true
@@ -90,7 +94,7 @@ func end_ability():
 	sc.set_base_stat("Rotater.normalizer_rate",15)
 	sc.set_base_stat("HitboxSoul.tick_wait",0.4)
 	sc.set_base_stat("HitboxDamagerSoul.damage",3)
-	sc.set_base_stat("HitboxDamagerSoul.directional_strength",0.5)
+	sc.set_base_stat("HitboxDamagerSoul.directional_strength",1)
 	minisword.visible=true
 	
 	update_visuals()
@@ -103,10 +107,11 @@ func _physics_process(delta: float) -> void:
 		drag_target.add_velocity(drag_target.global_position.direction_to(ball.global_position)*2500*delta)
 		gravity_streak.emitting=true
 		gravity_streak.global_position=drag_target.global_position
-		
+		var dir = gravity_streak.global_position.direction_to(ball.global_position)
+		gravity_streak.process_material.direction = Vector3(dir.x, dir.y, 0)
 	energy_emit.emitting=ability_active
 	if ability_active:
-		if abs(rotater.get_a_velocity())<1.5:
+		if abs(rotater.get_a_velocity())<1.75:
 			end_ability()
 @onready var gravity_streak: GPUParticles2D = $GravityStreak
 @onready var energy_emit: GPUParticles2D = $"../EnergyEmit"
@@ -117,7 +122,7 @@ func steal_prox():
 	for i in danger_zone.get_overlapping_bodies():
 		if i.team == ball.team  or !i.is_in_group("Main"):
 			continue
-		var data_dict={"DAMAGE":1,
+		var data_dict={"DAMAGE":0.5,
 			"ATTACKER":ball,
 			"VICTIM":i,
 			"SFX":"res://Balls/Fighters/Howa/fire-hi-hat-vol-3-glitchy-hiss.wav",

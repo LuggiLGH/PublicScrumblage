@@ -126,8 +126,8 @@ script = ExtResource("2_x2qs7")
 
 [node name="CounterLooper" type="Node" parent="VeeScript" unique_id=701216414]
 script = ExtResource("3_idre6")
-delay_time = 3.0
-added_rand_time = 5.0
+delay_time = 4.0
+added_rand_time = 4.0
 
 [node name="Afterimager" type="Node" parent="VeeScript" unique_id=1305688005 node_paths=PackedStringArray("behav_script", "visual")]
 script = ExtResource("4_c8kan")
@@ -316,7 +316,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.72348416, 0.13950461, 0.740535, 1)
+modulate = Color(0.60190076, 0.11606051, 0.6160862, 1)
 grid_value = Vector2(0.3448276, 0.3586207)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]

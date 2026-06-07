@@ -47,14 +47,15 @@ func hit_process(data):
 func remove_turret(turret):
 	my_turrets.erase(turret)
 	return
-
+var turret_pos=0
 func ability():
 	var turret_type = ""
 	var turr_types=turret_types.keys()
 	turr_types.shuffle()
 	
 	
-	turret_type=turr_types.pick_random()
+	turret_type=turr_types[turret_pos%turr_types.size()]
+	turret_pos+=1
 	if my_turrets.size()>=3:
 		my_turrets.pop_front().queue_free()
 	
@@ -66,7 +67,7 @@ func ability():
 	clone.global_position=ball.global_position
 	var rand_dir=ball.global_position.direction_to(Global.center)
 	rand_dir=-rand_dir
-	clone.global_position+=rand_dir*35
+	clone.global_position+=rand_dir*200
 	for i in my_turrets:
 		electricity_wall(clone,i)
 		

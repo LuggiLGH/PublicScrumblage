@@ -17,7 +17,7 @@ func _ready():
 	super()
 	sc = ball.stat_controller
 	clash_bouncer.clash.connect(mid_gain)
-	$Looper.trigger.connect(fire_ball)
+	$Looper.trigger.connect(fire_ball_cast)
 	if get_node_or_null("GainHurt")!=null:
 		$GainHurt.multiplier = level_scaler() * 6
 
@@ -45,6 +45,13 @@ func fhit(amt: float, fball):
 	if fball.team == ball.team:
 		meter_manager.gain_meter(amt * level_scaler())
 
+func fire_ball_cast():
+	var cast_amount = level
+	while cast_amount>0:
+		cast_amount-=1
+		fire_ball()
+		await delay(0.1)
+
 ## Cast fireball
 func fire_ball():
 	var dir = Global.dir_closest_ball(ball)
@@ -52,7 +59,6 @@ func fire_ball():
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
 	var newf = spawn_thing(f_res)
 	var fs = newf.get_node("FireballScript")
-	fs.fb_dmg = fb_dmg
 	fs.connected.connect(fhit.bind(newf))
 	newf.set_velocity(dir * 1050)
 

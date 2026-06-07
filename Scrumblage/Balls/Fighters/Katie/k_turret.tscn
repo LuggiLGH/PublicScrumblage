@@ -33,7 +33,7 @@ ball_scale = 0.75
 groups = Array[String](["Turret", "Robot", "Minion"])
 velocity = 0.0
 bounce_speed_boost = 0.0
-normalizer_speed_down = 50.0
+normalizer_speed_down = 100.0
 
 [node name="TurretScript" type="Node" parent="." unique_id=1252769792]
 script = ExtResource("2_yuftw")
