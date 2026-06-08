@@ -11,6 +11,7 @@
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_yuftw"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="10_yuftw"]
 [ext_resource type="Texture2D" uid="uid://coiquq8frg6q7" path="res://Balls/Fighters/Katie/OCBL_katiebeach_turretblue_gun_4-1.png" id="11_hm4ys"]
+[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="13_y3hdu"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_g8lmv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]
@@ -73,7 +74,7 @@ ball = NodePath("..")
 rotation_rate = 4.5
 bounce_spin_boost = 0.0
 aiming = true
-aim_speed = 0.035
+aim_speed = 0.04
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater" unique_id=804581582]
 position = Vector2(126.04, 0)
@@ -93,6 +94,10 @@ dict_skin = Dictionary[String, Texture]({
 script = ExtResource("14_g8lmv")
 hitprocessor = NodePath("../HitProcessor")
 max_health = 25.0
+
+[node name="HDrainer" type="Node" parent="HealthManager" unique_id=1528396249]
+script = ExtResource("13_y3hdu")
+drain_per_second = 0.75
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

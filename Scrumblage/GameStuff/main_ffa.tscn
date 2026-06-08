@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
 [ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="5_gcfj0"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
+[ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_0kwm5"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o3q2s"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_6awak"]
 [ext_resource type="Script" uid="uid://c1uymxce1klyb" path="res://GameStuff/arena.gd" id="8_gcfj0"]
@@ -113,6 +114,9 @@ ball3_res = ExtResource("2_d4edx")
 ball4_res = ExtResource("3_f0wgs")
 ball1_res = ExtResource("4_2erjc")
 ball2_res = ExtResource("5_gcfj0")
+
+[node name="MatchLooper" type="Node" parent="." unique_id=549631303]
+script = ExtResource("6_0kwm5")
 
 [node name="Background" type="ColorRect" parent="." unique_id=951433066]
 light_mask = 0

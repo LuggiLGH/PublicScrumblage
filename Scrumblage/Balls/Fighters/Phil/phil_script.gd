@@ -29,6 +29,8 @@ var pool_position=0
 @onready var shield_orbiter = $"../ShieldOrbiter"
 var res_mirror = load("res://Balls/Fighters/Phil/ball_mirror.tscn")
 
+var AND = load("res://Sounds/AND.wav")
+
 func _ready():
 	super()
 	update_numbers()
@@ -206,7 +208,7 @@ func spawn_something(spawner):
 	
 	var rand_dir=Global.get_random_direction()
 
-	clone.global_position+=rand_dir*35
+	clone.global_position+=rand_dir*135
 	spawned_stuff.append(clone)
 	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_stuff.bind(clone))

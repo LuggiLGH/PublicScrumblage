@@ -149,7 +149,7 @@ func intro_sequence():
 	if arts.size() >= 2:
 		p1["SFX_NAME"] = arts[0].name_sound
 		p2["SFX_NAME"] = arts[1].name_sound
-		await sound_names(arts[0].name_sound, arts[1].name_sound)
+		await sound_names()
 
 
 
@@ -255,8 +255,8 @@ func winner_audio(p):
 	audio_stream_player.play()
 
 
-func sound_names(s1, s2):
-	audio_stream_player.stream = s1
+func sound_names():
+	audio_stream_player.stream = p1["SFX_NAME"]
 	audio_stream_player.play()
 
 	await get_tree().create_timer(1).timeout
@@ -266,7 +266,7 @@ func sound_names(s1, s2):
 
 	await get_tree().create_timer(1).timeout
 
-	audio_stream_player.stream = s2
+	audio_stream_player.stream = p2["SFX_NAME"]
 	audio_stream_player.play()
 	
 	await get_tree().create_timer(1).timeout

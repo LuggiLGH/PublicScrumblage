@@ -30,7 +30,6 @@ func freeze():
 		"ID": "STATUS_FREEZE"
 	})
 	SoundQueue.play("res://Sounds/glass-break-pop_F_minor.wav")
-	baller.stat_controller.remove_modifier("CHILL_SLOW")
 	baller.stat_controller.add_modifier("ContactDamager.enabled", 2, false, "FREEZED")
 	baller.stat_controller.add_modifier("Hitbox.collision_disabled", 2, true, "FREEZED")
 	baller.stat_controller.add_modifier("BehaviourScript.behaviour_active", 2, false, "FREEZED")

@@ -3,7 +3,6 @@ extends StatusEffect
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
 
 var lose_value = 1
-var base_amount: int = 8  # tune this to taste
 var expiring = false
 
 func set_target(ball, value, data):

@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
 [ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_urx6i"]
-[ext_resource type="PackedScene" uid="uid://bo3ssenkwo76p" path="res://Balls/Fighters/Beta_alt/ball_beta_alt.tscn" id="2_uwdm0"]
+[ext_resource type="PackedScene" uid="uid://bo3ssenkwo76p" path="res://Balls/Bosses/Beta_alt/ball_beta_alt.tscn" id="2_uwdm0"]
 [ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="3_spedn"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
 [ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="4_urx6i"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
+[ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_jttai"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o44fx"]
 [ext_resource type="PackedScene" uid="uid://81djs7rc148g" path="res://GameStuff/Beach_Assets/summer(Night)_background.tscn" id="8_0so2k"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_2rbr1"]
@@ -113,6 +114,9 @@ ball1a_res = ExtResource("3_spedn")
 ball1b_res = ExtResource("2_urx6i")
 ball1c_res = ExtResource("4_urx6i")
 
+[node name="MatchLooper" type="Node" parent="." unique_id=1188697596]
+script = ExtResource("6_jttai")
+
 [node name="Background" type="ColorRect" parent="." unique_id=285512867]
 light_mask = 0
 z_index = -10
@@ -171,6 +175,7 @@ offset_bottom = 1625.0
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 
 [node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("8_0so2k")]
+visible = false
 offset_left = -105.0
 offset_top = 60.923626
 offset_right = 1015.0
@@ -178,7 +183,6 @@ offset_bottom = 763.92365
 scale = Vector2(1.385, 1.385)
 
 [node name="StageBackground" type="TextureRect" parent="Arena" unique_id=73240295]
-visible = false
 light_mask = 32
 z_index = -7
 offset_left = -104.0
@@ -279,6 +283,7 @@ position = Vector2(1085, 774)
 position = Vector2(652, 206)
 
 [node name="VS" type="Control" parent="." unique_id=1932260197]
+visible = false
 z_index = 8
 layout_mode = 3
 anchors_preset = 0

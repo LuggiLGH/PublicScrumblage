@@ -38,6 +38,7 @@ ball_scale = 0.8
 groups = Array[String](["Projectile"])
 velocity = 750.0
 bounce_speed_boost = 250.0
+ball_collide = false
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_h5fq0")]
 ball = NodePath("..")

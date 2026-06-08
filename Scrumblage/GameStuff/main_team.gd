@@ -1,7 +1,12 @@
 extends VSBase
 
+@export_category("Team 1")
+@export var team1_name: String = "Team Red"
 @export var ball1a_res: Resource
 @export var ball1b_res: Resource
+
+@export_category("Team 2")
+@export var team2_name: String = "Team Blue"
 @export var ball2a_res: Resource
 @export var ball2b_res: Resource
 
@@ -11,7 +16,8 @@ var p2a: Dictionary = {}
 var p2b: Dictionary = {}
 var team_duration = 0.7
 
-var TEAM = load("res://Sounds/TeamAudio/team.wav")
+const AND = preload("uid://csfd6l238pnnv")
+
 
 @onready var spawnpos_1a = $Spawnpos1a
 @onready var spawnpos_1b = $Spawnpos1b
@@ -24,6 +30,7 @@ var TEAM = load("res://Sounds/TeamAudio/team.wav")
 @onready var vs_spawn_2b = $VS/VsSpawn2b
 
 
+
 func _ready():
 	await loop_pause()
 	Global.game_mode = Global.GAME_MODES.DUO
@@ -32,9 +39,6 @@ func _ready():
 	offseter += 15
 	Global.team_fight = true
 
-	TTS_WINS = load("res://Sounds/TeamAudio/wins.wav")
-	VERSUS = load("res://Sounds/TeamAudio/versus.wav")
-	TIE = load("res://Sounds/TeamAudio/tie.wav")
 
 	$VS.visible = true
 	$Winner.visible = false
@@ -120,6 +124,9 @@ func setup_splash_arts(arts):
 
 
 func setup_names(arts):
+	$VS/Left/SplashName.text = team1_name.to_upper()
+	$VS/Right/SplashName.text = team2_name.to_upper()
+	
 	return
 
 
@@ -136,10 +143,12 @@ func intro_sequence():
 	await get_tree().create_timer(1.16).timeout
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
-	p1["SFX_NAME"] = arts[0].name_sound
-	p2["SFX_NAME"] = arts[2].name_sound
+	p1a["SFX_NAME"] = arts[0].name_sound
+	p1b["SFX_NAME"] = arts[1].name_sound
+	p2a["SFX_NAME"] = arts[2].name_sound
+	p2b["SFX_NAME"] = arts[3].name_sound
 
-	await sound_names(arts[0].name_sound, arts[2].name_sound)
+	await sound_names()
 
 	slide_out_and_back($VS/Left, $VS/Left.global_position + Vector2(-offsetter, 0))
 	slide_out_and_back($VS/Right, $VS/Right.global_position + Vector2(offsetter, 0))
@@ -154,43 +163,59 @@ func intro_sequence():
 	await get_tree().create_timer(1.65).timeout
 
 
-func sound_names(s1, s2):
-	audio_stream_player.stream = TEAM
-	audio_stream_player.play()
-	await get_tree().create_timer(team_duration).timeout
+func sound_names():
 
-	audio_stream_player.stream = s1
-	audio_stream_player.play()
-	await get_tree().create_timer(1.2).timeout
+	await team1_name_sfx()
 
 	audio_stream_player.stream = VERSUS
 	audio_stream_player.play()
 	await get_tree().create_timer(1).timeout
 
-	audio_stream_player.stream = TEAM
-	audio_stream_player.play()
-	await get_tree().create_timer(team_duration).timeout
+	await team2_name_sfx()
 
-	audio_stream_player.stream = s2
+func team1_name_sfx():
+	audio_stream_player.stream = p1a["SFX_NAME"]
+	audio_stream_player.play()
+	await get_tree().create_timer(1.1).timeout
+	
+	audio_stream_player.stream = AND
+	audio_stream_player.play()
+	await get_tree().create_timer(0.6).timeout
+	
+	audio_stream_player.stream = p1b["SFX_NAME"]
+	audio_stream_player.play()
+	await get_tree().create_timer(1.2).timeout
+	
+
+func team2_name_sfx():
+	audio_stream_player.stream = p2a["SFX_NAME"]
+	audio_stream_player.play()
+	await get_tree().create_timer(1.1).timeout
+	
+	audio_stream_player.stream = AND
+	audio_stream_player.play()
+	await get_tree().create_timer(0.6).timeout
+
+	audio_stream_player.stream = p2b["SFX_NAME"]
 	audio_stream_player.play()
 	await get_tree().create_timer(1.1).timeout
 
+	
+	
 
 func winner_audio(p):
-	audio_stream_player.stream = TEAM
-	audio_stream_player.play()
-	await get_tree().create_timer(team_duration).timeout
-
-	audio_stream_player.stream = p["SFX_NAME"]
-	audio_stream_player.play()
-	await get_tree().create_timer(1.2).timeout
-
+	if p==1:
+		await team1_name_sfx()
+	else:
+		await team2_name_sfx()
+		
 	audio_stream_player.stream = TTS_WINS
 	audio_stream_player.play()
 
 
 func winner_display():
 	$VS/Left/FlameLeft/VS.visible = false
+	$VS/Right/FlameRight/VS.visible = false
 
 	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
 
@@ -200,7 +225,6 @@ func winner_display():
 
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
-
 	var delay = 0.85
 
 	$Winner.visible = true
@@ -223,7 +247,7 @@ func winner_display():
 		await get_tree().create_timer(1.1).timeout
 		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
-		winner_audio(p1)
+		winner_audio(1)
 
 	elif is_p2_winner(winner):
 		$VS/Right.visible = true
@@ -234,7 +258,7 @@ func winner_display():
 		await get_tree().create_timer(1.1).timeout
 		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
-		winner_audio(p2)
+		winner_audio(2)
 
 	await get_tree().create_timer(3.2).timeout
 	Global.art_showcase.emit()

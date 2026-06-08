@@ -29,7 +29,7 @@ func set_target(ball, value, data):
 func update(value,data):
 	set_counter(counter+value)
 	
-	SoundQueue.play("res://Sounds/arcade-type-fx-dark-stab.wav",1.0+randf()*0.05,0.5)
+	SoundQueue.play("res://Sounds/arcade-type-fx-dark-stab.wav",1.0+randf()*0.05,0.4)
 	return self
 	
 

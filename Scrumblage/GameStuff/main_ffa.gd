@@ -143,8 +143,6 @@ func intro_sequence():
 
 	await get_tree().create_timer(1.16).timeout
 	
-	SoundQueue.play("res://Sounds/FFA.wav",1,3)
-	await get_tree().create_timer(1.2).timeout
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	
@@ -153,6 +151,7 @@ func intro_sequence():
 	p3["SFX_NAME"] = arts[3].name_sound
 	p4["SFX_NAME"] = arts[2].name_sound
 
+	await sound_names()
 	slide_out_and_back($VS/Left, $VS/Left.global_position + Vector2(-offsetter,0))
 	slide_out_and_back($VS/LeftLower, $VS/LeftLower.global_position + Vector2(0,offsetter))
 	slide_out_and_back($VS/Right, $VS/Right.global_position + Vector2(offsetter,0))
@@ -272,8 +271,31 @@ func winner_audio(p):
 	audio_stream_player.play()
 
 
-func sound_names(s1, s2):
-	return
+func sound_names():
+	audio_stream_player.stream = p1["SFX_NAME"]
+	audio_stream_player.play()
+	await get_tree().create_timer(1).timeout
+	audio_stream_player.stream = VERSUS
+	audio_stream_player.play()
+	await get_tree().create_timer(0.8).timeout
+	
+	audio_stream_player.stream = p2["SFX_NAME"]
+	audio_stream_player.play()
+	await get_tree().create_timer(1).timeout
+	audio_stream_player.stream = VERSUS
+	audio_stream_player.play()
+	await get_tree().create_timer(0.8).timeout
+	
+	audio_stream_player.stream = p3["SFX_NAME"]
+	audio_stream_player.play()
+	await get_tree().create_timer(1).timeout
+	audio_stream_player.stream = VERSUS
+	audio_stream_player.play()
+	await get_tree().create_timer(0.8).timeout
+	
+	audio_stream_player.stream = p4["SFX_NAME"]
+	audio_stream_player.play()
+	await get_tree().create_timer(1.1).timeout
 
 
 	

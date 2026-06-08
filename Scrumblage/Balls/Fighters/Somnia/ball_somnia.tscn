@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_75fcu"]
 [ext_resource type="Script" uid="uid://cvo1kpl3toawq" path="res://Balls/Fighters/Somnia/somnia_script.gd" id="2_ak8ts"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_f45pk"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_s1iut"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_noe3p"]
 [ext_resource type="Texture2D" uid="uid://4df4bhtylo6g" path="res://Balls/Fighters/Somnia/Somnia.png" id="5_wirdt"]
 [ext_resource type="Texture2D" uid="uid://no8p65msjr55" path="res://Balls/Fighters/Somnia/scrumblage_som1_summer.png" id="6_gqo1w"]
@@ -36,7 +37,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ak8ts"]
-size = Vector2(118, 30)
+size = Vector2(104, 30)
 
 [node name="SomniaBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -57,6 +58,11 @@ bounce_speed_boost = 400.0
 
 [node name="SomniaScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_ak8ts")
+
+[node name="Autogain" type="Node" parent="SomniaScript" unique_id=2024673706 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("3_s1iut")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 10.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_f45pk")
@@ -155,7 +161,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(111, 0)
+position = Vector2(118, 0)
 shape = SubResource("RectangleShape2D_ak8ts")
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]

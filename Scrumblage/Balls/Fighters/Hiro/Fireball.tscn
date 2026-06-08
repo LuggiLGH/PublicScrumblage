@@ -142,6 +142,7 @@ debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
 [node name="ClashBouncer" type="Node" parent="Scaler/FireHitbox" unique_id=1669915008 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_75wk7")
 ball = NodePath("../../..")
+ignorable = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Scaler/FireHitbox" to="Scaler/FireHitbox" method="_on_area_entered"]

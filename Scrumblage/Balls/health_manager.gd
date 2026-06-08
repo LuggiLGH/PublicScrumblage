@@ -90,13 +90,13 @@ func decay_destruct():
 	
 func update_stats(stat,new_val):
 	if stat_name+".health"==stat:
-		health=min(new_val,max_health)
+		health=min(floor(new_val * 10.0) / 10.0,max_health)
 		health_lost.emit(health)
 		health_changed.emit(health)
 	elif stat_name+".max_health"==stat:
 		max_health=new_val
 	elif stat_name+".overhealth"==stat:
-		overhealth=new_val
+		overhealth=floor(new_val * 10.0) / 10.0
 		overhealth_changed.emit(overhealth)
 	elif stat_name+".armor"==stat:
 		armor=new_val

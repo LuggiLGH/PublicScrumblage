@@ -59,7 +59,4 @@ func update_health():
 	if val == floor(val):
 		val = int(val)
 	
-	#if val >= 1 or val == 0:
-		#val = int(floor(val))
-	#else:
 	text = str(val)

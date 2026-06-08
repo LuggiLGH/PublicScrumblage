@@ -41,10 +41,7 @@ var FAILURE = load("res://GameStuff/BossStuff/Sound/failure.wav")
 var boss_won : bool = false
 var boss_quotes = []
 
-var boss_music = {
-	'???': load("res://GameStuff/BossStuff/Sound/cannonBall.mp3"),
-	'BETA???' : load("res://Balls/Fighters/Beta_alt/GET GET GET BACK(InGameVer).mp3")
-}
+var boss_music:Resource = load("res://GameStuff/BossStuff/Sound/cannonBall.mp3")
 
 var unique_banner : bool = false
 
@@ -83,10 +80,8 @@ func _ready():
 		print('not found')
 		pass
 
-	if boss_music.has(boss_name.text):
-		MusicManager.play_music(boss_music.get(boss_name.text, 0), 0, true)
-	else:
-		MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
+
+	MusicManager.play_music((boss_music), 0, true)
 
 	EventManager.start_round()
 
@@ -312,6 +307,10 @@ func setup_stats():
 		i.get_node("DescriptionBox").visible = false
 		
 	boss_stats=get_tree().get_first_node_in_group("BossStat")
+	
+	var override_music = boss_stats.custom_music_override
+	if override_music:
+		boss_music=override_music  
 	
 	for i in get_tree().get_nodes_in_group("BStats"):
 		

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dspxbqj6uueaf" path="res://Balls/Fighters/Katie/OCBL_katiebeach_turretgreen.png" id="6_hryrk"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="7_u1eqa"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_vnr8g"]
+[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="9_tahpy"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="9_vnr8g"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]
@@ -71,6 +72,10 @@ shape = ExtResource("7_vnr8g")
 script = ExtResource("7_u1eqa")
 hitprocessor = NodePath("../HitProcessor")
 max_health = 25.0
+
+[node name="HDrainer" type="Node" parent="HealthManager" unique_id=870878322]
+script = ExtResource("9_tahpy")
+drain_per_second = 0.75
 
 [node name="DottedLines" type="Sprite2D" parent="." unique_id=524354069]
 modulate = Color(2.2140146e-06, 0.59673566, 0.4882775, 0.36078432)

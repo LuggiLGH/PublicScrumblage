@@ -35,7 +35,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_oqd6i")
 groups = Array[String](["Projectile"])
-velocity = 2500.0
+velocity = 3000.0
 bounce_speed_boost = 0.0
 ball_collide = false
 wall_collide = false
@@ -96,6 +96,7 @@ debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
 [node name="ClashBouncer" type="Node" parent="BulletHitbox" unique_id=1608845608 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_1wmry")
 ball = NodePath("../..")
+ignorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1941496462]
 shape = SubResource("CircleShape2D_75wk7")

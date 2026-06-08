@@ -3,10 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="2_dnuga"]
-[ext_resource type="PackedScene" uid="uid://ywyejmpvdqiu" path="res://Balls/Fighters/Kordell/ball_kordell.tscn" id="3_ejy2k"]
+[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="2_ejy2k"]
+[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="3_ejy2k"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
+[ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_ejy2k"]
 [ext_resource type="Texture2D" uid="uid://cxvt850wq3qyv" path="res://Assets/Cloud_Test.png" id="4_ryguw"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_cegan"]
 [ext_resource type="Texture2D" uid="uid://dfmiinp0lbiwd" path="res://Assets/Clouds1.png" id="5_d13ii"]
@@ -45,8 +46,11 @@ size = Vector2(2180, 241.99992)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_dnuga")
+ball1_res = ExtResource("2_ejy2k")
 ball2_res = ExtResource("3_ejy2k")
+
+[node name="MatchLooper" type="Node" parent="." unique_id=779285934]
+script = ExtResource("4_ejy2k")
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1220041842]
 z_index = -99
@@ -273,6 +277,21 @@ position = Vector2(508, -768)
 
 [node name="Logo" parent="." unique_id=203095243 instance=ExtResource("22_dnuga")]
 position = Vector2(668, 78)
+
+[node name="Label" type="Label" parent="." unique_id=1730893996]
+offset_left = 2077.0
+offset_top = -136.0
+offset_right = 2117.0
+offset_bottom = -113.0
+scale = Vector2(3, 3)
+text = "PUBLIC BUILD:
+HIRO
+01
+MANDALYN
+VEE
+BETA
+SOMNIA
+KATIE"
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

@@ -16,6 +16,9 @@ func _ready():
 	super()
 	hitbox.hit_ball.connect(prehit)
 	sleep_text()
+	
+	
+func update_skin():
 	if ball.skin == "Summer":
 		$"../VisionRotater/PointLight2D".texture=load("res://Balls/Fighters/Somnia/VisionConeOcean.png")
 		$"../VisionRotater/PointLight2D".color=Color(0.28, 0.11, 0.009, 1.0)
@@ -64,13 +67,10 @@ func sleep_text():
 	future_val=round(future_val*10.0)/10.0
 	$"../StatsUI/BallStatDisplay/LV".text="SLEEP: "+str(future_val)
 
-
 var sleep_amount=1.0
 func sleep_val():
 	return sleep_amount
 	
-	var ratio = float(meter_manager.meter) / meter_manager.max_meter
-	return lerp(0.3, 5.0, clamp(ratio, 0.0, 1))
 
 var gain_m=5
 func hit_process(data):
@@ -88,7 +88,6 @@ func _physics_process(delta):
 	if ball.freezed:
 		return
 	
-	meter_manager.gain_meter(10*delta)
 	if meter_manager.meter>=meter_manager.max_meter:
 		flash()
 		meter_manager.clear_meter()

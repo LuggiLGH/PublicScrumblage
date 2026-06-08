@@ -17,7 +17,8 @@ var effect_list = {
 	"INSTAHEAL":preload("res://Balls/Effects/Healing/instant_healing.tscn"),
 	"STUNNED":preload("res://Balls/Effects/Stunned/stunned.tscn"),
 	"GRAPPLED":preload("res://Balls/Effects/Grappled/grappled.tscn"),
-	"CHILLED":preload("res://Balls/Effects/Chilled/chilled.tscn")
+	"CHILLED":preload("res://Balls/Effects/Chilled/chilled.tscn"),
+	"FREEZED":preload("res://Balls/Effects/Freeze/freeze.tscn")
 }
 
 var effected = {

@@ -20,6 +20,8 @@ func _ready():
 	$Looper.trigger.connect(fire_ball_cast)
 	if get_node_or_null("GainHurt")!=null:
 		$GainHurt.multiplier = level_scaler() * 6
+		
+	
 
 ## Calculates how to scale meter gain
 ## Based off level

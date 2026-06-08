@@ -32,10 +32,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qaflo"]
-size = Vector2(76, 70)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_odj6c"]
-size = Vector2(56, 36)
+size = Vector2(91.25, 40)
 
 [node name="KatieBall" type="RigidBody2D" unique_id=16634689]
 collision_layer = 112
@@ -104,12 +101,8 @@ collision_mask = 32
 ball = NodePath("../../../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1115975267]
-position = Vector2(24.209991, 0)
+position = Vector2(16.584991, 0)
 shape = SubResource("RectangleShape2D_qaflo")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1860663667]
-position = Vector2(-43.04001, 0)
-shape = SubResource("RectangleShape2D_odj6c")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1401720577 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_7e6m6")
@@ -191,7 +184,7 @@ script = ExtResource("20_v8gir")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="0" unique_id=858608945]
-modulate = Color(1, 1, 0.0086863125, 1)
+modulate = Color(1, 1, 0.007891918, 1)
 grid_value = Vector2(-0.013793103, -0.64827585)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="5" unique_id=2127130666]

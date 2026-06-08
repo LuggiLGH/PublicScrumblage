@@ -52,12 +52,14 @@ func toggle(truefalse):
 func set_lazer_width(val):
 	line_2d.width=val
 	shape.radius = val/2.0
-	
-func set_wall(turret1,turret2):
-	ball=turret1
-	ball_2=turret2
+
+## Set our wall between 2 ball objects
+func set_wall(ball1,ball2):
+	ball=ball1
+	ball_2=ball2
 	wall_setted=true
-	
+
+## Once we have setted we enable flag for behaviour
 var wall_setted=false
 	
 func _physics_process(delta):
