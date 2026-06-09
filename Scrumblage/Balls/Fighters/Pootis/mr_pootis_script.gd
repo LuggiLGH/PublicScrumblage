@@ -62,6 +62,8 @@ var super_charging=false
 var grappling
 
 func clear_grapple():
+	
+	sc.set_base_stat("Ball.bounce_speed_boost",150)
 	ball.remove_from_group("AntiGrapple")
 	ball.remove_from_group("AntiStatus")
 	if Global.game_mode==Global.GAME_MODES.ONEVONE:
@@ -87,6 +89,7 @@ func grapple(victim):
 	if grappling!=null:
 		return
 	
+	sc.set_base_stat("Ball.bounce_speed_boost",0)
 	looper.active=false
 	looper.timer=0.0
 	SoundQueue.play("res://Sounds/hurt_sfx.wav")
@@ -134,13 +137,14 @@ func grapple(victim):
 	await delay(0.25)
 	while ball.get_velocity().y<0:
 		await delay(0.1)
+		falling=true
 	if grappling!=null:
 		await delay(0.5)
 		
 		SoundQueue.play("res://Balls/Fighters/Pootis/Heavy_battlecry05.wav")
 	
 
-
+var falling:bool=false
 
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null and ball.get_velocity().y<0:
@@ -163,14 +167,6 @@ func slam_check(wall):
 		grapple_damage(grappling)
 		boom_aoe()
 		free_grabbed()
-		#
-		#for i in bodies:
-			#if !i is BallBodyBase:
-				#continue
-			#if i.team==ball.team:
-				#continue
-			#grapple_damage(i)
-		
 		clear_grapple()
 		ball.set_velocity(Global.get_random_direction()*200)
 

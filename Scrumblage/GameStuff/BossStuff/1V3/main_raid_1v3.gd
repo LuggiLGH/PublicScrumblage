@@ -42,13 +42,14 @@ var boss_won : bool = false
 var boss_quotes = []
 
 var boss_music:Resource = load("res://GameStuff/BossStuff/Sound/cannonBall.mp3")
+var boss_music_end:String = "res://Music/hit it win.mp3"
 
 var unique_banner : bool = false
 
 func _ready():
 	offseter = 150.0
 	Global.game_mode=Global.GAME_MODES.DUO
-	EventManager.round_time = 180
+	EventManager.round_time = 999
 	Global.team_fight = true
 	
 	TTS_WINS=load("res://Sounds/TeamAudio/wins.wav")
@@ -157,8 +158,6 @@ func setup_splash_arts(arts):
 			art.alignment_chart.queue_free()
 
 func sound_boss():
-	#audio_stream_player.stream = RAID_MODE
-	#audio_stream_player.play()
 	await get_tree().create_timer(2.5).timeout
 
 	if unique_banner:
@@ -226,8 +225,7 @@ func intro_sequence():
 func winner_display():
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
-	print(winner)
-	print(p2.get("BALL"))
+	
 	if winner == p2.get("BALL"):
 		SoundQueue.play("res://ModdedGameStuff/Bosses/snd_audience_aww.wav", 1, 0.7)
 		await get_tree().create_timer(2.5).timeout
@@ -235,7 +233,13 @@ func winner_display():
 		SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
 		
 		await get_tree().create_timer(0.8).timeout
-		SoundQueue.play("res://Balls/Fighters/Beta_alt/GET GET GET BACK(Win...).mp3",1,0.7)
+		
+		
+		
+		SoundQueue.play(boss_music_end,1,0.7)
+		
+		
+		
 		await get_tree().create_timer(2.65).timeout
 
 	var delay = 0.85
@@ -274,8 +278,7 @@ func winner_display():
 		await get_tree().create_timer(0.5)
 		boss_quotes[3].fade_in()
 
-		await get_tree().create_timer(1.1).timeout
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(2.5).timeout
 		winner_audio(p2)
 
 func is_p1_winner(winner):
@@ -308,9 +311,11 @@ func setup_stats():
 		
 	boss_stats=get_tree().get_first_node_in_group("BossStat")
 	
-	var override_music = boss_stats.custom_music_override
-	if override_music:
-		boss_music=override_music  
+	if boss_stats:
+		if boss_stats.custom_music_override:
+			boss_music=boss_stats.custom_music_override  
+		if boss_stats.custom_music_override_ender != "":
+			boss_music_end=boss_stats.custom_music_override_ender
 	
 	for i in get_tree().get_nodes_in_group("BStats"):
 		

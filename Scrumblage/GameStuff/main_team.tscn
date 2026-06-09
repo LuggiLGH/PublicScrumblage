@@ -2,13 +2,11 @@
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
 [ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_f2bt1"]
-[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="3_dxr5s"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
 [ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="4_hk2nc"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://ywyejmpvdqiu" path="res://Balls/Fighters/Kordell/ball_kordell.tscn" id="5_7pt0g"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="5_j00ph"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="6_y6bsw"]
@@ -49,9 +47,9 @@ font_color = Color(0, 0, 0, 1)
 [node name="Main2v2" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_ohrpx")
 ball1a_res = ExtResource("2_f2bt1")
-ball1b_res = ExtResource("3_dxr5s")
+ball1b_res = ExtResource("2_f2bt1")
 ball2a_res = ExtResource("4_hk2nc")
-ball2b_res = ExtResource("5_7pt0g")
+ball2b_res = ExtResource("4_hk2nc")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=165501186]
 script = ExtResource("4_hn4vq")

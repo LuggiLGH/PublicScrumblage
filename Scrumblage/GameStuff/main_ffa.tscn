@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ctmonysa1h70t" path="res://GameStuff/main_ffa.gd" id="1_knffn"]
 [ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_d4edx"]
-[ext_resource type="PackedScene" uid="uid://cfdryaktdtpi4" path="res://Balls/Fighters/Dante/ball_dante.tscn" id="3_f0wgs"]
-[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="4_2erjc"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_0kwm5"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
+[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="4_ppvn2"]
 [ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="5_gcfj0"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_0kwm5"]
@@ -27,7 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="14_o6adk"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="15_u15jl"]
 [ext_resource type="Texture2D" uid="uid://daw58hicgmrhf" path="res://Assets/Fetti.png" id="21_2erjc"]
-[ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art.tscn" id="22_gcfj0"]
+[ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art_showcase.tscn" id="22_gcfj0"]
 [ext_resource type="Script" uid="uid://bdcyhurqgtnl8" path="res://GameStuff/healthpack.gd" id="24_mfegb"]
 [ext_resource type="Texture2D" uid="uid://no40flgv05au" path="res://Assets/HealFrame.png" id="25_d4edx"]
 [ext_resource type="Texture2D" uid="uid://df0x5qx4hwj5h" path="res://Assets/Healthkit.png" id="26_f0wgs"]
@@ -111,8 +111,8 @@ radius = 55.0
 [node name="MainFFA" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_knffn")
 ball3_res = ExtResource("2_d4edx")
-ball4_res = ExtResource("3_f0wgs")
-ball1_res = ExtResource("4_2erjc")
+ball4_res = ExtResource("3_0kwm5")
+ball1_res = ExtResource("4_ppvn2")
 ball2_res = ExtResource("5_gcfj0")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=549631303]

@@ -97,7 +97,7 @@ max_health = 25.0
 
 [node name="HDrainer" type="Node" parent="HealthManager" unique_id=1528396249]
 script = ExtResource("13_y3hdu")
-drain_per_second = 0.75
+drain_per_second = 1.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

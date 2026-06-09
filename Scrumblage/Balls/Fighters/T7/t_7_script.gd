@@ -46,10 +46,16 @@ func scale_val():
 func windup_scaling():
 	#sc.set_base_stat("Ball.velocity",700+300.0*scale_val())
 	sc.set_base_stat("Rotater.rotation_rate",4.3+11.7*scale_val())
-	sc.set_base_stat("HitboxDamager.damage",2+6.0*scale_val())
+	sc.set_base_stat("HitboxDamager.damage",round(2+6.0*scale_val()))
+	
+	sc.set_base_stat("ClashBouncer.cleave",meter_manager.meter==100.0)
+	sc.set_base_stat("ClashBouncer.ignorable",meter_manager.meter==100.0)
+	sc.set_base_stat("ClashBouncer.ignore_clash",meter_manager.meter==100.0)
+		
+		
 	if meter_manager.meter==100.0:
 		sc.set_base_stat("HitboxDamager.self_knockback",250)
-		sc.set_base_stat("HitProcessor.damage_scale",0.5)
+		sc.set_base_stat("HitProcessor.damage_scale",0.75)
 		sc.set_base_stat("ClashBouncer.cleave",true)
 		if EventManager.round_ongoing:
 			if ball.skin=="Default":
@@ -86,7 +92,7 @@ func _physics_process(delta):
 	
 	windup_scaling()
 	if crushed:
-		meter_manager.gain_meter(90*delta)
+		meter_manager.gain_meter(60*delta)
 	
 	
 	if meter_manager.meter<100.0:

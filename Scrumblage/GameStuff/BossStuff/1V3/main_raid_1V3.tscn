@@ -3,9 +3,7 @@
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
 [ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_urx6i"]
 [ext_resource type="PackedScene" uid="uid://bo3ssenkwo76p" path="res://Balls/Bosses/Beta_alt/ball_beta_alt.tscn" id="2_uwdm0"]
-[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="3_spedn"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
-[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="4_urx6i"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_jttai"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o44fx"]
@@ -110,9 +108,9 @@ fill_to = Vector2(0.47350428, 1)
 [node name="MainRaid" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_h2w3j")
 boss_res = ExtResource("2_uwdm0")
-ball1a_res = ExtResource("3_spedn")
+ball1a_res = ExtResource("2_urx6i")
 ball1b_res = ExtResource("2_urx6i")
-ball1c_res = ExtResource("4_urx6i")
+ball1c_res = ExtResource("2_urx6i")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=1188697596]
 script = ExtResource("6_jttai")

@@ -65,7 +65,9 @@ active = false
 behav_script = NodePath("..")
 visual = NodePath("../../Visuals")
 delay = 0.04
+shrink_scale = 0.3
 duration = 0.8
+starting_a = 0.7
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1359034977 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_svjnw")

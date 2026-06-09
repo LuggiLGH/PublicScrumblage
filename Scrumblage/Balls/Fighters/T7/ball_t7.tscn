@@ -38,10 +38,10 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jcv34"]
-size = Vector2(73, 121.98724)
+size = Vector2(36.70601, 86.51918)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jcv34"]
-radius = 40.162174
+radius = 32.0
 
 [sub_resource type="Curve" id="Curve_23a7j"]
 _data = [Vector2(0, 1), 0.0, 0.45052794, 0, 0, Vector2(0.4380032, 0.6618324), -1.5248622, -1.5248622, 0, 0, Vector2(0.86634463, 0.52417123), -2.8127518, -2.8127518, 0, 0, Vector2(1, 0), -13.541807, 0.0, 0, 0]
@@ -143,13 +143,13 @@ script = ExtResource("16_v56i5")
 ball = NodePath("../../../../../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(-40.98951, -13.97677)
+position = Vector2(-23.40564, -27.269295)
 rotation = -0.031258933
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_jcv34")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=409175563]
-position = Vector2(-42.04001, 47.999996)
+position = Vector2(-39.04001, 47.999996)
 rotation = -0.069297224
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_jcv34")
@@ -257,7 +257,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.80169135, 0.102213845, 0.39096546, 1)
+modulate = Color(0.75690144, 0.096503235, 0.3691225, 1)
 grid_value = Vector2(0.6551724, 0.33103448)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

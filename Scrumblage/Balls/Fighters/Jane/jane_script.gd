@@ -14,6 +14,9 @@ func _ready():
 	
 func stealth_activate():
 	if stealthed==false:
+		
+		sc.set_base_stat("ClashBouncer.ignore_clash",true)
+		sc.set_base_stat("ClashBouncer.ignorable",true)
 		SoundQueue.play("res://Balls/Fighters/Jane/Spy_cloak.wav",1,0.5)
 		ball.add_to_group("Invisible")
 		stealthed_mod=0.0
@@ -35,7 +38,8 @@ func stealth_end():
 	
 	sc.set_base_stat("Ball.dodge_rate",0.0)
 	stealthed=false
-	
+	sc.set_base_stat("ClashBouncer.ignore_clash",false)
+	sc.set_base_stat("ClashBouncer.ignorable",false)
 	ball.set_modulate(Color("ffffff"))
 	sc.set_base_stat("Ball.velocity",700)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.0)

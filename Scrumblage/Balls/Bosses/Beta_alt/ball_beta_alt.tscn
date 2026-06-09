@@ -845,6 +845,7 @@ offset_top = -1104.0
 offset_right = 1190.0
 offset_bottom = -1064.0
 custom_music_override = ExtResource("28_8p1ug")
+custom_music_override_ender = "res://Music/hit it win.mp3"
 meterbar = NodePath("BattleBar/Meterbar")
 health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
 

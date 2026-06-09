@@ -18,7 +18,7 @@ func hurt(data):
 		return
 	var critted = data["CRIT"]
 	var dmg = data["DAMAGE"]
-	var sfx = data["SFX"]
+	var sfx = data.get("SFX","res://Balls/hurt_sfx_player.gd")
 	var type = data["TYPE"]
 	
 	var volume_mod=1.0

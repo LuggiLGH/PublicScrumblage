@@ -62,7 +62,7 @@ func lazer():
 	autogain.enabled=false
 	
 	## rot_lock is our target angle to aim before firing lazer
-	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=false
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/Node2D/Count".visible=false
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
@@ -133,7 +133,7 @@ func lazer_end():
 	sc.set_base_stat("LazerHitbox.collision_disabled",true)
 	$"../LazerLoop".stop()
 	rot_lock=null
-	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=true
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/Node2D/Count".visible=true
 	rotater.aiming=false
 	lazering=false
 	$"../Visuals/Default".set_visual("Default")

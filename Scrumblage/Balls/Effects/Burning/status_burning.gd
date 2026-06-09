@@ -48,9 +48,10 @@ func explode():
 	"ID":"STATUS_BURNING"})
 	
 	
-	set_counter(0)
 	set_icon(icon_effect,counter)
 	await $Node2D/Boom2/AnimationPlayer.animation_finished
+	
+	set_counter(0)
 	queue_free()
 
 func update(value,data):
@@ -80,6 +81,7 @@ func burn(ball):
 	baller=ball
 	if counter<=0:
 		queue_free()
+		return
 	set_counter(counter)
 	await STimer.delay(1)
 	if exploded:

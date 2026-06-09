@@ -88,7 +88,6 @@ collision_layer = 0
 collision_mask = 32
 script = ExtResource("3_gtned")
 active = false
-type = "EXPLOSION"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/DangerZone" unique_id=1047277951]
 shape = SubResource("CircleShape2D_ivica")

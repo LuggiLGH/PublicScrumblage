@@ -33,7 +33,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2rswg"]
-size = Vector2(17.801533, 85.401794)
+size = Vector2(19.418335, 71.51143)
 
 [node name="JaneBall" type="RigidBody2D" unique_id=417938260]
 collision_layer = 112
@@ -115,7 +115,7 @@ scale = Vector2(0.7, 0.872)
 texture = ExtResource("13_sv1jp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" unique_id=61894055]
-position = Vector2(-14.366516, 10.207199)
+position = Vector2(-1.347702, 15.999714)
 rotation = 1.9326662
 shape = SubResource("RectangleShape2D_2rswg")
 debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
@@ -124,7 +124,7 @@ debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
 script = ExtResource("12_20ry3")
 ball = NodePath("../../../../../..")
 damage = 5.0
-self_knockback = 110.0
+self_knockback = 200.0
 crit_chance = 0.0
 crit_multiplier = 3.0
 
@@ -203,7 +203,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.2670212, 0.10467554, 0.70963365, 1)
+modulate = Color(0.26656973, 0.10449856, 0.7084338, 1)
 grid_value = Vector2(0.33103448, 0.9862069)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="5" unique_id=2127130666]
