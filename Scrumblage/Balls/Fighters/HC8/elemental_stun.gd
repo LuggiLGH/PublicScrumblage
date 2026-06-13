@@ -15,7 +15,7 @@ func tick_process(value,body):
 				StatusEffectManager.set_effect(body,"BURNING",1,{"SOURCE":hc_8_script.ball})
 		
 		"FREEZE":
-			StatusEffectManager.set_effect(body,"CHILLED",1)
+			StatusEffectManager.set_effect(body,"CHILLED",0.75)
 		
 		
 		"HEAL":

@@ -15,46 +15,31 @@ func _process(delta):
 	grid_value = star_point.position/chart_size
 	star_point.grid_value = grid_value
 	update_chart_color()
-
+	
 func update_chart_color():
-	var x = star_point.position.x/chart_size
-	var y = -star_point.position.y/chart_size
-
+	var x = star_point.position.x / chart_size
+	var y = -star_point.position.y / chart_size
 	x = clamp(x, -1.0, 1.0)
 	y = clamp(y, -1.0, 1.0)
 
-	var x_strength = pow(abs(x), 1.2)
-	var y_strength = pow(abs(y), 1.2)
+	var neutral = Color("888888ff")
 
-	var horiz_color = Color("222222ff")
-	if x < 0:
-		horiz_color = Color("00dba8ff")
-	else:
-		horiz_color = Color("db1009")
+	var horiz_color = Color("00dba8ff") if x < 0 else Color("db1009ff")
+	var vert_color  = Color("1f1fedff") if y < 0 else Color("f0dc02ff")
 
-	var vert_color = Color("f0dc02")
-	if y < 0:
-		vert_color = Color("1f1fed")
-	else:
-		vert_color = Color.YELLOW 
+	var x_strength = pow(abs(x), 0.3)
+	var y_strength = pow(abs(y), 0.3)
 
-	var base = Color("222222ff")
-
+	var from_x = neutral.lerp(horiz_color, x_strength)
+	var from_y = neutral.lerp(vert_color,  y_strength)
 
 	var total = x_strength + y_strength
 	var blended: Color
-
 	if total > 0:
 		var wx = x_strength / total
 		var wy = y_strength / total
-
-		blended = base+(horiz_color - base) * wx + (vert_color - base) * wy
+		blended = from_x * wx + from_y * wy
 	else:
-		blended = base
-	var dist = Vector2(x, y).length()
-	var factor = 1.0 + dist * (1.0 - dist)
-	blended.r = clamp(blended.r * factor, 0, 1)
-	blended.g = clamp(blended.g * factor, 0, 1)
-	blended.b = clamp(blended.b * factor, 0, 1)
+		blended = neutral
 
 	modulate = blended

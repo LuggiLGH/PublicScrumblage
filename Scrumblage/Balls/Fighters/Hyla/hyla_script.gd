@@ -49,7 +49,7 @@ func halt(dmg,critted):
 func gain_speed():
 	set_stack(stack+1)
 	update_scale()
-	EventManager.shake.emit(0.2*pow(scale_val(),2.5))
+	Global.quake_trigger.emit(0.2*pow(scale_val(),2.5))
 	
 	SoundQueue.play("res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav",0.85+0.5*scale_val(),0.25)
 	

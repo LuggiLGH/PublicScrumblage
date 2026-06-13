@@ -324,7 +324,7 @@ position = Vector2(310, 981)
 script = ExtResource("13_8w5aq")
 
 [node name="Box" type="Sprite2D" parent="WinSpeech/WinBubble" unique_id=32681626]
-modulate = Color(0, 0, 0, 0.77254903)
+modulate = Color(0, 0, 0, 0.8627451)
 light_mask = 32768
 scale = Vector2(1.353, 1.4)
 texture = ExtResource("14_fos7q")

@@ -17,7 +17,7 @@ func _ready():
 	EventManager.s_move.connect(special_move)
 	special_move_graphic.visible = false
 	Global.quake_trigger.connect(add_quake)
-	EventManager.shake.connect(add_quake)
+	
 	EventManager.resize_camera_arena.connect(upd)
 
 func upd(val): 
@@ -27,7 +27,7 @@ func upd(val):
 	zoom = original_zoom/arena_zoom
 
 func critshake(thing):
-	add_quake(1.0)
+	Global.quake_trigger.emit(1)
 	SoundQueue.play("res://Sounds/critical-punch-sound-effect.ogg")
 	
 @export var max_offset :float= 12.0   
@@ -48,6 +48,9 @@ func _physics_process(delta):
 	offset=_offset
 
 	quake = max(quake - delta*5, 0.0)
+	
+	
+	
 var tween: Tween
 @onready var special_move_graphic = $CanvasLayer/SpecialMove
 
@@ -89,7 +92,7 @@ func special_move(target_pos: Vector2,_texture):
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_OUT)
 
-	tween.parallel().tween_property(self, "zoom", original_zoom*arena_zoom, focus_out_time)\
+	tween.parallel().tween_property(self, "zoom", original_zoom/arena_zoom, focus_out_time)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
 

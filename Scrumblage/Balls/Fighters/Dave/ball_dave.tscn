@@ -12,12 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_ed3bw"]
 [ext_resource type="Texture2D" uid="uid://d4k6e5yanhjdk" path="res://Balls/Fighters/Dave/dave_2.png" id="8_j0g6e"]
 [ext_resource type="Texture2D" uid="uid://kdfu2dnmcm8c" path="res://Balls/Fighters/Dave/VSART_dave.png" id="14_8lb1h"]
+[ext_resource type="AudioStream" uid="uid://bymfyyd3lu4xe" path="res://Balls/Fighters/Dave/dave_name.wav" id="15_dd0my"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_lm3mx"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_cmvu3"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="19_dd0my"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_jysu3"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_iof54"]
-[ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Balls/Fighters/Vee/name_vee.wav" id="21_mawen"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="23_5qm8a"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="24_e4i1r"]
 
@@ -222,8 +222,8 @@ text = "Faraam"
 texture = ExtResource("7_mopx2")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
-name_sound = ExtResource("21_mawen")
-name_text = "Vee"
+name_sound = ExtResource("15_dd0my")
+name_text = "Dave"
 splasharts = {
 "Default": NodePath("TextureRect")
 }
@@ -235,9 +235,21 @@ offset_right = 518.0
 offset_bottom = 967.0
 texture = ExtResource("14_8lb1h")
 
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.68144035, 0.40722835, 0.39777273, 1)
+grid_value = Vector2(0.3448276, 0)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
+offset_left = 50.0
+offset_top = 0.0
+offset_right = 90.0
+offset_bottom = 40.0
+grid_value = Vector2(0.3448276, 0)
+
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
-modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
-text = "\"Ughh... I need a drink.\""
+modulate = Color(1, 0.8980392, 0.49803922, 1)
+text = "\"Woohoo!\"
+\"That was AWESOME!\""
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
 script = ExtResource("23_5qm8a")

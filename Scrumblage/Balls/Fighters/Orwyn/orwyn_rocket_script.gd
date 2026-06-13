@@ -16,7 +16,7 @@ func boom():
 		return
 	sc.set_base_stat("HitboxRocket.active",false)
 	$"../Visuals".visible=false
-	EventManager.shake.emit(0.4)
+	Global.quake_trigger.emit(0.4)
 	boomed=true
 	$"../Boom2".global_position=ball.global_position
 	$"../Boom2/AnimationPlayer".play("Boom")

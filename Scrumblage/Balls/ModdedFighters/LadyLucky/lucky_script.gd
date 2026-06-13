@@ -60,7 +60,7 @@ func on_death():
 	sc.add_modifier("HitProcessor.meter_scale",0,1,"DOWNED")
 	ball.add_to_group("Invisible")
 	lucky_bullet.lazer_active = false
-	EventManager.shake.emit(1)
+	Global.quake_trigger.emit(1)
 	if lady.behaviour_script.isDowned == true:
 		EventManager.special_move(ball,null,"res://Sounds/death_boom.mp3")
 	else:

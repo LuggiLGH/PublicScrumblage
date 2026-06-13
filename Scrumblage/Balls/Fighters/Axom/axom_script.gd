@@ -25,7 +25,7 @@ func hit_process(data):
 			$"../Visuals/Default".set_visual("Bite")
 			bite_time=0.3
 			SoundQueue.play("res://Sounds/teeth-chomp-fx.wav",1,0.3)
-			EventManager.shake.emit(0.2)
+			Global.quake_trigger.emit(0.2)
 			bite_strength+=1.5*victim.get_value_scale()
 			update_bs()
 

@@ -105,7 +105,7 @@ func on_death():
 	sc.add_modifier("Ball.normalizer_speed_down",2,50,"DOWNED")
 	sc.add_modifier("HitProcessor.meter_scale",0,1,"DOWNED")
 	ball.add_to_group("Invisible")
-	EventManager.shake.emit(1)
+	Global.quake_trigger.emit(1)
 	if lucky.behaviour_script.isDowned == true:
 		EventManager.special_move(ball,null,"res://Sounds/death_boom.mp3")
 	else:

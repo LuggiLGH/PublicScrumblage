@@ -5,7 +5,7 @@ extends BehaviourScript
 var countering=false
 
 var bonus_reduction=0.5
-var bonus_damage=7
+var bonus_damage=6.0
 var bonus_speed = 1200
 var bonus_norm = 100
 @onready var after_imager: Node = $AfterImager
@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.25*delta))
 
 	else:
-		meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.1*delta))
+		meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.125*delta))
 
 func counter():
 	if !Global.can_act(ball) or countering:

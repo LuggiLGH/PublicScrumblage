@@ -22,7 +22,7 @@ func _enter_tree():
 func set_counter(val):
 	counter=val
 	if have_icon:
-		set_icon(icon_effect,counter)
+		set_icon(icon_effect,ceil(counter))
 	if have_bstat_effect:
 		bstat_effect(bstat_callable,counter)
 		

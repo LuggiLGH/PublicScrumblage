@@ -84,7 +84,7 @@ func spawn_clone():
 	var clone:BallBodyBase = spawn_thing(res)
 	
 	clone.get_node("HC8Script").set_base(ball)
-	
+	clone.global_position+=Global.get_random_direction()*150
 	clone.set_velocity(ball.get_velocity())
 	#update_resist()
 

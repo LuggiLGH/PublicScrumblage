@@ -177,7 +177,7 @@ func check_dead(health):
 			if ball.is_in_group("Main") and EventManager.round_time>0:
 				special_dead=true
 				ball.pre_defeated.emit()
-				EventManager.shake.emit(1)
+				Global.quake_trigger.emit(1)
 				EventManager.special_move(ball,null,"res://Sounds/death_boom.mp3")
 				await HitstopManager.resume
 			ball.defeated.emit()
