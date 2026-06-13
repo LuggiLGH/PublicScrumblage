@@ -79,13 +79,15 @@ func setup_players():
 		b2.set_team(2)
 		p2["BALL"] = b2
 	
+	
 
-
+@onready var arena: Node2D = $Arena
 func setup_stats():
 	var counter := 0
 
 	for i in get_tree().get_nodes_in_group("BStats"):
-		i.position = b_stat_marker.position + Vector2(
+		i.reparent(arena)
+		i.global_position = b_stat_marker.global_position + Vector2(
 			counter % 2 * hor_offseter,
 			floor(counter / 2) * offseter
 		)
@@ -166,6 +168,7 @@ func intro_sequence():
 
 	await get_tree().create_timer(1.65).timeout
 
+@onready var vs: CanvasLayer = $VS
 
 func winner_display():
 	
@@ -189,13 +192,11 @@ func winner_display():
 
 	var delay = 0.85
 
-	$Winner.visible = true
-	$Winner.modulate.a = 0.0
-	var wtween = get_tree().create_tween()
-	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	Global.credit_scroller.emit()
+	vs.winner_display(winner)
+	
+	
+	
 	if winner == null:
-		$Winner/Label.text = "TIE"
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
 
@@ -208,7 +209,7 @@ func winner_display():
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
 	
-		await get_tree().create_timer(1.1).timeout
+		await get_tree().create_timer(1).timeout
 		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(p1)
@@ -222,14 +223,14 @@ func winner_display():
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)
 		
-		await get_tree().create_timer(1.1).timeout
+		await get_tree().create_timer(1).timeout
 		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(p2)
 	
 	
 	
-	await get_tree().create_timer(2.7).timeout
+	await get_tree().create_timer(2.4).timeout
 	Global.art_showcase.emit()
 
 

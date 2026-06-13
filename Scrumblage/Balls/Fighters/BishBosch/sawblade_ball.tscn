@@ -51,13 +51,14 @@ shape = SubResource("CircleShape2D_75wk7")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("8_1kh0i")]
 ball = NodePath("..")
 
-[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+[node name="CPUParticles2D" parent="Visuals" unique_id=2010550268 instance=ExtResource("8_wicha")]
+position = Vector2(27, -26)
+scale = Vector2(1, 1)
+
+[node name="TeamColor" parent="Visuals" index="1" unique_id=1460291321]
 scale = Vector2(0.41, 0.41)
 
-[node name="CPUParticles2D" parent="Visuals/TeamColor" index="0" unique_id=2010550268 instance=ExtResource("8_wicha")]
-position = Vector2(65.85366, -63.414635)
-
-[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+[node name="AnimationPlayer" parent="Visuals" index="2" unique_id=984181658]
 hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]

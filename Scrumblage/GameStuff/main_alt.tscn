@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://dcitm4q0u0fny" path="res://sun_follow.gd" id="7_1etv0"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="8_7aj07"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="9_jojj5"]
-[ext_resource type="Script" uid="uid://c1uymxce1klyb" path="res://GameStuff/arena.gd" id="10_n25tb"]
+[ext_resource type="Script" uid="uid://c1uymxce1klyb" path="res://GameStuff/arena_shrinker.gd" id="10_n25tb"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="11_0v11w"]
 [ext_resource type="PackedScene" uid="uid://dg2dcbdi6lnbm" path="res://GameStuff/scoreboard.tscn" id="12_7pxmd"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="13_ljx6k"]

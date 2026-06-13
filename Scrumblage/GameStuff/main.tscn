@@ -3,20 +3,16 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="2_ejy2k"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_ejy2k"]
+[ext_resource type="PackedScene" uid="uid://du0d0vqft0wc7" path="res://Balls/Fighters/HC8/ball_hc8.tscn" id="2_vs802"]
+[ext_resource type="PackedScene" uid="uid://c7yki3ppsb65o" path="res://Balls/Fighters/Dave/ball_dave.tscn" id="3_0xn6e"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_ejy2k"]
-[ext_resource type="Texture2D" uid="uid://cxvt850wq3qyv" path="res://Assets/Cloud_Test.png" id="4_ryguw"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_cegan"]
-[ext_resource type="Texture2D" uid="uid://dfmiinp0lbiwd" path="res://Assets/Clouds1.png" id="5_d13ii"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
-[ext_resource type="Texture2D" uid="uid://dw3evnrtpjjfi" path="res://Assets/CloudSun.png" id="6_0odxb"]
 [ext_resource type="PackedScene" uid="uid://dg2dcbdi6lnbm" path="res://GameStuff/scoreboard.tscn" id="7_074og"]
-[ext_resource type="Script" uid="uid://dcitm4q0u0fny" path="res://sun_follow.gd" id="7_lswn8"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_5vw27"]
-[ext_resource type="Script" uid="uid://c1uymxce1klyb" path="res://GameStuff/arena.gd" id="10_dnuga"]
+[ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_dnuga"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="13_es2f0"]
 [ext_resource type="PackedScene" uid="uid://g0mkg3jdl6rv" path="res://GameStuff/VSSolo.tscn" id="15_82xsv"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="16_2cqfq"]
@@ -36,7 +32,7 @@ bounce = 1.0
 size = Vector2(1040, 2264)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
-size = Vector2(5913.076, 650)
+size = Vector2(13245.076, 650)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
 size = Vector2(221, 2264)
@@ -46,45 +42,11 @@ size = Vector2(2180, 241.99992)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_ejy2k")
-ball2_res = ExtResource("3_ejy2k")
+ball1_res = ExtResource("2_vs802")
+ball2_res = ExtResource("3_0xn6e")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=779285934]
 script = ExtResource("4_ejy2k")
-
-[node name="Clouds" type="Node2D" parent="." unique_id=1220041842]
-z_index = -99
-
-[node name="TextureRect" type="TextureRect" parent="Clouds" unique_id=1237973511]
-offset_left = -425.0
-offset_top = -4204.0
-offset_right = 1015.0
-offset_bottom = -1644.0
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("4_ryguw")
-
-[node name="Parallax2D" type="Parallax2D" parent="Clouds" unique_id=188173232]
-scroll_scale = Vector2(0, 0.7)
-scroll_offset = Vector2(0, 500)
-
-[node name="Sprite2D" type="Sprite2D" parent="Clouds/Parallax2D" unique_id=287249208]
-position = Vector2(655, -1295)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("5_d13ii")
-
-[node name="Sprite2D" type="Sprite2D" parent="Clouds" unique_id=777648473]
-position = Vector2(652, -2800)
-texture = ExtResource("6_0odxb")
-script = ExtResource("7_lswn8")
-
-[node name="Background" type="ColorRect" parent="." unique_id=285512867]
-light_mask = 0
-z_index = -10
-offset_left = -838.0
-offset_top = -528.0
-offset_right = 2583.0
-offset_bottom = 2068.0
-color = Color(0.08340659, 0.15797052, 0.18096778, 1)
 
 [node name="ConfettiCannon" type="Node2D" parent="." unique_id=1244199286]
 z_index = 999
@@ -106,14 +68,23 @@ position = Vector2(1698, 153)
 scale = Vector2(-1, 1)
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
-position = Vector2(55, 14.07637)
+position = Vector2(650, 650)
 script = ExtResource("10_dnuga")
 
+[node name="Background" type="ColorRect" parent="Arena" unique_id=285512867]
+light_mask = 0
+z_index = -10
+offset_left = -1493.0
+offset_top = -1177.0
+offset_right = 1928.0
+offset_bottom = 1419.0
+color = Color(0.08340659, 0.15797052, 0.18096778, 1)
+
 [node name="Timer" type="Label" parent="Arena" unique_id=1077334379]
-offset_left = 980.0
-offset_top = -6.0
-offset_right = 1162.0
-offset_bottom = 129.0
+offset_left = 380.0
+offset_top = -640.9236
+offset_right = 562.0
+offset_bottom = -505.92358
 text = "99"
 label_settings = SubResource("LabelSettings_7mycd")
 horizontal_alignment = 1
@@ -133,29 +104,30 @@ text = "1"
 [node name="StageBorder2" type="ColorRect" parent="Arena" unique_id=170767445]
 light_mask = 0
 z_index = -5
-offset_left = 7.0
-offset_top = 16.92363
-offset_right = 1193.0
-offset_bottom = 838.92365
+offset_left = -593.0
+offset_top = -618.0
+offset_right = 593.0
+offset_bottom = 204.0
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 
 [node name="StageBackground" type="TextureRect" parent="Arena" unique_id=73240295]
 light_mask = 32
 z_index = -5
-offset_left = 40.0
-offset_top = 109.92363
-offset_right = 1160.0
-offset_bottom = 812.92365
+offset_left = -560.0
+offset_top = -525.0
+offset_right = 560.0
+offset_bottom = 178.0
 texture = ExtResource("1_4c57u")
 
 [node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("13_es2f0")]
+visible = false
 clip_children = 2
 
 [node name="BeachProps" parent="Arena/SummerBackground" index="0" unique_id=1704509834]
 visible = true
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=1021243580]
-position = Vector2(606.25, -410)
+position = Vector2(6.25, -1044.9236)
 rotation = -1.5707964
 collision_layer = 65536
 collision_mask = 0
@@ -166,29 +138,29 @@ shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Arena" unique_id=1294565509]
-position = Vector2(0, 15)
+position = Vector2(-600, -619.9236)
 rotation = -1.5707964
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="LeftWall" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1248243036]
-position = Vector2(1333.0764, -284.99997)
+position = Vector2(4900.076, -284.99982)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="LeftWall2" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1023303628]
-position = Vector2(4298.076, 549.0001)
+position = Vector2(11692.076, 549.0004)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="RightWayy" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=503166024]
-position = Vector2(1328.5381, 1485)
+position = Vector2(4994.538, 1485.0001)
 shape = SubResource("RectangleShape2D_ig7tw")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="Ground" type="StaticBody2D" parent="Arena" unique_id=54313255 groups=["Ground"]]
-position = Vector2(0, 14)
+position = Vector2(-600, -620.9236)
 rotation = -1.5707964
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
@@ -200,11 +172,11 @@ shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="MapCenter" type="Marker2D" parent="Arena" unique_id=1951032771]
-position = Vector2(600, 465)
+position = Vector2(0, -169.92358)
 script = ExtResource("8_5vw27")
 
 [node name="Deleter" type="Area2D" parent="Arena" unique_id=2063575567]
-position = Vector2(98, 1384)
+position = Vector2(-502, 749.07635)
 rotation = -1.5707964
 collision_layer = 0
 collision_mask = 2

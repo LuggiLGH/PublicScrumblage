@@ -1,6 +1,9 @@
 extends VSBase
-#left over from a test, dont use this !
+
+@export_category("BOSS")
 @export var boss_res: Resource
+
+@export_category("CHARACTERS")
 @export var ball1a_res: Resource
 @export var ball1b_res: Resource
 @export var ball1c_res: Resource
@@ -21,6 +24,8 @@ signal begin_intro
 @onready var vs_spawn_1c: Marker2D = $VS/VsSpawn1c
 
 @onready var vs_spawn_2a: Marker2D = $VS/VsSpawn2
+
+@onready var flame_top: TextureRect = $VS/Top/FlameTop
 
 @onready var boss_banner: ColorRect = $VS/Boss/BossBanner
 @onready var alert: ColorRect = $VS/alert
@@ -46,6 +51,22 @@ var boss_music_end:String = "res://Music/hit it win.mp3"
 
 var unique_banner : bool = false
 
+# to be adaptable for the boss to do 1v1 & 1v2
+var boss_num : int = 3 # its number in the array for things like splash art, etc
+
+# using these to keep track of which player variable isnt used
+# if p1 is not there, numbers for p2 & p3 will change | writing this here for me
+# if p2 is not there, numbers for only p3 will change
+# if p3 is not there, nothing ever happens | [-]_[-] |
+var player1 : bool = true
+var player1_num : int = 0
+
+var player2 : bool = true
+var player2_num : int = 1
+
+var player3 : bool = true
+var player3_num : int = 2
+
 func _ready():
 	offseter = 150.0
 	Global.game_mode=Global.GAME_MODES.DUO
@@ -57,7 +78,6 @@ func _ready():
 	TIE=load("res://Sounds/TeamAudio/tie.wav")
 	
 	$VS.visible = true
-	$Winner.visible = false
 
 	EventManager.won.connect(winner_display)
 
@@ -65,10 +85,14 @@ func _ready():
 	setup_boss()
 	setup_stats()
 	
+	
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	setup_splash_arts(arts)
 	setup_names(arts)
 	setup_quotes()
+
+	if boss_num < 3:
+		$VS/Top.visible = false
 
 	await intro_sequence()
 
@@ -87,7 +111,7 @@ func _ready():
 	EventManager.start_round()
 
 func setup_names(arts):
-	boss_name.text = arts[3].name_text.to_upper()
+	boss_name.text = arts[boss_num].name_text.to_upper()
 	
 func setup_team():
 	if ball1a_res:
@@ -97,14 +121,26 @@ func setup_team():
 		b.set_team(1)
 		p1a["BALL"] = b
 		EventManager.set_extra_lives(b,1)
+	else:
+		player1 = false
+		boss_num -= 1
+		player2_num -= 1
+		player3_num -= 1
 
 	if ball1b_res:
 		var b = ball1b_res.instantiate()
-		b.global_position = spawnpos_1b.global_position
+		if player1:
+			b.global_position = spawnpos_1b.global_position
+		else:
+			b.global_position = spawnpos_1a.global_position
 		add_child(b)
 		b.set_team(1)
 		p1b["BALL"] = b
 		EventManager.set_extra_lives(b,1)
+	else:
+		player2 = false
+		boss_num -= 1
+		player3_num -= 1
 
 	if ball1c_res:
 		var b = ball1c_res.instantiate()
@@ -113,6 +149,11 @@ func setup_team():
 		b.set_team(1)
 		p1c["BALL"] = b
 		EventManager.set_extra_lives(b,1)
+	else:
+		player3 = false
+		boss_num -= 1
+		if ball1b_res:
+			p1b["BALL"].global_position = spawnpos_1c.global_position
 
 func setup_boss():
 	if boss_res:
@@ -128,6 +169,9 @@ func setup_boss():
 			unique_banner = true
 			$VS/Boss.visible = false
 			begin_banner.connect(Callable(b2.behaviour_script, 'open_banner'))
+		else:
+			unique_banner = false
+			$VS/Boss.visible = true
 
 func camera_shake(shake_amount : float):
 	$Camera2D.add_quake(shake_amount)
@@ -135,29 +179,46 @@ func camera_shake(shake_amount : float):
 func setup_splash_arts(arts):
 	if arts.size() < 2:
 		return
-	arts[0].reparent(flame_left)
-	arts[1].reparent(flame_left)
-	arts[2].reparent(flame_right)
-	arts[3].reparent(flame_right)
+	if boss_num < 3:
+		vs_spawn_1a.position = Vector2(-367.2, -270.0)
+		vs_spawn_1c.position = Vector2(348.0, -270.0)
+		
+	if player1:
+		arts[player1_num].reparent(flame_left)
+		arts[player1_num].rotation = -flame_left.rotation
+		arts[player1_num].global_position = vs_spawn_1a.global_position
+	if player2:
+		if !player1:
+			arts[player2_num].reparent(flame_left)
+			arts[player2_num].rotation = -flame_left.rotation
+			arts[player2_num].global_position = vs_spawn_1a.global_position
+		if player1 && player3:
+			arts[player2_num].reparent(flame_top)
+			arts[player2_num].rotation = -flame_top.rotation
+			arts[player2_num].global_position = vs_spawn_1b.global_position
+		elif !player3:
+			arts[player2_num].reparent(flame_right)
+			arts[player2_num].rotation = -flame_right.rotation
+			arts[player2_num].global_position = vs_spawn_1c.global_position
+	if player3:
+		arts[player3_num].reparent(flame_right)
+		arts[player3_num].rotation = -flame_left.rotation
+		arts[player3_num].global_position = vs_spawn_1c.global_position
 
-	arts[0].rotation = -flame_left.rotation
-	arts[1].rotation = -flame_right.rotation
-	arts[2].rotation = -flame_left.rotation
-	arts[3].rotation = -flame_right.rotation
-
-	arts[0].global_position = vs_spawn_1a.global_position
-	arts[1].global_position = vs_spawn_1b.global_position
-	arts[2].global_position = vs_spawn_1c.global_position
-	
-	arts[3].reparent(boss_banner)
-	arts[3].rotation = boss_banner.rotation
-	arts[3].global_position = vs_spawn_2a.global_position
+	arts[boss_num].reparent(flame_right)
+	arts[boss_num].rotation = -flame_right.rotation
+	arts[boss_num].reparent(boss_banner)
+	arts[boss_num].rotation = boss_banner.rotation
+	arts[boss_num].global_position = vs_spawn_2a.global_position
 	
 	for art in arts:
 		if art.alignment_chart:
 			art.alignment_chart.queue_free()
 
 func sound_boss():
+	#audio_stream_player.stream = RAID_MODE
+	#audio_stream_player.play()
+	
 	await get_tree().create_timer(2.5).timeout
 
 	if unique_banner:
@@ -165,8 +226,8 @@ func sound_boss():
 		await p2['BALL'].behaviour_script.banner_finished
 	else:
 		var boss_banner_tween = get_tree().create_tween()
-		boss_banner.size.y = 450
-		boss_banner_tween.tween_property(boss_banner, 'size:y', 550, 0.3).set_trans(Tween.TRANS_QUAD)\
+		#boss_banner.size.y = 450
+		boss_banner_tween.tween_property(boss_banner, 'size:y', 550, 0.5).set_trans(Tween.TRANS_QUAD)\
 		.set_ease(Tween.EASE_OUT)
 		boss_banner_tween.parallel().tween_property(boss_banner, 'position:y', boss_banner.position.y - 65, 0.3)
 		boss_banner_tween.parallel().tween_property(alert, 'modulate:a', 0.5, 0.3)
@@ -202,12 +263,14 @@ func intro_sequence():
 	await get_tree().create_timer(1.16).timeout
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
-
-	p2["SFX_NAME"] = arts[3].name_sound
+	
+	p2["SFX_NAME"] = arts[boss_num].name_sound
 	
 	await sound_boss()
-
+	
 	slide_out_and_back($VS/Left, $VS/Left.global_position + Vector2(-offsetter, 0))
+	if boss_num == 3:
+		slide_out_and_back($VS/Top, $VS/Top.global_position + Vector2(0, -offsetter))
 	slide_out_and_back($VS/Right, $VS/Right.global_position + Vector2(offsetter, 0))
 	sliding = true
 	SoundQueue.play("res://Sounds/short-riser_125bpm.wav", 0.8, 0.8)
@@ -227,7 +290,7 @@ func winner_display():
 	var winner = get_winner(nodes)
 	
 	if winner == p2.get("BALL"):
-		SoundQueue.play("res://ModdedGameStuff/Bosses/snd_audience_aww.wav", 1, 0.7)
+		SoundQueue.play("uid://cqg22wm6v51sm", 1, 0.7)
 		await get_tree().create_timer(2.5).timeout
 	else:
 		SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
@@ -244,23 +307,21 @@ func winner_display():
 
 	var delay = 0.85
 
-	$Winner.visible = false
-	$Winner.modulate.a = 0.0
-	var wtween = get_tree().create_tween()
-	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-
+	vs.winner_display(winner)
 	$VS.slide_winner()
 	if winner == null:
-		$Winner/Label.text = "TIE"
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
 
-	elif is_p1_winner(winner):
+	elif winner == p1a.get("BALL") || winner == p1b.get("BALL") || winner == p1c.get("BALL"):
 		$VS/Left.visible = true
 		$VS/Right.visible = true
+		if boss_num == 3:
+			$VS/Top.visible = true
 
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
+		tween.parallel().tween_property($VS/Top, "global_position", $VS/Top.global_position + Vector2(0, offsetter), delay)
 		tween.parallel().tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)
 
 		await get_tree().create_timer(1.1).timeout
@@ -269,26 +330,26 @@ func winner_display():
 		winner_audio(p1)
 
 	elif is_p2_winner(winner):
-		$VS/BossWin.visible = true
-		
+		$VS/Boss.visible = true
 		var boss_banner_tween = get_tree().create_tween()
 		boss_banner_tween.tween_property(boss_banner, 'size:y', 550, 0.5).set_trans(Tween.TRANS_QUAD)\
 		.set_ease(Tween.EASE_OUT)
 		boss_banner_tween.parallel().tween_property(boss_banner, 'position:y', boss_banner.position.y - 65, 0.5)
-		await get_tree().create_timer(0.5)
-		boss_quotes[3].fade_in()
+		#await get_tree().create_timer(0.5).timeout
+		boss_quotes[boss_num].fade_in()
 
 		await get_tree().create_timer(2.5).timeout
 		winner_audio(p2)
 
 func is_p1_winner(winner):
+	
 	return winner == p1a.get("BALL") or winner == p1b.get("BALL") or winner == p1c.get("BALL")
 
 func is_p2_winner(winner):
 	boss_won = true
 	return winner == p2.get("BALL")
 	
-func winner_audio(p):
+func winner_audio(_p):
 	if !boss_won:
 		audio_stream_player.stream = TEAM
 		audio_stream_player.play()

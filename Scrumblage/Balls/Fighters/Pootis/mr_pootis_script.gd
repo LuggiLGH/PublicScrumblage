@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 	if charging:
 		sc.set_base_stat("Ball.bounce_speed_boost",ball.get_velocity().length())
 		if !super_charging:
-			sc.set_base_stat("ContactDamager.contact_damage",charge_dmg*pow(ball.get_velocity().length()/charge_velo,1))
+			sc.set_base_stat("ContactDamager.contact_damage",int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1)))
 			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.5)))
 			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,5.5))
 		else:
@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 			sc.set_base_stat("ContactDamager.knockback",1)
 			sc.set_base_stat("ContactDamager.crit_chance",0)
 		charge_time+=delta
-		if ball.get_velocity().length()<50 and charge_time>0.15:
+		if ball.get_velocity().length()<100 and charge_time>0.15:
 			uncharge()
 	else:
 		if boom_value < 1:
@@ -62,8 +62,6 @@ var super_charging=false
 var grappling
 
 func clear_grapple():
-	
-	sc.set_base_stat("Ball.bounce_speed_boost",150)
 	ball.remove_from_group("AntiGrapple")
 	ball.remove_from_group("AntiStatus")
 	if Global.game_mode==Global.GAME_MODES.ONEVONE:
@@ -89,7 +87,6 @@ func grapple(victim):
 	if grappling!=null:
 		return
 	
-	sc.set_base_stat("Ball.bounce_speed_boost",0)
 	looper.active=false
 	looper.timer=0.0
 	SoundQueue.play("res://Sounds/hurt_sfx.wav")
@@ -111,40 +108,51 @@ func grapple(victim):
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Mood.disabled",true)
 	sc.set_base_stat("Ball.mass",99)
-	EventManager.special_move(ball,null,"res://Balls/Fighters/Pootis/POOTIS_BUSTER.mp3")
+	EventManager.special_move(ball,null,"res://Balls/Fighters/Pootis/muscle power.mp3")
 	pootis_point.start()
-	
-	sc.set_base_stat("Ball.ball_collide",false)
 	ball.set_velocity(ball.get_velocity().normalized())
 	default.set_visual("GrappleTaunt")
 	
+	$TextureRect.global_position.y = -6512.0 + ball.global_position.y - 450
+	
+	
 	await pootis_point.finish
-	SoundQueue.play("res://Balls/Fighters/Pootis/deep_jump.wav",0.7,0.65)
+	ball.set_collision_mask_value(5,false)
+	ball.set_collision_layer_value(5,false)
+	SoundQueue.play("res://Balls/Fighters/Pootis/heavenly.mp3")
 	default.set_visual("Grapple")
 	sc.set_base_stat("Ball.freeze_physics",false)
 	
 	sc.set_base_stat("Ball.gravity_scale",2)
-	ball.set_velocity(Vector2.UP*(3100))
+	ball.set_velocity(Vector2.UP*(4100))
 	
 	if Global.game_mode==Global.GAME_MODES.ONEVONE:
 		MusicManager.pause_music()
-		$"../AudioStreamPlayer2D".play()
-		$"../AudioStreamPlayer2D".volume_db=0
+		SoundQueue.play("res://Balls/Fighters/Pootis/no following.wav")
 		$"../Camera2D".enabled=true
 		$"../Camera2D".make_current()
-	
+		
 	
 	await delay(0.25)
 	while ball.get_velocity().y<0:
-		await delay(0.1)
-		falling=true
+		await delay(0)
 	if grappling!=null:
-		await delay(0.5)
 		
-		SoundQueue.play("res://Balls/Fighters/Pootis/Heavy_battlecry05.wav")
+		await delay(0)
+		
+		SoundQueue.play("res://Balls/Fighters/Pootis/pootis.mp3")
+	
+	await delay(0.25)
+	while ball.get_velocity().y<0:
+		await delay(0)
+	if grappling!=null:
+		
+		await delay(1.5)
+		
+		SoundQueue.play("res://Balls/Fighters/Pootis/buster.wav")
 	
 
-var falling:bool=false
+
 
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null and ball.get_velocity().y<0:
@@ -158,7 +166,9 @@ func slam_check(wall):
 		$"../Boom2".global_position=ball.global_position
 		$"../Boom2/AnimationPlayer".play("Boom")
 		SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
-		sc.set_base_stat("Ball.ball_collide",true)
+		
+		ball.set_collision_mask_value(5,true)
+		ball.set_collision_layer_value(5,true)
 		looper.active=true
 		#var bodies = danger_zone.get_overlapping_bodies()
 		#bodies.erase(ball)
@@ -167,6 +177,15 @@ func slam_check(wall):
 		grapple_damage(grappling)
 		boom_aoe()
 		free_grabbed()
+		
+		Global.quake_trigger.emit(1.25)
+		#for i in bodies:
+			#if !i is BallBodyBase:
+				#continue
+			#if i.team==ball.team:
+				#continue
+			#grapple_damage(i)
+		
 		clear_grapple()
 		ball.set_velocity(Global.get_random_direction()*200)
 
@@ -214,6 +233,7 @@ func free_grabbed():
 		grappling.stat_controller.remove_modifier("POOGrapple")
 
 @onready var meter_manager: MeterManager = $"../MeterManager"
+@onready var meter_autogain: Node = $MeterAutogain
 
 
 
@@ -225,7 +245,7 @@ func charge():
 		meter_manager.set_meter(75)
 		super_charging=true
 		$AfterImager.delay = 0.01
-		$AfterImager.duration = 0.4
+		$AfterImager.duration = 0.5
 		$AfterImager.starting_a = 0.9
 		
 		sc.set_base_stat("HitProcessor.immune",true)
@@ -233,7 +253,7 @@ func charge():
 		
 		sc.set_base_stat("HitProcessor.damage_scale",0.5)
 		$AfterImager.delay = 0.03
-		$AfterImager.duration = 0.3
+		$AfterImager.duration = 0.25
 		$AfterImager.starting_a = 0.6
 		super_charging=false
 		

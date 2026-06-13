@@ -1,7 +1,8 @@
+CanvasLayer
 Node
+GPUParticles2D
 Label
 Node2D
-GPUParticles2D
 AudioStreamPlayer
 AnimationPlayer
 Sprite2D
@@ -11,4 +12,3 @@ CollisionShape2D
 Area2D
 RichTextLabel
 Control
-CanvasModulate

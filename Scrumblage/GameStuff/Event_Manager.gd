@@ -133,6 +133,9 @@ func start_round():
 	
 ## Emits number of fighters
 signal fighter_count_update
+signal team_count_update
+
+signal resize_camera_arena
 
 func something_died():
 	if !round_ongoing:
@@ -145,7 +148,13 @@ func something_died():
 		else:
 			teams_count[i.team]=1
 			
-	fighter_count_update.emit(teams_count.size())
+	team_count_update.emit(teams_count.size())
+	
+	var count = 0
+	for i in teams_count.keys():
+		count+=teams_count[i]
+	fighter_count_update.emit(count)
+	
 	if teams_count.keys().size()<=1:
 		won.emit()
 		winners.emit(get_tree().get_nodes_in_group("Main"))

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xdpb2"]
 [ext_resource type="Script" uid="uid://cjiymisa7j85t" path="res://Balls/Fighters/MGG/Mgg_script.gd" id="2_l601u"]
+[ext_resource type="Texture2D" uid="uid://t347m8605tce" path="res://Balls/Fighters/MGG/smoke.png" id="2_xcap3"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_q3re0"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_fgf5u"]
 [ext_resource type="Texture2D" uid="uid://cey5d5srpud4t" path="res://Balls/Fighters/MGG/MGG_Clack1.png" id="5_xcap3"]
@@ -19,18 +20,46 @@
 [ext_resource type="Texture2D" uid="uid://c3jte26d5ijba" path="res://Balls/Fighters/MGG/ammoer.png" id="20_fgtjy"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="20_opbpm"]
 [ext_resource type="Texture2D" uid="uid://evq2vd13r4xa" path="res://Balls/Fighters/MGG/MGG_VSART.png" id="21_dhksa"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="21_fgtjy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="21_y6i4m"]
-[ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="22_mc3sd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
 
+[sub_resource type="Gradient" id="Gradient_xcap3"]
+offsets = PackedFloat32Array(0, 0.767658, 1)
+colors = PackedColorArray(0.080783345, 0.080783345, 0.080783345, 1, 0.29072073, 0.2907207, 0.2907207, 0.827451, 0.59313357, 0.5931336, 0.5931334, 0.5411765)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ydkfh"]
+gradient = SubResource("Gradient_xcap3")
+
+[sub_resource type="Curve" id="Curve_dhksa"]
+_data = [Vector2(0, 0.3071996), 0.0, 0.0, 0, 0, Vector2(0.7649006, 0.8800922), 0.0, 0.0, 0, 0, Vector2(1, 0.40712273), -4.4067674, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_blepo"]
+curve = SubResource("Curve_dhksa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2wmtj"]
+particle_flag_disable_z = true
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.7
+scale_max = 0.7
+scale_curve = SubResource("CurveTexture_blepo")
+color_ramp = SubResource("GradientTexture1D_ydkfh")
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ngm6x"]
-size = Vector2(338.74997, 95.75)
+size = Vector2(355.8407, 53.569366)
 
 [node name="MGGBall" type="RigidBody2D" unique_id=1588355393]
 collision_layer = 112
@@ -45,8 +74,15 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_xdpb2")
-velocity = 500.0
+velocity = 750.0
 bounce_speed_boost = 240.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1457472121]
+amount = 10
+amount_ratio = 0.0
+texture = ExtResource("2_xcap3")
+lifetime = 0.6
+process_material = SubResource("ParticleProcessMaterial_2wmtj")
 
 [node name="MggScript" type="Node" parent="." unique_id=454580055]
 script = ExtResource("2_l601u")
@@ -70,6 +106,9 @@ texture = ExtResource("5_xcap3")
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_ydkfh")
 
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
 [node name="Overclock" type="Sprite2D" parent="Visuals" unique_id=165698049]
 visible = false
 position = Vector2(0.33397785, -1.847744e-07)
@@ -79,7 +118,7 @@ texture = ExtResource("7_8mji6")
 [node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_bvp33")
 ball = NodePath("..")
-rotation_rate = 3.0
+rotation_rate = 4.0
 normalizer_rate = 8.0
 bounce_spin_boost = 4.5
 
@@ -92,19 +131,24 @@ script = ExtResource("13_bscbq")
 rotater = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=1301379483 node_paths=PackedStringArray("ball") instance=ExtResource("14_xbquc")]
-position = Vector2(-45.000008, 45)
+position = Vector2(-54, 45)
 rotation = 0.12909375
 collision_mask = 32
 ball = NodePath("../../../..")
+tick_wait = 0.3
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1414683577 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_td0rx")
 ball = NodePath("../../../../..")
+cleave = true
+ignore_clash = true
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1662897099 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_bnwdx")
 ball = NodePath("../../../../..")
 damage = 2.0
+self_knockback = 200.0
+crit_chance = 0.0
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=946663104]
 position = Vector2(120.97328, -47.69837)
@@ -115,7 +159,7 @@ scale = Vector2(0.52, -0.52)
 texture = ExtResource("15_xcap3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=59426571]
-position = Vector2(94.47326, 51.001637)
+position = Vector2(93.98609, 71.49557)
 scale = Vector2(0.8, 0.8)
 shape = SubResource("RectangleShape2D_ngm6x")
 
@@ -124,29 +168,33 @@ position = Vector2(224.10117, 71.74724)
 scale = Vector2(0.8, 0.8)
 
 [node name="RayCast2D" type="RayCast2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1590670492]
-position = Vector2(79.97325, 72.30164)
+position = Vector2(152.66208, 72.954025)
 scale = Vector2(0.8, 0.8)
-target_position = Vector2(204.99995, -7.6293945e-06)
+target_position = Vector2(99.69923, 0.9286041)
 collide_with_areas = true
 
 [node name="WeaponHitbox2" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=1913908145 node_paths=PackedStringArray("ball") instance=ExtResource("14_xbquc")]
-visible = false
-position = Vector2(-45.000008, -45.999996)
+position = Vector2(-54, -45.999996)
 rotation = -0.12915437
 scale = Vector2(1, -1)
 collision_mask = 32
 ball = NodePath("../../../..")
 active = false
+tick_wait = 0.3
 stat_name = "Hitbox2"
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=1368022734 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_td0rx")
 ball = NodePath("../../../../..")
+cleave = true
+ignore_clash = true
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=1172413001 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_bnwdx")
 ball = NodePath("../../../../..")
 damage = 2.0
+self_knockback = 200.0
+crit_chance = 0.0
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=357520650]
 position = Vector2(120.97328, -47.69837)
@@ -157,18 +205,18 @@ scale = Vector2(0.52, -0.52)
 texture = ExtResource("15_xcap3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=504746527]
-position = Vector2(94.47326, 51.001637)
+position = Vector2(95.844955, 70.2406)
 scale = Vector2(0.8, 0.8)
 shape = SubResource("RectangleShape2D_ngm6x")
 
 [node name="Marker2D" type="Marker2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=938912948]
-position = Vector2(176.97325, 37.30164)
+position = Vector2(228.201, 72.210144)
 scale = Vector2(0.8, 0.8)
 
 [node name="RayCast2D" type="RayCast2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=498019332]
-position = Vector2(79.97325, 72.30164)
+position = Vector2(160.59987, 71.91441)
 scale = Vector2(0.8, 0.8)
-target_position = Vector2(204.99995, -7.6293945e-06)
+target_position = Vector2(83.42902, 1.7698975)
 collide_with_areas = true
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1079331193 node_paths=PackedStringArray("hitprocessor")]
@@ -237,23 +285,24 @@ scale = Vector2(0.92, 0.92)
 texture = ExtResource("21_dhksa")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.88537747, 0.06499384, 0.038918015, 1)
-grid_value = Vector2(0.9655172, 0.0068965517)
+modulate = Color(1, 0.079398714, 0.05883326, 1)
+grid_value = Vector2(0.50344825, 0.013793103)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]
-offset_left = 140.0
-offset_top = 1.0
-offset_right = 180.0
-offset_bottom = 41.0
-grid_value = Vector2(0.9655172, 0.0068965517)
+offset_left = 73.0
+offset_top = 2.0
+offset_right = 113.0
+offset_bottom = 42.0
+grid_value = Vector2(0.50344825, 0.013793103)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.14117648, 0.45882353, 0.7411765, 1)
 text = "\"Looks like you really...
 Bit the bullet!
 AHAHAH XD man I'm good.\""
 
-[node name="Cautious" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
-script = ExtResource("22_mc3sd")
+[node name="AGGRESSIVE" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
+script = ExtResource("21_fgtjy")
 ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

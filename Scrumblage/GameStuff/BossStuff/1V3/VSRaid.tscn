@@ -1,0 +1,338 @@
+[gd_scene format=3 uid="uid://coks0d6e4j1vb"]
+
+[ext_resource type="Script" uid="uid://d3iu3bhlkx5eo" path="res://GameStuff/vs_solo.gd" id="1_fyuf5"]
+[ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="2_hg3el"]
+[ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://GameStuff/flame_vs_looper.gd" id="3_v3hsl"]
+[ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://GameStuff/noiselight.gd" id="4_bk25m"]
+[ext_resource type="Texture2D" uid="uid://ba1s378u02lue" path="res://GameStuff/BossStuff/topTri.png" id="5_damhu"]
+[ext_resource type="PackedScene" path="res://GameStuff/BossStuff/h_flow_container.tscn" id="6_bjlk1"]
+[ext_resource type="Shader" path="res://GameStuff/BossStuff/boss_infoText.gdshader" id="7_8eker"]
+[ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="8_llles"]
+[ext_resource type="PackedScene" uid="uid://ytksf4py1d38" path="res://GameStuff/credit_scroller.tscn" id="9_5fuxi"]
+[ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="10_vtb45"]
+
+[sub_resource type="FontVariation" id="FontVariation_741lk"]
+spacing_glyph = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_q68gq"]
+line_spacing = -30.0
+font_size = 76
+outline_size = 15
+stacked_outline_count = 1
+stacked_shadow_count = 4
+stacked_outline_0/size = 36
+stacked_shadow_0/offset = Vector2(0, 10)
+stacked_shadow_0/color = Color(0.18072209, 0.18072194, 0.18072197, 1)
+stacked_shadow_0/outline_size = 48
+stacked_shadow_1/offset = Vector2(0, 20)
+stacked_shadow_1/color = Color(0.24405202, 0.24405205, 0.24405202, 1)
+stacked_shadow_1/outline_size = 42
+stacked_shadow_2/offset = Vector2(0, 29)
+stacked_shadow_2/color = Color(0.36810192, 0.36810198, 0.3681019, 1)
+stacked_shadow_2/outline_size = 40
+stacked_shadow_3/offset = Vector2(0, 36)
+stacked_shadow_3/color = Color(0.51955754, 0.51955754, 0.51955754, 1)
+stacked_shadow_3/outline_size = 38
+
+[sub_resource type="Gradient" id="Gradient_vivmo"]
+colors = PackedColorArray(0.5322423, 0.5322424, 0.5322422, 1, 0.7919991, 0.79199916, 0.7919991, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2cqfq"]
+frequency = 0.007
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q68gq"]
+noise = SubResource("FastNoiseLite_2cqfq")
+color_ramp = SubResource("Gradient_vivmo")
+
+[sub_resource type="Gradient" id="Gradient_2cqfq"]
+offsets = PackedFloat32Array(0, 0.5164609, 0.8168724, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.20048258, 0.20048258, 0.20048258, 1, 0.54115224, 0.54115224, 0.54115224, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x4a2v"]
+gradient = SubResource("Gradient_2cqfq")
+fill_from = Vector2(0.45982906, 0)
+fill_to = Vector2(0.47350428, 1)
+
+[sub_resource type="Gradient" id="Gradient_jttai"]
+offsets = PackedFloat32Array(0, 0.5164609, 0.8168724, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.20048258, 0.20048258, 0.20048258, 1, 0.54115224, 0.54115224, 0.54115224, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xpk01"]
+gradient = SubResource("Gradient_jttai")
+fill_from = Vector2(0.45982906, 0)
+fill_to = Vector2(0.47350428, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_va3kw"]
+spacing_glyph = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_upj6t"]
+font_size = 36
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lpr2o"]
+shader = ExtResource("7_8eker")
+shader_parameter/darkness = 0.800000038
+shader_parameter/speed = 0.3
+
+[node name="VS" type="CanvasLayer" unique_id=505807066]
+script = ExtResource("1_fyuf5")
+
+[node name="VsSpawn1" type="Marker2D" parent="." unique_id=540493168]
+position = Vector2(-367.19995, 58.799995)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="VsSpawn1b" type="Marker2D" parent="." unique_id=391198522]
+position = Vector2(-7.199951, -347.99997)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="VsSpawn1c" type="Marker2D" parent="." unique_id=1194641176]
+position = Vector2(348.80005, 58.799995)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="VsSpawn2" type="Marker2D" parent="." unique_id=1215888147]
+position = Vector2(-9.999939, 0.8333359)
+
+[node name="Left" type="Node2D" parent="." unique_id=670819480]
+position = Vector2(-851.66656, -277.4997)
+
+[node name="FlameLeft" type="ColorRect" parent="Left" unique_id=500544342]
+clip_children = 1
+offset_left = -239.0
+offset_top = -543.0
+offset_right = 840.0
+offset_bottom = 1281.0
+metadata/_edit_use_anchors_ = true
+
+[node name="SplashName" type="Label" parent="Left/FlameLeft" unique_id=916050880]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07857256
+anchor_top = 0.0017528868
+anchor_right = 0.07857256
+anchor_bottom = 0.0017528868
+offset_left = 332.5534
+offset_top = 491.30255
+offset_right = 1642.5535
+offset_bottom = 1392.3025
+theme_override_fonts/font = SubResource("FontVariation_741lk")
+text = "RAIDBOSS"
+label_settings = SubResource("LabelSettings_q68gq")
+horizontal_alignment = 1
+autowrap_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Flame" type="Sprite2D" parent="Left/FlameLeft" unique_id=1869561470]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(1073.1218, 826.74713)
+scale = Vector2(3, 3.6810813)
+texture = ExtResource("2_hg3el")
+hframes = 4
+vframes = 5
+script = ExtResource("3_v3hsl")
+
+[node name="NoiseLight" type="PointLight2D" parent="Left/FlameLeft" unique_id=1564293578]
+light_mask = 1024
+position = Vector2(1051.5, 864.5926)
+scale = Vector2(3, 3.216)
+color = Color(0.85, 0.663, 0.70351666, 1)
+energy = 2.0
+blend_mode = 2
+range_item_cull_mask = 1024
+texture = SubResource("NoiseTexture2D_q68gq")
+script = ExtResource("4_bk25m")
+
+[node name="ACMarker" type="Marker2D" parent="Left" unique_id=1633468547]
+z_index = 1
+position = Vector2(278, 903)
+
+[node name="Right" type="Node2D" parent="." unique_id=1087495837]
+position = Vector2(-774.3333, -456)
+
+[node name="FlameRight" type="ColorRect" parent="Right" unique_id=924237541]
+clip_children = 1
+offset_left = 761.8334
+offset_top = -561.0
+offset_right = 1840.8334
+offset_bottom = 1263.0
+
+[node name="Flame" type="Sprite2D" parent="Right/FlameRight" unique_id=1702136616]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-5.0904236, 1023.4062)
+scale = Vector2(3, 3.6810818)
+texture = ExtResource("2_hg3el")
+hframes = 4
+vframes = 5
+script = ExtResource("3_v3hsl")
+
+[node name="PointLight2D" type="PointLight2D" parent="Right/FlameRight" unique_id=543404170]
+light_mask = 1024
+position = Vector2(-11.666748, 1082)
+scale = Vector2(24, 27.533)
+color = Color(1, 0.16470589, 0.23921569, 1)
+range_item_cull_mask = 1024
+texture = SubResource("GradientTexture2D_x4a2v")
+
+[node name="ACMarker" type="Marker2D" parent="Right" unique_id=62893643]
+z_index = 1
+position = Vector2(1021, 903)
+
+[node name="Top" type="Node2D" parent="." unique_id=959831880]
+position = Vector2(-774.3334, -1351.2002)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="FlameTop" type="TextureRect" parent="Top" unique_id=690827592]
+clip_children = 1
+offset_left = -237.66666
+offset_top = -2.3999977
+offset_right = 1762.3334
+offset_bottom = 1821.6
+texture = ExtResource("5_damhu")
+
+[node name="Flame" type="Sprite2D" parent="Top/FlameTop" unique_id=183432548]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(1026.4, 832.00006)
+scale = Vector2(3, 3.6810818)
+texture = ExtResource("2_hg3el")
+hframes = 4
+vframes = 5
+script = ExtResource("3_v3hsl")
+
+[node name="PointLight2D" type="PointLight2D" parent="Top/FlameTop" unique_id=957283903]
+light_mask = 1024
+position = Vector2(-824.80005, 41.600006)
+scale = Vector2(24, 27.533)
+color = Color(1, 0.16470589, 0.23921569, 1)
+range_item_cull_mask = 1024
+texture = SubResource("GradientTexture2D_xpk01")
+
+[node name="ACMarker" type="Marker2D" parent="Top" unique_id=110110554]
+z_index = 1
+position = Vector2(1021, 903)
+
+[node name="Boss" type="Node2D" parent="." unique_id=1916047714]
+light_mask = 0
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="BossBanner" type="ColorRect" parent="Boss" unique_id=868459742]
+light_mask = 0
+clip_contents = true
+custom_minimum_size = Vector2(1500, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -750.0
+offset_top = -160.0
+offset_right = 750.0
+offset_bottom = -160.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0, 225)
+color = Color(0.0010365219, 7.332419e-08, 0.01687391, 1)
+
+[node name="HFlowContainer" parent="Boss/BossBanner" unique_id=1612366402 instance=ExtResource("6_bjlk1")]
+z_index = 5
+layout_mode = 0
+offset_right = 1500.0
+
+[node name="HFlowContainer2" parent="Boss/BossBanner" unique_id=2120436778 instance=ExtResource("6_bjlk1")]
+z_index = 5
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -54.166687
+offset_right = 1500.0
+offset_bottom = 20.833313
+grow_vertical = 0
+slideLeft = false
+
+[node name="ColorRect" type="ColorRect" parent="Boss/BossBanner" unique_id=1115944600]
+z_index = 4
+custom_minimum_size = Vector2(1500, 55)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Boss/BossBanner" unique_id=701723358]
+z_index = 4
+custom_minimum_size = Vector2(1500, 55)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -55.00006
+offset_right = 1500.0
+offset_bottom = -6.1035156e-05
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="bossName" type="Label" parent="Boss/BossBanner" unique_id=163761688]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.01272168
+anchor_top = 1.5425928
+anchor_right = -0.01272168
+anchor_bottom = 1.5425928
+offset_left = 93.08252
+offset_top = -370.00003
+offset_right = 1403.0825
+offset_bottom = 530.9999
+theme_override_fonts/font = SubResource("FontVariation_va3kw")
+text = "TEAMNAME"
+label_settings = SubResource("LabelSettings_upj6t")
+horizontal_alignment = 1
+autowrap_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Boss/BossBanner" unique_id=1404440538]
+material = SubResource("ShaderMaterial_lpr2o")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_llles")
+stretch_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=827507376]
+volume_db = 5.0
+
+[node name="CreditScroller" parent="." unique_id=894832924 instance=ExtResource("9_5fuxi")]
+offset_left = -800.90894
+offset_top = -529.09094
+offset_right = 649.09106
+offset_bottom = -416.09094
+scale = Vector2(1.1, 1.1)
+
+[node name="alert" type="ColorRect" parent="." unique_id=1078981217]
+modulate = Color(1, 1, 1, 0)
+light_mask = 0
+z_index = 500
+custom_minimum_size = Vector2(1210, 1350)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -922.3999
+offset_top = -675.0
+offset_right = 816.0
+offset_bottom = 675.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.19000006, 0.100000024, 1)
+
+[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("10_vtb45")]
+visible = false
+offset_left = -824.79974
+offset_top = -83.99991
+offset_right = 696.20026
+offset_bottom = 70.00009
+scale = Vector2(1.05, 1.05)

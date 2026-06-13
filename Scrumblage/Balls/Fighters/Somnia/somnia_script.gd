@@ -61,11 +61,12 @@ func flash():
 	sleep_strength=sleep_val()
 	sleep_text()
 	
+@onready var lv: Label = $"../StatsUI/BallStatDisplay/LV"
 
 func sleep_text():
 	var future_val=sleep_val()
 	future_val=round(future_val*10.0)/10.0
-	$"../StatsUI/BallStatDisplay/LV".text="SLEEP: "+str(future_val)
+	lv.text="SLEEP: "+str(future_val)
 
 var sleep_amount=1.0
 func sleep_val():
@@ -96,7 +97,7 @@ func _physics_process(delta):
 		for i in vision_area.get_overlapping_bodies():
 			if i is BallBodyBase:
 				
-				if i.is_in_group("AntiInteract"):
+				if i.is_in_group("AntiInteract") or ball.is_in_group("Invisible"):
 					continue
 				if i.team!=ball.team and !slept.has(i):
 					##If our status effect can't apply

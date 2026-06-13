@@ -45,6 +45,7 @@ func stuncheck(data):
 			baller.set_velocity(baller.get_velocity().normalized())
 			baller.stat_controller.add_modifier("Ball.velocity",2,1,"STUNSTOP"+str(stun_id_local))
 			baller.stat_controller.add_modifier("Rotater.angular_velocity",2,0.1,"STUNSTOP"+str(stun_id_local))
+			baller.stat_controller.add_modifier("Ball.dodge_rate",2,0,"STUNSTOP"+str(stun_id_local))
 			
 			baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"STUNSTOP"+str(stun_id_local))
 			

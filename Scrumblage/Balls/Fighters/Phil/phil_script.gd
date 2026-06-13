@@ -62,14 +62,14 @@ func mirror_move():
 	var clone:BallBodyBase = spawn_thing(res_mirror)
 	pondering_icon.connect(clone.get_node("PhilMirrorScript").phil_is_thinking)
 	finished_pondering.connect(clone.get_node("PhilMirrorScript").phil_is_done)
-	clone.global_position=ball.global_position
+
+	var rand_dir=Global.get_random_direction()
+	clone.global_position=ball.global_position+rand_dir*100
 	await get_tree().process_frame
 	
 	clone.get_node("HealthManager").set_max_health(health_inc)
 	clone.get_node("HealthManager").update_health(health_inc)
 	#health_inc+=1
-	var rand_dir=Global.get_random_direction()
-	clone.global_position+=rand_dir*35
 	mirror_list.append(clone)
 	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_mirror.bind(clone))
@@ -208,7 +208,7 @@ func spawn_something(spawner):
 	
 	var rand_dir=Global.get_random_direction()
 
-	clone.global_position+=rand_dir*135
+	clone.global_position+=rand_dir*100
 	spawned_stuff.append(clone)
 	clone.prefreeze_l_velocity=rand_dir
 	clone.tree_exiting.connect(remove_stuff.bind(clone))

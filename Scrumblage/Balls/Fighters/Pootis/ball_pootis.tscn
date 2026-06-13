@@ -9,8 +9,10 @@
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="5_a7knl"]
 [ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="6_hcq3t"]
 [ext_resource type="Script" uid="uid://commphyt280of" path="res://Balls/Components/bounce_shaker.gd" id="7_jyixo"]
+[ext_resource type="Texture2D" uid="uid://ckh8dursrscum" path="res://Balls/Fighters/Pootis/SkyHeaven.png" id="8_lmy5w"]
 [ext_resource type="Texture2D" uid="uid://be5qgaqkjdrja" path="res://Balls/Fighters/Pootis/PootisMain.png" id="9_dr71p"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="9_hcq3t"]
+[ext_resource type="Script" uid="uid://dcitm4q0u0fny" path="res://sun_follow.gd" id="9_riju5"]
 [ext_resource type="Texture2D" uid="uid://by3x7qauu2o1p" path="res://Balls/Fighters/Pootis/PootisHurt.png" id="10_h4puv"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="11_e50oj"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="12_huhrs"]
@@ -227,7 +229,7 @@ script = ExtResource("2_rrlon")
 
 [node name="Looper" type="Node" parent="MrPootisScript" unique_id=2033924576]
 script = ExtResource("3_huhrs")
-delay_time = 6.5
+delay_time = 6.65
 
 [node name="AfterImager" type="Node" parent="MrPootisScript" unique_id=971896381 node_paths=PackedStringArray("behav_script", "visual")]
 script = ExtResource("4_ircr1")
@@ -242,10 +244,31 @@ gain_rate = 1.5
 
 [node name="GainHurt" type="Node" parent="MrPootisScript" unique_id=1343625610 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("6_hcq3t")
+multiplier = 1.1
 meter_manager = NodePath("../../MeterManager")
 
 [node name="BounceShaker" type="Node" parent="MrPootisScript" unique_id=1133287753]
 script = ExtResource("7_jyixo")
+
+[node name="TextureRect" type="TextureRect" parent="MrPootisScript" unique_id=1030740063]
+process_mode = 3
+z_index = -9
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -424.44147
+offset_top = -7162.0
+offset_right = 713.0
+offset_bottom = -1447.334
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("8_lmy5w")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("9_riju5")
 
 [node name="SuperBoom" type="Area2D" parent="." unique_id=1862090076 node_paths=PackedStringArray("ball")]
 top_level = true
@@ -443,7 +466,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.1042305, 0.42862913, 1, 1)
+modulate = Color(0.09956592, 0.4094469, 0.9989144, 1)
 grid_value = Vector2(-0.3448276, 0.6827586)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]
@@ -458,11 +481,12 @@ modulate = Color(0.7058824, 0.2, 0.15686275, 1)
 text = "\"Next time, pick on someone your own tiny-baby size!\""
 
 [node name="Boom2" type="Node2D" parent="." unique_id=1363308927]
+visible = false
 top_level = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Boom2" unique_id=111123476]
 visible = false
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 texture = ExtResource("23_r8ct7")
 hframes = 9
 vframes = 2

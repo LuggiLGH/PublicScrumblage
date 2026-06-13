@@ -1,7 +1,6 @@
-## Tracks and manages health
-## Balls without this component won't die, can still "get hit" though
 
-extends Node2D
+
+extends Node
 @export var ball:BallBodyBase
 func _ready():
 	EventManager._successfully_damaged_.connect(hurt)

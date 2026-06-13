@@ -30,6 +30,7 @@ func _ready():
 	ball.set_dodge_rate.connect(update_dodge_rate)
 	hit_processor.set_immune.connect(_update_bar_color.unbind(1))
 	readied.emit()
+	ball.tree_exiting.connect(queue_free)
 
 func update_resistance(value):
 	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))

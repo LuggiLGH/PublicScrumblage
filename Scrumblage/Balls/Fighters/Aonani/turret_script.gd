@@ -5,7 +5,7 @@ extends BehaviourScript
 @export var max_length: float = 1500.0
 
 var battery = 0.0
-var max_battery = 1.65
+var max_battery = 1.75
 var laser_active = false
 
 var base_script

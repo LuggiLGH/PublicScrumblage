@@ -1,7 +1,7 @@
 extends BehaviourScript
 var max_scale=2.5
 var slow_velocity=100
-var triggered_velocity=850
+var triggered_velocity=1250
 var enabled=false
 var bounce_amount=5
 var target_size:float=1.0
@@ -20,10 +20,10 @@ func bounce():
 
 
 
-
+var rate=1.0
 func _physics_process(delta):
 	sc.set_base_stat("Ball.ball_scale",follow_size)
-	follow_size=lerpf(follow_size,target_size,delta)
+	follow_size=lerpf(follow_size,target_size,delta*rate)
 	
 	
 		
@@ -37,14 +37,16 @@ func vacc(_ball_attacker:BallBodyBase,_ball:BallBodyBase):
 	ball.set_velocity(max(700,ball.get_velocity().length())*dir)
 	particles.emitting=true
 	sc.set_base_stat("Ball.velocity",triggered_velocity)
-	sc.set_base_stat("Hitbox.tick_wait",0.04)
-	sc.set_base_stat("HitboxDamager.hitstop_scale",0.05)
+	sc.set_base_stat("Hitbox.tick_wait",0.035)
+	sc.set_base_stat("HitboxDamager.hitstop_scale",0.04)
+	sc.set_base_stat("HitboxDamager.knockback",0)
 	$"../Scaler/Hitbox/HitboxDamager".knockback_logic="VELOCITY_BASED"
 	ball.mass=1
-	target_size=1.75
+	target_size=1.35
+	rate=0.5
 	
 	
-@onready var particles = $"../Visuals/TeamColor/CPUParticles2D"
+@onready var particles = $"../Visuals/CPUParticles2D"
 
 func switch_mode():
 	sc.set_base_stat("Hitbox.active",true)
@@ -55,5 +57,5 @@ func switch_mode():
 	ball.set_collision_layer_value(7,false)
 	ball.set_wall_collide(false)
 	$"../Scaler/Hitbox/HitboxDamager".knockback_logic="DIRECTION_BASED"
-	target_size=3
+	target_size=2.5
 	

@@ -10,6 +10,8 @@ const STATUS_ICON_WIDE = preload("res://Balls/Effects/status_icon_wide.tscn")
 var status_dict = {}
 
 func get_ball():
+	if !ball_stat_display.hit_processor:
+		return
 	return ball_stat_display.hit_processor.ball
 
 func _ready():

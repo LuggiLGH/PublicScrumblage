@@ -2,8 +2,6 @@ extends StatusEffect
 var delay=1.0
 
 func check_apply(ball)->bool:
-	if !super(ball):
-		return false
 	if ball.is_in_group("AntiGrapple"):
 		return false
 	return true
@@ -15,6 +13,7 @@ func set_target(ball:BallBodyBase,value,data):
 	var grappler = data["GRAPPLER"]
 	grappler.tree_exiting.connect(clear_grapple)
 	ball.stat_controller.add_modifier("Ball.collision_disabled",2,true,"GRAPPLED")
+	ball.stat_controller.add_modifier("HitProcessor.damage_scale",2,1.0,"GRAPPLED")
 	ball.stat_controller.add_modifier("Global.Enabled",2,false,"GRAPPLED")
 
 func clear_grapple():

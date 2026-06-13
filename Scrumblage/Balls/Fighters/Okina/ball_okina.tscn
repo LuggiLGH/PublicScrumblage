@@ -84,12 +84,12 @@ scale_curve = SubResource("CurveTexture_70qja")
 sub_emitter_mode = 1
 sub_emitter_frequency = 100.0
 
-[sub_resource type="Curve" id="Curve_ord4w"]
-_data = [Vector2(0, 0.4451902), 0.0, 1.5367635, 0, 0, Vector2(0.2901786, 0.72259516), 0.0, 0.0, 0, 0, Vector2(0.7857143, 0.4809844), -1.4317678, -1.4317678, 0, 0, Vector2(1, 0), -0.22049211, 0.0, 0, 0]
-point_count = 4
+[sub_resource type="Curve" id="Curve_5ads6"]
+_data = [Vector2(0.0035587177, 0.23188406), 0.0, 1.5367635, 0, 0, Vector2(0.31316727, 0.43478262), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.22049211, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_4mmw7"]
-curve = SubResource("Curve_ord4w")
+curve = SubResource("Curve_5ads6")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jiax5"]
 particle_flag_disable_z = true
@@ -100,10 +100,15 @@ angle_max = 90.000015
 angular_velocity_min = -90.000015
 angular_velocity_max = 89.999985
 gravity = Vector3(0, 98, 0)
-scale_min = 0.5
+scale_min = 0.19999999
+scale_max = 0.5
 scale_curve = SubResource("CurveTexture_4mmw7")
 sub_emitter_mode = 4
 sub_emitter_amount_at_start = 1
+
+[sub_resource type="Curve" id="Curve_ord4w"]
+_data = [Vector2(0, 0.4451902), 0.0, 1.5367635, 0, 0, Vector2(0.2901786, 0.72259516), 0.0, 0.0, 0, 0, Vector2(0.7857143, 0.4809844), -1.4317678, -1.4317678, 0, 0, Vector2(1, 0), -0.22049211, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="CurveTexture" id="CurveTexture_qqvq3"]
 curve = SubResource("Curve_ord4w")
@@ -333,7 +338,6 @@ offset_top = 30.0
 offset_right = 779.0
 offset_bottom = 286.0
 scale = Vector2(0.35, 0.35)
-value = 50.0
 fill_mode = 4
 texture_progress = ExtResource("21_ord4w")
 tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
@@ -367,7 +371,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(508223044, 1935891313) index="0" unique_id=858608945]
-modulate = Color(1, 0.43190196, 0.031290665, 1)
+modulate = Color(1, 0.4082739, 0.029578846, 1)
 grid_value = Vector2(0.66206896, -0.32413793)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(508223044, 1935891313) index="5" unique_id=2127130666]

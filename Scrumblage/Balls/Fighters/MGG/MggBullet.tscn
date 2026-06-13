@@ -36,8 +36,9 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_wvth6")
 groups = Array[String](["Projectile", "AntiDeflect"])
-velocity = 3500.0
+velocity = 3000.0
 bounce_speed_boost = 0.0
+normalizer_speed_up = 200.0
 ball_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
@@ -57,8 +58,8 @@ type = ["Projectile"]
 script = ExtResource("6_srg7g")
 ball = NodePath("../..")
 damage = 1.0
-knockback = 0.0
-directional_strength = 0.215
+knockback = 15.0
+directional_strength = 0.126
 self_knockback = 0.0
 crit_chance = 0.0
 hitstop_scale = 0.108

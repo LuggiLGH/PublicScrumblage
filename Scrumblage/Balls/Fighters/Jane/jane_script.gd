@@ -10,7 +10,6 @@ func _ready():
 	super()
 	
 	meter_manager.meter_empty.connect(stealth_end)
-	looper.trigger.connect(sapper)
 	
 func stealth_activate():
 	if stealthed==false:
@@ -27,25 +26,25 @@ func stealth_activate():
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
-		sc.set_base_stat("Mood.trigger_chance",0.3)
+		sc.set_base_stat("Mood.trigger_chance",0.2)
 		
 
 
 func stealth_end():
-	
 	SoundQueue.play("res://Balls/Fighters/Jane/Spy_uncloak.wav",1,0.5)
-	ball.remove_from_group("Invisible")
 	
-	sc.set_base_stat("Ball.dodge_rate",0.0)
 	stealthed=false
 	sc.set_base_stat("ClashBouncer.ignore_clash",false)
 	sc.set_base_stat("ClashBouncer.ignorable",false)
-	ball.set_modulate(Color("ffffff"))
 	sc.set_base_stat("Ball.velocity",700)
 	sc.set_base_stat("HitboxDamager.crit_chance",0.0)
+	await STimer.delay(0.5)
+	sc.set_base_stat("Ball.dodge_rate",0.0)
+	ball.remove_from_group("Invisible")
+	ball.set_modulate(Color("ffffff"))
 	
 	sneaky.aggress=false
-	sc.set_base_stat("Mood.trigger_chance",0.1)
+	sc.set_base_stat("Mood.trigger_chance",0.2)
 	
 
 @onready var cd: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/CD"
@@ -56,9 +55,9 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	if stealthed:
-		meter_manager.lose_meter(22.5*delta)
+		meter_manager.lose_meter(45*delta)
 	else:
-		meter_manager.gain_meter(3*delta) 
+		meter_manager.gain_meter(12.5*delta) 
 	
 	if meter_manager.is_full():
 		stealth_activate()

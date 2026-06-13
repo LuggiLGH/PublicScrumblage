@@ -14,7 +14,7 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	if attacker==ball:
 		if spawn_list.size()>0:
-			$"../Visuals/TeamColor/CPUParticles2D".emitting=true
+			$"../Visuals/CPUParticles2D".emitting=true
 		vacumn.emit(ball,victim)
 		
 func crit_spawn(critter):
@@ -43,4 +43,4 @@ func _physics_process(delta):
 	rlabel.text="Recharge: "+str(round(gain_rate*10.0)/10.0)
 @onready var rlabel = $"../StatsUI/BallStatDisplay/BattleBar/RechargeLabel"
 @onready var meter_manager = $"../MeterManager"
-var gain_rate:float=10
+var gain_rate:float=15

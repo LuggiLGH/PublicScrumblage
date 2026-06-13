@@ -94,8 +94,9 @@ func setup_stats():
 		i.get_node("DescriptionBox").visible = false
 
 	for i in get_tree().get_nodes_in_group("BStats"):
+		i.reparent(arena)
 		i.scale = Vector2(1, 1) * 1.1
-		i.position = b_stat_marker.position + Vector2(
+		i.global_position = b_stat_marker.global_position + Vector2(
 			(counter / 2) * hor_offseter,
 			floor(counter % 2) * offseter
 		)
@@ -176,25 +177,25 @@ func sound_names():
 func team1_name_sfx():
 	audio_stream_player.stream = p1a["SFX_NAME"]
 	audio_stream_player.play()
-	await get_tree().create_timer(1.1).timeout
+	await get_tree().create_timer(0.8).timeout
 	
 	audio_stream_player.stream = AND
 	audio_stream_player.play()
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.45).timeout
 	
 	audio_stream_player.stream = p1b["SFX_NAME"]
 	audio_stream_player.play()
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(1.1).timeout
 	
 
 func team2_name_sfx():
 	audio_stream_player.stream = p2a["SFX_NAME"]
 	audio_stream_player.play()
-	await get_tree().create_timer(1.1).timeout
+	await get_tree().create_timer(0.8).timeout
 	
 	audio_stream_player.stream = AND
 	audio_stream_player.play()
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.45).timeout
 
 	audio_stream_player.stream = p2b["SFX_NAME"]
 	audio_stream_player.play()
@@ -227,14 +228,8 @@ func winner_display():
 	var winner = get_winner(nodes)
 	var delay = 0.85
 
-	$Winner.visible = true
-	$Winner.modulate.a = 0.0
-	var wtween = get_tree().create_tween()
-	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-
-	Global.credit_scroller.emit()
+	vs.winner_display(winner)
 	if winner == null:
-		$Winner/Label.text = "TIE"
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
 
@@ -260,7 +255,7 @@ func winner_display():
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(2)
 
-	await get_tree().create_timer(3.2).timeout
+	await get_tree().create_timer(3.4).timeout
 	Global.art_showcase.emit()
 
 

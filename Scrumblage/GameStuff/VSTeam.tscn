@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ytksf4py1d38" path="res://GameStuff/credit_scroller.tscn" id="8_ulvbn"]
 [ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art_showcase.tscn" id="9_jy8nj"]
 [ext_resource type="Texture2D" uid="uid://daw58hicgmrhf" path="res://Assets/Fetti.png" id="10_6qy76"]
+[ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="11_jyetf"]
 
 [sub_resource type="Gradient" id="Gradient_vivmo"]
 colors = PackedColorArray(0.5322423, 0.5322424, 0.5322422, 1, 0.7919991, 0.79199916, 0.7919991, 1)
@@ -58,15 +59,9 @@ gravity = Vector3(0, 200, 0)
 scale_curve = SubResource("CurveTexture_yhgym")
 color_initial_ramp = SubResource("GradientTexture1D_24w15")
 
-[node name="VS" type="Control" unique_id=17376053]
-z_index = 8
-layout_mode = 3
-anchors_preset = 0
-offset_left = 673.99994
-offset_top = 643.0
-offset_right = 673.99994
-offset_bottom = 643.0
-scale = Vector2(1.1, 1.1)
+[node name="VS" type="CanvasLayer" unique_id=1405382374]
+offset = Vector2(650, 650)
+transform = Transform2D(1, 0, 0, 1, 650, 650)
 script = ExtResource("1_bkiaf")
 
 [node name="VsSpawn1a" type="Marker2D" parent="." unique_id=299036839]
@@ -82,7 +77,7 @@ position = Vector2(296, -318)
 position = Vector2(316, 210)
 
 [node name="Left" type="Node2D" parent="." unique_id=227121065]
-position = Vector2(-676, -456)
+position = Vector2(-650, -456)
 
 [node name="FlameLeft" type="ColorRect" parent="Left" unique_id=591862726]
 clip_children = 1
@@ -143,7 +138,7 @@ z_index = 1
 position = Vector2(218.00008, 894)
 
 [node name="Right" type="Node2D" parent="." unique_id=57685616]
-position = Vector2(-676, -456)
+position = Vector2(-650, -456)
 
 [node name="FlameRight" type="ColorRect" parent="Right" unique_id=740978873]
 clip_children = 1
@@ -208,18 +203,16 @@ metadata/_edit_use_anchors_ = true
 volume_db = 5.0
 
 [node name="CreditScroller" parent="." unique_id=894832924 instance=ExtResource("8_ulvbn")]
-layout_mode = 0
-offset_left = -800.90894
+offset_left = -802.909
 offset_top = -515.4545
-offset_right = 649.09106
+offset_right = 647.091
 offset_bottom = -402.45453
 scale = Vector2(1.1, 1.1)
 
 [node name="CommunityArt" parent="." unique_id=1879221597 instance=ExtResource("9_jy8nj")]
-layout_mode = 0
-offset_left = -566.3636
+offset_left = -657.0
 offset_top = -412.72726
-offset_right = 488.6364
+offset_right = 398.0
 offset_bottom = 591.2727
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1524507354]
@@ -234,3 +227,11 @@ one_shot = true
 explosiveness = 0.8
 randomness = 0.3
 process_material = SubResource("ParticleProcessMaterial_ydvge")
+
+[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("11_jyetf")]
+visible = false
+offset_left = -791.00006
+offset_top = -55.000008
+offset_right = 729.99994
+offset_bottom = 98.99999
+scale = Vector2(1.05, 1.05)

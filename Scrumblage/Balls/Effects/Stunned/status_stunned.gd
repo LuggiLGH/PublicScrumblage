@@ -28,6 +28,7 @@ func set_target(ball,value,data):
 	baller.stat_controller.add_modifier("BehaviourScript.behaviour_active",2,false,"STUNNED")
 	baller.stat_controller.add_modifier("Rotater.bounce_spin_boost",1,0.1,"STUNNED")
 	
+	baller.stat_controller.add_modifier("Ball.dodge_rate",2,0,"STUNNED")
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"STUNNED")
 	
 	baller.stat_controller.add_modifier("Rotater.aiming",2,false,"STUNNED")

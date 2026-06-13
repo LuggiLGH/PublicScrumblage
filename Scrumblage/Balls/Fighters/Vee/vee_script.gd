@@ -90,6 +90,8 @@ func hit_process(data):
 
 
 func grapple(victim):
+	if victim==null:
+		return
 	if grappling!=null:
 		return
 	SoundQueue.play("res://Sounds/hurt_sfx.wav")
@@ -102,9 +104,7 @@ func grapple(victim):
 	## Disable enemy while we grab them
 	grapple_status = StatusEffectManager.set_effect(victim,"GRAPPLED",1,{"GRAPPLER":ball})
 	if grapple_status==null:
-		print("break")
 		return
-		
 	grapple_transform.remote_path=victim.get_path()
 	var dir = ball.global_position.direction_to(victim.global_position)
 	rotater.rotation=dir.angle()

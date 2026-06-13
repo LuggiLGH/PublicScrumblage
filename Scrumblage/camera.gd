@@ -1,5 +1,14 @@
 extends Camera2D
 class_name StageCamera
+var focus_zoom := Vector2(1.5, 1.5)
+var focus_in_time := 0.5
+var focus_out_time := 0.4
+var focus_wait := 0.6
+var arena_zoom := 1.0
+
+var original_zoom = zoom
+var original_pos = position
+
 
 func _ready():
 	EventManager.critted.connect(critshake)
@@ -9,7 +18,14 @@ func _ready():
 	special_move_graphic.visible = false
 	Global.quake_trigger.connect(add_quake)
 	EventManager.shake.connect(add_quake)
-	
+	EventManager.resize_camera_arena.connect(upd)
+
+func upd(val): 
+	if specialing:
+		return
+	arena_zoom=val 
+	zoom = original_zoom/arena_zoom
+
 func critshake(thing):
 	add_quake(1.0)
 	SoundQueue.play("res://Sounds/critical-punch-sound-effect.ogg")
@@ -40,10 +56,9 @@ func special_move(target_pos: Vector2,_texture):
 		return
 	specialing=true
 	special_move_graphic.texture=_texture
-	var focus_zoom := Vector2(1.5, 1.5)
-	var focus_in_time := 0.5
-	var focus_out_time := 0.4
-	var focus_wait := 0.6
+	
+	
+	
 	add_quake(1.4)
 	
 	if tween:
@@ -53,8 +68,6 @@ func special_move(target_pos: Vector2,_texture):
 
 	HitstopManager.set_histop(focus_in_time + focus_wait + focus_out_time)
 
-	var original_zoom = zoom
-	var original_pos = position
 
 	##Show graphic
 	special_move_graphic.visible = true
@@ -76,7 +89,7 @@ func special_move(target_pos: Vector2,_texture):
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_OUT)
 
-	tween.parallel().tween_property(self, "zoom", original_zoom, focus_out_time)\
+	tween.parallel().tween_property(self, "zoom", original_zoom*arena_zoom, focus_out_time)\
 		.set_trans(Tween.TRANS_CUBIC)\
 		.set_ease(Tween.EASE_OUT)
 

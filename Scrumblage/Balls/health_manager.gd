@@ -10,9 +10,9 @@ class_name HealthManager
 ## If disabled, won't emit to destroy ball when health == 0
 @export var defeat_when_0:bool=true
 
-@export var health:float=-1
 ## Set max health
 @export var max_health:float=100
+@export var health:float=-1
 @export var overhealth:float=0.0
 @export var armor:int=0
 
@@ -28,6 +28,8 @@ signal overhealth_changed
 signal armor_changed
 var stat_controller:StatController
 
+func health_scale():
+	return health/max_health
 
 func set_armor(val):
 	stat_controller.set_base_stat(stat_name+".armor",val)

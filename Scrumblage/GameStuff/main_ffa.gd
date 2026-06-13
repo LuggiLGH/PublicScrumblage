@@ -23,11 +23,9 @@ func _ready():
 	hor_offseter+=75*2
 	offseter+=15*2
 	
-	EventManager.fighter_count_update.connect(arena_update)
 	EventManager.round_time=123
 	
 	$VS.visible = true
-	$Winner.visible = false
 
 	EventManager.won.connect(winner_display)
 
@@ -43,13 +41,6 @@ func _ready():
 	EventManager.start_round()
 
 
-@onready var arena: Node2D = $Arena
-
-func arena_update(val):
-	if val ==3:
-		arena.arena_update(0.9)
-	elif val ==2:
-		arena.arena_update(0.8)
 		
 		
 func setup_players():
@@ -89,8 +80,10 @@ func setup_stats():
 		i.get_node("DescriptionBox").visible = false
 		
 	for i in get_tree().get_nodes_in_group("BStats"):
+		
+		i.reparent(arena)
 		i.scale=Vector2(1,1)*1.2
-		i.position = b_stat_marker.position + Vector2(
+		i.global_position = b_stat_marker.global_position + Vector2(
 			floor(counter / 2) * hor_offseter,
 			counter % 2 * offseter
 		)
@@ -127,8 +120,6 @@ func setup_names(arts):
 func setup_quotes():
 	quotes = get_tree().get_nodes_in_group("WinQuote")
 	
-	for i in quotes:
-		i.scale=Vector2(1.2,1.2)
 	if quotes.size() >= 2:
 		quotes[0].global_position = $WinQuoteRight.global_position
 		quotes[1].global_position = $WinQuoteRightDown.global_position
@@ -182,13 +173,8 @@ func winner_display():
 
 	var delay = 0.85
 
-	$Winner.visible = true
-	$Winner.modulate.a = 0.0
-	var wtween = get_tree().create_tween()
-	wtween.tween_property($Winner, "modulate:a", 1.0, delay).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	Global.credit_scroller.emit()
+	vs.winner_display(winner)
 	if winner == null:
-		$Winner/Label.text = "TIE"
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
 

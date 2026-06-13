@@ -7,7 +7,7 @@ func _ready():
 	$"../Sapbox".hit_ball.connect(trap)
 	$"../GPUParticles2D".emitting=false
 	
-var delaay_tick = 0.175
+var delaay_tick = 0.2
 
 func trap(victim):
 	if !victim.is_in_group("Main"):
