@@ -742,7 +742,7 @@ offset_right = 453.0
 texture = ExtResource("19_1b4i4")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.027491435, 0.22667429, 0.3629743, 1)
+modulate = Color(0.0628623, 0.4927367, 0.79191005, 1)
 grid_value = Vector2(-0.99310344, 0.9724138)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
@@ -771,12 +771,13 @@ health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
 [node name="SpawnAnimation" type="AnimationPlayer" parent="." unique_id=1252425506]
 libraries/ = SubResource("AnimationLibrary_parsy")
 
-[node name="BANNER" type="Node" parent="." unique_id=1985566885]
+[node name="BANNER" type="CanvasLayer" parent="." unique_id=926909232]
+layer = 2
 
 [node name="HAND1" type="Sprite2D" parent="BANNER" unique_id=1256366743]
 z_index = 17
 position = Vector2(261, 576)
-rotation = 3.1415927
+rotation = -3.1415925
 scale = Vector2(1, 1e-05)
 texture = ExtResource("22_dyjvi")
 

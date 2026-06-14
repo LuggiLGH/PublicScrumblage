@@ -821,7 +821,7 @@ texture = ExtResource("24_yt1xn")
 visible = false
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" index="0" unique_id=858608945]
-modulate = Color(0.14876762, 0.14876762, 1, 1)
+modulate = Color(0.23596305, 0.23596305, 0.8193752, 1)
 grid_value = Vector2(0, 0.33793104)
 
 [node name="Octogon" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart/Chart" index="0" unique_id=1976510263]
@@ -876,13 +876,13 @@ offset_right = 29.0
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("28_y6imm")
 
-[node name="BANNER" type="Node" parent="." unique_id=1783297893]
+[node name="BANNER" type="CanvasLayer" parent="." unique_id=1431525552]
 
 [node name="HAND1" type="Sprite2D" parent="BANNER" unique_id=273218636]
 light_mask = 0
 z_index = 17
 position = Vector2(261, 576)
-rotation = 3.1415927
+rotation = -3.1415925
 scale = Vector2(1, 1e-05)
 texture = ExtResource("18_ijsi0")
 

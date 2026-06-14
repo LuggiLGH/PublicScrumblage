@@ -1,7 +1,7 @@
 extends Node2D
 
 
-var arena_size=1.0
+@export var arena_size=1.0
 
 var target_size=1.0
 # Called every frame. 'delta' is the elapsed time since the previous frame.

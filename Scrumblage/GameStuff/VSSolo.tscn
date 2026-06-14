@@ -229,7 +229,6 @@ offset_top = 190.0
 offset_bottom = 230.0
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("11_10ktq")]
-visible = false
 offset_left = -175.99986
 offset_top = 749.0
 offset_right = 1345.0001

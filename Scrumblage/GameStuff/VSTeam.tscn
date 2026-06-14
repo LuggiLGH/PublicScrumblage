@@ -60,8 +60,6 @@ scale_curve = SubResource("CurveTexture_yhgym")
 color_initial_ramp = SubResource("GradientTexture1D_24w15")
 
 [node name="VS" type="CanvasLayer" unique_id=1405382374]
-offset = Vector2(650, 650)
-transform = Transform2D(1, 0, 0, 1, 650, 650)
 script = ExtResource("1_bkiaf")
 
 [node name="VsSpawn1a" type="Marker2D" parent="." unique_id=299036839]
@@ -229,7 +227,6 @@ randomness = 0.3
 process_material = SubResource("ParticleProcessMaterial_ydvge")
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("11_jyetf")]
-visible = false
 offset_left = -791.00006
 offset_top = -55.000008
 offset_right = 729.99994

@@ -330,7 +330,6 @@ grow_vertical = 2
 color = Color(1, 0.19000006, 0.100000024, 1)
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("10_vtb45")]
-visible = false
 offset_left = -824.79974
 offset_top = -83.99991
 offset_right = 696.20026

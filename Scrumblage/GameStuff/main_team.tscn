@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://d22t6qhvrlu8d" path="res://Balls/Fighters/Aonani/ball_aonani.tscn" id="2_hk2nc"]
-[ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="3_7pt0g"]
+[ext_resource type="AudioStream" uid="uid://bxweu7xqay0gh" path="res://Balls/Teams(DEPRICATED)/fistersisters_teamname.wav" id="2_c5uv3"]
+[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="3_c5uv3"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="4_my8ll"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
 [ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="4_sc88k"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="5_j00ph"]
 [ext_resource type="PackedScene" uid="uid://cfdryaktdtpi4" path="res://Balls/Fighters/Dante/ball_dante.tscn" id="5_knh28"]
+[ext_resource type="AudioStream" uid="uid://dcmp3foi07v6f" path="res://Balls/Teams(DEPRICATED)/heavenlybusters_teamname.wav" id="5_my8ll"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="6_y6bsw"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="7_0p25n"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="10_dxr5s"]
@@ -20,6 +22,7 @@
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="13_n8fu3"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="14_6x1u1"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="16_lbak1"]
+[ext_resource type="Script" uid="uid://c80vue5u641fv" path="res://GameStuff/main_team_dictionary.gd" id="22_knh28"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -49,10 +52,12 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_ohrpx")
-team1_name = "Iron Reign"
-ball1a_res = ExtResource("2_hk2nc")
-ball1b_res = ExtResource("3_7pt0g")
-team2_name = "SWEET ABYSS"
+team1_name = "FISTERSISTERS"
+team1_audio = ExtResource("2_c5uv3")
+ball1a_res = ExtResource("3_c5uv3")
+ball1b_res = ExtResource("4_my8ll")
+team2_name = "SEVEREDWIRES"
+team2_audio = ExtResource("5_my8ll")
 ball2a_res = ExtResource("4_sc88k")
 ball2b_res = ExtResource("5_knh28")
 
@@ -120,6 +125,7 @@ offset_left = -699.0
 offset_top = -623.07623
 offset_right = 698.0
 offset_bottom = 346.92377
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("4_ohrpx")
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
@@ -245,6 +251,10 @@ position = Vector2(1043, 349)
 position = Vector2(1043, 713)
 
 [node name="VS" parent="." unique_id=17376053 instance=ExtResource("11_8sfp1")]
+offset = Vector2(650, 650)
+scale = Vector2(1.1, 1.1)
+transform = Transform2D(1.1, 0, 0, 1.1, 650, 650)
+follow_viewport_enabled = true
 
 [node name="SplashName" parent="VS/Left" parent_id_path=PackedInt32Array(17376053, 227121065) index="1" unique_id=135383489]
 text = "TEAMONE"
@@ -287,6 +297,9 @@ position = Vector2(981, 986)
 
 [node name="CritEffect" parent="." unique_id=507308382 instance=ExtResource("16_lbak1")]
 position = Vector2(508, -768)
+
+[node name="TeamDictionary" type="Node" parent="." unique_id=1981144823]
+script = ExtResource("22_knh28")
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
