@@ -63,15 +63,18 @@ func log_downed(ball:BallBodyBase):
 	downed.append(ball)
 	
 	var team_checker:Dictionary = {}
-	for i in get_tree().get_nodes_in_group("Main"):
-		if !team_checker.keys().has(i.team):
-			team_checker[i.team]=[]
-		team_checker[i.team].append(i)
+	for i in team_check_dict.keys():
+		if !team_checker.keys().has(i):
+			team_checker[i]=[]
+		team_checker[i]=team_check_dict[i]
 	
+	## Check how many balls are downed on our downed balls team
+	## If it equals the number of balls on their team, we delete 
 	var down_count=0
 	for i in downed:
 		if i.team==ball.team:
 			down_count+=1
+			
 	if team_checker[ball.team].size()==down_count:
 		var id = ball.team
 		for i in downed:
@@ -95,10 +98,13 @@ func check_downeds():
 				
 func process_death(ball:BallBodyBase):
 	var x_lives = extra_lives.get(ball,0)
+	print("CURRENTLIVES: "+ball.name)
+	print(x_lives)
 	if x_lives>0:
 		set_extra_lives(ball,x_lives-1)
 		ball.revive_sequence()
 	else:
+		print("DELETE")
 		ball.queue_free()
 		await get_tree().process_frame
 		check_downeds()
@@ -125,12 +131,26 @@ func special_move(ball:BallBodyBase,graphic:Texture=load("res://Assets/testgraph
 	await get_tree().create_timer(0.65)
 	if sound!="":
 		SoundQueue.play(sound)
-	
+
+var team_check_dict : Dictionary = {}
+
 func start_round():
 	EventManager.round_start.emit()
 	round_ongoing=true
-	
-	
+	team_check_dict.clear()
+	for i in get_tree().get_nodes_in_group("Main"):
+		if team_check_dict.has(i.team):
+			team_check_dict[i.team].append(i)
+		else:
+			team_check_dict[i.team]=[i]
+		i.tree_exiting.connect(_rem.bind(i))
+
+func _rem(ball):
+	for i in team_check_dict.keys():
+		team_check_dict[i].erase(ball)
+		if team_check_dict[i].size()==0:
+			team_check_dict.erase(i)
+			
 ## Emits number of fighters
 signal fighter_count_update
 signal team_count_update
@@ -141,21 +161,15 @@ func something_died():
 	if !round_ongoing:
 		return
 	await get_tree().physics_frame
-	var teams_count={}
-	for i in get_tree().get_nodes_in_group("Main"):
-		if teams_count.has(i.team):
-			teams_count[i.team]+=1
-		else:
-			teams_count[i.team]=1
 			
-	team_count_update.emit(teams_count.size())
+	team_count_update.emit(team_check_dict.size())
 	
 	var count = 0
-	for i in teams_count.keys():
-		count+=teams_count[i]
+	for i in team_check_dict.keys():
+		count+=team_check_dict[i].size()
 	fighter_count_update.emit(count)
 	
-	if teams_count.keys().size()<=1:
+	if team_check_dict.size()<=1:
 		won.emit()
 		winners.emit(get_tree().get_nodes_in_group("Main"))
 		MusicManager.stop_music()

@@ -333,7 +333,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.07781699, 0.60074157, 0.99607104, 1)
+modulate = Color(0.19471765, 0.4990651, 0.7217192, 1)
 grid_value = Vector2(-0.32413793, 0.33793104)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]

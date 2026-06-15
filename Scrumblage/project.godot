@@ -66,7 +66,3 @@ window/stretch/mode="viewport"
 [physics]
 
 2d/default_gravity=653.3339999999998
-
-[rendering]
-
-environment/defaults/default_clear_color=Color(0, 0, 0, 1)

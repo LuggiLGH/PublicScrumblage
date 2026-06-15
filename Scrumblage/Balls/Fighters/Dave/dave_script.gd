@@ -29,7 +29,7 @@ func hit_process(data):
 	if victim==ball:
 		var scaler = 1.5
 		if countering:
-			scaler = 5
+			scaler = 4.5
 			$"../CPUParticles2D".emitting=true
 			SoundQueue.play("res://Balls/Fighters/Dave/skillCharged.wav",0.8+0.2*randf(),0.85)
 		meter_manager.gain_meter((nd+dmg)*scaler)
@@ -57,10 +57,11 @@ func _physics_process(delta: float) -> void:
 		sc.set_base_stat("HitProcessor.knockback_scale",1.0-(0.35+0.65*(meter_manager.scale_value())))
 		sc.set_base_stat("Ball.normalizer_speed_up",28 + bonus_norm*meter_manager.scale_value())
 		sc.set_base_stat("HitProcessor.damage_scale",1-bonus_reduction*meter_manager.scale_value())
-		meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.25*delta))
-
+		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.25*delta))
+		meter_manager.lose_meter(10*delta)
 	else:
-		meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.125*delta))
+		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.125*delta))
+		meter_manager.lose_meter(5*delta)
 
 func counter():
 	if !Global.can_act(ball) or countering:
@@ -83,7 +84,7 @@ func counter():
 	counter_arms.visible=true
 	ball.add_to_group("AntiStatus")
 	
-	await delay(1+3*pow(randf(),2))
+	await delay(1.25+2.75*pow(randf(),2))
 	ball.remove_from_group("AntiStatus")
 	uncounter()
 	

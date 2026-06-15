@@ -17,7 +17,7 @@ func hit_process(data):
 	var dmg = data["DAMAGE"]
 		
 	if victim==ball:
-		meter_gain_rate= max(base_gain_rate,meter_gain_rate-dmg*1.75)
+		meter_gain_rate= max(base_gain_rate,meter_gain_rate-dmg*2)
 	
 
 func _process(delta):
@@ -65,7 +65,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	meter_gain_rate+=2.25*delta
+	meter_gain_rate+=2.2*delta
 	
 	meter_manager.gain_meter(meter_gain_rate*delta)
 	

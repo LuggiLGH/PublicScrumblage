@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3iu3bhlkx5eo" path="res://GameStuff/vs_solo.gd" id="1_fyuf5"]
 [ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="2_hg3el"]
+[ext_resource type="Texture2D" uid="uid://du057lxxbcujb" path="res://GameStuff/BossStuff/SideTri.png" id="2_v3hsl"]
 [ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://GameStuff/flame_vs_looper.gd" id="3_v3hsl"]
 [ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://GameStuff/noiselight.gd" id="4_bk25m"]
 [ext_resource type="Texture2D" uid="uid://ba1s378u02lue" path="res://GameStuff/BossStuff/topTri.png" id="5_damhu"]
@@ -78,6 +79,22 @@ shader_parameter/speed = 0.3
 [node name="VS" type="CanvasLayer" unique_id=505807066]
 script = ExtResource("1_fyuf5")
 
+[node name="alert" type="ColorRect" parent="." unique_id=1078981217]
+modulate = Color(1, 1, 1, 0)
+light_mask = 0
+z_index = 500
+custom_minimum_size = Vector2(1210, 1350)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -750.0
+offset_top = -560.0
+offset_right = 816.0
+offset_bottom = 675.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.19000006, 0.100000024, 1)
+
 [node name="VsSpawn1" type="Marker2D" parent="." unique_id=540493168]
 position = Vector2(-367.19995, 58.799995)
 scale = Vector2(0.99999994, 0.99999994)
@@ -94,15 +111,17 @@ scale = Vector2(0.99999994, 0.99999994)
 position = Vector2(-9.999939, 0.8333359)
 
 [node name="Left" type="Node2D" parent="." unique_id=670819480]
-position = Vector2(-851.66656, -277.4997)
+position = Vector2(-820.66656, -277.4997)
 
-[node name="FlameLeft" type="ColorRect" parent="Left" unique_id=500544342]
+[node name="FlameLeft" type="TextureRect" parent="Left" unique_id=137618846]
 clip_children = 1
-offset_left = -239.0
+offset_left = -258.0
 offset_top = -543.0
-offset_right = 840.0
+offset_right = 821.0
 offset_bottom = 1281.0
-metadata/_edit_use_anchors_ = true
+texture = ExtResource("2_v3hsl")
+stretch_mode = 6
+flip_h = true
 
 [node name="SplashName" type="Label" parent="Left/FlameLeft" unique_id=916050880]
 visible = false
@@ -146,21 +165,23 @@ script = ExtResource("4_bk25m")
 
 [node name="ACMarker" type="Marker2D" parent="Left" unique_id=1633468547]
 z_index = 1
-position = Vector2(278, 903)
+position = Vector2(259, 903)
 
 [node name="Right" type="Node2D" parent="." unique_id=1087495837]
-position = Vector2(-774.3333, -456)
+position = Vector2(-762.33325, -456.00006)
 
-[node name="FlameRight" type="ColorRect" parent="Right" unique_id=924237541]
+[node name="FlameRight" type="TextureRect" parent="Right" unique_id=181302322]
 clip_children = 1
 offset_left = 761.8334
-offset_top = -561.0
-offset_right = 1840.8334
-offset_bottom = 1263.0
+offset_top = -363.99994
+offset_right = 1716.3333
+offset_bottom = 1460.0
+texture = ExtResource("2_v3hsl")
+stretch_mode = 6
 
 [node name="Flame" type="Sprite2D" parent="Right/FlameRight" unique_id=1702136616]
 modulate = Color(1, 0, 0, 1)
-position = Vector2(-5.0904236, 1023.4062)
+position = Vector2(-5.0904236, 826.4622)
 scale = Vector2(3, 3.6810818)
 texture = ExtResource("2_hg3el")
 hframes = 4
@@ -169,7 +190,7 @@ script = ExtResource("3_v3hsl")
 
 [node name="PointLight2D" type="PointLight2D" parent="Right/FlameRight" unique_id=543404170]
 light_mask = 1024
-position = Vector2(-11.666748, 1082)
+position = Vector2(-11.666748, 885.056)
 scale = Vector2(24, 27.533)
 color = Color(1, 0.16470589, 0.23921569, 1)
 range_item_cull_mask = 1024
@@ -177,23 +198,24 @@ texture = SubResource("GradientTexture2D_x4a2v")
 
 [node name="ACMarker" type="Marker2D" parent="Right" unique_id=62893643]
 z_index = 1
-position = Vector2(1021, 903)
+position = Vector2(1021, 706.056)
 
 [node name="Top" type="Node2D" parent="." unique_id=959831880]
-position = Vector2(-774.3334, -1351.2002)
+position = Vector2(-762.3334, -1383)
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="FlameTop" type="TextureRect" parent="Top" unique_id=690827592]
 clip_children = 1
-offset_left = -237.66666
-offset_top = -2.3999977
+offset_left = -237.66663
 offset_right = 1762.3334
-offset_bottom = 1821.6
+offset_bottom = 1824.0
+pivot_offset_ratio = Vector2(0.5, 0)
 texture = ExtResource("5_damhu")
+stretch_mode = 6
 
 [node name="Flame" type="Sprite2D" parent="Top/FlameTop" unique_id=183432548]
 modulate = Color(1, 0, 0, 1)
-position = Vector2(1026.4, 832.00006)
+position = Vector2(994.4, 1389.6003)
 scale = Vector2(3, 3.6810818)
 texture = ExtResource("2_hg3el")
 hframes = 4
@@ -202,7 +224,7 @@ script = ExtResource("3_v3hsl")
 
 [node name="PointLight2D" type="PointLight2D" parent="Top/FlameTop" unique_id=957283903]
 light_mask = 1024
-position = Vector2(-824.80005, 41.600006)
+position = Vector2(-856.80005, 69.6001)
 scale = Vector2(24, 27.533)
 color = Color(1, 0.16470589, 0.23921569, 1)
 range_item_cull_mask = 1024
@@ -210,7 +232,7 @@ texture = SubResource("GradientTexture2D_xpk01")
 
 [node name="ACMarker" type="Marker2D" parent="Top" unique_id=110110554]
 z_index = 1
-position = Vector2(1021, 903)
+position = Vector2(769.33344, 1027)
 
 [node name="Boss" type="Node2D" parent="." unique_id=1916047714]
 light_mask = 0
@@ -312,22 +334,6 @@ offset_top = -529.09094
 offset_right = 649.09106
 offset_bottom = -416.09094
 scale = Vector2(1.1, 1.1)
-
-[node name="alert" type="ColorRect" parent="." unique_id=1078981217]
-modulate = Color(1, 1, 1, 0)
-light_mask = 0
-z_index = 500
-custom_minimum_size = Vector2(1210, 1350)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -922.3999
-offset_top = -675.0
-offset_right = 816.0
-offset_bottom = 675.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0.19000006, 0.100000024, 1)
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("10_vtb45")]
 offset_left = -824.79974

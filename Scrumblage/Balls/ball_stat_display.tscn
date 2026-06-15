@@ -315,7 +315,8 @@ light_mask = 0
 [node name="TextureRect" parent="VsSplash/SPLASHART/AlignmentChart/StarPoint" parent_id_path=PackedInt32Array(1935891313, 2127130666) index="1" unique_id=900444360]
 light_mask = 0
 
-[node name="WinSpeech" type="Node" parent="." unique_id=1137886210]
+[node name="WinSpeech" type="CanvasLayer" parent="." unique_id=641855123]
+layer = 3
 
 [node name="WinBubble" type="Node2D" parent="WinSpeech" unique_id=347726285]
 light_mask = 32768

@@ -1,5 +1,5 @@
 extends CanvasLayer
-@onready var community_art: Control = $CommunityArt
+@onready var community_art: Control = $CommunityArt/Control
 
 	
 var max_offset :float= 12.0   
@@ -20,6 +20,7 @@ func _physics_process(delta):
 	
 
 
+@onready var winner: ColorRect = $Winner
 
 var delay = 0.85
 func _ready() -> void:
@@ -30,6 +31,7 @@ func _ready() -> void:
 	Global.art_showcase.connect(art_showcase)
 	if community_art:
 		community_art.modulate.a =0.0
+	winner.visible=false
 	
 func slide_winner():
 	var cs = get_node("CreditScroller")

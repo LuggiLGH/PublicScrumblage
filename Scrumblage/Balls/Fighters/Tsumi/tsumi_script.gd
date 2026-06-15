@@ -7,7 +7,7 @@ var spawn_pool = {
 	"Tablet":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
 	"Mandalyn":preload("res://Balls/Fighters/Tsumi/CloneMandalyn/clone_mandalyn.tscn"),
 	"Hiro":preload("res://Balls/Fighters/Tsumi/CloneHiro/clone_hiro.tscn"),
-	#"Beta":preload("res://Balls/Fighters/Tsumi/CloneBeta/clone_beta.tscn"),
+	"Beta":preload("res://Balls/Fighters/Tsumi/CloneBeta/clone_beta.tscn"),
 	"Axom":preload("res://Balls/Fighters/Tsumi/CloneAxom/clone_axom.tscn")
 }
 ##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},

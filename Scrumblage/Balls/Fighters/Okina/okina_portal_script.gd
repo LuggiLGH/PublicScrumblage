@@ -27,8 +27,7 @@ func _physics_process(delta: float) -> void:
 		if i==okina:
 			deactivate(0)
 		else:
-			deactivate(50)
-		#HitstopManager.set_histop(0.3)
+			deactivate(75)
 		teleport(i)
 		update_portals()
 		if i==okina:
@@ -46,7 +45,7 @@ func teleport(thing):
 	if thing==okina:
 		exit.behaviour_script.deactivate(0)
 	else:
-		exit.behaviour_script.deactivate(50)
+		exit.behaviour_script.deactivate(75)
 
 func update_portals():
 	var enable_check=portals_valid().size()>1

@@ -2,19 +2,18 @@
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
 [ext_resource type="AudioStream" uid="uid://bxweu7xqay0gh" path="res://Balls/Teams(DEPRICATED)/fistersisters_teamname.wav" id="2_c5uv3"]
-[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="3_c5uv3"]
+[ext_resource type="PackedScene" uid="uid://cy7jciygke7j0" path="res://Balls/Fighters/Hong/ball_hong.tscn" id="3_knh28"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
+[ext_resource type="PackedScene" uid="uid://bakfim8mubf6q" path="res://Balls/Fighters/Dave/Hones/ball_hones.tscn" id="4_c5uv3"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
-[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="4_my8ll"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="4_sc88k"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="5_j00ph"]
-[ext_resource type="PackedScene" uid="uid://cfdryaktdtpi4" path="res://Balls/Fighters/Dante/ball_dante.tscn" id="5_knh28"]
 [ext_resource type="AudioStream" uid="uid://dcmp3foi07v6f" path="res://Balls/Teams(DEPRICATED)/heavenlybusters_teamname.wav" id="5_my8ll"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="6_y6bsw"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="7_0p25n"]
+[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="7_a642d"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="10_dxr5s"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_sc88k"]
 [ext_resource type="PackedScene" uid="uid://cvin3yvd1wxv" path="res://GameStuff/VSTeam.tscn" id="11_8sfp1"]
@@ -52,14 +51,12 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_ohrpx")
-team1_name = "FISTERSISTERS"
 team1_audio = ExtResource("2_c5uv3")
-ball1a_res = ExtResource("3_c5uv3")
-ball1b_res = ExtResource("4_my8ll")
-team2_name = "SEVEREDWIRES"
+ball1a_res = ExtResource("3_knh28")
+ball1b_res = ExtResource("4_c5uv3")
 team2_audio = ExtResource("5_my8ll")
-ball2a_res = ExtResource("4_sc88k")
-ball2b_res = ExtResource("5_knh28")
+ball2a_res = ExtResource("7_a642d")
+ball2b_res = ExtResource("7_a642d")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=165501186]
 script = ExtResource("4_hn4vq")

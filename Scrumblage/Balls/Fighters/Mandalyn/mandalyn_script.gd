@@ -16,7 +16,7 @@ func upd():
 func _ready():
 	super()
 	ball.update_scale.connect(upd)
-	
+	ball.team_setted.connect(fist_ball.set_team)
 	
 	$"../FistBall/FistBall".bounce.connect(shake)
 	sc.set_base_stat("ContactDamager.enabled",false)

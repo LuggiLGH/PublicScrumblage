@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://bapjgrru054i3"]
-
-[ext_resource type="Script" uid="uid://bgq3duv8obehp" path="res://Balls/ModdedFighters/LadyLucky/mood_affectionate.gd" id="1_3hnnv"]
-
-[node name="Affectionate" type="Node2D" unique_id=2008961676]
-light_mask = 128
-script = ExtResource("1_3hnnv")

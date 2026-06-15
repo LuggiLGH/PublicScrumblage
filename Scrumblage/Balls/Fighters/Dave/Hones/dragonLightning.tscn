@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://dd4urna6skyxl"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_e7s2k"]
-[ext_resource type="Script" uid="uid://iiikbl3w87o3" path="res://Balls/Fighters/Hones/dragonLightning_script.gd" id="2_tslw4"]
+[ext_resource type="Script" uid="uid://iiikbl3w87o3" path="res://Balls/Fighters/MGG/Hones/dragonLightning_script.gd" id="2_tslw4"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_f5g21"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_3h0af"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_dv75e"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_awwjl"]
-[ext_resource type="Texture2D" uid="uid://yi34dkv5a6y1" path="res://Balls/Fighters/Hones/dragon/lightningParticleB.png" id="7_awwjl"]
-[ext_resource type="Texture2D" uid="uid://de7rdpyb0mi5k" path="res://Balls/Fighters/Hones/dragon/dragonLightningTeam.png" id="9_3h0af"]
-[ext_resource type="Script" uid="uid://726n21da1nb6" path="res://Balls/Fighters/Hones/dragon_team_color.gd" id="9_awwjl"]
-[ext_resource type="Texture2D" uid="uid://i21q0ibp7esh" path="res://Balls/Fighters/Hones/Summer/hydra/frozenHydraTeam.png" id="11_dv75e"]
+[ext_resource type="Texture2D" uid="uid://yi34dkv5a6y1" path="res://Balls/Fighters/MGG/Hones/dragon/lightningParticleB.png" id="7_awwjl"]
+[ext_resource type="Texture2D" uid="uid://de7rdpyb0mi5k" path="res://Balls/Fighters/MGG/Hones/dragon/dragonLightningTeam.png" id="9_3h0af"]
+[ext_resource type="Script" uid="uid://726n21da1nb6" path="res://Balls/Fighters/MGG/Hones/dragon_team_color.gd" id="9_awwjl"]
+[ext_resource type="Texture2D" uid="uid://i21q0ibp7esh" path="res://Balls/Fighters/MGG/Hones/Summer/hydra/frozenHydraTeam.png" id="11_dv75e"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="12_y77ks"]
 [ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="13_dv75e"]
-[ext_resource type="Texture2D" uid="uid://7rbfgb8y6xla" path="res://Balls/Fighters/Hones/dragon/teamColor_0000.png" id="14_awwjl"]
-[ext_resource type="Texture2D" uid="uid://boyjs52nh2kq" path="res://Balls/Fighters/Hones/dragon/dragonLightning.png" id="15_dv75e"]
-[ext_resource type="Script" uid="uid://rdlgb8nvwryp" path="res://Balls/Fighters/Hones/dragon/dragonSprite.gd" id="16_awwjl"]
-[ext_resource type="Texture2D" uid="uid://cb5tge3ngwhka" path="res://Balls/Fighters/Hones/Summer/hydra/frozenHydra.png" id="17_awwjl"]
+[ext_resource type="Texture2D" uid="uid://7rbfgb8y6xla" path="res://Balls/Fighters/MGG/Hones/dragon/teamColor_0000.png" id="14_awwjl"]
+[ext_resource type="Texture2D" uid="uid://boyjs52nh2kq" path="res://Balls/Fighters/MGG/Hones/dragon/dragonLightning.png" id="15_dv75e"]
+[ext_resource type="Script" uid="uid://rdlgb8nvwryp" path="res://Balls/Fighters/MGG/Hones/dragon/dragonSprite.gd" id="16_awwjl"]
+[ext_resource type="Texture2D" uid="uid://cb5tge3ngwhka" path="res://Balls/Fighters/MGG/Hones/Summer/hydra/frozenHydra.png" id="17_awwjl"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -101,7 +101,7 @@ type = ["PROJECTILE"]
 [node name="HitboxDamager" type="Node" parent="Visuals/BulletHitbox" unique_id=815445151 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_awwjl")
 ball = NodePath("../../..")
-damage = 3.0
+damage = 0.0
 knockback_logic = "VELOCITY_BASED"
 self_knockback = 0.0
 crit_chance = 0.0

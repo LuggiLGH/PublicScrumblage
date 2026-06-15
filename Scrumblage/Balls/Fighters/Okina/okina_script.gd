@@ -52,7 +52,6 @@ func meter_scale():
 @onready var weapon = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon"
 
 func _physics_process(delta):
-	
 	var dmg_calc = max(1,int(dmg*pow(swing_scale(),1.2)))
 	sc.set_base_stat("HitboxDamager.damage",dmg_calc)
 	sc.set_base_stat("HitboxDamager.knockback",max(100,int(knockbak_amount*swing_scale())))

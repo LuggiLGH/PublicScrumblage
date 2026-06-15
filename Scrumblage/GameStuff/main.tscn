@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://du0d0vqft0wc7" path="res://Balls/Fighters/HC8/ball_hc8.tscn" id="2_vs802"]
-[ext_resource type="PackedScene" uid="uid://c7yki3ppsb65o" path="res://Balls/Fighters/Dave/ball_dave.tscn" id="3_0xn6e"]
+[ext_resource type="PackedScene" uid="uid://b778wxqdi2emx" path="res://Balls/Fighters/Tsumi/ball_tsumi.tscn" id="2_vs802"]
+[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="3_0xn6e"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_ejy2k"]
@@ -122,6 +122,10 @@ texture = ExtResource("1_4c57u")
 [node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("13_es2f0")]
 visible = false
 clip_children = 2
+offset_left = -560.0
+offset_top = -525.0
+offset_right = 560.0
+offset_bottom = 178.0
 
 [node name="BeachProps" parent="Arena/SummerBackground" index="0" unique_id=1704509834]
 visible = true
@@ -218,10 +222,7 @@ position = Vector2(352, 576)
 position = Vector2(958, 576)
 
 [node name="VS" parent="." unique_id=1286987048 instance=ExtResource("15_82xsv")]
-
-[node name="CommunityArt" parent="VS" index="7" unique_id=1879221597]
-offset_right = 1055.0
-offset_bottom = 1004.0
+visible = false
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("16_82xsv")]
 offset_top = 717.0

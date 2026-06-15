@@ -91,6 +91,10 @@ func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true,additional_
 	if delete_on_death:
 		delete_list.append(new_thing)
 		new_thing.tree_exiting.connect(_remove_from_dlist.bind(new_thing))
+	
+	if additional_data.get("AUTOTEAM",true):
+		ball.team_setted.connect(new_thing.set_team)
+		
 	var spawn_data = {"SPAWNER":ball,"SPAWNED":new_thing}
 	spawn_data.merge(additional_data)
 	EventManager.thing_spawned.emit(spawn_data)
@@ -108,4 +112,4 @@ signal spawn_list_updated
 ## Called when ball is delete, delete things in delete list
 func clear_list():
 	for i in delete_list:
-		i.queue_free()
+		i.destruction()
