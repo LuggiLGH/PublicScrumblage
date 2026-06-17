@@ -3,10 +3,9 @@
 [ext_resource type="Script" uid="uid://ump2riesa4lk" path="res://GameStuff/BossStuff/boss_stat_display.gd" id="1_06dbq"]
 [ext_resource type="Texture2D" uid="uid://c02icu7mfdkdx" path="res://Assets/FolderDescription.png" id="4_g6ybo"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="5_xkxel"]
+[ext_resource type="Script" uid="uid://crcc7128ndwe7" path="res://UI/ui_healthbar_boss.gd" id="6_06dbq"]
 [ext_resource type="FontFile" uid="uid://cx73pa2hqwjkg" path="res://Assets/ua-cadet.ttf" id="6_gj8kt"]
 [ext_resource type="Texture2D" uid="uid://s0mky8uigg8h" path="res://GameStuff/BossStuff/bossbarmeter.png" id="6_jltqy"]
-[ext_resource type="Script" uid="uid://bxxpfuddxn8uk" path="res://UI/ui_healthbar.gd" id="7_ub5yd"]
-[ext_resource type="LabelSettings" uid="uid://dvxsnsrij2vqt" path="res://Fonts/FolderFont.tres" id="9_68e4q"]
 [ext_resource type="Texture2D" uid="uid://rslgmbtxn6ow" path="res://GameStuff/BossStuff/bossbar.png" id="9_v2ws6"]
 [ext_resource type="PackedScene" uid="uid://6ouldejokie4" path="res://UI/plate_manager.tscn" id="10_tltsl"]
 [ext_resource type="Texture2D" uid="uid://dlbvkn6bn0xx2" path="res://Assets/jane.png" id="12_06dbq"]
@@ -23,6 +22,51 @@ line_spacing = -3.0
 font = SubResource("SystemFont_xnscd")
 font_size = 36
 font_color = Color(0, 0, 0, 0.6901961)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gj8kt"]
+font = ExtResource("6_gj8kt")
+font_size = 80
+outline_size = 32
+outline_color = Color(0, 0, 0, 1)
+stacked_outline_count = 1
+
+[sub_resource type="Animation" id="Animation_jltqy"]
+resource_name = "HurtFlash"
+length = 0.2
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.53588694, 1),
+"update": 0,
+"values": [Color(0.7921569, 0, 0.29411766, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gj8kt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_06dbq"]
+_data = {
+&"HurtFlash": SubResource("Animation_jltqy"),
+&"RESET": SubResource("Animation_gj8kt")
+}
 
 [sub_resource type="LabelSettings" id="LabelSettings_jltqy"]
 font = ExtResource("6_gj8kt")
@@ -146,7 +190,7 @@ anchors_preset = 0
 offset_top = -87.0
 offset_right = 40.0
 offset_bottom = -47.0
-script = ExtResource("7_ub5yd")
+script = ExtResource("6_06dbq")
 ball_stat_display = NodePath("../..")
 
 [node name="HealthChaser" type="TextureProgressBar" parent="BattleBar/Healthbar" unique_id=656825114]
@@ -212,17 +256,25 @@ value = 100.0
 texture_progress = ExtResource("9_v2ws6")
 tint_progress = Color(0, 0.72, 0.54, 1)
 
-[node name="HealthLabel" type="Label" parent="BattleBar/Healthbar/Healthbar" unique_id=1229604741]
+[node name="HealthThing" type="Node2D" parent="BattleBar/Healthbar/Healthbar" unique_id=385263415]
 visible = false
-layout_mode = 0
-offset_left = 30.0
-offset_top = 2.0
-offset_right = 1387.0
-offset_bottom = 60.0
-text = "100"
-label_settings = ExtResource("9_68e4q")
-horizontal_alignment = 1
+position = Vector2(1178, 2)
+skew = 0.7853982
+
+[node name="HealthLabel" type="Label" parent="BattleBar/Healthbar/Healthbar/HealthThing" unique_id=1229604741]
+light_mask = 0
+offset_left = -53.999985
+offset_top = 1.66893e-05
+offset_right = 255.00002
+offset_bottom = 98.000015
+text = "500"
+label_settings = SubResource("LabelSettings_gj8kt")
+horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BattleBar/Healthbar/Healthbar/HealthThing" unique_id=1287886949]
+root_node = NodePath("../HealthLabel")
+libraries/ = SubResource("AnimationLibrary_06dbq")
 
 [node name="PlateManager" parent="BattleBar/Healthbar" unique_id=1327555538 instance=ExtResource("10_tltsl")]
 visible = false
