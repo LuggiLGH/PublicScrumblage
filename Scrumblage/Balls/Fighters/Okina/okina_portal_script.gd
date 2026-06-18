@@ -40,12 +40,18 @@ func teleport(thing):
 			valid_list.append(i)
 	
 	var exit = valid_list.pick_random()
-	thing.global_position=exit.global_position
-	SoundQueue.play("res://Sounds/video-game-fx-shot-portal-crossing-4.wav",0.7,0.6)
+	if exit==null:
+		return
 	if thing==okina:
 		exit.behaviour_script.deactivate(0)
 	else:
 		exit.behaviour_script.deactivate(75)
+	await get_tree().physics_frame
+	print(thing)
+	print(thing.global_position)
+	thing.global_position=exit.global_position
+	SoundQueue.play("res://Sounds/video-game-fx-shot-portal-crossing-4.wav",0.7,0.6)
+	
 
 func update_portals():
 	var enable_check=portals_valid().size()>1

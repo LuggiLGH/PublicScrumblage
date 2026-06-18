@@ -26,7 +26,7 @@ func stealth_activate():
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
-		sc.set_base_stat("Mood.trigger_chance",0.2)
+		sc.set_base_stat("Mood.trigger_chance",0.3)
 		
 
 
@@ -71,7 +71,7 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
 	var critted = data["CRIT"]
-	var stab_gain=25
+	var stab_gain=30
 	
 	if attacker!=ball:
 		return

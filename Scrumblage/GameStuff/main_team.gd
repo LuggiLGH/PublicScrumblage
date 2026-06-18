@@ -35,6 +35,7 @@ const WIN_BUBBLE_TEAM = preload("uid://bg42ux7vs0uyj")
 
 func _ready():
 	VERSUS = load("res://Sounds/TeamAudio/versus.wav")
+	TTS_WINS = load("res://Sounds/TeamAudio/wins.wav")
 	await loop_pause()
 	Global.game_mode = Global.GAME_MODES.DUO
 	EventManager.round_time = 123
@@ -219,6 +220,7 @@ func setup_quotes():
 
 func find_team_data(ball1_path,ball2_path):
 	for i in TeamDictionary.teamData.keys():
+		print(i)
 		if i.has(ball1_path) and i.has(ball2_path):
 			return TeamDictionary.teamData[i]
 	return null
@@ -316,7 +318,7 @@ func winner_audio(p):
 		await team1_name_sfx()
 	else:
 		await team2_name_sfx()
-		
+	await get_tree().create_timer(0.2).timeout
 	audio_stream_player.stream = TTS_WINS
 	audio_stream_player.play()
 
@@ -343,6 +345,9 @@ func winner_display():
 	elif is_p1_winner(winner):
 		$VS/Left.visible = true
 
+		if quotes.size() > 0:
+			quotes[0].fade_in()
+
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
 
@@ -353,6 +358,9 @@ func winner_display():
 
 	elif is_p2_winner(winner):
 		$VS/Right.visible = true
+
+		if quotes.size() > 0:
+			quotes[1].fade_in()
 
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Right, "global_position", $VS/Right.global_position + Vector2(-offsetter, 0), delay)

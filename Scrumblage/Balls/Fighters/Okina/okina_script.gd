@@ -57,7 +57,7 @@ func _physics_process(delta):
 	sc.set_base_stat("HitboxDamager.knockback",max(100,int(knockbak_amount*swing_scale())))
 	sc.set_base_stat("HitboxDamager.self_knockback",max(25,int(self_knockbak_amount*swing_scale())))
 	
-	sc.set_base_stat("HitboxDamager.crit_chance",0.12*pow(swing_scale(),1.2))
+	sc.set_base_stat("HitboxDamager.crit_chance",0.12*pow(swing_scale(),2))
 
 	#sc.set_base_stat("ClashBouncer.projectile_deflecter",swing_scale()>10.75)
 	sc.set_base_stat("ClashBouncer.ignore_clash",dmg_calc>1)
