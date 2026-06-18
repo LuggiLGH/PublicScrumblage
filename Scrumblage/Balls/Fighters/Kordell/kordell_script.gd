@@ -58,9 +58,9 @@ func hit_process(data):
 
 func update_scale():
 	sc.set_base_stat("Ball.velocity", 900.0 + 2050.0 * pow(scale_val(), 1.5))
-	sc.set_base_stat("ContactDamager.contact_damage", 2 + 3 * scale_val())
+	#sc.set_base_stat("ContactDamager.contact_damage", 2 + 3 * scale_val())
 	
-	var dodge_val=0.0+0.5 * scale_val()
+	var dodge_val=0.0+0.65 * pow(scale_val(),1.1)
 	sc.set_base_stat("Ball.dodge_rate",dodge_val)
 	
 func scale_val():

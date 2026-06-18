@@ -1,10 +1,7 @@
-res://GameStuff/main.tscn
+res://GameStuff/main_team.tscn
 res://Balls/Effects/Petrify/petrify.gdshader
+res://Fonts/SketchFont.tres
 res://Balls/Fighters/Kordell/ball_kordell.tres
 res://GameStuff/main.gdshader
-res://Fonts/SketchFont.tres
-res://default_bus_layout.tres
-res://GameStuff/community_art_showcase.tscn
-res://Balls/Fighters/Tsumi/ball_tsumi.tscn
-res://Balls/Fighters/Tsumi/tsumi_script.gd
-res://GameStuff/vs_solo.gd
+res://GameStuff/main_team.gd
+res://GameStuff/main_team_dictionary.gd

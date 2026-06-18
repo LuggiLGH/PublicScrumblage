@@ -59,7 +59,7 @@ color_ramp = SubResource("GradientTexture1D_ydkfh")
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ngm6x"]
-size = Vector2(355.8407, 53.569366)
+size = Vector2(355.8407, 65.53407)
 
 [node name="MGGBall" type="RigidBody2D" unique_id=1588355393]
 collision_layer = 112
@@ -118,7 +118,7 @@ texture = ExtResource("7_8mji6")
 [node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_bvp33")
 ball = NodePath("..")
-rotation_rate = 4.0
+rotation_rate = 4.25
 normalizer_rate = 8.0
 bounce_spin_boost = 4.5
 
@@ -135,7 +135,6 @@ position = Vector2(-54, 45)
 rotation = 0.12909375
 collision_mask = 32
 ball = NodePath("../../../..")
-tick_wait = 0.3
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1414683577 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_td0rx")
@@ -159,7 +158,7 @@ scale = Vector2(0.52, -0.52)
 texture = ExtResource("15_xcap3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=59426571]
-position = Vector2(93.98609, 71.49557)
+position = Vector2(93.98608, 66.70967)
 scale = Vector2(0.8, 0.8)
 shape = SubResource("RectangleShape2D_ngm6x")
 
@@ -180,7 +179,7 @@ scale = Vector2(1, -1)
 collision_mask = 32
 ball = NodePath("../../../..")
 active = false
-tick_wait = 0.3
+tick_wait = 0.2
 stat_name = "Hitbox2"
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=1368022734 node_paths=PackedStringArray("ball")]
@@ -205,7 +204,7 @@ scale = Vector2(0.52, -0.52)
 texture = ExtResource("15_xcap3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=504746527]
-position = Vector2(95.844955, 70.2406)
+position = Vector2(95.201, 65.28224)
 scale = Vector2(0.8, 0.8)
 shape = SubResource("RectangleShape2D_ngm6x")
 
@@ -278,22 +277,22 @@ splasharts = {
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -465.0
-offset_top = -359.99997
+offset_top = -303.0
 offset_right = 535.0
-offset_bottom = 1040.0
+offset_bottom = 1097.0
 scale = Vector2(0.92, 0.92)
 texture = ExtResource("21_dhksa")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(1, 0.079398714, 0.05883326, 1)
-grid_value = Vector2(0.50344825, 0.013793103)
+modulate = Color(0.763929, 0.16333823, 0.21842578, 1)
+grid_value = Vector2(0.6827586, 0.013793103)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]
-offset_left = 73.0
+offset_left = 99.0
 offset_top = 2.0
-offset_right = 113.0
+offset_right = 139.0
 offset_bottom = 42.0
-grid_value = Vector2(0.50344825, 0.013793103)
+grid_value = Vector2(0.6827586, 0.013793103)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.14117648, 0.45882353, 0.7411765, 1)

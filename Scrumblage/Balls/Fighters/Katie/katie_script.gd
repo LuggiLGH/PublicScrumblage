@@ -13,11 +13,12 @@ var my_turrets:Array = []
 
 func _ready():
 	super()
+	turret_pos = randi_range(0,2)
 	## Connect signal from our weapon to check what it detects stuff
 	## Use this to check to heal our turrets
 	weapon_hitbox.hit_ball.connect(hit_turret)
 
-var heal_amount=6
+var heal_amount=8
 
 ## When we hit a turret, check it's type and tea,
 ## If valid target, we heal it
@@ -28,9 +29,9 @@ func hit_turret(target:BallBodyBase):
 		if target.stat_controller.get_stat("HealthManager.health")< target.stat_controller.get_stat("HealthManager.max_health"):
 			StatusEffectManager.set_effect(target,"INSTAHEAL",heal_amount)
 			rotater.flipper()
-			var dir = (target.global_position.direction_to(ball.global_position)).normalized()
+			#var dir = (target.global_position.direction_to(ball.global_position)).normalized()
 
-			ball.set_velocity(dir*ball.get_velocity().length())
+			#ball.set_velocity(dir*ball.get_velocity().length())
 			SoundQueue.play("res://Sounds/Tf2 SFX Wrench.wav",1.0,0.5)
 	
 			HitstopManager.set_histop(0.1)
@@ -58,7 +59,7 @@ func ability():
 	var clone:BallBodyBase = spawn_thing(turret_types[turret_type],false)
 	var rand_dir=ball.global_position.direction_to(Global.center)
 	rand_dir=-rand_dir
-	clone.global_position+=rand_dir*200
+	clone.global_position+=rand_dir*100
 	
 	## Every time we add turret, calle electricity wall to set the lazer conencter between them
 	for i in my_turrets:

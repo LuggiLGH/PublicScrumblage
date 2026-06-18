@@ -14,9 +14,49 @@ var sleep_strength:float=1.0
 
 func _ready():
 	super()
-	hitbox.hit_ball.connect(prehit)
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager".local_hit.connect(prehit)
 	sleep_text()
+	EventManager.status_effected.connect(status_update)
+	ball.team_setted.connect(sleep_check.unbind(1))
+
+func status_update(data):
+	sleep_check()
+
+## Whenever anything is applied status, we check for super form
+func sleep_check():
+	var list = StatusEffectManager.get_balls_with_status("SLEEPING")
+	list.erase(ball)
+	list = list.filter(func(i):return i.team != ball.team)
 	
+	if list.size()>0:
+		enter_form()
+	else:
+		exit_form()
+		
+func enter_form():
+	$"../Visuals/Default".set_visual("Special")
+	$AfterImager.active=true
+	sc.set_base_stat("Ball.ball_collide",false)
+	sc.set_base_stat("Ball.velocity",700)
+	sc.set_base_stat("HitProcessor.immune",true)
+	sc.set_base_stat("Rotater.rotation_rate",5.5)
+	sc.set_base_stat("ClashBouncer.ignore_clash",true)
+	sc.set_base_stat("ClashBouncer.ignorable",true)
+	sc.set_base_stat("ClashBouncer.cleave",true)
+	sc.set_base_stat("HitboxDamager.self_knockback",0)
+	
+
+func exit_form():
+	$"../Visuals/Default".set_visual("Default")
+	$AfterImager.active=false
+	sc.set_base_stat("Ball.ball_collide",true)
+	sc.set_base_stat("Ball.velocity",520)
+	sc.set_base_stat("HitProcessor.immune",false)
+	sc.set_base_stat("Rotater.rotation_rate",3.5)
+	sc.set_base_stat("ClashBouncer.ignore_clash",false)
+	sc.set_base_stat("ClashBouncer.ignorable",false)
+	sc.set_base_stat("ClashBouncer.cleave",false)
+	sc.set_base_stat("HitboxDamager.self_knockback",75)
 	
 func update_skin():
 	if ball.skin == "Summer":
@@ -25,34 +65,23 @@ func update_skin():
 
 
 ##Override onhit for hitbox to make sleeping targets get critted.
-func prehit(body:BallBodyBase):
+func prehit(data_dict):
+	var body = data_dict["VICTIM"]
 	if body.team==ball.team:
 		return
-	var dir = (ball.global_position.direction_to(body.global_position)).normalized()
-
-	var dealt_damage=hitbox_damager.damage
+	
 	var crit_chance=0.0
 	if StatusEffectManager.get_effects(body).has("SLEEPING"):
 		crit_chance=1.0
-		
-	var data_dict={"DAMAGE":dealt_damage,
-		"ATTACKER":ball,
-		"VICTIM":body,
-		"KNOCKBACK":hitbox_damager.knockback,
-		"DIRECTION":dir,
-		"SELF_KNOCKBACK":hitbox_damager.self_knockback,
-		"CRIT_CHANCE":crit_chance,
-		"CRIT_MULTIPLIER":hitbox_damager.crit_multiplier,
-		"TYPE":hitbox.type,
-		"SFX":"res://Sounds/hurt_sfx.wav"}
-			
+	
+	data_dict["CRIT_CHANCE"] = crit_chance
+	
 	EventManager.hit.emit(data_dict)
-	hitbox_damager.hit.emit()
 	
 var flashing=0.0
 
 func flash():
-	SoundQueue.play("res://Sounds/synthwave-pack-music-box-synth_C_minor.wav",1,0.6)
+	SoundQueue.play("res://Sounds/synthwave-pack-music-box-synth_C_minor.wav",0.85,0.6)
 	slept.clear()
 	point_light_2d.energy=2
 	var tween = create_tween()
@@ -60,6 +89,7 @@ func flash():
 	flashing=0.3
 	sleep_strength=sleep_val()
 	sleep_text()
+	
 	
 @onready var lv: Label = $"../StatsUI/BallStatDisplay/LV"
 
@@ -73,15 +103,6 @@ func sleep_val():
 	return sleep_amount
 	
 
-var gain_m=5
-func hit_process(data):
-	var attacker=data["ATTACKER"]
-	var victim = data["VICTIM"]
-	var critted = data["CRIT"]
-	if attacker==ball:
-		if victim.is_in_group("AntiInteract"):
-			return
-		meter_manager.gain_meter(gain_m*victim.get_value_scale())
 
 var sleep_gain:float=0.5
 
@@ -104,9 +125,10 @@ func _physics_process(delta):
 					if StatusEffectManager.set_effect(i,"SLEEPING",sleep_strength)==null:
 						continue
 					slept.append(i)
-					
 					sleep_amount+=sleep_gain*i.get_value_scale()
+					
 					sleep_text()
+				
 	
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:

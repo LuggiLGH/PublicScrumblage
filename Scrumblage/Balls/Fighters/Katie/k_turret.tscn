@@ -93,7 +93,7 @@ dict_skin = Dictionary[String, Texture]({
 [node name="HealthManager" type="Node2D" parent="." unique_id=612188754 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("14_g8lmv")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 25.0
+max_health = 30.0
 
 [node name="HDrainer" type="Node" parent="HealthManager" unique_id=1528396249]
 script = ExtResource("13_y3hdu")

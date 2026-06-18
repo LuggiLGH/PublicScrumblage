@@ -34,6 +34,7 @@ StatusEffectManager="*res://Balls/Effects/status_effect_manager.gd"
 STimer="*res://GameStuff/timer.gd"
 MusicManager="*uid://dredwfi8xo1s1"
 ParticleSpawner="*uid://b26ujq4sev6i0"
+TeamDictionary="*uid://c80vue5u641fv"
 
 [display]
 

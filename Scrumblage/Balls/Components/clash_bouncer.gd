@@ -17,7 +17,7 @@ class_name ClashBouncer
 ## Other weapons will not clash with this by default
 @export var ignorable=false 
 
-## Use when it is a projectile and we want to change ownership of the hitbox
+## Use when we want to deflect projectiles
 @export var projectile_deflecter = false
 
 @export var stat_name:String="ClashBouncer"

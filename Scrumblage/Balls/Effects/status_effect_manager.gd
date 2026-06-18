@@ -18,12 +18,21 @@ var effect_list = {
 	"STUNNED":preload("res://Balls/Effects/Stunned/stunned.tscn"),
 	"GRAPPLED":preload("res://Balls/Effects/Grappled/grappled.tscn"),
 	"CHILLED":preload("res://Balls/Effects/Chilled/chilled.tscn"),
-	"FREEZED":preload("res://Balls/Effects/Freeze/freeze.tscn")
+	"FREEZED":preload("res://Balls/Effects/Freeze/freeze.tscn"),
+	"STINKY":preload("res://Balls/Effects/Stinky/stinky.tscn")
 }
 
 var effected = {
 	#"BALL" : {"BURNING":null}
 }
+
+func get_balls_with_status(STATUSNAME:String):
+	var ball_list=[]
+	for i in effected.keys():
+		if effected[i].keys().has(STATUSNAME):
+			ball_list.append(i)
+	return ball_list
+	
 
 ## Get list of effects applied to a ball
 func get_effects(ball:BallBodyBase)->Dictionary:

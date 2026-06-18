@@ -41,6 +41,7 @@ var ignore_tick:Dictionary={}
 ## Flag to make knockback perpendicular to lazer instead of away/towards it
 @export var knockaway : bool = false
 
+@export var anti_dodge:bool=false
 ## Emits thing we detected, regardless of team
 signal detected
 
@@ -86,10 +87,10 @@ func _physics_process(delta):
 	for i in range(get_collision_count()):
 		if ignore_tick.get(get_collider(i),0.0)>0.0:
 			continue
-		
-		if get_collider(i).dodges(ball):
-			ignore_tick[get_collider(i)]=Global.DODGE_DURATION
-			continue
+		if !anti_dodge:
+			if get_collider(i).dodges(ball):
+				ignore_tick[get_collider(i)]=Global.DODGE_DURATION
+				continue
 		ignore_tick[get_collider(i)]=tick_wait
 		tick_to_damage(get_collider(i))
 	

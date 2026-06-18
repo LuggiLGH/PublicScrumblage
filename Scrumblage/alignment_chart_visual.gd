@@ -24,11 +24,11 @@ func update_chart_color():
 
 	var neutral = Color("888888ff")
 
-	var horiz_color = Color("00dba8ff") if x < 0 else Color("db1009ff")
+	var horiz_color = Color("00dba8ff") if x < 0 else Color("f00800ff")
 	var vert_color  = Color("1f1fedff") if y < 0 else Color("f0dc02ff")
 
-	var x_strength = pow(abs(x), 0.3)
-	var y_strength = pow(abs(y), 0.3)
+	var x_strength = pow(abs(x), 0.25)
+	var y_strength = pow(abs(y), 0.25)
 
 	var from_x = neutral.lerp(horiz_color, x_strength)
 	var from_y = neutral.lerp(vert_color,  y_strength)

@@ -46,13 +46,11 @@ var stat_controller:StatController
 
 @export var stat_name:String="HitboxDamager"
 signal hit
+signal local_hit
 
 @export_category("Extra")
 @export var attacker_export:BallBodyBase=null
-
-## If true, we run our damaging script as usual
-## We can disable this however, so our custom script can handle the damage
-@export var direct_hit_default:bool=true
+@export var dont_emit:bool=false
 
 func _ready():
 	hitbox.hit_ball.connect(direct_hit)
@@ -93,7 +91,7 @@ func update_stats(stat_id,new_val):
 
 ## This function is called when hitting
 func direct_hit(body:BallBodyBase):
-	if body.team==ball.team or direct_hit_default==false:
+	if body.team==ball.team:
 		return
 	var dir 
 	if knockback_logic=="DIRECTION_BASED":
@@ -120,7 +118,10 @@ func direct_hit(body:BallBodyBase):
 		"MUTE":mute_numbers}
 	if hitstop_scale !=-1:
 		data_dict["HITSTOP_SCALE"]=hitstop_scale
-	EventManager.hit.emit(data_dict)
+	if !dont_emit:
+		EventManager.hit.emit(data_dict)
+	
+	local_hit.emit(data_dict)
 	
 	hit.emit()
 	

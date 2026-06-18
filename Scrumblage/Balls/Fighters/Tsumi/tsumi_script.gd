@@ -129,9 +129,9 @@ func get_resource():
 	var res
 	var keys = spawn_pool.keys()
 	##Commented out for repeats
-	#for i in my_stuff.keys():
-		#if my_stuff.get(i,null)!=null:
-			#keys.erase(i)
+	for i in my_stuff.keys():
+		if my_stuff.get(i,null)!=null:
+			keys.erase(i)
 			
 	if keys.size()==0:
 		return "NULL"

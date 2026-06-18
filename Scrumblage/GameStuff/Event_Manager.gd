@@ -18,7 +18,7 @@ signal match_end
 ## Emits when someone critted
 signal critter
 
-## Emits when someone has a status applied
+## Emits when someone has a status applied or removed
 signal status_effected
 
 ## Emits to cause screen shake

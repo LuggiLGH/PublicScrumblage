@@ -1,14 +1,14 @@
 extends VSBase
 
 @export_category("Team 1")
-@export var team1_name: String = "Team Red"
-@export var team1_audio : AudioStream
+var team1_name: String = "Team Red"
+var team1_audio : String
 @export var ball1a_res: Resource
 @export var ball1b_res: Resource
 
 @export_category("Team 2")
-@export var team2_name: String = "Team Blue"
-@export var team2_audio : AudioStream
+var team2_name: String = "Team Blue"
+var team2_audio : String
 @export var ball2a_res: Resource
 @export var ball2b_res: Resource
 
@@ -31,11 +31,10 @@ const AND = preload("uid://csfd6l238pnnv")
 @onready var vs_spawn_2a = $VS/VsSpawn2a
 @onready var vs_spawn_2b = $VS/VsSpawn2b
 
-# team data + quotes
-@onready var team_dictionary: Node = $TeamDictionary # holds all available team data
 const WIN_BUBBLE_TEAM = preload("uid://bg42ux7vs0uyj") 
 
 func _ready():
+	VERSUS = load("res://Sounds/TeamAudio/versus.wav")
 	await loop_pause()
 	Global.game_mode = Global.GAME_MODES.DUO
 	EventManager.round_time = 123
@@ -53,8 +52,8 @@ func _ready():
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	setup_splash_arts(arts)
-	setup_names(arts)
 	setup_quotes()
+	setup_names(arts)
 
 	await intro_sequence()
 	EventManager.start_round()
@@ -136,25 +135,19 @@ func setup_names(arts):
 
 func setup_quotes():
 	# check dictionary for the teamname set
-	var team1_found : bool = false
-	var team1_key : String = find_team_key(team1_name)
-	
-	var team2_found : bool = false
-	var team2_key : String = find_team_key(team2_name)
+	var team1_data = find_team_data(ball1a_res.resource_path,ball1b_res.resource_path)
+	var team2_data = find_team_data(ball2a_res.resource_path,ball2b_res.resource_path)
 
-	if team1_key != "":
-		team1_found = true
 
-	if team2_key != "":
-		team2_found = true
-
-	if team1_found:
+	if team1_data!=null:
 		#print("team1 found, adding quote")
-		var team_data = team_dictionary.teamData[team1_key]
 		var team_quote : Node2D
 
-		var lines = team_data["lines"]
-		var line_amount : int = team_data["line_amount"]
+		var lines = team1_data["lines"]
+		var line_amount : int = team1_data["line_amount"]
+		
+		team1_audio = team1_data["team_audio"]
+		team1_name = team1_data["team_name"]
 
 		team_quote = WIN_BUBBLE_TEAM.instantiate()
 		
@@ -164,7 +157,7 @@ func setup_quotes():
 			for i in range(line_amount):
 				var line = lines[i]
 				line_nodes[i].text = line["line"]
-				line_nodes[i].modulate = team_data[line["color"]]
+				line_nodes[i].modulate = team1_data[line["color"]]
 		elif line_amount > 2:
 			for x in range(line_amount - 2): # add new nodes
 				var new_line_node = line_nodes[0].duplicate()
@@ -180,19 +173,20 @@ func setup_quotes():
 				elif line_amount >= 4:
 					line_nodes[i].position = Vector2(-281.0, -235.0 + (i * 105.0))
 				line_nodes[i].text = line["line"]
-				line_nodes[i].modulate = team_data[line["color"]]
+				line_nodes[i].modulate = team1_data[line["color"]]
 
 		$WinQuoteRight.add_child(team_quote)
 		quotes.append(team_quote)
 		
-	if team2_found: # there's prob be a better way to handle this , not sure tho :O
+	if team2_data!=null: # there's prob be a better way to handle this , not sure tho :O
 		#print("team2 found, adding quote")
-		var team_data = team_dictionary.teamData[team2_key]
 		var team_quote : Node2D
 
-		var lines = team_data["lines"]
-		var line_amount : int = team_data["line_amount"]
-
+		var lines = team2_data["lines"]
+		var line_amount : int = team2_data["line_amount"]
+		team2_name = team2_data["team_name"]
+		
+		team2_audio = team2_data["team_audio"]
 		team_quote = WIN_BUBBLE_TEAM.instantiate()
 		
 		var line_nodes = [team_quote.get_node("Description"), team_quote.get_node("Description2")]
@@ -201,7 +195,7 @@ func setup_quotes():
 			for i in range(line_amount):
 				var line = lines[i]
 				line_nodes[i].text = line["line"]
-				line_nodes[i].modulate = team_data[line["color"]]
+				line_nodes[i].modulate = team2_data[line["color"]]
 		elif line_amount > 2:
 			for x in range(line_amount - 2): # add new nodes
 				var new_line_node = line_nodes[0].duplicate()
@@ -217,19 +211,18 @@ func setup_quotes():
 				elif line_amount >= 4:
 					line_nodes[i].position = Vector2(-281.0, -235.0 + (i * 105.0))
 				line_nodes[i].text = line["line"]
-				line_nodes[i].modulate = team_data[line["color"]]
+				line_nodes[i].modulate = team2_data[line["color"]]
 
 		$WinQuoteLeft.add_child(team_quote)
 		quotes.append(team_quote)
 	return
 
-func find_team_key(team_name : String):
-	if team_dictionary.teamData.has(team_name.to_upper()) || team_dictionary.teamData.has(team_name.to_upper().replace(" ", "")):
-		return team_name.to_upper().replace(" ", "")
-	elif team_dictionary.teamData.has(team_name.to_lower()) || team_dictionary.teamData.has(team_name.to_lower().replace(" ", "")):
-		return team_name.to_lower().replace(" ", "")
-	else:
-		return ""
+func find_team_data(ball1_path,ball2_path):
+	for i in TeamDictionary.teamData.keys():
+		if i.has(ball1_path) and i.has(ball2_path):
+			return TeamDictionary.teamData[i]
+	return null
+	
 
 func intro_sequence():
 	await get_tree().create_timer(0.2).timeout
@@ -271,22 +264,22 @@ func sound_names():
 	await team2_name_sfx()
 
 func team1_name_sfx():
-	if team1_audio:
+	if team1_audio!="":
 		audio_stream_player.stream = TEAM
 		audio_stream_player.play()
 		await get_tree().create_timer(team_duration).timeout
 		
-		audio_stream_player.stream = team1_audio
+		audio_stream_player.stream = load(team1_audio)
 		audio_stream_player.play()
 		await get_tree().create_timer(1.2).timeout
 	else:
 		audio_stream_player.stream = p1a["SFX_NAME"]
 		audio_stream_player.play()
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.9).timeout
 		
 		audio_stream_player.stream = AND
 		audio_stream_player.play()
-		await get_tree().create_timer(0.45).timeout
+		await get_tree().create_timer(0.5).timeout
 		
 		audio_stream_player.stream = p1b["SFX_NAME"]
 		audio_stream_player.play()
@@ -294,22 +287,22 @@ func team1_name_sfx():
 	
 
 func team2_name_sfx():
-	if team2_audio:
+	if team2_audio!="":
 		audio_stream_player.stream = TEAM
 		audio_stream_player.play()
 		await get_tree().create_timer(team_duration).timeout
 		
-		audio_stream_player.stream = team2_audio
+		audio_stream_player.stream = load(team2_audio)
 		audio_stream_player.play()
 		await get_tree().create_timer(1.2).timeout
 	else:
 		audio_stream_player.stream = p2a["SFX_NAME"]
 		audio_stream_player.play()
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.9).timeout
 		
 		audio_stream_player.stream = AND
 		audio_stream_player.play()
-		await get_tree().create_timer(0.45).timeout
+		await get_tree().create_timer(0.5).timeout
 
 		audio_stream_player.stream = p2b["SFX_NAME"]
 		audio_stream_player.play()

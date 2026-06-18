@@ -36,7 +36,7 @@ func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	if burning_bullet_list.has(attacker):
-		StatusEffectManager.set_effect(victim,"BURNING",0.65,{"SOURCE":ball})
+		StatusEffectManager.set_effect(victim,"BURNING",0.75,{"SOURCE":ball})
 	#if attacker == ball and meter_manager.meter>50.0:
 		#StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 		
@@ -73,7 +73,7 @@ func overclock_end():
 var cooldown = 0.8
 var speed_stacks=0
 var fastest_rate=0.08
-var accel_rate = 1
+var accel_rate = 1.
 
 func scale_val():
 	

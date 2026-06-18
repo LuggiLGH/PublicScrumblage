@@ -20,13 +20,14 @@ var stat_controller:StatController
 
 @export var active:bool=true
 ## Minimum length of time to wait before a hitbox can hit something again
-@export var tick_wait:float=0.4
+@export var tick_wait:float=0.3
 
 ## Weapon damage type
 ## WEAPON PROJECTILE
 ## like ball tagging, can include anything for specific interactions
 @export var type:Array = ["WEAPON"]
 
+@export var anti_dodge:bool=false
 
 ## List of collision objects for dissabling stuff
 var collision_list = []
@@ -93,20 +94,32 @@ func _physics_process(delta):
 
 
 func area_check(area):
-	if area is Hitbox and !ignore_tick.keys().has(area) and !ignore_list.has(area):
+	if ignore_tick.keys().has(area) :
+		return
+	if ignore_list.has(area):
+		return
+	if area is Hitbox:
 		if area.active==false:
 			return
 		ignore_tick[area]=tick_wait
 		hit_weapon.emit(area)
 		hit_hitbox_emit.emit(area)
+		
+	if area is Hurtbox:
+		if area.active==false:
+			return
+		body_check(area.ball)
+
 
 func body_check(body):
 	if body is BallBodyBase and body!=ball:
 		if ignore_tick.keys().has(body) or ignore_list.has(body):
 			return
-		if body.dodges(ball):
-			ignore_tick[body]=Global.DODGE_DURATION
-			return
+		
+		if !anti_dodge:
+			if body.dodges(ball):
+				ignore_tick[body]=Global.DODGE_DURATION
+				return
 		ignore_tick[body]=tick_wait
 		
 		hit_ball.emit(body)

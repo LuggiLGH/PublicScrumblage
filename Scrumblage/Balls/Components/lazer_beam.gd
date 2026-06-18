@@ -27,6 +27,8 @@ extends Line2D
 @export var max_bounces: int = 0
 
 @export var mute_numbers:bool=false
+
+@export var anti_dodge:bool=false
 var ignore_tick: Dictionary = {}
 
 ## Each segment stored as {start, dir, distance}
@@ -126,10 +128,10 @@ func lazer_process() -> void:
 			detected.emit(body)
 			if ignore_tick.get(body, 0.0) > 0.0:
 				continue
-
-			if body.dodges(ball):
-				ignore_tick[body] = max(Global.DODGE_DURATION, ignore_tick.get(body, 0.0))
-				continue
+			if !anti_dodge:
+				if body.dodges(ball):
+					ignore_tick[body] = max(Global.DODGE_DURATION, ignore_tick.get(body, 0.0))
+					continue
 
 			ignore_tick[body] = max(tick_wait, ignore_tick.get(body, 0.0))
 			lazer_hit(body, seg["dir"])

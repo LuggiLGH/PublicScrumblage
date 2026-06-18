@@ -43,6 +43,7 @@ func hit_process(data):
 		#
 		#meter_manager.lose_meter(dmg*3)
 
+var max_crit_chance=0.2
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
@@ -51,18 +52,21 @@ func _physics_process(delta: float) -> void:
 		after_imager.duration =(0.07+0.5*pow(meter_manager.scale_value(),1.2))
 	else:
 		after_imager.active=false
-	sc.set_base_stat("ContactDamager.contact_damage",2+round(bonus_damage*(pow(meter_manager.scale_value(),0.7))))
+	sc.set_base_stat("Mood.trigger_chance",0.2+0.2*(pow(meter_manager.scale_value(),2)))
+	sc.set_base_stat("ContactDamager.crit_chance",max_crit_chance*(pow(meter_manager.scale_value(),3.5)))
+	sc.set_base_stat("ContactDamager.contact_damage",2+round(bonus_damage*(pow(meter_manager.scale_value(),1))))
 	if !countering:
 		sc.set_base_stat("Ball.velocity",600 + bonus_speed*meter_manager.scale_value())
 		sc.set_base_stat("HitProcessor.knockback_scale",1.0-(0.35+0.65*(meter_manager.scale_value())))
 		sc.set_base_stat("Ball.normalizer_speed_up",28 + bonus_norm*meter_manager.scale_value())
 		sc.set_base_stat("HitProcessor.damage_scale",1-bonus_reduction*meter_manager.scale_value())
 		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.25*delta))
-		meter_manager.lose_meter(10*delta)
+		meter_manager.lose_meter(lose_meter_rate*delta)
 	else:
 		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.125*delta))
-		meter_manager.lose_meter(5*delta)
+		meter_manager.lose_meter(lose_meter_rate/2.0*delta)
 
+var lose_meter_rate=11
 func counter():
 	if !Global.can_act(ball) or countering:
 		return
@@ -84,7 +88,7 @@ func counter():
 	counter_arms.visible=true
 	ball.add_to_group("AntiStatus")
 	
-	await delay(1.25+2.75*pow(randf(),2))
+	await delay(1+3*pow(randf(),1.75))
 	ball.remove_from_group("AntiStatus")
 	uncounter()
 	

@@ -61,6 +61,7 @@ default_color = Color(0, 0.5500002, 1, 1)
 [node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_smxn7")
 ball = NodePath("..")
+contact_damage = 3.0
 knockback = 35.0
 self_knockback = 25.0
 
@@ -155,13 +156,15 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.12322231, 0.12322231, 0.94205445, 1)
-grid_value = Vector2(0, 0.9862069)
+modulate = Color(0.4532042, 0.11934026, 0.5328451, 1)
+grid_value = Vector2(0.6758621, 0.9862069)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="5" unique_id=2127130666]
+offset_left = 98.0
 offset_top = 143.0
+offset_right = 138.0
 offset_bottom = 183.0
-grid_value = Vector2(0, 0.9862069)
+grid_value = Vector2(0.6758621, 0.9862069)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(410816553, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.007843138, 0.38039216, 0.9098039, 1)

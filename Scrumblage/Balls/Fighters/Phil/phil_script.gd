@@ -132,33 +132,15 @@ func done_think():
 	thinking.visible=false
 	
 	##Shield Move
-	if item_pool[pool_position]["ID"]!="SHIELD":
+	if item_pool[pool_position]["ID"]!="SHIELD" and false:
 		spawn_something(ball)
 		
 		item_pool[pool_position]["STR"]+=1
 		await get_tree().physics_frame
 		mirror_spawns()
 		
-	#elif item_pool[pool_position]["ID"]=="TRAFFIC":
-		#var counter=0
-		#var current_strength=item_pool[pool_position]["STR"]
-		#while counter<current_strength:
-			#counter+=1
-			#spawn_something(ball)
-		#item_pool[pool_position]["STR"]+=1
-		#update_numbers()
-		#
-		#
-		#for i in mirror_list:
-			#current_strength=item_pool[pool_position]["STR"]
-			#var count=0
-			#while count<current_strength:
-				#count+=1
-				#spawn_something(i)
-			#item_pool[pool_position]["STR"]+=1
 		
-			
-	elif item_pool[pool_position]["ID"]=="SHIELD":
+	elif item_pool[pool_position]["ID"]=="SHIELD" or true:
 		add_shield()
 		await get_tree().physics_frame
 		mirror_shield()
@@ -249,6 +231,7 @@ func mirror_spawns():
 		
 	
 func update_numbers():
+	return
 	$"../StatsUI/BallStatDisplay/Bleach/Label".text=str(item_pool[2]["STR"])
 	$"../StatsUI/BallStatDisplay/Traffic/Label".text=str(item_pool[1]["STR"])
 	$"../StatsUI/BallStatDisplay/Bowling/Label".text=str(item_pool[0]["STR"])

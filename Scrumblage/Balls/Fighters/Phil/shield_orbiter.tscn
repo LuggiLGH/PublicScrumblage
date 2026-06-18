@@ -46,7 +46,7 @@ metadata/_custom_type_script = "uid://ckpfcnw0bipfi"
 
 [node name="WeaponHitbox" parent="." unique_id=940235122 node_paths=PackedStringArray("ball") instance=ExtResource("2_ou1vn")]
 collision_layer = 0
-collision_mask = 32
+collision_mask = 16
 ball = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHitbox" unique_id=617658811]

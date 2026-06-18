@@ -80,7 +80,7 @@ shape = ExtResource("7_boejm")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1351753698 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_pc2l7")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 25.0
+max_health = 30.0
 
 [node name="HDrainer" type="Node" parent="HealthManager" unique_id=563701839]
 script = ExtResource("9_2hun6")
@@ -89,7 +89,7 @@ drain_per_second = 1.0
 [node name="Rotater" type="Node2D" parent="." unique_id=473800862 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_t6tig")
 ball = NodePath("..")
-rotation_rate = 4.4
+rotation_rate = 5.0
 bounce_spin_boost = 0.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=706607030 node_paths=PackedStringArray("ball")]

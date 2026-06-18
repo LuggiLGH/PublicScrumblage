@@ -24,6 +24,11 @@ var ignore_tick={}
 @export_category("Extra")
 ## In case our attacker isn't the direct ball parent
 @export var attacker_export:BallBodyBase=null
+## Calculate as normal, but don't emit the damage signal publicly
+@export var dont_emit:bool=false
+
+@export var anti_dodge:bool=false
+signal local_hit
 
 var stat_controller:StatController
 
@@ -78,9 +83,10 @@ func direct_hit(body:BallBodyBase):
 		return
 	if ignore_list.has(body) or !enabled or ignore_tick.get(body,0.0)>0.0:
 		return
-	if body.dodges(ball):
-		ignore_tick[body]=0.01
-		return
+	if !anti_dodge:
+		if body.dodges(ball):
+			ignore_tick[body]=0.01
+			return
 	ignore_tick[body]=tick_wait
 	var dir = (ball.global_position.direction_to(body.global_position)).normalized()
 	var dealt_damage=contact_damage
@@ -101,7 +107,10 @@ func direct_hit(body:BallBodyBase):
 	if hitstop_scale !=-1:
 		data_dict["HITSTOP_SCALE"]=hitstop_scale
 	await get_tree().physics_frame
-	EventManager.hit.emit(data_dict)
+	if !dont_emit:
+		EventManager.hit.emit(data_dict)
+	
+	local_hit.emit(data_dict)
 	
 
 func _physics_process(delta):

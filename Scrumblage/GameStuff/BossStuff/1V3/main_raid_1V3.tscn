@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cxfo0ihu6vcqm"]
 
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
-[ext_resource type="PackedScene" uid="uid://b485pb6uiqpiq" path="res://Balls/Bosses/Vira/ball_vira.tscn" id="2_sfphy"]
-[ext_resource type="PackedScene" uid="uid://db48jhwuboowx" path="res://Balls/Fighters/Okina/ball_okina.tscn" id="3_uwdm0"]
+[ext_resource type="PackedScene" uid="uid://btndl1t8n4pg8" path="res://Balls/Bosses/BeanDog/ballboss_beandog.tscn" id="2_uwdm0"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_uwdm0"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
-[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="4_urx6i"]
+[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="4_uwdm0"]
 [ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="5_spedn"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_jttai"]
@@ -42,9 +42,9 @@ size = Vector2(2290.0764, 241.99992)
 
 [node name="MainRaid" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_h2w3j")
-boss_res = ExtResource("2_sfphy")
+boss_res = ExtResource("2_uwdm0")
 ball1a_res = ExtResource("3_uwdm0")
-ball1b_res = ExtResource("4_urx6i")
+ball1b_res = ExtResource("4_uwdm0")
 ball1c_res = ExtResource("5_spedn")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=1188697596]
@@ -109,6 +109,7 @@ offset_bottom = 1625.0
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 
 [node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("8_0so2k")]
+visible = false
 offset_left = -776.0001
 offset_top = -651.0001
 offset_right = 343.99988

@@ -5,7 +5,7 @@
 extends Node
 class_name MeterManager
 var max_meter=100
-var meter=0
+@export var meter=0
 
 ## These signals are called when meter changes, is empty, and is full
 ## Connect to em for functionality

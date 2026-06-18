@@ -57,7 +57,7 @@ func _physics_process(delta):
 	if stealthed:
 		meter_manager.lose_meter(45*delta)
 	else:
-		meter_manager.gain_meter(12.5*delta) 
+		meter_manager.gain_meter(15.5*delta) 
 	
 	if meter_manager.is_full():
 		stealth_activate()
@@ -71,7 +71,7 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
 	var critted = data["CRIT"]
-	var stab_gain=40
+	var stab_gain=25
 	
 	if attacker!=ball:
 		return

@@ -19,10 +19,10 @@
 [ext_resource type="Texture2D" uid="uid://dvac5qtrxbcor" path="res://Balls/Fighters/Katie/katieVs.png" id="17_t0m3m"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_fksql"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_74kkg"]
-[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="19_qaflo"]
 [ext_resource type="Texture2D" uid="uid://0eh15dcrtube" path="res://Balls/Fighters/Katie/Beach_Katie_OBCL_2.1_like_for_real.png" id="19_w80qw"]
 [ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="20_v8gir"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_vndsj"]
+[ext_resource type="Script" uid="uid://b84bxhuplv7k2" path="res://Balls/Moods/mood_thinker.gd" id="23_ynggr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -112,6 +112,7 @@ ball = NodePath("../../../../..")
 script = ExtResource("13_uq4i4")
 ball = NodePath("../../../../..")
 damage = 3.0
+self_knockback = 164.0
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1582419570]
 position = Vector2(-1, 0)
@@ -127,6 +128,7 @@ hitprocessor = NodePath("../HitProcessor")
 
 [node name="MeterManager" type="Node" parent="." unique_id=2108459450]
 script = ExtResource("19_74kkg")
+meter = 50
 
 [node name="StatsUI" type="Node" parent="." unique_id=497472768]
 
@@ -184,22 +186,22 @@ script = ExtResource("20_v8gir")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="0" unique_id=858608945]
-modulate = Color(1, 1, 0.007891918, 1)
-grid_value = Vector2(-0.013793103, -0.64827585)
+modulate = Color(0.84083235, 0.538038, 0.11100302, 1)
+grid_value = Vector2(0.3586207, -0.6827586)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="5" unique_id=2127130666]
-offset_left = -2.0
-offset_top = -94.0
-offset_right = 38.0
-offset_bottom = -54.0
-grid_value = Vector2(-0.013793103, -0.64827585)
+offset_left = 52.0
+offset_top = -99.0
+offset_right = 92.0
+offset_bottom = -59.0
+grid_value = Vector2(0.3586207, -0.6827586)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(250334219, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.4862745, 0.9019608, 0.75686276, 1)
 text = "\"Would you like a tangerine?\""
 
 [node name="Centered" type="Node2D" parent="." unique_id=1185308695 node_paths=PackedStringArray("ball")]
-script = ExtResource("19_qaflo")
+script = ExtResource("23_ynggr")
 ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

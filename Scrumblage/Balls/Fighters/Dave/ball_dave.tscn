@@ -151,7 +151,7 @@ script = ExtResource("2_mopx2")
 [node name="CounterLooper" type="Node" parent="DaveScript" unique_id=701216414]
 script = ExtResource("3_hngbw")
 delay_time = 4.0
-added_rand_time = 6.0
+added_rand_time = 5.0
 
 [node name="AfterImager" type="Node" parent="DaveScript" unique_id=1303757389 node_paths=PackedStringArray("behav_script", "visual")]
 script = ExtResource("4_j0g6e")
@@ -236,14 +236,12 @@ offset_bottom = 967.0
 texture = ExtResource("14_8lb1h")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.68144035, 0.40722835, 0.39777273, 1)
+modulate = Color(0.8458648, 0.14867932, 0.12463844, 1)
 grid_value = Vector2(0.3448276, 0)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
 offset_left = 50.0
-offset_top = 0.0
 offset_right = 90.0
-offset_bottom = 40.0
 grid_value = Vector2(0.3448276, 0)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
