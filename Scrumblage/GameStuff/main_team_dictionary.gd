@@ -4,12 +4,73 @@ extends Node
 # with how its coded atm team names can be either all lower case or upper case
 # this should probably become a global class so people can append to it like a custom status
 
+
+var ballColors = {
+	"AXOM" : Color("a65253"),
+	"HONG" : Color("c82633ff"),
+	"KORDELL" : Color("0261e7"),
+	"OKINA" : Color("6ed59eff"),
+	"JANE" : Color("b6725b"),
+	"SOMNIA" : Color("7aaeff"),
+	"THONG" : Color("97e3f6"),
+	"VEE" : Color("ab679b"),
+	"HIRO" : Color("cc2f49ff"),
+	"BETA" : Color("619153"),
+	"T7" : Color("75ff99"),
+	"MR.POOTIS" : Color("980e1aff"),
+	"HC8" : Color("878787"),
+	"01":Color("6e967d"),
+	"HYLA":Color("75ee84ff"),
+	"PAPRIKA":Color("9a76bc"),
+	"MANDALYN":Color("8f28c7")
+}
+
+
+
+
+
+
+
 var teamData = {
+	["res://Balls/Fighters/Somnia/ball_somnia.tscn","res://Balls/Fighters/Jane/ball_jane.tscn"]: {
+		"team_name" : "MS.SANDMEN",
+		"team_audio" : "res://Balls/Teams/mssandmen_teamname.wav",
+		"p1_text_color": ballColors["JANE"],
+		"p2_text_color": ballColors["SOMNIA"],
+		"line_amount": 2, 
+		"lines": [
+			{
+				"line": "\"Ya know, I could always use another merc for hire <3\"",
+				"color": "p2_text_color"
+			},
+			{
+				"line": "\"If you keep making my job this easy, I’m all yours.\"",
+				"color": "p1_text_color"
+			},
+		]
+	},
+	["res://Balls/Fighters/Kordell/ball_kordell.tscn","res://Balls/Fighters/Okina/ball_okina.tscn"]: {
+		"team_name" : "PARTICLEACCELERATOR",
+		"team_audio" : "res://Balls/Teams/particleaccelerator_teamname.wav",
+		"p1_text_color": ballColors["KORDELL"], # KORDELL
+		"p2_text_color": ballColors["OKINA"], # OKINA
+		"line_amount": 2, 
+		"lines": [
+			{
+				"line": "\"Surprised you could keep up\"",
+				"color": "p2_text_color"
+			},
+			{
+				"line": "\"Now where's the fun in slowing down?\"",
+				"color": "p1_text_color"
+			},
+		]
+	},
 	["res://Balls/Fighters/Axom/ball_axom.tscn","res://Balls/Fighters/Hong/ball_hong.tscn"]: {
 		"team_name" : "BAYWATCH",
 		"team_audio" : "res://Balls/Teams/baywatch_teamname.wav",
-		"p1_text_color": Color("a65253"), # AXOM
-		"p2_text_color": Color("cc2835"), # HONG
+		"p1_text_color": ballColors["AXOM"], # AXOM
+		"p2_text_color": ballColors["HONG"], # HONG
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -25,8 +86,8 @@ var teamData = {
 	["res://Balls/Fighters/Kordell/ball_kordell.tscn","res://Balls/Fighters/Jane/ball_jane.tscn"]: {
 		"team_name" : "BIGEARNERS",
 		"team_audio" : "res://Balls/Teams/bigearners_teamname.wav",
-		"p1_text_color": Color("0261e7"), # KORDELL
-		"p2_text_color": Color("b6725b"), # JANE
+		"p1_text_color": ballColors["KORDELL"], # KORDELL
+		"p2_text_color": ballColors["JANE"], # JANE
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -42,8 +103,8 @@ var teamData = {
 	["res://Balls/Fighters/Paprika/ball_paprika.tscn","res://Balls/Fighters/Axom/ball_axom.tscn"]: {
 		"team_name" : "FEEDINGGROUNDS",
 		"team_audio" : "res://Balls/Teams/feedinggrounds_teamname.wav",
-		"p1_text_color": Color("9a76bc"), # PAPRIKA
-		"p2_text_color": Color("a65253"), # AXOM
+		"p1_text_color": ballColors["PAPRIKA"], # PAPRIKA
+		"p2_text_color": ballColors["AXOM"], # AXOM
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -59,8 +120,8 @@ var teamData = {
 	["res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn","res://Balls/Fighters/Vee/ball_vee.tscn"]: {
 		"team_name" : "FISTERSISTERS",
 		"team_audio" : "res://Balls/Teams/fistersisters_teamname.wav",
-		"p1_text_color": Color("8f28c7"), # MANDALYN
-		"p2_text_color": Color("ab679b"), # VEE
+		"p1_text_color": ballColors["MANDALYN"], # MANDALYN
+		"p2_text_color": ballColors["VEE"], # VEE
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -76,8 +137,8 @@ var teamData = {
 	["res://Balls/Fighters/T7/ball_t7.tscn","res://Balls/Fighters/Beta/ball_beta.tscn"]: {
 		"team_name" : "FISTSOFSTEEL",
 		"team_audio" : "res://Balls/Teams/fistsofsteel_teamname.wav",
-		"p1_text_color": Color("75ff99"), # T7
-		"p2_text_color": Color("619153"), # BETA
+		"p1_text_color": ballColors["T7"], # T7
+		"p2_text_color": ballColors["BETA"], # BETA
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -93,8 +154,8 @@ var teamData = {
 	["res://Balls/Fighters/Vee/ball_vee.tscn","res://Balls/Fighters/Pootis/ball_pootis.tscn"]: {
 		"team_name" : "HEAVENLYBUSTERS",
 		"team_audio" : "res://Balls/Teams/heavenlybusters_teamname.wav",
-		"p1_text_color": Color("ab679b"), # VEE
-		"p2_text_color": Color("cc2835"), # MR POOTIS
+		"p1_text_color": ballColors["VEE"], # VEE
+		"p2_text_color": ballColors["MR.POOTIS"], # MR POOTIS
 		"white": Color("e3e3e3ff"),
 		"line_amount": 3, 
 		"lines": [
@@ -115,8 +176,8 @@ var teamData = {
 	["res://Balls/Fighters/Hong/ball_hong.tscn","res://Balls/Fighters/Thong/ball_thong.tscn"]: {
 		"team_name" : "HONGTHONG",
 		"team_audio" : "res://Balls/Teams/hongthong_teamname.wav",
-		"p1_text_color": Color("97e3f6"), # THONG
-		"p2_text_color": Color("cc2835"), # HONG
+		"p1_text_color": ballColors["THONG"], # THONG
+		"p2_text_color": ballColors["HONG"], # HONG
 		"line_amount": 4, 
 		"lines": [
 			{
@@ -140,8 +201,8 @@ var teamData = {
 	["res://Balls/Fighters/Paprika/ball_paprika.tscn","res://Balls/Fighters/Hiro/ball_hiro.tscn"]: {
 		"team_name" : "PAPIRO",
 		"team_audio" : "res://Balls/Teams/papiro_teamname.wav",
-		"p1_text_color": Color("c92e48"), # HIRO
-		"p2_text_color": Color("9a76bc"), # PAPRIKA
+		"p1_text_color": ballColors["HIRO"], # HIRO
+		"p2_text_color": ballColors["PAPRIKA"], # PAPRIKA
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -157,8 +218,8 @@ var teamData = {
 	["res://Balls/Fighters/Hyla/ball_hyla.tscn","res://Balls/Fighters/Kordell/ball_kordell.tscn"]: {
 		"team_name" : "QUICKYBOUNCIES",
 		"team_audio" : "res://Balls/Teams/quickbouncies_teamname.wav",
-		"p1_text_color": Color("68ef8d"), # HYLA
-		"p2_text_color": Color("0261e7"), # KORDELL
+		"p1_text_color": ballColors["HYLA"], # HYLA
+		"p2_text_color": ballColors["KORDELL"], # KORDELL
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -174,8 +235,8 @@ var teamData = {
 	["res://Balls/Fighters/HC8/ball_hc8.tscn","res://Balls/Fighters/01/ball_01.tscn"]: {
 		"team_name" : "SEVEREDWIRES",
 		"team_audio" : "res://Balls/Teams/severedwires_teamname.wav",
-		"p1_text_color": Color("878787"), # HC8
-		"p2_text_color": Color("6e967d"), # 01
+		"p1_text_color": ballColors["HC8"], # HC8
+		"p2_text_color": ballColors["01"], # 01
 		"line_amount": 3, 
 		"lines": [
 			{
@@ -195,8 +256,8 @@ var teamData = {
 	["res://Balls/Fighters/Somnia/ball_somnia.tscn","res://Balls/Fighters/Thong/ball_thong.tscn"]: {
 		"team_name" : "SOMNOPHILIA",
 		"team_audio" : "res://Balls/Teams/somnophilia_teamname.wav",
-		"p1_text_color": Color("97e3f6"), # THONG
-		"p2_text_color": Color("7aaeff"), # SOMNIA
+		"p1_text_color": ballColors["THONG"], # THONG
+		"p2_text_color": ballColors["SOMNIA"], # SOMNIA
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -212,8 +273,8 @@ var teamData = {
 	["res://Balls/Fighters/Beta/ball_beta.tscn","res://Balls/Fighters/Hiro/ball_hiro.tscn"]: {
 		"team_name" : "SWORD&STONE",
 		"team_audio" : "res://Balls/Teams/swordnstone_teamname.wav",
-		"p1_text_color": Color("619153"), # BETA
-		"p2_text_color": Color("c92e48"), # HIRO
+		"p1_text_color": ballColors["BETA"], # BETA
+		"p2_text_color": ballColors["HIRO"], # HIRO
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -229,8 +290,8 @@ var teamData = {
 	["res://Balls/Fighters/T7/ball_t7.tscn","res://Balls/Fighters/Vee/ball_vee.tscn"]: {
 		"team_name" : "VEE-7",
 		"team_audio" : "res://Balls/Teams/vee7_teamname.wav",
-		"p1_text_color": Color("75ff99"), # T7
-		"p2_text_color": Color("ab679b"), # VEE
+		"p1_text_color": ballColors["T7"], # T7
+		"p2_text_color": ballColors["VEE"], # VEE
 		"line_amount": 2, 
 		"lines": [
 			{
@@ -243,23 +304,7 @@ var teamData = {
 			},
 		]
 	},
-	"2LINETEAM": { # TEMPLATE
-		"team_name" : "Teamname",
-		"team_audio" : "",
-		"p1_text_color": Color("000000ff"), # CHAR 1
-		"p2_text_color": Color("000000ff"), # CHAR 2
-		"line_amount": 2, 
-		"lines": [
-			{
-				"line": "\"TEXT\"",
-				"color": "p1_text_color"
-			},
-			{
-				"line": "\"TEXT\"",
-				"color": "p2_text_color"
-			},
-		]
-	},
+	
 }
 
 ## TEMPLATES ##

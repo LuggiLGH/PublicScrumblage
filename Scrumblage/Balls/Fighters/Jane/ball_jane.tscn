@@ -165,6 +165,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="CD" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(859076928, 846234039) index="5" unique_id=789238541]
+visible = false
 modulate = Color(0.07, 0.07, 0.07, 0.78039217)
 layout_mode = 0
 offset_left = 523.0
@@ -202,7 +203,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.26656973, 0.10449856, 0.7084338, 1)
+modulate = Color(0.434043, 0.13578407, 0.58260864, 1)
 grid_value = Vector2(0.33103448, 0.9862069)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="5" unique_id=2127130666]
