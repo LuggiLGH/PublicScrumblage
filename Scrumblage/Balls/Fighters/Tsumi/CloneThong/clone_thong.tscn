@@ -68,6 +68,7 @@ starting_a = 0.7
 [node name="HitProcessor" type="Node" parent="." unique_id=1359034977 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_gnon6")
 ball = NodePath("..")
+hitstop_scale = 0.0
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_lqjun")]
 ball = NodePath("..")

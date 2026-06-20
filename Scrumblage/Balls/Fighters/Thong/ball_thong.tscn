@@ -236,7 +236,7 @@ script = ExtResource("19_kco4o")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.15688455, 0.43348476, 0.7706313, 1)
+modulate = Color(0.14330232, 0.4411832, 0.7740936, 1)
 grid_value = Vector2(-0.33793104, 0.69655174)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="5" unique_id=2127130666]

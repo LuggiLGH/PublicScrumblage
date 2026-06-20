@@ -179,7 +179,8 @@ func _process(delta):
 	if !round_ongoing or round_time<=0:
 		return
 	round_time-=delta
-	if round_time<=0.0:
+	if round_time<=0.0 and !HitstopManager.hitstopped:
+		
 		round_time=0.0
 		round_end.emit()
 		HitstopManager.set_histop(99999)

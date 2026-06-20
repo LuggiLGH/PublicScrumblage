@@ -2,7 +2,7 @@
 
 extends Node
 
-var num_players = 30
+var num_players = 200
 var bus = "Master"
 
 var available = []

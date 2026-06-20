@@ -136,9 +136,9 @@ func charge_start():
 	weapon.visible=false
 	weapon_2.visible=true
 	sc.set_base_stat("Ball.velocity",1250)
-	sc.set_base_stat("Ball.normalizer_speed_up",200)
+	sc.set_base_stat("Ball.normalizer_speed_up",100)
 	sc.set_base_stat("Rotater.rotation_rate",0.01)
-	sc.set_base_stat("Rotater.normalizer_rate",100)
+	sc.set_base_stat("Rotater.normalizer_rate",70)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Rotater.flipper_min",0.0)
 	sc.set_base_stat("ClashBouncer.disable",true)

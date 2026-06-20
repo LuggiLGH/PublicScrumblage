@@ -29,6 +29,16 @@ func kiss(b:BallBodyBase):
 	return
 
 
+func kiss_check(b:BallBodyBase):
+	if !behaviour_active or kiss_cd>0.0:
+		return
+	if kiss_ignore.has(b) or( !b.is_in_group("Main") and !b.is_in_group("Minion")):
+		return
+	var chance=0.2
+	if active:
+		chance*=2
+	if randf()<chance:
+		kiss(b)
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]

@@ -15,7 +15,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
-	bar.rotation_degrees+=(200 * pow(cd/cooldown,1.8))*delta
+	bar.rotation_degrees+=(20+(200 * (1.0-pow(cd/cooldown,1.8))))*delta
 		
 	if pack.visible:
 		ball_body_base.stat_controller.set_base_stat("Ball.freeze",true)

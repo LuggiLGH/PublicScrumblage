@@ -30,3 +30,9 @@ res://default_bus_layout.tres
 res://Balls/Fighters/Hones/ball_hones.tscn
 res://GameStuff/main_ffa.gd
 res://GameStuff/community_art_showcase.tscn
+res://GameStuff/vs_solo.gd
+res://UI/winner.tscn
+res://Balls/Fighters/Tsumi/CloneThong/clone_thong_script.gd
+res://GameStuff/Event_Manager.gd
+res://GameStuff/sound_queue.gd
+res://GameStuff/BossStuff/1V3/main_raid_1V3.tscn
