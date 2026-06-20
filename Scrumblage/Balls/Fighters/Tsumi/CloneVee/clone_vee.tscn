@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://d2r0gvwwlbrq3" path="res://Balls/Fighters/Vee/veescrumble2.png" id="9_070ar"]
 [ext_resource type="Texture2D" uid="uid://co4nshy3bkge3" path="res://Balls/Fighters/Tsumi/CloneVee/Clone_vee.png" id="9_eaxni"]
 [ext_resource type="Texture2D" uid="uid://cnwmwgc8ne3hd" path="res://Balls/Fighters/Vee/summerveeHurt.png" id="10_0aru6"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="12_ht32u"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="13_m4mt8"]
 [ext_resource type="Texture2D" uid="uid://2cox0oydpeho" path="res://Balls/Fighters/Tsumi/CloneVee/VeeGrab.png" id="15_6lh3s"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="15_ck5k4"]
@@ -141,6 +142,7 @@ debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_kdiy5")
 ball = NodePath("..")
+contact_damage = 2.0
 knockback = 35.0
 self_knockback = 25.0
 
@@ -184,6 +186,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+label_settings = ExtResource("12_ht32u")
 health_component = NodePath("../../HealthManager")
 
 [node name="CounterArms" type="Sprite2D" parent="." unique_id=1761056221]

@@ -9,6 +9,8 @@ func _ready() -> void:
 	
 
 func check_winner(winners):
+	if loop_rounds==false:
+		return
 	EventManager.winners.disconnect(check_winner)
 	if !winners.is_empty():
 		var winner = str(winners[0].name)

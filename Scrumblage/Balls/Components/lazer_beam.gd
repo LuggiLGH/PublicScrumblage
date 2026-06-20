@@ -124,7 +124,16 @@ func lazer_process() -> void:
 		var results := space.intersect_shape(query)
 
 		for result in results:
-			var body = result.collider
+			var body = result
+			if body is Hurtbox:
+				if body.active==false:
+					continue
+				body=body.ball
+			elif body is BallBodyBase:
+				body = result.collider
+			else:
+				continue
+			
 			detected.emit(body)
 			if ignore_tick.get(body, 0.0) > 0.0:
 				continue

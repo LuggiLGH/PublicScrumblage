@@ -7,7 +7,8 @@ var triggered=false
 @onready var rotater = $"../Rotater"
 @onready var hitbox_damager = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager"
 @onready var weapon_hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
-
+var gain_meter_rate = 7.5
+var lost_meter_rate = 30
 var kiss_cd=1.0
 func _ready():
 	super()
@@ -181,13 +182,13 @@ func _physics_process(delta):
 		
 		rotater.rotation = lerp_angle(rotater.rotation, val, 0.125)
 		
-		meter_manager.lose_meter(30*delta)
+		meter_manager.lose_meter(lost_meter_rate*delta)
 		if meter_manager.meter<=0:
 			charge_end()
 			
 	else:
 		
-		meter_manager.gain_meter(7.5*delta) 
+		meter_manager.gain_meter(gain_meter_rate*delta) 
 
 	
 	if meter_manager.is_full():

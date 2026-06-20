@@ -1,4 +1,5 @@
 extends Node2D
+@onready var ball_body_base: BallBodyBase = $".."
 
 @onready var pack: Sprite2D = $Pack
 @onready var bar: TextureProgressBar = $TextureProgressBar
@@ -12,11 +13,12 @@ func _ready() -> void:
 	bar.value=0.0
 	
 func _process(delta: float) -> void:
-	bar.rotation_degrees+=10*delta
 	if HitstopManager.hitstopped:
 		return
+	bar.rotation_degrees+=(200 * pow(cd/cooldown,1.8))*delta
 		
 	if pack.visible:
+		ball_body_base.stat_controller.set_base_stat("Ball.freeze",true)
 		var overlaps = area_2d.get_overlapping_bodies()
 		var b_overlaps = []
 		for i in overlaps:
@@ -32,6 +34,8 @@ func _process(delta: float) -> void:
 			cd=0.0
 			pack.visible=false
 	else:
+		ball_body_base.stat_controller.set_base_stat("Ball.velocity",450*(1.0-pow(cd/cooldown,1.2)))
+		ball_body_base.stat_controller.set_base_stat("Ball.freeze",false)
 		cd+=delta
 		bar.value=cd/cooldown * 100.0
 		

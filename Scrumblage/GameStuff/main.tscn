@@ -3,9 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://c7yki3ppsb65o" path="res://Balls/Fighters/Dave/ball_dave.tscn" id="2_vs802"]
-[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="3_0xn6e"]
+[ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="2_0xn6e"]
+[ext_resource type="PackedScene" uid="uid://d22t6qhvrlu8d" path="res://Balls/Fighters/Aonani/ball_aonani.tscn" id="3_es2f0"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_ejy2k"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_cegan"]
@@ -42,11 +43,15 @@ size = Vector2(2180, 241.99992)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_vs802")
-ball2_res = ExtResource("3_0xn6e")
+ball1_res = ExtResource("2_0xn6e")
+ball2_res = ExtResource("3_es2f0")
+
+[node name="DamageRecorder" type="Node" parent="." unique_id=174541411]
+script = ExtResource("4_0xn6e")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=779285934]
 script = ExtResource("4_ejy2k")
+loop_rounds = true
 
 [node name="ConfettiCannon" type="Node2D" parent="." unique_id=1244199286]
 z_index = 999

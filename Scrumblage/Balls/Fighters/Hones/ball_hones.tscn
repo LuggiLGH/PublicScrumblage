@@ -113,7 +113,6 @@ meter_manager = NodePath("../../MeterManager")
 
 [node name="warpCheckTimer" type="Timer" parent="HonesScript" unique_id=696813216]
 wait_time = 5.0
-autostart = true
 
 [node name="aggroTimer" type="Timer" parent="HonesScript" unique_id=1447468147]
 one_shot = true
@@ -179,7 +178,7 @@ position = Vector2(0.21546958, -1.1920929e-07)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("8_xa4s0")
 
-[node name="ToothGlow" type="CPUParticles2D" parent="Visuals" unique_id=2010894021]
+[node name="ShadowAfterImage" type="CPUParticles2D" parent="Visuals" unique_id=2010894021]
 z_index = -1
 emitting = false
 amount = 18
@@ -375,7 +374,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.41024712, 0.124941714, 0.7959309, 1)
+modulate = Color(0.4701243, 0.15092278, 0.5446555, 1)
 grid_value = Vector2(0.35172415, 0.7172414)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

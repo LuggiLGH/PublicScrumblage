@@ -105,9 +105,19 @@ func _physics_process(delta):
 	target_position=to_local(p2)
 
 func tick_to_damage(body):
-	if body is BallBodyBase and body!=ball:
-		if !is_instance_valid(ball) or !is_instance_valid(ball_2):
+	if body==ball:
+		return
+	if !is_instance_valid(ball) or !is_instance_valid(ball_2):
+		return
+	
+	
+	if body is Hurtbox:
+		if body.active==false:
 			return
+		body = body.ball
+	
+	if body is BallBodyBase:
+		
 		var dir = dir_modifier * ball.global_position.direction_to(ball_2.global_position)
 		if knockaway:
 			dir =get_knockback_dir(ball.global_position,ball_2.global_position,body.global_position)

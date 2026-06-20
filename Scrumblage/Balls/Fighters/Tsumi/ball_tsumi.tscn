@@ -60,7 +60,6 @@ bounce_speed_boost = 300.0
 
 [node name="TsumiScript" type="Node" parent="." unique_id=295797837]
 script = ExtResource("2_n4k4t")
-behaviour_active = null
 
 [node name="AutoGain" type="Node" parent="TsumiScript" unique_id=1995248267 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_nj33y")
@@ -123,7 +122,6 @@ rotater = NodePath("../..")
 position = Vector2(56.319992, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
-tick_wait = 0.3
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1962489649]
 
@@ -241,7 +239,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(824293210, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.6085381, 0.8199985, 0.26863745, 1)
+modulate = Color(0.588956, 0.82488585, 0.27849108, 1)
 grid_value = Vector2(-0.32413793, -0.9655172)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(824293210, 1935891313) index="5" unique_id=2127130666]

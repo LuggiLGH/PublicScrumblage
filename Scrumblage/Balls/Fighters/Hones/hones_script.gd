@@ -62,7 +62,8 @@ func _ready():
 	warpCheckTimer.timeout.connect(warp_check)
 	aggro_timer.timeout.connect(endAggro)
 	critController.connect(aggro_check) # controls hones' critrate depending on if isAggro is true
-	weapon_hitbox.hit_ball_emit.connect(weaponCheck) # triggers when the weapon hits an enemy
+	EventManager.status_effected.connect(status_check)
+
 	sigil_a.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	sigil_a.scale.y = 0.0
 	sigil_b.modulate = Color(1.0, 1.0, 1.0, 0.0)
@@ -70,7 +71,25 @@ func _ready():
 	
 	if Global.skin_mode == "Summer":
 		description.text =  "\"Aren't we here to relax...?!\""
-		$"../Visuals/ToothGlow".texture = preload("uid://bemi784pmetxc")
+		$"../Visuals/ShadowAfterImage".texture = preload("uid://bemi784pmetxc")
+		
+	await delay(0.1)
+	warpCheckTimer.start()
+
+func status_check(data):
+	var effect = data["EFFECT"] # end crit window early if grappled
+	if effect == "GRAPPLED":
+		endAggro()
+
+func hit_process(data:Dictionary):
+	var attacker = data["ATTACKER"]
+	var victim = data["VICTIM"]
+	if !attacker == ball or victim.is_in_group("AntiInteract"):
+		return
+	
+	if aggroMode: # if aggromode is on, turn it off after refunding meter
+		meter_manager.gain_meter(25 * victim.get_value_scale())
+		aggroModeController = false
 
 func _physics_process(_delta: float) -> void:	
 	var dir = Global.dir_closest_ball(ball)
@@ -87,30 +106,26 @@ func super_check(meter_value):
 		castSuper()
 
 func warp_check():
-	if meter_manager.meter >= 25 && !isWarping && !isCastingSuper:
+	if !isWarping && !isCastingSuper:
 		beginWarp()
 		
-@onready var tooth_glow: CPUParticles2D = $"../Visuals/ToothGlow"
+@onready var shadow_after_image: CPUParticles2D = $"../Visuals/ShadowAfterImage"
 
 func aggro_check(isAggro : bool):
 	if isAggro:
-		tooth_glow.emitting = true
+		shadow_after_image.emitting = true
 		#sc.set_base_stat("HitboxDamager.crit_multiplier", 2.5)
 		sc.set_base_stat("HitboxDamager.crit_chance", 1.0)
+		$"../Visuals/Default".set_visual("Warp")
 		#hitbox_damager.crit_chance = 1.0
 	elif !isAggro:
-		tooth_glow.emitting = false
+		shadow_after_image.emitting = false
 		#sc.set_base_stat("HitboxDamager.crit_multiplier", 2.0)
-		sc.set_base_stat("HitboxDamager.crit_chance", 0.065)
-		#hitbox_damager.crit_chance = 0.065
+		sc.set_base_stat("HitboxDamager.crit_chance", 0.0)
 		
-func weaponCheck():
-	# after landing a hit shrink the offset
-	rotOffset -= 4.0
-	if aggroMode: # if aggromode is on, turn it off after refunding meter
-		#print('refunding')
-		meter_manager.gain_meter(30)
-		aggroModeController = false
+		$"../Visuals/Default".set_visual("Default")
+		#hitbox_damager.crit_chance = 0.065
+
 
 @onready var default: Sprite2D = $"../Visuals/Default/Default"
 @onready var visuals: VisualBody = $"../Visuals"
@@ -138,11 +153,12 @@ func beginWarp(): # begins casting the warp, tween and everything
 	tween.tween_property(visuals, 'modulate', Color(1.0, 1.0, 1.0, 1.0), 0.1)
 	await tween.finished
 	
-	$"../Visuals/Default".set_visual("Default")
 	
 	isWarping = false
 	hurt.texture = default_hurt.texture
 	warpCheckTimer.start()
+	
+	HitstopManager.set_histop(0.3)
 	
 func warp(enemy : BallBodyBase): #the actual teleport
 	aggroModeController = true # begin critWindow
@@ -150,9 +166,9 @@ func warp(enemy : BallBodyBase): #the actual teleport
 	aggro_timer.start()
 	
 	var minDist = 196
-	var angle = randf_range(0.0, TAU)
+	var angle = ball.global_position.direction_to(enemy.global_position)
 	
-	var offSet = Vector2.from_angle(angle) * minDist
+	var offSet = angle * minDist
 	
 	ball.stat_controller.set_base_stat("Ball.freeze", true)
 	await get_tree().physics_frame
@@ -160,20 +176,22 @@ func warp(enemy : BallBodyBase): #the actual teleport
 		ball.global_position = enemy.global_position + offSet
 	ball.stat_controller.set_base_stat("Ball.freeze", false)
 	
-	# change weapon angle to cone
-	#var dir = Global.dir_closest_ball(ball)
+	# change weapon angle to cone | commented out
 	var dir
 	if is_instance_valid(enemy):
 		dir = ball.global_position.direction_to(enemy.global_position)
 	else:
 		dir = ball.global_position.direction_to(Vector2(652.0, 512.0))
-	var enemyDir = rad_to_deg(dir.angle())
-	var randAngle = randf_range(enemyDir - rotOffset, enemyDir + rotOffset)
-	rotater.set_rotation_degrees(randAngle)
+
+	#var enemyDir = rad_to_deg(dir.angle())
+	#var randAngle = randf_range(enemyDir - rotOffset, enemyDir + rotOffset)
+	#rotater.set_rotation_degrees(randAngle)
+	
 	#print("rotater rotation is ", rotater.rotation," randAngle is ", randAngle)
 	#print("rotater rotation in degrees is ", rotater.rotation_degrees,)
 	#print("rotation range is currently ", enemyDir - rotOffset, 'to' , enemyDir + rotOffset)
-	meter_manager.lose_meter(25)
+	#meter_manager.lose_meter(25)
+
 	var randomNum = randi_range(1, 100)
 	if randomNum == 5:
 		hello.play()
@@ -184,11 +202,14 @@ func warp(enemy : BallBodyBase): #the actual teleport
 	# reset dmg reduction if doing normal warp
 	sc.set_base_stat("HitProcessor.damage_scale", 1.0)
 
-	# head towards enemy
-	ball.set_velocity(dir * (ball.get_velocity().length() + 180))
+	if is_instance_valid(enemy):
+		# head towards enemy
+		ball.set_velocity((enemy.get_velocity().normalized()*ball.get_velocity().length()))
 
 func endAggro(): # ends the crit window
 	aggroModeController = false
+	
+	$"../Visuals/Default".set_visual("Default")
 
 func castSuper():
 	if isCastingSuper:

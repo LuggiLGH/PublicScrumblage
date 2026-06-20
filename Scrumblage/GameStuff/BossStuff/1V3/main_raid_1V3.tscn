@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="5_spedn"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_jttai"]
+[ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_urx6i"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o44fx"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="7_x0y41"]
 [ext_resource type="PackedScene" uid="uid://81djs7rc148g" path="res://GameStuff/Beach_Assets/summer(Night)_background.tscn" id="8_0so2k"]
@@ -46,6 +47,9 @@ boss_res = ExtResource("2_uwdm0")
 ball1a_res = ExtResource("3_uwdm0")
 ball1b_res = ExtResource("4_uwdm0")
 ball1c_res = ExtResource("5_spedn")
+
+[node name="DamageRecorder" type="Node" parent="." unique_id=1418057878]
+script = ExtResource("6_urx6i")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=1188697596]
 script = ExtResource("6_jttai")

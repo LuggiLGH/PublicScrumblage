@@ -40,9 +40,9 @@ func _process(delta: float) -> void:
 	
 	value = fill_ratio * max_value
 	
-	if meter_manager.meter < 25:
-		texture_progress = UI_TOOTH_EMPTY
-		can_warp = false
-	else:
-		can_warp = true
-		texture_progress = UI_TOOTH
+	#if meter_manager.meter < 25:
+		#texture_progress = UI_TOOTH_EMPTY
+		#can_warp = false
+	#else:
+		#can_warp = true
+		#texture_progress = UI_TOOTH

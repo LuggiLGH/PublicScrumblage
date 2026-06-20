@@ -153,7 +153,7 @@ script = ExtResource("14_ttwil")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.9062069, 0.0662069, 0.037241377, 1)
+modulate = Color(0.93543077, 0.03844419, 0.0075136423, 1)
 grid_value = Vector2(0.94482756, 0)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]

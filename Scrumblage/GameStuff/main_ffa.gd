@@ -258,30 +258,36 @@ func winner_audio(p):
 
 
 func sound_names():
-	audio_stream_player.stream = p1["SFX_NAME"]
-	audio_stream_player.play()
-	await get_tree().create_timer(1).timeout
-	audio_stream_player.stream = VERSUS
-	audio_stream_player.play()
-	await get_tree().create_timer(0.8).timeout
+	#audio_stream_player.stream = p1["SFX_NAME"]
+	#audio_stream_player.play()
+	#await get_tree().create_timer(1).timeout
+	#audio_stream_player.stream = VERSUS
+	#audio_stream_player.play()
+	#await get_tree().create_timer(0.8).timeout
+	#
+	#audio_stream_player.stream = p2["SFX_NAME"]
+	#audio_stream_player.play()
+	#await get_tree().create_timer(1).timeout
+	#audio_stream_player.stream = VERSUS
+	#audio_stream_player.play()
+	#await get_tree().create_timer(0.8).timeout
+	#
+	#audio_stream_player.stream = p3["SFX_NAME"]
+	#audio_stream_player.play()
+	#await get_tree().create_timer(1).timeout
+	#audio_stream_player.stream = VERSUS
+	#audio_stream_player.play()
+	#await get_tree().create_timer(0.8).timeout
+	#
+	#audio_stream_player.stream = p4["SFX_NAME"]
+	#audio_stream_player.play()
+	#await get_tree().create_timer(1.1).timeout
 	
-	audio_stream_player.stream = p2["SFX_NAME"]
+	await get_tree().create_timer(0.4).timeout
+	audio_stream_player.stream = FFA
 	audio_stream_player.play()
-	await get_tree().create_timer(1).timeout
-	audio_stream_player.stream = VERSUS
-	audio_stream_player.play()
-	await get_tree().create_timer(0.8).timeout
-	
-	audio_stream_player.stream = p3["SFX_NAME"]
-	audio_stream_player.play()
-	await get_tree().create_timer(1).timeout
-	audio_stream_player.stream = VERSUS
-	audio_stream_player.play()
-	await get_tree().create_timer(0.8).timeout
-	
-	audio_stream_player.stream = p4["SFX_NAME"]
-	audio_stream_player.play()
-	await get_tree().create_timer(1.1).timeout
+	await get_tree().create_timer(1.8).timeout
+const FFA = preload("uid://dnq054dwobmnj")
 
 
 	

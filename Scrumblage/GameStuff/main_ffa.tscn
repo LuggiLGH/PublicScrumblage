@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://cj1r5h66i6jx3"]
 
 [ext_resource type="Script" uid="uid://ctmonysa1h70t" path="res://GameStuff/main_ffa.gd" id="1_knffn"]
-[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_d4edx"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_0kwm5"]
+[ext_resource type="PackedScene" uid="uid://b778wxqdi2emx" path="res://Balls/Fighters/Tsumi/ball_tsumi.tscn" id="2_coeju"]
+[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="3_hvge6"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
-[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="4_ppvn2"]
-[ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="5_gcfj0"]
+[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="4_mfegb"]
+[ext_resource type="PackedScene" uid="uid://c1brlbs5mrdl0" path="res://Balls/Fighters/Hyla/ball_hyla.tscn" id="5_d4edx"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_0kwm5"]
+[ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_coeju"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o3q2s"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_6awak"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="8_gcfj0"]
@@ -20,9 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="13_wrwy6"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="15_u15jl"]
 [ext_resource type="PackedScene" uid="uid://8g8eli0h57ig" path="res://GameStuff/VSFFA.tscn" id="17_coeju"]
-[ext_resource type="Script" uid="uid://bdcyhurqgtnl8" path="res://GameStuff/healthpack.gd" id="24_mfegb"]
-[ext_resource type="Texture2D" uid="uid://no40flgv05au" path="res://Assets/HealFrame.png" id="25_d4edx"]
-[ext_resource type="Texture2D" uid="uid://df0x5qx4hwj5h" path="res://Assets/Healthkit.png" id="26_f0wgs"]
+[ext_resource type="PackedScene" uid="uid://boqyjy5wlfsgt" path="res://GameStuff/healthpack.tscn" id="22_y40ek"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -50,15 +49,15 @@ size = Vector2(2180, 241.99992)
 font_size = 80
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_2erjc"]
-radius = 55.0
-
 [node name="MainFFA" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_knffn")
-ball3_res = ExtResource("2_d4edx")
-ball4_res = ExtResource("3_0kwm5")
-ball1_res = ExtResource("4_ppvn2")
-ball2_res = ExtResource("5_gcfj0")
+ball3_res = ExtResource("2_coeju")
+ball4_res = ExtResource("3_hvge6")
+ball1_res = ExtResource("4_mfegb")
+ball2_res = ExtResource("5_d4edx")
+
+[node name="DamageRecorder" type="Node" parent="." unique_id=1564526608]
+script = ExtResource("6_coeju")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=549631303]
 script = ExtResource("6_0kwm5")
@@ -320,39 +319,8 @@ position = Vector2(1008, 996)
 [node name="CritEffect" parent="." unique_id=507308382 instance=ExtResource("15_u15jl")]
 position = Vector2(508, -768)
 
-[node name="Healthpack" type="Node2D" parent="." unique_id=599414603]
+[node name="Healthpack" parent="." unique_id=732061734 instance=ExtResource("22_y40ek")]
 position = Vector2(651, 497)
-script = ExtResource("24_mfegb")
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="Healthpack" unique_id=1709939870]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -246.0
-offset_right = 250.0
-offset_bottom = 246.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.5, 0.5)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-value = 50.0
-fill_mode = 4
-texture_progress = ExtResource("25_d4edx")
-
-[node name="Pack" type="Sprite2D" parent="Healthpack" unique_id=1711045472]
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("26_f0wgs")
-
-[node name="Area2D" type="Area2D" parent="Healthpack/Pack" unique_id=204094800]
-scale = Vector2(1.3333334, 1.3333334)
-collision_layer = 0
-collision_mask = 16
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Healthpack/Pack/Area2D" unique_id=1841124787]
-shape = SubResource("CircleShape2D_2erjc")
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

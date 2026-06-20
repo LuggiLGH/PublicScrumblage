@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="4_owjxr"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="5_j00ph"]
+[ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_knh28"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="6_y6bsw"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="7_0p25n"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="10_dxr5s"]
@@ -54,6 +55,10 @@ ball1a_res = ExtResource("2_sc88k")
 ball1b_res = ExtResource("4_owjxr")
 ball2a_res = ExtResource("4_knh28")
 ball2b_res = ExtResource("3_knh28")
+
+[node name="DamageRecorder" type="Node" parent="." unique_id=1102797375]
+script = ExtResource("6_knh28")
+enabled = true
 
 [node name="MatchLooper" type="Node" parent="." unique_id=165501186]
 script = ExtResource("4_hn4vq")

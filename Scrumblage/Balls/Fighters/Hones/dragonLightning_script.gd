@@ -49,12 +49,8 @@ func hit_process(data):
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker == ball:
-		if !victim.is_in_group("Main"):
-			connected.emit(meter_gain * Global.ALT_SCALE, victim)
-				
-			return
-		#print(victim.global_position)
-		connected.emit(meter_gain, victim)
+		StatusEffectManager.set_effect(victim,"ELECTRO",3)
+		connected.emit(meter_gain*victim.get_value_scale(), victim)
 	set_dragon_dmg = false
 
 func delete():

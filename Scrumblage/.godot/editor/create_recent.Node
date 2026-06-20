@@ -1,3 +1,5 @@
+res://Balls/Fighters/Ball.gd
+RigidBody2D
 Node
 GPUParticlesCollisionHeightField3D
 Sprite2D
@@ -11,4 +13,3 @@ AudioStreamPlayer
 AnimationPlayer
 CPUParticles2D
 PointLight2D
-CollisionShape2D

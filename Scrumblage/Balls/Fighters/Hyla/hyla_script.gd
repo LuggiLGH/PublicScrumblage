@@ -18,8 +18,8 @@ func _ready():
 	EventManager.critted.connect(got_crit)
 	ball.bounce.connect(gain_speed)
 	hit_processor.damaged.connect(halt)
-	update_scale()
 	$GainHurt.gained.connect(update_scale.unbind(1))
+	update_scale()
 	
 	
 func powerup_boost(data):
@@ -64,17 +64,17 @@ func set_stack(val):
 		SoundQueue.play("res://Balls/Fighters/Hyla/HylaWoo.wav",1,1.15)
 	update_scale()
 	
-
+@onready var blabel = $"../StatsUI/BallStatDisplay/BLABEL"
 func update_scale():
 	if stack==max_stack:
-		$"../StatsUI/BallStatDisplay/BLABEL".text="MAX"
+		blabel.text="MAX"
 		sc.set_base_stat("ContactDamager.crit_chance",1.0)
 		sc.set_base_stat("ContactDamager.crit_multiplier",1.0)
 		sc.set_base_stat("ContactDamager.contact_damage",20)
 		after_imager.delay = 0.01
 	
 	else:
-		$"../StatsUI/BallStatDisplay/BLABEL".text=str(int(scale_val()*100))+"%"
+		blabel.text=str(int(scale_val()*100))+"%"
 		sc.set_base_stat("ContactDamager.crit_chance",0.0)
 		sc.set_base_stat("ContactDamager.contact_damage",2+4*pow(scale_val(),1.5))
 		after_imager.delay = 0.045
@@ -103,7 +103,6 @@ func activate():
 		clone.global_position+=rand_dir*35
 		clone.get_node("FroggyScript").hyla = ball
 		clone.ready.connect(move_ball.bind(clone))
-		ball.get_parent().call_deferred("add_child",clone)
 		
 	
 	for i in spawn_list:
