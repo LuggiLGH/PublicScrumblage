@@ -129,10 +129,9 @@ func lazer_process() -> void:
 				if body.active==false:
 					continue
 				body=body.ball
-			elif body is BallBodyBase:
-				body = result.collider
 			else:
-				continue
+				body = result.collider
+		
 			
 			detected.emit(body)
 			if ignore_tick.get(body, 0.0) > 0.0:

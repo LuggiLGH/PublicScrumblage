@@ -105,7 +105,7 @@ normalizer_rate = 9.0
 bounce_spin_boost = 0.0
 
 [node name="GrappleTransform" type="RemoteTransform2D" parent="Rotater" unique_id=1212145753]
-position = Vector2(152, 0)
+position = Vector2(138, 0)
 update_rotation = false
 update_scale = false
 
@@ -156,7 +156,7 @@ offset_bottom = 967.0
 texture = ExtResource("15_h2phi")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.72348416, 0.13950461, 0.740535, 1)
+modulate = Color(0.5287291, 0.18184532, 0.48399243, 1)
 grid_value = Vector2(0.3448276, 0.3586207)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]

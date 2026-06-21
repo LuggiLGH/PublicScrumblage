@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_wc7rv"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_7hujm"]
 [ext_resource type="Script" uid="uid://i3pds2rnxo5r" path="res://Balls/Fighters/Raylah/friendling_script.gd" id="2_vhl5o"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="3_7qwet"]
 [ext_resource type="Texture2D" uid="uid://be36eq0uqr5ya" path="res://Balls/Fighters/Raylah/Standard_Friendling_-_Deactivated.png" id="3_vhl5o"]
 [ext_resource type="Texture2D" uid="uid://bccjx3wyhcfrk" path="res://Balls/Fighters/Raylah/Standard_Friendling_-_Activated.png" id="4_7qwet"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="5_ntano"]
@@ -10,16 +11,22 @@
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="7_gfthh"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="8_iuh0u"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="9_083rq"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="10_ot6qq"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="11_vhl5o"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_7qwet"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_ntano"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_uuqa8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
 friction = 0.0
 bounce = 1.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_gfthh"]
+radius = 75.00667
+
 [node name="Friendling" type="RigidBody2D" unique_id=1796693387]
-collision_layer = 16
-collision_mask = 16
-mass = 21.0
+collision_layer = 16400
+collision_mask = 16400
+mass = 9.0
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
 can_sleep = false
@@ -35,10 +42,20 @@ groups = Array[String](["Projectile"])
 velocity = 200.0
 bounce_speed_boost = 0.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
-wall_collide = false
+ball_collide = false
 
 [node name="FriendlingScript" type="Node" parent="." unique_id=1904802406]
 script = ExtResource("2_vhl5o")
+damage = 3.0
+
+[node name="AfterImager" type="Node" parent="FriendlingScript" unique_id=1479038556 node_paths=PackedStringArray("behav_script", "visual")]
+script = ExtResource("3_7qwet")
+active = false
+behav_script = NodePath("..")
+visual = NodePath("../../Visuals")
+delay = 0.05
+shrink_scale = 1.0
+duration = 0.4
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_7hujm")]
 ball = NodePath("..")
@@ -49,8 +66,16 @@ ball = NodePath("../..")
 [node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
 hurt_switch = false
 
-[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("3_vhl5o")
+[node name="Progress" type="TextureProgressBar" parent="Visuals/Default/Default" parent_id_path=PackedInt32Array(487229136, 550018196) index="0" unique_id=1161539125]
+offset_left = -127.27269
+offset_top = -127.27275
+offset_right = 127.72731
+offset_bottom = 127.72725
+value = 50.0
+fill_mode = 4
+texture_under = ExtResource("3_vhl5o")
+texture_progress = ExtResource("3_vhl5o")
+tint_under = Color(0.28778416, 0.28778404, 0.287784, 1)
 
 [node name="Awaken" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=963425528]
 visible = false
@@ -76,14 +101,37 @@ ball = NodePath("..")
 immune = true
 crit_immune = true
 
-[node name="ContactDamager" type="Node" parent="." unique_id=794928442 node_paths=PackedStringArray("ball")]
-script = ExtResource("10_ot6qq")
-enabled = false
+[node name="Scaler" type="Node2D" parent="." unique_id=2068021685 node_paths=PackedStringArray("ball")]
+script = ExtResource("11_vhl5o")
 ball = NodePath("..")
-contact_damage = 5.0
-knockback = 35.0
-self_knockback = 25.0
+
+[node name="WeaponHitbox" parent="Scaler" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("12_7qwet")]
+collision_layer = 0
+collision_mask = 32
+ball = NodePath("../..")
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/WeaponHitbox" unique_id=1325503818]
+shape = SubResource("CircleShape2D_gfthh")
+debug_color = Color(0.9871281, 0, 0.32127082, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="Scaler/WeaponHitbox" unique_id=855284402 node_paths=PackedStringArray("ball")]
+script = ExtResource("13_ntano")
+ball = NodePath("../../..")
+ignore_clash = true
+
+[node name="HitboxDamager" type="Node" parent="Scaler/WeaponHitbox" unique_id=573332402 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_uuqa8")
+ball = NodePath("../../..")
+damage = 1.0
+knockback = 200.0
+self_knockback = 0.0
+crit_chance = 0.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Scaler/WeaponHitbox" to="Scaler/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Scaler/WeaponHitbox" to="Scaler/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Scaler/WeaponHitbox" to="Scaler/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Scaler/WeaponHitbox" to="Scaler/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="Visuals"]

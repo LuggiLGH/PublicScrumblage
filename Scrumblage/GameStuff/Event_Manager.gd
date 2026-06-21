@@ -29,6 +29,7 @@ signal round_start
 signal round_end
 signal won
 signal winners
+signal lock_health
 
 ## Emits when a special move triggers
 signal s_move
@@ -171,6 +172,7 @@ func something_died():
 	
 	if team_check_dict.size()<=1:
 		won.emit()
+		lock_health.emit()
 		winners.emit(get_tree().get_nodes_in_group("Main"))
 		MusicManager.stop_music()
 		round_ongoing=false
@@ -183,6 +185,7 @@ func _process(delta):
 		
 		round_time=0.0
 		round_end.emit()
+		lock_health.emit()
 		HitstopManager.set_histop(99999)
 		SoundQueue.play("res://Sounds/foul-short-wet-whistle-fx_C_minor.wav",1.2,1)
 	

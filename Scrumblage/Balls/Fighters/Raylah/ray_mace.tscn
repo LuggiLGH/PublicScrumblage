@@ -3,25 +3,32 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_h5ex5"]
 [ext_resource type="Script" uid="uid://i3pds2rnxo5r" path="res://Balls/Fighters/Raylah/friendling_script.gd" id="2_w17x5"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="3_0l2ow"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="3_w17x5"]
 [ext_resource type="Texture2D" uid="uid://dwtrljjqusn8t" path="res://Balls/Fighters/Raylah/Mace_-_Deactivated.png" id="4_yxfsu"]
 [ext_resource type="Texture2D" uid="uid://c0adevcsklt0j" path="res://Balls/Fighters/Raylah/Mace_-_Activated.png" id="5_qjajk"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="6_6nyxu"]
 [ext_resource type="Texture2D" uid="uid://c3dxqdhiqepkd" path="res://Balls/Fighters/Mandalyn/mandalynfist.png" id="7_ggrtv"]
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="8_o8q1s"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="9_a4wgv"]
-[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="10_jt62b"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="10_h5ex5"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_w17x5"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_0l2ow"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_1ac5k"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
 friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
+radius = 68.007355
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cxg17"]
 radius = 75.0
 
 [node name="Friendling" type="RigidBody2D" unique_id=1796693387]
-collision_layer = 16
-collision_mask = 16
-mass = 21.0
+collision_layer = 16400
+collision_mask = 16400
+mass = 9.0
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
 can_sleep = false
@@ -36,14 +43,28 @@ ball_scale = 0.01
 groups = Array[String](["Projectile"])
 velocity = 200.0
 bounce_speed_boost = 0.0
+normalizer_speed_down = 25.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
-wall_collide = false
+ball_collide = false
 
 [node name="FriendlingScript" type="Node" parent="." unique_id=1904802406]
 script = ExtResource("2_w17x5")
-thrown_velocity = 900.0
+thrown_velocity = 1650.0
 bounce_to_enemy = true
-damage = 8.0
+damage = 4.0
+stun = true
+cooldown = 24
+awake_bump = true
+throw_mass = 12.0
+
+[node name="AfterImager" type="Node" parent="FriendlingScript" unique_id=1435498525 node_paths=PackedStringArray("behav_script", "visual")]
+script = ExtResource("3_w17x5")
+active = false
+behav_script = NodePath("..")
+visual = NodePath("../../Visuals")
+delay = 0.05
+shrink_scale = 1.0
+duration = 0.4
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("3_0l2ow")]
 ball = NodePath("..")
@@ -54,8 +75,16 @@ ball = NodePath("../..")
 [node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
 hurt_switch = false
 
-[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("4_yxfsu")
+[node name="Progress" type="TextureProgressBar" parent="Visuals/Default/Default" parent_id_path=PackedInt32Array(487229136, 550018196) index="0" unique_id=522818093]
+offset_left = -172.72726
+offset_top = -172.72726
+offset_right = 174.27274
+offset_bottom = 175.27274
+value = 50.0
+fill_mode = 4
+texture_under = ExtResource("4_yxfsu")
+texture_progress = ExtResource("4_yxfsu")
+tint_under = Color(0.28778416, 0.28778404, 0.287784, 1)
 
 [node name="Awaken" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=963425528]
 visible = false
@@ -81,14 +110,37 @@ ball = NodePath("..")
 immune = true
 crit_immune = true
 
-[node name="ContactDamager" type="Node" parent="." unique_id=1642846782 node_paths=PackedStringArray("ball")]
-script = ExtResource("10_jt62b")
+[node name="Scaler" type="Node2D" parent="." unique_id=1396460766 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_h5ex5")
 ball = NodePath("..")
-contact_damage = 2.0
-knockback = 100.0
-self_knockback = 65.0
-crit_multiplier = 1.0
+
+[node name="WeaponHitbox" parent="Scaler" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("11_w17x5")]
+collision_layer = 0
+collision_mask = 32
+ball = NodePath("../..")
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/WeaponHitbox" unique_id=1181797552]
+shape = SubResource("CircleShape2D_cxg17")
+debug_color = Color(0.9871281, 0, 0.32127082, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="Scaler/WeaponHitbox" unique_id=1964002329 node_paths=PackedStringArray("ball")]
+script = ExtResource("12_0l2ow")
+ball = NodePath("../../..")
+ignore_clash = true
+
+[node name="HitboxDamager" type="Node" parent="Scaler/WeaponHitbox" unique_id=141052763 node_paths=PackedStringArray("ball")]
+script = ExtResource("13_1ac5k")
+ball = NodePath("../../..")
+damage = 1.0
+knockback = 200.0
+self_knockback = 0.0
+crit_chance = 0.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Scaler/WeaponHitbox" to="Scaler/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Scaler/WeaponHitbox" to="Scaler/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Scaler/WeaponHitbox" to="Scaler/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Scaler/WeaponHitbox" to="Scaler/WeaponHitbox" method="_on_body_exited"]
 
 [editable path="Visuals"]

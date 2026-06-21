@@ -1,6 +1,7 @@
-res://Balls/Fighters/Ball.gd
-RigidBody2D
 Node
+TextureProgressBar
+Node2D
+RigidBody2D
 GPUParticlesCollisionHeightField3D
 Sprite2D
 Control
@@ -8,8 +9,6 @@ CanvasLayer
 TextureRect
 GPUParticles2D
 Label
-Node2D
 AudioStreamPlayer
 AnimationPlayer
 CPUParticles2D
-PointLight2D

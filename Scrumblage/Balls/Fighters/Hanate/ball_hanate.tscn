@@ -130,7 +130,7 @@ colors = PackedColorArray(1, 1, 1, 0, 0.8599544, 0.9383686, 0.99999994, 1, 0.538
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.17254902)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ngm6x"]
-size = Vector2(48, 139)
+size = Vector2(30, 139)
 
 [sub_resource type="Curve" id="Curve_mcqm2"]
 _data = [Vector2(0, 0.50064033), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -665,7 +665,7 @@ scale_amount_curve = SubResource("Curve_yu6du")
 color = Color(1, 1, 1, 0.5137255)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=59426571]
-position = Vector2(-17.04, -0.5)
+position = Vector2(-8.040001, -0.5)
 shape = SubResource("RectangleShape2D_ngm6x")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1414683577 node_paths=PackedStringArray("ball")]

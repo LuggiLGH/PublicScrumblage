@@ -63,7 +63,7 @@ func _ready():
 	stat_controller.set_base_stat("HitProcessor.knockback_scale",knockback_scale)
 	stat_controller.add_alias("HitProcessor.knockback_scale", "HitProcessor.knockback_scale")
 	
-	EventManager.round_end.connect(lock_health)
+	EventManager.lock_health.connect(lock_health)
 	
 func lock_health():
 	health_lock=true
