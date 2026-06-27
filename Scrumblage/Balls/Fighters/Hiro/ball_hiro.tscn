@@ -18,7 +18,6 @@
 [ext_resource type="Texture2D" uid="uid://csvh8kju06jgf" path="res://Balls/Fighters/Hiro/Hiro_Clack_Summer2.png" id="11_jbhet"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_wbdh0"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="12_ukl1q"]
-[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="15_qfl7y"]
 [ext_resource type="Texture2D" uid="uid://vorlqay01uib" path="res://Balls/Fighters/Hiro/Hiro_ClackSword.png" id="15_wbdh0"]
 [ext_resource type="Texture2D" uid="uid://bkdfbtjspssit" path="res://Balls/Fighters/Hiro/Hiro_ClackSwordAlt.png" id="16_8tmth"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="17_4k2pq"]
@@ -30,6 +29,7 @@
 [ext_resource type="AudioStream" uid="uid://btkuheiskvgvm" path="res://Balls/Fighters/Hiro/name_hiro.wav" id="21_g66e7"]
 [ext_resource type="Texture2D" uid="uid://cff4o5iarppwj" path="res://Balls/Fighters/Hiro/Hiro_ClackSummer_SwordAlt.png" id="21_jbhet"]
 [ext_resource type="Texture2D" uid="uid://bq72duerxqck7" path="res://Balls/Fighters/Hiro/Hiro_ClackVSArt.png" id="22_g66e7"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="24_kjal8"]
 [ext_resource type="Texture2D" uid="uid://dttqmq1865i83" path="res://Balls/Fighters/Hiro/Hiro_Clack_SummerVSArt.png" id="32_qq6yu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -136,6 +136,7 @@ ball = NodePath("../../../../..")
 script = ExtResource("3_sedt1")
 ball = NodePath("../../../../..")
 id = "Sword"
+damage = 3.0
 crit_chance = 0.05
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
@@ -176,7 +177,8 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("21_jbhet")
 })
 
-[node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("15_qfl7y")]
+[node name="Aggressive" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
+script = ExtResource("24_kjal8")
 ball = NodePath("..")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
@@ -249,7 +251,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.5218597, 0.987264, 0.35702246, 1)
+modulate = Color(0.4734795, 0.8283057, 0.355465, 1)
 grid_value = Vector2(-0.6689655, -0.64827585)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

@@ -2,7 +2,7 @@ extends BehaviourScript
 @onready var default: Node2D = $"../Visuals/Default"
 var awoken = false
 var b_scale :float= 0.01
-@export var thrown_velocity:float=1100
+@export var thrown_velocity:float=1200
 @export var bounce_to_enemy:bool=false
 @export var damage:float=5
 @export var crit:bool=false
@@ -14,6 +14,7 @@ var sleeping = true
 @onready var after_imager: Node = $AfterImager
 @export var throw_mass:float =6
 var cd:float = 0.0
+
 func _ready():
 	super()
 	sleep()
@@ -21,16 +22,21 @@ func _ready():
 	ball.bounce_ball.connect(bounce_awaken)
 
 func bounce_awaken(_ball):
-	if !awake_bump:
-		return
+	
 	if awoken==false:
 		return
 	if _ball.team==ball.team and creator_script == _ball.behaviour_script.creator_script:
+		if !awake_bump:
+			sleep()
+		
+		_ball.behaviour_script.unsleep()
 		_ball.behaviour_script.thrown()
 		await get_tree().physics_frame
 		_ball.set_velocity(_ball.get_velocity().normalized()*thrown_velocity)
+		
 
 func sleep():
+	ball.bounce_sfx=""
 	after_imager.active=false
 	sc.set_base_stat("Ball.mass",2)
 	ball.set_collision_mask_value(15,true)
@@ -48,7 +54,7 @@ func sleep():
 	sc.set_base_stat("Ball.velocity",200)
 
 func unsleep():
-	
+	ball.bounce_sfx="res://Sounds/heavy_bounce.wav"
 	sc.set_base_stat("Ball.normalizer_speed_down",50)
 	sc.set_base_stat("Ball.mass",2)
 	ball.set_collision_mask_value(15,false)

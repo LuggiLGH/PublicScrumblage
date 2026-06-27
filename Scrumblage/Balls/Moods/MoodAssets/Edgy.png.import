@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nfsqugajo84a"
-path="res://.godot/imported/Cautious.png-0e56f522f00127c7d2736c80df82b3f5.ctex"
+uid="uid://b76jbamupptfs"
+path="res://.godot/imported/Edgy.png-0d03cf6bb193cc1f89dd5bd6ab8db393.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Moods/Cautious.png"
-dest_files=["res://.godot/imported/Cautious.png-0e56f522f00127c7d2736c80df82b3f5.ctex"]
+source_file="res://Balls/Moods/MoodAssets/Edgy.png"
+dest_files=["res://.godot/imported/Edgy.png-0d03cf6bb193cc1f89dd5bd6ab8db393.ctex"]
 
 [params]
 

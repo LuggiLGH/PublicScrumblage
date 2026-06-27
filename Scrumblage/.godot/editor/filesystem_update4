@@ -1,7 +1,12 @@
-res://Balls/Fighters/Raylah/ball_raylah.tscn
+res://GameStuff/main.tscn
 res://Balls/Effects/Petrify/petrify.gdshader
 res://Fonts/SketchFont.tres
 res://Balls/Fighters/Kordell/ball_kordell.tres
 res://GameStuff/main.gdshader
-res://GameStuff/Event_Manager.gd
-res://Balls/Fighters/hit_processor.gd
+res://default_bus_layout.tres
+res://Balls/Fighters/Hiro/ball_hiro.tscn
+res://Balls/Fighters/Hiro/hiro_script.gd
+res://Balls/Fighters/Raylah/friendling_script.gd
+res://Balls/Fighters/Raylah/ray_friend.tscn
+res://Balls/Fighters/Raylah/ray_mace.tscn
+res://Balls/Fighters/Thong/ball_thong.tscn

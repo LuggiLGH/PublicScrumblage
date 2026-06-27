@@ -65,6 +65,7 @@ visual = NodePath("../../Visuals")
 delay = 0.05
 shrink_scale = 1.0
 duration = 0.4
+starting_a = 0.7
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("3_0l2ow")]
 ball = NodePath("..")
