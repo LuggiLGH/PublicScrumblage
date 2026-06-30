@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bc2sc2ev4xoo3" path="res://Balls/Fighters/Hanate/Textures/HanateStar.png" id="7_hjhv8"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_leuwh"]
 [ext_resource type="Texture2D" uid="uid://sjaicrtdnwlj" path="res://Balls/Fighters/Hanate/Textures/HanateFlash.png" id="8_mv1d2"]
-[ext_resource type="Texture2D" uid="uid://bax5gw1d5nxxj" path="res://Balls/Fighters/Hanate/Textures/Default/HanateHurt_Super.png" id="9_1dqvo"]
+[ext_resource type="Texture2D" uid="uid://lypsir6yx4wv" path="res://Balls/Fighters/Hanate/Textures/Default/HanateHurt.png" id="9_1dqvo"]
 [ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="10_mv1d2"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="11_7i8in"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="12_rio55"]

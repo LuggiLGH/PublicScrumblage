@@ -11,3 +11,4 @@ res://GameStuff/main.tscn
 res://Balls/Fighters/Hanate/ball_hanate.tscn
 res://Balls/Fighters/Hanate/SUPERhanate_script.gd
 res://Balls/Fighters/Hanate/super_hanate.tscn
+res://Balls/Components/after_imager_sb.tscn
