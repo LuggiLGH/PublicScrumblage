@@ -5,3 +5,7 @@ res://Balls/Fighters/Kordell/ball_kordell.tres
 res://GameStuff/main.gdshader
 res://Balls/Fighters/Mandalyn/super_mandalyn.tscn
 res://Balls/Fighters/Mandalyn/super_mandalyn_script.gd
+res://GameStuff/main_team.tscn
+res://Balls/Fighters/Hanate/ball_hanateSUPER.tscn
+res://GameStuff/main.tscn
+res://Balls/Fighters/Hanate/ball_hanate.tscn
