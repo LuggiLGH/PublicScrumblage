@@ -39,6 +39,7 @@
 [ext_resource type="AudioStream" uid="uid://dh4kp6ah4dcmj" path="res://Balls/Fighters/Hanate/Sounds/hanate_beam_loop.wav" id="34_wlq3w"]
 [ext_resource type="AudioStream" uid="uid://dk6srl0dminnl" path="res://Balls/Fighters/Hanate/Sounds/name_hanate.wav" id="36_mp6jf"]
 [ext_resource type="Texture2D" uid="uid://hsschdbhhwwn" path="res://Balls/Fighters/Hanate/Textures/Default/HanateVS_Super.png" id="37_5tenb"]
+[ext_resource type="PackedScene" uid="uid://bswgwnt11dnq2" path="res://Balls/Components/VSAfter.tscn" id="37_c6prj"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="40_vfp45"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -161,9 +162,6 @@ colors = PackedColorArray(1, 1, 1, 0.68235296, 1, 1, 1, 0)
 _data = [Vector2(0, 0.68777287), 0.0, 0.0, 0, 0, Vector2(0.08913649, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="Gradient" id="Gradient_5o3b8"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
 [sub_resource type="Animation" id="Animation_j7bam"]
 resource_name = "Boom"
 step = 0.041666668
@@ -249,7 +247,7 @@ speed = 70.0
 [node name="Autogain" type="Node" parent="HanateScript" unique_id=433179568 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_y88ym")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 20.0
+gain_rate = 17.5
 
 [node name="Afterimager" type="Node" parent="HanateScript" unique_id=102310283 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_afos1")
@@ -510,7 +508,7 @@ self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.0
 hitstop_scale = 0.1
-hurt_sfx = "uid://bmij1lue6wd0"
+hurt_sfx = "uid://bs1fsy6346440"
 stat_name = "LazerDamager"
 
 [node name="ColorRect2" type="ColorRect" parent="Rotater/LazerArea" unique_id=1713261909]
@@ -870,28 +868,18 @@ splasharts = {
 "Default": NodePath("TextureRect")
 }
 
-[node name="SuperAura" type="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=565863486]
-light_mask = 0
-position = Vector2(-8, 391)
-amount = 3
-texture = ExtResource("37_5tenb")
-lifetime = 0.74
-speed_scale = 1.39
-local_coords = true
-draw_order = 1
-direction = Vector2(0, 0)
-spread = 0.0
-gravity = Vector2(0, -980)
-color = Color(0.8247503, 1.2007278, 1.8989718, 1)
-color_ramp = SubResource("Gradient_5o3b8")
-
-[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1997730014]
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -617.0
 offset_top = -452.0
 offset_right = 598.01
 offset_bottom = 1138.0
 texture = ExtResource("37_5tenb")
 expand_mode = 3
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=561303567 instance=ExtResource("37_c6prj")]
+position = Vector2(607.0002, 795)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("37_5tenb")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.19384426, 0.19384426, 0.8598895, 1)
@@ -931,12 +919,10 @@ libraries/ = SubResource("AnimationLibrary_flx30")
 [node name="LazerStart" type="AudioStreamPlayer2D" parent="." unique_id=1900402326]
 stream = ExtResource("33_d7abn")
 volume_db = 5.0
-area_mask = 0
 
 [node name="LazerLoop" type="AudioStreamPlayer2D" parent="." unique_id=199009865]
 stream = ExtResource("34_wlq3w")
 volume_db = 5.0
-area_mask = 0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
