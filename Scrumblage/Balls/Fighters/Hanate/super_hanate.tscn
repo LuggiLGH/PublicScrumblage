@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://b5v5kr1ai0cy"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_tlwq3"]
-[ext_resource type="Script" path="res://Balls/Fighters/Hanate/SUPERhanate_script.gd" id="2_878xu"]
+[ext_resource type="Script" uid="uid://c5wcbf8wx66or" path="res://Balls/Fighters/Hanate/SUPERhanate_script.gd" id="2_878xu"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_y88ym"]
 [ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_afos1"]
+[ext_resource type="PackedScene" uid="uid://csci2dfu7cv2n" path="res://Balls/Components/after_imager_sb.tscn" id="5_l063o"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_xiei4"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_7yjam"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_esh7s"]
@@ -250,12 +251,17 @@ script = ExtResource("3_y88ym")
 meter_manager = NodePath("../../MeterManager")
 gain_rate = 20.0
 
-[node name="Afterimager" type="Node" parent="HanateScript" unique_id=102310283 node_paths=PackedStringArray("visual")]
+[node name="Afterimager" type="Node" parent="HanateScript" unique_id=102310283 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_afos1")
 active = false
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.04
 starting_a = 0.8
+
+[node name="AfterImager" parent="HanateScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("5_l063o")]
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=365402452 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_xiei4")
@@ -835,8 +841,7 @@ offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="1" unique_id=1921250255]
-scale = Vector2(0.74, 1)
-text = "SUPER HANATE THE COSMIC MAGE"
+text = "COSMIC MAGE HANATE"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
 text = "At full meter, she will cast one of 3 random spells. Starts at max power."
@@ -860,7 +865,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1663641561, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("36_mp6jf")
-name_text = "Super-Hanate"
+name_text = "Hanate★"
 splasharts = {
 "Default": NodePath("TextureRect")
 }

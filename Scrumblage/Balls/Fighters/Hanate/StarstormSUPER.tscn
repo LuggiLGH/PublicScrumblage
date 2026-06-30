@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bvmu0inva51rb"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_qqn8a"]
-[ext_resource type="Script" uid="uid://djodl53vn6xuc" path="res://Balls/Fighters/SuperHanate/starstormSUPER_script.gd" id="2_x3eoh"]
+[ext_resource type="Script" path="res://Balls/Fighters/Hanate/starstormSUPER_script.gd" id="2_x3eoh"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_8xu0w"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="5_r4m70"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="6_5bcpc"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_swg8c"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="6_x3eoh"]
-[ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/SuperHanate/Textures/OutlinedCircle.png" id="7_mulfl"]
+[ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="7_mulfl"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0

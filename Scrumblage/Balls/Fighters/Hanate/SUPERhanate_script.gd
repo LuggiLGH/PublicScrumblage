@@ -413,8 +413,8 @@ func shoot():
 			return
 	shoot_end()
 
-var star_res = load("res://Balls/Fighters/SuperHanate/StarstormSUPER.tscn")
-var shootPart_res = load("res://Balls/Fighters/SuperHanate/Particles/StarStormShootSUPER.tscn")
+var star_res = load("res://Balls/Fighters/Hanate/StarstormSUPER.tscn")
+var shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShootSUPER.tscn")
 
 func shoot_star():
 	SoundQueue.play("uid://d2l7fdjl003uj", 1.0, 0.45)

@@ -260,9 +260,10 @@ script = ExtResource("4_vrvmm")
 meter_manager = NodePath("../../MeterManager")
 gain_rate = 10.0
 
-[node name="Afterimager" type="Node" parent="HanateScript" unique_id=102310283 node_paths=PackedStringArray("visual")]
+[node name="Afterimager" type="Node" parent="HanateScript" unique_id=102310283 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("5_eqj4r")
 active = false
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.04
 starting_a = 0.8
