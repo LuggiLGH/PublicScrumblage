@@ -113,6 +113,16 @@ func hit_reg(data):
 	var vfx_particle_dir = data.get("VFX_PARTICLE_DIRECTION",Vector2.RIGHT)
 	dmg=min(dmg,damage_cap)
 	
+	if stat_controller.get_stat("HealthManager.overhealth")!=null:
+		var oh = stat_controller.get_stat("HealthManager.overhealth")
+		if oh>0:
+			knockback_scale=knockback_scale * (min(oh,10)/10)
+	
+	if stat_controller.get_stat("HealthManager.armor")!=null:
+		if stat_controller.get_stat("HealthManager.armor")>0:
+			knockback_scale=0.0
+	
+	
 	##Check if victim is ball
 	if victim==ball:
 		

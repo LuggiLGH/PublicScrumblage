@@ -31,7 +31,15 @@ const AND = preload("uid://csfd6l238pnnv")
 @onready var vs_spawn_2a = $VS/VsSpawn2a
 @onready var vs_spawn_2b = $VS/VsSpawn2b
 
-const WIN_BUBBLE_TEAM = preload("uid://bg42ux7vs0uyj") 
+const WIN_BUBBLE_TEAM = preload("uid://bg42ux7vs0uyj")
+
+# Returns true if a team has only one character
+func team1_is_solo() -> bool:
+	return ball1a_res != null and ball1b_res == null
+
+func team2_is_solo() -> bool:
+	return ball2a_res != null and ball2b_res == null
+
 
 func _ready():
 	VERSUS = load("res://Sounds/TeamAudio/versus.wav")
@@ -40,9 +48,8 @@ func _ready():
 	Global.game_mode = Global.GAME_MODES.DUO
 	EventManager.round_time = 123
 	hor_offseter += 75
-	offseter += 15
+	offseter += 20
 	Global.team_fight = true
-
 
 	$VS.visible = true
 
@@ -92,14 +99,30 @@ func setup_players():
 
 func setup_stats():
 	var counter := 0
-
-	for i in get_tree().get_nodes_in_group("BStats"):
-		i.get_node("DescriptionBox").visible = false
-
-	for i in get_tree().get_nodes_in_group("BStats"):
-		i.reparent(arena)
-		i.scale = Vector2(1, 1) * 1.1
-		i.global_position = b_stat_marker.global_position + Vector2(
+	var list = get_tree().get_nodes_in_group("BStats")
+	
+	
+	if team1_is_solo():
+		list.insert(1,null)
+		
+	for i in list.size():
+		if list[i]==null:
+			counter+=1
+			continue
+		
+		var dont_hide=false
+		if i<2:
+			if team1_is_solo():
+				dont_hide=true
+		else:
+			if team2_is_solo():
+				dont_hide=true
+				
+		if dont_hide==false:
+			list[i].get_node("DescriptionBox").visible = false
+		list[i].reparent(arena)
+		list[i].scale = Vector2(1, 1) * 1.1
+		list[i].global_position = b_stat_marker.global_position + Vector2(
 			(counter / 2) * hor_offseter,
 			floor(counter % 2) * offseter
 		)
@@ -107,124 +130,128 @@ func setup_stats():
 
 
 func setup_splash_arts(arts):
-	arts[0].reparent(flame_left)
-	arts[1].reparent(flame_left)
-	arts[2].reparent(flame_right)
-	arts[3].reparent(flame_right)
+	# Team 1 side
+	if team1_is_solo():
+		arts[0].reparent(flame_left)
+		arts[0].rotation = -flame_left.rotation
+		arts[0].global_position = vs_spawn_1a.global_position
+		if arts[0].alignment_chart:
+			arts[0].alignment_chart.global_position = $VS/Left/ACMarker.global_position
+	else:
+		arts[0].reparent(flame_left)
+		arts[1].reparent(flame_left)
+		arts[0].rotation = -flame_left.rotation
+		arts[1].rotation = -flame_left.rotation
+		arts[0].global_position = vs_spawn_1a.global_position
+		arts[1].global_position = vs_spawn_1b.global_position
+	for art in arts:
+		if art.alignment_chart:
+			art.alignment_chart.queue_free()
 
-	arts[0].rotation = -flame_left.rotation
-	arts[1].rotation = -flame_left.rotation
-	arts[2].rotation = -flame_right.rotation
-	arts[3].rotation = -flame_right.rotation
+	# Team 2 side — index offset depends on team 1 size
+	var t2_offset = 1 if team1_is_solo() else 2
 
-	arts[0].global_position = vs_spawn_1a.global_position
-	arts[1].global_position = vs_spawn_1b.global_position
-	arts[2].global_position = vs_spawn_2a.global_position
-	arts[3].global_position = vs_spawn_2b.global_position
-
+	if team2_is_solo():
+		arts[t2_offset].reparent(flame_right)
+		arts[t2_offset].rotation = -flame_right.rotation
+		arts[t2_offset].global_position = vs_spawn_2a.global_position
+		if arts[t2_offset].alignment_chart:
+			arts[t2_offset].alignment_chart.global_position = $VS/Right/ACMarker.global_position
+	else:
+		arts[t2_offset].reparent(flame_right)
+		arts[t2_offset + 1].reparent(flame_right)
+		arts[t2_offset].rotation = -flame_right.rotation
+		arts[t2_offset + 1].rotation = -flame_right.rotation
+		arts[t2_offset].global_position = vs_spawn_2a.global_position
+		arts[t2_offset + 1].global_position = vs_spawn_2b.global_position
 	for art in arts:
 		if art.alignment_chart:
 			art.alignment_chart.queue_free()
 
 
 func setup_names(arts):
-	$VS/Left/SplashName.text = team1_name.to_upper()
-	$VS/Right/SplashName.text = team2_name.to_upper()
-	
-	return
+	# Solo side: use the character's own name_text just like VSBase does
+	if team1_is_solo():
+		$VS/Left/SplashName.text = arts[0].name_text.to_upper()
+	else:
+		$VS/Left/SplashName.text = team1_name.to_upper()
+
+	var t2_offset = 1 if team1_is_solo() else 2
+	if team2_is_solo():
+		$VS/Right/SplashName.text = arts[t2_offset].name_text.to_upper()
+	else:
+		$VS/Right/SplashName.text = team2_name.to_upper()
 
 
 func setup_quotes():
-	# check dictionary for the teamname set
-	var team1_data = find_team_data(ball1a_res.resource_path,ball1b_res.resource_path)
-	var team2_data = find_team_data(ball2a_res.resource_path,ball2b_res.resource_path)
+	var team1_data = null if team1_is_solo() else find_team_data(ball1a_res.resource_path, ball1b_res.resource_path)
+	var team2_data = null if team2_is_solo() else find_team_data(ball2a_res.resource_path, ball2b_res.resource_path)
 
-
-	if team1_data!=null:
-		#print("team1 found, adding quote")
-		var team_quote : Node2D
-
-		var lines = team1_data["lines"]
-		var line_amount : int = team1_data["line_amount"]
-		
-		team1_audio = team1_data["team_audio"]
-		team1_name = team1_data["team_name"]
-
-		team_quote = WIN_BUBBLE_TEAM.instantiate()
-		
-		var line_nodes = [team_quote.get_node("Description"), team_quote.get_node("Description2")]
-		
-		if line_amount == 2:
-			for i in range(line_amount):
-				var line = lines[i]
-				line_nodes[i].text = line["line"]
-				line_nodes[i].modulate = team1_data[line["color"]]
-		elif line_amount > 2:
-			for x in range(line_amount - 2): # add new nodes
-				var new_line_node = line_nodes[0].duplicate()
-				team_quote.add_child(new_line_node)
-				line_nodes.append(new_line_node)
-			# adjust team quote size and line positioning
-			var box = team_quote.get_node("Box")
-			box.scale.y = 2.683 + ((line_amount - 2) * 0.3) 
-			for i in range(line_amount):
-				var line = lines[i]
-				if line_amount == 3:
-					line_nodes[i].position = Vector2(-281.0, -187.0 + (i * 100.0))
-				elif line_amount >= 4:
-					line_nodes[i].position = Vector2(-281.0, -235.0 + (i * 105.0))
-				line_nodes[i].text = line["line"]
-				line_nodes[i].modulate = team1_data[line["color"]]
-
+	# Team 1 quote
+	if team1_is_solo():
+		# VSBase behaviour: WinQuote nodes are already in the scene, nothing to instantiate
+		var solo_quotes = get_tree().get_nodes_in_group("WinQuote")
+		if solo_quotes.size() > 0:
+			solo_quotes[0].global_position = $WinQuoteRight.global_position
+			quotes.append(solo_quotes[0])
+	elif team1_data != null:
+		var team_quote = _build_team_quote(team1_data)
+		team1_audio = team1_data.get("team_audio", "")
+		team1_name  = team1_data.get("team_name", team1_name)
 		$WinQuoteRight.add_child(team_quote)
 		quotes.append(team_quote)
-		
-	if team2_data!=null: # there's prob be a better way to handle this , not sure tho :O
-		#print("team2 found, adding quote")
-		var team_quote : Node2D
 
-		var lines = team2_data["lines"]
-		var line_amount : int = team2_data["line_amount"]
-		team2_name = team2_data["team_name"]
-		
-		team2_audio = team2_data["team_audio"]
-		team_quote = WIN_BUBBLE_TEAM.instantiate()
-		
-		var line_nodes = [team_quote.get_node("Description"), team_quote.get_node("Description2")]
-		
-		if line_amount == 2:
-			for i in range(line_amount):
-				var line = lines[i]
-				line_nodes[i].text = line["line"]
-				line_nodes[i].modulate = team2_data[line["color"]]
-		elif line_amount > 2:
-			for x in range(line_amount - 2): # add new nodes
-				var new_line_node = line_nodes[0].duplicate()
-				team_quote.add_child(new_line_node)
-				line_nodes.append(new_line_node)
-			# adjust team quote size and line positioning
-			var box = team_quote.get_node("Box")
-			box.scale.y = 2.683 + ((line_amount - 2) * 0.3) 
-			for i in range(line_amount):
-				var line = lines[i]
-				if line_amount == 3:
-					line_nodes[i].position = Vector2(-281.0, -187.0 + (i * 100.0))
-				elif line_amount >= 4:
-					line_nodes[i].position = Vector2(-281.0, -235.0 + (i * 105.0))
-				line_nodes[i].text = line["line"]
-				line_nodes[i].modulate = team2_data[line["color"]]
-
+	# Team 2 quote
+	if team2_is_solo():
+		var solo_quotes = get_tree().get_nodes_in_group("WinQuote")
+		# The second solo quote is index 1 if team1 is also solo, otherwise index 0
+		var idx = 1 if team1_is_solo() else 0
+		if solo_quotes.size() > idx:
+			solo_quotes[idx].global_position = $WinQuoteLeft.global_position
+			quotes.append(solo_quotes[idx])
+	elif team2_data != null:
+		var team_quote = _build_team_quote(team2_data)
+		team2_audio = team2_data.get("team_audio", "")
+		team2_name  = team2_data.get("team_name", team2_name)
 		$WinQuoteLeft.add_child(team_quote)
 		quotes.append(team_quote)
-	return
 
-func find_team_data(ball1_path,ball2_path):
+
+# Extracted helper so team1/team2 quote building isn't duplicated
+func _build_team_quote(data: Dictionary) -> Node2D:
+	var team_quote: Node2D = WIN_BUBBLE_TEAM.instantiate()
+	var lines       = data["lines"]
+	var line_amount: int = data["line_amount"]
+	var line_nodes  = [team_quote.get_node("Description"), team_quote.get_node("Description2")]
+
+	if line_amount == 2:
+		for i in range(line_amount):
+			line_nodes[i].text     = lines[i]["line"]
+			line_nodes[i].modulate = data[lines[i]["color"]]
+	elif line_amount > 2:
+		for _x in range(line_amount - 2):
+			var new_node = line_nodes[0].duplicate()
+			team_quote.add_child(new_node)
+			line_nodes.append(new_node)
+		var box = team_quote.get_node("Box")
+		box.scale.y = 2.683 + ((line_amount - 2) * 0.3)
+		for i in range(line_amount):
+			if line_amount == 3:
+				line_nodes[i].position = Vector2(-281.0, -187.0 + (i * 100.0))
+			elif line_amount >= 4:
+				line_nodes[i].position = Vector2(-281.0, -235.0 + (i * 105.0))
+			line_nodes[i].text     = lines[i]["line"]
+			line_nodes[i].modulate = data[lines[i]["color"]]
+
+	return team_quote
+
+
+func find_team_data(ball1_path, ball2_path):
 	for i in TeamDictionary.teamData.keys():
-		print(i)
 		if i.has(ball1_path) and i.has(ball2_path):
 			return TeamDictionary.teamData[i]
 	return null
-	
+
 
 func intro_sequence():
 	await get_tree().create_timer(0.2).timeout
@@ -236,14 +263,24 @@ func intro_sequence():
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	p1a["SFX_NAME"] = arts[0].name_sound
-	p1b["SFX_NAME"] = arts[1].name_sound
-	p2a["SFX_NAME"] = arts[2].name_sound
-	p2b["SFX_NAME"] = arts[3].name_sound
+	if not team1_is_solo():
+		p1b["SFX_NAME"] = arts[1].name_sound
+
+	var t2_offset = 1 if team1_is_solo() else 2
+	p2a["SFX_NAME"] = arts[t2_offset].name_sound
+	if not team2_is_solo():
+		p2b["SFX_NAME"] = arts[t2_offset + 1].name_sound
+
+	# Also mirror solo name sound into p1/p2 dicts so VSBase winner_audio path works
+	if team1_is_solo():
+		p1["SFX_NAME"] = p1a["SFX_NAME"]
+	if team2_is_solo():
+		p2["SFX_NAME"] = p2a["SFX_NAME"]
 
 	await sound_names()
 
-	slide_out_and_back($VS/Left, $VS/Left.global_position + Vector2(-offsetter, 0))
-	slide_out_and_back($VS/Right, $VS/Right.global_position + Vector2(offsetter, 0))
+	slide_out_and_back($VS/Left,  $VS/Left.global_position  + Vector2(-offsetter, 0))
+	slide_out_and_back($VS/Right, $VS/Right.global_position + Vector2(offsetter,  0))
 
 	sliding = true
 	SoundQueue.play("res://Sounds/short-riser_125bpm.wav", 0.8, 0.8)
@@ -256,7 +293,6 @@ func intro_sequence():
 
 
 func sound_names():
-
 	await team1_name_sfx()
 
 	audio_stream_player.stream = VERSUS
@@ -265,66 +301,79 @@ func sound_names():
 
 	await team2_name_sfx()
 
+
 func team1_name_sfx():
-	if team1_audio!="":
+	if team1_audio != "":
 		audio_stream_player.stream = TEAM
 		audio_stream_player.play()
 		await get_tree().create_timer(team_duration).timeout
-		
 		audio_stream_player.stream = load(team1_audio)
 		audio_stream_player.play()
 		await get_tree().create_timer(1.2).timeout
+	elif team1_is_solo():
+		# VSBase solo behaviour: just play the one name sound
+		audio_stream_player.stream = p1a["SFX_NAME"]
+		audio_stream_player.play()
+		await get_tree().create_timer(1).timeout
 	else:
 		audio_stream_player.stream = p1a["SFX_NAME"]
 		audio_stream_player.play()
 		await get_tree().create_timer(0.9).timeout
-		
 		audio_stream_player.stream = AND
 		audio_stream_player.play()
 		await get_tree().create_timer(0.5).timeout
-		
 		audio_stream_player.stream = p1b["SFX_NAME"]
 		audio_stream_player.play()
 		await get_tree().create_timer(1.1).timeout
-	
+
 
 func team2_name_sfx():
-	if team2_audio!="":
+	if team2_audio != "":
 		audio_stream_player.stream = TEAM
 		audio_stream_player.play()
 		await get_tree().create_timer(team_duration).timeout
-		
 		audio_stream_player.stream = load(team2_audio)
 		audio_stream_player.play()
 		await get_tree().create_timer(1.2).timeout
+	elif team2_is_solo():
+		audio_stream_player.stream = p2a["SFX_NAME"]
+		audio_stream_player.play()
+		await get_tree().create_timer(1).timeout
 	else:
 		audio_stream_player.stream = p2a["SFX_NAME"]
 		audio_stream_player.play()
 		await get_tree().create_timer(0.9).timeout
-		
 		audio_stream_player.stream = AND
 		audio_stream_player.play()
 		await get_tree().create_timer(0.5).timeout
-
 		audio_stream_player.stream = p2b["SFX_NAME"]
 		audio_stream_player.play()
 		await get_tree().create_timer(1.1).timeout
 
-	
-	
 
 func winner_audio(p):
-	if p==1:
-		await team1_name_sfx()
+	if p == 1:
+		if team1_is_solo():
+			# VSBase path: play name then "wins"
+			audio_stream_player.stream = p1["SFX_NAME"]
+			audio_stream_player.play()
+			await get_tree().create_timer(1).timeout
+		else:
+			await team1_name_sfx()
 	else:
-		await team2_name_sfx()
+		if team2_is_solo():
+			audio_stream_player.stream = p2["SFX_NAME"]
+			audio_stream_player.play()
+			await get_tree().create_timer(1).timeout
+		else:
+			await team2_name_sfx()
 	await get_tree().create_timer(0.2).timeout
 	audio_stream_player.stream = TTS_WINS
 	audio_stream_player.play()
 
 
 func winner_display():
-	$VS/Left/FlameLeft/VS.visible = false
+	$VS/Left/FlameLeft/VS.visible  = false
 	$VS/Right/FlameRight/VS.visible = false
 
 	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
@@ -333,11 +382,12 @@ func winner_display():
 	EventManager.win_stinger()
 	await get_tree().create_timer(2.65).timeout
 
-	var nodes = get_tree().get_nodes_in_group("Main")
+	var nodes  = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
-	var delay = 0.85
+	var delay  = 0.85
 
 	vs.winner_display(winner)
+
 	if winner == null:
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
@@ -359,7 +409,7 @@ func winner_display():
 	elif is_p2_winner(winner):
 		$VS/Right.visible = true
 
-		if quotes.size() > 0:
+		if quotes.size() > 1:
 			quotes[1].fade_in()
 
 		var tween = get_tree().create_tween()
@@ -375,7 +425,7 @@ func winner_display():
 
 
 func is_p1_winner(winner):
-	return winner == p1a.get("BALL") or winner == p1b.get("BALL")
+	return winner == p1a.get("BALL") or (not team1_is_solo() and winner == p1b.get("BALL"))
 
 func is_p2_winner(winner):
-	return winner == p2a.get("BALL") or winner == p2b.get("BALL")
+	return winner == p2a.get("BALL") or (not team2_is_solo() and winner == p2b.get("BALL"))

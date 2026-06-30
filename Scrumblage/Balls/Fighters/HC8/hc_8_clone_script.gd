@@ -59,6 +59,7 @@ func hit_process(data):
 signal tick_hit
 	
 func activate():
+	creator_script.health_manager.add_overhealth(5)
 	if clone_list.size()==0:
 		return
 	SoundQueue.play("res://Sounds/ting_C_major.wav",1,0.7)

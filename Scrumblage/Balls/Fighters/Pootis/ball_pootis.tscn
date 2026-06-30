@@ -222,19 +222,18 @@ velocity = 200.0
 bounce_speed_boost = 150.0
 normalizer_speed_down = 30.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
-skin = "Summer"
 
 [node name="MrPootisScript" type="Node" parent="." unique_id=340361340]
 script = ExtResource("2_rrlon")
 
 [node name="Looper" type="Node" parent="MrPootisScript" unique_id=2033924576]
 script = ExtResource("3_huhrs")
-delay_time = 6.65
+delay_time = 5.25
 
-[node name="AfterImager" type="Node" parent="MrPootisScript" unique_id=971896381 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="MrPootisScript" unique_id=971896381 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_ircr1")
 active = false
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 
 [node name="MeterAutogain" type="Node" parent="MrPootisScript" unique_id=1960722897 node_paths=PackedStringArray("meter_manager")]
@@ -313,6 +312,7 @@ script = ExtResource("3_rrlon")
 enabled = false
 ball = NodePath("..")
 knockback = 400.0
+crit_multiplier = 1.5
 
 [node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_huhrs")
@@ -397,7 +397,6 @@ shape = ExtResource("12_huhrs")
 [node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("11_e50oj")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 130.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=1002660597]
 script = ExtResource("12_sjqdq")
@@ -466,7 +465,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.09956592, 0.4094469, 0.9989144, 1)
+modulate = Color(0.14330259, 0.44433275, 0.7726724, 1)
 grid_value = Vector2(-0.3448276, 0.6827586)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]

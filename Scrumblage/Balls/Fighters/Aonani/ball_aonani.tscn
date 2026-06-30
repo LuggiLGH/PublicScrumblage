@@ -245,9 +245,7 @@ stat_name = "ClashBouncer2"
 [node name="HitboxDamager" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1658482355 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_ofkfo")
 ball = NodePath("../../../../..")
-damage = 2.0
-knockback = 0.5
-directional_strength = 0.5
+damage = 3.0
 self_knockback = 0.0
 crit_chance = 0.0
 stat_name = "HitboxDamager2"
@@ -259,7 +257,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("14_7cog4")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 130.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("15_6pbgj")
@@ -322,7 +319,7 @@ script = ExtResource("29_mgns8")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.28762728, 0.70317626, 0.3187773, 1)
+modulate = Color(0.4253085, 0.8446792, 0.37647328, 1)
 grid_value = Vector2(-1, -0.64827585)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://bejudojdnd6ls" path="res://Balls/Fighters/Somnia/ball_somnia.tscn" id="2_sc88k"]
-[ext_resource type="PackedScene" uid="uid://ywyejmpvdqiu" path="res://Balls/Fighters/Kordell/ball_kordell.tscn" id="3_knh28"]
+[ext_resource type="PackedScene" uid="uid://drnn8fsio3sux" path="res://Balls/Fighters/Mandalyn/super_mandalyn.tscn" id="2_sc88k"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_knh28"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
-[ext_resource type="PackedScene" uid="uid://db48jhwuboowx" path="res://Balls/Fighters/Okina/ball_okina.tscn" id="4_knh28"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="4_owjxr"]
+[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="4_sc88k"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="5_j00ph"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_knh28"]
@@ -52,9 +51,8 @@ font_color = Color(0, 0, 0, 1)
 [node name="Main2v2" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_ohrpx")
 ball1a_res = ExtResource("2_sc88k")
-ball1b_res = ExtResource("4_owjxr")
-ball2a_res = ExtResource("4_knh28")
-ball2b_res = ExtResource("3_knh28")
+ball2a_res = ExtResource("3_knh28")
+ball2b_res = ExtResource("4_sc88k")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1102797375]
 script = ExtResource("6_knh28")
@@ -114,7 +112,16 @@ z_index = -5
 offset_left = -722.0
 offset_top = -722.07623
 offset_right = 721.0
-offset_bottom = 389.92377
+offset_bottom = 340.99994
+color = Color(0.7817457, 0.88292295, 0.86553365, 1)
+
+[node name="StageBorder3" type="ColorRect" parent="Arena" unique_id=1936453163]
+light_mask = 0
+z_index = -3
+offset_left = -722.0
+offset_top = 694.99994
+offset_right = 721.0
+offset_bottom = 1758.0762
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 
 [node name="StageBackground" type="TextureRect" parent="Arena" unique_id=73240295]
@@ -123,7 +130,7 @@ z_index = -5
 offset_left = -699.0
 offset_top = -623.07623
 offset_right = 698.0
-offset_bottom = 346.92377
+offset_bottom = 304.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("4_ohrpx")
 
@@ -168,7 +175,7 @@ collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_7dm0k")
 
 [node name="Ground" type="CollisionShape2D" parent="Arena/Ground" unique_id=510655395]
-position = Vector2(-1475.9236, 606)
+position = Vector2(-1432.9236, 606)
 shape = SubResource("RectangleShape2D_7dm0k")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
@@ -235,7 +242,7 @@ position = Vector2(29, -670.92365)
 scale = Vector2(0.95, 0.95)
 
 [node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
-position = Vector2(-58, 1010)
+position = Vector2(-58, 963)
 
 [node name="Spawnpos1a" type="Marker2D" parent="." unique_id=1824530167]
 position = Vector2(266, 349)
@@ -250,6 +257,7 @@ position = Vector2(1043, 349)
 position = Vector2(1043, 713)
 
 [node name="VS" parent="." unique_id=17376053 instance=ExtResource("11_8sfp1")]
+visible = false
 offset = Vector2(650, 650)
 scale = Vector2(1.1, 1.1)
 transform = Transform2D(1.1, 0, 0, 1.1, 650, 650)
@@ -263,6 +271,9 @@ text = "TEAMTWO"
 
 [node name="AudioStreamPlayer" parent="VS" index="6" unique_id=1908030039]
 volume_db = 12.0
+
+[node name="CommunityArt" parent="VS" index="8" unique_id=1879221597]
+visible = false
 
 [node name="Winner" parent="VS" index="10" unique_id=219818636]
 offset_left = -745.4545

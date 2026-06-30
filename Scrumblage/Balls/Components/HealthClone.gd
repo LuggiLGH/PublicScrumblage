@@ -51,6 +51,7 @@ func update_health():
 	var val = health_component.health
 	if health_component.overhealth > 0:
 		val = health_component.overhealth
+		val = ceil(health_component.overhealth)
 			
 	elif health_component.armor > 0:
 		val = health_component.armor

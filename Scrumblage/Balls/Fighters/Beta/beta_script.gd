@@ -30,6 +30,7 @@ var beta_scale = 1.3
 var scl=0.4
 func update_scale():
 	
+	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.65*scaler())
 	sc.set_base_stat("Ball.ball_scale",(beta_scale+scl*scaler()))
 	
 	aggressive.effect_offset=80*(1+scl*scaler())

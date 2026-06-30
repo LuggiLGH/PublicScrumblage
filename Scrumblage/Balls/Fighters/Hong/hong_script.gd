@@ -186,13 +186,13 @@ func hit_process(data):
 		if attacker.team!=ball.team:
 			return
 			
-		StatusEffectManager.set_effect(ball,"COMBO",dmg*12.5*victim.get_value_scale())
+		StatusEffectManager.set_effect(ball,"COMBO",dmg*15*victim.get_value_scale())
 		
 		if attacker.is_in_group("HongSpearBit"):
 			attacker.queue_free()
 		
 	if victim==ball:
-		dmg*=2.5
+		dmg*=2
 		var effects = StatusEffectManager.get_effects(ball)
 		var eff = effects.get("COMBO",null)
 		if eff != null:
@@ -253,7 +253,7 @@ func _physics_process(delta):
 	if eff != null:
 		gain=(eff.current_rank)/5.0
 	gain=pow(gain,2.5)
-	gain=gain*33+2
+	gain=gain*33+4
 	meter_manager.gain_meter(gain*delta)
 	
 	if odachi_timer>0.0:

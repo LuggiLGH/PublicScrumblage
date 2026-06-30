@@ -82,7 +82,6 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_54kjw")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 110.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_vo8gr")
@@ -138,7 +137,7 @@ script = ExtResource("15_f74d3")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.97684, 0.55848867, 0.018547595, 1)
+modulate = Color(0.9021785, 0.45530838, 0.054543942, 1)
 grid_value = Vector2(0.6689655, -0.6689655)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

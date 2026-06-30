@@ -10,7 +10,7 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 var counter:float=0.0
 var slept:Array=[]
-var sleep_strength:float=1.0
+var sleep_strength:float=1.5
 
 func _ready():
 	super()
@@ -37,9 +37,11 @@ func enter_form():
 	$"../Visuals/Default".set_visual("Special")
 	$AfterImager.active=true
 	sc.set_base_stat("Ball.ball_collide",false)
-	sc.set_base_stat("Ball.velocity",700)
+	sc.set_base_stat("Ball.velocity",460)
+	sc.set_base_stat("Mood.disabled",true)
 	sc.set_base_stat("HitProcessor.immune",true)
-	sc.set_base_stat("Rotater.rotation_rate",5.5)
+	sc.set_base_stat("Rotater.rotation_rate",6)
+	sc.set_base_stat("Rotater.bounce_spin_boost",0)
 	sc.set_base_stat("ClashBouncer.ignore_clash",true)
 	sc.set_base_stat("ClashBouncer.ignorable",true)
 	sc.set_base_stat("ClashBouncer.cleave",true)
@@ -49,9 +51,11 @@ func enter_form():
 func exit_form():
 	$"../Visuals/Default".set_visual("Default")
 	$AfterImager.active=false
+	sc.set_base_stat("Mood.disabled",false)
 	sc.set_base_stat("Ball.ball_collide",true)
 	sc.set_base_stat("Ball.velocity",520)
 	sc.set_base_stat("HitProcessor.immune",false)
+	sc.set_base_stat("Rotater.bounce_spin_boost",7)
 	sc.set_base_stat("Rotater.rotation_rate",3.5)
 	sc.set_base_stat("ClashBouncer.ignore_clash",false)
 	sc.set_base_stat("ClashBouncer.ignorable",false)
@@ -81,6 +85,7 @@ func prehit(data_dict):
 var flashing=0.0
 
 func flash():
+	sleep_amount+=sleep_gain
 	SoundQueue.play("res://Sounds/synthwave-pack-music-box-synth_C_minor.wav",0.85,0.6)
 	slept.clear()
 	point_light_2d.energy=2
@@ -95,16 +100,16 @@ func flash():
 
 func sleep_text():
 	var future_val=sleep_val()
-	future_val=round(future_val*10.0)/10.0
+	future_val=round(future_val*100.0)/100.0
 	lv.text="SLEEP: "+str(future_val)
 
-var sleep_amount=1.0
+var sleep_amount=1
 func sleep_val():
 	return sleep_amount
 	
 
 
-var sleep_gain:float=0.5
+var sleep_gain:float=0.25
 
 func _physics_process(delta):
 	if ball.freezed:

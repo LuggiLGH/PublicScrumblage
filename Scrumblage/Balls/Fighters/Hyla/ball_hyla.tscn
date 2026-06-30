@@ -52,10 +52,10 @@ script = ExtResource("3_nvgur")
 multiplier = 2.75
 meter_manager = NodePath("../../MeterManager")
 
-[node name="AfterImager" type="Node" parent="HylaScript" unique_id=237357676 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="HylaScript" unique_id=237357676 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_b0ewi")
 active = false
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.04
 

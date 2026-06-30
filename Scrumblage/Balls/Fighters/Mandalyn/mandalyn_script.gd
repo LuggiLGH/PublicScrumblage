@@ -71,12 +71,7 @@ func increase_stack(val):
 	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(display_val())
 	$"../FistBall/FistBall/Visuals/Count".text=str(display_val())
 var max_stack = 10
-func decrease_stack():
-	return
-	stacks=int(max(0,ceil(stacks-1)))
-	update_scale()
-	$"../Rotater/WeaponHolder/WeaponHitbox/WeaponVisual/Weapon/Count".text=str(display_val())
-	$"../FistBall/FistBall/Visuals/Count".text=str(display_val())
+
 	
 func display_val():
 	var val = int(stacks*10)/10.0
@@ -109,9 +104,8 @@ func preset():
 	$"../FistBall/FistBall/Visuals/Default".visible=true
 
 func activate_fist():
-	if ball.skin=="Summer" and !$"../FistBall/FistBall/Flowers"==null:
-		$"../FistBall/FistBall/Flowers".emitting=true
-		$"../FistBall/FistBall/Flowers/Grass".emitting=true
+	
+	activated_fist.emit()
 	#$"../FistBall/FistBall".set_collision_layer_value(5,false)
 	#$"../FistBall/FistBall".set_collision_mask_value(5,false)
 	#$"../ContactDamager".enabled=true
@@ -126,6 +120,7 @@ func activate_fist():
 	
 	await delay(0.35)
 	fist_active=true
+	update_scale()
 	if !Global.can_act(ball):
 		deactivate_fist()
 	fist_ball.visible=true
@@ -158,20 +153,21 @@ func update_scale():
 	
 	sc.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
 	sc.set_base_stat("Rotater.rotation_rate",3.0-1.5*(stacks/10.0))
-	
 	var velo=600.0+stacks*35
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.damage",max(int(stacks),1))
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
 	
+	
+signal activated_fist
+signal deactivated_fist
 func deactivate_fist():
-	if ball.skin=="Summer" and !$"../FistBall/FistBall/Flowers"==null:
-		$"../FistBall/FistBall/Flowers".emitting=false
-		$"../FistBall/FistBall/Flowers/Grass".emitting=false
+	deactivated_fist.emit()
 	sc.set_base_stat("ContactDamager.enabled",false)
 	magnistrength=0.01
-	update_scale()
 	fist_active=false
 	fist_check=false
+	
+	update_scale()
 	#$"../ContactDamager".enabled=false
 	var dir = ball.global_position.direction_to(fist_ball.global_position)
 	

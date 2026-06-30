@@ -15,7 +15,8 @@ func register_damage(_data):
 	var attacker=_data["ATTACKER"]
 	var victim = _data["VICTIM"]
 	var dmg = _data["DAMAGE"]
-	
+	if !attacker:
+		return
 	if victim.is_in_group("AntiInteract"):
 		return
 	if !attacker.is_in_group("Main"):

@@ -100,7 +100,8 @@ func ball_hit(hit_ball:BallBodyBase):
 		var dir = (ball.global_position.direction_to(hit_ball.global_position)).normalized()
 		hit_ball.set_velocity(dir*hit_ball.get_velocity().length())
 		SoundQueue.play("res://Sounds/sound-fx-shot-baseball.wav",1.0,0.75)
-		flip.emit()
+		if !ignore_clash:
+			flip.emit()
 		deflected.emit(hit_ball)
 	else:
 		if hit_ball.team == ball.team:

@@ -107,8 +107,8 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_y5rll")
 ball_scale = 1.1
-velocity = 520.0
-bounce_speed_boost = 440.0
+velocity = 600.0
+bounce_speed_boost = 450.0
 
 [node name="TFlash" type="CPUParticles2D" parent="." unique_id=50423442]
 unique_name_in_owner = true
@@ -160,10 +160,10 @@ script = ExtResource("3_i5urh")
 multiplier = 7.5
 meter_manager = NodePath("../../MeterManager")
 
-[node name="AfterImager" type="Node" parent="HongScript" unique_id=1765566475 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="HongScript" unique_id=1765566475 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_hs6kp")
 active = false
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.01
 
@@ -504,7 +504,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_px4bg")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 110.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_0vs2d")
@@ -574,7 +573,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.12515119, 0.12306532, 0.9396899, 1)
+modulate = Color(0.24140316, 0.18259214, 0.8050261, 1)
 grid_value = Vector2(0.0068965517, 0.9862069)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

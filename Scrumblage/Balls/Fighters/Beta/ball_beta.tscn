@@ -178,7 +178,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("17_wyore")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 130.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=1002660597]
 script = ExtResource("18_u2d12")
@@ -195,7 +194,7 @@ offset_bottom = 39.0
 text = "BETA THE BOULDER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="3" unique_id=794553254]
-text = "Grows in size passively over time, dealing increased damage.
+text = "Grows in size passively, gaining strength and damage resistance.
 At max size he goes into a rampage!"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
@@ -237,7 +236,7 @@ script = ExtResource("27_wy745")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.14876762, 0.14876762, 1, 1)
+modulate = Color(0.21938649, 0.21938649, 0.83532035, 1)
 grid_value = Vector2(0, 0.33793104)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]

@@ -68,11 +68,12 @@ delay_time = 7.0
 [node name="GainHit" type="Node" parent="HiroScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_8tmth")
 id = "Sword"
-multiplier = 6.0
+multiplier = 4.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="GainHurt" type="Node" parent="HiroScript" unique_id=682627410 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("5_g66e7")
+multiplier = 0.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]

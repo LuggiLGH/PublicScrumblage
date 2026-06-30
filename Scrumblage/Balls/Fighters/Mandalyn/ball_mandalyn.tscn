@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="23_m1elr"]
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="27_4jyc3"]
 [ext_resource type="Texture2D" uid="uid://c5n28yhpukp1x" path="res://Assets/Scratchy.png" id="29_7j21e"]
+[ext_resource type="Script" uid="uid://pm1te0enxwoq" path="res://Balls/Fighters/Mandalyn/flowers.gd" id="29_m7y2l"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="30_vto5e"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -296,7 +297,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="0" unique_id=858608945]
-modulate = Color(1, 1, 0, 1)
+modulate = Color(0.89733064, 0.8273311, 0.064336866, 1)
 grid_value = Vector2(0, -0.63448274)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="5" unique_id=2127130666]
@@ -390,13 +391,15 @@ ball = NodePath("..")
 immune = true
 crit_immune = true
 
-[node name="Flowers" type="GPUParticles2D" parent="FistBall/FistBall" unique_id=1591724156]
+[node name="Flowers" type="GPUParticles2D" parent="FistBall/FistBall" unique_id=1591724156 node_paths=PackedStringArray("bscript")]
 visible = false
 z_index = -1
 amount = 10
 texture = ExtResource("8_ehu76")
 lifetime = 0.7
 process_material = SubResource("ParticleProcessMaterial_ao6b0")
+script = ExtResource("29_m7y2l")
+bscript = NodePath("../../../MandalynScript")
 
 [node name="Grass" type="GPUParticles2D" parent="FistBall/FistBall/Flowers" unique_id=878014627]
 visible = false

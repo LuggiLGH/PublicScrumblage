@@ -153,9 +153,9 @@ script = ExtResource("3_hngbw")
 delay_time = 4.0
 added_rand_time = 5.0
 
-[node name="AfterImager" type="Node" parent="DaveScript" unique_id=1303757389 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="DaveScript" unique_id=1303757389 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_j0g6e")
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.02
 starting_a = 0.6

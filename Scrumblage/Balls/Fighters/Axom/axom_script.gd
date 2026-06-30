@@ -9,9 +9,10 @@ var i_frame_length:float=0.2
 func _ready():
 	super()
 	update_bs()
+@onready var bite_label: Label = $"../StatsUI/BallStatDisplay/BattleBar/HealthLabel"
 
 func update_bs():
-	$"../StatsUI/BallStatDisplay/BattleBar/HealthLabel".text=str(int(bite_strength*10)/10.0)
+	bite_label.text=str(int(bite_strength*10)/10.0)
 	sc.set_base_stat("SplashDamager.damage",floor(bite_strength))
 
 
@@ -30,7 +31,7 @@ func hit_process(data):
 			update_bs()
 
 
-var bite_strength = 5
+var bite_strength = 8
 
 var swimming=false
 var meter_gain_rate=7

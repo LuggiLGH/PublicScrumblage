@@ -99,13 +99,13 @@ func check_downeds():
 				
 func process_death(ball:BallBodyBase):
 	var x_lives = extra_lives.get(ball,0)
-	print("CURRENTLIVES: "+ball.name)
+	#print("CURRENTLIVES: "+ball.name)
 	print(x_lives)
 	if x_lives>0:
 		set_extra_lives(ball,x_lives-1)
 		ball.revive_sequence()
 	else:
-		print("DELETE")
+		#print("DELETE")
 		ball.queue_free()
 		await get_tree().process_frame
 		check_downeds()
@@ -145,6 +145,8 @@ func start_round():
 		else:
 			team_check_dict[i.team]=[i]
 		i.tree_exiting.connect(_rem.bind(i))
+	
+	count_emit()
 
 func _rem(ball):
 	for i in team_check_dict.keys():
@@ -158,17 +160,19 @@ signal team_count_update
 
 signal resize_camera_arena
 
+func count_emit():
+	var count = 0
+	for i in team_check_dict.keys():
+		count+=team_check_dict[i].size()
+	fighter_count_update.emit(count)
+	
 func something_died():
 	if !round_ongoing:
 		return
 	await get_tree().physics_frame
 			
 	team_count_update.emit(team_check_dict.size())
-	
-	var count = 0
-	for i in team_check_dict.keys():
-		count+=team_check_dict[i].size()
-	fighter_count_update.emit(count)
+	count_emit()
 	
 	if team_check_dict.size()<=1:
 		won.emit()

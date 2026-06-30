@@ -38,6 +38,9 @@ func set_armor(val):
 func add_armor(val):
 	stat_controller.set_base_stat(stat_name+".armor",armor+val)
 	
+
+func add_overhealth(val):
+	stat_controller.set_base_stat(stat_name+".overhealth",overhealth+val)
 	
 func set_overhealth(val):
 	stat_controller.set_base_stat(stat_name+".overhealth",val)
@@ -74,8 +77,11 @@ var decay_val=0
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
-	set_overhealth(max(overhealth-delta,0))
-
+	var diff = overhealth-lerpf(overhealth,0.0,0.25*delta)
+	diff = diff+0.8*delta
+	
+	set_overhealth(overhealth-diff)
+	
 ## Called during overtime, health will tick down slow, then fast
 func decay_destruct():
 	decay_val+=1
@@ -98,7 +104,8 @@ func update_stats(stat,new_val):
 	elif stat_name+".max_health"==stat:
 		max_health=new_val
 	elif stat_name+".overhealth"==stat:
-		overhealth=floor(new_val * 10.0) / 10.0
+		#overhealth=floor(new_val * 10.0) / 10.0
+		overhealth = max(new_val,0)
 		overhealth_changed.emit(overhealth)
 	elif stat_name+".armor"==stat:
 		armor=new_val
@@ -125,9 +132,10 @@ func hurt(data):
 	
 	var calc_dmg = dmg
 	if overhealth > 0 and calc_dmg>0 and !valid_type(type):
+		var diff = max(0,dmg - ceil(overhealth))
 		stat_controller.set_base_stat(stat_name + ".overhealth", max(overhealth - calc_dmg, 0))
 		
-		calc_dmg = dmg - overhealth
+		calc_dmg = diff
 		if sfx=="res://Sounds/hurt_sfx.wav":
 			sfx = "res://Sounds/industrial-metal-clang-harsh.wav"
 			

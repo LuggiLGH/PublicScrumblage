@@ -80,7 +80,6 @@ func spawn_clone():
 	else:
 		res=BALL_HC_8_CLONE_LIGHTNING
 		
-	
 	var clone:BallBodyBase = spawn_thing(res)
 	
 	clone.get_node("HC8Script").set_base(ball)

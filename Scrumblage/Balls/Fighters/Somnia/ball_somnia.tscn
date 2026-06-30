@@ -41,7 +41,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ak8ts"]
-size = Vector2(120, 24)
+size = Vector2(120, 20)
 
 [node name="SomniaBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -75,12 +75,11 @@ behav_script = NodePath("..")
 visual = NodePath("../../Visuals")
 delay = 0.04
 shrink_scale = 0.1
-duration = 0.5
+duration = 1.0
 starting_a = 1.0
 
 [node name="GainHit" type="Node" parent="SomniaScript" unique_id=1914710767 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("5_daxh2")
-multiplier = 0.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
@@ -200,8 +199,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_jpg85")
 hitprocessor = NodePath("../HitProcessor")
-defeat_when_0 = null
-max_health = 110.0
 overhealth = null
 armor = null
 
@@ -223,7 +220,8 @@ texture = ExtResource("21_gqo1w")
 text = "SOMNIA THE DREAM DEMON"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Falling under her gaze puts you to sleep, setting you up for a critical strike from her nasty club."
+text = "Falling under her gaze puts you to sleep, setting you up for a critical strike from her nasty club.
+Her demon form is incorporeal."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "KelvinDoesArt

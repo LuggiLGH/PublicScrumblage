@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 	if charging:
 		sc.set_base_stat("Ball.bounce_speed_boost",ball.get_velocity().length())
 		if !super_charging:
-			sc.set_base_stat("ContactDamager.contact_damage",int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1)))
+			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1.2)))
 			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.5)))
 			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,5.5))
 		else:
@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 			sc.set_base_stat("ContactDamager.knockback",1)
 			sc.set_base_stat("ContactDamager.crit_chance",0)
 		charge_time+=delta
-		if ball.get_velocity().length()<100 and charge_time>0.15:
+		if ball.get_velocity().length()<80 and charge_time>0.15:
 			uncharge()
 	else:
 		if boom_value < 1:
@@ -39,7 +39,7 @@ func _physics_process(delta: float) -> void:
 				sc.set_base_stat("ExplodeHitbox.active",false)
 			
 			
-var charge_dmg = 9
+var charge_dmg = 10
 var charge_velo = 1700
 var charge_knockback = 600
 var crit_rate = 1
@@ -188,6 +188,7 @@ func slam_check(wall):
 		
 		clear_grapple()
 		ball.set_velocity(Global.get_random_direction()*200)
+		StatusEffectManager.set_effect(ball,"INSTAHEAL",10)
 
 
 func grapple_damage(victim):
@@ -251,19 +252,17 @@ func charge():
 		sc.set_base_stat("HitProcessor.immune",true)
 	else:
 		
-		sc.set_base_stat("HitProcessor.damage_scale",0.5)
+		sc.set_base_stat("HitProcessor.damage_scale",0.01)
 		$AfterImager.delay = 0.03
 		$AfterImager.duration = 0.25
 		$AfterImager.starting_a = 0.6
 		super_charging=false
 		
 		
-	
-	
 	charging=true
 	default.set_visual("Charge")
 	sc.set_base_stat("Ball.mass",9)
-	sc.set_base_stat("Ball.normalizer_speed_up",30)
+	sc.set_base_stat("Ball.normalizer_speed_down",40)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	sc.set_base_stat("Ball.velocity",0)
 	after_imager.active=true

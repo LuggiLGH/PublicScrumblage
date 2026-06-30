@@ -31,11 +31,13 @@ class Modifier:
 	var type : int
 	var value
 	var id : String
+	var priority : int
 
-	func _init(_type, _value, _id):
+	func _init(_type, _value, _id, _priority):
 		type = _type
 		value = _value
 		id = _id
+		priority = _priority
 
 ## Add alias for certain stats so that the stat modifier can share between them
 func add_alias(stat: String, alias: String):
@@ -46,19 +48,19 @@ func add_alias(stat: String, alias: String):
 		stat_aliases[stat].append(alias)
 
 ## Adds a modifier
-func add_modifier(stat: String, type: int, value, id: String):
-	_apply_modifier(stat, type, value, id)
+func add_modifier(stat: String, type: int, value, id: String, priority: int = 1):
+	_apply_modifier(stat, type, value, id, priority)
 
 	##Apply to aliased stats
 	for s in base_stats.keys():
 		if stat_aliases.has(s) and stat in stat_aliases[s]:
-			_apply_modifier(s, type, value, id)
+			_apply_modifier(s, type, value, id, priority)
 
-func _apply_modifier(stat: String, type: int, value, id: String):
+func _apply_modifier(stat: String, type: int, value, id: String, priority):
 	if not modifiers.has(stat):
 		modifiers[stat] = []
 
-	modifiers[stat].append(Modifier.new(type, value, id))
+	modifiers[stat].append(Modifier.new(type, value, id, priority))
 	recalculate(stat)
 
 ## Removes a modifier
@@ -75,43 +77,48 @@ func recalculate(stat: String):
 	var base = base_stats.get(stat, null)
 	if base == null:
 		return
-
+	
 	var add = 0.0
 	var mul = 1.0
-
 	if typeof(base) == TYPE_VECTOR2:
 		add = Vector2(0, 0)
 		mul = Vector2(1, 1)
-
+	
 	if typeof(base) == TYPE_INT or typeof(base) == TYPE_FLOAT or typeof(base) == TYPE_VECTOR2:
-		var mods = modifiers.get(stat, null)
-
-		if mods != null:
-			for mod in mods:
-				match mod.type:
-					ModType.ADD:
-						add += mod.value
-					ModType.MUL:
-						mul *= mod.value
-					ModType.OVERRIDE:
-						mul = mod.value
-
+		var mods = modifiers.get(stat, [])
+		
+		mods.sort_custom(func(a, b):
+			if a.priority != b.priority:
+				return a.priority < b.priority
+			if a.type != ModType.OVERRIDE and b.type == ModType.OVERRIDE:
+				return true
+			return false
+		)
+		
+		for mod in mods:
+			match mod.type:
+				ModType.ADD:
+					add += mod.value
+				ModType.MUL:
+					mul *= mod.value
+				ModType.OVERRIDE:
+					add = 0.0 if typeof(base) != TYPE_VECTOR2 else Vector2.ZERO
+					mul = mod.value
+		
 		var final_value = (base + add) * mul
-
 		if typeof(base) == TYPE_INT:
 			final_value = int(final_value)
-
 		final_stats[stat] = final_value
 		stat_changed.emit(stat, final_value)
-
+	
 	elif typeof(base) == TYPE_BOOL:
-		var mods = modifiers.get(stat, null)
-
+		var mods = modifiers.get(stat, [])
+		
+		mods.sort_custom(func(a, b): return a.priority < b.priority)
+		
 		var final_value = base
-		if mods != null:
-			for mod in mods:
-				final_value = mod.value
-
+		for mod in mods:
+			final_value = mod.value
 		final_stats[stat] = final_value
 		stat_changed.emit(stat, final_value)
 
