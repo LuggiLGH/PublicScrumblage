@@ -52,8 +52,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4skmn")
-velocity = 550.0
-bounce_speed_boost = 400.0
+velocity = 500.0
 
 [node name="PhilScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_tm0tn")

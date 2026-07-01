@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_achks"]
 [ext_resource type="Script" uid="uid://ddanqaaf40lwh" path="res://Balls/Fighters/Raylah/raylah_script.gd" id="2_h2phi"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_tcm1r"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_w3gyv"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_t1rf7"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_g4sby"]
 [ext_resource type="Texture2D" uid="uid://hn37y0eeivwb" path="res://Balls/Fighters/Raylah/Raylah_-_Default.png" id="8_7qcel"]
@@ -41,8 +42,6 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_achks")
-velocity = 600.0
-bounce_speed_boost = 300.0
 skin = "Summer"
 
 [node name="RaylahScript" type="Node" parent="." unique_id=815719418]
@@ -57,6 +56,11 @@ added_rand_time = 1.0
 script = ExtResource("3_tcm1r")
 delay_time = 10.0
 added_rand_time = 3.0
+
+[node name="Autogain" type="Node" parent="RaylahScript" unique_id=1704600241 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_w3gyv")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 6.5
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_t1rf7")

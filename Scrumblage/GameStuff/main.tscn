@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="2_0xn6e"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_0xn6e"]
+[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="2_0xn6e"]
+[ext_resource type="PackedScene" uid="uid://bakfim8mubf6q" path="res://Balls/Fighters/Hones/ball_hones.tscn" id="3_0xn6e"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
@@ -51,7 +51,6 @@ script = ExtResource("4_0xn6e")
 
 [node name="MatchLooper" type="Node" parent="." unique_id=779285934]
 script = ExtResource("4_ejy2k")
-loop_rounds = true
 
 [node name="ConfettiCannon" type="Node2D" parent="." unique_id=1244199286]
 z_index = 999
@@ -230,8 +229,8 @@ position = Vector2(958, 576)
 visible = false
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("16_82xsv")]
-offset_top = 717.0
-offset_bottom = 871.0
+offset_top = 697.0
+offset_bottom = 851.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12

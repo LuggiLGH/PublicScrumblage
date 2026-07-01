@@ -19,7 +19,7 @@ func _ready():
 	clash_bouncer.clash.connect(mid_gain)
 	$Looper.trigger.connect(fire_ball_cast)
 	if get_node_or_null("GainHurt")!=null:
-		$GainHurt.multiplier = level_scaler() * 3
+		$GainHurt.multiplier = level_scaler()*1.5
 		
 	
 
@@ -81,10 +81,10 @@ func level_up():
 		sc.set_base_stat("Ball.bounce_speed_boost", 380)
 		sc.set_base_stat("Rotater.bounce_spin_boost", 6)
 		sc.set_base_stat("Rotater.rotation_rate", 3.5)
-		$GainHit.multiplier = 4 * level_scaler()
+		$GainHit.multiplier = 3.75 * level_scaler()
 		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible = false
 		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid".visible = true
-		$GainHurt.multiplier = level_scaler() * 2.75
+		$GainHurt.multiplier = level_scaler() * 3
 	if level == 3:
 		sc.set_base_stat("WeaponHolder.scale", Vector2(1.85, 1.85))
 		sc.set_base_stat("HitboxDamager.damage", 10)

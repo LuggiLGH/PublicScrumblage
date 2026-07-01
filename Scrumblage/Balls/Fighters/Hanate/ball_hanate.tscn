@@ -833,7 +833,7 @@ metadata/_edit_use_anchors_ = true
 text = "HANATE THE STAR MAGE"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
-text = "At full meter, she will cast one of 3 random spells. Spells and meter gain scale when she hits with her crystal."
+text = "At full meter, she will cast one of 3 random spells. Spell power and meter gain scales when she hits with her crystal."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "SoniverseU"

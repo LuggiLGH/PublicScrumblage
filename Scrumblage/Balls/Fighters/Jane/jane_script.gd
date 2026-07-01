@@ -22,11 +22,11 @@ func stealth_activate():
 		stealthed=true
 		sc.set_base_stat("Ball.dodge_rate",1)
 		ball.set_modulate(Color("ffffff7e"))
-		sc.set_base_stat("Ball.velocity",1050)
+		sc.set_base_stat("Ball.velocity",960)
 		sc.set_base_stat("HitboxDamager.crit_chance",1.0)
 		
 		sneaky.aggress=true
-		sc.set_base_stat("Mood.trigger_chance",0.3)
+		sc.set_base_stat("Mood.trigger_chance",0.25)
 		
 
 
@@ -55,9 +55,9 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	if stealthed:
-		meter_manager.lose_meter(45*delta)
+		meter_manager.lose_meter(50*delta)
 	else:
-		meter_manager.gain_meter(15.5*delta) 
+		meter_manager.gain_meter(17.5*delta) 
 	
 	if meter_manager.is_full():
 		stealth_activate()
@@ -71,7 +71,7 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
 	var critted = data["CRIT"]
-	var stab_gain=30
+	var stab_gain=25
 	
 	if attacker!=ball:
 		return

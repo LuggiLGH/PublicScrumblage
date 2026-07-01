@@ -59,10 +59,10 @@ bounce_speed_boost = 240.0
 [node name="ThongScript" type="Node" parent="." unique_id=436679222]
 script = ExtResource("2_84qb3")
 
-[node name="AfterImager" type="Node" parent="ThongScript" unique_id=895215890 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="ThongScript" unique_id=895215890 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("3_p3oce")
 active = false
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.04
 shrink_scale = 0.3

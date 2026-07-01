@@ -33,7 +33,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2rswg"]
-size = Vector2(22.41919, 46.246807)
+size = Vector2(18.23711, 46.246807)
 
 [node name="JaneBall" type="RigidBody2D" unique_id=417938260]
 collision_layer = 112
@@ -115,7 +115,7 @@ scale = Vector2(0.76724035, 1.0314602)
 texture = ExtResource("13_sv1jp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/WeaponHitbox" unique_id=61894055]
-position = Vector2(11.097855, 21.199661)
+position = Vector2(3.979721, 21.955616)
 rotation = 1.9326662
 shape = SubResource("RectangleShape2D_2rswg")
 debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
@@ -152,8 +152,7 @@ offset_right = 270.0
 text = "JANE THE SPY"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(859076928, 624450934) index="3" unique_id=794553254]
-text = "Builds cloak with knife and stuns enemies with her sapper.
-When cloak is full she goes invisible, gaining 50% dodge chance + crits."
+text = "Rapidly cloaks and uncloaks throughout the match to dodge attacks and backstab enemies."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "SilentManJoe"
@@ -203,15 +202,15 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.434043, 0.13578407, 0.58260864, 1)
-grid_value = Vector2(0.33103448, 0.9862069)
+modulate = Color(0.43241397, 0.13660714, 0.5845557, 1)
+grid_value = Vector2(0.32413793, 0.9862069)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="5" unique_id=2127130666]
-offset_left = 48.0
+offset_left = 47.0
 offset_top = 143.0
-offset_right = 88.0
+offset_right = 87.0
 offset_bottom = 183.0
-grid_value = Vector2(0.33103448, 0.9862069)
+grid_value = Vector2(0.32413793, 0.9862069)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(859076928, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.7294118, 0.45490196, 0.3647059, 1)

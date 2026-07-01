@@ -25,6 +25,7 @@ func register_damage(_data):
 	data[victim.name] = data.get(victim.name, 0) + dmg
 
 func output_data():
+	return
 	print(data)
 	for i in data.keys():
 		print(str(i) + " : " + str(data[i]) + "dmg")

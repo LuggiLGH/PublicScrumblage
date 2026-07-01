@@ -8,16 +8,27 @@ const RAY_MACE = preload("uid://fofapo0io3pu")
 @onready var looper: Node = $Looper
 @onready var looper_2: Node = $Looper2
 
+@onready var meter_manager: MeterManager = $"../MeterManager"
 
 var throwing=false
 
 func _ready():
 	super()
+	meter_manager.meter_full.connect(ability)
 	spawn_thing(RAY_FRIEND)
 	spawn_thing(RAY_FRIEND)
+
+func ability():
+	EventManager.special_move(ball)
+	meter_manager.clear_meter()
 	spawn_thing(RAY_MACE)
-
-
+	for i in spawn_list:
+		i.behaviour_script.unsleep()
+		i.behaviour_script.cd=i.behaviour_script.cooldown
+	$"../Visuals/Default".set_visual("Yell")
+	await delay(0.3)
+	$"../Visuals/Default".set_visual("Default")
+	
 func grab_ball(rock):
 	sc.set_base_stat("Ball.velocity",100)
 	throwing=true
@@ -31,6 +42,8 @@ func grab_ball(rock):
 	
 	await delay(0.4)
 	if !is_instance_valid(ball):
+		return
+	if !is_instance_valid(rock):
 		return
 	await get_tree().physics_frame
 	

@@ -168,7 +168,7 @@ debug_color = Color(0.75711375, 0.36090076, 0.71403307, 0.41960785)
 [node name="HitboxDamager" type="Node" parent="Rotater/LazerArea" unique_id=718191579 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_blq6g")
 ball = NodePath("../../..")
-damage = 1
+damage = 0.5
 knockback = 1.0
 directional_strength = 0.855
 self_knockback = 0.0
@@ -333,7 +333,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.19471765, 0.4990651, 0.7217192, 1)
+modulate = Color(0.1753796, 0.49770033, 0.7322105, 1)
 grid_value = Vector2(-0.32413793, 0.33793104)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]

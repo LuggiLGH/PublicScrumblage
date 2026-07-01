@@ -54,13 +54,11 @@ func bstat_effect(callable_str,value):
 	for i in bstats:
 		if i.hit_processor.ball==baller:
 			i.status_visual(callable_str,value)
-			
 
 func check_apply(ball)->bool:
 	if ball.is_in_group("AntiStatus"):
 		return false
 	return true
-	
 	
 func set_target(ball,value,data):
 	baller=ball

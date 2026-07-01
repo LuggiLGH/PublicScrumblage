@@ -26,7 +26,7 @@ radius = 75.00667
 [node name="Friendling" type="RigidBody2D" unique_id=1796693387]
 collision_layer = 16400
 collision_mask = 16400
-mass = 9.0
+mass = 3.0
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
 can_sleep = false
@@ -38,7 +38,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_wc7rv")
 ball_scale = 0.01
-groups = Array[String](["Projectile"])
+groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 200.0
 bounce_speed_boost = 0.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
@@ -48,10 +48,10 @@ ball_collide = false
 script = ExtResource("2_vhl5o")
 damage = 3.0
 
-[node name="AfterImager" type="Node" parent="FriendlingScript" unique_id=1479038556 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="FriendlingScript" unique_id=1479038556 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("3_7qwet")
 active = false
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.05
 shrink_scale = 1.0

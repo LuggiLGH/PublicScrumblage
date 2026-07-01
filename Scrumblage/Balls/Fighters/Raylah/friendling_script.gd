@@ -2,7 +2,7 @@ extends BehaviourScript
 @onready var default: Node2D = $"../Visuals/Default"
 var awoken = false
 var b_scale :float= 0.01
-@export var thrown_velocity:float=1200
+@export var thrown_velocity:float=1100
 @export var bounce_to_enemy:bool=false
 @export var damage:float=5
 @export var crit:bool=false
@@ -12,12 +12,16 @@ var sleeping = true
 @export var awake_bump:bool=false
 
 @onready var after_imager: Node = $AfterImager
-@export var throw_mass:float =6
+@export var throw_mass:float =0.5
+@export var start_alive:bool=false
 var cd:float = 0.0
 
 func _ready():
 	super()
-	sleep()
+	if start_alive:
+		unsleep()
+	else:
+		sleep()
 	cd=0.0
 	ball.bounce_ball.connect(bounce_awaken)
 
@@ -50,12 +54,14 @@ func sleep():
 	ball.z_index=-1
 	
 	cd=0.0
-	sc.set_base_stat("Ball.normalizer_speed_down",50)
+	sc.set_base_stat("Ball.normalizer_speed_down",30)
 	sc.set_base_stat("Ball.velocity",200)
+	if start_alive:
+		ball.queue_free()
 
 func unsleep():
 	ball.bounce_sfx="res://Sounds/heavy_bounce.wav"
-	sc.set_base_stat("Ball.normalizer_speed_down",50)
+	sc.set_base_stat("Ball.normalizer_speed_down",30)
 	sc.set_base_stat("Ball.mass",2)
 	ball.set_collision_mask_value(15,false)
 	ball.set_collision_layer_value(15,false)
@@ -83,18 +89,18 @@ func hit_process(data:Dictionary):
 		
 
 func bounced():
-	if bounce_to_enemy:
+	if bounce_to_enemy and awoken:
 		await get_tree().physics_frame
 		ball.set_velocity(Global.dir_closest_ball(ball,ball.get_velocity().normalized())*700)
 var grabbbbb=false
 
 func grabbed():
 	
+	sc.set_base_stat("Ball.ball_collide",false)
 	after_imager.active=false
 	unsleep()
 	grabbbbb=true
 	ball.set_collision_layer_value(2,true)
-	sc.set_base_stat("Ball.ball_collide",false)
 
 func thrown():
 	
@@ -111,23 +117,26 @@ func thrown():
 		sc.set_base_stat("Ball.wall_collide",true)
 	sc.set_base_stat("Hitbox.active",true)
 	sc.set_base_stat("HitboxDamager.damage",damage)
-	await delay(0.1)
-	sc.set_base_stat("Ball.ball_collide",true)
-	if crit:
-		sc.set_base_stat("ContactDamager.crit_chance",1)
+	await delay(0.01)
+	if awoken:
+		sc.set_base_stat("Ball.ball_collide",true)
+		if crit:
+			sc.set_base_stat("ContactDamager.crit_chance",1)
 		
 	
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
 	if b_scale<0.9:
-		b_scale=min(0.9,b_scale+delta*3)
+		b_scale=min(0.9,b_scale+delta*7)
 		sc.set_base_stat("Ball.ball_scale",b_scale)
 	
 	progress.value = 100 * cd/cooldown
 	cd+=delta
 	if cd > cooldown and sleeping==true:
 		unsleep()
+		return
 	
-	if awoken and !grabbbbb and ball.get_velocity().length()<400:
+	if awoken and !grabbbbb and ball.get_velocity().length()<250:
 		sleep()
+		return

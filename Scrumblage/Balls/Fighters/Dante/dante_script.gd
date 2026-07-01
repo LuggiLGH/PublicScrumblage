@@ -57,7 +57,7 @@ func hide(truefalse:bool):
 	
 @onready var build_rate = $"../StatsUI/BallStatDisplay/BattleBar/BuildRate"
 
-var meter_gain_rate =12.5
+var meter_gain_rate =10
 var base_gain_rate=meter_gain_rate
 
 func _physics_process(delta):

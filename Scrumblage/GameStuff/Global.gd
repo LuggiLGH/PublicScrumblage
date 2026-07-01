@@ -97,6 +97,27 @@ func closest_ball(ball):
 			closest = b
 	return closest
 
+func unsorted_closest(ball,ignore_teammates=true):
+	if get_tree()==null:
+		return null
+	var group = get_tree().get_nodes_in_group("Main").duplicate()
+	group.erase(ball)
+
+	if group.is_empty():
+		return null
+	var closest = null
+	var closest_dist = INF
+
+	for b:BallBodyBase in group:
+		if ignore_teammates:
+			if b.team == ball.team:
+				continue
+		var d = ball.global_position.distance_to(b.global_position)
+		if d < closest_dist:
+			closest_dist = d
+			closest = b
+	return closest
+
 func array_unique(array: Array) -> Array:
 	var unique: Array = []
 

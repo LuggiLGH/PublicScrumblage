@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_yd06c"]
 [ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="6_b0jw2"]
 [ext_resource type="Texture2D" uid="uid://c1qh30g111vkx" path="res://Balls/Fighters/Hones/honesMain.png" id="6_vbfjh"]
+[ext_resource type="Script" uid="uid://cldsxn406qy0k" path="res://Balls/hitstop_compatible_timer.gd" id="7_pvjew"]
 [ext_resource type="Texture2D" uid="uid://c773do1mkkixk" path="res://Balls/Fighters/Hones/honesHurt.png" id="7_w47kp"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="8_oayfs"]
 [ext_resource type="Texture2D" uid="uid://btgjevpmbtcj0" path="res://Balls/Fighters/Hones/grabbed.png" id="8_xa4s0"]
@@ -37,6 +38,7 @@
 [ext_resource type="Texture2D" uid="uid://d17u4lel64h8o" path="res://Balls/Fighters/Hones/Summer/dagger.png" id="26_ialbp"]
 [ext_resource type="AudioStream" uid="uid://dfweo8f8ldke5" path="res://Balls/Fighters/Hones/shadow.ogg" id="26_r4sxw"]
 [ext_resource type="AudioStream" uid="uid://ce62snegxwr1t" path="res://Balls/Fighters/Hones/warp.ogg" id="27_b0jw2"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="27_iy4dt"]
 [ext_resource type="AudioStream" uid="uid://qijxngm7fvhk" path="res://Balls/Fighters/Hones/hello.ogg" id="28_avei3"]
 [ext_resource type="Texture2D" uid="uid://dh4kbfstsgsoy" path="res://Balls/Fighters/Hones/Summer/honesVS.png" id="28_b4ueg"]
 [ext_resource type="Texture2D" uid="uid://b1ubf8r7e2ahd" path="res://Balls/Fighters/Hones/honesSigil.png" id="31_r4sxw"]
@@ -65,7 +67,7 @@ colors = PackedColorArray(0.3328807, 0.33288068, 0.33288068, 1, 0, 0, 0, 0)
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cibg1"]
-size = Vector2(32, 117.994995)
+size = Vector2(28, 107)
 
 [sub_resource type="Curve" id="Curve_yr6jh"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -113,9 +115,11 @@ meter_manager = NodePath("../../MeterManager")
 
 [node name="warpCheckTimer" type="Timer" parent="HonesScript" unique_id=696813216]
 wait_time = 5.0
+script = ExtResource("7_pvjew")
 
 [node name="aggroTimer" type="Timer" parent="HonesScript" unique_id=1447468147]
 one_shot = true
+script = ExtResource("7_pvjew")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_7a6eb")
@@ -212,7 +216,7 @@ texture = ExtResource("31_r4sxw")
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_oayfs")
 ball = NodePath("..")
-rotation_rate = 8.0
+rotation_rate = 7.5
 bounce_spin_boost = 5.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
@@ -233,7 +237,7 @@ ball = NodePath("../../../..")
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
-position = Vector2(4.960007, 2.9999998)
+position = Vector2(4.9600067, 2)
 rotation = 1.5707964
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("15_xa4s0")
@@ -243,8 +247,18 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("26_ialbp")
 })
 
+[node name="Afterimager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1096600525 node_paths=PackedStringArray("ball", "visual")]
+script = ExtResource("27_iy4dt")
+active = false
+ball = NodePath("../../../../../..")
+visual = NodePath("../Weapon")
+copy_visiblity = false
+delay = 0.025
+shrink_scale = 1.0
+starting_a = 0.7
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(16.962502, 2)
+position = Vector2(20.459991, 0)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_cibg1")
 
@@ -256,6 +270,7 @@ ball = NodePath("../../../../..")
 script = ExtResource("14_b4ueg")
 ball = NodePath("../../../../..")
 id = "Sword"
+crit_chance = 0.0
 crit_multiplier = 1.5
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
@@ -277,8 +292,8 @@ offset_bottom = 183.0
 text = "HONES THE SKELETON"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Consumes meter to teleport.
-Upon reaching full meter he fires Dragon Lightning, warping instantly to who it hits."
+text = "Warps to the enemy's backside with a temporary critboosted knife.
+Summons Dragon Lightning on full meter, triggering more warps on hit."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Luggi"
@@ -360,6 +375,7 @@ splasharts = {
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -547.0
 offset_right = 453.0
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("21_ialbp")
 
 [node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1479009336]
@@ -369,20 +385,21 @@ offset_left = -547.0
 offset_top = -410.0
 offset_right = 453.0
 offset_bottom = 990.0
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("28_b4ueg")
 expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.4701243, 0.15092278, 0.5446555, 1)
-grid_value = Vector2(0.35172415, 0.7172414)
+modulate = Color(0.53250927, 0.11952002, 0.47010928, 1)
+grid_value = Vector2(0.6758621, 0.6689655)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = 51.0
-offset_top = 104.0
-offset_right = 91.0
-offset_bottom = 144.0
-grid_value = Vector2(0.35172415, 0.7172414)
+offset_left = 98.0
+offset_top = 97.0
+offset_right = 138.0
+offset_bottom = 137.0
+grid_value = Vector2(0.6758621, 0.6689655)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(2.4546682e-06, 0.60119176, 0.4435798, 1)

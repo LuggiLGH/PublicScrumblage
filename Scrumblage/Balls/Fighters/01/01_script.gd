@@ -175,7 +175,7 @@ func _physics_process(delta):
 		## If lazer beam is firing, lose meter and adjust the aiming strength of rotater.
 		## rotater.aim_speed is not tracked by stat_controller so we adjust directly
 		if lazering:
-			meter_manager.lose_meter(30*delta)
+			meter_manager.lose_meter(17.5*delta)
 			
 			rotater.aim_speed=max(0.003,rotater.aim_speed-0.002*delta)
 			if meter_manager.meter<=0:

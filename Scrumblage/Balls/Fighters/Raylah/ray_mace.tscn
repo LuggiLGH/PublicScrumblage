@@ -25,10 +25,10 @@ radius = 68.007355
 [sub_resource type="CircleShape2D" id="CircleShape2D_cxg17"]
 radius = 75.0
 
-[node name="Friendling" type="RigidBody2D" unique_id=1796693387]
+[node name="FriendlingMace" type="RigidBody2D" unique_id=1796693387]
 collision_layer = 16400
 collision_mask = 16400
-mass = 9.0
+mass = 3.0
 physics_material_override = SubResource("PhysicsMaterial_ylutg")
 gravity_scale = 0.0
 can_sleep = false
@@ -40,27 +40,25 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_h5ex5")
 ball_scale = 0.01
-groups = Array[String](["Projectile"])
+groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 200.0
 bounce_speed_boost = 0.0
-normalizer_speed_down = 25.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 ball_collide = false
 
-[node name="FriendlingScript" type="Node" parent="." unique_id=1904802406]
+[node name="MaceScript" type="Node" parent="." unique_id=1904802406]
 script = ExtResource("2_w17x5")
-thrown_velocity = 1650.0
+thrown_velocity = 1500.0
 bounce_to_enemy = true
-damage = 4.0
 stun = true
 cooldown = 24
 awake_bump = true
-throw_mass = 12.0
+start_alive = true
 
-[node name="AfterImager" type="Node" parent="FriendlingScript" unique_id=1435498525 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="MaceScript" unique_id=1435498525 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("3_w17x5")
 active = false
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.05
 shrink_scale = 1.0

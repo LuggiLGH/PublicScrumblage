@@ -88,7 +88,7 @@ func hit_process(data:Dictionary):
 		return
 	
 	if aggroMode: # if aggromode is on, turn it off after refunding meter
-		meter_manager.gain_meter(25 * victim.get_value_scale())
+		meter_manager.gain_meter(20 * victim.get_value_scale())
 		aggroModeController = false
 
 func _physics_process(_delta: float) -> void:	
@@ -126,7 +126,7 @@ func aggro_check(isAggro : bool):
 		$"../Visuals/Default".set_visual("Default")
 		#hitbox_damager.crit_chance = 0.065
 
-
+@onready var blade_afterimager: Node = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Afterimager"
 @onready var default: Sprite2D = $"../Visuals/Default/Default"
 @onready var visuals: VisualBody = $"../Visuals"
 
@@ -144,7 +144,9 @@ func beginWarp(): # begins casting the warp, tween and everything
 	tween.tween_callback(func():
 		var dir = Global.dir_closest_ball(ball)
 		if dir == Vector2.ZERO:
-			return
+			PopUpManager.pop_text("?",ball.global_position+Vector2(0,-60))
+			
+			warp(ball)
 		else:
 			var closestBody = Global.closest_ball(ball)
 			if is_instance_valid(closestBody):
@@ -152,7 +154,6 @@ func beginWarp(): # begins casting the warp, tween and everything
 		)
 	tween.tween_property(visuals, 'modulate', Color(1.0, 1.0, 1.0, 1.0), 0.1)
 	await tween.finished
-	
 	
 	isWarping = false
 	hurt.texture = default_hurt.texture
@@ -163,12 +164,16 @@ func beginWarp(): # begins casting the warp, tween and everything
 func warp(enemy : BallBodyBase): #the actual teleport
 	aggroModeController = true # begin critWindow
 	aggroMode = true
+	blade_afterimager.active=true
 	aggro_timer.start()
 	
 	var minDist = 196
+	if ball == enemy:
+		minDist=0
 	var angle = ball.global_position.direction_to(enemy.global_position)
 	
 	var offSet = angle * minDist
+	
 	
 	ball.stat_controller.set_base_stat("Ball.freeze", true)
 	await get_tree().physics_frame
@@ -202,13 +207,13 @@ func warp(enemy : BallBodyBase): #the actual teleport
 	# reset dmg reduction if doing normal warp
 	sc.set_base_stat("HitProcessor.damage_scale", 1.0)
 
-	if is_instance_valid(enemy):
+	if is_instance_valid(enemy) and enemy!=ball:
 		# head towards enemy
 		ball.set_velocity((enemy.get_velocity().normalized()*ball.get_velocity().length()))
 
 func endAggro(): # ends the crit window
 	aggroModeController = false
-	
+	blade_afterimager.active=false
 	$"../Visuals/Default".set_visual("Default")
 
 func castSuper():
@@ -264,5 +269,6 @@ func shoot():
 
 func dragonHit(amt: float, enemy : BallBodyBase, dragon):
 	warp(enemy)
+	print(amt)
 	if dragon.team == ball.team:
 		meter_manager.gain_meter(amt)

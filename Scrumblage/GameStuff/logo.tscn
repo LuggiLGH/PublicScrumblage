@@ -9,6 +9,7 @@ self_modulate = Color(0, 0, 0, 1)
 texture = ExtResource("1_l0hdr")
 
 [node name="Label" type="Sprite2D" parent="." unique_id=591633156]
+visible = false
 position = Vector2(76, -21.000002)
 rotation = 0.15618928
 scale = Vector2(0.75, 0.75)

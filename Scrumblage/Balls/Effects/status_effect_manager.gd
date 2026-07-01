@@ -7,6 +7,7 @@ var effect_list = {
 	"FREEZE":preload("res://Balls/Effects/Freeze/freeze.tscn"),
 	"TOXIC":preload("res://Balls/Effects/Toxic/toxic.tscn"),
 	"ELECTRO":preload("res://Balls/Effects/Electrocute/electrocuted.tscn"),
+	"INSTASHOCK":preload("res://Balls/Effects/Electrocute/instashock.tscn"),
 	"HEALING":preload("res://Balls/Effects/Healing/healing.tscn"),
 	"SLEEPING":preload("res://Balls/Effects/Sleeping/sleeping.tscn"),
 	"MARKEDFORDEATH":preload("res://Balls/Effects/MFD/marked_for_death.tscn"),
