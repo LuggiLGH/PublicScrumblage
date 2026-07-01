@@ -122,7 +122,7 @@ func charge():
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN)
 	
-	SoundQueue.play("uid://6b86ngksspr7",1,0.7)
+	SoundQueue.play("uid://bsqrxc238b11a",1,0.7)
 	## Power up and wait delay before dashing
 	await delay(0.4)
 	
@@ -130,14 +130,14 @@ func charge():
 	%HanateShine.emitting = true
 	%FireGather.emitting=false
 	%GenericGather.emitting=false
-	SoundQueue.play("uid://cw5qnwg03kft8",1,0.8)
+	SoundQueue.play("uid://du7q4whl7sh2k",1,0.8)
 	weapon_hitbox.active = false
 	
 	await delay(0.1)
 	
 	sc.set_base_stat("Ball.velocity",0)
 	%FirePath.emitting = true
-	SoundQueue.play("uid://8sjt7ygqw4ro",0.9,0.5)
+	SoundQueue.play("uid://bpc1kcybd8mhr",0.9,0.5)
 	
 	## Check if we can dash before enabling things
 	if !Global.can_act(ball):
@@ -176,7 +176,7 @@ func explosion():
 	$"../Boom2".global_position=ball.global_position
 	$"../Boom2/AnimationPlayer".play("Boom")
 	Global.quake_trigger.emit(2.2)
-	SoundQueue.play("uid://bwsnh8iisul6c",1,0.5)
+	SoundQueue.play("uid://bg3c6abvkejm0",1,0.5)
 	var bodies = danger_zone.get_overlapping_bodies()
 	bodies.erase(ball)
 		#await get_tree().process_frame
@@ -277,7 +277,7 @@ func lazer():
 	rotater.aiming=true
 	rotater.aim_speed= (0.02 + lazer_turn_rate)
 	
-	SoundQueue.play("uid://ciirlwhrm4tyk",1.25,0.8)
+	SoundQueue.play("uid://ud5tbqj4o0h0",1.25,0.8)
 	
 	## Power up and wait delay before releasing lazer
 	await delay(0.75)
@@ -286,7 +286,7 @@ func lazer():
 	%BeamReadyParticles.emitting = true
 	beam_charge_particles.emitting=false
 	%BeamGather.emitting = false
-	SoundQueue.play("uid://cw5qnwg03kft8",1,0.8)
+	SoundQueue.play("uid://du7q4whl7sh2k",1,0.8)
 	
 	await delay(0.25)
 	
@@ -404,7 +404,7 @@ func starstorm():
 	
 	%CrystalShine.emitting = true
 	sc.set_base_stat("HitProcessor.damage_scale",0.5)
-	SoundQueue.play("uid://cw5qnwg03kft8",1,0.8)
+	SoundQueue.play("uid://du7q4whl7sh2k",1,0.8)
 	%BeamGather.emitting = false
 	beam_charge_particles.emitting = false
 	
@@ -583,7 +583,7 @@ const max_partials: int = 2
 ## Hit three non main balls to scale once
 func partial_scale(meter_scale: float = 0.5) -> void:
 	if partial_scale_hits < max_partials:
-		SoundQueue.play("uid://da54jcgp3kf8w",1,0.2)
+		SoundQueue.play("uid://djkl8sbadet4j",1,0.2)
 		%EnergyGather.emitting = true
 		%GatherShine.emitting = true
 	
@@ -599,7 +599,7 @@ var max_stack_color: Color = Color.AQUA
 
 ## Scaling when hitting enemy ball with weapon, makes spells stronger and meter gain faster
 func scale(meter_scale: float) -> void:
-	SoundQueue.play("uid://da54jcgp3kf8w",randf_range(1.14, 1.22),0.2)
+	SoundQueue.play("uid://djkl8sbadet4j",randf_range(1.14, 1.22),0.2)
 	%EnergyGather.emitting = true
 	%GatherShine.emitting = true
 	
@@ -642,7 +642,7 @@ func scale(meter_scale: float) -> void:
 		autogain.gain_rate = 20
 		
 		%HanateShine.emitting = true
-		SoundQueue.play("uid://vryaub7br0m1", 1, 0.75)
+		SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)
 		SoundQueue.play("uid://cwxtxy1fuqo1f", 1.1, 0.8)
 		
 		base_width += 0.4
