@@ -132,7 +132,7 @@ func done_think():
 	thinking.visible=false
 	
 	##Shield Move
-	if item_pool[pool_position]["ID"]!="SHIELD" and false:
+	if item_pool[pool_position]["ID"]!="SHIELD":
 		spawn_something(ball)
 		
 		item_pool[pool_position]["STR"]+=1
@@ -140,7 +140,7 @@ func done_think():
 		mirror_spawns()
 		
 		
-	elif item_pool[pool_position]["ID"]=="SHIELD" or true:
+	elif item_pool[pool_position]["ID"]=="SHIELD":
 		add_shield()
 		await get_tree().physics_frame
 		mirror_shield()
@@ -231,11 +231,16 @@ func mirror_spawns():
 		
 	
 func update_numbers():
-	return
-	$"../StatsUI/BallStatDisplay/Bleach/Label".text=str(item_pool[2]["STR"])
-	$"../StatsUI/BallStatDisplay/Traffic/Label".text=str(item_pool[1]["STR"])
-	$"../StatsUI/BallStatDisplay/Bowling/Label".text=str(item_pool[0]["STR"])
-	$"../StatsUI/BallStatDisplay/Shield/Label".text=str(item_pool[3]["STR"])
+	bleachlabel.text=str(item_pool[2]["STR"])
+	trafficlabel.text=str(item_pool[1]["STR"])
+	bowlinglabel.text=str(item_pool[0]["STR"])
+	shieldlabel.text=str(item_pool[3]["STR"])
+
+@onready var bowlinglabel: Label = $"../StatsUI/BallStatDisplay/Bowling/Label"
+@onready var bleachlabel: Label = $"../StatsUI/BallStatDisplay/Bleach/Label"
+@onready var shieldlabel: Label = $"../StatsUI/BallStatDisplay/Shield/Label"
+@onready var trafficlabel: Label = $"../StatsUI/BallStatDisplay/Traffic/Label"
+
 
 
 func remove_stuff(thing):

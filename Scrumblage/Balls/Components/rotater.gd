@@ -27,6 +27,7 @@ var prefreeze_a_velocity: float
 
 ## Aiming flag overrides base behaviour, makes rotater aim at nearest enemy
 @export var aiming: bool = false
+@export_enum( "Nearest To Self","Closest To Direction") var aim_mode: String = "Nearest To Self"
 @export var aim_speed: float = 0.1
 
 ## This is direction rotater starts spinning
@@ -139,7 +140,15 @@ func _physics_process(delta):
 		return
 
 	if aiming:
-		var dir = Global.dir_closest_ball(ball)
+		var dir 
+		if aim_mode=="Nearest To Self":
+			dir = Global.dir_closest_ball(ball)
+		elif aim_mode == "Closest To Direction":
+			dir = Global.closest_to_dir(ball,vec_dir(),ball.global_position,true)
+			if dir==null:
+				dir = vec_dir()
+			else:
+				dir = ball.global_position.direction_to(dir.global_position)
 		if dir == Vector2.ZERO:
 			dir = Vector2.RIGHT.rotated(rotation)
 		rotation = lerp_angle(rotation, dir.angle(), aim_speed)

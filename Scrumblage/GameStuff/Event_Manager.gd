@@ -100,7 +100,7 @@ func check_downeds():
 func process_death(ball:BallBodyBase):
 	var x_lives = extra_lives.get(ball,0)
 	#print("CURRENTLIVES: "+ball.name)
-	print(x_lives)
+	#print(x_lives)
 	if x_lives>0:
 		set_extra_lives(ball,x_lives-1)
 		ball.revive_sequence()

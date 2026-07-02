@@ -278,6 +278,7 @@ func _ready():
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)
 	stat_controller.set_base_stat("Ball.mass",mass)
 	stat_controller.set_base_stat("Ball.freeze",freeze or freeze_physics)
+	#print(HitstopManager.hitstopped)
 	hitstop_effect(HitstopManager.hitstopped)
 	##Set our behaviour script reference
 	for i in get_children():

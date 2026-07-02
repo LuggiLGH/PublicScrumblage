@@ -37,7 +37,7 @@ func enter_form():
 	$"../Visuals/Default".set_visual("Special")
 	$AfterImager.active=true
 	sc.set_base_stat("Ball.ball_collide",false)
-	sc.set_base_stat("Ball.velocity",460)
+	sc.set_base_stat("Ball.velocity",485)
 	sc.set_base_stat("Mood.disabled",true)
 	sc.set_base_stat("HitProcessor.immune",true)
 	sc.set_base_stat("Rotater.rotation_rate",6)
@@ -53,7 +53,7 @@ func exit_form():
 	$AfterImager.active=false
 	sc.set_base_stat("Mood.disabled",false)
 	sc.set_base_stat("Ball.ball_collide",true)
-	sc.set_base_stat("Ball.velocity",520)
+	sc.set_base_stat("Ball.velocity",550)
 	sc.set_base_stat("HitProcessor.immune",false)
 	sc.set_base_stat("Rotater.bounce_spin_boost",7)
 	sc.set_base_stat("Rotater.rotation_rate",3.5)

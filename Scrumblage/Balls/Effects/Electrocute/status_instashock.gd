@@ -55,7 +55,7 @@ func stuncheck(data):
 			baller.stat_controller.add_modifier("Ball.dodge_rate",2,0,"STUNSTOP"+str(stun_id_local))
 			baller.stat_controller.add_modifier("Hitbox.collision_disabled",2,true,"STUNSTOP"+str(stun_id_local))
 
-		await STimer.delay(0.2+0.05*strength)
+		await STimer.delay(0.2+0.075*strength)
 		if !is_instance_valid(baller):
 			return
 		baller.stat_controller.remove_modifier("STUNSTOP"+str(stun_id_local))

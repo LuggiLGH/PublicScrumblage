@@ -21,14 +21,15 @@ func check_apply(ball) -> bool:
 	return true
 
 func freeze():
-	EventManager.hit.emit({
-		"VICTIM": baller,
-		"TYPE": ["STATUS_EFFECT"],
-		"DAMAGE": 3,
-		"HITSTOP_SCALE": 0.25,
-		"SFX": "res://Sounds/lighter.wav",
-		"ID": "STATUS_FREEZE"
-	})
+	#
+	#EventManager.hit.emit({
+		#"VICTIM": baller,
+		#"TYPE": ["STATUS_EFFECT"],
+		#"DAMAGE": 3,
+		#"HITSTOP_SCALE": 0.25,
+		#"SFX": "res://Sounds/lighter.wav",
+		#"ID": "STATUS_FREEZE"
+	#})
 	SoundQueue.play("res://Sounds/glass-break-pop_F_minor.wav")
 	baller.stat_controller.add_modifier("ContactDamager.enabled", 2, false, "FREEZED")
 	baller.stat_controller.add_modifier("Hitbox.collision_disabled", 2, true, "FREEZED")

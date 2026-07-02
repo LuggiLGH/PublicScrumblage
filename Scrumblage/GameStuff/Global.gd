@@ -40,6 +40,31 @@ func rotate_to(rotater:Rotater,target_angle: float, duration: float):
 	await tween.finished
 	return
 
+## Get closest ball aligned with a given direction from a global position
+func closest_to_dir(_ball,dir,world_position,ignore_teammates=true):
+	if get_tree()==null:
+		return null
+	dir = dir.normalized()
+	var group = get_tree().get_nodes_in_group("Main").duplicate()
+	group.erase(_ball)
+	var best = null
+	var best_dot = -INF
+	for b:BallBodyBase in group:
+		if !is_instance_valid(b):
+			continue
+		if b.is_in_group("Invisible") or b.is_in_group("Petrified") or b.enabled==false or b.reviving:
+			continue
+		if ignore_teammates and b.team == _ball.team:
+			continue
+		var to_ball = b.global_position - world_position
+		if to_ball.length_squared() == 0:
+			continue
+		var d = to_ball.normalized().dot(dir)
+		if d > best_dot:
+			best_dot = d
+			best = b
+	return best
+
 ## Check if a ball can act/trigger it's behaviour
 ## Not used currently since disables stop running behaviour for me
 func can_act(ball:BallBodyBase):

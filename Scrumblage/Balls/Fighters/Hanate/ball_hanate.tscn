@@ -26,7 +26,6 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="18_thonm"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="20_dgbpc"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="21_o2hqj"]
-[ext_resource type="Texture2D" uid="uid://cddqqxb2g86wl" path="res://Balls/Fighters/Hanate/Textures/Default/HanateCrystal.png" id="22_1dqvo"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="22_1grp2"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="23_0qhfc"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="24_5et40"]
@@ -35,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://k7jnmdjibmwk" path="res://Balls/Fighters/Hanate/Textures/HanateEnergyGather.png" id="26_w8io6"]
 [ext_resource type="Texture2D" uid="uid://b305djj7hioin" path="res://Balls/Fighters/Hanate/Textures/Default/HanateShield.png" id="27_y5akx"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="28_1dqvo"]
+[ext_resource type="Texture2D" uid="uid://k08lxqwqapa5" path="res://Balls/Fighters/Hanate/Textures/Default/HanateCrystal (2).png" id="28_4n2mw"]
 [ext_resource type="AudioStream" uid="uid://b5gtd35qqo6o4" path="res://Balls/Fighters/01/lazer_hardcore_end.wav" id="30_406sl"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="30_mbnqn"]
 [ext_resource type="Texture2D" uid="uid://cn20c5kkq8hkn" path="res://Balls/Fighters/Hanate/Textures/ThinLine.png" id="31_irub1"]
@@ -54,7 +54,7 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eqj4r"]
-radius = 310.00644
+radius = 272.0
 
 [sub_resource type="Curve" id="Curve_eqj4r"]
 _limits = [0.0, 5.0, 0.0, 1.0]
@@ -130,7 +130,7 @@ colors = PackedColorArray(1, 1, 1, 0, 0.8599544, 0.9383686, 0.99999994, 1, 0.538
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.17254902)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ngm6x"]
-size = Vector2(30, 139)
+size = Vector2(46, 139)
 
 [sub_resource type="Curve" id="Curve_mcqm2"]
 _data = [Vector2(0, 0.50064033), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -479,9 +479,10 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
 script = ExtResource("11_7i8in")
 ball = NodePath("..")
-rotation_rate = 4.5
-normalizer_rate = 16.0
+rotation_rate = 6.0
+normalizer_rate = 19.0
 bounce_spin_boost = 10.0
+aim_mode = "Closest To Direction"
 
 [node name="LazerArea" type="Area2D" parent="Rotater" unique_id=1396294631 node_paths=PackedStringArray("ball")]
 position = Vector2(94, 0)
@@ -504,13 +505,13 @@ debug_color = Color(0.75711375, 0.36090076, 0.71403307, 0.41960785)
 script = ExtResource("13_cfejn")
 ball = NodePath("../../..")
 damage = 1.0
-knockback = 0.1
-directional_strength = 0.5
+knockback = 10.0
+directional_strength = 0.25
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.0
 hitstop_scale = 0.1
-hurt_sfx = "uid://bmij1lue6wd0"
+hurt_sfx = "res://Balls/Fighters/Hanate/Sounds/hanate_beam_hit.wav"
 stat_name = "LazerDamager"
 
 [node name="ColorRect2" type="ColorRect" parent="Rotater/LazerArea" unique_id=1713261909]
@@ -665,7 +666,7 @@ scale_amount_curve = SubResource("Curve_yu6du")
 color = Color(1, 1, 1, 0.5137255)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=59426571]
-position = Vector2(-8.040001, -0.5)
+position = Vector2(-16.04, -0.5)
 shape = SubResource("RectangleShape2D_ngm6x")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1414683577 node_paths=PackedStringArray("ball")]
@@ -676,7 +677,9 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1662897099 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_cfejn")
 ball = NodePath("../../../../..")
+damage = 3.0
 self_knockback = 70.0
+crit_chance = 0.0
 crit_multiplier = 1.5
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=946663104]
@@ -686,7 +689,7 @@ position = Vector2(-29.04, 0)
 position = Vector2(11, 0)
 rotation = -1.5707964
 scale = Vector2(0.65, 0.65)
-texture = ExtResource("22_1dqvo")
+texture = ExtResource("28_4n2mw")
 script = ExtResource("30_mbnqn")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
@@ -745,8 +748,8 @@ lifetime = 0.8
 speed_scale = 4.0
 local_coords = true
 gravity = Vector2(0, 0)
-scale_amount_min = 0.9
-scale_amount_max = 0.9
+scale_amount_min = 0.7
+scale_amount_max = 1.7
 scale_amount_curve = SubResource("Curve_mcqm2")
 color_ramp = SubResource("Gradient_1ptb1")
 
@@ -761,8 +764,8 @@ lifetime = 0.2
 speed_scale = 2.0
 local_coords = true
 gravity = Vector2(0, 0)
-scale_amount_min = 0.65
-scale_amount_max = 0.65
+scale_amount_min = 0.5
+scale_amount_max = 0.7
 scale_amount_curve = SubResource("Curve_flx30")
 
 [node name="BeamBurst" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BeamParticles" unique_id=205035974]
@@ -939,7 +942,7 @@ top_level = true
 visible = false
 modulate = Color(0, 0.6752294, 6.276993, 0.3372549)
 position = Vector2(0, -28.999998)
-scale = Vector2(3.5, 3.5)
+scale = Vector2(3.1, 3.1)
 texture = ExtResource("31_o2hqj")
 hframes = 9
 vframes = 2

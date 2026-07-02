@@ -16,6 +16,7 @@ var maxed: bool = false
 var active: bool = false
 var casting: bool = false
 var charging: bool = false
+var charged_at_time: int = 0
 var lazering: bool = false
 var starstorming: bool = false
 
@@ -24,10 +25,8 @@ var scale_hits: int = 0;
 var random_atk: int = 0;
 
 ## Multiplier for lazer duration
-var lazer_duration: float = 1.5;
+var lazer_duration: float = 1;
 
-## Extra rotater turn speed increased when scaling 
-var lazer_turn_rate: float = 0.0
 
 ## The texture Hanate switches to when she gets kissed
 var kissed_texture: CompressedTexture2D = preload("uid://db0ox72sl8655")
@@ -66,17 +65,12 @@ func status_affected(data):
 	if victim==ball:
 		if strength != -1:
 			if sc.get_stat("BehaviourScript.behaviour_active")==false:
-				sc.set_base_stat("HitProcessor.damage_scale",1)
 				%BeamParticles.visible=false
 				lazer_area.visible=false
 				sc.set_base_stat("LazerHitbox.collision_disabled",true)
 				lazer_loop.volume_db=-80
 		else:
 			if sc.get_stat("BehaviourScript.behaviour_active")==true:
-				if charging:
-					sc.set_base_stat("HitProcessor.damage_scale",0.0)
-				if starstorming:
-					sc.set_base_stat("HitProcessor.damage_scale",0.5)
 				%BeamParticles.visible=lazering
 				lazer_area.visible=lazering
 				sc.set_base_stat("LazerHitbox.collision_disabled",!lazering)
@@ -86,22 +80,28 @@ func status_affected(data):
 
 var charge_time: float = 0.0
 
-var charge_base_damage: int = 10
+var charge_base_damage: int = 5
 
 ## Calls when rolled for the dash attack
 ## Set out active flag to true to indicate we are dashing
 func charge():
 	if active:
 		return
+	
+	
+	health_manager.add_overhealth(scale_hits)
+	if maxed:
+		health_manager.add_overhealth(5)
 	active = true
 	autogain.enabled=false
 	rotater.aiming=true
-	rotater.aim_speed= (0.04 + lazer_turn_rate)
+	rotater.aim_speed= (0.08)
 	
 	sc.set_base_stat("Rotater.rotation_rate",0.0)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Ball.velocity",200)
 	sc.set_base_stat("HitProcessor.knockback_scale",0.9)
+	sc.set_base_stat("HitProcessor.damage_scale",0.5)
 	sc.set_base_stat("Mood.disabled",true)
 	
 	$"../Visuals/Default".set_visual("Casting")
@@ -124,7 +124,7 @@ func charge():
 	
 	SoundQueue.play("uid://bsqrxc238b11a",1,0.7)
 	## Power up and wait delay before dashing
-	await delay(0.4)
+	await delay(0.6)
 	
 	ball.set_velocity(ball.get_velocity().normalized())
 	%HanateShine.emitting = true
@@ -144,18 +144,19 @@ func charge():
 		charge_end()
 		return
 		
-	sc.set_base_stat("HitProcessor.damage_scale",0.0)
 
 	## Enable and set Hanate's contact damage
 	charging = true
+	charged_at_time = Time.get_ticks_msec()
 	charge_time = 1.2
 	
 	$Afterimager.active=true
 	$"../ContactDamager".contact_damage = roundi((charge_base_damage + scale_hits) / 2)
+	#$"../ContactDamager".contact_damage = 4
 	$"../ContactDamager".enabled = true
 
 func slam_check_wall(wall):
-	if charging:
+	if charging and (Time.get_ticks_msec()-charged_at_time)>300:
 		explosion()
 		sc.set_base_stat("HitProcessor.knockback_scale",1)
 
@@ -194,6 +195,7 @@ func explosion():
 func charge_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
 	var dmg = roundi((charge_base_damage + scale_hits) / 2)
+	#dmg=4
 	
 	var data_dict={"DAMAGE": dmg,
 				"ATTACKER":ball,
@@ -215,6 +217,8 @@ func charge_end():
 	meter_manager.set_meter(0)
 	sc.set_base_stat("HitProcessor.knockback_scale",1)
 	
+	sc.set_base_stat("HitProcessor.damage_scale",1)
+	
 	autogain.enabled=true
 	rot_lock=null
 	rotater.aiming=false
@@ -226,9 +230,6 @@ func charge_end():
 	charge_time = 0.0
 	
 	%FirePath.emitting = false
-	# If the charge hits, gain meter
-	if charge_has_hit:
-		meter_manager.gain_meter(25)
 	
 	charge_has_hit = false
 	
@@ -241,7 +242,6 @@ func charge_end():
 	# seting the damage scale a bit after it ends fixes it somehow
 	await delay(0.1)
 	sc.set_base_stat("Mood.disabled",false)
-	sc.set_base_stat("HitProcessor.damage_scale",1)
 	$"../Visuals/Default".set_visual("Default")
 	await delay(0.3)
 	weapon_hitbox.active = true
@@ -275,7 +275,7 @@ func lazer():
 		.set_ease(Tween.EASE_IN)
 	
 	rotater.aiming=true
-	rotater.aim_speed= (0.02 + lazer_turn_rate)
+	rotater.aim_speed= 0.05
 	
 	SoundQueue.play("uid://ud5tbqj4o0h0",1.25,0.8)
 	
@@ -362,7 +362,7 @@ func lazer_end():
 	%BeamParticles.visible=false
 	
 	lazer_collision.disabled=true
-	sc.set_base_stat("Rotater.rotation_rate",4.5)
+	sc.set_base_stat("Rotater.rotation_rate",6)
 	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
 	sc.set_base_stat("Ball.velocity",650)
 	sc.set_base_stat("Mood.disabled",false)
@@ -382,6 +382,7 @@ func starstorm():
 	autogain.enabled=false
 	meter_manager.set_meter(0)
 	
+	sc.set_base_stat("Ball.velocity",130)
 	%BeamGather.emitting = true
 	beam_charge_particles.emitting = true
 	beam_charge_particles.speed_scale = 3.0
@@ -403,7 +404,6 @@ func starstorm():
 	Global.rotate_to(rotater,4.7,0.2)
 	
 	%CrystalShine.emitting = true
-	sc.set_base_stat("HitProcessor.damage_scale",0.5)
 	SoundQueue.play("uid://du7q4whl7sh2k",1,0.8)
 	%BeamGather.emitting = false
 	beam_charge_particles.emitting = false
@@ -443,14 +443,13 @@ func shoot_star():
 	ParticleSpawner._spawn_particle_effect(shootPart_res, position)
 	await delay(randf_range(0.2,0.3))
 	var closest = Global.closest_ball(ball)
-	var dir =Vector2.RIGHT.rotated(rotater.rotation)
 	var newb = spawn_thing(star_res)
 	
 	newb.behaviour_script.hit_gain.meter_manager = meter_manager
 	
 	 ## 1 = Predicts path, 2 = Spawns directly on top, 3 = Random from pos
 	var spawn_mode = randi_range(1,3)
-	print("Star spawn mode: " + str(spawn_mode))
+	#print("Star spawn mode: " + str(spawn_mode))
 	
 	var minDist = 100
 	var angle = randf_range(0.0, TAU)
@@ -472,25 +471,27 @@ func shoot_star():
 	if Global.game_mode == Global.GAME_MODES.ONEVONE:
 		# there has to be a better way to do this...
 		if (newb.global_position.y > 828 or newb.global_position.y < 125) or (newb.global_position.x > 1210 or newb.global_position.x < 90):
-			print("Outside arena, moving to opponent position")
+			#print("Outside arena, moving to opponent position")
 			newb.global_position = closest.global_position
 	newb.set_velocity(Vector2(0,0))
 
 ## Return stats to normal
 func shoot_end():
+	
+	sc.set_base_stat("Ball.velocity",650)
 	active = false
 	starstorming = false
 	autogain.enabled=true
 	$"../Visuals/Default".set_visual("Default")
 	sc.set_base_stat("Rotater.locked",false)
 	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
-	sc.set_base_stat("HitProcessor.damage_scale",1)
 
 var lazer_scale = 0.0
-@export var base_width := 0.8
+@export var base_width := 0.9
 @export var amplitude := 0.2
 @export var speed := 28.0
 @onready var meter_manager = $"../MeterManager"
+@onready var health_manager: HealthManager = $"../HealthManager"
 
 var lazer_tick=0.0
 
@@ -513,20 +514,22 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter((100*delta)/lazer_duration)
 			
-			rotater.aim_speed=max(0.003,rotater.aim_speed-0.0012*delta)
+			rotater.aim_speed=lerpf(rotater.aim_speed,0.003,delta*0.8)
+			
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
 		## While not shooting lazer, check if meter is full, if it is, cast a random spell
 		if meter_manager.meter==meter_manager.max_meter and !lazering and !casting and rot_lock==null:
 			random_atk = randi_range(0,2)
+			random_atk = 0
 			if random_atk == 0:
 				charge()
 			elif random_atk == 1:
 				lazer()
 			elif random_atk == 2:
 				starstorm()
-	
+
 	## If we are shooting lazer, add velocity pushback on ball opposite to direction
 	## Of the rotater
 	if lazering:
@@ -563,35 +566,36 @@ func hit_process(data):
 	## If hit someone with the weapon and dealt at least one damage while also not currently casting spells, scale
 		if dmg >= 0.1 && type == ["WEAPON", "CRYSTAL"] && !active:
 			## If the main opponent wasn't hit, only gain partial scaling
-			if !victim.is_in_group("Main"): partial_scale(meter_scale)
-			else: scale(meter_scale)
+			if meter_scale<1: partial_scale(meter_scale)
+			else: 
+				scale(meter_scale)
 		
 ## Stack count until Hanate reaches full power.
-const max_stacks: int = 12
+const max_stacks: int = 10
 
 ## Gain meter
 func meter_gain(meter_scale) -> void:
-	if !maxed: meter_manager.gain_meter(7.5 * meter_scale)
-	else: meter_manager.gain_meter(12.5 * meter_scale)
+	if !maxed: meter_manager.gain_meter(10 * meter_scale)
+	else: meter_manager.gain_meter(15 * meter_scale)
 
 ## Hit counter for when Hanate hits non main opponents
-var partial_scale_hits: int = 0
+var partial_scale_hits: float = 0
 
-## Partial stack count until it counts as a full stack.
-const max_partials: int = 2
 
 ## Hit three non main balls to scale once
 func partial_scale(meter_scale: float = 0.5) -> void:
-	if partial_scale_hits < max_partials:
+	partial_scale_hits+=meter_scale
+	
+	if partial_scale_hits < 1:
 		SoundQueue.play("uid://djkl8sbadet4j",1,0.2)
 		%EnergyGather.emitting = true
 		%GatherShine.emitting = true
 	
-		partial_scale_hits += 1
+		partial_scale_hits += meter_scale
 		meter_gain(meter_scale)
-	elif partial_scale_hits >= max_partials:
+	elif partial_scale_hits >= 1:
 		partial_scale_hits = 0
-		scale(meter_scale)
+		scale(1)
 
 var max_stack_color: Color = Color.AQUA
 
@@ -599,57 +603,61 @@ var max_stack_color: Color = Color.AQUA
 
 ## Scaling when hitting enemy ball with weapon, makes spells stronger and meter gain faster
 func scale(meter_scale: float) -> void:
+	meter_gain(meter_scale)
+	
 	SoundQueue.play("uid://djkl8sbadet4j",randf_range(1.14, 1.22),0.2)
 	%EnergyGather.emitting = true
 	%GatherShine.emitting = true
 	
 	partial_scale_hits = 0
 	# Gain meter when hitting an opponent
-	meter_gain(meter_scale)
+	
 	
 	if initial_team != ball.team:
 		return
 	
+	if maxed:
+		return
 	# Scaling maxes out at a certain amount of hits
 	if scale_hits < max_stacks:
 		
 		scale_hits += 1
 		scale_label.text = str(scale_hits)
-	# Faster Meter Gain
-		autogain.gain_rate += 0.7
-	# Cosmic Cannon Scaling
-		lazer_duration += (0.7 / max_stacks)
-		lazer_turn_rate += (0.02 / max_stacks)
-		base_width += (0.7 / max_stacks)
+	
 	# Visual Scaling
-		%BeamCircle.scale_amount_min += (0.30 / max_stacks)
-		%BeamWave.scale_amount_min += (0.30 / max_stacks)
-		%BeamBurst.scale_amount_min += (0.30 / max_stacks)
-		%BeamLines.emission_rect_extents.y += (4 / max_stacks)
 		%BeamGather.amount += 1
+	# Faster Meter Gain
+		autogain.gain_rate += 1
 	# Starstorm Scaling
 		shoot_delay -= (0.1 / max_stacks)
-		# Every 3 hits, increase star count by 1
-		if scale_hits % 3 == 0:
+		# Every 2 hits, increase star count by 1
+		if scale_hits % 2 == 0:
 			star_count += 1
+	# Cosmic Cannon Scaling
+		lazer_duration += 0.12
+		#base_width += (0.7 / max_stacks)
 	
 	# When you reach max stacks, spells power up even more
 	await delay(0.1)
-	if !maxed && scale_hits == max_stacks:
+	if scale_hits == max_stacks:
 		scale_label.self_modulate = max_stack_color
 		maxed = true
 
-		autogain.gain_rate = 20
+		autogain.gain_rate = 25
 		
 		%HanateShine.emitting = true
 		SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)
 		SoundQueue.play("uid://cwxtxy1fuqo1f", 1.1, 0.8)
 		
-		base_width += 0.4
-		%BeamCircle.scale_amount_min += 0.1
-		%BeamWave.scale_amount_min += 0.1
-		%BeamBurst.scale_amount_min += 0.1
-		%BeamLines.emission_rect_extents.y += 10
+		base_width += 0.8
+		%BeamCircle.scale_amount_min += 0.35
+		%BeamCircle.scale_amount_max += 0.35
+		
+		%BeamWave.scale_amount_min += 0.8
+		%BeamWave.scale_amount_max += 0.8
+		
+		%BeamBurst.scale_amount_min += 0.8
+		%BeamLines.emission_rect_extents.y += 20
 		
 		lazer_area.tick_wait = 0.085
 		

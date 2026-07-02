@@ -17,7 +17,8 @@ func update_scale():
 func set_target(ball,value,data):
 	super(ball,value,data)
 	update_scale()
-	SoundQueue.play("res://Sounds/knockedout.wav")
+	if data.get("SFXMUTE",false)==false:
+		SoundQueue.play("res://Sounds/knockedout.wav")
 	ball.update_scale.connect(update_scale)
 	set_counter(value)
 	baller=ball
@@ -35,7 +36,7 @@ func set_target(ball,value,data):
 	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,(0.1),"STUNNED")
 	baller.stat_controller.add_modifier("Ball.velocity",1,0.1,"STUNNED")
 	baller.stat_controller.add_modifier("Ball.bounce_speed_boost",1,0.0,"STUNNED")
-	baller.set_velocity(baller.get_velocity().normalized())
+	baller.set_velocity(baller.get_velocity().normalized()*baller.get_velocity().length()*3/4.0) 
 	if cpu_particles_2d.emitting!=true:
 		cpu_particles_2d.emitting=true
 	

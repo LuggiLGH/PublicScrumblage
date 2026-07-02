@@ -184,10 +184,19 @@ func setup_names(arts):
 
 
 func setup_quotes():
-	var team1_data = null if team1_is_solo() else find_team_data(ball1a_res.resource_path, ball1b_res.resource_path)
-	var team2_data = null if team2_is_solo() else find_team_data(ball2a_res.resource_path, ball2b_res.resource_path)
+	var team1_data = null
+	if team1_is_solo():
+		team1_data = null
+	else:
+		team1_data=find_team_data(ball1a_res.resource_path, ball1b_res.resource_path)
 
-	# Team 1 quote
+	var team2_data = null 
+	if team2_is_solo():
+		team2_data = null 
+	else:
+		team2_data = find_team_data(ball2a_res.resource_path, ball2b_res.resource_path)
+
+	## Team 1 quote
 	if team1_is_solo():
 		# VSBase behaviour: WinQuote nodes are already in the scene, nothing to instantiate
 		var solo_quotes = get_tree().get_nodes_in_group("WinQuote")
@@ -201,7 +210,7 @@ func setup_quotes():
 		$WinQuoteRight.add_child(team_quote)
 		quotes.append(team_quote)
 
-	# Team 2 quote
+	## Team 2 quote
 	if team2_is_solo():
 		var solo_quotes = get_tree().get_nodes_in_group("WinQuote")
 		# The second solo quote is index 1 if team1 is also solo, otherwise index 0
@@ -217,17 +226,17 @@ func setup_quotes():
 		quotes.append(team_quote)
 
 
-# Extracted helper so team1/team2 quote building isn't duplicated
+## Extracted helper so team1/team2 quote building isn't duplicated
 func _build_team_quote(data: Dictionary) -> Node2D:
 	var team_quote: Node2D = WIN_BUBBLE_TEAM.instantiate()
-	var lines       = data["lines"]
-	var line_amount: int = data["line_amount"]
-	var line_nodes  = [team_quote.get_node("Description"), team_quote.get_node("Description2")]
+	var lines = data["lines"]
+	var line_amount: int = data["lines"].size()
+	var line_nodes = [team_quote.get_node("Description"), team_quote.get_node("Description2")]
 
 	if line_amount == 2:
 		for i in range(line_amount):
 			line_nodes[i].text     = lines[i]["line"]
-			line_nodes[i].modulate = data[lines[i]["color"]]
+			line_nodes[i].modulate = TeamDictionary.colorInfo[lines[i]["color"]]
 	elif line_amount > 2:
 		for _x in range(line_amount - 2):
 			var new_node = line_nodes[0].duplicate()
@@ -241,14 +250,26 @@ func _build_team_quote(data: Dictionary) -> Node2D:
 			elif line_amount >= 4:
 				line_nodes[i].position = Vector2(-281.0, -235.0 + (i * 105.0))
 			line_nodes[i].text     = lines[i]["line"]
-			line_nodes[i].modulate = data[lines[i]["color"]]
+			line_nodes[i].modulate = TeamDictionary.colorInfo[lines[i]["color"]]
 
 	return team_quote
 
 
 func find_team_data(ball1_path, ball2_path):
+	## Get name ids of each character
+	var b1_name = TeamDictionary.ballInfo.get(ball1_path,null)
+	if b1_name == null:
+		return null
+	b1_name = b1_name[1]
+	
+	var b2_name = TeamDictionary.ballInfo.get(ball1_path,null)
+	if b2_name == null:
+		return null
+	b2_name = b2_name[1]
+	
+	## Get team data combinations based off ids
 	for i in TeamDictionary.teamData.keys():
-		if i.has(ball1_path) and i.has(ball2_path):
+		if i.has(b1_name) and i.has(b2_name):
 			return TeamDictionary.teamData[i]
 	return null
 

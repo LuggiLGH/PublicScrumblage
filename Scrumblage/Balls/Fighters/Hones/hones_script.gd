@@ -208,9 +208,9 @@ func warp(enemy : BallBodyBase): #the actual teleport
 	sc.set_base_stat("HitProcessor.damage_scale", 1.0)
 
 	if is_instance_valid(enemy) and enemy!=ball:
-		# head towards enemy
-		ball.set_velocity((enemy.get_velocity().normalized()*ball.get_velocity().length()))
-
+		# head along enemy
+		ball.set_velocity((enemy.get_velocity().normalized()*enemy.get_velocity().length()))
+	
 func endAggro(): # ends the crit window
 	aggroModeController = false
 	blade_afterimager.active=false

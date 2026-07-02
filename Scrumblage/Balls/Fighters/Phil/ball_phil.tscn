@@ -60,7 +60,7 @@ script = ExtResource("2_tm0tn")
 [node name="GainHit" type="Node" parent="PhilScript" unique_id=594405743 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_oxy4l")
 id = "PhilContact"
-multiplier = 3.5
+multiplier = 3.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="ShieldOrbiter" type="Node2D" parent="." unique_id=1279070742]

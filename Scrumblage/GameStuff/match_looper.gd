@@ -22,4 +22,6 @@ func check_winner(winners):
 		print("Tie")
 	if loop_rounds:
 		get_tree().paused = true
+		HitstopManager.clear_hitstop()
+		HitstopManager.hitstopped=true
 		get_tree().call_deferred("reload_current_scene")

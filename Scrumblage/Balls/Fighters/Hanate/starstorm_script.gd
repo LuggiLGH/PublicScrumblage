@@ -16,7 +16,22 @@ func _ready():
 		$"../AreaCircle".color = Color("f24cff28")
 		$"../AreaDotted".color = Color("ffdbeeff")
 		%Spread.color_ramp = load("uid://db0m786gdvcjb")
+
+func hit_process(data:Dictionary):
+	var attacker = data["ATTACKER"]
+	var victim = data["VICTIM"]
+	var dmg = data["DAMAGE"]
+	var type = data["TYPE"]
+	
+	if victim.is_in_group("AntiInteract"):
+		return
+	if attacker == ball:
 		
+		if creator_script.maxed==false:
+			StatusEffectManager.set_effect(victim,"STUNNED",0.25,{"SFXMUTE":true})
+		else:
+			StatusEffectManager.set_effect(victim,"STUNNED",0.65,{"SFXMUTE":true})
+
 		
 func attack():
 	var rand_trail = str(randi_range(1,2))
@@ -59,7 +74,7 @@ func check():
 func damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
 	
-	var data_dict={"DAMAGE": 5,
+	var data_dict={"DAMAGE": 3,
 				"ATTACKER":ball,
 				"VICTIM":victim,
 				"KNOCKBACK":60,

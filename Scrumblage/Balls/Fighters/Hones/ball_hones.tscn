@@ -97,7 +97,6 @@ script = ExtResource("2_oayfs")
 [node name="GainHit" type="Node" parent="HonesScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_xa4s0")
 id = "Sword"
-multiplier = 1.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="Looper" type="Node" parent="HonesScript" unique_id=1735943170]
@@ -402,7 +401,7 @@ offset_bottom = 137.0
 grid_value = Vector2(0.6758621, 0.6689655)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
-modulate = Color(2.4546682e-06, 0.60119176, 0.4435798, 1)
+modulate = Color(0, 0.6, 0.44313726, 1)
 text = "\"Sorry pal, how about I make
 you somethin' later?\""
 

@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="4_nkvo5"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="5_ia6j6"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="6_xu6rj"]
-[ext_resource type="Texture2D" uid="uid://cojb8iusvea1a" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="9_jpua1"]
+[ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="9_jpua1"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -112,6 +112,7 @@ wall_collide = false
 
 [node name="SplashScript" type="Node" parent="." unique_id=12117130]
 script = ExtResource("2_5e52e")
+behaviour_active = null
 
 [node name="HitGain" type="Node" parent="SplashScript" unique_id=859979101]
 script = ExtResource("3_5e52e")

@@ -41,7 +41,7 @@ bounce = 1.0
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ak8ts"]
-size = Vector2(120, 20)
+size = Vector2(120, 24)
 
 [node name="SomniaBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -57,7 +57,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_75fcu")
 ball_scale = 1.1
-velocity = 520.0
+velocity = 550.0
 bounce_speed_boost = 400.0
 
 [node name="SomniaScript" type="Node" parent="." unique_id=802057626]
@@ -68,10 +68,10 @@ script = ExtResource("3_s1iut")
 meter_manager = NodePath("../../MeterManager")
 gain_rate = 10.0
 
-[node name="AfterImager" type="Node" parent="SomniaScript" unique_id=1860450248 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="SomniaScript" unique_id=1860450248 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_l16cp")
 active = false
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.04
 shrink_scale = 0.1
@@ -145,8 +145,8 @@ polygon = PackedVector2Array(290.5, 86.66667, 290, -89, -10, 0)
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_clyp3")
 ball = NodePath("..")
-normalizer_rate = 15.0
-bounce_spin_boost = 7.0
+normalizer_rate = 13.7
+bounce_spin_boost = 6.7
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)

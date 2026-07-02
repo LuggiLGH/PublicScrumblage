@@ -77,8 +77,8 @@ var decay_val=0
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
-	var diff = overhealth-lerpf(overhealth,0.0,0.25*delta)
-	diff = diff+0.8*delta
+	var diff = overhealth-lerpf(overhealth,0.0,0.2*delta)
+	diff = diff+0.85*delta
 	
 	set_overhealth(overhealth-diff)
 	
@@ -133,17 +133,22 @@ func hurt(data):
 	var calc_dmg = dmg
 	if overhealth > 0 and calc_dmg>0 and !valid_type(type):
 		var diff = max(0,dmg - ceil(overhealth))
+		var check =( dmg/2.0) >= overhealth
 		stat_controller.set_base_stat(stat_name + ".overhealth", max(overhealth - calc_dmg, 0))
 		
 		calc_dmg = diff
-		if sfx=="res://Sounds/hurt_sfx.wav":
+		if sfx=="res://Sounds/hurt_sfx.wav" and check:
 			sfx = "res://Sounds/industrial-metal-clang-harsh.wav"
-			
+	
+	
 	if armor > 0 and calc_dmg>0 and !valid_type(type):
-		stat_controller.set_base_stat(stat_name + ".armor", max(armor - 1, 0))
-		calc_dmg=0
-		if sfx=="res://Sounds/hurt_sfx.wav":
-			sfx = "res://Sounds/hard-metal-clang-sfx_70bpm_G_major.wav"
+		if calc_dmg<=1:
+			calc_dmg=0
+		else:
+			stat_controller.set_base_stat(stat_name + ".armor", max(armor - 1, 0))
+			calc_dmg=0
+			if sfx=="res://Sounds/hurt_sfx.wav":
+				sfx = "res://Sounds/hard-metal-clang-sfx_70bpm_G_major.wav"
 			
 	if calc_dmg>0:
 		stat_controller.set_base_stat(stat_name + ".health", max(health - dmg, 0))
@@ -158,7 +163,7 @@ func hurt(data):
 	ball.got_hit.emit()
 
 func valid_type(type:Array):
-	return type.has("STATUS_EFFECT") or type.has("PIERCING_DAMAGE")
+	return type.has("PIERCING_DAMAGE")
 
 
 func set_max_health(val):

@@ -71,7 +71,7 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim=data["VICTIM"]
 	var critted = data["CRIT"]
-	var stab_gain=25
+	var stab_gain=20
 	
 	if attacker!=ball:
 		return

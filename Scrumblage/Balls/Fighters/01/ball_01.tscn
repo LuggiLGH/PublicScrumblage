@@ -147,6 +147,7 @@ ball = NodePath("..")
 rotation_rate = 1.5
 normalizer_rate = 20.0
 bounce_spin_boost = 10.0
+aim_mode = "Closest To Direction"
 
 [node name="LazerArea" type="Area2D" parent="Rotater" unique_id=1396294631 node_paths=PackedStringArray("ball")]
 position = Vector2(150, 0)
