@@ -60,8 +60,8 @@ var colorInfo = {
 
 var teamData = {
 	["HANATE","HIRO"]: {
-		"team_name" : " Starfury",
-		"team_audio" : "res://Balls/Teams/mssandmen_teamname.wav",
+		"team_name" : "STARFURY",
+		"team_audio" : "res://Balls/Teams/starfury_teamname.wav",
 		"lines": [
 			{
 				"line": "\"Can't beat the mage and warrior duo!\"",
@@ -71,6 +71,28 @@ var teamData = {
 				"line": "\"It IS tried and true for a reason!\"",
 				"color": "HANATE"
 			},
+		]
+	},
+	["HONES","JANE"]: {
+		"team_name" : "CLOAK&DAGGER",
+		"team_audio" : "res://Balls/Teams/cloak&dagger_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Mind letting me take a look at that watch?\"",
+				"color": "HONES"
+			},
+			{
+				"line": "\"Careful Sweetie!\"",
+				"color": "JANE"
+			},
+			{
+				"line": "\"It's a bit more delicate than that tooth of yours.\"",
+				"color": "JANE"
+			},
+			{
+				"line": "\"Surely 'modern' technology isn't that fragile...\"",
+				"color": "HONES"
+			}
 		]
 	},
 	["SOMNIA","JANE"]: {

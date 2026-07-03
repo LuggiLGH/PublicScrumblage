@@ -80,7 +80,7 @@ func status_affected(data):
 
 var charge_time: float = 0.0
 
-var charge_base_damage: int = 5
+var charge_base_damage: int = 6
 
 ## Calls when rolled for the dash attack
 ## Set out active flag to true to indicate we are dashing
@@ -93,7 +93,6 @@ func charge():
 	if maxed:
 		health_manager.add_overhealth(5)
 	active = true
-	autogain.enabled=false
 	rotater.aiming=true
 	rotater.aim_speed= (0.08)
 	
@@ -219,7 +218,6 @@ func charge_end():
 	
 	sc.set_base_stat("HitProcessor.damage_scale",1)
 	
-	autogain.enabled=true
 	rot_lock=null
 	rotater.aiming=false
 	casting=false
@@ -233,7 +231,7 @@ func charge_end():
 	
 	charge_has_hit = false
 	
-	sc.set_base_stat("Rotater.rotation_rate",4.5)
+	sc.set_base_stat("Rotater.rotation_rate",7)
 	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
 	sc.set_base_stat("Ball.velocity",650)
 	active=false
@@ -379,7 +377,7 @@ func starstorm():
 	if active:
 		return
 	active = true
-	autogain.enabled=false
+	#autogain.enabled=false
 	meter_manager.set_meter(0)
 	
 	sc.set_base_stat("Ball.velocity",130)
@@ -434,7 +432,7 @@ func shoot():
 	shoot_end()
 
 var star_res = load("res://Balls/Fighters/Hanate/Starstorm.tscn")
-var shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShoot.tscn")
+var shootPart_res = preload("uid://jkbyn2n7kynb")
 
 ## Shoot a star and spawn it with different targetting modes
 func shoot_star():
@@ -481,7 +479,7 @@ func shoot_end():
 	sc.set_base_stat("Ball.velocity",650)
 	active = false
 	starstorming = false
-	autogain.enabled=true
+	#autogain.enabled=true
 	$"../Visuals/Default".set_visual("Default")
 	sc.set_base_stat("Rotater.locked",false)
 	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
@@ -514,7 +512,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter((100*delta)/lazer_duration)
 			
-			rotater.aim_speed=lerpf(rotater.aim_speed,0.003,delta*0.8)
+			rotater.aim_speed=lerpf(rotater.aim_speed,0.003,delta*0.6)
 			
 			if meter_manager.meter<=0:
 				lazer_end()
@@ -522,7 +520,7 @@ func _physics_process(delta):
 		## While not shooting lazer, check if meter is full, if it is, cast a random spell
 		if meter_manager.meter==meter_manager.max_meter and !lazering and !casting and rot_lock==null:
 			random_atk = randi_range(0,2)
-			random_atk = 0
+			#random_atk = 0
 			if random_atk == 0:
 				charge()
 			elif random_atk == 1:
@@ -575,8 +573,8 @@ const max_stacks: int = 10
 
 ## Gain meter
 func meter_gain(meter_scale) -> void:
-	if !maxed: meter_manager.gain_meter(10 * meter_scale)
-	else: meter_manager.gain_meter(15 * meter_scale)
+	if !maxed: meter_manager.gain_meter(7.5 * meter_scale)
+	else: meter_manager.gain_meter(12.5 * meter_scale)
 
 ## Hit counter for when Hanate hits non main opponents
 var partial_scale_hits: float = 0
@@ -643,7 +641,7 @@ func scale(meter_scale: float) -> void:
 		scale_label.self_modulate = max_stack_color
 		maxed = true
 
-		autogain.gain_rate = 25
+		autogain.gain_rate = 30
 		
 		%HanateShine.emitting = true
 		SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)

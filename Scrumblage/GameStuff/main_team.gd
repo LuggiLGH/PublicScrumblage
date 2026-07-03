@@ -260,12 +260,12 @@ func find_team_data(ball1_path, ball2_path):
 	var b1_name = TeamDictionary.ballInfo.get(ball1_path,null)
 	if b1_name == null:
 		return null
-	b1_name = b1_name[1]
+	#b1_name = b1_name[1]
 	
-	var b2_name = TeamDictionary.ballInfo.get(ball1_path,null)
+	var b2_name = TeamDictionary.ballInfo.get(ball2_path,null)
 	if b2_name == null:
 		return null
-	b2_name = b2_name[1]
+	#b2_name = b2_name[1]
 	
 	## Get team data combinations based off ids
 	for i in TeamDictionary.teamData.keys():

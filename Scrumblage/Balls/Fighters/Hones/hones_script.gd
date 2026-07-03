@@ -91,7 +91,8 @@ func hit_process(data:Dictionary):
 		meter_manager.gain_meter(20 * victim.get_value_scale())
 		aggroModeController = false
 
-func _physics_process(_delta: float) -> void:	
+func _physics_process(_delta: float) -> void:
+	
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
@@ -100,6 +101,9 @@ func _physics_process(_delta: float) -> void:
 		
 	if meter_manager.meter >= meter_manager.max_meter && !isCastingSuper:
 		castSuper()
+	
+	if spawn_list.size()>0:
+		meter_manager.clear_meter()
 
 func super_check(meter_value):
 	if meter_value >= 100 && !isCastingSuper && !isWarping:
@@ -269,6 +273,5 @@ func shoot():
 
 func dragonHit(amt: float, enemy : BallBodyBase, dragon):
 	warp(enemy)
-	print(amt)
 	if dragon.team == ball.team:
 		meter_manager.gain_meter(amt)

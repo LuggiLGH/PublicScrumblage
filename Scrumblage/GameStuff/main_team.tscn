@@ -274,9 +274,6 @@ text = "TEAMTWO"
 [node name="AudioStreamPlayer" parent="VS" index="6" unique_id=1908030039]
 volume_db = 12.0
 
-[node name="CommunityArt" parent="VS" index="8" unique_id=1879221597]
-visible = false
-
 [node name="Winner" parent="VS" index="10" unique_id=219818636]
 offset_left = -745.4545
 offset_right = 775.5455

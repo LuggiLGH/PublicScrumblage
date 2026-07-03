@@ -97,6 +97,7 @@ script = ExtResource("2_oayfs")
 [node name="GainHit" type="Node" parent="HonesScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_xa4s0")
 id = "Sword"
+multiplier = 1.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="Looper" type="Node" parent="HonesScript" unique_id=1735943170]
