@@ -27,7 +27,7 @@ func hit_process(data:Dictionary):
 		return
 	if attacker == ball:
 		
-		if creator_script.maxed==false:
+		if !creator_script.maxed:
 			StatusEffectManager.set_effect(victim,"STUNNED",0.3,{"SFXMUTE":true})
 		else:
 			StatusEffectManager.set_effect(victim,"STUNNED",0.75,{"SFXMUTE":true})

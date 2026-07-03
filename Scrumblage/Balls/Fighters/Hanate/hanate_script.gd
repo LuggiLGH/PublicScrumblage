@@ -24,9 +24,27 @@ var starstorming: bool = false
 var scale_hits: int = 0;
 var random_atk: int = 0;
 
-## Multiplier for lazer duration
-var lazer_duration: float = 1;
+@export_category("Charge Balance")
+## Base damage for the charge attack. It's divided in 2, for direct hit and splash damage.
+@export var charge_base_damage: int = 6
+## Duration of the charge in seconds.
+@export var charge_timer: float = 1.2
 
+@export_category("Laser Balance")
+## Base laser duration in seconds.
+@export var lazer_duration: float = 1;
+## Base width of the laser.
+@export var base_width := 0.9
+
+@export_category("Barrage Balance")
+## Base amount of stars shot by the barrage attack
+@export var star_count : int = 3
+## Time between star shots in seconds
+@export var shoot_delay: float = 0.3
+
+@export_category("Stack Balance")
+## Stack count until Hanate reaches full power.
+@export var max_stacks: int = 10
 
 ## The texture Hanate switches to when she gets kissed
 var kissed_texture: CompressedTexture2D = preload("uid://db0ox72sl8655")
@@ -80,14 +98,11 @@ func status_affected(data):
 
 var charge_time: float = 0.0
 
-var charge_base_damage: int = 6
-
 ## Calls when rolled for the dash attack
 ## Set out active flag to true to indicate we are dashing
 func charge():
 	if active:
 		return
-	
 	
 	health_manager.add_overhealth(scale_hits)
 	if maxed:
@@ -369,7 +384,7 @@ func lazer_end():
 	active=false
 
 ## Amount of stars launched during the star storm attack
-var star_count : int = 3
+
 
 ## Called when rolled for starstorm
 ## Set out active flag to true to indicate we are starstorming
@@ -411,9 +426,6 @@ func starstorm():
 	starstorming = true
 	shoot()
 
-## Multiplier for time between star shots
-var shoot_delay: float = 0.3
-
 func shoot():
 	if !active:
 		return
@@ -432,7 +444,7 @@ func shoot():
 	shoot_end()
 
 var star_res = load("res://Balls/Fighters/Hanate/Starstorm.tscn")
-var shootPart_res = preload("uid://jkbyn2n7kynb")
+var shootPart_res = preload("res://Balls/Fighters/Hanate/Particles/StarStormShoot.tscn")
 
 ## Shoot a star and spawn it with different targetting modes
 func shoot_star():
@@ -485,9 +497,9 @@ func shoot_end():
 	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
 
 var lazer_scale = 0.0
-@export var base_width := 0.9
-@export var amplitude := 0.2
-@export var speed := 28.0
+
+var amplitude := 0.2
+var speed := 70.0
 @onready var meter_manager = $"../MeterManager"
 @onready var health_manager: HealthManager = $"../HealthManager"
 
@@ -568,8 +580,6 @@ func hit_process(data):
 			else: 
 				scale(meter_scale)
 		
-## Stack count until Hanate reaches full power.
-const max_stacks: int = 10
 
 ## Gain meter
 func meter_gain(meter_scale) -> void:
@@ -578,7 +588,6 @@ func meter_gain(meter_scale) -> void:
 
 ## Hit counter for when Hanate hits non main opponents
 var partial_scale_hits: float = 0
-
 
 ## Hit three non main balls to scale once
 func partial_scale(meter_scale: float = 0.5) -> void:
@@ -609,7 +618,6 @@ func scale(meter_scale: float) -> void:
 	
 	partial_scale_hits = 0
 	# Gain meter when hitting an opponent
-	
 	
 	if initial_team != ball.team:
 		return
@@ -657,7 +665,7 @@ func scale(meter_scale: float) -> void:
 		%BeamBurst.scale_amount_min += 0.8
 		%BeamLines.emission_rect_extents.y += 20
 		
-		lazer_area.tick_wait = 0.085
+		#lazer_area.tick_wait = 0.075
 		
 ## Recolors all of Hanate's particles (and other effects) based on the skin
 func particle_recolorer() -> void:
