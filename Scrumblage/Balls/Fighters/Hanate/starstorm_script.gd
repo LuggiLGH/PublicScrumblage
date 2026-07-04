@@ -30,7 +30,7 @@ func hit_process(data:Dictionary):
 		if !creator_script.maxed:
 			StatusEffectManager.set_effect(victim,"STUNNED",0.3,{"SFXMUTE":true})
 		else:
-			StatusEffectManager.set_effect(victim,"STUNNED",0.75,{"SFXMUTE":true})
+			StatusEffectManager.set_effect(victim,"STUNNED",0.6,{"SFXMUTE":true})
 
 		
 func attack():

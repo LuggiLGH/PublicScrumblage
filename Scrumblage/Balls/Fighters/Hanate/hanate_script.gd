@@ -157,7 +157,6 @@ func charge():
 	if !Global.can_act(ball):
 		charge_end()
 		return
-		
 
 	## Enable and set Hanate's contact damage
 	charging = true
@@ -186,6 +185,7 @@ var charge_has_hit: bool = false
 ## Hit enemies caught in the explosion radius
 func explosion():
 	%DashBurst.emitting = true
+	%DashAftershock.emitting = true
 	%DashEndParticles.emitting = true
 	
 	$"../Boom2".global_position=ball.global_position
@@ -309,7 +309,6 @@ func lazer():
 		return
 	
 	%BeamParticles.visible=true
-	%ClashBouncer.projectile_deflecter = true
 	
 	Global.quake_trigger.emit(1.3)
 	## Enable our collisions 
@@ -363,7 +362,6 @@ func lazer_end():
 	autogain.enabled=true
 	sc.set_base_stat("LazerHitbox.collision_disabled",true)
 	$"../LazerLoop".stop()
-	rot_lock=null
 	rotater.aiming=false
 	lazering=false
 	casting=false
@@ -531,14 +529,7 @@ func _physics_process(delta):
 	else:
 		## While not shooting lazer, check if meter is full, if it is, cast a random spell
 		if meter_manager.meter==meter_manager.max_meter and !lazering and !casting and rot_lock==null:
-			random_atk = randi_range(0,2)
-			#random_atk = 0
-			if random_atk == 0:
-				charge()
-			elif random_atk == 1:
-				lazer()
-			elif random_atk == 2:
-				starstorm()
+			random_spell()
 
 	## If we are shooting lazer, add velocity pushback on ball opposite to direction
 	## Of the rotater
@@ -556,6 +547,22 @@ func _physics_process(delta):
 		## When timer hits 0, stops the charge
 		if charge_time <= 0:
 			charge_end()
+
+var last_atk = -1
+
+func random_spell() -> void:
+	random_atk = randi_range(0,2)
+	#random_atk = 0
+	#if random_atk == last_atk:
+		#random_spell()
+		#return
+	if random_atk == 0:
+		charge()
+	elif random_atk == 1:
+		lazer()
+	elif random_atk == 2:
+		starstorm()
+	#last_atk = random_atk
 
 ## Unique hit process so Hanate doesn't scale when she's casting spells
 func hit_process(data):
@@ -624,6 +631,7 @@ func scale(meter_scale: float) -> void:
 	
 	if maxed:
 		return
+	
 	# Scaling maxes out at a certain amount of hits
 	if scale_hits < max_stacks:
 		
@@ -636,8 +644,8 @@ func scale(meter_scale: float) -> void:
 		autogain.gain_rate += 1
 	# Starstorm Scaling
 		shoot_delay -= (0.1 / max_stacks)
-		# Every 2 hits, increase star count by 1
-		if scale_hits % 2 == 0:
+		# Every 3 hits, increase star count by 1
+		if scale_hits % 3 == 0:
 			star_count += 1
 	# Cosmic Cannon Scaling
 		lazer_duration += 0.12
@@ -649,7 +657,7 @@ func scale(meter_scale: float) -> void:
 		scale_label.self_modulate = max_stack_color
 		maxed = true
 
-		autogain.gain_rate = 30
+		autogain.gain_rate = 25
 		
 		%HanateShine.emitting = true
 		SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)
@@ -665,7 +673,8 @@ func scale(meter_scale: float) -> void:
 		%BeamBurst.scale_amount_min += 0.8
 		%BeamLines.emission_rect_extents.y += 20
 		
-		#lazer_area.tick_wait = 0.075
+		lazer_area.tick_wait = 0.08
+		star_count += 1
 		
 ## Recolors all of Hanate's particles (and other effects) based on the skin
 func particle_recolorer() -> void:
