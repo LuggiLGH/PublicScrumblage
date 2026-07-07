@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="13_ro0go"]
 [ext_resource type="Texture2D" uid="uid://b8q24b3k18njv" path="res://Balls/Fighters/Hong/Sweep.png" id="14_ro0go"]
 [ext_resource type="Texture2D" uid="uid://bikcs27rbwrrl" path="res://Balls/Fighters/Hong/drilltip.png" id="15_ph3u6"]
-[ext_resource type="Texture2D" uid="uid://b2xapgsfo55tt" path="res://Balls/Fighters/Hong/Donut.png" id="17_ro0go"]
+[ext_resource type="Texture2D" uid="uid://b2xapgsfo55tt" path="res://Assets/Donut.png" id="17_ro0go"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_px4bg"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_0vs2d"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="19_hs6kp"]

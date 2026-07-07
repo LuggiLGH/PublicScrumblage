@@ -298,13 +298,14 @@ splasharts = {
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -482.0
-offset_top = -433.0
-offset_right = 518.0
-offset_bottom = 967.0
+offset_left = -656.0
+offset_top = -301.0
+offset_right = 562.0
+offset_bottom = 917.0
 texture = ExtResource("21_idre6")
 
 [node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2134587115]
+visible = false
 light_mask = 1024
 layout_mode = 0
 offset_left = -482.0

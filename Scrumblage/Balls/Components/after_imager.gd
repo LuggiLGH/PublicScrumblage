@@ -26,6 +26,9 @@ extends Node
 @export var float_up:float = 0.0
 var counter=0.0
 
+## Z Index we spawn the aftereffect at
+@export var spawn_z_index = -1
+
 func _process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
@@ -40,7 +43,7 @@ func _process(delta: float) -> void:
 			visual_new.get_node("HealthLabel").queue_free()
 		
 		ball.get_parent().add_child(visual_new)
-		visual_new.z_index=-1
+		visual_new.z_index=spawn_z_index
 		if copy_visiblity:
 			visual_new.visible = visual.is_visible_in_tree()
 		else:

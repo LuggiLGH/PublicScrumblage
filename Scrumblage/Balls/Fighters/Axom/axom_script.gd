@@ -12,7 +12,8 @@ func _ready():
 @onready var bite_label: Label = $"../StatsUI/BallStatDisplay/BattleBar/HealthLabel"
 
 func update_bs():
-	bite_label.text=str(int(bite_strength*10)/10.0)
+	if bite_label:
+		bite_label.text=str(int(bite_strength*10)/10.0)
 	sc.set_base_stat("SplashDamager.damage",floor(bite_strength))
 
 

@@ -7,7 +7,7 @@ func damage_check(data:Dictionary):
 	var victim=data["VICTIM"]
 	var dmg=data["DAMAGE"]
 	var type=data["TYPE"]
-	if type.has("STATUS_EFFECT"):
+	if type.has("STATUS_EFFECT") or type.has("THROUGHSLEEP"):
 		return
 	if victim==baller:
 		set_counter(0)
@@ -57,14 +57,17 @@ func hit_process(data):
 	
 func wakeup():
 	gpu_particles_2d.amount_ratio=0.0
-	var done=true
 	await STimer.delay(0.15)
+	if counter>0.0:
+		gpu_particles_2d.amount_ratio=1
+		return
 	if is_instance_valid(baller):
 		baller.stat_controller.remove_modifier("SLEEPING")
 	queue_free()
 	
 var done=false
 func update(value,data):
+	gpu_particles_2d.amount_ratio=1
 	set_counter(counter+value)
 	return self
 

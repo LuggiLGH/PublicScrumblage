@@ -19,6 +19,8 @@ func _ready():
 	spawn_thing(RAY_FRIEND)
 
 func ability():
+	$"../Scaler/GPUParticles2D".emitting=true
+	$"../Scaler/SplashHitbox".detect_tick()
 	EventManager.special_move(ball)
 	meter_manager.clear_meter()
 	spawn_thing(RAY_MACE)
@@ -63,6 +65,13 @@ func grab_ball(rock):
 
 @onready var area_check: Area2D = $"../AreaCheck"
 var thrown:BallBodyBase
+
+func hit_process(data:Dictionary):
+	var attacker = data["ATTACKER"]
+	var victim = data["VICTIM"]
+	var id = data["ID"]
+	if id == "RAYYELL" and attacker == ball:
+		StatusEffectManager.set_effect(victim,"SPOOKED",3)
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:

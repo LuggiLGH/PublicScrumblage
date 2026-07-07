@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cxefip1vcta31"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_3s46q"]
+[ext_resource type="Script" uid="uid://dndrwh8hwtkg0" path="res://Balls/Fighters/Tsumi/CloneAonani/aoct.gd" id="2_27io8"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_lv677"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="4_xcmoh"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="5_87gjh"]
+[ext_resource type="Script" uid="uid://c2nxa7vxu5sxt" path="res://Balls/Components/lazer_beam.gd" id="6_1q8h3"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_27a8l"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]
+friction = 0.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8djlf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 55.0
+
+[node name="AO_Piece" type="RigidBody2D" unique_id=2124472312]
+collision_layer = 80
+collision_mask = 17
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_j2hm2")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_3s46q")
+ball_scale = 0.6
+groups = Array[String](["Turret", "AntiInteract", "AntiStatus"])
+velocity = 100.0
+bounce_speed_boost = 50.0
+bouncable = false
+
+[node name="TurretScript" type="Node" parent="." unique_id=40028709]
+script = ExtResource("2_27io8")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=1540307419 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_lv677")
+ball = NodePath("..")
+immune = true
+knockback_scale = 0.5
+mute_numbers = true
+
+[node name="Rotater" type="Node2D" parent="." unique_id=473800862 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_xcmoh")
+ball = NodePath("..")
+rotation_rate = 0.0
+normalizer_rate = 4.0
+bounce_spin_boost = 0.0
+aiming = true
+aim_speed = 0.065
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=706607030 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_87gjh")
+ball = NodePath("../..")
+
+[node name="Lazer" type="Line2D" parent="Rotater/WeaponHolder" unique_id=235158893 node_paths=PackedStringArray("ball")]
+position = Vector2(36, 1.0770476e-05)
+points = PackedVector2Array(0, 0, 100, 0)
+script = ExtResource("6_1q8h3")
+ball = NodePath("../../..")
+id = "AONLAZER"
+damage = 0.5
+knockback = 0.0
+directional_strength = 0.3
+hitstop_scale = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotater" unique_id=513970656]
+visible = false
+position = Vector2(107, 0)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("CompressedTexture2D_8djlf")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("8_27a8l")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+scale = Vector2(0.475, 0.475)
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+offset_top = -34.0
+offset_bottom = 35.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1044906787]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]

@@ -177,7 +177,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter(17.5*delta)
 			
-			rotater.aim_speed=max(0.003,rotater.aim_speed-0.002*delta)
+			rotater.aim_speed=lerpf(rotater.aim_speed,0.004,0.3*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:

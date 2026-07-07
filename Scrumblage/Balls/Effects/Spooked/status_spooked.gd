@@ -8,8 +8,10 @@ func set_target(ball,value,data):
 	super(ball,value,data)
 	counter=value
 	baller=ball
+	
+	$Sprite2D.visible=true
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"SPOOKED")
-	baller.stat_controller.add_modifier("Ball.velocity",1,0.5,"SPOOKED")
+	#baller.stat_controller.add_modifier("Ball.velocity",1,0.7,"SPOOKED")
 
 	
 	baller.stat_controller.add_modifier("ContactDamager.enabled",2,false,"SPOOKED")
@@ -19,7 +21,7 @@ func set_target(ball,value,data):
 	
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"SPOOKED")
 	
-	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,0.01,"SPOOKED")
+	baller.stat_controller.add_modifier("Rotater.rotation_rate",1,0.5,"SPOOKED")
 
 
 func check_apply(ball)->bool:
@@ -73,5 +75,6 @@ func run():
 
 func on_leave():
 	super()
-	baller.stat_controller.remove_modifier("SPOOKED")
+	if is_instance_valid(baller):
+		baller.stat_controller.remove_modifier("SPOOKED")
 	

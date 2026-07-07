@@ -5,10 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://csci2dfu7cv2n" path="res://Balls/Components/after_imager_sb.tscn" id="3_i8s0x"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="3_xwm27"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_1rac3"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_t7kfu"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_758w8"]
 [ext_resource type="Texture2D" uid="uid://dgttwc6ohcrw7" path="res://Balls/Fighters/Mandalyn/mandalyn_super.png" id="7_hf301"]
 [ext_resource type="Texture2D" uid="uid://ch54c2euctx1j" path="res://Balls/Fighters/Mandalyn/mandalyn_summer.png" id="7_jkpag"]
 [ext_resource type="Texture2D" uid="uid://s7g4fbabk0mn" path="res://Balls/Fighters/Mandalyn/mandalynhurt_super.png" id="9_u1uqk"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="10_jkpag"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="11_dscvl"]
 [ext_resource type="Texture2D" uid="uid://blonoh0sjcbba" path="res://Balls/Fighters/Mandalyn/mandalynhurt_summer.png" id="11_iytvj"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="12_rnpyu"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="13_owpwk"]
@@ -26,8 +29,8 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="24_xggg0"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="25_epmnq"]
 [ext_resource type="AudioStream" uid="uid://crhtt0btracql" path="res://Balls/Fighters/Mandalyn/name_mandalyn.wav" id="26_pu82s"]
-[ext_resource type="Texture2D" uid="uid://pe8rdiblivv8" path="res://Balls/Fighters/Mandalyn/VSMandSuper.png" id="26_r26p2"]
-[ext_resource type="PackedScene" uid="uid://bswgwnt11dnq2" path="res://Balls/Components/VSAfter.tscn" id="27_r26p2"]
+[ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="29_758w8"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="30_u1uqk"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="30_wtpxb"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -64,15 +67,22 @@ script = ExtResource("1_u1uqk")
 [node name="SuperMandalynScript" type="Node" parent="." unique_id=1366621914]
 script = ExtResource("2_r26p2")
 
-[node name="AfterImager" parent="SuperMandalynScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("3_i8s0x")]
+[node name="AfterImagerSB" parent="SuperMandalynScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("3_i8s0x")]
 ball = NodePath("../..")
 visual = NodePath("../../Visuals")
+
+[node name="GainHit" type="Node" parent="SuperMandalynScript" unique_id=1882085165 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_t7kfu")
+id = "MandaMelee"
+multiplier = 5.0
+meter_manager = NodePath("../../MeterManager")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=751867904 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_xwm27")
 enabled = false
 ball = NodePath("..")
 id = "MandaMelee"
+contact_damage = 2.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=94343719 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_1rac3")
@@ -89,6 +99,21 @@ texture = ExtResource("7_hf301")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("7_jkpag")
 })
+
+[node name="Circle" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1388788928]
+modulate = Color(1, 0.07999998, 0.07999998, 1)
+position = Vector2(-61.818176, 25.454529)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_jkpag")
+
+[node name="TrailAI" type="Node" parent="Visuals/Default/Default" index="1" unique_id=1588283553 node_paths=PackedStringArray("ball", "visual")]
+script = ExtResource("11_dscvl")
+ball = NodePath("../../../..")
+visual = NodePath("../Circle")
+delay = 0.0
+duration = 0.5
+starting_a = 1.0
+spawn_z_index = 1
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("9_u1uqk")
@@ -179,15 +204,32 @@ script = ExtResource("24_xggg0")
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=1981925345 instance=ExtResource("25_epmnq")]
 
+[node name="Folder" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1981925345, 624450934) index="0" unique_id=281327603]
+modulate = Color(0, 0, 0, 1)
+
 [node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1981925345, 624450934) index="1" unique_id=1921250255]
-text = "MANDALYN PRIME"
+modulate = Color(1, 0, 0, 1)
+text = "IRON MAIDEN MANDALYN"
+
+[node name="FolderDescription" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1981925345, 624450934) index="2" unique_id=579873522]
+modulate = Color(0, 0, 0, 1)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1981925345, 624450934) index="3" unique_id=794553254]
+modulate = Color(0.99607843, 0, 0, 1)
 text = "After reaching her damage cap,
-her fist grows larger with every hit."
+her fist grows larger with every hit.
+Contact hits extends her fist's
+ability duration."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Phishtickz"
+
+[node name="BBBack" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1981925345, 846234039) index="0" unique_id=170438548]
+modulate = Color(0.24565476, 0.05478262, 0.50657, 1)
+
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1981925345, 846234039) index="1" unique_id=368834551]
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(0.90588236, 0, 0, 1)
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1981925345, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_hf301")
@@ -203,15 +245,15 @@ splasharts = {
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -849.0
-offset_top = -442.0
-offset_right = 639.0
-offset_bottom = 1573.0
-texture = ExtResource("26_r26p2")
+offset_bottom = 1078.0
+texture = null
 
-[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=561303567 instance=ExtResource("27_r26p2")]
-position = Vector2(732, 1005)
-texture = ExtResource("26_r26p2")
+[node name="SpecialVS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=1609705451 instance=ExtResource("29_758w8")]
+layout_mode = 0
+offset_left = 604.0
+offset_top = 330.0
+offset_right = 604.0
+offset_bottom = 330.0
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.89733064, 0.8273311, 0.064336866, 1)
@@ -250,6 +292,11 @@ bounce_speed_boost = 560.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 bouncable = false
 ball_collide = false
+
+[node name="Aggressive" type="Node2D" parent="FistBall/FistBall" unique_id=664263975 node_paths=PackedStringArray("ball")]
+script = ExtResource("30_u1uqk")
+ball = NodePath("..")
+trigger_chance = 0.3
 
 [node name="Visuals" parent="FistBall/FistBall" unique_id=1576511086 node_paths=PackedStringArray("ball") instance=ExtResource("5_758w8")]
 ball = NodePath("..")
@@ -350,5 +397,6 @@ visual = NodePath("../../../Visuals")
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]
 [editable path="FistBall/FistBall/Visuals"]

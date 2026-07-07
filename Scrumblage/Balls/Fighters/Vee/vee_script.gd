@@ -37,7 +37,7 @@ func counter():
 	
 	sc.add_modifier("HitProcessor.crit_immune",2,true,"VeeCounter")
 	sc.add_modifier("Ball.velocity",1,0.65,"VeeCounter")
-	meter_manager.gain_meter(5)
+	#meter_manager.gain_meter(5)
 	countering=true
 	#sc.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
 	counter_arms.visible=true

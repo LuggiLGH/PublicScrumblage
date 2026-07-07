@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_30qay"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_nj33y"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_5ewtr"]
-[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_aagkf"]
 [ext_resource type="Texture2D" uid="uid://7b12qxsbvuar" path="res://Balls/Fighters/Tsumi/TsumiBattleCircle.png" id="6_5ewtr"]
 [ext_resource type="Texture2D" uid="uid://vrrep25pbqut" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleSummer.png" id="7_56p7p"]
 [ext_resource type="Texture2D" uid="uid://vo1tnhs6ulho" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleHurt.png" id="7_aqo68"]
@@ -26,10 +25,10 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_qulqa"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_d5bkh"]
 [ext_resource type="Texture2D" uid="uid://bjm8ws8cpek1w" path="res://Balls/Fighters/Tsumi/VSART_Tsumi.png" id="20_aqo68"]
-[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="21_aqo68"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_pf3nm"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="22_nj33y"]
 [ext_resource type="AudioStream" uid="uid://clyuv7r4u70tf" path="res://Balls/Fighters/Tsumi/name_tsumi.wav" id="22_pf3nm"]
+[ext_resource type="Texture2D" uid="uid://c2vdw8kc4gxsc" path="res://Balls/Fighters/Tsumi/OCBall_Sketch_Power_Icon.png" id="25_gulf4"]
 [ext_resource type="Texture2D" uid="uid://b68hc8nvvuhru" path="res://Balls/Fighters/Tsumi/VSART_Tsumi_Summer.png" id="28_gulf4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -41,6 +40,16 @@ radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1wti"]
 size = Vector2(96, 105.76)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8ngd8"]
+font_size = 42
+font_color = Color(0.07058824, 0.7372549, 0.9372549, 1)
+stacked_outline_count = 3
+stacked_outline_0/size = 2
+stacked_outline_0/color = Color(0.07058824, 0.7372549, 0.9372549, 1)
+stacked_outline_1/size = 6
+stacked_outline_1/color = Color(1, 1, 1, 1)
+stacked_outline_2/size = 6
 
 [node name="TsumiBall" type="RigidBody2D" unique_id=1331701237]
 collision_layer = 112
@@ -63,13 +72,6 @@ script = ExtResource("2_n4k4t")
 
 [node name="AutoGain" type="Node" parent="TsumiScript" unique_id=1995248267 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_nj33y")
-meter_manager = NodePath("../../MeterManager")
-gain_rate = 15.0
-
-[node name="GainHit" type="Node" parent="TsumiScript" unique_id=1705288607 node_paths=PackedStringArray("meter_manager")]
-script = ExtResource("4_aagkf")
-id = "Sketch"
-multiplier = 10.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=200061557 node_paths=PackedStringArray("ball")]
@@ -202,14 +204,20 @@ dict_skin = Dictionary[String, Texture]({
 process_mode = 3
 z_index = 1
 layout_mode = 0
-offset_left = 243.0
-offset_top = 43.0
-offset_right = 398.0
-offset_bottom = 113.0
-pivot_offset = Vector2(50, 35)
-text = "Sketch Rate:"
-label_settings = ExtResource("21_aqo68")
+offset_left = 558.0
+offset_top = 56.0
+offset_right = 728.0
+offset_bottom = 126.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "10"
+label_settings = SubResource("LabelSettings_8ngd8")
 vertical_alignment = 1
+
+[node name="Weapon" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="1" unique_id=1135084513]
+process_mode = 3
+position = Vector2(518, 76)
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("25_gulf4")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(824293210, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("22_pf3nm")
@@ -239,15 +247,13 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(824293210, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.588956, 0.82488585, 0.27849108, 1)
-grid_value = Vector2(-0.32413793, -0.9655172)
+modulate = Color(0.9376142, 0.8598679, 0.012432992, 1)
+grid_value = Vector2(0, -0.9655172)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(824293210, 1935891313) index="5" unique_id=2127130666]
-offset_left = -47.0
 offset_top = -140.0
-offset_right = -7.0
 offset_bottom = -100.0
-grid_value = Vector2(-0.32413793, -0.9655172)
+grid_value = Vector2(0, -0.9655172)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(824293210, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.3254902, 0.7490196, 0.9254902, 1)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cxfo0ihu6vcqm"]
 
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
-[ext_resource type="PackedScene" uid="uid://btndl1t8n4pg8" path="res://Balls/Bosses/BeanDog/ballboss_beandog.tscn" id="2_uwdm0"]
-[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="3_x0y41"]
+[ext_resource type="PackedScene" uid="uid://b485pb6uiqpiq" path="res://Balls/Bosses/Vira/ball_vira.tscn" id="2_x0y41"]
+[ext_resource type="PackedScene" uid="uid://b37vdfejpg347" path="res://Balls/Fighters/Orwyn/ball_orwyn.tscn" id="3_x0y41"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_jttai"]
@@ -41,7 +41,7 @@ size = Vector2(2290.0764, 241.99992)
 
 [node name="MainRaid" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_h2w3j")
-boss_res = ExtResource("2_uwdm0")
+boss_res = ExtResource("2_x0y41")
 ball1a_res = ExtResource("3_x0y41")
 ball1b_res = ExtResource("3_x0y41")
 ball1c_res = ExtResource("3_x0y41")

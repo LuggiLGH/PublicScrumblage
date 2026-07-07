@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://df152gwirwy4o"]
 
 [ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="1_4gywe"]
+[ext_resource type="Script" uid="uid://dnf2s7wt6ommw" path="res://GameStuff/community_art_showcase.gd" id="1_al4g0"]
 
 [sub_resource type="SystemFont" id="SystemFont_ukoup"]
 font_names = PackedStringArray("Bradley Hand ITC")
@@ -18,6 +19,8 @@ outline_size = 5
 
 [node name="Control" type="CanvasLayer" unique_id=853382217]
 layer = 5
+visible = false
+script = ExtResource("1_al4g0")
 
 [node name="Control" type="Control" parent="." unique_id=1629927865]
 layout_mode = 3
@@ -61,7 +64,7 @@ offset_left = 70.0
 offset_top = 968.0
 offset_right = 1282.0
 offset_bottom = 1085.0
-text = "arandomartist"
+text = "deaddrink"
 label_settings = SubResource("LabelSettings_ukoup")
 horizontal_alignment = 1
 

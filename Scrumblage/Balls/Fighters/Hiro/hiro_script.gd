@@ -72,7 +72,8 @@ func level_up():
 	SoundQueue.play("res://Sounds/chiptune-fx-level-up_G_minor.wav", 0.9, 1)
 	HitstopManager.set_histop(0.65)
 	level += 1
-	lv.text = "LV:" + str(level)
+	if lv:
+		lv.text = "LV:" + str(level)
 	if level == 2:
 		meter_manager.clear_meter()
 		sc.set_base_stat("WeaponHolder.scale", Vector2(1.35, 1.35))
@@ -82,8 +83,10 @@ func level_up():
 		sc.set_base_stat("Rotater.bounce_spin_boost", 6.4)
 		sc.set_base_stat("Rotater.rotation_rate", 3.5)
 		$GainHit.multiplier = 3.75 * level_scaler()
-		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible = false
-		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid".visible = true
+		if $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon":
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible = false
+		if $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid":
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid".visible = true
 		$GainHurt.multiplier = level_scaler() * 4
 	if level == 3:
 		sc.set_base_stat("WeaponHolder.scale", Vector2(1.85, 1.85))
@@ -97,7 +100,9 @@ func level_up():
 		sc.set_base_stat("Rotater.normalizer_rate", 10.6)
 		sc.set_base_stat("ClashBouncer.cleave", true)
 		sc.set_base_stat("Mood.trigger_chance", 0.3)
-		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid".visible = false
-		$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible = true
+		if $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid":
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMid".visible = false
+		if $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax":
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax".visible = true
 		$GainHit.multiplier = 2 * level_scaler()
 	

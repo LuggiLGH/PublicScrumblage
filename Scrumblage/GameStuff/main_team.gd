@@ -208,6 +208,7 @@ func setup_quotes():
 		team1_audio = team1_data.get("team_audio", "")
 		team1_name  = team1_data.get("team_name", team1_name)
 		$WinQuoteRight.add_child(team_quote)
+		team_quote.position-=team_quote.size/2.0
 		quotes.append(team_quote)
 
 	## Team 2 quote
@@ -223,34 +224,27 @@ func setup_quotes():
 		team2_audio = team2_data.get("team_audio", "")
 		team2_name  = team2_data.get("team_name", team2_name)
 		$WinQuoteLeft.add_child(team_quote)
+		team_quote.position-=team_quote.size/2.0
 		quotes.append(team_quote)
 
+func _build_team_quote(data: Dictionary) -> MarginContainer:
+	var team_quote: MarginContainer = WIN_BUBBLE_TEAM.instantiate()
+	var lines: Array = data["lines"]
 
-## Extracted helper so team1/team2 quote building isn't duplicated
-func _build_team_quote(data: Dictionary) -> Node2D:
-	var team_quote: Node2D = WIN_BUBBLE_TEAM.instantiate()
-	var lines = data["lines"]
-	var line_amount: int = data["lines"].size()
-	var line_nodes = [team_quote.get_node("Description"), team_quote.get_node("Description2")]
+	var vbox: VBoxContainer = team_quote.get_node("MarginContainer/VBoxContainer")
+	var template: Label = vbox.get_node("Description")
 
-	if line_amount == 2:
-		for i in range(line_amount):
-			line_nodes[i].text     = lines[i]["line"]
-			line_nodes[i].modulate = TeamDictionary.colorInfo[lines[i]["color"]]
-	elif line_amount > 2:
-		for _x in range(line_amount - 2):
-			var new_node = line_nodes[0].duplicate()
-			team_quote.add_child(new_node)
-			line_nodes.append(new_node)
-		var box = team_quote.get_node("Box")
-		box.scale.y = 2.683 + ((line_amount - 2) * 0.3)
-		for i in range(line_amount):
-			if line_amount == 3:
-				line_nodes[i].position = Vector2(-281.0, -187.0 + (i * 100.0))
-			elif line_amount >= 4:
-				line_nodes[i].position = Vector2(-281.0, -235.0 + (i * 105.0))
-			line_nodes[i].text     = lines[i]["line"]
-			line_nodes[i].modulate = TeamDictionary.colorInfo[lines[i]["color"]]
+	# get rid of the second hardcoded label — duplication handles any line count now
+	var description2 := vbox.get_node_or_null("Description2")
+	if description2:
+		description2.queue_free()
+
+	for i in range(lines.size()):
+		var line_node: Label = template if i == 0 else template.duplicate()
+		if i > 0:
+			vbox.add_child(line_node)
+		line_node.text     = lines[i]["line"]
+		line_node.modulate = TeamDictionary.colorInfo[lines[i]["color"]]
 
 	return team_quote
 

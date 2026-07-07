@@ -1,7 +1,7 @@
-res://Balls/Fighters/Hones/dragonLightning.tscn
+res://default_bus_layout.tres
+res://GameStuff/main.tscn
 res://Balls/Effects/Petrify/petrify.gdshader
 res://Fonts/SketchFont.tres
+res://Balls/Fighters/Orwyn/Spells/BlackHole.gdshader
 res://Balls/Fighters/Kordell/ball_kordell.tres
 res://GameStuff/main.gdshader
-res://Balls/Fighters/Hones/dragonLightning_script.gd
-res://GameStuff/main.tscn

@@ -16,19 +16,23 @@ func piece_check(body):
 	if spawn_list.has(body):
 		body.behaviour_script.lazer_fill()
 
+var vol=1
+var hand_base_damage=2
 func set_active(truefalse):
 	lazer_line.lazer_active = truefalse
 	if truefalse==true:
-		SoundQueue.play("res://Balls/Fighters/Aonani/zap-frozentime.wav")
+		SoundQueue.play("res://Balls/Fighters/Aonani/zap-frozentime.wav",1,vol)
 	
 	if truefalse:
 		rotater.adjust_a_velocity(2.2)
+		sc.set_base_stat("HitboxDamager2.damage", hand_base_damage)
 		sc.set_base_stat("Rotater.rotation_rate", 0.5)
 		sc.set_base_stat("Rotater.normalizer_rate", 0.55)
 		sc.set_base_stat("Rotater2.rotation_rate", 8.8)
 		sc.set_base_stat("Ball.velocity", 50.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 10.0)
 	else:
+		sc.set_base_stat("HitboxDamager2.damage", hand_base_damage)
 		sc.set_base_stat("Rotater.rotation_rate", 2)
 		sc.set_base_stat("Rotater.normalizer_rate", 6)
 		sc.set_base_stat("Rotater2.rotation_rate", 3)
@@ -36,21 +40,22 @@ func set_active(truefalse):
 		sc.set_base_stat("Ball.bounce_speed_boost", 200.0)
 
 
-const piece_resource = preload("uid://605o8hh86qpb")
+var piece_resource = preload("uid://605o8hh86qpb")
 
 @onready var meter_manager = $"../MeterManager"
 @onready var default: Node2D = $"../Visuals/Default"
 
-
+var m_rate = 6
+var shoot_cd=5.25
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	meter_manager.gain_meter(6*delta)
+	meter_manager.gain_meter(m_rate*delta)
 	
 	if !lazer_line.lazer_active:
 		cd += delta
-		if cd > 5.25:
+		if cd > shoot_cd:
 			set_active(true)
 			default.set_visual("Lazer")
 			

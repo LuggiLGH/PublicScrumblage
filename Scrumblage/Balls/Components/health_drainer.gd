@@ -2,7 +2,7 @@
 
 extends Node
 @export var active:bool=true
-@export var drain_per_second:float=10
+@export var drain_per_second:float=1
 
 var drain_counter:float=0.0
 @onready var health_manager = get_parent()

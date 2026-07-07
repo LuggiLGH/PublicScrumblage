@@ -37,6 +37,8 @@ func bounce_awaken(_ball):
 		_ball.behaviour_script.thrown()
 		await get_tree().physics_frame
 		_ball.set_velocity(_ball.get_velocity().normalized()*thrown_velocity)
+		await get_tree().physics_frame
+		_ball.set_velocity(_ball.get_velocity().normalized()*thrown_velocity)
 		
 
 func sleep():
@@ -80,9 +82,9 @@ func hit_process(data:Dictionary):
 		return
 	if attacker==ball and !grabbbbb:
 		if awoken:
-			var stunval = 0.5
+			var stunval = 0.35
 			if stun:
-				stunval+=1
+				stunval+=0.85
 			StatusEffectManager.set_effect(victim,"STUNNED",stunval)
 	
 	
@@ -123,10 +125,14 @@ func thrown():
 		if crit:
 			sc.set_base_stat("ContactDamager.crit_chance",1)
 		
-	
+var sleep_buildup = 0.0
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
+	
+	
+	sc.set_base_stat("HitboxDamager.damage",int(damage*pow(ball.get_velocity().length()/thrown_velocity,0.5)))
+			
 	if b_scale<0.9:
 		b_scale=min(0.9,b_scale+delta*7)
 		sc.set_base_stat("Ball.ball_scale",b_scale)
@@ -137,6 +143,9 @@ func _physics_process(delta: float) -> void:
 		unsleep()
 		return
 	
-	if awoken and !grabbbbb and ball.get_velocity().length()<250:
-		sleep()
-		return
+	if awoken and !grabbbbb and ball.get_velocity().length()<400:
+		sleep_buildup+=delta
+		if sleep_buildup>0.75:
+			sleep()
+	else:
+		sleep_buildup=0.0

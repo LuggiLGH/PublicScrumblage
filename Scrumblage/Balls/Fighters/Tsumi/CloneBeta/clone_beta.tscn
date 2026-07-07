@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_dgawn"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_chy02"]
-[ext_resource type="Script" uid="uid://cc1rbo5fat43q" path="res://Balls/Fighters/Tsumi/CloneBeta/clone_beta_script.gd" id="2_j6w8i"]
+[ext_resource type="Script" uid="uid://81jdce5b3hyg" path="res://Balls/Fighters/Beta/beta_script.gd" id="3_ebp3w"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_f7pbg"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_j6w8i"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="7_f761l"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="8_ebp3w"]
 [ext_resource type="Texture2D" uid="uid://bkc6jyq36dawm" path="res://Balls/Fighters/Tsumi/CloneBeta/Clone_beta_sprite.png" id="9_4fsyu"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="10_6hfkj"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_ptf8q"]
@@ -18,7 +19,6 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_i36ia"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_rvb7b"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="20_5q72l"]
-[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="21_868ln"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -41,6 +41,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_dgawn")
+ball_scale = 1.04
 groups = Array[String](["Minion"])
 velocity = 360.0
 
@@ -50,7 +51,7 @@ enabled = false
 ball = NodePath("..")
 
 [node name="BetaScript" type="Node" parent="." unique_id=340361340]
-script = ExtResource("2_j6w8i")
+script = ExtResource("3_ebp3w")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_f7pbg")
@@ -77,6 +78,7 @@ locked_visual = true
 texture = ExtResource("9_4fsyu")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+label_settings = ExtResource("8_ebp3w")
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
@@ -165,11 +167,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_i36ia")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 130.0
-
-[node name="HealthDrainer" type="Node" parent="HealthManager" unique_id=972757559]
-script = ExtResource("21_868ln")
-drain_per_second = 13.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=1002660597]
 script = ExtResource("19_rvb7b")

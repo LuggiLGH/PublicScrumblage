@@ -202,9 +202,10 @@ func _physics_process(delta: float) -> void:
 
 const REVIVE_SYSTEM = preload("uid://bxcky5aigg02k")
 var reviving=false
-
+signal knocked_down
 
 func revive_sequence():
+	knocked_down.emit()
 	stat_controller.set_base_stat("Global.Enabled",false)
 	reviving=true
 	var add=REVIVE_SYSTEM.instantiate()

@@ -24,14 +24,19 @@
 [ext_resource type="Texture2D" uid="uid://cos5m7i42vrew" path="res://Balls/Fighters/Orwyn/Orwyn_Hands160.png" id="17_8ccgr"]
 [ext_resource type="Texture2D" uid="uid://du4l3wy3jy8n5" path="res://Balls/Fighters/Orwyn/Orwyn_Hands157.png" id="18_ph7ku"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="20_6fx0d"]
-[ext_resource type="Texture2D" uid="uid://woksijvlc3nb" path="res://Balls/Fighters/Orwyn/RocketLauncher.png" id="20_8ccgr"]
-[ext_resource type="Texture2D" uid="uid://dsq3n5cgykyk8" path="res://Balls/Fighters/Orwyn/RocketLauncher2.png" id="20_ph7ku"]
+[ext_resource type="Texture2D" uid="uid://woksijvlc3nb" path="res://Balls/Fighters/Orwyn/Spells/RocketLauncher.png" id="20_8ccgr"]
+[ext_resource type="Texture2D" uid="uid://dsq3n5cgykyk8" path="res://Balls/Fighters/Orwyn/Spells/RocketLauncher2.png" id="20_ph7ku"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="21_hfasy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="22_32b8m"]
 [ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="23_hbmj1"]
 [ext_resource type="Texture2D" uid="uid://cd7e87mf7b2o4" path="res://Balls/Fighters/Orwyn/OrwynVS.png" id="24_f56fb"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="25_sb0jn"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="27_ph7ku"]
+[ext_resource type="Texture2D" uid="uid://dey56akas4wuw" path="res://Balls/Fighters/Orwyn/Spells/bg_snowfall.png" id="33_h3f58"]
+[ext_resource type="Texture2D" uid="uid://bg6571jkd2oxr" path="res://Assets/gradientSquaare.png" id="33_yn3h1"]
+[ext_resource type="Texture2D" uid="uid://p1ig2bs1urgw" path="res://Balls/Fighters/Orwyn/Spells/Deltarune_-_Sprite_-_IceShock.png" id="34_c410k"]
+[ext_resource type="Script" uid="uid://pcwkv33d7pfv" path="res://Balls/Fighters/Orwyn/snowgraveparticle.gd" id="35_yn3h1"]
+[ext_resource type="AudioStream" uid="uid://ektq035k4824" path="res://Balls/Fighters/Orwyn/Spells/snowgrave-deltarune.mp3" id="37_v2ejj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -39,6 +44,141 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(400, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 2100.0
+initial_velocity_max = 2100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 5.0
+scale_max = 5.0
+
+[sub_resource type="Animation" id="Animation_3547o"]
+resource_name = "Activate"
+length = 5.0666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.6333333, 3.1999998, 4.0333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.9999999, 2.6666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.03333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../OrwynScript")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2.5333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"snowgrave2"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_mp268"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dlcmm"]
+_data = {
+&"Activate": SubResource("Animation_3547o"),
+&"RESET": SubResource("Animation_mp268")
+}
 
 [node name="OrwynBall" type="RigidBody2D" unique_id=1588355393]
 collision_layer = 112
@@ -73,7 +213,7 @@ added_rand_time = 2.0
 
 [node name="HitGain" type="Node" parent="OrwynScript" unique_id=109841375 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_kjq44")
-id = "ORWYN_MM"
+id = "ORWYNMM"
 multiplier = 2.0
 meter_manager = NodePath("../../MeterManager")
 
@@ -149,8 +289,8 @@ ball = NodePath("..")
 rotation_rate = 2.0
 normalizer_rate = 8.0
 bounce_spin_boost = 3.0
-stat_name = "Rotater2"
 spin_dir = 1.0
+stat_name = "Rotater2"
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater2" unique_id=1087311472 node_paths=PackedStringArray("ball")]
 position = Vector2(144, 0)
@@ -223,12 +363,18 @@ scale = Vector2(0.7, 0.7)
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_4y0xs")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
+[node name="Default" parent="Visuals" index="2" unique_id=809842482]
 scale = Vector2(0.175, 0.175)
+
+[node name="Default" parent="Visuals/Default" index="0" unique_id=550018196]
+scale = Vector2(1, 1)
 texture = ExtResource("6_4bcan")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
+[node name="Hurt" parent="Visuals" index="3" unique_id=81481545]
 scale = Vector2(0.175, 0.175)
+
+[node name="Hurt" parent="Visuals/Hurt" index="0" unique_id=1323781346]
+scale = Vector2(1, 1)
 texture = ExtResource("7_r8h2d")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
@@ -277,36 +423,37 @@ metadata/_edit_use_anchors_ = true
 z_index = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
-offset_left = 222.0
-offset_top = 37.0
-offset_right = 436.0
-offset_bottom = 106.0
+offset_left = 220.0
+offset_top = 32.0
+offset_right = 434.0
+offset_bottom = 101.0
 text = "Mana Rate: "
 label_settings = ExtResource("27_ph7ku")
 vertical_alignment = 1
 
-[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1663641561, 2023632038) index="0" unique_id=2081690940]
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1663641561, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("23_hbmj1")
 name_text = "01"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -230.0
+offset_left = -267.0
 offset_top = -202.0
-offset_right = 770.0
+offset_right = 733.0
 offset_bottom = 1198.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("24_f56fb")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(1, 0.66172606, 0.023751976, 1)
-grid_value = Vector2(0.51724136, -0.4827586)
+modulate = Color(0.84106743, 0.1545837, 0.13091183, 1)
+grid_value = Vector2(0.32413793, 0)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]
-offset_left = 75.0
-offset_top = -70.0
-offset_right = 115.0
-offset_bottom = -30.0
-grid_value = Vector2(0.51724136, -0.4827586)
+offset_left = 47.0
+offset_right = 87.0
+grid_value = Vector2(0.32413793, 0)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.3764706, 0.5176471, 0.42745098, 1)
@@ -315,6 +462,83 @@ text = "\"Situation handled. Heading back now, Amber.\""
 [node name="Cautious" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
 script = ExtResource("25_sb0jn")
 ball = NodePath("..")
+
+[node name="SnowgraveEffect" type="CanvasLayer" parent="." unique_id=288812493]
+layer = 9
+
+[node name="Visuals" type="Node2D" parent="SnowgraveEffect" unique_id=94498724]
+visible = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="TextureRect" type="TextureRect" parent="SnowgraveEffect/Visuals" unique_id=126057898]
+modulate = Color(0.054899987, 0.23068175, 0.61, 0.7607843)
+offset_left = -325.0
+offset_top = -324.0
+offset_right = 1657.0
+offset_bottom = 1429.0
+texture = ExtResource("33_yn3h1")
+
+[node name="TextureRect2" type="TextureRect" parent="SnowgraveEffect/Visuals" unique_id=548653790]
+modulate = Color(1, 1, 1, 0.48235294)
+offset_left = -325.0
+offset_top = -324.0
+offset_right = 1657.0
+offset_bottom = 1429.0
+texture = ExtResource("33_yn3h1")
+flip_v = true
+
+[node name="Parallax2D" type="Parallax2D" parent="SnowgraveEffect/Visuals" unique_id=1683681795]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(607, 522)
+repeat_size = Vector2(192, 192)
+autoscroll = Vector2(1280, 400)
+repeat_times = 10
+
+[node name="Snowgrave1" type="Sprite2D" parent="SnowgraveEffect/Visuals/Parallax2D" unique_id=154506168]
+z_index = 10
+position = Vector2(764, 599)
+scale = Vector2(3, 3)
+texture = ExtResource("33_h3f58")
+
+[node name="Parallax2D2" type="Parallax2D" parent="SnowgraveEffect/Visuals" unique_id=505311558]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(607, 522)
+repeat_size = Vector2(192, 192)
+autoscroll = Vector2(768, 240)
+repeat_times = 10
+
+[node name="Snowgrave1" type="Sprite2D" parent="SnowgraveEffect/Visuals/Parallax2D2" unique_id=1376717369]
+modulate = Color(1, 1, 1, 0.5294118)
+z_index = 10
+position = Vector2(774, 537)
+scale = Vector2(3, 3)
+texture = ExtResource("33_h3f58")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="SnowgraveEffect" unique_id=1152904358]
+position = Vector2(667, 1642)
+emitting = false
+amount = 500
+texture = ExtResource("34_c410k")
+visibility_rect = Rect2(-500, -4000, 1000, 4000)
+process_material = SubResource("ParticleProcessMaterial_yeiif")
+script = ExtResource("35_yn3h1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SnowgraveEffect" unique_id=2035273104]
+libraries/ = SubResource("AnimationLibrary_dlcmm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SnowgraveEffect" unique_id=269547635]
+stream = ExtResource("37_v2ejj")
+
+[node name="Snowgrave2" type="TextureRect" parent="." unique_id=943561393]
+visible = false
+z_index = 10
+offset_left = -11323.0
+offset_top = -6207.0005
+offset_right = -5604.6665
+offset_bottom = -2902.667
+scale = Vector2(3, 3)
+texture = ExtResource("33_h3f58")
+stretch_mode = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

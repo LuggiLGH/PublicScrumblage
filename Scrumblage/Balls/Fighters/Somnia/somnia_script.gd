@@ -32,15 +32,18 @@ func sleep_check():
 		enter_form()
 	else:
 		exit_form()
-		
+
+
+var form_speed = 485
+var form_rr = 6
 func enter_form():
 	$"../Visuals/Default".set_visual("Special")
 	$AfterImager.active=true
 	sc.set_base_stat("Ball.ball_collide",false)
-	sc.set_base_stat("Ball.velocity",485)
+	sc.set_base_stat("Ball.velocity",form_speed)
 	sc.set_base_stat("Mood.disabled",true)
 	sc.set_base_stat("HitProcessor.immune",true)
-	sc.set_base_stat("Rotater.rotation_rate",6)
+	sc.set_base_stat("Rotater.rotation_rate",form_rr)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0)
 	sc.set_base_stat("ClashBouncer.ignore_clash",true)
 	sc.set_base_stat("ClashBouncer.ignorable",true)
@@ -111,6 +114,10 @@ func sleep_val():
 
 var sleep_gain:float=0.25
 
+func gain_sleep(value):
+	sleep_amount+=value
+	sleep_text()
+
 func _physics_process(delta):
 	if ball.freezed:
 		return
@@ -120,6 +127,7 @@ func _physics_process(delta):
 		meter_manager.clear_meter()
 	if flashing>0.0:
 		flashing-=delta
+		var sleep_val=0.0
 		for i in vision_area.get_overlapping_bodies():
 			if i is BallBodyBase:
 				
@@ -130,9 +138,8 @@ func _physics_process(delta):
 					if StatusEffectManager.set_effect(i,"SLEEPING",sleep_strength)==null:
 						continue
 					slept.append(i)
-					sleep_amount+=sleep_gain*i.get_value_scale()
-					
-					sleep_text()
+					sleep_val=max(sleep_val,sleep_gain*i.get_value_scale())
+		gain_sleep(sleep_val)
 				
 	
 	var dir = Global.dir_closest_ball(ball)

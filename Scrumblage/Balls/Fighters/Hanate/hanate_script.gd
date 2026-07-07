@@ -48,6 +48,9 @@ func _ready():
 	await EventManager.round_start
 	initial_team = ball.team
 	particle_recolorer()
+	
+	
+	
 
 ## When kissed (by Thong), change the textures of the non-hurt sprites.
 func kiss_check(data):
@@ -377,7 +380,9 @@ func starstorm():
 	if active:
 		return
 	active = true
-	#autogain.enabled=false
+	
+	autogain.enabled=true
+	autogain.gain_rate/=2.0
 	meter_manager.set_meter(0)
 	
 	sc.set_base_stat("Ball.velocity",130)
@@ -479,6 +484,7 @@ func shoot_end():
 	sc.set_base_stat("Ball.velocity",650)
 	active = false
 	starstorming = false
+	autogain.gain_rate*=2.0
 	#autogain.enabled=true
 	$"../Visuals/Default".set_visual("Default")
 	sc.set_base_stat("Rotater.locked",false)

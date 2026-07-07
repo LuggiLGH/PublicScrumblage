@@ -4,8 +4,11 @@ extends VSBase
 @export var boss_res: Resource
 
 @export_category("CHARACTERS")
+@export var b1_extra_lives:int=1
 @export var ball1a_res: Resource
+@export var b2_extra_lives:int=1
 @export var ball1b_res: Resource
+@export var b3_extra_lives:int=1
 @export var ball1c_res: Resource
 
 var raid_team : TeamRaid_1v3
@@ -120,7 +123,7 @@ func setup_team():
 		add_child(b)
 		b.set_team(1)
 		p1a["BALL"] = b
-		EventManager.set_extra_lives(b,1)
+		EventManager.set_extra_lives(b,b1_extra_lives)
 	else:
 		player1 = false
 		boss_num -= 1
@@ -136,7 +139,7 @@ func setup_team():
 		add_child(b)
 		b.set_team(1)
 		p1b["BALL"] = b
-		EventManager.set_extra_lives(b,1)
+		EventManager.set_extra_lives(b,b2_extra_lives)
 	else:
 		player2 = false
 		boss_num -= 1
@@ -148,7 +151,7 @@ func setup_team():
 		add_child(b)
 		b.set_team(1)
 		p1c["BALL"] = b
-		EventManager.set_extra_lives(b,1)
+		EventManager.set_extra_lives(b,b3_extra_lives)
 	else:
 		player3 = false
 		boss_num -= 1

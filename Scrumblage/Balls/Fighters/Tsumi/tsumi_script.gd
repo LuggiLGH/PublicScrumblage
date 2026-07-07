@@ -5,7 +5,7 @@ var active:bool=false
 var spawn_pool = {
 	"Thong":preload("res://Balls/Fighters/Tsumi/CloneThong/clone_thong.tscn"),
 	"Hyla":preload("res://Balls/Fighters/Tsumi/CloneHyla/clone_hyla.tscn"),
-	
+	"Aonani":preload("res://Balls/Fighters/Tsumi/CloneAonani/clone_aonani.tscn"),
 	"Vee":preload("res://Balls/Fighters/Tsumi/CloneVee/clone_vee.tscn"),
 	"Tablet":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
 	"Mandalyn":preload("res://Balls/Fighters/Tsumi/CloneMandalyn/clone_mandalyn.tscn"),
@@ -19,6 +19,7 @@ var summon_cd=8
 var timer=0.0
 var count:float=1
 var base_count:float=1
+var health_start=10
 @onready var count_label = $"../StatsUI/BallStatDisplay/BattleBar/Icon/Count"
 var my_stuff = {}
 var stuff_time = {}
@@ -33,13 +34,15 @@ func _ready():
 	super()
 	
 	ball.tree_exiting.connect(clear_summons)
-	set_count(5)
-
-
+	set_count(12.5)
+	count_label.text=str(health_start)
+	set_hstart(10)
+func set_hstart(val):
+	health_start=val
+	count_label.text=str(int(floor(health_start)))
 	
 func set_count(val):
 	count=val
-	count_label.text="Sketch Rate: "+str(int(count*10)/10.0)+"/s"
 	auto_gain.gain_rate = count
 	
 func _physics_process(delta):
@@ -51,9 +54,9 @@ func _physics_process(delta):
 			#clear_summons()
 			#base_count+=1
 			#set_count(base_count)
-	else:
-		
-		set_count(count+20/100.0*delta)
+	#else:
+		#
+		#set_count(count+25/100.0*delta)
 	
 	if meter_manager.is_full():
 		summon_stuff()
@@ -141,13 +144,29 @@ func get_resource():
 		
 	return keys.pick_random()
 	
+
+
+func hit_process(data):
+	var attacker=data["ATTACKER"]
+	var victim = data["VICTIM"]
+	var dmg = data["DAMAGE"]
+	var id = data["ID"]
+	if victim.is_in_group("AntiInteract"):
+		return
+	if attacker == ball:
+		
+		set_hstart(health_start+1*victim.get_value_scale())
+	
 	
 func summon_thing():
 	var key = get_resource()
 	if key=="NULL":
 		return
+	print(key)
 	var clone:BallBodyBase = spawn_thing(spawn_pool[key],false)
 	clone.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual".global_position
+	clone.get_node("HealthManager").max_health = floor(health_start)
+	set_hstart(health_start+5)
 	
 	var dir =Vector2.RIGHT.rotated(rotater.rotation)
 	clone.global_position+=dir*55

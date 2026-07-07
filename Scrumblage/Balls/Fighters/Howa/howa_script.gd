@@ -120,7 +120,7 @@ func steal_prox():
 	if ability_active:
 		return
 	for i in danger_zone.get_overlapping_bodies():
-		if i.team == ball.team  or !i.is_in_group("Main"):
+		if i.team == ball.team:
 			continue
 		var data_dict={"DAMAGE":0.5,
 			"ATTACKER":ball,
@@ -137,7 +137,7 @@ func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
 	var victim:BallBodyBase = data["VICTIM"]
 	var type = data["TYPE"]
-	if attacker != ball or !type.has("AURA") or !victim.is_in_group("Main"):
+	if attacker != ball or !type.has("AURA"):
 		return
 	assign_soul(victim)
 	

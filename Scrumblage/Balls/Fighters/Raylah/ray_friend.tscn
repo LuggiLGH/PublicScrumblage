@@ -41,6 +41,7 @@ ball_scale = 0.01
 groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 200.0
 bounce_speed_boost = 0.0
+normalizer_speed_down = 10.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 ball_collide = false
 

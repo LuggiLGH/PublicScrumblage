@@ -65,7 +65,7 @@ func update_scale():
 	
 	aggressive.effect_offset = 80 * (1 + scl * s)
 	#sc.set_base_stat("HitProcessor.damage_scale", 1.0 - min(0.5,0.5 * s))
-	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.65*scaler())
+	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.75*scaler())
 	
 	var speed = max(base_speed / (1.0 + s * 0.5), min_speed)
 	if not active:

@@ -9,6 +9,8 @@ var enabled = true
 var tick = 0
 signal finished
 
+
+
 func _process(delta):
 	if tick / 60.0 >= lifetime:
 		return

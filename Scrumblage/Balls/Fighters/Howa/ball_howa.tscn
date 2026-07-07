@@ -564,10 +564,10 @@ visible = false
 z_index = -1
 texture = ExtResource("23_d3tui")
 
-[node name="Afterimager" type="Node" parent="Rotater/WeaponHolder2" unique_id=303211486 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="Afterimager" type="Node" parent="Rotater/WeaponHolder2" unique_id=303211486 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("22_evulv")
 active = false
-behav_script = NodePath("../../../HowaScript")
+ball = NodePath("../../..")
 visual = NodePath("../AbilitySword/AbilitySword2")
 copy_visiblity = false
 delay = 0.025
@@ -612,7 +612,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("25_rxbox")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 110.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("26_iadwg")
@@ -672,7 +671,7 @@ scale = Vector2(0.85, 0.85)
 texture = ExtResource("34_8uvd5")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.5218597, 0.987264, 0.35702246, 1)
+modulate = Color(0.4734795, 0.8283057, 0.355465, 1)
 grid_value = Vector2(-0.6689655, -0.64827585)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

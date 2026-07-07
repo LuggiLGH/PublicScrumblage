@@ -67,14 +67,16 @@ func set_stack(val):
 @onready var blabel = $"../StatsUI/BallStatDisplay/BLABEL"
 func update_scale():
 	if stack==max_stack:
-		blabel.text="MAX"
+		if blabel:
+			blabel.text="MAX"
 		sc.set_base_stat("ContactDamager.crit_chance",1.0)
 		sc.set_base_stat("ContactDamager.crit_multiplier",1.0)
 		sc.set_base_stat("ContactDamager.contact_damage",20)
 		after_imager.delay = 0.01
 	
 	else:
-		blabel.text=str(int(scale_val()*100))+"%"
+		if blabel !=null:
+			blabel.text=str(int(scale_val()*100))+"%"
 		sc.set_base_stat("ContactDamager.crit_chance",0.0)
 		sc.set_base_stat("ContactDamager.contact_damage",2+4*pow(scale_val(),1.5))
 		after_imager.delay = 0.045

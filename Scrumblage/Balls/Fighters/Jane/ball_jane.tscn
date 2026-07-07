@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_w4mf4"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="12_20ry3"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="12_w4mf4"]
-[ext_resource type="Texture2D" uid="uid://bjj4u5jc78otq" path="res://Assets/jane_knife.png" id="13_sv1jp"]
+[ext_resource type="Texture2D" uid="uid://bjj4u5jc78otq" path="res://Balls/Fighters/Jane/jane_knife.png" id="13_sv1jp"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_bpdr3"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_6arsi"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_md3bx"]

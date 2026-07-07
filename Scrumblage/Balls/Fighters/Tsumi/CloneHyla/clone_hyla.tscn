@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dx3qji3h2v7ao"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_1wm2p"]
-[ext_resource type="Script" uid="uid://cuu5ibse76jd7" path="res://Balls/Fighters/Tsumi/CloneHyla/clone_hyla_script.gd" id="2_1wm2p"]
+[ext_resource type="Script" uid="uid://cpm54w11kkhne" path="res://Balls/Fighters/Tsumi/CloneHyla/hyla_script.gd" id="2_stqhv"]
 [ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="3_stqhv"]
 [ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_ys3rh"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_pbr18"]
@@ -12,7 +12,6 @@
 [ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="9_xc8te"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="10_aqfh8"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="11_1axl2"]
-[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="11_stqhv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -34,12 +33,13 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_1wm2p")
+ball_scale = 0.8
 groups = Array[String](["Minion"])
 bounce_speed_boost = 360.0
 bounce_sfx = ""
 
 [node name="CloneHylaScript" type="Node" parent="." unique_id=815719418]
-script = ExtResource("2_1wm2p")
+script = ExtResource("2_stqhv")
 
 [node name="GainHurt" type="Node" parent="CloneHylaScript" unique_id=2014349175 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_stqhv")
@@ -84,9 +84,6 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("9_okw4q")
 hitprocessor = NodePath("../HitProcessor")
-
-[node name="HealthDrainer" type="Node" parent="HealthManager" unique_id=1893725749]
-script = ExtResource("11_stqhv")
 
 [node name="MeterManager" type="Node" parent="." unique_id=2056518451]
 script = ExtResource("10_aqfh8")

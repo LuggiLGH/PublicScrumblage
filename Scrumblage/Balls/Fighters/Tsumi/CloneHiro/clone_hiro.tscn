@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_u0pjf"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_1kdai"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_vhxy6"]
+[ext_resource type="Script" uid="uid://bgv30d1yu7mox" path="res://Balls/Components/meter_GainHurt.gd" id="5_1dryg"]
 [ext_resource type="Texture2D" uid="uid://ctpmlgxoomc6h" path="res://Balls/Fighters/Tsumi/CloneHiro/Clone_Hiro_Clack1.png" id="6_rdyw8"]
 [ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="9_nkud6"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_qelvv"]
@@ -16,7 +17,6 @@
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_3bygu"]
 [ext_resource type="Texture2D" uid="uid://d4ghksiuped7c" path="res://Balls/Fighters/Tsumi/CloneHiro/Clone_Hiro_ClackSwordAlt.png" id="14_jkj5f"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_fp1uo"]
-[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="17_jkj5f"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_4p2dg"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_dh3yv"]
 
@@ -51,13 +51,18 @@ bounce_speed_boost = 320.0
 [node name="HiroScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_rdyw8")
 
-[node name="Looper" type="Node" parent="HiroScript" unique_id=957850432]
+[node name="Looper" type="Node" parent="HiroScript" unique_id=1633383407]
 script = ExtResource("3_lpkoy")
-delay_time = 8.0
+delay_time = 7.0
 
-[node name="GainHit" type="Node" parent="HiroScript" unique_id=2026999138 node_paths=PackedStringArray("meter_manager")]
+[node name="GainHit" type="Node" parent="HiroScript" unique_id=1959116086 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_vhxy6")
-multiplier = 999999.0
+id = "Sword"
+multiplier = 4.5
+meter_manager = NodePath("../../MeterManager")
+
+[node name="GainHurt" type="Node" parent="HiroScript" unique_id=1149624672 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("5_1dryg")
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
@@ -116,7 +121,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_3bygu")
 ball = NodePath("../../../../..")
-damage = 1.0
+damage = 3.0
 crit_chance = 0.0
 hitstop_scale = 0.0
 
@@ -135,9 +140,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_4p2dg")
 hitprocessor = NodePath("../HitProcessor")
-
-[node name="HealthDrainer" type="Node" parent="HealthManager" unique_id=1546813111]
-script = ExtResource("17_jkj5f")
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_dh3yv")

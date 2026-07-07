@@ -52,7 +52,8 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4skmn")
-velocity = 500.0
+velocity = 550.0
+bounce_speed_boost = 320.0
 
 [node name="PhilScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_tm0tn")
@@ -87,10 +88,9 @@ expand_mode = 1
 script = ExtResource("3_uly0g")
 ball = NodePath("..")
 id = "PhilContact"
-contact_damage = 4.0
+contact_damage = 3.0
 knockback = 35.0
 self_knockback = 25.0
-crit_chance = 0.065
 
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_7xr27")

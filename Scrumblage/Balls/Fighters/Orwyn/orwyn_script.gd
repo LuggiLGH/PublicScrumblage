@@ -20,8 +20,8 @@ const BLACK_HOLE = preload("uid://b0doarpa4u1jf")
 @onready var rocket_launcher = $"../Rotater3/WeaponHolder/RocketLauncher"
 @onready var rocket_launcher_2 = $"../Rotater3/WeaponHolder/RocketLauncher2"
 
-var meter_rate=1.0
-var addition_rate_max=5
+var meter_rate=2.0
+var addition_rate_max=6
 @onready var sword_orbiter = $"../SwordOrbiter"
 
 
@@ -30,11 +30,11 @@ var spells = {
 	1:{"COST":0,
 	"CALLABLE":magic_missile_small,
 	"SEQUENCE":["3"]},
-	
-	##MAGIC MISSILES STRONG
-	2:{"COST":50,
+	#
+	###MAGIC MISSILES STRONG
+	2:{"COST":40,
 	"CALLABLE":magic_missile_big,
-	"SEQUENCE":["3","3","3","3","3"]},
+	"SEQUENCE":["3","3","3"]},
 	
 	##Flamethrower
 	3:{"COST":30,
@@ -42,32 +42,32 @@ var spells = {
 	"SEQUENCE":["1","1","1"]},
 	
 	##Rocket Shoot
-	4:{"COST":40,
+	4:{"COST":35,
 	"CALLABLE":rocket,
 	"SEQUENCE":["2","2","2"]},
-	
-	##Bubble
+	#
+	###Bubble
 	5:{"COST":20,
 	"CALLABLE":bubble,
 	"SEQUENCE":["3","3"]},
-	
-	##FREEZE
-	6:{"COST":50,
+	#
+	###FREEZE
+	6:{"COST":75,
 	"CALLABLE":snowgrave,
 	"SEQUENCE":["5","4","1","5","2","2","5","1","5"]},
-	
-	##Sword small
+	##
+	####Sword small
 	7:{"COST":10,
 	"CALLABLE":energy_sword,
 	"SEQUENCE":["4"]},
-	
-	##Sword big
+	#
+	####Sword big
 	8:{"COST":30,
 	"CALLABLE":energy_sword_big,
 	"SEQUENCE":["4"]},
 	
-	9:{"COST":40,
-	"CALLABLE":BLACK_HOLE,
+	9:{"COST":50,
+	"CALLABLE":black_hole_spell,
 	"SEQUENCE":["2","2","5","5","2","5"]},
 	
 }
@@ -96,7 +96,7 @@ func energy_sword_big():
 
 
 func bubble():
-	StatusEffectManager.set_effect(ball,"BARRIER",15)
+	health_manager.add_overhealth(20)
 
 func rocket():
 	
@@ -127,7 +127,7 @@ func rocket():
 func flamethrower():
 	spelling=true
 	flame_loop()
-	sc.add_modifier("Rotater.rotation_rate",1,1.2,"ORW_FLAMETHROWER")
+	sc.add_modifier("Rotater.rotation_rate",1,2,"ORW_FLAMETHROWER")
 	sc.add_modifier("Rotater.bounce_spin_boost",1,0.2,"ORW_FLAMETHROWER")
 	#sc.add_modifier("Ball.velocity",1,0.3,"ORW_FLAMETHROWER")
 	await delay(3)
@@ -152,16 +152,16 @@ func flame_loop():
 		new_missile2.global_position=holder2.global_position
 		new_missile2.set_velocity(initial_velocity*Vector2.RIGHT.rotated(deg_to_rad(holder2.global_rotation_degrees+rot_offset2)))
 	
-		await delay(0.1)
+		await delay(0.025)
 	
 
 func snowgrave():
+	$"../SnowgraveEffect/AnimationPlayer".play("Activate")
 	
-	SoundQueue.play("res://Sounds/snowgrave-deltarune.wav")
-	await delay(0.6)
+func snowgrave2():
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
-			StatusEffectManager.set_effect(i,"FREEZE",15)
+			StatusEffectManager.set_effect(i,"FREEZE",10)
 			var data_dict={"DAMAGE":10,
 			"ATTACKER":ball,
 			"VICTIM":i,
@@ -175,7 +175,7 @@ func snowgrave():
 				
 			EventManager.hit.emit(data_dict)
 
-func black_hole():
+func black_hole_spell():
 	var black_hole = spawn_thing(BLACK_HOLE)
 	
 	black_hole.global_position=weapon_holder.global_position
@@ -191,14 +191,12 @@ func magic_missile_small():
 func magic_missile_big():
 	spelling=true
 	
-	_spawn_missile(0.0,weapon_holder)
 	_spawn_missile(-5.0,weapon_holder)
 	_spawn_missile(-10.0,weapon_holder)
 	_spawn_missile(5.0,weapon_holder)
 	_spawn_missile(10.0,weapon_holder)
 	
 	await delay(1)
-	_spawn_missile(0.0,weapon_holder2)
 	_spawn_missile(-10.0,weapon_holder2)
 	_spawn_missile(-5.0,weapon_holder)
 	_spawn_missile(10.0,weapon_holder2)

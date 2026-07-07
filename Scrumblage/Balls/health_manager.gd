@@ -133,11 +133,10 @@ func hurt(data):
 	var calc_dmg = dmg
 	if overhealth > 0 and calc_dmg>0 and !valid_type(type):
 		var diff = max(0,dmg - ceil(overhealth))
-		var check =( dmg/2.0) >= overhealth
 		stat_controller.set_base_stat(stat_name + ".overhealth", max(overhealth - calc_dmg, 0))
 		
 		calc_dmg = diff
-		if sfx=="res://Sounds/hurt_sfx.wav" and check:
+		if sfx=="res://Sounds/hurt_sfx.wav" and diff==0:
 			sfx = "res://Sounds/industrial-metal-clang-harsh.wav"
 	
 	

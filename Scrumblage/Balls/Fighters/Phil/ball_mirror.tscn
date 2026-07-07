@@ -49,7 +49,6 @@ script = ExtResource("5_w5gnr")
 ball = NodePath("..")
 knockback = 35.0
 self_knockback = 25.0
-crit_chance = 0.065
 
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_4hkw6")

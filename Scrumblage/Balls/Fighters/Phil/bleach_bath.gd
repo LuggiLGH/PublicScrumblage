@@ -6,8 +6,8 @@ var ball:BallBodyBase
 func _ready():
 	if ball.skin=="Summer":
 		$Sprite2D.modulate=Color("ffffff8d")
-	var val = 0.8
-	val = val + 0.085*str
+	var val = 0.75
+	val = val + 0.075*str
 	scale=Vector2(val,val)
 	await STimer.delay(4.0)
 	queue_free()
@@ -29,6 +29,6 @@ func heal():
 			continue
 		if i.team == team:
 			if i.is_in_group("Main"):
-				StatusEffectManager.set_effect(i,"HEALING",0.5)
+				StatusEffectManager.set_effect(i,"HEALING",0.4)
 		else:
-			StatusEffectManager.set_effect(i,"TOXIC",0.5)
+			StatusEffectManager.set_effect(i,"TOXIC",0.4)

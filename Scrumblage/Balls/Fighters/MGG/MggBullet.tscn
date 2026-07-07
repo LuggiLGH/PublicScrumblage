@@ -11,9 +11,28 @@
 [ext_resource type="Texture2D" uid="uid://cgl766kfyj54i" path="res://Assets/bullet.png" id="10_m4tid"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="11_2fhr6"]
 [ext_resource type="Texture2D" uid="uid://dyherfw2m4p6x" path="res://Balls/Fighters/MGG/Bullet2.png" id="11_fmrft"]
+[ext_resource type="Texture2D" uid="uid://t347m8605tce" path="res://Balls/Fighters/MGG/smoke.png" id="12_fmrft"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
+
+[sub_resource type="Curve" id="Curve_fufii"]
+_data = [Vector2(0, 0.51048946), 0.0, 0.0, 0, 0, Vector2(0.34256053, 0.69230765), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0762639, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vnn0b"]
+curve = SubResource("Curve_fufii")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_min = 0.099999994
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_vnn0b")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d0mkl"]
 radius = 22.0
@@ -36,9 +55,9 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_wvth6")
 groups = Array[String](["Projectile"])
-velocity = 3000.0
+velocity = 4000.0
 bounce_speed_boost = 0.0
-normalizer_speed_up = 200.0
+normalizer_speed_up = 500.0
 ball_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
@@ -47,6 +66,14 @@ script = ExtResource("2_n8daj")
 [node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_cqwvc")
 ball = NodePath("..")
+
+[node name="Smoke" type="GPUParticles2D" parent="." unique_id=1899028595]
+z_index = -1
+emitting = false
+amount = 30
+texture = ExtResource("12_fmrft")
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_yeiif")
 
 [node name="BulletHitbox" parent="." unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("4_tq3f3")]
 collision_layer = 2
@@ -57,7 +84,7 @@ type = Array[String](["Projectile"])
 [node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_srg7g")
 ball = NodePath("../..")
-damage = 1.0
+damage = 0.5
 knockback = 15.0
 directional_strength = 0.126
 self_knockback = 0.0

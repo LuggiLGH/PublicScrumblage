@@ -14,7 +14,6 @@ shape = SubResource("CircleShape2D_bbmqm")
 collision_mask = 32
 script = ExtResource("1_7mp1u")
 line_2d = NodePath("Line2D")
-damage = 2.0
 tick_wait = 0.08
 knockaway = true
 

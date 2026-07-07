@@ -155,7 +155,7 @@ collision_layer = 0
 collision_mask = 64
 script = ExtResource("9_ngm6x")
 ball = NodePath("../..")
-tick_wait = 0.1
+tick_wait = 0.085
 type = ["LAZER"]
 stat_name = "LazerHitbox"
 
@@ -355,17 +355,14 @@ ball = NodePath("..")
 [node name="LazerStart" type="AudioStreamPlayer2D" parent="." unique_id=1900402326]
 stream = ExtResource("24_7b3gh")
 volume_db = 3.0
-area_mask = 0
 
 [node name="LazerLoop" type="AudioStreamPlayer2D" parent="." unique_id=199009865]
 stream = ExtResource("24_jj262")
 volume_db = 3.0
-area_mask = 0
 
 [node name="LazerEnd" type="AudioStreamPlayer2D" parent="." unique_id=2067442767]
 stream = ExtResource("26_v3h5u")
 volume_db = 3.0
-area_mask = 0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

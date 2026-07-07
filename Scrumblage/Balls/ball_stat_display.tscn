@@ -70,7 +70,7 @@ modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
 light_mask = 32768
 layout_mode = 0
 offset_right = 636.0
-offset_bottom = 178.0
+offset_bottom = 56.0
 texture = ExtResource("7_t2r4s")
 stretch_mode = 2
 
@@ -90,7 +90,7 @@ vertical_alignment = 1
 modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
 light_mask = 32768
 layout_mode = 0
-offset_top = 178.0
+offset_top = 55.0
 offset_right = 636.0
 offset_bottom = 415.0
 texture = ExtResource("8_xnscd")

@@ -245,7 +245,8 @@ stat_name = "ClashBouncer2"
 [node name="HitboxDamager" type="Node" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1658482355 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_ofkfo")
 ball = NodePath("../../../../..")
-damage = 3.0
+damage = 2.0
+knockback = 150.0
 self_knockback = 0.0
 crit_chance = 0.0
 stat_name = "HitboxDamager2"

@@ -36,7 +36,7 @@ func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	if burning_bullet_list.has(attacker):
-		StatusEffectManager.set_effect(victim,"BURNING",0.75,{"SOURCE":ball})
+		StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 	#if attacker == ball and meter_manager.meter>50.0:
 		#StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 		
@@ -70,10 +70,10 @@ func overclock_end():
 	#sc.set_base_stat("ClashBouncer.ignore_clash",false)
 	overclock_sprite.visible=false
 
-var cooldown = 0.8
+var cooldown = 0.4
 var speed_stacks=0
-var fastest_rate=0.08
-var accel_rate = 1.
+var fastest_rate=0.04
+var accel_rate = 1
 
 func scale_val():
 	
@@ -100,7 +100,7 @@ func _physics_process(delta):
 			sc.set_base_stat("Ball.velocity",620.0-550.0*scale_val())
 			sc.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-scale_val())))
 			sc.set_base_stat("Rotater.rotation_rate", max(0.05,base_rotation*(1.0-scale_val())))
-		meter_manager.lose_meter(2*delta)
+		meter_manager.lose_meter(1.5*delta)
 		weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))
 	
 	else:
@@ -136,7 +136,7 @@ func gunshot_sound():
 func shoot_bullet(burning=false):
 	
 	if !heat_active:
-		meter_manager.gain_meter(2)
+		meter_manager.gain_meter(1)
 		if meter_manager.is_full():
 			overclock()
 	
@@ -146,12 +146,14 @@ func shoot_bullet(burning=false):
 	var newb = spawn_thing(bullet_res)
 	var start_velo = 2000
 	if burning:
+		start_velo=5000
+		newb.get_node("Smoke").emitting=true
 		weapon_flipper.modulate = Color("fc835b")
 		burning_bullet_list.append(newb)
 		newb.tree_exiting.connect(delete_bullet.bind(newb))
 		newb.get_node("Visuals").get_node("Default").get_node("Burning").visible=true
 		
-		newb.stat_controller.set_base_stat("HitboxDamager.damage",0.65)
+		newb.stat_controller.set_base_stat("HitboxDamager.damage",0)
 	newb.set_velocity(dir*start_velo)
 	ball.add_velocity(-dir * 120)
 	if abs(rotater.angular_velocity)<=2.5:
@@ -170,11 +172,12 @@ func shoot_bullet(burning=false):
 		await delay(0.1)
 		var newb2 = spawn_thing(bullet_res)
 		
+		newb2.get_node("Smoke").emitting=true
 		var dir2=Vector2.RIGHT.rotated(weapon_hitbox_2.global_rotation)
 		weapon_flipper.modulate = Color("fc835b")
 		burning_bullet_list.append(newb2)
 		newb2.tree_exiting.connect(delete_bullet.bind(newb2))
-		start_velo=2000
+		
 		newb2.set_velocity(dir2*start_velo)
 		ball.add_velocity(-dir2 * 90)
 		newb2.get_node("Visuals").get_node("Default").get_node("Burning").visible=true
@@ -188,7 +191,7 @@ func shoot_bullet(burning=false):
 			pos2 += normal * 30.0
 		newb2.global_position=pos2
 		
-		newb2.stat_controller.set_base_stat("HitboxDamager.damage",0.5)
+		newb2.stat_controller.set_base_stat("HitboxDamager.damage",0)
 		
 @onready var marker_2d_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/Marker2D"
 @onready var ray_cast_2d_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/RayCast2D"

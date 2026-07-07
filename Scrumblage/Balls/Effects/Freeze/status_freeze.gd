@@ -10,7 +10,7 @@ func set_target(ball, value, data):
 	freeze()
 
 func update(value, data):
-	set_counter(counter + value)
+	set_counter(min(counter + value,max(10,value)))
 	return self
 
 func check_apply(ball) -> bool:

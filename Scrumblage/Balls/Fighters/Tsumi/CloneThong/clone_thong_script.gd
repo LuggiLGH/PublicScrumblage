@@ -2,8 +2,9 @@ extends "res://Balls/Fighters/Thong/thong_script.gd"
 
 
 func _ready():
+	super()
 	gain_meter_rate = 15
-	lost_meter_rate = 30
+	lost_meter_rate = 50
 	
 func kiss(b:BallBodyBase):
 	kiss_cd=2.0
@@ -45,11 +46,11 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
-		var str=1
+		var strength=1
 		kiss_cd-=0.5
 		if critcheck:
-			str=2
-		StatusEffectManager.set_effect(victim,"ELECTRO",str)
+			strength=2
+		StatusEffectManager.set_effect(victim,"ELECTRO",strength)
 		
 		if victim.is_in_group("AntiInteract"):
 			return

@@ -11,12 +11,17 @@ var toggle=false
 var toggle_timer=0.0
 var clone_list=[]
 var tick_count=0
+func kd():
+	meter_manager.meter=0
+	gain_rate=0
+func pu():
+	gain_rate=pu
 func _ready():
-	
 	super()
 	deactivate()
 	ball.add_to_group("AntiGrapple")
-
+	creator_script.ball.knocked_down.connect(kd)
+	creator_script.ball.revive.connect(pu)
 	#meter_manager.set_meter(50)
 	ball.data_transfer.connect(process_transfer)
 	
@@ -81,14 +86,14 @@ func clear_clones():
 	for i in clone_list:
 		i.queue_free()
 
-	
+var gain_rate=12.5
 
 func _physics_process(delta):
 	if HitstopManager.hitstopped or !is_instance_valid(base_ball):
 		return
 	
 	if !toggle:
-		meter_manager.gain_meter(12.5*delta)
+		meter_manager.gain_meter(gain_rate*delta)
 		if meter_manager.is_full():
 			activate()
 		

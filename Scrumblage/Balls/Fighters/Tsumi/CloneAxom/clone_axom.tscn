@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://qnegb4ku6gnr" path="res://Balls/Fighters/Tsumi/CloneAxom/Axom.png" id="10_ayki2"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="11_6oysq"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="12_qvghh"]
+[ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="12_yktnp"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="13_e3foj"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="14_mupan"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="16_ivtmc"]
@@ -21,7 +22,6 @@
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="18_erdkj"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="19_146o4"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="20_5a8bq"]
-[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="21_yktnp"]
 [ext_resource type="Texture2D" uid="uid://jjr6aeatoqx1" path="res://Balls/Fighters/Tsumi/CloneAxom/TeethMove.png" id="23_yktnp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -51,7 +51,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_vm0br")
-ball_scale = 0.9
+ball_scale = 0.88
 groups = Array[String](["Minion"])
 velocity = 320.0
 bounce_speed_boost = 600.0
@@ -68,7 +68,7 @@ meter_manager = NodePath("../../MeterManager")
 [node name="ContactDamager" type="Node" parent="." unique_id=753650981 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_yktnp")
 ball = NodePath("..")
-contact_damage = 2.0
+contact_damage = 4.0
 knockback = 350.0
 self_knockback = 200.0
 crit_multiplier = 1.5
@@ -111,6 +111,7 @@ texture = ExtResource("10_ayki2")
 texture = ExtResource("10_ayki2")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+label_settings = ExtResource("12_yktnp")
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
@@ -177,11 +178,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("19_146o4")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 110.0
-
-[node name="HealthDrainer" type="Node" parent="HealthManager" unique_id=552225601]
-script = ExtResource("21_yktnp")
-drain_per_second = 11.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("20_5a8bq")

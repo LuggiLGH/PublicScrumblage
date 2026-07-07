@@ -15,7 +15,7 @@ func set_target(ball,value,data):
 func update(value,data):
 	counter+=value
 	add_skulls(value)
-	
+	return self
 func add_skulls(value):
 	for i in range(value):
 		orbit_effect.add_orbit_thing(icon.instantiate())

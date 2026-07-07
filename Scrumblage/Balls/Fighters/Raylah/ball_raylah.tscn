@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://2dtcw8lokrkp"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_achks"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="2_a4r8e"]
 [ext_resource type="Script" uid="uid://ddanqaaf40lwh" path="res://Balls/Fighters/Raylah/raylah_script.gd" id="2_h2phi"]
+[ext_resource type="Texture2D" uid="uid://b2xapgsfo55tt" path="res://Assets/Donut.png" id="3_7qcel"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_tcm1r"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_jne0m"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_w3gyv"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="5_sceuq"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_t1rf7"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_g4sby"]
 [ext_resource type="Texture2D" uid="uid://hn37y0eeivwb" path="res://Balls/Fighters/Raylah/Raylah_-_Default.png" id="8_7qcel"]
@@ -22,6 +26,31 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="Gradient" id="Gradient_83t3s"]
+offsets = PackedFloat32Array(0, 0.6469388, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6510204, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yeiif"]
+gradient = SubResource("Gradient_83t3s")
+
+[sub_resource type="Curve" id="Curve_qaq4w"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vnn0b"]
+curve = SubResource("Curve_qaq4w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_vnn0b")
+color_ramp = SubResource("GradientTexture1D_yeiif")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g5fiq"]
+radius = 338.05325
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h2phi"]
 radius = 74.0
@@ -42,7 +71,43 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_achks")
+velocity = 580.0
 skin = "Summer"
+
+[node name="Scaler" type="Node2D" parent="." unique_id=1212770993 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_a4r8e")
+ball = NodePath("..")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Scaler" unique_id=1275823270]
+emitting = false
+amount = 1
+texture = ExtResource("3_7qcel")
+lifetime = 0.4
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_yeiif")
+
+[node name="SplashHitbox" parent="Scaler" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("4_jne0m")]
+scale = Vector2(1.2, 1.2)
+collision_layer = 0
+collision_mask = 64
+ball = NodePath("../..")
+active = false
+anti_dodge = true
+stat_name = "SplashHitbox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/SplashHitbox" unique_id=634260637]
+scale = Vector2(0.8333333, 0.8333333)
+shape = SubResource("CircleShape2D_g5fiq")
+debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
+
+[node name="HitboxDamager" type="Node" parent="Scaler/SplashHitbox" unique_id=1020914254 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_sceuq")
+ball = NodePath("../../..")
+id = "RAYYELL"
+damage = 0.0
+crit_chance = 0.0
+crit_multiplier = 1.0
+stat_name = "YellHitbox"
 
 [node name="RaylahScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_h2phi")
@@ -60,7 +125,7 @@ added_rand_time = 3.0
 [node name="Autogain" type="Node" parent="RaylahScript" unique_id=1704600241 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_w3gyv")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 6.5
+gain_rate = 6.0
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_t1rf7")
@@ -160,25 +225,30 @@ offset_bottom = 967.0
 texture = ExtResource("15_h2phi")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.5287291, 0.18184532, 0.48399243, 1)
-grid_value = Vector2(0.3448276, 0.3586207)
+modulate = Color(0.57284623, 0.094542384, 0.4211847, 1)
+grid_value = Vector2(0.99310344, 0.64827585)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
-offset_left = 50.0
-offset_top = 52.0
-offset_right = 90.0
-offset_bottom = 92.0
-grid_value = Vector2(0.3448276, 0.3586207)
+offset_left = 144.0
+offset_top = 94.0
+offset_right = 184.0
+offset_bottom = 134.0
+grid_value = Vector2(0.99310344, 0.64827585)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
-modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
-text = "\"Ughh... I need a drink.\""
+modulate = Color(0.86872685, 0.6083846, 0.2518702, 1)
+text = "\"I WON! Doc said you
+gotta be my friend now!
+...Uh please.\""
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
 script = ExtResource("29_jlbth")
 ball = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Scaler/SplashHitbox" to="Scaler/SplashHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Scaler/SplashHitbox" to="Scaler/SplashHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Scaler/SplashHitbox" to="Scaler/SplashHitbox" method="_on_body_exited"]
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]

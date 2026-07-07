@@ -252,7 +252,7 @@ func charge():
 		sc.set_base_stat("HitProcessor.immune",true)
 	else:
 		
-		sc.set_base_stat("HitProcessor.damage_scale",0.01)
+		sc.set_base_stat("HitProcessor.damage_scale",0.5)
 		$AfterImager.delay = 0.03
 		$AfterImager.duration = 0.25
 		$AfterImager.starting_a = 0.6

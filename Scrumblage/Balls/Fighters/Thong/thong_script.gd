@@ -88,16 +88,11 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
 	if attacker==ball:
-		var str=2
+		var strength=2
 		kiss_cd-=0.5
 		if critcheck:
-			#if active:
-				#if !charge_hit_list.has(victim):
-					#str=9
-					#charge_hit_list.append(victim)
-			#else:
-			str=4
-		StatusEffectManager.set_effect(victim,"ELECTRO",str)
+			strength=4
+		StatusEffectManager.set_effect(victim,"ELECTRO",strength)
 		
 		
 		if victim.is_in_group("AntiInteract"):
