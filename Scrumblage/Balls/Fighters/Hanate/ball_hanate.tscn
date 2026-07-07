@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://lypsir6yx4wv" path="res://Balls/Fighters/Hanate/Textures/Default/HanateHurt.png" id="9_1dqvo"]
 [ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="10_mv1d2"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="11_7i8in"]
+[ext_resource type="Texture2D" uid="uid://c8cms8uigb443" path="res://Assets/Circular_Outline.png" id="11_hrpp7"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="12_rio55"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_cfejn"]
 [ext_resource type="Texture2D" uid="uid://oxwh6lq1ieqf" path="res://Balls/Fighters/Hanate/Textures/Summer/HanateMain-Summer.png" id="13_gx6s0"]
@@ -97,6 +98,14 @@ point_count = 3
 [sub_resource type="Gradient" id="Gradient_mbnqn"]
 offsets = PackedFloat32Array(0, 0.125, 0.6736111)
 colors = PackedColorArray(0.8764274, 0.94573575, 1, 0, 1, 1, 1, 1, 0.22000003, 0.7009999, 1, 0)
+
+[sub_resource type="Curve" id="Curve_mqf0c"]
+_data = [Vector2(0, 0.23387092), 0.0, 0.0, 0, 0, Vector2(0.4440994, 1), 4.0806446, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_yp8eq"]
+offsets = PackedFloat32Array(0, 0.48986486)
+colors = PackedColorArray(1, 1, 1, 0.49411765, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_hjhv8"]
 offsets = PackedFloat32Array(0, 0.71875)
@@ -253,7 +262,6 @@ bounce_speed_boost = 420.0
 
 [node name="HanateScript" type="Node" parent="." unique_id=454580055]
 script = ExtResource("2_j8xia")
-speed = 70.0
 
 [node name="Autogain" type="Node" parent="HanateScript" unique_id=433179568 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_vrvmm")
@@ -384,10 +392,23 @@ speed_scale = 1.5
 direction = Vector2(0, 0)
 spread = 0.0
 gravity = Vector2(0, 0)
-scale_amount_min = 1.25
-scale_amount_max = 1.25
+scale_amount_min = 1.2
+scale_amount_max = 1.2
 scale_amount_curve = SubResource("Curve_y5akx")
 color_ramp = SubResource("Gradient_mbnqn")
+
+[node name="DashAftershock" type="CPUParticles2D" parent="." unique_id=1366317075]
+unique_name_in_owner = true
+emitting = false
+amount = 1
+texture = ExtResource("11_hrpp7")
+lifetime = 0.45
+one_shot = true
+gravity = Vector2(0, 0)
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_mqf0c")
+color_ramp = SubResource("Gradient_yp8eq")
 
 [node name="DashEndParticles" type="CPUParticles2D" parent="." unique_id=1868218125]
 unique_name_in_owner = true
@@ -404,7 +425,7 @@ explosiveness = 1.0
 randomness = 1.0
 use_fixed_seed = true
 seed = 144835054
-lifetime_randomness = 0.1
+lifetime_randomness = 0.3
 emission_shape = 6
 emission_ring_inner_radius = 0.8
 emission_ring_radius = 228.0
@@ -490,7 +511,7 @@ collision_layer = 0
 collision_mask = 64
 script = ExtResource("12_rio55")
 ball = NodePath("../..")
-tick_wait = 0.08
+tick_wait = 0.085
 type = ["LAZER"]
 stat_name = "LazerHitbox"
 
@@ -929,7 +950,7 @@ grid_value = Vector2(0.33103448, -0.6758621)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.22810614, 0.6602834, 0.99999994, 1)
-text = "\"Don't worry, I'm sure you'll win the next one!\""
+text = "\"Whew... looks like my mage training is paying off!\""
 
 [node name="Centered" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
 script = ExtResource("28_1dqvo")
