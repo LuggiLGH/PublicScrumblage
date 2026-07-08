@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8jci0wiwop88"
-path="res://.godot/imported/uiLightning.png-f62d9958cda9f1cf2ef4ef943f1b993b.ctex"
+uid="uid://b8osipxjojac0"
+path="res://.godot/imported/serpantBodyTeam.png-affa4a76526fd978f474babafb59c062.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Hones/ui/uiLightning.png"
-dest_files=["res://.godot/imported/uiLightning.png-f62d9958cda9f1cf2ef4ef943f1b993b.ctex"]
+source_file="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantBodyTeam.png"
+dest_files=["res://.godot/imported/serpantBodyTeam.png-affa4a76526fd978f474babafb59c062.ctex"]
 
 [params]
 

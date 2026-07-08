@@ -47,10 +47,12 @@
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="43_wp36a"]
 [ext_resource type="AudioStream" uid="uid://d04clg05mn0qr" path="res://Balls/Fighters/Hones/Hones_End/SFX/superCast.ogg" id="44_nm57m"]
 [ext_resource type="AudioStream" uid="uid://gqlc7iwa6o2q" path="res://Balls/Fighters/Hones/Hones_End/SFX/superFire.ogg" id="45_ae66h"]
-[ext_resource type="Texture2D" uid="uid://c5caixq4cwa6b" path="res://Balls/Fighters/Hones/Hones_End/orbParticles.png" id="45_axg1v"]
 [ext_resource type="AudioStream" uid="uid://r2vqyw13q2k4" path="res://Balls/Fighters/Hones/Hones_End/shadow.ogg" id="46_1pnh2"]
+[ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="46_3p3cu"]
 [ext_resource type="AudioStream" uid="uid://diylritvw7h51" path="res://Balls/Fighters/Hones/Hones_End/warp.ogg" id="47_2ap8q"]
+[ext_resource type="Texture2D" uid="uid://c3vs42omgwi4c" path="res://Balls/Fighters/Hones/honesVS.png" id="47_i032p"]
 [ext_resource type="AudioStream" uid="uid://b6ulgk1fi7nyg" path="res://Balls/Fighters/Hones/Hones_End/hello.ogg" id="48_2vyce"]
+[ext_resource type="Texture2D" uid="uid://dx1ra24ma7u7d" path="res://Assets/softlight.png" id="48_i032p"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -123,15 +125,33 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_i032p"]
 colors = PackedColorArray(1, 1, 1, 0.7019608, 1, 1, 1, 0)
 
-[sub_resource type="Gradient" id="Gradient_58quj"]
-colors = PackedColorArray(1, 1, 1, 1, 18.892157, 18.892157, 18.892157, 0)
+[sub_resource type="Gradient" id="Gradient_4u0ih"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.837305, 0, 1)
 
-[sub_resource type="Curve" id="Curve_i032p"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.9031056), 0.0, 0.0, 0, 0]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wkg0e"]
+gradient = SubResource("Gradient_4u0ih")
+
+[sub_resource type="Curve" id="Curve_p8orp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.7813408, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="Gradient" id="Gradient_wkg0e"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+[sub_resource type="CurveTexture" id="CurveTexture_i032p"]
+curve = SubResource("Curve_p8orp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c4dyq"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(250, 1, 1)
+angle_min = -360.0
+angle_max = 360.00003
+gravity = Vector3(0, -98, 0)
+radial_accel_min = -33.33
+radial_accel_max = 51.819996
+scale_min = 0.099999994
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_i032p")
+color = Color(1, 1, 1, 0.72156864)
+color_ramp = SubResource("GradientTexture1D_wkg0e")
 
 [sub_resource type="Curve" id="Curve_axg1v"]
 _data = [Vector2(0, 0.5349922), 0.0, 4.063762, 0, 0, Vector2(0.24626867, 0.8888025), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.2822711, 0.0, 0, 0]
@@ -385,13 +405,15 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
+[node name="Folder" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=281327603]
+modulate = Color(0.17919998, 0.57088006, 0.64, 1)
+
 [node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "ARCH MAGE HONES"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Hones teleports to his opponent every 5 seconds.
-At full meter he casts an elemental dragon, warping instantly to who
-it hits."
+text = "Warps to the enemy's backside with a temporary critboosted knife.
+Casts an elemental dragon on full meter, triggering more warps on hit."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Luggi"
@@ -603,38 +625,58 @@ splasharts = {
 "Default": NodePath("TextureRect")
 }
 
-[node name="SuperAura" type="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=871426783]
-light_mask = 0
-position = Vector2(44.999947, 254)
-amount = 4
-texture = ExtResource("41_llvaj")
-lifetime = 0.7
-speed_scale = 1.39
-local_coords = true
-draw_order = 1
-direction = Vector2(0, 0)
-spread = 0.0
-gravity = Vector2(0, -500)
-color = Color(18.892157, 18.892157, 18.892157, 0.572)
-color_ramp = SubResource("Gradient_58quj")
-
-[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1997730014]
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -699.0
 offset_top = -445.0
 offset_right = 801.0
 offset_bottom = 955.0
-texture = ExtResource("41_llvaj")
+texture = null
 expand_mode = 2
 
-[node name="Orb" type="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=1703582756]
-position = Vector2(751, 704)
-amount = 3
-texture = ExtResource("45_axg1v")
-explosiveness = 0.3
-gravity = Vector2(0, 0)
-scale_amount_curve = SubResource("Curve_i032p")
-color = Color(1, 1, 1, 0.675)
-color_ramp = SubResource("Gradient_wkg0e")
+[node name="SpecialVS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=2064926473 instance=ExtResource("46_3p3cu")]
+layout_mode = 0
+offset_left = 818.0
+offset_top = 231.0
+offset_right = 818.0
+offset_bottom = 231.0
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="0" unique_id=561303567]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+position = Vector2(-85, 590)
+texture = ExtResource("41_llvaj")
+scale_amount_min = 0.97
+scale_amount_max = 0.97
+
+[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1609705451]
+offset_left = -820.0
+offset_top = -126.0
+offset_right = 654.0
+offset_bottom = 1894.4111
+texture = ExtResource("41_llvaj")
+
+[node name="Embers" type="GPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/DefaultFormRect" index="0" unique_id=1838704554]
+light_mask = 0
+z_index = 1
+z_as_relative = false
+position = Vector2(653, 1306)
+amount = 16
+texture = ExtResource("48_i032p")
+lifetime = 5.0
+speed_scale = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_c4dyq")
+
+[node name="WhiteFlash" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/DefaultFormRect" index="1" unique_id=594661801]
+modulate = Color(1, 1, 1, 0)
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=1574032586]
+modulate = Color(0, 0, 0, 1)
+offset_left = -666.0
+offset_top = -196.0
+offset_right = 334.0
+offset_bottom = 1204.0
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("47_i032p")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.7185925, 0.1677011, 0.26973897, 1)
@@ -649,7 +691,7 @@ grid_value = Vector2(0.6758621, 0.04137931)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(2.4546682e-06, 0.60119176, 0.4435798, 1)
-text = "\"Face something you can actually handle next time pal.\""
+text = "\"Sorry pal. Face something you can handle next time.\""
 
 [node name="Centered" type="Node2D" parent="." unique_id=2039483940 node_paths=PackedStringArray("ball")]
 script = ExtResource("43_wp36a")
@@ -657,24 +699,19 @@ ball = NodePath("..")
 
 [node name="SuperCast" type="AudioStreamPlayer2D" parent="." unique_id=270217070]
 stream = ExtResource("44_nm57m")
-area_mask = 0
 
 [node name="SuperFire" type="AudioStreamPlayer2D" parent="." unique_id=2083929745]
 stream = ExtResource("45_ae66h")
-area_mask = 0
 
 [node name="BeginWarp" type="AudioStreamPlayer2D" parent="." unique_id=1262150667]
 stream = ExtResource("46_1pnh2")
-area_mask = 0
 
 [node name="Warp" type="AudioStreamPlayer2D" parent="." unique_id=1192652589]
 stream = ExtResource("47_2ap8q")
-area_mask = 0
 
 [node name="hello" type="AudioStreamPlayer2D" parent="." unique_id=351210560]
 stream = ExtResource("48_2vyce")
 volume_db = -2.0
-area_mask = 0
 
 [node name="FlameSigil" type="Node2D" parent="." unique_id=1514939848]
 modulate = Color(1, 1, 1, 0)
@@ -706,4 +743,5 @@ color_ramp = SubResource("Gradient_3p3cu")
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

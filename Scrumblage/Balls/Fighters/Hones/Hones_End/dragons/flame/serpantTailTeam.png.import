@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsdb77dflna01"
-path="res://.godot/imported/symbol.png-2bee9795ab41d4acde3f8b27e2bcdff5.ctex"
+uid="uid://crp21vdsv24j6"
+path="res://.godot/imported/serpantTailTeam.png-00d148f21c60c348d8e23989060965a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Hones/symbol.png"
-dest_files=["res://.godot/imported/symbol.png-2bee9795ab41d4acde3f8b27e2bcdff5.ctex"]
+source_file="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantTailTeam.png"
+dest_files=["res://.godot/imported/serpantTailTeam.png-00d148f21c60c348d8e23989060965a7.ctex"]
 
 [params]
 

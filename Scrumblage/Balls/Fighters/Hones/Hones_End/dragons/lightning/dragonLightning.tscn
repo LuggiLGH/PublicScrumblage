@@ -9,11 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://b7tvco6qqvco0" path="res://Balls/Fighters/Hones/Hones_End/dragons/lightning/lightningParticleB.png" id="7_cxb4j"]
 [ext_resource type="Texture2D" uid="uid://brb68kpmro7jf" path="res://Balls/Fighters/Hones/Hones_End/dragons/lightning/teamColor_0000.png" id="8_0ph8b"]
 [ext_resource type="Texture2D" uid="uid://bjj4lsnnwmke7" path="res://Balls/Fighters/Hones/Hones_End/dragons/lightning/dragonLightningTeam.png" id="9_o0oyn"]
-[ext_resource type="Script" uid="uid://bawroy2ih2tpf" path="res://Balls/Fighters/Hones/Hones_End/animated_team_color.gd" id="10_deqrs"]
+[ext_resource type="Script" uid="uid://726n21da1nb6" path="res://Balls/Fighters/Hones/dragon_team_color.gd" id="10_4xaim"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="12_gilgy"]
 [ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="13_ixnwl"]
 [ext_resource type="Texture2D" uid="uid://daufww4x1msmi" path="res://Balls/Fighters/Hones/Hones_End/dragons/lightning/dragonLightning.png" id="14_qp1s2"]
-[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://Balls/Fighters/Hones/Hones_End/animated_skin_swapper.gd" id="15_inaqp"]
+[ext_resource type="Script" uid="uid://rdlgb8nvwryp" path="res://Balls/Fighters/Hones/dragon/dragonSprite.gd" id="14_xaqj4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -131,7 +131,7 @@ color_ramp = SubResource("Gradient_0klla")
 texture = ExtResource("9_o0oyn")
 hframes = 2
 vframes = 2
-script = ExtResource("10_deqrs")
+script = ExtResource("10_4xaim")
 ball = NodePath("../..")
 visuals = NodePath("..")
 
@@ -147,7 +147,7 @@ script = ExtResource("13_ixnwl")
 texture = ExtResource("14_qp1s2")
 hframes = 2
 vframes = 2
-script = ExtResource("15_inaqp")
+script = ExtResource("14_xaqj4")
 
 [node name="Hurt" type="Node2D" parent="Visuals" unique_id=19356701]
 

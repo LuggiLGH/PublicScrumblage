@@ -50,28 +50,17 @@ var fired_water : bool = false
 func _ready():
 	super()
 
-	description.text =  "\"Aren't we here to relax...?!\""
+	description.text =  "\"Sorry pal. Face something you can handle next time.\""
 	$"../Visuals/ShadowAfterImage".texture = preload("uid://bv5n0c3kdbeen")
 	casted_super.connect(activate_orb)
 	activated_orb.connect(install_check)
 	await delay(0.1)
 	warpCheckTimer.start()
 
-func _physics_process(_delta: float) -> void:
-	
-	var dir = Global.dir_closest_ball(ball)
-	if dir == Vector2.ZERO:
-		dir = Vector2.RIGHT.rotated(rotater.rotation)
-	else:
-		look.look_at(Global.closest_ball(ball).global_position)
-		
-	if meter_manager.meter >= meter_manager.max_meter && !isCastingSuper:
-		castSuper()
-	
-
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
+	var crit = data["CRIT"]
 	if !attacker == ball or victim.is_in_group("AntiInteract"):
 		return
 	
@@ -81,8 +70,14 @@ func hit_process(data:Dictionary):
 				selected_dragon = 1
 			else:
 				selected_dragon += 1
-			dragon_ui.change_dragon(selected_dragon)
-			
+			if crit: # if we crit switch to a dragon we haven't fired
+				if !fired_lightning && selected_dragon != 1:
+					selected_dragon = 1
+				elif !fired_flame && selected_dragon != 2:
+					selected_dragon = 2
+				elif !fired_water && selected_dragon != 3:
+					selected_dragon = 3
+		dragon_ui.change_dragon(selected_dragon)
 
 	if aggroMode: # if aggromode is on, turn it off after refunding meter
 		meter_manager.gain_meter(25 * victim.get_value_scale())
@@ -200,13 +195,6 @@ func shoot():
 	dl.connected.connect(dragonHit.bind(newd))
 	newd.set_velocity(dir * 1500)
 	newd.global_position = $"../Look/Marker2D".global_position
-	#if selected_dragon == 3:
-	#	newd.global_rotation = look.global_rotation
-
-func dragonHit(amt: float, enemy : BallBodyBase, dragon):
-	warp(enemy)
-	if dragon.team == ball.team:
-		meter_manager.gain_meter(amt)
 
 var gain_amount : float = 3.0
 func activate_orb(dragon_name : String): # switch dragon spells whenever casting one so hones isn't stuck casting the same one

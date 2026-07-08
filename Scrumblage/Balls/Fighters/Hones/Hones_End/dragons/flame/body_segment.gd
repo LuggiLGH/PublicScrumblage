@@ -8,11 +8,17 @@ var target
 @onready var cpu_particles_2d = $Default/CPUParticles2D
 @onready var team_color = $TeamColor
 
+const SERPANT_TAIL_TEAM = preload("uid://crp21vdsv24j6")
+
+
+
 func _ready():
 	SoundQueue.play("res://Balls/Fighters/Hones/Hones_End/dragons/flame/segment_spawn.ogg", 1.0, 0.6)
 	cpu_particles_2d.emitting = true
 	if tail:
 		$Default.set_visual("Tail")
+		team_color.texture = SERPANT_TAIL_TEAM
+		team_color.position.x = -57.5
 
 func set_up_ball(ball : BallBodyBase):
 	$BulletHitbox.ball = ball
