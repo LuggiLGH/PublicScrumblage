@@ -13,10 +13,10 @@
 friction = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
-radius = 52.03845
+radius = 63.126858
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
-radius = 41.0
+radius = 57.14018
 
 [sub_resource type="Gradient" id="Gradient_rfroa"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.49261993)
@@ -83,7 +83,7 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 position = Vector2(0, -7)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("4_1noqk")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]

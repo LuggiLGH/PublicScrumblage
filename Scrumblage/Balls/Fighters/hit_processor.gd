@@ -136,9 +136,10 @@ func hit_reg(data):
 			##Use directional strength to determine knockback angle
 			##Lerp between 0 to 1 to determine how much influence over the ball's
 			##Direction we influence to our target direction
-			
-			var body_dir = velocity.normalized()
-			new_dir = body_dir.lerp(dir,directional_strength*knockback_scale).normalized()
+			if velocity!=Vector2.ZERO:
+				var body_dir = velocity.normalized()
+				new_dir = body_dir.lerp(dir,directional_strength*knockback_scale).normalized()
+		
 			
 			if knockback!=0.0:
 				var new_knockback
@@ -154,6 +155,7 @@ func hit_reg(data):
 			
 		var critted=false
 		var reduced=false
+		var amplified=false
 		##Check if it crits
 		if crit_chance!=null:
 			##If it crits
@@ -169,32 +171,34 @@ func hit_reg(data):
 				if dmg!=0.0 and !is_muted(mute_num):
 					PopUpManager.damage_number(dmg, ball.global_position, "CRIT")
 				
+			##If no crit, reduce dmg
 			else:
-				##If it doesnt crit check if it does damage
-				if dmg!=0.0:
-					if damage_scale < 1.0 and !type.has("STATUS_EFFECT"):
-						var reduced_dmg = dmg * damage_scale
-						negated_damage = dmg - reduced_dmg
-						dmg = reduced_dmg  # always apply the scale
-						if !is_muted(mute_num):
-							var label = "REDUCED" if reduced_dmg < dmg else ""
-							PopUpManager.damage_number(dmg, ball.global_position, label)
-					elif damage_scale>1.0 and !type.has("STATUS_EFFECT"):
-						var multiplied_dmg=dmg*damage_scale
-						dmg=multiplied_dmg
-						dmg=dmg_update(dmg)
-						if multiplied_dmg>dmg:
-							
-							if !is_muted(mute_num):
-								PopUpManager.damage_number(multiplied_dmg, ball.global_position,"AMPLIFIED")
-						else:
-							if !is_muted(mute_num):
-								PopUpManager.damage_number(dmg, ball.global_position)
-					else:
-						if !is_muted(mute_num):
-							PopUpManager.damage_number(dmg, ball.global_position)
+				if damage_scale < 1.0 and !type.has("STATUS_EFFECT"):
+					var reduced_dmg = dmg * damage_scale
+					negated_damage = dmg - reduced_dmg
+					dmg = reduced_dmg  # always apply the scale
+					if !is_muted(mute_num):
+						reduced=true
 						
-		dmg=dmg_update(dmg)
+			##Regardless of crit or not, if damage scale is above 1, amplify it
+			if damage_scale>1.0 and !type.has("STATUS_EFFECT"):
+				var multiplied_dmg=dmg*damage_scale
+				dmg=multiplied_dmg
+				dmg=dmg_update(dmg)
+				amplified=true
+			
+			dmg=dmg_update(dmg)
+			##If numbers arent muted, display
+			if !is_muted(mute_num):
+				if reduced:
+					var label = "REDUCED"
+					PopUpManager.damage_number(dmg, ball.global_position, label)
+				elif amplified:
+					PopUpManager.damage_number(dmg, ball.global_position,"AMPLIFIED")
+				else:
+					PopUpManager.damage_number(dmg, ball.global_position)
+		
+					
 		#if dmg>=1.0:
 			#dmg = int(dmg)
 			
@@ -217,12 +221,16 @@ func hit_reg(data):
 			
 	##If we hit someone
 	elif attacker==ball:
-		if self_knockback!=null and dir!=null:
-			## Knock ourselves away
+		if self_knockback!=null and dir!=null and !victim.is_in_group("AntiSelfKnockback"):
+			## Knock ourselves away based off directional strength too
 			if self_knockback>0.0:
 				await get_tree().physics_frame
-				ball.set_velocity(-dir* (ball.get_velocity().length()+self_knockback))
-
+				var velocity = ball.get_velocity()
+				var new_dir:Vector2 =-dir
+				if velocity!=Vector2.ZERO:
+					var body_dir = velocity.normalized()
+					new_dir = body_dir.lerp(-dir,directional_strength).normalized()
+				ball.set_velocity(new_dir * (velocity.length()+self_knockback))
 
 
 func is_muted(mute_num):

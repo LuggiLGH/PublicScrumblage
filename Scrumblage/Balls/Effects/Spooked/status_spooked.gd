@@ -11,7 +11,7 @@ func set_target(ball,value,data):
 	
 	$Sprite2D.visible=true
 	baller.stat_controller.add_modifier("Mood.disabled",2,true,"SPOOKED")
-	#baller.stat_controller.add_modifier("Ball.velocity",1,0.7,"SPOOKED")
+	baller.stat_controller.add_modifier("Ball.velocity",1,0.75,"SPOOKED")
 
 	
 	baller.stat_controller.add_modifier("ContactDamager.enabled",2,false,"SPOOKED")
@@ -52,7 +52,7 @@ func _physics_process(delta):
 	counter-=delta
 	
 	wave_progress+=delta
-	sprite_2d.scale=Vector2(0.3,0.3)*(1.0+(0.2*sin(wave_progress*15)))
+	sprite_2d.scale=Vector2(0.2,0.2)*(1.0+(0.2*sin(wave_progress*15)))
 	sprite_2d.global_position=baller.global_position+Vector2(0,-85)
 	tt_track+=delta
 	if tt_track>trigger_time:

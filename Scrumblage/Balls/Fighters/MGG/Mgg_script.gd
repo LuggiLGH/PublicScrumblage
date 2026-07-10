@@ -36,7 +36,7 @@ func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	if burning_bullet_list.has(attacker):
-		StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
+		StatusEffectManager.set_effect(victim,"BURNING",0.5,{"SOURCE":ball})
 	#if attacker == ball and meter_manager.meter>50.0:
 		#StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 		
@@ -49,7 +49,7 @@ var heat_active=false
 
 func overclock():
 	
-	EventManager.special_move(ball,null,"res://Balls/Fighters/MGG/Voicy_Sentry Gun.mp3")
+	EventManager.special_move(ball,null,"res://Balls/Fighters/MGG/OverheatMGG.wav")
 	heat_active=true
 	weapon_flipper.modulate=Color("fc835b")
 	current_shoots=0.0
@@ -153,7 +153,7 @@ func shoot_bullet(burning=false):
 		newb.tree_exiting.connect(delete_bullet.bind(newb))
 		newb.get_node("Visuals").get_node("Default").get_node("Burning").visible=true
 		
-		newb.stat_controller.set_base_stat("HitboxDamager.damage",0)
+		#newb.stat_controller.set_base_stat("HitboxDamager.damage",0)
 	newb.set_velocity(dir*start_velo)
 	ball.add_velocity(-dir * 120)
 	if abs(rotater.angular_velocity)<=2.5:
@@ -191,7 +191,7 @@ func shoot_bullet(burning=false):
 			pos2 += normal * 30.0
 		newb2.global_position=pos2
 		
-		newb2.stat_controller.set_base_stat("HitboxDamager.damage",0)
+		#newb2.stat_controller.set_base_stat("HitboxDamager.damage",0)
 		
 @onready var marker_2d_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/Marker2D"
 @onready var ray_cast_2d_2 = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2/RayCast2D"

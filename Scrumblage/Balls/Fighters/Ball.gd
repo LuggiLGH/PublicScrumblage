@@ -408,10 +408,15 @@ func revive_function():
 ## Function called every physics frame
 ## Uses normalizer rate to make the physics velocity match velocity variable
 func _integrate_forces(state: PhysicsDirectBodyState2D):
+	if freeze_physics:
+		return
 	if linear_velocity==Vector2.ZERO:
 		return
 		
 	var vel = state.linear_velocity
+	if vel==Vector2.ZERO:
+		return
+		
 
 	if state.total_gravity != Vector2.ZERO:
 		vel += state.total_gravity * state.step

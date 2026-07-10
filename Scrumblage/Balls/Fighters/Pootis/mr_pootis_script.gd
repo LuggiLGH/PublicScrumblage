@@ -107,7 +107,7 @@ func grapple(victim):
 	sc.set_base_stat("HitProcessor.immune",true)
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Mood.disabled",true)
-	sc.set_base_stat("Ball.mass",99)
+	sc.set_base_stat("Ball.mass",999)
 	EventManager.special_move(ball,null,"res://Balls/Fighters/Pootis/muscle power.mp3")
 	pootis_point.start()
 	ball.set_velocity(ball.get_velocity().normalized())

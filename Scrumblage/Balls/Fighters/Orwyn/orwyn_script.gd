@@ -52,7 +52,7 @@ var spells = {
 	"SEQUENCE":["3","3"]},
 	#
 	###FREEZE
-	6:{"COST":75,
+	6:{"COST":70,
 	"CALLABLE":snowgrave,
 	"SEQUENCE":["5","4","1","5","2","2","5","1","5"]},
 	##

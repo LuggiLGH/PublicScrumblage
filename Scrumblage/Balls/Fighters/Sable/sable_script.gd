@@ -1,7 +1,5 @@
 extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
-signal pondering_icon
-signal finished_pondering
 
 var counter=0.0
 var f_orbit_res = load("res://Balls/Fighters/Sable/fireball_orbiter.tscn")
@@ -13,17 +11,17 @@ var pool_position=0
 var rotation_speed
 var radius
 
-var trigger_spin_speed:float=7
-var sping_dur:float=1.42
-var fireball_cd=3.5
+var trigger_spin_speed:float=9
+var sping_dur:float=0.65
+var fireball_cd:float=2.5
 var r_plus:float = 135
-
+var max_f_ball=5
 var souls = {}
+var deactivate_rot = 5
 
 func _ready():
 	super()
 	rotation_speed=fireball_orbiter.rotation_speed
-	sping_dur = (trigger_spin_speed-rotation_speed)/sping_dur
 	radius = fireball_orbiter.orbit_radius
 
 	
@@ -34,16 +32,18 @@ func status_manage(data):
 	var type = data["EFFECT"]
 	if !ball==victim:
 		return
-	if  type.has("PETRIFY") or type.has("SPOOKED"):
+	if  type==("PETRIFY") or type==("SPOOKED"):
 		clear_list()
 	
-
+var attacked=false
+var was_attacked=false
 
 func hit_process(data):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var flame_meter_gain = 2.5
 	var type = data["TYPE"]
+	var dmg = data["DAMAGE"]
 	if victim.is_in_group("AntiInteract"):
 		return
 	if spawn_list.has(attacker) :
@@ -53,15 +53,12 @@ func hit_process(data):
 		if !victim.is_in_group("Soul"):
 			meter_manager.gain_meter(flame_meter_gain*victim.get_value_scale())
 				
-	elif attacker==ball and fireball_orbiter.rotation_speed<=rotation_speed:
+	elif attacker==ball:
 		fireball_orbiter.rotation_speed*=-1.0
-		await get_tree().process_frame
 		spin_trigger()
-	elif victim==ball:
-		if !type.has("STATUS_EFFECT") and fireball_orbiter.rotation_speed<=rotation_speed:
-			remove_fireball()
-			counter=0.0
-			spin_trigger()
+	#elif victim==ball:
+		#for i in range(dmg):
+			#remove_fireball()
 		
 		
 func ability():
@@ -72,14 +69,15 @@ func ability():
 		var status = StatusEffectManager.set_effect(victim,"PETRIFY",5.65)
 		var sc:StatController = victim.stat_controller
 		var dir =Global.get_random_direction()
-		var newb = spawn_thing(BALL_SOUL_SABLE)
-		newb.get_node("SoulScript").linked_target=victim
-		var save_health = victim.stat_controller.get_stat("HealthManager.health")
-		await get_tree().physics_frame
+		var newb = spawn_thing(BALL_SOUL_SABLE,false)
+		newb.velocity = victim.velocity
+		newb.get_node("HealthManager").max_health = victim.stat_controller.get_stat("HealthManager.health")
 		ball.get_parent().add_child(newb)
+		newb.get_node("SoulScript").linked_target=victim
+		newb.global_position = victim.global_position
+		var save_health = victim.stat_controller.get_stat("HealthManager.health")
 		newb.set_team(victim.team)
 		newb.set_velocity(dir*1050)
-		newb.global_position=victim.global_position
 		
 		StatusEffectManager.set_effect(newb,"SPOOKED",999)
 		var b_sc:StatController = newb.stat_controller
@@ -101,7 +99,6 @@ func ability():
 	ball.set_velocity(dir*(ball.get_velocity().length()))
 		
 func update_aggre():
-	sneaky.aggress=souls.size()>0
 	if souls.size()>0:
 		sc.set_base_stat("Mood.trigger_chance",0.35)
 	else:
@@ -115,7 +112,6 @@ func remove_soul(s):
 	souls.erase(s)
 	update_aggre()
 
-@onready var sneaky = $"../Sneaky"
 
 func spin_trigger():
 	fireball_orbiter.rotation_speed=trigger_spin_speed
@@ -123,49 +119,46 @@ func spin_trigger():
 		set_fireball(i,true)
 
 func set_fireball(thing,truefalse:bool):
-	thing.stat_controller.set_base_stat("Hitbox.collision_disabled",!truefalse)
+	if souls.has(thing):
+		return
+	thing.stat_controller.set_base_stat("HitProcessor.immune",truefalse)
+	thing.stat_controller.set_base_stat("Hitbox.active",truefalse)
 	if truefalse:
 		thing.modulate=Color(1.0, 1.0, 1.0, 1)
 	else:
 		thing.modulate=Color(1.0, 1.0, 1.0, 0.361)
 	
 
-func remove_fireball():
-	if spawn_list.size()>0:
-		spawn_list.front().queue_free()
-	fireball_orbiter.update_spacing()
 
 func add_fireball():
-	var newshield= spawn_thing(f_orbit_res)
-
+	var newshield= spawn_thing(f_orbit_res,false)
+	await get_tree().process_frame
 	fireball_orbiter.add_orbit_thing(newshield)
-	
 	if fireball_orbiter.rotation_speed>rotation_speed:
 		set_fireball(newshield,true)
 	else:
-		
 		set_fireball(newshield,false)
 
 	
-func _process(delta):
-	if ball.freezed:
+func _physics_process(delta: float) -> void:
+	if HitstopManager.hitstopped:
 		return
-	
 	counter+=delta
 	#return
-	if counter>fireball_cd and spawn_list.size()<4:
+	if counter>fireball_cd and spawn_list.size()<max_f_ball:
 		counter=0.0
 		add_fireball()
 	
 	if souls.size()==0:	
 		meter_manager.gain_meter(4.5*delta)
-	
 	if fireball_orbiter.rotation_speed>rotation_speed:
-		fireball_orbiter.rotation_speed=max(rotation_speed,fireball_orbiter.rotation_speed-sping_dur*delta)
-		fireball_orbiter.change_radius(radius+r_plus*pow((fireball_orbiter.rotation_speed-rotation_speed)/(trigger_spin_speed-rotation_speed),0.5))
-		if fireball_orbiter.rotation_speed==rotation_speed:
-			for i in spawn_list:
-				set_fireball(i,false)
+		fireball_orbiter.rotation_speed=lerpf(fireball_orbiter.rotation_speed,rotation_speed,sping_dur*delta)
+		var ratio = (fireball_orbiter.rotation_speed - rotation_speed) / (trigger_spin_speed - rotation_speed)
+		fireball_orbiter.change_radius(radius + r_plus * pow(ratio, 1.5))
+	if fireball_orbiter.rotation_speed<=deactivate_rot:
+		for i in spawn_list:
+			set_fireball(i,false)
+
 	
 	
 	if meter_manager.is_full():

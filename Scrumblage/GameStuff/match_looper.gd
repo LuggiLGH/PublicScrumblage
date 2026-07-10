@@ -9,6 +9,7 @@ func _ready() -> void:
 	
 
 func check_winner(winners):
+	$"../AnimationPlayer".play("zip")
 	if loop_rounds==false:
 		return
 	EventManager.winners.disconnect(check_winner)

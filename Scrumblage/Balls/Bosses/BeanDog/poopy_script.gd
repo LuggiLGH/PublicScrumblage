@@ -6,13 +6,11 @@ func _ready():
 	super()
 	$"../hitbox".hit_ball.connect(trap)
 	$"../GPUParticles2D".emitting=false
-	if superpoop:
-		stacks+=2
 	
 var delaay_tick = 0.2
-
-var stacks = 8
+var stacks = 12
 var scale=1.0
+
 func trap(victim):
 	if victim.team==ball.team:
 		return

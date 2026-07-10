@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="5_f6g6t"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_iexhj"]
 [ext_resource type="Texture2D" uid="uid://dh7s7y8eavidf" path="res://Balls/Bosses/BeanDog/main.png" id="6_cup65"]
-[ext_resource type="Texture2D" uid="uid://dw0riwruy8k8t" path="res://Balls/ModdedFighters/Smacky/Smacky.png" id="6_jlgoo"]
 [ext_resource type="Texture2D" uid="uid://dxfkm2fgkjhmb" path="res://Balls/Bosses/BeanDog/main_hurt.png" id="7_rwurl"]
 [ext_resource type="Texture2D" uid="uid://dp6q4yhnqs5fb" path="res://Balls/Bosses/BeanDog/main_zoomy.png" id="8_rwurl"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="9_f6g6t"]
@@ -20,8 +19,11 @@
 [ext_resource type="AudioStream" uid="uid://17q6o7k61xma" path="res://Balls/Bosses/BeanDog/highbark.wav" id="16_judkb"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_8evcy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_vqxx3"]
+[ext_resource type="Texture2D" uid="uid://doe71ns72ff3r" path="res://Balls/Bosses/BeanDog/vsartbean.png" id="19_uquux"]
 [ext_resource type="PackedScene" uid="uid://7meckvgvv1kl" path="res://GameStuff/BossStuff/boss_stat_display.tscn" id="20_3x4kq"]
 [ext_resource type="AudioStream" uid="uid://c7v608ufa7hh0" path="res://Balls/Bosses/BeanDog/BUBBLE POP SOUND EFFECT - FREE.mp3" id="21_2coyj"]
+[ext_resource type="AudioStream" uid="uid://66trha4lp7ug" path="res://Balls/Bosses/BeanDog/I just made some beanshiiiiit.mp3" id="21_56bcb"]
+[ext_resource type="Texture2D" uid="uid://dnrja3v084otl" path="res://Balls/Bosses/Beta_alt/betaaltboss.png" id="21_uquux"]
 [ext_resource type="AudioStream" uid="uid://1dtan4b373uy" path="res://Balls/Bosses/BeanDog/rumble.ogg" id="26_eqhwj"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="28_2u8xq"]
 
@@ -308,7 +310,6 @@ script = ExtResource("1_1yent")
 ball_scale = 0.8
 velocity = 750.0
 bounce_speed_boost = 400.0
-dodge_rate = 0.25
 
 [node name="ContactDamager" type="Node" parent="." unique_id=1875248267 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_87b73")
@@ -321,15 +322,17 @@ dont_emit = true
 
 [node name="BeandogScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_srw73")
+hasIntro = null
+behaviour_active = null
 
 [node name="Looper" type="Node" parent="BeandogScript" unique_id=2090727341]
 script = ExtResource("4_srw73")
 delay_time = 7.0
 
-[node name="AfterImager" type="Node" parent="BeandogScript" unique_id=1140859082 node_paths=PackedStringArray("behav_script", "visual")]
+[node name="AfterImager" type="Node" parent="BeandogScript" unique_id=1140859082 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("5_f6g6t")
 active = false
-behav_script = NodePath("..")
+ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
@@ -407,7 +410,7 @@ USE SMACKY AS TEMPLATE FOR MELEE FIGHTERS!"
 text = "Template"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
-texture = ExtResource("6_jlgoo")
+texture = ExtResource("6_cup65")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_text = "SMACKY"
@@ -420,8 +423,20 @@ offset_left = -547.0
 offset_right = 453.0
 texture = ExtResource("13_judkb")
 
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=994672680]
+visible = false
+light_mask = 33792
+layout_mode = 0
+offset_left = 381.0
+offset_top = 273.0
+offset_right = 887.0
+offset_bottom = 853.0
+texture = ExtResource("19_uquux")
+expand_mode = 4
+stretch_mode = 4
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.0628623, 0.4927367, 0.79191005, 1)
+modulate = Color(0.06251755, 0.49231514, 0.7922764, 1)
 grid_value = Vector2(-0.99310344, 0.9724138)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
@@ -433,15 +448,29 @@ grid_value = Vector2(-0.99310344, 0.9724138)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.50980395, 0.50980395, 0.50980395, 1)
-text = "\"SMACKY\""
+text = "\"Arf arf arf!\""
 
 [node name="BossDisplay" parent="StatsUI" unique_id=1893175426 node_paths=PackedStringArray("meterbar", "health_chaser") instance=ExtResource("20_3x4kq")]
 offset_left = 164.0
 offset_top = -548.0
 offset_right = 204.0
 offset_bottom = -508.0
+custom_music_override = ExtResource("21_56bcb")
+custom_music_override_ender = "res://Balls/Bosses/BeanDog/kicked a beandog and celebrated.mp3"
 meterbar = NodePath("BattleBar/Meterbar")
 health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
+
+[node name="Description" parent="StatsUI/BossDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="1" unique_id=1737318353]
+theme_override_font_sizes/normal_font_size = 50
+text = "CATCH THAT DOG!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="3" unique_id=1322474825]
+text = "THE ABEANAMATION"
+
+[node name="Icon" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="4" unique_id=735791092]
+texture = ExtResource("21_uquux")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1994337545]
 

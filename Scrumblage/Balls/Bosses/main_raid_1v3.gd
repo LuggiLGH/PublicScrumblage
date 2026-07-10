@@ -312,33 +312,49 @@ func winner_audio(p):
 	else:
 		audio_stream_player.stream = FAILURE
 		audio_stream_player.play()
-
 func setup_stats():
 	var counter := 0
 	var boss_stats
-	for i in get_tree().get_nodes_in_group("BStats"):
+	var bstats= get_tree().get_nodes_in_group("BStats")
+	var boss = get_tree().get_first_node_in_group("BossStat").get_node("DescriptionBox")
+	for i in bstats:
 		i.get_node("DescriptionBox").visible = false
 
 	boss_stats=get_tree().get_first_node_in_group("BossStat")
-	
+
+	if boss_stats:
+		if boss_stats.custom_music_override:
+			boss_music=boss_stats.custom_music_override  
+		if boss_stats.custom_music_override_ender != "":
+			boss_music_end=boss_stats.custom_music_override_ender
+
+	# Only these balls are actually in play this match
+	var active_balls := []
+	if ball1a_res:
+		active_balls.append(ball1a_res)
+	if ball1b_res:
+		active_balls.append(ball1b_res)
+	if ball1c_res:
+		active_balls.append(ball1c_res)
+
 	for i in get_tree().get_nodes_in_group("BStats"):
-		print(i)
-		
+
 		if i.ball==boss_stats.ball:
 			i.visible=false
 			continue
-		
-		#i.scale=Vector2(1,1)*1.1
-		i.position = b_stat_marker.position + Vector2(
-			0,
-			counter* offseter
-		)
+
+		# hide the stat card for any ball resource that wasn't assigned
+		if not active_balls.has(i.ball):
+			i.visible = false
+			continue
+
+		i.scale=Vector2(1,1)*1.15
+		i.position = b_stat_marker.position + Vector2(0,counter* offseter)
 		counter+=1
+
+	boss_stats.position = Vector2(-55, -115)
 	
-	
-	
-	#print(boss_stats)
-	boss_stats.position = Vector2(-75, -225)
+	boss.position = Vector2(724, 1100)
 
 func setup_quotes():
 	quotes = get_tree().get_nodes_in_group("TeamWinQuote")

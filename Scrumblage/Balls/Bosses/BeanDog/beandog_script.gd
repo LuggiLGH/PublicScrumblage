@@ -20,10 +20,10 @@ signal shake_camera(amount : float) # shakes the camera
 
 func _ready():
 	super()
-	
+	EventManager.won.connect(upd8)
 	if !hasIntro || Global.game_mode != 1: # to skip intro
 		ball.visible = true
-		
+
 	$Looper.trigger.connect(poop)
 	contact_damager.local_hit.connect(edit_damage)
 
@@ -39,8 +39,8 @@ func edit_damage(data):
 var zoomy_check:bool=false
 func start_zoomies():
 	default.set_visual("Zoomy")
-	sc.set_base_stat("Ball.velocity",1100)
-	sc.set_base_stat("Ball.dodge_rate",0.5)
+	sc.set_base_stat("Ball.velocity",1400)
+	sc.set_base_stat("Ball.dodge_rate",0.75)
 	after_imager.active=true
 	zoomy_check=true
 	
@@ -51,7 +51,7 @@ func end_zoomies():
 	zoomy_check=false
 	default.set_visual("Default")
 	sc.set_base_stat("Ball.velocity",750)
-	sc.set_base_stat("Ball.dodge_rate",0.25)
+	sc.set_base_stat("Ball.dodge_rate",0)
 	after_imager.active=false
 
 	
@@ -70,8 +70,8 @@ func poop():
 	
 	default.set_visual("Default")
 	sc.set_base_stat("Ball.velocity",750)
-	
-	if randf()<0.1 + 0.4 * (1.0-pow(health_manager.health_scale(),1.5)):
+	print(0.05 + 0.4 * (1.0-pow(health_manager.health_scale(),0.7)))
+	if randf()<0.05 + 0.4 * (1.0-pow(health_manager.health_scale(),0.7)):
 		
 		spawn_thing(BEANDOG_SUPERPOOPY)
 	else:
@@ -90,7 +90,18 @@ func start_intro(): # plays the animation
 	beta_spawn_animation.play('spawn_animation')
 	await beta_spawn_animation.animation_finished
 	intro_finished.emit() # waits for the animation to finish before beginning the round
+	name_label.text = "BEANDOG!"
+	icon_abel.texture = load("res://Balls/Bosses/BeanDog/main.png")
 
+func upd8():
+	texture_rect.texture = null
+	texture_rect_2.visible=true
+	
+@onready var texture_rect: TextureRect = $"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect"
+
+@onready var name_label: Label = $"../StatsUI/BossDisplay/BattleBar/Name"
+@onready var icon_abel: TextureRect = $"../StatsUI/BossDisplay/BattleBar/Icon"
+@onready var texture_rect_2: TextureRect = $"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/TextureRect2"
 
 func camera_shake(amount : float):
 	shake_camera.emit(amount)

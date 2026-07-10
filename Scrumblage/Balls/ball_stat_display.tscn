@@ -292,7 +292,7 @@ splasharts = {
 }
 
 [node name="TextureRect" type="TextureRect" parent="VsSplash/SPLASHART" unique_id=1997730014]
-light_mask = 32768
+light_mask = 33792
 layout_mode = 0
 offset_left = -566.0
 offset_top = -410.0

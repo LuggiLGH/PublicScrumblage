@@ -7,6 +7,8 @@ extends Node
 ## Set low since physics based collisions should ideally damage every bounce
 @export var tick_wait:float=0.1
 
+@export var stat_name: String = "ContactDamager"
+
 @export_category("Damage Data")
 @export var id:String = ""
 @export var contact_damage:float=1
@@ -30,6 +32,7 @@ var ignore_tick={}
 @export var anti_dodge:bool=false
 signal local_hit
 
+
 var stat_controller:StatController
 
 ## Connect to ball's bounces to deal damage
@@ -39,44 +42,43 @@ func _enter_tree():
 func _ready():
 	stat_controller=ball.stat_controller
 	stat_controller.stat_changed.connect(update_stats)
-	stat_controller.set_base_stat("ContactDamager.enabled",enabled)
-	stat_controller.add_alias("ContactDamager.enabled", "ContactDamager.enabled")
+	stat_controller.set_base_stat(stat_name+".enabled",enabled)
+	stat_controller.add_alias(stat_name+".enabled", "ContactDamager.enabled")
 	
-	stat_controller.set_base_stat("ContactDamager.contact_damage",contact_damage)
-	stat_controller.add_alias("ContactDamager.contact_damage", "ContactDamager.contact_damage")
+	stat_controller.set_base_stat(stat_name+".contact_damage",contact_damage)
+	stat_controller.add_alias(stat_name+".contact_damage", "ContactDamager.contact_damage")
 	
-	stat_controller.set_base_stat("ContactDamager.knockback",knockback)
-	stat_controller.add_alias("ContactDamager.knockback", "ContactDamager.knockback")
+	stat_controller.set_base_stat(stat_name+".knockback",knockback)
+	stat_controller.add_alias(stat_name+".knockback", "ContactDamager.knockback")
 	
-	stat_controller.set_base_stat("ContactDamager.self_knockback",self_knockback)
-	stat_controller.add_alias("ContactDamager.self_knockback", "ContactDamager.self_knockback")
+	stat_controller.set_base_stat(stat_name+".self_knockback",self_knockback)
+	stat_controller.add_alias(stat_name+".self_knockback", "ContactDamager.self_knockback")
 	
-	stat_controller.set_base_stat("ContactDamager.crit_chance",crit_chance)
-	stat_controller.add_alias("ContactDamager.crit_chance", "ContactDamager.crit_chance")
+	stat_controller.set_base_stat(stat_name+".crit_chance",crit_chance)
+	stat_controller.add_alias(stat_name+".crit_chance", "ContactDamager.crit_chance")
 	
-	stat_controller.set_base_stat("ContactDamager.crit_multiplier",crit_multiplier)
-	stat_controller.add_alias("ContactDamager.crit_multiplier", "ContactDamager.crit_multiplier")
+	stat_controller.set_base_stat(stat_name+".crit_multiplier",crit_multiplier)
+	stat_controller.add_alias(stat_name+".crit_multiplier", "ContactDamager.crit_multiplier")
 	
-	stat_controller.set_base_stat("ContactDamager.hitstop_scale",hitstop_scale)
-	stat_controller.add_alias("ContactDamager.hitstop_scale", "ContactDamager.hitstop_scale")
+	stat_controller.set_base_stat(stat_name+".hitstop_scale",hitstop_scale)
+	stat_controller.add_alias(stat_name+".hitstop_scale", "ContactDamager.hitstop_scale")
 	
 	
 func update_stats(stat_name,new_val):
-	match stat_name:
-		"ContactDamager.enabled":
-			enabled=new_val
-		"ContactDamager.contact_damage":
-			contact_damage=new_val
-		"ContactDamager.knockback":
-			knockback=new_val
-		"ContactDamager.self_knockback":
-			self_knockback=new_val
-		"ContactDamager.crit_chance":
-			crit_chance=new_val
-		"ContactDamager.crit_multiplier":
-			crit_multiplier=new_val
-		"ContactDamager.hitstop_scale":
-			hitstop_scale=new_val
+	if stat_name+".enabled" == stat_name:
+		enabled=new_val
+	elif stat_name+".contact_damage" == stat_name:
+		contact_damage=new_val
+	elif stat_name+".knockback" == stat_name:
+		knockback=new_val
+	elif stat_name+".self_knockback" == stat_name:
+		self_knockback=new_val
+	elif stat_name+".crit_chance" == stat_name:
+		crit_chance=new_val
+	elif stat_name+".crit_multiplier" == stat_name:
+		crit_multiplier=new_val
+	elif stat_name+".hitstop_scale" == stat_name:
+		hitstop_scale=new_val
 			
 func direct_hit(body:BallBodyBase):
 	if body.team==ball.team:

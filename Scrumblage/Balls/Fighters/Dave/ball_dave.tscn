@@ -212,8 +212,9 @@ text = "DAVE THE DUMMY"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
 offset_bottom = 362.0
-text = "Stores kinetic energy from attacks, increasing his attack, defense and speed.
-Explodes when energy is full!"
+text = "Stores kinetic energy from attacks, 
+increasing his attack, defense and speed.
+Gains more energy while blocking!"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Faraam"

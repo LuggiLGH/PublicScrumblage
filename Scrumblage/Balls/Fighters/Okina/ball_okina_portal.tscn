@@ -88,6 +88,7 @@ scale = Vector2(1.6666666, 1.6666666)
 script = ExtResource("7_drllw")
 other_target = NodePath("..")
 ball = NodePath("../../../..")
+rotation_rate = 75.0
 
 [node name="CD" type="TextureProgressBar" parent="Visuals" unique_id=522581436]
 modulate = Color(0.07, 0.07, 0.07, 0.5372549)

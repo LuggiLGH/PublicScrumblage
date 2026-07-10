@@ -8,16 +8,20 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="6_t8ekw"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="7_cmsh4"]
 [ext_resource type="Script" uid="uid://dnr5sjumah302" path="res://Balls/Effects/AntiRotateOrbiter.gd" id="8_dakku"]
+[ext_resource type="Script" uid="uid://1xusfb0kfne1" path="res://Balls/Components/hurtbox.gd" id="9_ox3mq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mv40s"]
 friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mv40s"]
-radius = 41.01219
+radius = 29.15476
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6f1o7"]
-radius = 35.0
+radius = 27.018513
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4uj1t"]
+radius = 26.172504
 
 [node name="SableFireball" type="RigidBody2D" unique_id=598568445]
 collision_layer = 0
@@ -29,10 +33,14 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_iodfr")
 freeze_physics = true
-groups = Array[String](["Orbiter", "AntiGrapple", "AntiMeter", "AntiPetrify"])
+groups = Array[String](["Orbiter", "AntiGrapple", "AntiMeter", "AntiPetrify", "AntiSelfKnockback"])
 velocity = 0.0
 bounce_speed_boost = 0.0
+value_scale = 0.0
 auto_cleave = true
+bouncable = false
+ball_collide = false
+wall_collide = false
 metadata/_custom_type_script = "uid://ckpfcnw0bipfi"
 
 [node name="WeaponHitbox" parent="." unique_id=940235122 node_paths=PackedStringArray("ball") instance=ExtResource("2_ffgrm")]
@@ -43,8 +51,8 @@ ball = NodePath("..")
 [node name="WeaponVisual" type="Node2D" parent="WeaponHitbox" unique_id=1736979833]
 
 [node name="FB" type="Sprite2D" parent="WeaponHitbox/WeaponVisual" unique_id=1654260402]
-position = Vector2(-4.9999995, 5.9999995)
-scale = Vector2(0.6, 0.6)
+position = Vector2(-2, 3.9999998)
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("3_baod4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHitbox" unique_id=617658811]
@@ -55,15 +63,17 @@ debug_color = Color(1, 0.010136722, 0.061445266, 0.41960785)
 script = ExtResource("4_ueupd")
 ball = NodePath("../..")
 disable = true
+ignore_clash = true
+ignorable = true
 
 [node name="HitboxDamager" type="Node" parent="WeaponHitbox" unique_id=1947223672 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_hk8vk")
 ball = NodePath("../..")
-damage = 2
+damage = 1.0
 knockback = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
-hitstop_override = 0.0
+hitstop_scale = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337829247]
 shape = SubResource("CircleShape2D_6f1o7")
@@ -75,17 +85,25 @@ max_health = 1
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1376070325 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_cmsh4")
-immune = true
 ball = NodePath("..")
-hitstop = 0.0
-critstop = 0.0
-hurt_sfx = ""
+crit_immune = true
+hitstop_scale = 0.0
 mute_numbers = true
 
 [node name="Node" type="Node" parent="." unique_id=927493486 node_paths=PackedStringArray("anti_rotate_target")]
 script = ExtResource("8_dakku")
 extra_rotation = 16.0
 anti_rotate_target = NodePath("..")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1541597642 node_paths=PackedStringArray("ball")]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("9_ox3mq")
+ball = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=350272601]
+shape = SubResource("CircleShape2D_4uj1t")
+debug_color = Color(2.8878452e-07, 0.63528717, 0.4242069, 0.41960785)
 
 [connection signal="area_entered" from="WeaponHitbox" to="WeaponHitbox" method="_on_area_entered"]
 [connection signal="area_exited" from="WeaponHitbox" to="WeaponHitbox" method="_on_area_exited"]

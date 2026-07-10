@@ -70,7 +70,7 @@ ball = NodePath("..")
 [node name="Smoke" type="GPUParticles2D" parent="." unique_id=1899028595]
 z_index = -1
 emitting = false
-amount = 30
+amount = 50
 texture = ExtResource("12_fmrft")
 lifetime = 0.2
 process_material = SubResource("ParticleProcessMaterial_yeiif")

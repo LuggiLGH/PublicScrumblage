@@ -29,8 +29,8 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vs5u0"]
-size = Vector2(76, 63)
+[sub_resource type="CircleShape2D" id="CircleShape2D_vs5u0"]
+radius = 59.052944
 
 [node name="BoschBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
@@ -58,15 +58,15 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_02pbb")]
 ball = NodePath("..")
 
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
 [node name="CPUParticles2D" parent="Visuals" unique_id=2010550268 instance=ExtResource("5_vs5u0")]
 position = Vector2(40, -46)
 scale = Vector2(1.5121951, 1.5121951)
-
-[node name="TeamColor" parent="Visuals" index="1" unique_id=1460291321 node_paths=PackedStringArray("ball")]
-ball = NodePath("../..")
-
-[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -74,9 +74,8 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_li3do")
 ball = NodePath("..")
-rotation_rate = 5.0
-normalizer_rate = 13.0
-bounce_spin_boost = 5.0
+rotation_rate = 7.0
+bounce_spin_boost = 3.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)
@@ -91,20 +90,27 @@ rotater = NodePath("../..")
 position = Vector2(51.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
+tick_wait = 0.075
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(61.46, -6.9999995)
+position = Vector2(35.45999, 0)
 rotation = 1.5707964
-shape = SubResource("RectangleShape2D_vs5u0")
+shape = SubResource("CircleShape2D_vs5u0")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_tvkid")
 ball = NodePath("../../../../..")
+cleave = true
+ignorable = true
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_0rxs0")
 ball = NodePath("../../../../..")
-damage = 2
+damage = 1.0
+knockback = 15.0
+directional_strength = 0.2
+self_knockback = 15.0
+hitstop_scale = 0.2
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
@@ -170,7 +176,7 @@ offset_right = 393.0
 texture = ExtResource("20_jh5pl")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.62816525, 0.098543495, 0.45772523, 1)
+modulate = Color(0.557991, 0.13035327, 0.44332767, 1)
 grid_value = Vector2(0.6758621, 0.50344825)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
