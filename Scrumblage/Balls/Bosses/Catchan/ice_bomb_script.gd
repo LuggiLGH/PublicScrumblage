@@ -19,9 +19,9 @@ func hit_process(data):
 	var id = data["ID"]
 	if attacker==ball:
 		if id=="IceBomb":
-			StatusEffectManager.set_effect(victim,"CHILLED",10)
+			StatusEffectManager.set_effect(ball,victim,"CHILLED",10)
 		else:
-			StatusEffectManager.set_effect(victim,"CHILLED",5)
+			StatusEffectManager.set_effect(ball,victim,"CHILLED",5)
 
 func delete():
 	if done:

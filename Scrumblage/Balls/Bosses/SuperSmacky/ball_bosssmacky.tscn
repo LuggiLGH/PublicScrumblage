@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://7meckvgvv1kl" path="res://GameStuff/BossStuff/boss_stat_display.tscn" id="20_vmp87"]
 [ext_resource type="AudioStream" uid="uid://ceky2dm3vurcf" path="res://Balls/Bosses/SuperSmacky/BUBBLE POP SOUND EFFECT - FREE.mp3" id="21_vmp87"]
 [ext_resource type="AudioStream" uid="uid://u5pvobr0vx83" path="res://GameStuff/BossStuff/Sound/alert.wav" id="22_3hhxl"]
-[ext_resource type="Texture2D" uid="uid://domsuwodfy2i0" path="res://Balls/Bosses/Beta_alt/betafist.png" id="22_dyjvi"]
+[ext_resource type="Texture2D" uid="uid://domsuwodfy2i0" path="res://Balls/Bosses/Bmation/betafist.png" id="22_dyjvi"]
 [ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="23_egiom"]
 [ext_resource type="AudioStream" uid="uid://bjq58pchs2o1q" path="res://Balls/Bosses/SuperSmacky/beta raor.wav" id="24_parsy"]
 [ext_resource type="AudioStream" uid="uid://bcbj6otdaeu3k" path="res://Balls/Bosses/SuperSmacky/rumble.ogg" id="26_jboke"]

@@ -104,25 +104,16 @@ offset_left = 416.0
 offset_top = 1631.0
 offset_right = 1491.0
 offset_bottom = 1826.0
-color = Color(0.2851061, 0.019377397, 0.09425775, 1)
-
-[node name="Background2" type="ColorRect" parent="Arena/Background" unique_id=771451215]
-light_mask = 0
-layout_mode = 0
-offset_left = 1491.0
-offset_top = 1826.0
-offset_right = 2577.0
-offset_bottom = 2021.0
-color = Color(0.004168845, 0.15445107, 0.2517364, 1)
+color = Color(0.40669546, 0.040542394, 0.14674678, 1)
 
 [node name="Background3" type="ColorRect" parent="Arena/Background" unique_id=318308643]
 light_mask = 0
 layout_mode = 0
 offset_left = 416.0
-offset_top = 1826.0
+offset_top = 1815.0
 offset_right = 1491.0
 offset_bottom = 2021.0
-color = Color(0.14877361, 0.32733643, 1.4439226e-07, 1)
+color = Color(0.21248227, 0.44384545, 0, 1)
 
 [node name="Background4" type="ColorRect" parent="Arena/Background" unique_id=1734285818]
 light_mask = 0
@@ -131,7 +122,16 @@ offset_left = 1491.0
 offset_top = 1631.0
 offset_right = 2577.0
 offset_bottom = 1826.0
-color = Color(0.3853808, 0.3415174, 0, 1)
+color = Color(0.4935767, 0.4397107, 3.85046e-07, 1)
+
+[node name="Background2" type="ColorRect" parent="Arena/Background" unique_id=771451215]
+light_mask = 0
+layout_mode = 0
+offset_left = 1491.0
+offset_top = 1815.0
+offset_right = 2577.0
+offset_bottom = 2021.0
+color = Color(0.010027489, 0.2532278, 0.39856803, 1)
 
 [node name="StageBorder2" type="ColorRect" parent="Arena" unique_id=170767445]
 light_mask = 0
@@ -178,6 +178,7 @@ scale = Vector2(2, 2.1508753)
 scale = Vector2(1.003, 1.4)
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
+visible = false
 position = Vector2(11.25, -1080)
 rotation = -1.5707964
 collision_layer = 65536
@@ -190,6 +191,7 @@ shape = SubResource("RectangleShape2D_lbak1")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Arena" unique_id=1294565509]
+visible = false
 position = Vector2(-595, -608)
 rotation = -1.5707964
 collision_mask = 0
@@ -212,6 +214,7 @@ shape = SubResource("RectangleShape2D_5vtv2")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="Ground" type="StaticBody2D" parent="Arena" unique_id=54313255 groups=["Ground"]]
+visible = false
 position = Vector2(-595, -609)
 rotation = -1.5707964
 collision_mask = 0
@@ -270,7 +273,7 @@ script = ExtResource("10_hx6af")
 metadata/_edit_use_anchors_ = true
 
 [node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
-position = Vector2(-122, 1066)
+position = Vector2(-140, 1053)
 
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
 position = Vector2(317, 220)
@@ -285,6 +288,7 @@ position = Vector2(981, 220)
 position = Vector2(981, 795)
 
 [node name="VS" parent="." unique_id=1969733390 instance=ExtResource("17_coeju")]
+visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12

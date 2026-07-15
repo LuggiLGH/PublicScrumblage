@@ -47,17 +47,19 @@ func get_effects(ball:BallBodyBase)->Dictionary:
 
 ## Apply an effect to the ball
 ## Type field should match a key in effect_list
-func set_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary={}):
+func set_effect(applier_ball:BallBodyBase,ball:BallBodyBase,type:String,strength:float,data:Dictionary={}):
 	if !is_instance_valid(ball):
 		return
 	var _effects = get_effects(ball)
 	var _efct = _effects.get(type,null)
 	if _efct == null:
 		var val =  _create_effect(ball,type,strength,data)
+		val.set_source(applier_ball)
 		delay_emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength,"DATA":data})
 		return val
 	else:
 		var val = _efct.update(strength,data)
+		val.set_source(applier_ball)
 		delay_emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":strength,"DATA":data})
 		return val
 

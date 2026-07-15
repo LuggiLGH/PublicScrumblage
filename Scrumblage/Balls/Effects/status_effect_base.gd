@@ -14,6 +14,9 @@ var counter = 0
 @export var have_bstat_effect:bool=false
 @export var bstat_callable = "callable_name"
 
+## The ball which applied the status, ownership
+var ball_source = null
+## The ball being affected
 var baller:BallBodyBase
 
 func _enter_tree():
@@ -27,6 +30,10 @@ func set_counter(val):
 		bstat_effect(bstat_callable,counter)
 		
 
+func set_source(source):
+
+	ball_source=source
+	
 func on_leave():
 	if have_icon:
 		set_icon(icon_effect,-1)

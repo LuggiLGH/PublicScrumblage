@@ -57,19 +57,19 @@ func hit_process(data):
 	if attacker==ball:
 		if type.has("WEAPON"):
 			if id=="ODACHI":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain*meter_scale)
+				StatusEffectManager.set_effect(ball,ball,"COMBO",big_gain*meter_scale)
 				meter_manager.gain_meter((big_meter_gain*meter_scale)*bonus_calc())
 			
 			elif id=="SLAM":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain*meter_scale)
+				StatusEffectManager.set_effect(ball,ball,"COMBO",big_gain*meter_scale)
 				meter_manager.gain_meter((big_meter_gain*meter_scale)*bonus_calc())
 			elif id=="SPEAR":
-				StatusEffectManager.set_effect(ball,"COMBO",big_gain*meter_scale)
+				StatusEffectManager.set_effect(ball,ball,"COMBO",big_gain*meter_scale)
 				meter_manager.gain_meter((big_meter_gain*meter_scale)*bonus_calc())
 			elif id=="DRILL":
-				StatusEffectManager.set_effect(ball,"COMBO",drill_gain*meter_scale)
+				StatusEffectManager.set_effect(ball,ball,"COMBO",drill_gain*meter_scale)
 			else:
-				StatusEffectManager.set_effect(ball,"COMBO",hit_gain*meter_scale)
+				StatusEffectManager.set_effect(ball,ball,"COMBO",hit_gain*meter_scale)
 				meter_manager.gain_meter((mid_meter_gain*meter_scale)*bonus_calc())
 		
 

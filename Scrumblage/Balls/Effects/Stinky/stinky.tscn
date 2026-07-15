@@ -6,5 +6,6 @@
 [node name="Stinky" type="Node" unique_id=1637184065]
 script = ExtResource("1_ygarj")
 have_icon = true
+icon_effect = "res://Balls/Bosses/BeanDog/poop.png"
 
 [node name="GPUParticles2D" parent="." unique_id=1987200136 instance=ExtResource("2_no64f")]

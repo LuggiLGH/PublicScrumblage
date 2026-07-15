@@ -65,14 +65,14 @@ func hit_process(data):
 	if health_manager.health>0:
 		## If we hit someone, apply burning status
 		if attacker==ball:
-			StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
+			StatusEffectManager.set_effect(ball,victim,"BURNING",1,{"SOURCE":ball})
 			## If id of damage is VEEGRAPPLE, do more burn damage
 			if id == "VEEGRAPPLE":
 				var dmg_bonus = data.get("MISC").get("BURN")
 				await get_tree().process_frame
 				if !is_instance_valid(victim):
 					return
-				StatusEffectManager.set_effect(victim,"BURNING",dmg_bonus,{"SOURCE":ball})
+				StatusEffectManager.set_effect(ball,victim,"BURNING",dmg_bonus,{"SOURCE":ball})
 		
 		## If we are hit and countering, grapple them
 		if victim==ball:
@@ -102,7 +102,7 @@ func grapple(victim):
 	$Afterimager.active=true
 	grappling.tree_exiting.connect(clear_grapple)
 	## Disable enemy while we grab them
-	grapple_status = StatusEffectManager.set_effect(victim,"GRAPPLED",1,{"GRAPPLER":ball})
+	grapple_status = StatusEffectManager.set_effect(ball,victim,"GRAPPLED",1,{"GRAPPLER":ball})
 	if grapple_status==null:
 		return
 	grapple_transform.remote_path=victim.get_path()

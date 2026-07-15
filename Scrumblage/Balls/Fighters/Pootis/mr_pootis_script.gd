@@ -188,7 +188,7 @@ func slam_check(wall):
 		
 		clear_grapple()
 		ball.set_velocity(Global.get_random_direction()*200)
-		StatusEffectManager.set_effect(ball,"INSTAHEAL",10)
+		StatusEffectManager.set_effect(ball,ball,"INSTAHEAL",10)
 
 
 func grapple_damage(victim):
@@ -243,7 +243,7 @@ func charge():
 		return
 	charge_time=0.0
 	if meter_manager.is_full():
-		meter_manager.set_meter(75)
+		meter_manager.set_meter(65)
 		super_charging=true
 		$AfterImager.delay = 0.01
 		$AfterImager.duration = 0.5

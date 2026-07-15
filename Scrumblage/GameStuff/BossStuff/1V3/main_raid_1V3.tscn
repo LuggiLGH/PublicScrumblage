@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
 [ext_resource type="PackedScene" uid="uid://btndl1t8n4pg8" path="res://Balls/Bosses/BeanDog/ballboss_beandog.tscn" id="2_uwdm0"]
-[ext_resource type="PackedScene" uid="uid://b6jgip4kginq8" path="res://Balls/Fighters/Sable/ball_sable.tscn" id="3_urx6i"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_uwdm0"]
+[ext_resource type="PackedScene" uid="uid://du0d0vqft0wc7" path="res://Balls/Fighters/HC8/ball_hc8.tscn" id="3_spedn"]
+[ext_resource type="PackedScene" uid="uid://b8e4liwo3m1qj" path="res://Balls/Fighters/Jane/ball_jane.tscn" id="4_0so2k"]
+[ext_resource type="PackedScene" uid="uid://cfdryaktdtpi4" path="res://Balls/Fighters/Dante/ball_dante.tscn" id="4_jttai"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_jttai"]
@@ -44,9 +45,9 @@ size = Vector2(2290.0764, 241.99992)
 [node name="MainRaid" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_h2w3j")
 boss_res = ExtResource("2_uwdm0")
-ball1a_res = ExtResource("3_urx6i")
-ball1b_res = ExtResource("3_uwdm0")
-ball1c_res = ExtResource("3_uwdm0")
+ball1a_res = ExtResource("3_spedn")
+ball1b_res = ExtResource("4_jttai")
+ball1c_res = ExtResource("4_0so2k")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1418057878]
 script = ExtResource("6_urx6i")
@@ -130,6 +131,7 @@ offset_bottom = 313.92352
 texture = ExtResource("7_o44fx")
 
 [node name="TextureRect" type="TextureRect" parent="Arena/StageBackground" unique_id=234583016]
+light_mask = 32
 layout_mode = 0
 offset_right = 1547.0
 offset_bottom = 964.0764

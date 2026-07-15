@@ -112,15 +112,15 @@ func hit_reg(data):
 	var vfx_particle = data.get("VFX_PARTICLE",null)
 	var vfx_particle_dir = data.get("VFX_PARTICLE_DIRECTION",Vector2.RIGHT)
 	dmg=min(dmg,damage_cap)
-	
+	var eff_ks=knockback_scale
 	if stat_controller.get_stat("HealthManager.overhealth")!=null:
 		var oh = stat_controller.get_stat("HealthManager.overhealth")
 		if oh>0:
-			knockback_scale=knockback_scale * (min(oh,10)/10)
+			eff_ks=eff_ks * (1.0-(min(oh,10.0)/10.0))
 	
 	if stat_controller.get_stat("HealthManager.armor")!=null:
 		if stat_controller.get_stat("HealthManager.armor")>0:
-			knockback_scale=0.0
+			eff_ks=0.0
 	
 	
 	##Check if victim is ball
@@ -132,13 +132,13 @@ func hit_reg(data):
 			
 			var velocity = ball.get_velocity()
 			var new_dir: Vector2 = dir
-			knockback*=knockback_scale
+			knockback*=eff_ks
 			##Use directional strength to determine knockback angle
 			##Lerp between 0 to 1 to determine how much influence over the ball's
 			##Direction we influence to our target direction
 			if velocity!=Vector2.ZERO:
 				var body_dir = velocity.normalized()
-				new_dir = body_dir.lerp(dir,directional_strength*knockback_scale).normalized()
+				new_dir = body_dir.lerp(dir,directional_strength*eff_ks).normalized()
 		
 			
 			if knockback!=0.0:
@@ -206,16 +206,21 @@ func hit_reg(data):
 		var val_hitstop = Global.hitstop
 		if critted:
 			val_hitstop = Global.critstop
-		val_hitstop *= data.get("HITSTOP_SCALE",1.0)
+			val_hitstop *= data.get("CRITSTOP_SCALE",1.0)
+		else:
+			val_hitstop *= data.get("HITSTOP_SCALE",1.0)
 		val_hitstop *= hitstop_scale
 		HitstopManager.set_histop(val_hitstop)
 		
 		var success_data={"ATTACKER":attacker,"VICTIM":victim,"TYPE":type,"CRIT":critted,"ID":id,"DAMAGE":dmg,"MISC":misc,
 		"NEGATED_DMG":negated_damage,"SFX":sfx}
 		
-		
-		
 		EventManager._successfully_damaged_.emit(success_data)
+		if !attacker==null:
+			var damager=attacker.get_root_creator()
+			var attribute_data={"ATTACKER":damager,"VICTIM":victim,"DAMAGE":dmg}
+			EventManager.attribute_damage.emit(attribute_data)
+			
 		damaged.emit(dmg,critted)
 		hit_data_extend.emit(data)
 			

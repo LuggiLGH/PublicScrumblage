@@ -11,6 +11,7 @@ stacked_outline_0/size = 10
 [node name="StatusIcon" type="TextureRect" unique_id=1330638537]
 light_mask = 32768
 custom_minimum_size = Vector2(46, 46)
+custom_maximum_size = Vector2(46, 46)
 texture = ExtResource("1_kssoo")
 expand_mode = 2
 script = ExtResource("2_kssoo")

@@ -85,7 +85,7 @@ func hit_process(data:Dictionary):
 			var stunval = 0.35
 			if stun:
 				stunval+=0.85
-			StatusEffectManager.set_effect(victim,"STUNNED",stunval)
+			StatusEffectManager.set_effect(ball,victim,"STUNNED",stunval)
 	
 	
 		

@@ -60,7 +60,7 @@ func hit_process(data):
 		if id == "LAZER":
 			if !lazer_hit:
 				lazer_hit=true
-				StatusEffectManager.set_effect(victim,"SOURCE",1,{"SOURCE":ball})
+				StatusEffectManager.set_effect(ball,victim,"SOURCE",1,{"SOURCE":ball})
 				#meter_manager.lose_meter(10)
 		
 

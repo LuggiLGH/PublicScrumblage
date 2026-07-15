@@ -20,7 +20,7 @@ func hit_process(data:Dictionary):
 	var victim = data["VICTIM"]
 	
 	if spawn_list.has(attacker):
-		StatusEffectManager.set_effect(victim,"SLEEPING",0.75)
+		StatusEffectManager.set_effect(ball,victim,"SLEEPING",0.75)
 		ParticleSpawner._spawn_particle_effect(SOMNI_POOF,attacker.global_position)
 		attacker.queue_free()
 	return

@@ -48,7 +48,7 @@ func hit_process(data):
 		return
 	if spawn_list.has(attacker) :
 		if !victim.is_in_group("Soul"):
-			StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
+			StatusEffectManager.set_effect(ball,victim,"BURNING",1,{"SOURCE":ball})
 			
 		if !victim.is_in_group("Soul"):
 			meter_manager.gain_meter(flame_meter_gain*victim.get_value_scale())
@@ -66,7 +66,7 @@ func ability():
 	for victim in get_tree().get_nodes_in_group("Main"):
 		if victim.team==ball.team:
 			continue
-		var status = StatusEffectManager.set_effect(victim,"PETRIFY",5.65)
+		var status = StatusEffectManager.set_effect(ball,victim,"PETRIFY",5.65)
 		var sc:StatController = victim.stat_controller
 		var dir =Global.get_random_direction()
 		var newb = spawn_thing(BALL_SOUL_SABLE,false)
@@ -79,7 +79,7 @@ func ability():
 		newb.set_team(victim.team)
 		newb.set_velocity(dir*1050)
 		
-		StatusEffectManager.set_effect(newb,"SPOOKED",999)
+		StatusEffectManager.set_effect(ball,newb,"SPOOKED",999)
 		var b_sc:StatController = newb.stat_controller
 	
 		b_sc.set_base_stat("HealthManager.health",save_health)

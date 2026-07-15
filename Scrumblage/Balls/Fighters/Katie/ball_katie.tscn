@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://0eh15dcrtube" path="res://Balls/Fighters/Katie/Beach_Katie_OBCL_2.1_like_for_real.png" id="19_w80qw"]
 [ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="20_v8gir"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_vndsj"]
-[ext_resource type="Script" uid="uid://b84bxhuplv7k2" path="res://Balls/Moods/mood_thinker.gd" id="23_ynggr"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="23_ynggr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -186,15 +186,15 @@ script = ExtResource("20_v8gir")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.84083235, 0.538038, 0.11100302, 1)
-grid_value = Vector2(0.3586207, -0.6827586)
+modulate = Color(0.55140865, 0.80886877, 0.31624147, 1)
+grid_value = Vector2(-0.33103448, -0.6827586)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="5" unique_id=2127130666]
-offset_left = 52.0
+offset_left = -48.0
 offset_top = -99.0
-offset_right = 92.0
+offset_right = -8.0
 offset_bottom = -59.0
-grid_value = Vector2(0.3586207, -0.6827586)
+grid_value = Vector2(-0.33103448, -0.6827586)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(250334219, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.4862745, 0.9019608, 0.75686276, 1)

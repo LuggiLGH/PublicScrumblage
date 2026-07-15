@@ -32,7 +32,7 @@ func hit_process(data):
 		if type.has("WEAPON") and fist_active==false:
 			increase_stack(val)
 		if id == "MandaMelee":
-			StatusEffectManager.set_effect(victim,"STUNNED",1)
+			StatusEffectManager.set_effect(ball,victim,"STUNNED",1)
 	if attacker==fist_ball  and fist_active==true:
 		increase_stack(val)
 	

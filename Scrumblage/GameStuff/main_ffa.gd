@@ -20,8 +20,8 @@ func _ready():
 	await loop_pause()
 	Global.game_mode=Global.GAME_MODES.FFA
 	Global.team_fight = true
-	hor_offseter+=75*2
-	offseter+=15*2
+	hor_offseter+=85*2
+	offseter+=22*2
 	
 	EventManager.round_time=123
 	

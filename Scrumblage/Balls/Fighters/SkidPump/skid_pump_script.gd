@@ -73,7 +73,7 @@ func jumpscare_flash():
 	
 	for i in list:
 		if i.team!=ball.team:
-			StatusEffectManager.set_effect(i,"SPOOKED",3.5)
+			StatusEffectManager.set_effect(ball,i,"SPOOKED",3.5)
 	texture_rect.modulate.a = 1.0
 	await delay(0.15)
 	var tween = create_tween()

@@ -168,6 +168,7 @@ crit_multiplier = 1.5
 ball = NodePath("..")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+visible = false
 script = ExtResource("18_sq02h")
 hitprocessor = NodePath("../HitProcessor")
 
@@ -274,7 +275,6 @@ One more round!?\""
 
 [node name="RocketLoop" type="AudioStreamPlayer2D" parent="." unique_id=1422280790]
 stream = ExtResource("22_i38p2")
-area_mask = 0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

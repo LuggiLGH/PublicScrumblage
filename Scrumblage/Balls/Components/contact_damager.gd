@@ -64,20 +64,20 @@ func _ready():
 	stat_controller.add_alias(stat_name+".hitstop_scale", "ContactDamager.hitstop_scale")
 	
 	
-func update_stats(stat_name,new_val):
-	if stat_name+".enabled" == stat_name:
+func update_stats(_stat_name,new_val):
+	if stat_name+".enabled" == _stat_name:
 		enabled=new_val
-	elif stat_name+".contact_damage" == stat_name:
+	elif stat_name+".contact_damage" == _stat_name:
 		contact_damage=new_val
-	elif stat_name+".knockback" == stat_name:
+	elif stat_name+".knockback" == _stat_name:
 		knockback=new_val
-	elif stat_name+".self_knockback" == stat_name:
+	elif stat_name+".self_knockback" == _stat_name:
 		self_knockback=new_val
-	elif stat_name+".crit_chance" == stat_name:
+	elif stat_name+".crit_chance" == _stat_name:
 		crit_chance=new_val
-	elif stat_name+".crit_multiplier" == stat_name:
+	elif stat_name+".crit_multiplier" == _stat_name:
 		crit_multiplier=new_val
-	elif stat_name+".hitstop_scale" == stat_name:
+	elif stat_name+".hitstop_scale" == _stat_name:
 		hitstop_scale=new_val
 			
 func direct_hit(body:BallBodyBase):

@@ -19,8 +19,8 @@ func _on_area_2d_body_entered(body):
 			body.set_velocity(body.get_velocity().normalized()*(body.get_velocity().length()+275))
 			
 			if body == hyla:
-				StatusEffectManager.set_effect(body,"HEALING",5)
+				StatusEffectManager.set_effect(hyla,body,"HEALING",5)
 			else:
-				StatusEffectManager.set_effect(body,"HEALING",10)
+				StatusEffectManager.set_effect(hyla,body,"HEALING",10)
 			#StatusEffectManager.set_effect(body,"BARRIER",5)
 			queue_free()

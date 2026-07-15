@@ -75,6 +75,10 @@ var delete_list = []
 func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true,additional_data:Dictionary={})->BallBodyBase:
 	var new_thing = res.instantiate()
 	new_thing.skin=ball.skin
+	new_thing.creator_ball = ball
+	for i in new_thing.get_children():
+		if i is BehaviourScript:
+			i.creator_script=self
 	if auto_parent:
 		ball.get_parent().add_child(new_thing)
 		#call_deferred("add_child",new_thing)
@@ -85,9 +89,7 @@ func spawn_thing(res,auto_parent:bool=true,delete_on_death:bool=true,additional_
 	new_thing.skin=ball.skin
 	spawn_list.append(new_thing)
 	spawn_list_updated.emit()
-	for i in new_thing.get_children():
-		if i is BehaviourScript:
-			i.creator_script=self
+	
 	if delete_on_death:
 		delete_list.append(new_thing)
 		new_thing.tree_exiting.connect(_remove_from_dlist.bind(new_thing))

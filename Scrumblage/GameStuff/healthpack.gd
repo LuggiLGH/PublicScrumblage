@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 			for i in b_overlaps:
 				if global_position.distance_to(i.global_position)<global_position.distance_to(closest.global_position):
 					closest=i
-			StatusEffectManager.set_effect(closest,"INSTAHEAL",10)
+			StatusEffectManager.set_effect(null,closest,"INSTAHEAL",10)
 			SoundQueue.play("res://Sounds/medkit.wav",1,0.7)
 			cd=0.0
 			pack.visible=false

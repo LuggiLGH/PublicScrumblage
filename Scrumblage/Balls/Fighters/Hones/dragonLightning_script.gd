@@ -49,7 +49,7 @@ func hit_process(data):
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker == ball:
-		StatusEffectManager.set_effect(victim,"INSTASHOCK",4)
+		StatusEffectManager.set_effect(ball,victim,"INSTASHOCK",4)
 		connected.emit(meter_gain*victim.get_value_scale(), victim)
 	set_dragon_dmg = false
 

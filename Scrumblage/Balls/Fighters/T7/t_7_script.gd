@@ -14,7 +14,7 @@ var crushed
 
 func _ready():
 	super()
-	
+	ball.revive.connect(uncrush)
 	#rocket_loop.play()
 	weapon_hitbox.hit_weapon.connect(clash_gain)
 	#ball.bounce.connect(gain_windup)
@@ -30,6 +30,8 @@ func _ready():
 		#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/SummerWeapon".visible=true
 		#$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon".visible=false
 func check_crush(val):
+	if ball.reviving:
+		return
 	if val<=20:
 		crush()
 		
@@ -174,3 +176,7 @@ func crush():
 	HitstopManager.set_histop(0.5)
 	default.set_visual("Phos")
 	crushed=true
+
+func uncrush():
+	default.set_visual("Default")
+	crushed=false

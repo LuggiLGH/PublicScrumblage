@@ -9,6 +9,7 @@ signal hit
 ## This is what BS's HitProcessor connects to
 signal _successfully_damaged_
 
+signal attribute_damage
 ## Emits when a crit occurs
 signal critted
 
@@ -23,6 +24,9 @@ signal status_effected
 
 ## Emits to cause screen shake
 signal shake
+
+## Signal emitted when a dodge occurs
+signal dodge_event(attacker,dodger)
 
 ## Emits at round start, end, winning
 signal round_start

@@ -343,6 +343,10 @@ func winner_display():
 
 		await get_tree().create_timer(2.5).timeout
 		winner_audio(p2)
+		
+		
+	await get_tree().create_timer(2.4).timeout
+	Global.art_showcase.emit()
 
 func is_p1_winner(winner):
 	

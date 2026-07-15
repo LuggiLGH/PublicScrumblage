@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="9_f6g6t"]
 [ext_resource type="Texture2D" uid="uid://bno5osg0a1c07" path="res://Balls/Bosses/BeanDog/main_ears.png" id="9_srw73"]
 [ext_resource type="Texture2D" uid="uid://qwrn7qkiwcuc" path="res://Balls/Bosses/BeanDog/sprout.png" id="10_cup65"]
-[ext_resource type="Texture2D" uid="uid://2va6bc4p3h5n" path="res://Balls/Bosses/BeanDog/fakeout.png" id="13_judkb"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="15_xnjpd"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_8l5lx"]
 [ext_resource type="AudioStream" uid="uid://17q6o7k61xma" path="res://Balls/Bosses/BeanDog/highbark.wav" id="16_judkb"]
@@ -23,8 +22,6 @@
 [ext_resource type="PackedScene" uid="uid://7meckvgvv1kl" path="res://GameStuff/BossStuff/boss_stat_display.tscn" id="20_3x4kq"]
 [ext_resource type="AudioStream" uid="uid://c7v608ufa7hh0" path="res://Balls/Bosses/BeanDog/BUBBLE POP SOUND EFFECT - FREE.mp3" id="21_2coyj"]
 [ext_resource type="AudioStream" uid="uid://66trha4lp7ug" path="res://Balls/Bosses/BeanDog/I just made some beanshiiiiit.mp3" id="21_56bcb"]
-[ext_resource type="Texture2D" uid="uid://dnrja3v084otl" path="res://Balls/Bosses/Beta_alt/betaaltboss.png" id="21_uquux"]
-[ext_resource type="AudioStream" uid="uid://1dtan4b373uy" path="res://Balls/Bosses/BeanDog/rumble.ogg" id="26_eqhwj"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="28_2u8xq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -115,55 +112,41 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Silouhette:position")
+tracks/2/path = NodePath("Visuals/Default/Zoomy:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, -1743)]
+"update": 1,
+"values": [true]
 }
-tracks/3/type = "value"
+tracks/3/type = "bezier"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("SpawnAnimationAssets/ColorRect:modulate")
+tracks/3/path = NodePath("Visuals:position:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
-tracks/4/type = "value"
+tracks/4/type = "bezier"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Silouhette:visible")
+tracks/4/path = NodePath("Visuals:position:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Visuals/Default/Zoomy:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
 
 [sub_resource type="Animation" id="Animation_jboke"]
 resource_name = "spawn_animation"
-length = 6.5
+length = 9.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -183,108 +166,60 @@ tracks/1/path = NodePath("Visuals:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 4),
+"times": PackedFloat32Array(0, 7.5666666),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, true]
+"values": [true, true]
 }
-tracks/2/type = "value"
+tracks/2/type = "audio"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Silouhette:position")
+tracks/2/path = NodePath("SpawnAnimationAssets/Roar")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(0.5, 2),
-"update": 0,
-"values": [Vector2(0, -1743), Vector2(0, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("SpawnAnimationAssets/ColorRect:modulate")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(3.2333333, 3.9333334, 4.0666666),
-"transitions": PackedFloat32Array(1, 0.5, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.5647059), Color(1, 1, 1, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Silouhette:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("BeandogScript")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(1.3, 2.4666667, 3.0666666),
-"transitions": PackedFloat32Array(1, 1, 1),
-"values": [{
-"args": [5.0],
-"method": &"camera_shake"
-}, {
-"args": [5.0],
-"method": &"camera_shake"
-}, {
-"args": [1.0],
-"method": &"camera_shake"
-}]
-}
-tracks/6/type = "audio"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("SpawnAnimationAssets/Roar")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
 "stream": ExtResource("16_judkb")
 }],
-"times": PackedFloat32Array(3.9333334)
+"times": PackedFloat32Array(7.5333333)
 }
-tracks/6/use_blend = true
-tracks/7/type = "audio"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("SpawnAnimationAssets/SFX")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"clips": [{
-"end_offset": 0.87,
-"start_offset": 0.0,
-"stream": ExtResource("26_eqhwj")
-}],
-"times": PackedFloat32Array(1.4333333)
-}
-tracks/7/use_blend = true
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Visuals/Default/Zoomy:visible")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0, 6.5),
-"transitions": PackedFloat32Array(1, 1),
+tracks/2/use_blend = true
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals/Default/Zoomy:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 7.3666663, 8.1),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [false, true, false]
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visuals:position:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-1200, 0, 0, 1.1, 7.2615967, 0, -3.266667, 20.335163, 0, 0, 0, -0.23333335, 0, 0.105555534, 0, 0, -0.23333335, 0, 0, 0, 0, -0.23333335, 0, 0.105555534, 0, 0, -0.23333335, 0, 0, 0),
+"times": PackedFloat32Array(0, 5.9333334, 7.3333335, 7.5000005, 7.5666666, 7.833333)
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visuals:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(7.333333, 7.4, 7.5, 7.566666, 7.7, 7.833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -70.0, 0.0, 0.0, -100.0, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7x6vj"]
@@ -296,7 +231,7 @@ _data = {
 [node name="BeandogBall" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
 collision_mask = 17
-mass = 1.5
+mass = 0.8
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
 gravity_scale = 0.0
 can_sleep = false
@@ -310,6 +245,7 @@ script = ExtResource("1_1yent")
 ball_scale = 0.8
 velocity = 750.0
 bounce_speed_boost = 400.0
+normalizer_speed_up = 100.0
 
 [node name="ContactDamager" type="Node" parent="." unique_id=1875248267 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_87b73")
@@ -322,8 +258,6 @@ dont_emit = true
 
 [node name="BeandogScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_srw73")
-hasIntro = null
-behaviour_active = null
 
 [node name="Looper" type="Node" parent="BeandogScript" unique_id=2090727341]
 script = ExtResource("4_srw73")
@@ -341,6 +275,7 @@ ball = NodePath("..")
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_iexhj")]
 visible = false
+rotation = 12.566
 ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
@@ -419,21 +354,11 @@ splasharts = {
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -547.0
-offset_right = 453.0
-texture = ExtResource("13_judkb")
-
-[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=994672680]
-visible = false
-light_mask = 33792
-layout_mode = 0
-offset_left = 381.0
-offset_top = 273.0
-offset_right = 887.0
-offset_bottom = 853.0
+offset_left = -175.0
+offset_top = -107.0
+offset_right = 331.0
+offset_bottom = 893.0
 texture = ExtResource("19_uquux")
-expand_mode = 4
-stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.06251755, 0.49231514, 0.7922764, 1)
@@ -462,15 +387,37 @@ health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
 
 [node name="Description" parent="StatsUI/BossDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="1" unique_id=1737318353]
 theme_override_font_sizes/normal_font_size = 50
-text = "CATCH THAT DOG!!!"
+text = "How did this even
+get into the lab???"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Description2" type="RichTextLabel" parent="StatsUI/BossDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="2" unique_id=1701922276]
+visible = false
+light_mask = 0
+layout_mode = 0
+offset_left = 15.0
+offset_top = 23.0
+offset_right = 760.0
+offset_bottom = 427.0
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "[b]CANINEROUS GROWTH[/b] 
+Their Teeth Size expands in size.
+[b]BARKING RAMPAGE[/b] 
+They gain a damage resistance up to 65% before chasing their own tail, rampaging.
+[b]DEEP ROCK DIGTOSIS[/b] 
+As fighters body's fall into disrepair, they bury the remains"
+
 [node name="Name" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="3" unique_id=1322474825]
-text = "THE ABEANAMATION"
+text = "BEANDOG!"
 
 [node name="Icon" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="4" unique_id=735791092]
-texture = ExtResource("21_uquux")
+texture = ExtResource("6_cup65")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1994337545]
 
@@ -488,26 +435,9 @@ libraries/ = SubResource("AnimationLibrary_7x6vj")
 [node name="Roar" type="AudioStreamPlayer2D" parent="SpawnAnimationAssets" unique_id=1968666504]
 volume_db = 5.0
 
-[node name="SFX" type="AudioStreamPlayer2D" parent="SpawnAnimationAssets" unique_id=853320709]
-
-[node name="ColorRect" type="ColorRect" parent="SpawnAnimationAssets" unique_id=1223272776]
-modulate = Color(1, 1, 1, 0)
-z_index = -1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -408.0
-offset_top = -464.0
-offset_right = -208.0
-offset_bottom = -264.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-color = Color(0, 0, 0, 1)
-
 [node name="Silouhette" type="Sprite2D" parent="." unique_id=1229387197]
+visible = false
 modulate = Color(0.020007145, 0.07632356, 0.023869928, 1)
-position = Vector2(0, -1743)
 scale = Vector2(2, 2)
 texture = ExtResource("28_2u8xq")
 

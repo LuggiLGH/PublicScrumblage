@@ -13,7 +13,7 @@ func _on_area_2d_body_entered(body):
 	if body is BallBodyBase:
 		if body.is_in_group("SPCandy"):
 			collected.emit()
-			StatusEffectManager.set_effect(ball,"HEALING",2)
+			StatusEffectManager.set_effect(ball,ball,"HEALING",2)
 			body.queue_free()
 
 func check_friend(bounced_ball:BallBodyBase):

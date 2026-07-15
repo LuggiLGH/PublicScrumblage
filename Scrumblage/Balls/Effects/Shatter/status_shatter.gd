@@ -11,7 +11,7 @@ func hit_process(data):
 	if victim==baller:
 		if !type.has("STATUS_EFFECT"):
 			SoundQueue.play("res://Sounds/weird_glass.wav",0.5+0.5*min(1.0,counter/12.0),0.5+0.5*min(1.0,counter/12.0))
-			EventManager.hit.emit({"VICTIM":baller,"TYPE":["STATUS_EFFECT"],"DAMAGE":int(counter),"HITSTOP_SCALE":min(0.3,0.1+counter*0.02),"SFX":"res://Sounds/lighter.wav",
+			EventManager.hit.emit({"ATTACKER":ball_source,"VICTIM":baller,"TYPE":["STATUS_EFFECT"],"DAMAGE":int(counter),"HITSTOP_SCALE":min(0.3,0.1+counter*0.02),"SFX":"res://Sounds/lighter.wav",
 			"ID":"STATUS_FRAGILE","VFX_PARTICLE":"res://Particle FX/ShatterFx.tscn"})
 			queue_free()
 			

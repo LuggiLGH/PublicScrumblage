@@ -53,7 +53,7 @@ func damage():
 		if i.team != ball.team:
 			#EventManager.hit.emit({"VICTIM":i,"TYPE":"AREA","DAMAGE":1,"HITSTOP_SCALE":0.01,"SFX":"res://Sounds/lighter.wav",
 	#})
-			StatusEffectManager.set_effect(i,"SHATTER",1)
+			StatusEffectManager.set_effect(ball,i,"SHATTER",1)
 
 
 

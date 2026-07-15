@@ -249,7 +249,7 @@ func hit_process(data):
 	var boxID = data["ID"]
 	if attacker == ball and boxID == "Takeover" and victim.is_in_group("Main"):
 		active_takeover = true
-		StatusEffectManager.set_effect(victim,"STUNNED",0.5)
+		StatusEffectManager.set_effect(ball,victim,"STUNNED",0.5)
 		takeover(ball.team,victim.team,victim)
 		end_charge()
 
@@ -318,7 +318,7 @@ func end_takeover():
 	ball.remove_from_group("AntiStatus")
 	takeover_victim.remove_from_group("AntiStatus")
 	takeover_victim.remove_from_group("AntiGrapple")
-	StatusEffectManager.set_effect(takeover_victim,"STUNNED",2)
+	StatusEffectManager.set_effect(ball,takeover_victim,"STUNNED",2)
 
 func reset_face():
 	$"../Visuals/Default".set_visual("Default")

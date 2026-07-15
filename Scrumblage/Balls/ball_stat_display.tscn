@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://e32lcme03dmb" path="res://Balls/ModdedFighters/Smacky/name_smacky.wav" id="12_ocmt4"]
 [ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="13_8w5aq"]
 [ext_resource type="Texture2D" uid="uid://dfpqng34pkdfm" path="res://Assets/VsTemplate.png" id="13_ocmt4"]
+[ext_resource type="PackedScene" uid="uid://wwpcodln5rok" path="res://Balls/Components/damage_record_displayer.tscn" id="14_dgdbg"]
 [ext_resource type="Texture2D" uid="uid://bca07kxx51fsg" path="res://Assets/TextBox.png" id="14_fos7q"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="15_ocmt4"]
 
@@ -145,9 +146,9 @@ texture = ExtResource("6_t2r4s")
 light_mask = 32768
 layout_mode = 0
 offset_left = 192.0
-offset_top = 49.0
+offset_top = 50.0
 offset_right = 546.0
-offset_bottom = 85.0
+offset_bottom = 86.0
 texture_under = ExtResource("2_8j3cl")
 texture_progress = ExtResource("2_8j3cl")
 tint_under = Color(0.8293216, 0.9114435, 0.9115726, 1)
@@ -156,9 +157,9 @@ tint_progress = Color(0.08548313, 0.81983453, 0.80986327, 1)
 [node name="Healthbar" type="Control" parent="BattleBar" unique_id=634706039 node_paths=PackedStringArray("ball_stat_display")]
 light_mask = 32768
 anchors_preset = 0
-offset_top = -6.0
+offset_top = -5.0
 offset_right = 40.0
-offset_bottom = 34.0
+offset_bottom = 35.0
 script = ExtResource("7_nmyaw")
 ball_stat_display = NodePath("../..")
 
@@ -227,7 +228,7 @@ tint_progress = Color(0, 0.72, 0.54, 1)
 light_mask = 32768
 layout_mode = 0
 offset_left = 9.0
-offset_top = 12.0
+offset_top = 6.0
 offset_right = 131.0
 offset_bottom = 70.0
 text = "100"
@@ -254,25 +255,30 @@ script = ExtResource("12_0hkb3")
 
 [node name="XtraLives" parent="BattleBar" unique_id=230147484 node_paths=PackedStringArray("stat_controller") instance=ExtResource("12_dgdbg")]
 light_mask = 0
-position = Vector2(-3, 99)
+position = Vector2(-17, 97)
 stat_controller = NodePath("../..")
 
 [node name="StatusDisplayer" type="Control" parent="BattleBar" unique_id=1807674758]
 light_mask = 32768
 anchors_preset = 0
-offset_left = 92.0
+offset_left = 176.0
 offset_top = 76.0
-offset_right = 92.0
+offset_right = 176.0
 offset_bottom = 76.0
 script = ExtResource("10_ocmt4")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="BattleBar/StatusDisplayer" unique_id=1943492850]
 light_mask = 32768
 layout_mode = 0
+offset_left = -81.0
 offset_top = 2.0
-offset_right = 511.0
+offset_right = 430.0
 offset_bottom = 48.0
 theme_override_constants/separation = 6
+
+[node name="DamageRecord" parent="BattleBar/StatusDisplayer/HBoxContainer" unique_id=1667309096 node_paths=PackedStringArray("bstat") instance=ExtResource("14_dgdbg")]
+layout_mode = 2
+bstat = NodePath("../../../..")
 
 [node name="VsSplash" type="Node" parent="." unique_id=2023632038]
 

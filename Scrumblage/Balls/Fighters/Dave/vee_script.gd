@@ -92,13 +92,13 @@ func hit_process(data):
 	var id = data["ID"]
 	if health_manager.health>0:
 		if attacker==ball:
-			StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
+			StatusEffectManager.set_effect(ball,victim,"BURNING",1,{"SOURCE":ball})
 			#if countering and attacker.group=="Main":
 				#if danger_zone.get_overlapping_bodies().has(victim):
 					#grapple(victim)
 			if id == "VEEGRAPPLE":
 				var dmg_bonus = data.get("MISC").get("BURN")
-				StatusEffectManager.set_effect(victim,"BURNING",1+max(0,(dmg_bonus/10.0*7.0)),{"SOURCE":ball})
+				StatusEffectManager.set_effect(ball,victim,"BURNING",1+max(0,(dmg_bonus/10.0*7.0)),{"SOURCE":ball})
 		
 		if victim==ball:
 			

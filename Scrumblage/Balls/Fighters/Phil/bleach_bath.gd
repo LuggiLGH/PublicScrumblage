@@ -29,6 +29,6 @@ func heal():
 			continue
 		if i.team == team:
 			if i.is_in_group("Main"):
-				StatusEffectManager.set_effect(i,"HEALING",0.4)
+				StatusEffectManager.set_effect(ball,i,"HEALING",0.4)
 		else:
-			StatusEffectManager.set_effect(i,"TOXIC",0.4)
+			StatusEffectManager.set_effect(ball,i,"TOXIC",0.4)

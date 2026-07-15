@@ -151,6 +151,13 @@ var team :int
 ## May change in the future
 @onready var collision = get_node("CollisionShape2D")
 
+var creator_ball:BallBodyBase
+
+func get_root_creator()->BallBodyBase:
+	if creator_ball!=null:
+		return creator_ball.get_root_creator()
+	return self
+
 ## Load stat controller on creation
 var sc_r=preload("res://Balls/Components/stat_controller.tscn")
 
@@ -172,6 +179,7 @@ func _init():
 func dodges(source_ball):
 	if is_instance_valid(source_ball):
 		if dodge_rate>randf() and source_ball.team!=team:
+			Global.dodge_event.emit(source_ball,self)
 			dodge_effect()
 			return true
 	return false

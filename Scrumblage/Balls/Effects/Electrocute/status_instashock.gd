@@ -29,7 +29,7 @@ func shock(ball:BallBodyBase,strength:int):
 		return
 	ongoing_stuns+=1
 	EventManager.hit.emit({
-		"ATTACKER":self,
+		"ATTACKER":ball_source,
 		"VICTIM":ball,
 		"HITSTOP_SCALE":0.01,
 		"TYPE":["STATUS_EFFECT"],

@@ -71,7 +71,7 @@ func hit_process(data:Dictionary):
 	var victim = data["VICTIM"]
 	var id = data["ID"]
 	if id == "RAYYELL" and attacker == ball:
-		StatusEffectManager.set_effect(victim,"SPOOKED",3)
+		StatusEffectManager.set_effect(ball,victim,"SPOOKED",3)
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:

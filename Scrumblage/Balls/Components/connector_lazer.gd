@@ -121,6 +121,7 @@ func tick_to_damage(body):
 		var dir = dir_modifier * ball.global_position.direction_to(ball_2.global_position)
 		if knockaway:
 			dir =get_knockback_dir(ball.global_position,ball_2.global_position,body.global_position)
+	
 		if body.team==ball.team:
 			detected.emit(body)
 			return
@@ -138,21 +139,22 @@ func tick_to_damage(body):
 			"DIRECTION":dir,
 			"SFX":hurt_sfx
 			}
+		
 		EventManager.hit.emit(data_dict)
 
 
 func get_knockback_dir(point_a:Vector2, point_b:Vector2, obj_pos:Vector2):
-	##Laser direction from point_a and point_b
+	## Laser direction from point_a and point_b
 	var laser_vec = point_b - point_a
 	
-	##T is projection for the direction onto the line
+	## T is projection for the direction onto the line
 	var t = (obj_pos - point_a).dot(laser_vec) / laser_vec.length_squared()
 	t = clamp(t, 0.0, 1.0)
 
-	##Closest point on segment
+	## Closest point on segment
 	var closest = point_a + laser_vec * t
 
-	##Direction away from lasers
+	## Direction away from lasers
 	var knock_dir = (obj_pos - closest).normalized()
 
 	return knock_dir

@@ -20,7 +20,7 @@ func hit_process(data):
 		if !victim.is_in_group("Main"):
 			return
 		connected.emit()
-		StatusEffectManager.set_effect(victim,"MARKEDFORDEATH",1)
+		StatusEffectManager.set_effect(ball,victim,"MARKEDFORDEATH",1)
 		
 
 func delete():

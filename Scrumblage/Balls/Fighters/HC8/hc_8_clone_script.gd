@@ -14,8 +14,10 @@ var tick_count=0
 func kd():
 	meter_manager.meter=0
 	gain_rate=0
+	
 func pu():
-	gain_rate=pu
+	gain_rate=12.5
+	
 func _ready():
 	super()
 	deactivate()

@@ -30,7 +30,7 @@ func update_skin():
 
 
 func clashed(area):
-	StatusEffectManager.set_effect(ball,"COMBO",10)
+	StatusEffectManager.set_effect(ball,ball,"COMBO",10)
 
 
 func check_s(data):
@@ -186,7 +186,7 @@ func hit_process(data):
 		if attacker.team!=ball.team:
 			return
 			
-		StatusEffectManager.set_effect(ball,"COMBO",dmg*15*victim.get_value_scale())
+		StatusEffectManager.set_effect(ball,ball,"COMBO",dmg*15*victim.get_value_scale())
 		
 		if attacker.is_in_group("HongSpearBit"):
 			attacker.queue_free()

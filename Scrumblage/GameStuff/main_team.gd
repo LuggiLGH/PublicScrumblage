@@ -48,7 +48,7 @@ func _ready():
 	Global.game_mode = Global.GAME_MODES.DUO
 	EventManager.round_time = 123
 	hor_offseter += 75
-	offseter += 20
+	offseter += 22
 	Global.team_fight = true
 
 	$VS.visible = true

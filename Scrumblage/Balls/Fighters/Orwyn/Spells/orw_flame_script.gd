@@ -16,7 +16,7 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	if attacker==ball:
 		#remove()
-		StatusEffectManager.set_effect(victim,"BURNING",0.3,{"SOURCE":ball})
+		StatusEffectManager.set_effect(ball,victim,"BURNING",0.3)
 
 
 func remove():

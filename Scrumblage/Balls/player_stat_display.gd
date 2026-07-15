@@ -30,8 +30,11 @@ func _ready():
 	ball.set_dodge_rate.connect(update_dodge_rate)
 	hit_processor.set_immune.connect(_update_bar_color.unbind(1))
 	readied.emit()
-	ball.tree_exiting.connect(queue_free)
-
+	ball.tree_exiting.connect(deactivate)
+	
+func deactivate():
+	modulate=Color("ababab")
+	
 func update_resistance(value):
 	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))
 
@@ -58,6 +61,8 @@ func meter_change(value):
 	meterbar.value = value
 
 func _process(_delta):
+	if ball==null:
+		return
 	var target = healthbar.value
 	health_chaser.value = max(target, health_chaser.value - 0.15)
 	

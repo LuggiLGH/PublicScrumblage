@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://df152gwirwy4o"]
 
-[ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="1_4gywe"]
 [ext_resource type="Script" uid="uid://dnf2s7wt6ommw" path="res://GameStuff/community_art_showcase.gd" id="1_al4g0"]
+[ext_resource type="Texture2D" uid="uid://bsk3iy4qipqxp" path="res://Assets/temp/exportbj.png" id="2_al4g0"]
 
 [sub_resource type="SystemFont" id="SystemFont_ukoup"]
 font_names = PackedStringArray("Bradley Hand ITC")
@@ -14,7 +14,7 @@ outline_size = 9
 
 [sub_resource type="LabelSettings" id="LabelSettings_ukoup"]
 font = SubResource("SystemFont_ukoup")
-font_size = 60
+font_size = 64
 outline_size = 5
 
 [node name="Control" type="CanvasLayer" unique_id=853382217]
@@ -29,18 +29,7 @@ offset_top = 193.0
 offset_right = 34.0
 offset_bottom = 233.0
 
-[node name="Label" type="Label" parent="Control" unique_id=931481901]
-light_mask = 32768
-layout_mode = 0
-offset_left = 70.0
-offset_top = -131.0
-offset_right = 1282.0
-offset_bottom = -31.0
-scale = Vector2(1, 1.4)
-text = "COMMUNITY ART SHOWCASE!!!"
-label_settings = SubResource("LabelSettings_10ktq")
-
-[node name="ColorRect" type="ColorRect" parent="Control/Label" unique_id=310163347]
+[node name="ColorRect3" type="ColorRect" parent="Control" unique_id=310163347]
 modulate = Color(1, 1, 1, 0.80784315)
 light_mask = 32768
 z_index = -1
@@ -48,26 +37,28 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -137.0
-offset_top = -3.5714264
-offset_right = 136.0
-offset_bottom = -2.8571396
+offset_left = -67.0
+offset_top = -136.0
+offset_right = 1357.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Label2" type="Label" parent="Control" unique_id=1309479628]
+[node name="Label" type="Label" parent="Control/ColorRect3" unique_id=931481901]
 light_mask = 32768
+z_index = 1
 layout_mode = 0
-offset_left = 70.0
-offset_top = 968.0
-offset_right = 1282.0
-offset_bottom = 1085.0
-text = "bitznmitz"
-label_settings = SubResource("LabelSettings_ukoup")
+offset_left = 137.0
+offset_top = 16.0
+offset_right = 1349.0
+offset_bottom = 116.0
+scale = Vector2(1, 1.4)
+text = "ITEM RECOVERED!"
+label_settings = SubResource("LabelSettings_10ktq")
 horizontal_alignment = 1
 
-[node name="ColorRect2" type="ColorRect" parent="Control/Label2" unique_id=1173713481]
+[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=1173713481]
 modulate = Color(1, 1, 1, 0.80784315)
 light_mask = 32768
 z_index = -1
@@ -75,13 +66,25 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -170.0
-offset_top = -1.0
-offset_right = 237.0
-offset_bottom = -41.0
+offset_left = -100.0
+offset_top = 959.0
+offset_right = 1396.0
+offset_bottom = 1015.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Label2" type="Label" parent="Control/ColorRect2" unique_id=1309479628]
+light_mask = 32768
+z_index = 1
+layout_mode = 0
+offset_left = 170.0
+offset_top = 5.0
+offset_right = 1382.0
+offset_bottom = 122.0
+text = "Arm of Abetamation"
+label_settings = SubResource("LabelSettings_ukoup")
+horizontal_alignment = 1
 
 [node name="CommunityArt" type="TextureRect" parent="Control" unique_id=1879221597]
 light_mask = 32768
@@ -90,12 +93,12 @@ offset_left = 124.0
 offset_top = 22.0
 offset_right = 1179.0
 offset_bottom = 956.0
-texture = ExtResource("1_4gywe")
+texture = ExtResource("2_al4g0")
 expand_mode = 2
 stretch_mode = 5
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=1364415174]
-modulate = Color(1, 1, 1, 0.32941177)
+modulate = Color(1, 1, 1, 0.62352943)
 light_mask = 32768
 z_index = -1
 layout_mode = 1

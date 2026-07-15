@@ -75,7 +75,7 @@ max_health = 30.0
 
 [node name="HDrainer" type="Node" parent="HealthManager" unique_id=870878322]
 script = ExtResource("9_tahpy")
-drain_per_second = 1.0
+drain_per_second = 1.5
 
 [node name="HealingZone" type="Area2D" parent="." unique_id=877113499]
 collision_layer = 0

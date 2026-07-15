@@ -105,7 +105,7 @@ func hit_process(data:Dictionary):
 	if attacker == ball:
 		spot_light.clearStrength()
 		if critted:
-			StatusEffectManager.set_effect(victim,"STUNNED",0.65)
+			StatusEffectManager.set_effect(ball,victim,"STUNNED",0.65)
 			lady.behaviour_script.spotlightCombo += 1
 			lady.behaviour_script.spotComboTimer = 100
 			print("combo: " + str(lady.behaviour_script.spotlightCombo))

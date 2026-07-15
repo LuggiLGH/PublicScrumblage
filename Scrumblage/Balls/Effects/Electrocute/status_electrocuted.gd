@@ -28,7 +28,7 @@ func electrocute(ball:BallBodyBase,strength:int):
 		ongoing_stuns-=1
 		return
 	pot_str=strength
-	StatusEffectManager.set_effect(ball,"INSTASHOCK",strength)
+	StatusEffectManager.set_effect(ball_source,ball,"INSTASHOCK",strength)
 	ongoing_stuns-=1
 	if ongoing_stuns<=0:
 		queue_free()

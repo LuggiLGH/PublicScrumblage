@@ -62,7 +62,7 @@ func smooch(smoochTarget):
 		SoundQueue.play("res://Balls/Fighters/LadyLucky/kissHeal.wav",1,0.7)
 		meter_manager.clear_meter()
 		HitstopManager.set_histop(0.5)
-		StatusEffectManager.set_effect(smoochWho,"INSTAHEAL", 5)
+		StatusEffectManager.set_effect(ball,smoochWho,"INSTAHEAL", 5)
 		await HitstopManager.resume
 		#spot_light.addStrength(100)
 		#lucky.behaviour_script.spot_light.addStrength(100)
@@ -138,7 +138,7 @@ func hit_process(data:Dictionary):
 	if attacker == ball:
 		spot_light.clearStrength()
 		if critted:
-			StatusEffectManager.set_effect(victim,"STUNNED",0.65)
+			StatusEffectManager.set_effect(ball,victim,"STUNNED",0.65)
 			spotlightCombo += 1
 			spotComboTimer = 100
 			print("combo: " + str(spotlightCombo))

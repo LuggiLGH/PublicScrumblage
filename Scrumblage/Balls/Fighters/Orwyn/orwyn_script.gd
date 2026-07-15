@@ -161,7 +161,7 @@ func snowgrave():
 func snowgrave2():
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
-			StatusEffectManager.set_effect(i,"FREEZE",10)
+			StatusEffectManager.set_effect(ball,i,"FREEZE",10)
 			var data_dict={"DAMAGE":10,
 			"ATTACKER":ball,
 			"VICTIM":i,
@@ -204,7 +204,7 @@ func magic_missile_big():
 	spelling=false
 
 func weak_heal():
-	StatusEffectManager.set_effect(ball,"HEALING",10)
+	StatusEffectManager.set_effect(ball,ball,"HEALING",10)
 
 	
 @onready var lv = $"../StatsUI/BallStatDisplay/BattleBar/LV"

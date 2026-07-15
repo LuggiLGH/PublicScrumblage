@@ -47,7 +47,7 @@ func hit_process(data):
 	if attacker==ball and active_hitbox and !grabbed and !capsule_mode:
 		if !victim.is_in_group("AntiGrapple") and !victim.is_in_group("AntiInteract"):
 			grapple_start()
-			grapple_status = StatusEffectManager.set_effect(victim,"GRAPPLED",1,{"GRAPPLER":ball})
+			grapple_status = StatusEffectManager.set_effect(ball,victim,"GRAPPLED",1,{"GRAPPLER":ball})
 			victim.add_to_group("Invisible")
 			grab_guy = victim
 	if victim == ball and hit_able and attacker != grab_guy:

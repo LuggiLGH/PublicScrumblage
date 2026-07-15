@@ -39,8 +39,8 @@ func edit_damage(data):
 var zoomy_check:bool=false
 func start_zoomies():
 	default.set_visual("Zoomy")
-	sc.set_base_stat("Ball.velocity",1400)
-	sc.set_base_stat("Ball.dodge_rate",0.75)
+	sc.set_base_stat("Ball.velocity",1300+900*(1.0-health_manager.health_scale()))
+	sc.set_base_stat("Ball.dodge_rate",0.5 + 0.5*(1.0-health_manager.health_scale()))
 	after_imager.active=true
 	zoomy_check=true
 	
@@ -70,9 +70,7 @@ func poop():
 	
 	default.set_visual("Default")
 	sc.set_base_stat("Ball.velocity",750)
-	print(0.05 + 0.4 * (1.0-pow(health_manager.health_scale(),0.7)))
-	if randf()<0.05 + 0.4 * (1.0-pow(health_manager.health_scale(),0.7)):
-		
+	if randf()<0.05 + 0.65 * (1.0-pow(health_manager.health_scale(),0.7)):
 		spawn_thing(BEANDOG_SUPERPOOPY)
 	else:
 		spawn_thing(BEANDOG_POOPY)
@@ -90,12 +88,14 @@ func start_intro(): # plays the animation
 	beta_spawn_animation.play('spawn_animation')
 	await beta_spawn_animation.animation_finished
 	intro_finished.emit() # waits for the animation to finish before beginning the round
-	name_label.text = "BEANDOG!"
-	icon_abel.texture = load("res://Balls/Bosses/BeanDog/main.png")
+	
+
+@onready var description: RichTextLabel = $"../StatsUI/BossDisplay/DescriptionBox/Description"
+@onready var description_2: RichTextLabel = $"../StatsUI/BossDisplay/DescriptionBox/Description2"
+
 
 func upd8():
-	texture_rect.texture = null
-	texture_rect_2.visible=true
+	return
 	
 @onready var texture_rect: TextureRect = $"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect"
 

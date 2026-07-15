@@ -3,7 +3,6 @@ var delay=1.0
 
 @export var gpu_particles_2d:CPUParticles2D
 var exploded=false
-var fire_source = null
 
 
 func on_leave():
@@ -17,7 +16,6 @@ func set_target(ball,value,data):
 	
 	set_counter(value)
 	
-	set_source( data["SOURCE"])
 	burn(ball)
 	if gpu_particles_2d.emitting!=true:
 		gpu_particles_2d.emitting=true
@@ -28,7 +26,7 @@ func set_target(ball,value,data):
 
 func set_source(source):
 
-	fire_source=source
+	ball_source=source
 	$Node2D/DangerZone.ball=source
 
 func explode():
@@ -44,7 +42,7 @@ func explode():
 	SoundQueue.play("res://Assets/deltarune explosion.mp3")
 	gpu_particles_2d.emitting=false
 	
-	EventManager.hit.emit({"ATTACKER":fire_source,"VICTIM":baller,"TYPE":["STATUS_EFFECT"],"CRIT_CHANCE":1,"CRIT_MULTIPLIER":1,"DAMAGE":counter,"HITSTOP_SCALE":0.5,
+	EventManager.hit.emit({"ATTACKER":ball_source,"VICTIM":baller,"TYPE":["STATUS_EFFECT"],"CRIT_CHANCE":1,"CRIT_MULTIPLIER":1,"DAMAGE":counter,"HITSTOP_SCALE":0.5,
 	"ID":"STATUS_BURNING"})
 	
 	
@@ -60,7 +58,6 @@ func update(value,data):
 	
 	set_counter(counter+value)
 	set_icon(icon_effect,counter)
-	set_source( data["SOURCE"])
 	if counter>=10:
 		explode()
 	scale_flames()
@@ -88,7 +85,7 @@ func burn(ball):
 		return
 	if !is_instance_valid(ball):
 		return
-	EventManager.hit.emit({"VICTIM":ball,"TYPE":["STATUS_EFFECT"],"DAMAGE":1,"HITSTOP_SCALE":0.01,"SFX":"res://Sounds/lighter.wav",
+	EventManager.hit.emit({"ATTACKER":ball_source,"VICTIM":ball,"TYPE":["STATUS_EFFECT"],"DAMAGE":1,"HITSTOP_SCALE":0.01,"SFX":"res://Sounds/lighter.wav",
 	"ID":"STATUS_BURNING"})
 	
 	set_counter(counter-1)

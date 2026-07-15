@@ -24,7 +24,7 @@ func check_apply(ball) -> bool:
 
 func check_freeze():
 	if counter >= 10:
-		StatusEffectManager.set_effect(baller, "FREEZE", 5, {})
+		StatusEffectManager.set_effect(ball_source,baller, "FREEZE", 5, {})
 		queue_free()
 
 func scaler():

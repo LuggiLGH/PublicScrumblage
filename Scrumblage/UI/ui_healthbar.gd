@@ -95,6 +95,8 @@ func _update_bar_color():
 
 	
 func _process(_delta):
+	if ball_stat_display.ball==null:
+		return
 	var target = healthbar.value
 	health_chaser.value = max(target, health_chaser.value - 0.15)
 	

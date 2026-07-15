@@ -94,7 +94,7 @@ collision_layer = 0
 collision_mask = 64
 ball = NodePath("..")
 active = false
-tick_wait = 0.2
+tick_wait = 0.07
 anti_dodge = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=2119502925]

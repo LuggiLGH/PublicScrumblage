@@ -32,7 +32,7 @@ func toxic(ball):
 	await STimer.delay(tick_delay)
 	if !is_instance_valid(ball):
 		return
-	EventManager.hit.emit({"VICTIM":ball,"TYPE":["STATUS_EFFECT"],"DAMAGE":1,"HITSTOP_SCALE":0.01,"SFX":"res://Sounds/lighter.wav"})
+	EventManager.hit.emit({"ATTACKER":ball_source,"VICTIM":ball,"TYPE":["STATUS_EFFECT"],"DAMAGE":1,"HITSTOP_SCALE":0.01,"SFX":"res://Sounds/lighter.wav"})
 
 	set_counter(counter-1)
 	toxic(ball)

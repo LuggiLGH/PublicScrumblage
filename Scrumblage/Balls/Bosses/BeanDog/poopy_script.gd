@@ -6,11 +6,14 @@ func _ready():
 	super()
 	$"../hitbox".hit_ball.connect(trap)
 	$"../GPUParticles2D".emitting=false
+	if superpoop:
+		stacks+=12
+		scale_dec=0.025
 	
 var delaay_tick = 0.2
 var stacks = 12
 var scale=1.0
-
+var scale_dec=0.05
 func trap(victim):
 	if victim.team==ball.team:
 		return
@@ -18,11 +21,10 @@ func trap(victim):
 		return
 	SoundQueue.play("res://Sounds/squash.wav",1,0.4)
 	stacks-=1
-	scale-=0.05
+	scale-=scale_dec
 	sc.set_base_stat("Ball.ball_scale",scale)
-	StatusEffectManager.set_effect(victim,"STINKY",1)
-	if superpoop:
-		StatusEffectManager.set_effect(victim,"STINKY",2)
+	StatusEffectManager.set_effect(ball,victim,"STINKY",1)
+
 		
 	if stacks==0:
 		ball.queue_free()

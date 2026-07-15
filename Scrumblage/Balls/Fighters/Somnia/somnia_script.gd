@@ -135,7 +135,7 @@ func _physics_process(delta):
 					continue
 				if i.team!=ball.team and !slept.has(i):
 					##If our status effect can't apply
-					if StatusEffectManager.set_effect(i,"SLEEPING",sleep_strength)==null:
+					if StatusEffectManager.set_effect(ball,i,"SLEEPING",sleep_strength)==null:
 						continue
 					slept.append(i)
 					sleep_val=max(sleep_val,sleep_gain*i.get_value_scale())

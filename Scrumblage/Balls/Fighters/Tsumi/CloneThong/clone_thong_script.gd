@@ -50,7 +50,7 @@ func hit_process(data):
 		kiss_cd-=0.5
 		if critcheck:
 			strength=2
-		StatusEffectManager.set_effect(victim,"ELECTRO",strength)
+		StatusEffectManager.set_effect(ball,victim,"ELECTRO",strength)
 		
 		if victim.is_in_group("AntiInteract"):
 			return

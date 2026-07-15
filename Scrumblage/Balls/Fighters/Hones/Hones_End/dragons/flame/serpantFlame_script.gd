@@ -74,7 +74,7 @@ func hit_process(data):
 		return
 	if attacker == ball:
 		#print(attacker)
-		StatusEffectManager.set_effect(victim,"BURNING", 1, {"SOURCE":attacker})
+		StatusEffectManager.set_effect(ball,victim,"BURNING", 1, {"SOURCE":attacker})
 		connected.emit(meter_gain*victim.get_value_scale(), victim)
 	set_dragon_dmg = false
 

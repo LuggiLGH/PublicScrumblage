@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_8glit"]
 [ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="2_8glit"]
-[ext_resource type="PackedScene" uid="uid://bo3ssenkwo76p" path="res://Balls/Bosses/Beta_alt/ball_beta_alt.tscn" id="3_xc2yy"]
+[ext_resource type="PackedScene" uid="uid://bo3ssenkwo76p" path="res://Balls/Bosses/Bmation/ball_bmation.tscn" id="3_xc2yy"]
 [ext_resource type="Texture2D" uid="uid://cxvt850wq3qyv" path="res://Assets/Cloud_Test.png" id="4_unhx3"]
 [ext_resource type="Texture2D" uid="uid://dfmiinp0lbiwd" path="res://Assets/Clouds1.png" id="5_cf8gj"]
 [ext_resource type="Texture2D" uid="uid://dw3evnrtpjjfi" path="res://Assets/CloudSun.png" id="6_ndysq"]

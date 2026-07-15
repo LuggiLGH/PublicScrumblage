@@ -136,7 +136,7 @@ animations = [{
 "duration": 1.0,
 "texture": null
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 12.0
 }]
@@ -243,7 +243,7 @@ gain_rate = 1.5
 
 [node name="GainHurt" type="Node" parent="MrPootisScript" unique_id=1343625610 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("6_hcq3t")
-multiplier = 1.1
+multiplier = 1.2
 meter_manager = NodePath("../../MeterManager")
 
 [node name="BounceShaker" type="Node" parent="MrPootisScript" unique_id=1133287753]

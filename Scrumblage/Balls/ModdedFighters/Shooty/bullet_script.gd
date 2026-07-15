@@ -29,7 +29,7 @@ func hit_process(data):
 	##If we did the damage, then delete our bullet
 	if attacker==ball:
 		if special:
-			StatusEffectManager.set_effect(victim,"STUNNED",3.25)
+			StatusEffectManager.set_effect(ball,victim,"STUNNED",3.25)
 		connected.emit()
 		delete()
 		

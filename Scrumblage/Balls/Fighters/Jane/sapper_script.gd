@@ -29,27 +29,27 @@ func trap(victim):
 	if !is_instance_valid(victim):
 		ball.queue_free()
 		return
-	StatusEffectManager.set_effect(victim,"ELECTRO",1)
+	#StatusEffectManager.set_effect(victim,"ELECTRO",1)
 	await delay(delaay_tick)
 	if !is_instance_valid(victim):
 		ball.queue_free()
 		return
-	StatusEffectManager.set_effect(victim,"ELECTRO",1)
+	#StatusEffectManager.set_effect(victim,"ELECTRO",1)
 	await delay(delaay_tick)
 	if !is_instance_valid(victim):
 		ball.queue_free()
 		return
-	StatusEffectManager.set_effect(victim,"ELECTRO",1)
+	#StatusEffectManager.set_effect(victim,"ELECTRO",1)
 	await delay(delaay_tick)
 	if !is_instance_valid(victim):
 		ball.queue_free()
 		return
-	StatusEffectManager.set_effect(victim,"ELECTRO",1)
+	#StatusEffectManager.set_effect(victim,"ELECTRO",1)
 	await delay(delaay_tick)
 	if !is_instance_valid(victim):
 		ball.queue_free()
 		return
-	StatusEffectManager.set_effect(victim,"ELECTRO",1)
+	#StatusEffectManager.set_effect(victim,"ELECTRO",1)
 	
 	await delay(2.6)
 	ball.queue_free()
