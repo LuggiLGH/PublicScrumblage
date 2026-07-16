@@ -38,6 +38,8 @@ func bounced():
 		ball.set_wall_collide(false)
 
 func hit_process(data):
+	if data["ID"]!="EDragContact":
+		return
 	if (!set_dragon_dmg && !install):
 		dl_dmg = randf_range(1.0, 8.0)
 		if (!is_instance_valid(ball)):
