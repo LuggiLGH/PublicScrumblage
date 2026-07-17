@@ -108,10 +108,12 @@ func process_death(ball:BallBodyBase):
 		ball.revive_sequence()
 	else:
 		#print("DELETE")
+		deleting_node.emit(ball)
 		ball.queue_free()
 		await get_tree().process_frame
 		check_downeds()
-	
+signal deleting_node
+
 func start_music():
 	match Global.skin_mode:
 		"Summer":

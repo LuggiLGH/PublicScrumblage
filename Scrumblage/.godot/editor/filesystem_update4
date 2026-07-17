@@ -1,9 +1,11 @@
+res://Balls/Fighters/Raylah/ball_raylah.tscn
 res://Balls/Effects/Petrify/petrify.gdshader
 res://Balls/Bosses/BeanDog/beandog_poopy.gdshader
 res://Balls/Fighters/Orwyn/Spells/BlackHole.gdshader
 res://Fonts/SketchFont.tres
 res://Balls/Fighters/Kordell/ball_kordell.tres
 res://GameStuff/main.gdshader
-res://Balls/Fighters/Hones/Hones_End/super_hones.tscn
-res://Balls/Bosses/BeanDog/ballboss_beandog.tscn
-res://Balls/Bosses/BeanDog/beandog_script.gd
+res://Balls/Fighters/Raylah/raylah_script.gd
+res://default_bus_layout.tres
+res://Balls/Fighters/Raylah/friendling_script.gd
+res://GameStuff/main.tscn

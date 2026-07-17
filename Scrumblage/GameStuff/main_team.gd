@@ -120,7 +120,7 @@ func setup_stats():
 				
 		if dont_hide==false:
 			list[i].get_node("DescriptionBox").visible = false
-		list[i].reparent(arena)
+		#list[i].reparent(arena)
 		list[i].scale = Vector2(1, 1) * 1.1
 		list[i].global_position = b_stat_marker.global_position + Vector2(
 			(counter / 2) * hor_offseter,

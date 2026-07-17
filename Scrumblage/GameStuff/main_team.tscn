@@ -46,7 +46,7 @@ size = Vector2(2180, 241.99992)
 font_size = 72
 font_color = Color(0, 0, 0, 1)
 
-[node name="Main2v2" type="Node2D" unique_id=2110299460]
+[node name="Main2v2" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_ohrpx")
 ball1a_res = ExtResource("2_7pt0g")
 ball1b_res = ExtResource("2_7pt0g")

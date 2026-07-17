@@ -402,8 +402,8 @@ func setup_stats():
 func setup_quotes():
 	quotes = get_tree().get_nodes_in_group("TeamWinQuote")
 	
-	for i in quotes:
-		i.reparent(self)
+	#for i in quotes:
+		#i.reparent(self)
 		
 	boss_quotes = get_tree().get_nodes_in_group("WinQuote")
 	boss_quotes[0].global_position = $WinQuoteRight.global_position

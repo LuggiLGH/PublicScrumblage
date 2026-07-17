@@ -33,6 +33,8 @@ var prefreeze_a_velocity: float
 ## This is direction rotater starts spinning
 ## 0 is random, else if -1 or 1 makes it consistent
 @export var spin_dir: float = 0.0
+
+@export var sync_stats:bool=true
 @export var stat_name: String = "Rotater"
 
 
@@ -61,32 +63,36 @@ func connect_signals():
 	ball.bounce.connect(spin_bounce_boost)
 	ball.hitstop.connect(hitstop_effect)
 	ball.update_scale.connect(update_scale)
-	stat_controller = ball.stat_controller
-	stat_controller.stat_changed.connect(update_stats)
 	
-	stat_controller.set_base_stat(stat_name + ".locked", locked)
-	stat_controller.add_alias(stat_name + ".locked", "Rotater.locked")
-	
-	stat_controller.set_base_stat(stat_name + ".rotation_rate", rotation_rate)
-	stat_controller.add_alias(stat_name + ".rotation_rate", "Rotater.rotation_rate")
-	
-	stat_controller.set_base_stat(stat_name + ".normalizer_rate", normalizer_rate)
-	stat_controller.add_alias(stat_name + ".normalizer_rate", "Rotater.normalizer_rate")
-	
-	stat_controller.set_base_stat(stat_name + ".bounce_spin_boost", bounce_spin_boost)
-	stat_controller.add_alias(stat_name + ".bounce_spin_boost", "Rotater.bounce_spin_boost")
-	
-	stat_controller.set_base_stat(stat_name + ".visible", visible)
-	stat_controller.add_alias(stat_name + ".visible", "Rotater.visible")
-	
-	stat_controller.set_base_stat(stat_name + ".scale", scale)
-	stat_controller.add_alias(stat_name + ".scale", "Rotater.scale")
-	
-	stat_controller.set_base_stat(stat_name + ".flipper_min", flipper_min)
-	stat_controller.add_alias(stat_name + ".flipper_min", "Rotater.flipper_min")
+	if sync_stats:
+		stat_controller = ball.stat_controller
+		stat_controller.stat_changed.connect(update_stats)
+		
+		stat_controller.set_base_stat(stat_name + ".locked", locked)
+		stat_controller.add_alias(stat_name + ".locked", "Rotater.locked")
+		
+		stat_controller.set_base_stat(stat_name + ".rotation_rate", rotation_rate)
+		stat_controller.add_alias(stat_name + ".rotation_rate", "Rotater.rotation_rate")
+		
+		stat_controller.set_base_stat(stat_name + ".normalizer_rate", normalizer_rate)
+		stat_controller.add_alias(stat_name + ".normalizer_rate", "Rotater.normalizer_rate")
+		
+		stat_controller.set_base_stat(stat_name + ".bounce_spin_boost", bounce_spin_boost)
+		stat_controller.add_alias(stat_name + ".bounce_spin_boost", "Rotater.bounce_spin_boost")
+		
+		stat_controller.set_base_stat(stat_name + ".visible", visible)
+		stat_controller.add_alias(stat_name + ".visible", "Rotater.visible")
+		
+		stat_controller.set_base_stat(stat_name + ".scale", scale)
+		stat_controller.add_alias(stat_name + ".scale", "Rotater.scale")
+		
+		stat_controller.set_base_stat(stat_name + ".flipper_min", flipper_min)
+		stat_controller.add_alias(stat_name + ".flipper_min", "Rotater.flipper_min")
 	
 
 func update_stats(stat, new_val):
+	if !sync_stats:
+		return
 	if stat == stat_name + ".angular_velocity":
 		if ball.freezed:
 			prefreeze_a_velocity = new_val

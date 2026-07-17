@@ -66,7 +66,7 @@ func hit_process(data):
 	if health_manager.health>0:
 		## If we hit someone, apply burning status
 		if attacker==ball and (id=="VEEGRAPPLE" or id == "Contact"):
-			StatusEffectManager.set_effect(ball,victim,"BURNING",10,{"SOURCE":ball})
+			StatusEffectManager.set_effect(ball,victim,"BURNING",1,{"SOURCE":ball})
 			## If id of damage is VEEGRAPPLE, do more burn damage
 			if id == "VEEGRAPPLE":
 				var dmg_bonus = data.get("MISC").get("BURN")

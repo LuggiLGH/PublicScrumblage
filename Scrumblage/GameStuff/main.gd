@@ -86,7 +86,7 @@ func setup_stats():
 	var counter := 0
 
 	for i in get_tree().get_nodes_in_group("BStats"):
-		i.reparent(arena)
+		#i.reparent(arena)
 		i.global_position = b_stat_marker.global_position + Vector2(
 			counter % 2 * hor_offseter,
 			floor(counter / 2) * offseter

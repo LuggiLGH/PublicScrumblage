@@ -42,7 +42,7 @@ size = Vector2(221, 3616)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
 size = Vector2(2290.0764, 241.99992)
 
-[node name="MainRaid" type="Node2D" unique_id=2110299460]
+[node name="MainRaid" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_h2w3j")
 boss_res = ExtResource("2_uwdm0")
 ball1a_res = ExtResource("3_spedn")

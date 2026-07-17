@@ -31,6 +31,7 @@ var stat_controller:StatController
 
 ## List of collision objects for dissabling stuff
 var collision_list = []
+@export var sync_stats:bool=true
 @export var stat_name:String="Hitbox"
 
 
@@ -41,6 +42,7 @@ func _enter_tree():
 			collision_list.append(i)
 	if ball!=null:
 		ignore_list.append(ball)
+	if sync_stats:
 		stat_controller=ball.stat_controller
 		stat_controller.stat_changed.connect(update_stats)
 		stat_controller.set_base_stat(stat_name+".monitoring",monitoring)
@@ -63,6 +65,8 @@ func _enter_tree():
 			stat_controller.add_alias(stat_name+".collision_scale", "Hitbox.collision_scale")
 	
 func update_stats(stat_id,new_val):
+	if !sync_stats:
+		return
 	if stat_id == stat_name+".active":
 		active=new_val
 	elif stat_id == stat_name+".tick_wait":

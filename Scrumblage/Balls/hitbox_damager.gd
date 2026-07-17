@@ -43,7 +43,7 @@ class_name HitboxDamager
 @export var mute_numbers:bool=false
 var stat_controller:StatController
 
-
+@export var sync_stats:bool=true
 @export var stat_name:String="HitboxDamager"
 signal hit
 signal local_hit
@@ -54,7 +54,7 @@ signal local_hit
 
 func _ready():
 	hitbox.hit_ball.connect(direct_hit)
-	if ball!=null:
+	if ball!=null and sync_stats:
 		stat_controller=ball.stat_controller
 		stat_controller.stat_changed.connect(update_stats)
 		stat_controller.set_base_stat(stat_name+".damage",damage)
@@ -76,6 +76,8 @@ func _ready():
 		stat_controller.add_alias("HitboxDamager.hitstop_scale", "HitboxDamager.hitstop_scale")
 
 func update_stats(stat_id,new_val):
+	if !sync_stats:
+		return
 	if stat_id==stat_name+".damage":
 		damage=new_val
 	elif stat_id==stat_name+".knockback":

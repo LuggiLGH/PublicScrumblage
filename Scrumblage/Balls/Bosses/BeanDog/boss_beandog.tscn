@@ -386,10 +386,12 @@ meterbar = NodePath("BattleBar/Meterbar")
 health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
 
 [node name="Description" parent="StatsUI/BossDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="1" unique_id=1737318353]
-theme_override_font_sizes/normal_font_size = 50
-text = "How did this even
-get into the lab???"
-horizontal_alignment = 1
+text = "[b]TOILET TIME![/b]
+Poops on the ground, slowing and damaging enemies who tread on it.
+[b]ZOOMIES[/b]
+After pooping they gain a speed boost + dodge chance.
+[b]FIERCE TACKLE[/b]
+Crits stinky targets for big damage."
 vertical_alignment = 1
 
 [node name="Description2" type="RichTextLabel" parent="StatsUI/BossDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="2" unique_id=1701922276]

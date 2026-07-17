@@ -471,7 +471,6 @@ offset_bottom = 838.0
 color = Color(0, 0, 0, 0.5019608)
 
 [node name="Label" type="Label" parent="." unique_id=964600105]
-visible = false
 light_mask = 32768
 layout_mode = 0
 offset_left = 236.0
@@ -489,7 +488,7 @@ position = Vector2(-13, 0)
 modulate = Color(1, 1, 1, 0)
 offset_left = 489.0
 offset_right = 653.0
-offset_bottom = 155.00012
+offset_bottom = 155.00015
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("1_8p8v0")
 

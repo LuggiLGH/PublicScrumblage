@@ -20,6 +20,7 @@ class_name ClashBouncer
 ## Use when we want to deflect projectiles
 @export var projectile_deflecter = false
 
+@export var sync_stats:bool=true
 @export var stat_name:String="ClashBouncer"
 
 var stat_controller:StatController
@@ -37,25 +38,29 @@ func _ready():
 	hitbox.hit_weapon.connect(clash_bounce)
 	hitbox.hit_ball.connect(ball_hit)
 	if ball!=null:
-		stat_controller=ball.stat_controller
-		stat_controller.stat_changed.connect(update_stats)
-		
-		stat_controller.set_base_stat(stat_name+".disable",disable)
-		stat_controller.add_alias("ClashBouncer.disable", "ClashBouncer.disable")
-		
-		stat_controller.set_base_stat(stat_name + ".cleave", cleave)
-		stat_controller.add_alias("ClashBouncer.cleave", "ClashBouncer.cleave")
-		
-		stat_controller.set_base_stat(stat_name+".ignorable",ignorable)
-		stat_controller.add_alias("ClashBouncer.ignorable", "ClashBouncer.ignorable")
-		
-		stat_controller.set_base_stat(stat_name+".ignore_clash",ignore_clash)
-		stat_controller.add_alias("ClashBouncer.ignore_clash", "ClashBouncer.ignore_clash")
-		
-		stat_controller.set_base_stat(stat_name+".projectile_deflecter",projectile_deflecter)
-		stat_controller.add_alias("ClashBouncer.projectile_deflecter", "ClashBouncer.projectile_deflecter")
+			
+		if sync_stats:
+			stat_controller=ball.stat_controller
+			stat_controller.stat_changed.connect(update_stats)
+			
+			stat_controller.set_base_stat(stat_name+".disable",disable)
+			stat_controller.add_alias("ClashBouncer.disable", "ClashBouncer.disable")
+			
+			stat_controller.set_base_stat(stat_name + ".cleave", cleave)
+			stat_controller.add_alias("ClashBouncer.cleave", "ClashBouncer.cleave")
+			
+			stat_controller.set_base_stat(stat_name+".ignorable",ignorable)
+			stat_controller.add_alias("ClashBouncer.ignorable", "ClashBouncer.ignorable")
+			
+			stat_controller.set_base_stat(stat_name+".ignore_clash",ignore_clash)
+			stat_controller.add_alias("ClashBouncer.ignore_clash", "ClashBouncer.ignore_clash")
+			
+			stat_controller.set_base_stat(stat_name+".projectile_deflecter",projectile_deflecter)
+			stat_controller.add_alias("ClashBouncer.projectile_deflecter", "ClashBouncer.projectile_deflecter")
 		
 func update_stats(stat,new_val):
+	if !sync_stats:
+		return
 	if stat_name+".disable"==stat:
 		disable=new_val
 	elif stat_name+".ignore_clash"==stat:

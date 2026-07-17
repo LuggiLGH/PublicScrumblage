@@ -1,3 +1,6 @@
+AnimatedSprite2D
+Sprite2D
+CanvasLayer
 MarginContainer
 HBoxContainer
 TextureRect
@@ -7,8 +10,6 @@ Node2D
 Node
 AnimationPlayer
 AnimationTree
-Sprite2D
 AudioStreamPlayer
-CanvasLayer
 GPUParticles2D
 Parallax2D

@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cakacyvyvp0t8" path="res://AlignmentChart.tscn" id="11_xnscd"]
 [ext_resource type="Script" uid="uid://db6o5mlii3s5b" path="res://GameStuff/icon_skin_swapper.gd" id="12_0hkb3"]
 [ext_resource type="PackedScene" uid="uid://c25x7u31xmpjq" path="res://Balls/xtra_lives.tscn" id="12_dgdbg"]
-[ext_resource type="AudioStream" uid="uid://e32lcme03dmb" path="res://Balls/ModdedFighters/Smacky/name_smacky.wav" id="12_ocmt4"]
+[ext_resource type="AudioStream" uid="uid://e32lcme03dmb" path="res://Balls/Fighters/Smacky/name_smacky.wav" id="12_ocmt4"]
 [ext_resource type="Script" uid="uid://baaeiblk6bf7x" path="res://Balls/win_bubble.gd" id="13_8w5aq"]
 [ext_resource type="Texture2D" uid="uid://dfpqng34pkdfm" path="res://Assets/VsTemplate.png" id="13_ocmt4"]
 [ext_resource type="PackedScene" uid="uid://wwpcodln5rok" path="res://Balls/Components/damage_record_displayer.tscn" id="14_dgdbg"]
@@ -277,6 +277,7 @@ offset_bottom = 48.0
 theme_override_constants/separation = 6
 
 [node name="DamageRecord" parent="BattleBar/StatusDisplayer/HBoxContainer" unique_id=1667309096 node_paths=PackedStringArray("bstat") instance=ExtResource("14_dgdbg")]
+z_index = 1
 layout_mode = 2
 bstat = NodePath("../../../..")
 

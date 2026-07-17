@@ -1,6 +1,6 @@
 extends BehaviourScript
-const RAY_FRIEND = preload("uid://d0u3kte74kmsd")
-const RAY_MACE = preload("uid://fofapo0io3pu")
+const RAY_FRIEND = preload("res://Balls/Fighters/Raylah/ray_friend.tscn")
+const RAY_MACE = preload("res://Balls/Fighters/Raylah/ray_mace.tscn")
 
 
 @onready var grapple_transform: RemoteTransform2D = $"../Rotater/GrappleTransform"
@@ -21,13 +21,15 @@ func _ready():
 func ability():
 	$"../Scaler/GPUParticles2D".emitting=true
 	$"../Scaler/SplashHitbox".detect_tick()
-	EventManager.special_move(ball)
+	EventManager.special_move(ball,null,"")
 	meter_manager.clear_meter()
 	spawn_thing(RAY_MACE)
 	for i in spawn_list:
 		i.behaviour_script.unsleep()
 		i.behaviour_script.cd=i.behaviour_script.cooldown
 	$"../Visuals/Default".set_visual("Yell")
+	$"../YellEffect".play()
+	SoundQueue.play("res://Balls/Fighters/Raylah/YellEffect/raylah yell.mp3")
 	await delay(0.3)
 	$"../Visuals/Default".set_visual("Default")
 	

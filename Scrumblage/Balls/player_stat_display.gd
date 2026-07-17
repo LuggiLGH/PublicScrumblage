@@ -30,10 +30,20 @@ func _ready():
 	ball.set_dodge_rate.connect(update_dodge_rate)
 	hit_processor.set_immune.connect(_update_bar_color.unbind(1))
 	readied.emit()
-	ball.tree_exiting.connect(deactivate)
+	EventManager.deleting_node.connect(deactivate)
 	
-func deactivate():
-	modulate=Color("4d4d4db0")
+func deactivate(node):
+	if node==ball:
+		var dup = $DescriptionBox.duplicate(1)
+		var dup2 = $BattleBar.duplicate(1)
+		get_tree().get_first_node_in_group("Arena").add_child(dup)
+		get_tree().get_first_node_in_group("Arena").add_child(dup2)
+		dup.scale = scale
+		dup2.scale = scale
+		dup.global_position=$DescriptionBox.global_position
+		dup2.global_position=$BattleBar.global_position
+		dup.modulate=Color("4d4d4db0")
+		dup2.modulate=Color("4d4d4db0")
 	
 func update_resistance(value):
 	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))

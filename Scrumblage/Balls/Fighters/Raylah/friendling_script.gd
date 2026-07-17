@@ -62,7 +62,6 @@ func sleep():
 		ball.queue_free()
 
 func unsleep():
-	ball.bounce_sfx="res://Sounds/heavy_bounce.wav"
 	sc.set_base_stat("Ball.normalizer_speed_down",30)
 	sc.set_base_stat("Ball.mass",2)
 	ball.set_collision_mask_value(15,false)
@@ -98,6 +97,7 @@ var grabbbbb=false
 
 func grabbed():
 	
+	ball.bounce_sfx=""
 	sc.set_base_stat("Ball.ball_collide",false)
 	after_imager.active=false
 	unsleep()
@@ -106,6 +106,7 @@ func grabbed():
 
 func thrown():
 	
+	ball.bounce_sfx="res://Sounds/heavy_bounce.wav"
 	default.set_visual("Awaken")
 	grabbbbb=false
 	awoken=true
