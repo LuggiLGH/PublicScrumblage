@@ -9,3 +9,5 @@ res://Balls/Fighters/Raylah/raylah_script.gd
 res://default_bus_layout.tres
 res://Balls/Fighters/Raylah/friendling_script.gd
 res://GameStuff/main.tscn
+res://GameStuff/vs_solo.gd
+res://UI/winner.tscn

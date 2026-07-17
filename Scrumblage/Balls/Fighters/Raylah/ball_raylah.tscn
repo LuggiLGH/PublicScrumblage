@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_achks"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="2_a4r8e"]
 [ext_resource type="Script" uid="uid://ddanqaaf40lwh" path="res://Balls/Fighters/Raylah/raylah_script.gd" id="2_h2phi"]
-[ext_resource type="Texture2D" uid="uid://b2xapgsfo55tt" path="res://Assets/Donut.png" id="3_7qcel"]
+[ext_resource type="Texture2D" uid="uid://c8irh5wbqyk12" path="res://Balls/Fighters/Raylah/YellEffect/Asset_Circle.png" id="3_a4r8e"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_tcm1r"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_jne0m"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_w3gyv"]
@@ -18,58 +18,10 @@
 [ext_resource type="Texture2D" uid="uid://c1hej23d3c8dk" path="res://Balls/Fighters/Raylah/Raylah_Render_Crop_-_Ball.png" id="15_h2phi"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="19_rqtmc"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="23_2nym1"]
-[ext_resource type="Texture2D" uid="uid://dyh7jsadw3m1r" path="res://Balls/Fighters/Raylah/YellEffect/effectless00.png" id="23_tjbn3"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="24_oi5ny"]
-[ext_resource type="Texture2D" uid="uid://m288dbod0mt6" path="res://Balls/Fighters/Raylah/YellEffect/effectless01.png" id="24_thi7q"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="25_d1yjg"]
-[ext_resource type="Texture2D" uid="uid://ds6f3omp8dopp" path="res://Balls/Fighters/Raylah/YellEffect/effectless02.png" id="25_jcr74"]
-[ext_resource type="Texture2D" uid="uid://dd1q03o5ys363" path="res://Balls/Fighters/Raylah/YellEffect/effectless03.png" id="26_lk522"]
 [ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Balls/Fighters/Vee/name_vee.wav" id="26_u3bx5"]
-[ext_resource type="Texture2D" uid="uid://dc1ybjdwrypft" path="res://Balls/Fighters/Raylah/YellEffect/effectless04.png" id="27_dct5d"]
-[ext_resource type="Texture2D" uid="uid://dv4icy7iv2dh" path="res://Balls/Fighters/Raylah/YellEffect/effectless05.png" id="28_8psv6"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="29_jlbth"]
-[ext_resource type="Texture2D" uid="uid://balbhqelalu03" path="res://Balls/Fighters/Raylah/YellEffect/effectless06.png" id="29_sse86"]
-[ext_resource type="Texture2D" uid="uid://ckwibxjr0sjcg" path="res://Balls/Fighters/Raylah/YellEffect/effectless07.png" id="30_78qhp"]
-[ext_resource type="Texture2D" uid="uid://cx63lnaedbada" path="res://Balls/Fighters/Raylah/YellEffect/effectless08.png" id="31_4i3j0"]
-[ext_resource type="Texture2D" uid="uid://dv7s2vhc183vr" path="res://Balls/Fighters/Raylah/YellEffect/effectless09.png" id="32_rnwf2"]
-[ext_resource type="Texture2D" uid="uid://cjtup6ey6m57o" path="res://Balls/Fighters/Raylah/YellEffect/effectless10.png" id="33_i5ts0"]
-[ext_resource type="Texture2D" uid="uid://cljfi3elwxp0d" path="res://Balls/Fighters/Raylah/YellEffect/effectless11.png" id="34_wc24w"]
-[ext_resource type="Texture2D" uid="uid://3l127f3rs6rc" path="res://Balls/Fighters/Raylah/YellEffect/effectless12.png" id="35_gng5a"]
-[ext_resource type="Texture2D" uid="uid://didjxj5idjvbp" path="res://Balls/Fighters/Raylah/YellEffect/effectless13.png" id="36_q5k53"]
-[ext_resource type="Texture2D" uid="uid://b547lm0uf6fke" path="res://Balls/Fighters/Raylah/YellEffect/effectless14.png" id="37_lkgiy"]
-[ext_resource type="Texture2D" uid="uid://dxeqi6b1bt8b2" path="res://Balls/Fighters/Raylah/YellEffect/effectless15.png" id="38_d03hh"]
-[ext_resource type="Texture2D" uid="uid://i1c2f4gpervj" path="res://Balls/Fighters/Raylah/YellEffect/effectless16.png" id="39_p22mr"]
-[ext_resource type="Texture2D" uid="uid://boji2m2luh32n" path="res://Balls/Fighters/Raylah/YellEffect/effectless17.png" id="40_hs3qa"]
-[ext_resource type="Texture2D" uid="uid://5m7aptjewo8s" path="res://Balls/Fighters/Raylah/YellEffect/effectless18.png" id="41_c152x"]
-[ext_resource type="Texture2D" uid="uid://c6oywwluiceck" path="res://Balls/Fighters/Raylah/YellEffect/effectless19.png" id="42_wsd8a"]
-[ext_resource type="Texture2D" uid="uid://d34hmp301opr8" path="res://Balls/Fighters/Raylah/YellEffect/effectless20.png" id="43_hjqtc"]
-[ext_resource type="Texture2D" uid="uid://dp7h7nhnbph0o" path="res://Balls/Fighters/Raylah/YellEffect/effectless21.png" id="44_mokd7"]
-[ext_resource type="Texture2D" uid="uid://b1upoisib5l4j" path="res://Balls/Fighters/Raylah/YellEffect/effectless22.png" id="45_n4irp"]
-[ext_resource type="Texture2D" uid="uid://bppc1orcq4s0x" path="res://Balls/Fighters/Raylah/YellEffect/effectless23.png" id="46_650un"]
-[ext_resource type="Texture2D" uid="uid://fvxt362s643b" path="res://Balls/Fighters/Raylah/YellEffect/effectless24.png" id="47_lv57x"]
-[ext_resource type="Texture2D" uid="uid://bp73im3cprdqy" path="res://Balls/Fighters/Raylah/YellEffect/effectless25.png" id="48_fo5n7"]
-[ext_resource type="Texture2D" uid="uid://c0mgk44t2x3i5" path="res://Balls/Fighters/Raylah/YellEffect/effectless26.png" id="49_iqe4v"]
-[ext_resource type="Texture2D" uid="uid://b0fnuqjd3n3ov" path="res://Balls/Fighters/Raylah/YellEffect/effectless27.png" id="50_f6qq6"]
-[ext_resource type="Texture2D" uid="uid://cglj2de5g80fp" path="res://Balls/Fighters/Raylah/YellEffect/effectless28.png" id="51_8ua6f"]
-[ext_resource type="Texture2D" uid="uid://btqac0etcsk3q" path="res://Balls/Fighters/Raylah/YellEffect/effectless29.png" id="52_wjdbm"]
-[ext_resource type="Texture2D" uid="uid://cxyt5r4yb0mel" path="res://Balls/Fighters/Raylah/YellEffect/effectless30.png" id="53_me1jq"]
-[ext_resource type="Texture2D" uid="uid://cyt3oakgldcgc" path="res://Balls/Fighters/Raylah/YellEffect/effectless31.png" id="54_gm5cf"]
-[ext_resource type="Texture2D" uid="uid://dv5ljjofgb22g" path="res://Balls/Fighters/Raylah/YellEffect/effectless32.png" id="55_a2c8h"]
-[ext_resource type="Texture2D" uid="uid://bqqnkliirqp6d" path="res://Balls/Fighters/Raylah/YellEffect/effectless33.png" id="56_i1imt"]
-[ext_resource type="Texture2D" uid="uid://d0mb73kkjb7p6" path="res://Balls/Fighters/Raylah/YellEffect/effectless34.png" id="57_e63p7"]
-[ext_resource type="Texture2D" uid="uid://xmy8qq5pwsi8" path="res://Balls/Fighters/Raylah/YellEffect/effectless35.png" id="58_ktlsa"]
-[ext_resource type="Texture2D" uid="uid://duiffddl5jjaw" path="res://Balls/Fighters/Raylah/YellEffect/effectless36.png" id="59_wtxv0"]
-[ext_resource type="Texture2D" uid="uid://cl2a1ummole8h" path="res://Balls/Fighters/Raylah/YellEffect/effectless37.png" id="60_43coh"]
-[ext_resource type="Texture2D" uid="uid://d1dyc87aylueg" path="res://Balls/Fighters/Raylah/YellEffect/effectless38.png" id="61_absi1"]
-[ext_resource type="Texture2D" uid="uid://dywqkjrpm1pks" path="res://Balls/Fighters/Raylah/YellEffect/effectless39.png" id="62_fr2y7"]
-[ext_resource type="Texture2D" uid="uid://bk4nehks5x8or" path="res://Balls/Fighters/Raylah/YellEffect/effectless40.png" id="63_rqw1d"]
-[ext_resource type="Texture2D" uid="uid://di5q5yrbcdk4s" path="res://Balls/Fighters/Raylah/YellEffect/effectless41.png" id="64_p5n78"]
-[ext_resource type="Texture2D" uid="uid://bd65tou0ueoid" path="res://Balls/Fighters/Raylah/YellEffect/effectless42.png" id="65_x7v3j"]
-[ext_resource type="Texture2D" uid="uid://dec40uqv2v2ek" path="res://Balls/Fighters/Raylah/YellEffect/effectless43.png" id="66_epydn"]
-[ext_resource type="Texture2D" uid="uid://dijltqrbl5d42" path="res://Balls/Fighters/Raylah/YellEffect/effectless44.png" id="67_p33gu"]
-[ext_resource type="Texture2D" uid="uid://dcm2nm8cid3it" path="res://Balls/Fighters/Raylah/YellEffect/effectless45.png" id="68_w56i3"]
-[ext_resource type="Texture2D" uid="uid://dfkwmsqlw1s3y" path="res://Balls/Fighters/Raylah/YellEffect/effectless46.png" id="69_f37c0"]
-[ext_resource type="Texture2D" uid="uid://bb5rq383ieg8y" path="res://Balls/Fighters/Raylah/YellEffect/effectless47.png" id="70_mbnm4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -92,8 +44,6 @@ curve = SubResource("Curve_qaq4w")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 0, 0)
-scale_min = 0.5
-scale_max = 0.5
 scale_curve = SubResource("CurveTexture_vnn0b")
 color_ramp = SubResource("GradientTexture1D_yeiif")
 
@@ -105,158 +55,6 @@ radius = 74.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_yeiif"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("23_tjbn3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("24_thi7q")
-}, {
-"duration": 1.0,
-"texture": ExtResource("25_jcr74")
-}, {
-"duration": 1.0,
-"texture": ExtResource("26_lk522")
-}, {
-"duration": 1.0,
-"texture": ExtResource("27_dct5d")
-}, {
-"duration": 1.0,
-"texture": ExtResource("28_8psv6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("29_sse86")
-}, {
-"duration": 1.0,
-"texture": ExtResource("30_78qhp")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_4i3j0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("32_rnwf2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("33_i5ts0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("34_wc24w")
-}, {
-"duration": 1.0,
-"texture": ExtResource("35_gng5a")
-}, {
-"duration": 1.0,
-"texture": ExtResource("36_q5k53")
-}, {
-"duration": 1.0,
-"texture": ExtResource("37_lkgiy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("38_d03hh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("39_p22mr")
-}, {
-"duration": 1.0,
-"texture": ExtResource("40_hs3qa")
-}, {
-"duration": 1.0,
-"texture": ExtResource("41_c152x")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_wsd8a")
-}, {
-"duration": 1.0,
-"texture": ExtResource("43_hjqtc")
-}, {
-"duration": 1.0,
-"texture": ExtResource("44_mokd7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("45_n4irp")
-}, {
-"duration": 1.0,
-"texture": ExtResource("46_650un")
-}, {
-"duration": 1.0,
-"texture": ExtResource("47_lv57x")
-}, {
-"duration": 1.0,
-"texture": ExtResource("48_fo5n7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("49_iqe4v")
-}, {
-"duration": 1.0,
-"texture": ExtResource("50_f6qq6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("51_8ua6f")
-}, {
-"duration": 1.0,
-"texture": ExtResource("52_wjdbm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("53_me1jq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("54_gm5cf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("55_a2c8h")
-}, {
-"duration": 1.0,
-"texture": ExtResource("56_i1imt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("57_e63p7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("58_ktlsa")
-}, {
-"duration": 1.0,
-"texture": ExtResource("59_wtxv0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("60_43coh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("61_absi1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("62_fr2y7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("63_rqw1d")
-}, {
-"duration": 1.0,
-"texture": ExtResource("64_p5n78")
-}, {
-"duration": 1.0,
-"texture": ExtResource("65_x7v3j")
-}, {
-"duration": 1.0,
-"texture": ExtResource("66_epydn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("67_p33gu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("68_w56i3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("69_f37c0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("70_mbnm4")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 24.0
-}]
 
 [node name="RaylahBall" type="RigidBody2D" unique_id=1403036725]
 collision_layer = 112
@@ -280,10 +78,11 @@ ball = NodePath("..")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Scaler" unique_id=1275823270]
 emitting = false
-amount = 1
-texture = ExtResource("3_7qcel")
+amount = 3
+texture = ExtResource("3_a4r8e")
 lifetime = 0.4
 one_shot = true
+explosiveness = 0.5
 process_material = SubResource("ParticleProcessMaterial_yeiif")
 
 [node name="SplashHitbox" parent="Scaler" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("4_jne0m")]
@@ -444,12 +243,6 @@ gotta be my friend now!
 [node name="Aggressive" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
 script = ExtResource("29_jlbth")
 ball = NodePath("..")
-
-[node name="YellEffect" type="AnimatedSprite2D" parent="." unique_id=1852736162]
-z_index = 2
-sprite_frames = SubResource("SpriteFrames_yeiif")
-frame = 47
-frame_progress = 1.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Scaler/SplashHitbox" to="Scaler/SplashHitbox" method="_on_area_entered"]
