@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://cj1r5h66i6jx3"]
 
 [ext_resource type="Script" uid="uid://ctmonysa1h70t" path="res://GameStuff/main_ffa.gd" id="1_knffn"]
-[ext_resource type="PackedScene" uid="uid://c3f1lqvg68hqr" path="res://Balls/Fighters/Axom/ball_axom.tscn" id="2_y40ek"]
-[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="3_rsqdb"]
-[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="4_coeju"]
+[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="2_y40ek"]
+[ext_resource type="PackedScene" uid="uid://dn0utxqegxyp2" path="res://Balls/Fighters/Smacky/ball_smacky.tscn" id="3_y40ek"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
+[ext_resource type="PackedScene" uid="uid://2gtes4xs5okb" path="res://Balls/Fighters/Shooty/ball_shooty.tscn" id="4_rsqdb"]
+[ext_resource type="PackedScene" uid="uid://ddp3sdnq2iw3q" path="res://Balls/Fighters/Boomy/ball_boomy.tscn" id="5_coeju"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
-[ext_resource type="PackedScene" uid="uid://db48jhwuboowx" path="res://Balls/Fighters/Okina/ball_okina.tscn" id="5_hvge6"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_0kwm5"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_coeju"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o3q2s"]
@@ -52,9 +52,9 @@ font_color = Color(0, 0, 0, 1)
 [node name="MainFFA" type="Node2D" unique_id=2110299460]
 script = ExtResource("1_knffn")
 ball3_res = ExtResource("2_y40ek")
-ball4_res = ExtResource("3_rsqdb")
-ball1_res = ExtResource("4_coeju")
-ball2_res = ExtResource("5_hvge6")
+ball4_res = ExtResource("3_y40ek")
+ball1_res = ExtResource("4_rsqdb")
+ball2_res = ExtResource("5_coeju")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1564526608]
 script = ExtResource("6_coeju")

@@ -148,6 +148,7 @@ debug_color = Color(0.77, 0.385, 0.5775, 0.039215688)
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_tf6wp")
 ball = NodePath("..")
+id = "Contact"
 contact_damage = 3.0
 knockback = 35.0
 self_knockback = 25.0

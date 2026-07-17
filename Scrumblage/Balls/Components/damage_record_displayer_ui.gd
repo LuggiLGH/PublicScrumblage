@@ -21,6 +21,9 @@ func register_damage(_data):
 	if attacker.team==victim.team:
 		
 		return
-	dmg=round(dmg*10.0)/10.0
 	damage+=dmg
-	%Label.text=str(damage)
+	if damage<100:
+		%Label.text=str(round(damage*10.0)/10.0)
+	else:
+		%Label.text=str(round(damage))
+		

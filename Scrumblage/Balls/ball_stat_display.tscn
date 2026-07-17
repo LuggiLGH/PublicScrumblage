@@ -227,10 +227,10 @@ tint_progress = Color(0, 0.72, 0.54, 1)
 [node name="HealthLabel" type="Label" parent="BattleBar/Healthbar/Healthbar" unique_id=1229604741]
 light_mask = 32768
 layout_mode = 0
-offset_left = 9.0
-offset_top = 6.0
-offset_right = 131.0
-offset_bottom = 70.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 130.0
+offset_bottom = 72.0
 text = "100"
 label_settings = ExtResource("3_jklxh")
 horizontal_alignment = 1

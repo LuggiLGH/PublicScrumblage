@@ -29,12 +29,12 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="24_vrfyt"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="25_xt1gi"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="26_bl7cj"]
-[ext_resource type="Script" uid="uid://dk07scu6kvieb" path="res://Balls/Fighters/Hones/Hones_End/icon_2.gd" id="27_x0etq"]
 [ext_resource type="Texture2D" uid="uid://bca70ya3uyx31" path="res://Balls/Fighters/Hones/Hones_End/uiToothNull.png" id="28_30q73"]
 [ext_resource type="Texture2D" uid="uid://r4gm1xnwaelo" path="res://Balls/Fighters/Hones/Hones_End/uiTooth.png" id="29_3b6wm"]
-[ext_resource type="Script" uid="uid://b5rswor6a8x44" path="res://Balls/Fighters/Hones/Hones_End/progress_bar.gd" id="30_2x3rc"]
+[ext_resource type="Script" uid="uid://b83i3i2arahr3" path="res://Balls/Fighters/Hones/icon_2.gd" id="30_3p3cu"]
 [ext_resource type="Texture2D" uid="uid://belhwpf3py7hc" path="res://Balls/Fighters/Hones/Hones_End/uiToothGlow.png" id="31_ru7ks"]
 [ext_resource type="Script" uid="uid://cb8sh8xikxpkd" path="res://Balls/Fighters/Hones/Hones_End/orb_controller.gd" id="32_lx1fb"]
+[ext_resource type="Script" uid="uid://f6qsypubafkf" path="res://Balls/Fighters/Hones/progress_bar.gd" id="33_3p3cu"]
 [ext_resource type="Texture2D" uid="uid://cu5a5f11pdy4i" path="res://Balls/Effects/Electrocute/Lightning.png" id="33_7bw6k"]
 [ext_resource type="Script" uid="uid://dtvb6a7t77nlr" path="res://Balls/Fighters/Hones/Hones_End/ui_dragon_controller.gd" id="34_6d727"]
 [ext_resource type="Texture2D" uid="uid://bqvmokmyjikfr" path="res://Balls/Fighters/Hones/Hones_End/ui/uiSigil.png" id="35_he8ff"]
@@ -432,7 +432,7 @@ offset_bottom = 117.0
 pivot_offset = Vector2(55, 55)
 texture = ExtResource("15_m63tq")
 expand_mode = 1
-script = ExtResource("27_x0etq")
+script = ExtResource("30_3p3cu")
 
 [node name="ToothUI" type="Control" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="5" unique_id=549909424]
 anchors_preset = 0
@@ -453,7 +453,7 @@ value = 50.0
 fill_mode = 3
 texture_under = ExtResource("28_30q73")
 texture_progress = ExtResource("29_3b6wm")
-script = ExtResource("30_2x3rc")
+script = ExtResource("33_3p3cu")
 
 [node name="Control" type="Control" parent="StatsUI/BallStatDisplay/BattleBar/ToothUI" unique_id=944352856]
 anchors_preset = 0

@@ -1,5 +1,5 @@
 extends CanvasLayer
-@onready var community_art: Control = $CommunityArt/Control
+@onready var community_art: = $CommunityArt
 
 	
 var max_offset :float= 12.0   
@@ -29,8 +29,7 @@ func _ready() -> void:
 	
 	Global.credit_scroller.connect(slide_winner)
 	Global.art_showcase.connect(art_showcase)
-	if community_art:
-		community_art.modulate.a =0.0
+	
 	winner.visible=false
 	
 func slide_winner():
@@ -41,10 +40,7 @@ func slide_winner():
 func art_showcase():
 	if !community_art:
 		return
-	var tween =create_tween()
-	tween.tween_property(community_art,"modulate:a",1.0,1)
-	$GPUParticles2D.emitting=true
-	SoundQueue.play("res://Sounds/fettisfx.wav")
+	community_art.display()
 
 func winner_display(winner):
 	$Winner.visible = true

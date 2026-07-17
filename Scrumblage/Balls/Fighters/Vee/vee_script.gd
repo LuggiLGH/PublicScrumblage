@@ -61,29 +61,32 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var dmg = data["DAMAGE"]
 	var id = data["ID"]
+	var type = data["TYPE"]
 		
 	if health_manager.health>0:
 		## If we hit someone, apply burning status
-		if attacker==ball:
-			StatusEffectManager.set_effect(ball,victim,"BURNING",1,{"SOURCE":ball})
+		if attacker==ball and (id=="VEEGRAPPLE" or id == "Contact"):
+			StatusEffectManager.set_effect(ball,victim,"BURNING",10,{"SOURCE":ball})
 			## If id of damage is VEEGRAPPLE, do more burn damage
 			if id == "VEEGRAPPLE":
 				var dmg_bonus = data.get("MISC").get("BURN")
 				await get_tree().process_frame
 				if !is_instance_valid(victim):
 					return
-				StatusEffectManager.set_effect(ball,victim,"BURNING",dmg_bonus,{"SOURCE":ball})
-		
+				
 		## If we are hit and countering, grapple them
 		if victim==ball:
 			if behaviour_active==false:
 				return
-			if countering:
-				if attacker is BallBodyBase:
-					for thing in danger_zone.get_overlapping_bodies():
-						if thing.team==attacker.team and !thing.is_in_group("AntiGrapple") and !thing.is_in_group("AntiInteract"):
-							grapple(thing)
-							return
+			if countering and !type.has("STATUS_EFFECT"):
+				for thing in danger_zone.get_overlapping_bodies():
+					if !thing is BallBodyBase:
+						continue
+					if thing.team==ball.team:
+						continue
+					if !thing.is_in_group("AntiGrapple") and !thing.is_in_group("AntiInteract"):
+						grapple(thing)
+						return
 			meter_manager.gain_meter(dmg*1.2)
 		
 

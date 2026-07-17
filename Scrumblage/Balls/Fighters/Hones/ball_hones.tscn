@@ -412,7 +412,6 @@ ball = NodePath("..")
 
 [node name="SuperCast" type="AudioStreamPlayer2D" parent="." unique_id=270217070]
 stream = ExtResource("24_uuciw")
-area_mask = 0
 script = ExtResource("37_ialbp")
 dict_sound = Dictionary[String, AudioStream]({
 "Summer": ExtResource("38_n6g4x")
@@ -420,7 +419,6 @@ dict_sound = Dictionary[String, AudioStream]({
 
 [node name="SuperFire" type="AudioStreamPlayer2D" parent="." unique_id=2083929745]
 stream = ExtResource("25_ohd4v")
-area_mask = 0
 script = ExtResource("37_ialbp")
 dict_sound = Dictionary[String, AudioStream]({
 "Summer": ExtResource("40_5b3wk")
@@ -428,16 +426,13 @@ dict_sound = Dictionary[String, AudioStream]({
 
 [node name="BeginWarp" type="AudioStreamPlayer2D" parent="." unique_id=1262150667]
 stream = ExtResource("26_r4sxw")
-area_mask = 0
 
 [node name="Warp" type="AudioStreamPlayer2D" parent="." unique_id=1192652589]
 stream = ExtResource("27_b0jw2")
-area_mask = 0
 
 [node name="hello" type="AudioStreamPlayer2D" parent="." unique_id=351210560]
 stream = ExtResource("28_avei3")
 volume_db = -2.0
-area_mask = 0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

@@ -36,6 +36,8 @@ func tooth_appearance(newbool : bool):
 		cpu_particles_2d.emitting = true
 
 func _process(delta: float) -> void:
+	if !warp_check_timer:
+		return
 	var fill_ratio = 1.0 - (warp_check_timer.time_left / warp_check_timer.wait_time)
 	
 	value = fill_ratio * max_value

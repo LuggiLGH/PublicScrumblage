@@ -84,6 +84,8 @@ func clash_gain():
 var charge_hit_list=[]
 
 func hit_process(data):
+	if data["ID"]!="Trident":
+		return
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]

@@ -7,6 +7,8 @@ func _process(delta: float) -> void:
 		#visible = true
 	#else:
 		#visible = false
+	if !is_instance_valid(hones_ball):
+		return
 	if StatusEffectManager.get_effects(hones_ball).has("GRAPPLED"):
 		visible = true
 	else:

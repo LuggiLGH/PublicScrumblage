@@ -53,7 +53,15 @@ var colorInfo = {
 	"HONES":Color("009971")
 }
 
-
+func get_team_data(b1_name,b2_name):
+	var pair:Array = [b1_name,b2_name]
+	pair.sort()
+	
+	for i in TeamDictionary.teamData.keys():
+		i.sort()
+		if i[0]==pair[0] and i[1]==pair[1]:
+			return TeamDictionary.teamData[i]
+	return null
 
 
 

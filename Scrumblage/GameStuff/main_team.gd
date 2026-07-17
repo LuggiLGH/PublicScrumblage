@@ -262,10 +262,8 @@ func find_team_data(ball1_path, ball2_path):
 	#b2_name = b2_name[1]
 	
 	## Get team data combinations based off ids
-	for i in TeamDictionary.teamData.keys():
-		if i.has(b1_name) and i.has(b2_name):
-			return TeamDictionary.teamData[i]
-	return null
+	return TeamDictionary.get_team_data(b1_name,b2_name)
+	
 
 
 func intro_sequence():

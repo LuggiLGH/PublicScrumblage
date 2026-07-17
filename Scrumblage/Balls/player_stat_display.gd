@@ -33,7 +33,7 @@ func _ready():
 	ball.tree_exiting.connect(deactivate)
 	
 func deactivate():
-	modulate=Color("ababab")
+	modulate=Color("4d4d4db0")
 	
 func update_resistance(value):
 	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))

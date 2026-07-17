@@ -5,7 +5,6 @@ const BEANDOG_POOPY = preload("uid://bvmj6bumu5gku")
 const BEANDOG_SUPERPOOPY = preload("uid://crd0s4rdwbf0v")
 
 @onready var spawn_animation: AnimationPlayer = $"../SpawnAnimation"
-@onready var banner_animation = $"../BANNER/BannerAnimation"
 
 # make sure the following signals and variable are named exactly this. but its okay if they dont have these
 # raid mode is coded in a way that you can actually place normal ball characters into the boss res
@@ -40,7 +39,7 @@ var zoomy_check:bool=false
 func start_zoomies():
 	default.set_visual("Zoomy")
 	sc.set_base_stat("Ball.velocity",1300+900*(1.0-health_manager.health_scale()))
-	sc.set_base_stat("Ball.dodge_rate",0.5 + 0.5*(1.0-health_manager.health_scale()))
+	sc.set_base_stat("Ball.dodge_rate",0.5 + 0.35*(1.0-health_manager.health_scale()))
 	after_imager.active=true
 	zoomy_check=true
 	
@@ -101,7 +100,6 @@ func upd8():
 
 @onready var name_label: Label = $"../StatsUI/BossDisplay/BattleBar/Name"
 @onready var icon_abel: TextureRect = $"../StatsUI/BossDisplay/BattleBar/Icon"
-@onready var texture_rect_2: TextureRect = $"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/TextureRect2"
 
 func camera_shake(amount : float):
 	shake_camera.emit(amount)

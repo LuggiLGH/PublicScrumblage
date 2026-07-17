@@ -31,7 +31,6 @@ func set_counter(val):
 		
 
 func set_source(source):
-
 	ball_source=source
 	
 func on_leave():

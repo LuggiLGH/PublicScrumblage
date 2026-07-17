@@ -38,5 +38,5 @@ func heal():
 	var bodies = healing_zone.get_overlapping_bodies()
 	for i in bodies:
 		if i.team == ball.team and i.is_in_group("Main"):
-			StatusEffectManager.set_effect(ball,i,"HEALING",1)
+			StatusEffectManager.set_effect(ball.get_root_creator(),i,"HEALING",1)
 			scale_time= max(scale_time-1.5,0.0)

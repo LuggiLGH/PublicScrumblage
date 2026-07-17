@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://GameStuff/noiselight.gd" id="5_s5sym"]
 [ext_resource type="Texture2D" uid="uid://ppe2ljws0l8n" path="res://Assets/VS_2.png" id="6_j804y"]
 [ext_resource type="PackedScene" uid="uid://ytksf4py1d38" path="res://GameStuff/credit_scroller.tscn" id="7_2441o"]
-[ext_resource type="Texture2D" uid="uid://daw58hicgmrhf" path="res://Assets/Fetti.png" id="8_jx3cj"]
 [ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art_showcase.tscn" id="9_rxnok"]
 [ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="10_ah6jx"]
 
@@ -29,34 +28,6 @@ colors = PackedColorArray(0, 0, 0, 1, 0.20048258, 0.20048258, 0.20048258, 1, 0.5
 gradient = SubResource("Gradient_2cqfq")
 fill_from = Vector2(0.45982906, 0)
 fill_to = Vector2(0.47350428, 1)
-
-[sub_resource type="Gradient" id="Gradient_0kwm5"]
-offsets = PackedFloat32Array(0, 0.25449103, 0.5, 0.7754491, 1)
-colors = PackedColorArray(0.84759426, 0.09202937, 9.62615e-08, 1, 0.026952257, 0, 0.9379149, 1, 0.8028424, 0.002012828, 0.9697029, 1, 0.45681143, 0.73039854, 0, 1, 0.9, 0.69, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_24w15"]
-gradient = SubResource("Gradient_0kwm5")
-
-[sub_resource type="Curve" id="Curve_ppvn2"]
-_data = [Vector2(0, 0.15883672), 0.0, 0.0, 0, 0, Vector2(0.29500002, 0.22147655), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.2304252, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_yhgym"]
-curve = SubResource("Curve_ppvn2")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_otn1a"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(100, 1, 1)
-direction = Vector3(0, -1, 0)
-spread = 35.0
-initial_velocity_min = 400.0
-initial_velocity_max = 1200.0
-angular_velocity_min = -150.00002
-angular_velocity_max = 149.99998
-gravity = Vector3(0, 200, 0)
-scale_curve = SubResource("CurveTexture_yhgym")
-color_initial_ramp = SubResource("GradientTexture1D_24w15")
 
 [node name="VS" type="CanvasLayer" unique_id=1969733390]
 offset = Vector2(650, 650)
@@ -259,24 +230,7 @@ offset_right = 649.091
 offset_bottom = -459.42432
 scale = Vector2(1.1, 1.1)
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1181959564]
-z_index = 4096
-position = Vector2(-7.4999084, -657.4999)
-rotation = -3.1415925
-emitting = false
-amount = 35
-texture = ExtResource("8_jx3cj")
-lifetime = 2.0
-one_shot = true
-explosiveness = 0.8
-randomness = 0.3
-process_material = SubResource("ParticleProcessMaterial_otn1a")
-
 [node name="CommunityArt" parent="." unique_id=562241288 instance=ExtResource("9_rxnok")]
-offset_left = -657.5002
-offset_top = -463.49988
-offset_right = 397.49982
-offset_bottom = 540.5001
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("10_ah6jx")]
 offset_left = -823.0

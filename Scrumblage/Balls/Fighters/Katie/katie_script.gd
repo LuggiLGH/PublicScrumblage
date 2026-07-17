@@ -27,7 +27,7 @@ func hit_turret(target:BallBodyBase):
 		if target.stat_controller.get_stat("HealthManager.health")==null:
 			return
 		if target.stat_controller.get_stat("HealthManager.health")< target.stat_controller.get_stat("HealthManager.max_health"):
-			StatusEffectManager.set_effect(ball,target,"INSTAHEAL",heal_amount)
+			StatusEffectManager.set_effect(ball.get_root_creator(),target,"INSTAHEAL",heal_amount)
 			rotater.flipper()
 			#var dir = (target.global_position.direction_to(ball.global_position)).normalized()
 

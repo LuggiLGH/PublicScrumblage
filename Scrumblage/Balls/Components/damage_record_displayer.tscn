@@ -36,7 +36,11 @@ layout_mode = 2
 texture = ExtResource("1_qlvtx")
 expand_mode = 1
 
-[node name="Label" type="Label" parent="HBoxContainer" unique_id=1235952215]
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=1573214395]
+layout_mode = 2
+theme_override_constants/margin_right = 5
+
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer2" unique_id=1235952215]
 unique_name_in_owner = true
 light_mask = 32768
 layout_mode = 2

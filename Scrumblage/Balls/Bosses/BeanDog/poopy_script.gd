@@ -23,7 +23,7 @@ func trap(victim):
 	stacks-=1
 	scale-=scale_dec
 	sc.set_base_stat("Ball.ball_scale",scale)
-	StatusEffectManager.set_effect(ball,victim,"STINKY",1)
+	StatusEffectManager.set_effect(ball.get_root_creator(),victim,"STINKY",1)
 
 		
 	if stacks==0:

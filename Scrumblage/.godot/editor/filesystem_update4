@@ -1,10 +1,9 @@
-res://Balls/Effects/status_icon.tscn
 res://Balls/Effects/Petrify/petrify.gdshader
 res://Balls/Bosses/BeanDog/beandog_poopy.gdshader
 res://Balls/Fighters/Orwyn/Spells/BlackHole.gdshader
 res://Fonts/SketchFont.tres
 res://Balls/Fighters/Kordell/ball_kordell.tres
 res://GameStuff/main.gdshader
-res://Balls/Fighters/Hones/dragonLightning_script.gd
-res://Balls/Fighters/Hones/Hones_End/dragons/lightning/dragonLightning_script.gd
-res://Balls/Fighters/Hones/Hones_End/dragons/lightning/dragonLightning.tscn
+res://Balls/Fighters/Hones/Hones_End/super_hones.tscn
+res://Balls/Bosses/BeanDog/ballboss_beandog.tscn
+res://Balls/Bosses/BeanDog/beandog_script.gd
