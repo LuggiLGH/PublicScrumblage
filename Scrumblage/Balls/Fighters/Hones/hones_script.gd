@@ -6,7 +6,7 @@ extends BehaviourScript
 @onready var default_hurt: Sprite2D = $"../Visuals/Hurt/defaultHurt"
 @onready var sigil_a: Sprite2D = $"../Look/Marker2D/sigilA"
 @onready var sigil_b: Sprite2D = $"../Look/Marker2D/sigilB"
-@onready var icon_2: TextureRect = $"../StatsUI/BallStatDisplay/BattleBar/Icon2"
+@onready var icon_2: TextureRect = $"../StatsUI/BallStatDisplay/Box/BattleBar/Icon2"
 
 @onready var hones_ball: BallBodyBase = $".."
 @onready var rotater: Rotater = $"../Rotater"
@@ -31,9 +31,8 @@ extends BehaviourScript
 @onready var description: Label = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description"
 
 #tooth ui
-@onready var tooth_ui: Control = $"../StatsUI/BallStatDisplay/BattleBar/ToothUI"
-@onready var progress_bar: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/ToothUI/ProgressBar"
-@onready var control: Control = $"../StatsUI/BallStatDisplay/BattleBar/ToothUI/Control"
+@onready var tooth_ui: Control = $"../StatsUI/BallStatDisplay/Box/BattleBar/ToothUI"
+@onready var progress_bar: TextureProgressBar = $"../StatsUI/BallStatDisplay/Box/BattleBar/ToothUI/ProgressBar"
 
 var isWarping = false;
 var isCastingSuper = false
@@ -69,7 +68,7 @@ func _ready():
 	sigil_b.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	sigil_b.scale.y = 0.0
 	
-	if Global.skin_mode == "Summer":
+	if ball.skin == "Summer":
 		description.text =  "\"Aren't we here to relax...?!\""
 		$"../Visuals/ShadowAfterImage".texture = preload("uid://bemi784pmetxc")
 		

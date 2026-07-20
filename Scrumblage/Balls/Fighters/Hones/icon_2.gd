@@ -1,6 +1,5 @@
 extends "res://GameStuff/icon_skin_swapper.gd"
-@onready var hones_script: Node = $"../../../../HonesScript"
-@onready var hones_ball: BallBodyBase = $"../../../.."
+@onready var hones_ball: BallBodyBase = $"../../../../.."
 
 func _process(delta: float) -> void:
 	#if hones_script.behaviour_active == false:

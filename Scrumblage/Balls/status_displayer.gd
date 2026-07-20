@@ -1,7 +1,7 @@
 ## Node used to display icons for status effects and damage reductions/dodge chances
 
 extends Control
-@onready var ball_stat_display = $"../.."
+@onready var ball_stat_display = $"../../.."
 @onready var h_box_container = $HBoxContainer
 
 const STATUS_ICON = preload("uid://c75tekt7pawnr")

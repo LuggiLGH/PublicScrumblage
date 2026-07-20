@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cxfo0ihu6vcqm"]
 
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
-[ext_resource type="PackedScene" uid="uid://btndl1t8n4pg8" path="res://Balls/Bosses/BeanDog/boss_beandog.tscn" id="2_uwdm0"]
+[ext_resource type="PackedScene" uid="uid://xln54nh45s4q" path="res://Balls/Bosses/Catchan/ball_catchan.tscn" id="2_0so2k"]
 [ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="3_spedn"]
 [ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="4_0so2k"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="9_ow7tr"]
 [ext_resource type="Texture2D" uid="uid://dl262cyh6jwor" path="res://Assets/temp/export222.png" id="11_urx6i"]
 [ext_resource type="PackedScene" uid="uid://coks0d6e4j1vb" path="res://GameStuff/BossStuff/1V3/VSRaid.tscn" id="12_sfphy"]
+[ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="16_0so2k"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="20_axve2"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="21_umjpw"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="23_bgcgh"]
@@ -44,7 +45,7 @@ size = Vector2(2290.0764, 241.99992)
 
 [node name="MainRaid" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_h2w3j")
-boss_res = ExtResource("2_uwdm0")
+boss_res = ExtResource("2_0so2k")
 ball1a_res = ExtResource("3_spedn")
 ball1b_res = ExtResource("4_0so2k")
 ball1c_res = ExtResource("5_jttai")
@@ -213,6 +214,24 @@ debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 position = Vector2(759.9999, 1894)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
+
+[node name="BStatMarker" type="Marker2D" parent="Arena" unique_id=1011928008]
+unique_name_in_owner = true
+position = Vector2(-769, 358)
+scale = Vector2(1.175, 1.175)
+script = ExtResource("16_0so2k")
+
+[node name="BStatMarker2" type="Marker2D" parent="Arena" unique_id=1431775348]
+unique_name_in_owner = true
+position = Vector2(-769, 509)
+scale = Vector2(1.175, 1.175)
+script = ExtResource("16_0so2k")
+
+[node name="BStatMarker3" type="Marker2D" parent="Arena" unique_id=1181872885]
+unique_name_in_owner = true
+position = Vector2(-769, 662.00006)
+scale = Vector2(1.175, 1.175)
+script = ExtResource("16_0so2k")
 
 [node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
 position = Vector2(-135, 947)

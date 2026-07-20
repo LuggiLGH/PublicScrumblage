@@ -1,5 +1,5 @@
 extends "res://Balls/Fighters/Mandalyn/mandalyn_script.gd"
-var growth_amount=0.025
+var growth_amount=0.03
 
 func _ready():
 	super()
@@ -32,7 +32,10 @@ func hit_process(data):
 		if type.has("WEAPON") and fist_active==false:
 			increase_stack(val)
 		if id == "MandaMelee":
-			StatusEffectManager.set_effect(ball,victim,"STUNNED",1)
+			StatusEffectManager.set_effect(ball,victim,"STUNNED",1,{"SFXMUTE":true})
+	elif attacker==fist_ball:
+		if id == "FIST":
+			StatusEffectManager.set_effect(ball,victim,"STUNNED",0.5,{"SFXMUTE":true})
 	if attacker==fist_ball  and fist_active==true:
 		increase_stack(val)
 	

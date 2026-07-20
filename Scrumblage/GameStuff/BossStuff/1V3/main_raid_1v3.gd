@@ -71,7 +71,6 @@ var player3 : bool = true
 var player3_num : int = 2
 
 func _ready():
-	offseter = 150.0
 	Global.game_mode=Global.GAME_MODES.DUO
 	EventManager.round_time = 999
 	Global.team_fight = true
@@ -373,9 +372,9 @@ func setup_stats():
 	var counter := 0
 	var boss_stats
 	var bstats= get_tree().get_nodes_in_group("BStats")
-	var boss = get_tree().get_first_node_in_group("BossStat").get_node("DescriptionBox")
+	var boss = get_tree().get_first_node_in_group("BossStat").box.get_node("DescriptionBox")
 	for i in bstats:
-		i.get_node("DescriptionBox").visible = false
+		i.box.get_node("DescriptionBox").visible = false
 		
 	boss_stats=get_tree().get_first_node_in_group("BossStat")
 	
@@ -385,16 +384,14 @@ func setup_stats():
 		if boss_stats.custom_music_override_ender != "":
 			boss_music_end=boss_stats.custom_music_override_ender
 	
-	for i in get_tree().get_nodes_in_group("BStats"):
-		
-		if i.ball==boss_stats.ball:
-			i.visible=false
-			continue
-		
-		i.scale=Vector2(1,1)*1.15
-		i.position = b_stat_marker.position + Vector2(0,counter* offseter)
-		counter+=1
+	
+	var bstatlist = get_tree().get_nodes_in_group("BStats")
+	
+	%BStatMarker.set_target(bstatlist[0].box)
+	%BStatMarker2.set_target(bstatlist[1].box)
+	%BStatMarker3.set_target(bstatlist[2].box)
 
+	bstatlist[3].box.visible=false
 	boss_stats.position = Vector2(-55, -115)
 	
 	boss.position = Vector2(724, 1100)

@@ -1,7 +1,7 @@
 extends Mood
 var poof = load("res://Balls/Moods/MoodAssets/enigmatic_poof.tscn")
 var resource = load("res://Balls/Moods/MoodAssets/Enigmatic.png")
-var exit_position: Vector2
+
 var exit_direction: Vector2
 var count = 8
 

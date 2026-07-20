@@ -55,7 +55,7 @@ func hide(truefalse:bool):
 	ball.set_collision_layer_value(6,!truefalse)
 	ball.set_collision_layer_value(7,!truefalse)
 	
-@onready var build_rate = $"../StatsUI/BallStatDisplay/BattleBar/BuildRate"
+@onready var build_rate = $"../StatsUI/BallStatDisplay/Box/BattleBar/BuildRate"
 
 var meter_gain_rate =10
 var base_gain_rate=meter_gain_rate
@@ -73,7 +73,7 @@ func _physics_process(delta):
 		meter_manager.clear_meter()
 		create_pool()
 		
-@onready var void_duration = $"../StatsUI/BallStatDisplay/BattleBar/Duration"
+@onready var void_duration = $"../StatsUI/BallStatDisplay/Box/BattleBar/Duration"
 
 
 func create_pool():

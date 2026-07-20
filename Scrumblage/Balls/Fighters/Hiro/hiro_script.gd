@@ -63,7 +63,6 @@ func fire_ball():
 	var fs = newf.get_node("FireballScript")
 	fs.connected.connect(fhit.bind(newf))
 	newf.set_velocity(dir * 1050)
-@onready var lv: Label = $"../StatsUI/BallStatDisplay/BattleBar/LV"
 
 ## Update attributes based off level
 func level_up():
@@ -72,8 +71,8 @@ func level_up():
 	SoundQueue.play("res://Sounds/chiptune-fx-level-up_G_minor.wav", 0.9, 1)
 	HitstopManager.set_histop(0.65)
 	level += 1
-	if lv:
-		lv.text = "LV:" + str(level)
+	if %LV:
+		%LV.text = "LV:" + str(level)
 	if level == 2:
 		meter_manager.clear_meter()
 		sc.set_base_stat("WeaponHolder.scale", Vector2(1.35, 1.35))

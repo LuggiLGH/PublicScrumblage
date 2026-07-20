@@ -89,8 +89,8 @@ func start_intro(): # plays the animation
 	intro_finished.emit() # waits for the animation to finish before beginning the round
 	
 
-@onready var description: RichTextLabel = $"../StatsUI/BossDisplay/DescriptionBox/Description"
-@onready var description_2: RichTextLabel = $"../StatsUI/BossDisplay/DescriptionBox/Description2"
+@onready var description: RichTextLabel = $"../StatsUI/BossDisplay/Box/DescriptionBox/Description"
+@onready var description_2: RichTextLabel = $"../StatsUI/BossDisplay/Box/DescriptionBox/Description2"
 
 
 func upd8():
@@ -98,8 +98,8 @@ func upd8():
 	
 @onready var texture_rect: TextureRect = $"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect"
 
-@onready var name_label: Label = $"../StatsUI/BossDisplay/BattleBar/Name"
-@onready var icon_abel: TextureRect = $"../StatsUI/BossDisplay/BattleBar/Icon"
+@onready var name_label: Label = $"../StatsUI/BossDisplay/Box/BattleBar/Name"
+@onready var icon_abel: TextureRect = $"../StatsUI/BossDisplay/Box/BattleBar/Icon"
 
 func camera_shake(amount : float):
 	shake_camera.emit(amount)

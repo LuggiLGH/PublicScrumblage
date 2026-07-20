@@ -38,10 +38,10 @@ func _ready():
 	if ball.skin=="Default":
 		ball.data_transfer.connect(kiss_check)
 	elif ball.skin == "Summer":
-		$"../StatsUI/BallStatDisplay/Bowling".texture = load("res://Balls/Fighters/Phil/summerbowlingball.png")
-		$"../StatsUI/BallStatDisplay/Bleach".texture = load("res://Balls/Fighters/Phil/summerdetergent.png")
-		$"../StatsUI/BallStatDisplay/Shield".texture = load("res://Balls/Fighters/Phil/summershield.png")
-		$"../StatsUI/BallStatDisplay/Traffic".texture = load("res://Balls/Fighters/Phil/summerroadcone.png")
+		$"../StatsUI/BallStatDisplay/Box/Bowling".texture = load("res://Balls/Fighters/Phil/summerbowlingball.png")
+		$"../StatsUI/BallStatDisplay/Box/Bleach".texture = load("res://Balls/Fighters/Phil/summerdetergent.png")
+		$"../StatsUI/BallStatDisplay/Box/Shield".texture = load("res://Balls/Fighters/Phil/summershield.png")
+		$"../StatsUI/BallStatDisplay/Box/Traffic".texture = load("res://Balls/Fighters/Phil/summerroadcone.png")
 
 func kiss_check(data):
 	if data.get("ID","")=="KISSED":
@@ -236,10 +236,10 @@ func update_numbers():
 	bowlinglabel.text=str(item_pool[0]["STR"])
 	shieldlabel.text=str(item_pool[3]["STR"])
 
-@onready var bowlinglabel: Label = $"../StatsUI/BallStatDisplay/Bowling/Label"
-@onready var bleachlabel: Label = $"../StatsUI/BallStatDisplay/Bleach/Label"
-@onready var shieldlabel: Label = $"../StatsUI/BallStatDisplay/Shield/Label"
-@onready var trafficlabel: Label = $"../StatsUI/BallStatDisplay/Traffic/Label"
+@onready var bowlinglabel: Label = $"../StatsUI/BallStatDisplay/Box/BattleBar/Bowling/Label"
+@onready var bleachlabel: Label = $"../StatsUI/BallStatDisplay/Box/BattleBar/Bleach/Label"
+@onready var shieldlabel: Label = $"../StatsUI/BallStatDisplay/Box/BattleBar/Shield/Label"
+@onready var trafficlabel: Label = $"../StatsUI/BallStatDisplay/Box/BattleBar/Traffic/Label"
 
 
 

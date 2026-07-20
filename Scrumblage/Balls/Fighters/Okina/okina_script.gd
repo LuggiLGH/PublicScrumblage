@@ -44,7 +44,7 @@ func sfx_scrape():
 
 
 			
-@onready var cd: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/CD"
+@onready var cd: TextureProgressBar = $"../StatsUI/BallStatDisplay/Box/BattleBar/CD"
 
 func meter_scale():
 	return (meter_manager.meter/float(meter_manager.max_meter))

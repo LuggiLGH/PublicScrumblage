@@ -9,7 +9,6 @@ extends Node2D
 @onready var spawnpos_1 = $Spawnpos1
 @onready var spawnpos_2 = $Spawnpos2
 
-@onready var b_stat_marker = $BStatMarker
 
 @onready var vs_spawn_1 = $VS/VsSpawn1
 @onready var vs_spawn_2 = $VS/VsSpawn2
@@ -23,8 +22,7 @@ var TTS_WINS = preload("uid://d0xydcb1x07ug")
 var TIE = preload("uid://bw808d18mlm0")
 
 var sliding := false
-var offseter: float = 135.0
-var hor_offseter: float = 652
+
 var offsetter := 1000
 
 var quotes = []
@@ -83,15 +81,11 @@ func setup_players():
 
 @onready var arena: Node2D = $Arena
 func setup_stats():
-	var counter := 0
 
-	for i in get_tree().get_nodes_in_group("BStats"):
-		#i.reparent(arena)
-		i.global_position = b_stat_marker.global_position + Vector2(
-			counter % 2 * hor_offseter,
-			floor(counter / 2) * offseter
-		)
-		counter += 1
+	var bstatlist = get_tree().get_nodes_in_group("BStats")
+	
+	%BStatMarker.set_target(bstatlist[0].box)
+	%BStatMarker2.set_target(bstatlist[1].box)
 
 
 func setup_splash_arts(arts):

@@ -582,10 +582,10 @@ func hit_process(data):
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker == ball:
-	## Check if victim has a health manager, and if they do, check if they're alive
-		if victim.has_node("HealthManager"):
-			if victim.stat_controller.get_stat("HealthManager.health") <= 0:
-				return
+	### Check if victim has a health manager, and if they do, check if they're alive
+		#if victim.has_node("HealthManager"):
+			#if victim.stat_controller.get_stat("HealthManager.health") <= 0:
+				#return
 	## If hit someone with the weapon and dealt at least one damage while also not currently casting spells, scale
 		if dmg >= 0.1 && type == ["WEAPON", "CRYSTAL"] && !active:
 			## If the main opponent wasn't hit, only gain partial scaling
@@ -619,7 +619,7 @@ func partial_scale(meter_scale: float = 0.5) -> void:
 
 var max_stack_color: Color = Color.AQUA
 
-@onready var scale_label = $"../StatsUI/BallStatDisplay/BattleBar/Scale Hits"
+@onready var scale_label = $"../StatsUI/BallStatDisplay/Box/BattleBar/Scale Hits"
 
 ## Scaling when hitting enemy ball with weapon, makes spells stronger and meter gain faster
 func scale(meter_scale: float) -> void:

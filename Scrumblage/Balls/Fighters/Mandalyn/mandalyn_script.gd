@@ -15,6 +15,7 @@ func upd():
 
 func _ready():
 	super()
+	fist_ball.creator_ball=ball
 	ball.update_scale.connect(upd)
 	ball.team_setted.connect(fist_ball.set_team)
 	
@@ -140,6 +141,8 @@ func activate_fist():
 	
 	
 	while fist_ball.global_position.distance_to(ball.global_position) <= 65.0:
+		if !get_tree():
+			continue
 		await get_tree().process_frame
 	distance_check=true
 	

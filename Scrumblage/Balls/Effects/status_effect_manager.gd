@@ -30,6 +30,8 @@ var effected = {
 func get_balls_with_status(STATUSNAME:String):
 	var ball_list=[]
 	for i in effected.keys():
+		if !is_instance_valid(i):
+			continue
 		if effected[i].keys().has(STATUSNAME):
 			ball_list.append(i)
 	return ball_list

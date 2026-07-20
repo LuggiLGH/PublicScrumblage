@@ -7,7 +7,7 @@ extends BehaviourScript
 @onready var meter_manager = $"../MeterManager"
 
 
-var froggy_resource = load("res://Balls/Fighters/Hyla/ball_froggy.tscn")
+var froggy_resource = load("res://Balls/Fighters/Hyla/froggy.tscn")
 var stack:float=0
 var max_stack=20
 var time:float=0.0

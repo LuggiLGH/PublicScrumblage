@@ -333,18 +333,15 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "SMACKY THE TEMPLATE"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "SMACKY SMACK SMALL.
 THEN SMACK BIG!
 USE SMACKY AS TEMPLATE FOR MELEE FIGHTERS!"
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "Template"
-
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_cup65")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
@@ -375,17 +372,15 @@ grid_value = Vector2(-0.99310344, 0.9724138)
 modulate = Color(0.50980395, 0.50980395, 0.50980395, 1)
 text = "\"Arf arf arf!\""
 
-[node name="BossDisplay" parent="StatsUI" unique_id=1893175426 node_paths=PackedStringArray("meterbar", "health_chaser") instance=ExtResource("20_3x4kq")]
+[node name="BossDisplay" parent="StatsUI" unique_id=1893175426 instance=ExtResource("20_3x4kq")]
 offset_left = 164.0
 offset_top = -548.0
 offset_right = 204.0
 offset_bottom = -508.0
 custom_music_override = ExtResource("21_56bcb")
 custom_music_override_ender = "res://Balls/Bosses/BeanDog/kicked a beandog and celebrated.mp3"
-meterbar = NodePath("BattleBar/Meterbar")
-health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
 
-[node name="Description" parent="StatsUI/BossDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="1" unique_id=1737318353]
+[node name="Description" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="1" unique_id=1737318353]
 text = "[b]TOILET TIME![/b]
 Poops on the ground, slowing and damaging enemies who tread on it.
 [b]ZOOMIES[/b]
@@ -394,7 +389,7 @@ After pooping they gain a speed boost + dodge chance.
 Crits stinky targets for big damage."
 vertical_alignment = 1
 
-[node name="Description2" type="RichTextLabel" parent="StatsUI/BossDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="2" unique_id=1701922276]
+[node name="Description2" type="RichTextLabel" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="2" unique_id=1701922276]
 visible = false
 light_mask = 0
 layout_mode = 0
@@ -415,10 +410,10 @@ They gain a damage resistance up to 65% before chasing their own tail, rampaging
 [b]DEEP ROCK DIGTOSIS[/b] 
 As fighters body's fall into disrepair, they bury the remains"
 
-[node name="Name" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="3" unique_id=1322474825]
+[node name="Name" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="3" unique_id=1322474825]
 text = "BEANDOG!"
 
-[node name="Icon" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="4" unique_id=735791092]
+[node name="Icon" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="4" unique_id=735791092]
 texture = ExtResource("6_cup65")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1994337545]

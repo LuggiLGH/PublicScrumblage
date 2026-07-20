@@ -51,6 +51,7 @@ rotation_speed = 2.0
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_m4fp6")
 ball = NodePath("..")
+id = "Melee"
 
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_twsty")
@@ -78,7 +79,6 @@ health_component = NodePath("../HealthManager")
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("13_fyohf")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 1.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=2056518451]
 script = ExtResource("14_e7bar")
@@ -87,10 +87,10 @@ script = ExtResource("14_e7bar")
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("15_bexf6")]
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "SABLE THE "
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("9_dl1oc")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]

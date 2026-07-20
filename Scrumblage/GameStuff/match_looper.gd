@@ -1,6 +1,7 @@
 extends Node
-
+@export var loop_count:int=-1
 @export var loop_rounds : bool = false
+var count:int=0
 
 func _ready() -> void:
 	EventManager.winners.connect(check_winner)
@@ -17,10 +18,18 @@ func check_winner(winners):
 		for i in range(10):
 			if winner.contains(str(i)):
 				winner = winner.replace(str(i), "X")
-		print(str(winner, " Wins (",winners[0].get_node("HealthManager").health,"HP left)"))
+		if winners[0].get_node("HealthManager").health<=0:
+			print("Tie")
+		else:
+			print(str(winner, " Wins (",winners[0].get_node("HealthManager").health,"HP left)"))
 	else:
 		print("Tie")
+		
 	if loop_rounds:
+		if loop_count!=-1:
+			count+=1
+			if count >= loop_count:
+				return
 		get_tree().paused = true
 		HitstopManager.clear_hitstop()
 		HitstopManager.hitstopped=true

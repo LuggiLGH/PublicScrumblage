@@ -84,7 +84,7 @@ func windup_scaling():
 @onready var rocket_loop = $"../RocketLoop"
 
 
-@onready var fist_progress = $"../StatsUI/BallStatDisplay/BattleBar/FistProgress"
+@onready var fist_progress = $"../StatsUI/BallStatDisplay/Box/BattleBar/FistProgress"
 var thrust_count=3
 func _physics_process(delta):
 	if HitstopManager.hitstopped:

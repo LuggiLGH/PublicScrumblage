@@ -9,10 +9,11 @@ func _ready():
 	ball.queue_free()
 	
 func spawn_field():
-	var bath = bb.instantiate()
-	bath.str=str
-	bath.global_position=ball.global_position
-	bath.team=ball.team
-	bath.ball=ball
-	
-	ball.get_parent().add_child(bath)
+	if creator_script:
+		var bath = bb.instantiate()
+		bath.str=str
+		bath.global_position=ball.global_position
+		bath.team=ball.team
+		bath.ball=creator_script.ball
+		
+		ball.get_parent().add_child(bath)

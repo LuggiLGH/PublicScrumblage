@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://df152gwirwy4o"]
 
 [ext_resource type="Script" uid="uid://dnf2s7wt6ommw" path="res://GameStuff/community_art_showcase.gd" id="1_al4g0"]
-[ext_resource type="Texture2D" uid="uid://bsk3iy4qipqxp" path="res://Assets/temp/exportbj.png" id="2_al4g0"]
+[ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="2_oesil"]
 [ext_resource type="Texture2D" uid="uid://daw58hicgmrhf" path="res://Assets/Fetti.png" id="3_oesil"]
 
 [sub_resource type="SystemFont" id="SystemFont_ukoup"]
@@ -49,7 +49,6 @@ color_initial_ramp = SubResource("GradientTexture1D_24w15")
 [node name="Control" type="CanvasLayer" unique_id=853382217]
 layer = 5
 script = ExtResource("1_al4g0")
-active = false
 
 [node name="Control" type="Control" parent="." unique_id=1629927865]
 layout_mode = 3
@@ -84,7 +83,7 @@ offset_top = 16.0
 offset_right = 1349.0
 offset_bottom = 116.0
 scale = Vector2(1, 1.4)
-text = "ITEM RECOVERED!"
+text = "COMMUNITY SHOWCASE!!!"
 label_settings = SubResource("LabelSettings_10ktq")
 horizontal_alignment = 1
 
@@ -112,7 +111,7 @@ offset_left = 170.0
 offset_top = 5.0
 offset_right = 1382.0
 offset_bottom = 122.0
-text = "Arm of Abetamation"
+text = "sharbyte_the_artist"
 label_settings = SubResource("LabelSettings_ukoup")
 horizontal_alignment = 1
 
@@ -123,7 +122,7 @@ offset_left = 124.0
 offset_top = 22.0
 offset_right = 1179.0
 offset_bottom = 956.0
-texture = ExtResource("2_al4g0")
+texture = ExtResource("2_oesil")
 expand_mode = 2
 stretch_mode = 5
 

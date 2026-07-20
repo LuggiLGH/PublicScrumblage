@@ -4,6 +4,7 @@ var damage:float=0
 func _ready() -> void:
 	EventManager.attribute_damage.connect(register_damage)
 	%Label.text=str(damage)
+	await get_tree().process_frame
 	visible= Global.team_fight
 	
 func register_damage(_data):

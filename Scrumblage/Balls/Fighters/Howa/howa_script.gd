@@ -158,7 +158,7 @@ func assign_soul(victim):
 		return
 	soul.set_velocity(ball.global_position.direction_to(victim.global_position)*820.0)
 	
-@onready var soul_counter: Label = $"../StatsUI/BallStatDisplay/BattleBar/SoulCount"
+@onready var soul_counter: Label = $"../StatsUI/BallStatDisplay/Box/BattleBar/SoulCount"
 @onready var weapon_holder_2: Node2D = $"../Rotater/WeaponHolder2"
 @onready var afterimager: Node = $"../Rotater/WeaponHolder2/Afterimager"
 

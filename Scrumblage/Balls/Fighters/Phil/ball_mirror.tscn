@@ -47,6 +47,7 @@ rotation_speed = 2.0
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_w5gnr")
 ball = NodePath("..")
+id = "Contact"
 knockback = 35.0
 self_knockback = 25.0
 

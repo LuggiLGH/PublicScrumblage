@@ -48,7 +48,7 @@
 [ext_resource type="Texture2D" uid="uid://dv8od8d3quck1" path="res://Balls/Fighters/Hones/Summer/grabbed.png" id="33_ue4bw"]
 [ext_resource type="Texture2D" uid="uid://bnm03xrg1kcte" path="res://Balls/Fighters/Hones/uiToothGlow.png" id="35_dre2v"]
 [ext_resource type="Script" uid="uid://f6qsypubafkf" path="res://Balls/Fighters/Hones/progress_bar.gd" id="35_yr6jh"]
-[ext_resource type="Script" uid="uid://bem4an5qo5n8q" path="res://Balls/Fighters/Hones/generic_sound_swapper.gd" id="37_ialbp"]
+[ext_resource type="Script" uid="uid://bem4an5qo5n8q" path="res://Balls/Components/generic_sound_swapper.gd" id="37_ialbp"]
 [ext_resource type="AudioStream" uid="uid://c2bn8qh1djhd1" path="res://Balls/Fighters/Hones/Summer/hydra/castSuper.ogg" id="38_n6g4x"]
 [ext_resource type="AudioStream" uid="uid://byga1a5mokihy" path="res://Balls/Fighters/Hones/Summer/hydra/superFire.wav" id="40_5b3wk"]
 
@@ -92,6 +92,7 @@ script = ExtResource("1_w47kp")
 bounce_speed_boost = 320.0
 
 [node name="HonesScript" type="Node" parent="." unique_id=802057626]
+unique_name_in_owner = true
 script = ExtResource("2_oayfs")
 
 [node name="GainHit" type="Node" parent="HonesScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
@@ -114,6 +115,7 @@ script = ExtResource("6_b0jw2")
 meter_manager = NodePath("../../MeterManager")
 
 [node name="warpCheckTimer" type="Timer" parent="HonesScript" unique_id=696813216]
+unique_name_in_owner = true
 wait_time = 5.0
 script = ExtResource("7_pvjew")
 
@@ -288,24 +290,23 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "HONES THE SKELETON"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "Warps to the enemy's backside with a temporary critboosted knife.
 Summons Dragon Lightning on full meter, triggering more warps on hit."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Luggi"
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_vbfjh")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("10_wkabw")
 })
 
-[node name="Icon2" type="TextureRect" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=390593468]
-visible = false
+[node name="Icon2" type="TextureRect" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=390593468]
 light_mask = 0
 layout_mode = 0
 offset_left = -24.0
@@ -320,7 +321,7 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("33_ue4bw")
 })
 
-[node name="ToothUI" type="Control" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="5" unique_id=549909424]
+[node name="ToothUI" type="Control" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="5" unique_id=549909424]
 anchors_preset = 0
 offset_left = 411.0
 offset_top = 14.0
@@ -328,12 +329,12 @@ offset_right = 541.0
 offset_bottom = 144.0
 pivot_offset = Vector2(55, 55)
 
-[node name="ProgressBar" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/BattleBar/ToothUI" unique_id=973407458]
+[node name="ProgressBar" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/Box/BattleBar/ToothUI" unique_id=973407458]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 26.0
-offset_right = 103.0
-offset_bottom = 186.0
+offset_left = 61.0
+offset_top = 31.0
+offset_right = 128.0
+offset_bottom = 191.0
 scale = Vector2(0.5, 0.5)
 value = 50.0
 fill_mode = 3
@@ -341,13 +342,9 @@ texture_under = ExtResource("32_dre2v")
 texture_progress = ExtResource("33_s8hoh")
 script = ExtResource("35_yr6jh")
 
-[node name="Control" type="Control" parent="StatsUI/BallStatDisplay/BattleBar/ToothUI" unique_id=944352856]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="StatsUI/BallStatDisplay/BattleBar/ToothUI/Control" unique_id=531407689]
-position = Vector2(52, 67)
+[node name="ToothParticles" type="CPUParticles2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/ToothUI" unique_id=531407689]
+unique_name_in_owner = true
+position = Vector2(77, 72)
 scale = Vector2(0.505, 0.5)
 emitting = false
 amount = 4
@@ -359,8 +356,9 @@ scale_amount_curve = SubResource("Curve_yr6jh")
 color = Color(0, 1, 0.48333335, 0.98039216)
 color_ramp = SubResource("Gradient_ue4bw")
 
-[node name="ToothFull" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar/ToothUI/Control" unique_id=2122413931]
-position = Vector2(53, 66)
+[node name="ToothFull" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/ToothUI" unique_id=2122413931]
+unique_name_in_owner = true
+position = Vector2(78, 71)
 scale = Vector2(0.505, 0.5)
 texture = ExtResource("33_s8hoh")
 
@@ -410,16 +408,18 @@ you somethin' later?\""
 script = ExtResource("23_xa4s0")
 ball = NodePath("..")
 
-[node name="SuperCast" type="AudioStreamPlayer2D" parent="." unique_id=270217070]
+[node name="SuperCast" type="AudioStreamPlayer2D" parent="." unique_id=270217070 node_paths=PackedStringArray("ball")]
 stream = ExtResource("24_uuciw")
 script = ExtResource("37_ialbp")
+ball = NodePath("..")
 dict_sound = Dictionary[String, AudioStream]({
 "Summer": ExtResource("38_n6g4x")
 })
 
-[node name="SuperFire" type="AudioStreamPlayer2D" parent="." unique_id=2083929745]
+[node name="SuperFire" type="AudioStreamPlayer2D" parent="." unique_id=2083929745 node_paths=PackedStringArray("ball")]
 stream = ExtResource("25_ohd4v")
 script = ExtResource("37_ialbp")
+ball = NodePath("..")
 dict_sound = Dictionary[String, AudioStream]({
 "Summer": ExtResource("40_5b3wk")
 })

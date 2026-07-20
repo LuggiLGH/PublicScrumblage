@@ -66,6 +66,7 @@ angular_damp_mode = 1
 script = ExtResource("1_prg5t")
 velocity = 525.0
 bounce_speed_boost = 300.0
+skin = "Summer"
 
 [node name="TsumiScript" type="Node" parent="." unique_id=295797837]
 script = ExtResource("2_n4k4t")
@@ -181,41 +182,38 @@ script = ExtResource("18_qulqa")
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=824293210 instance=ExtResource("19_d5bkh")]
 
-[node name="Folder" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(824293210, 624450934) index="0" unique_id=281327603]
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(824293210, 624450934) index="0" unique_id=281327603]
 texture = ExtResource("21_pf3nm")
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(824293210, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(824293210, 624450934) index="1" unique_id=1921250255]
 text = "TSUMI & SKETCH THE ARTISTS"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(824293210, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(824293210, 624450934) index="3" unique_id=794553254]
 text = "Draws temporary doodle clones of fighters he's faced.
 Meter fills faster throughout the match as he gains more inspiration."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "BrodTsumi"
-
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_5ewtr")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("7_56p7p")
 })
 
-[node name="Count" type="Label" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=1196784314]
+[node name="Count" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="6" unique_id=1196784314]
 process_mode = 3
 z_index = 1
 layout_mode = 0
-offset_left = 558.0
-offset_top = 56.0
-offset_right = 728.0
-offset_bottom = 126.0
+offset_left = 541.0
+offset_top = 40.350006
+offset_right = 711.0
+offset_bottom = 110.350006
 pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "10"
 label_settings = SubResource("LabelSettings_8ngd8")
 vertical_alignment = 1
 
-[node name="Weapon" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="1" unique_id=1135084513]
+[node name="Weapon" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="7" unique_id=1135084513]
 process_mode = 3
-position = Vector2(518, 76)
+position = Vector2(501, 60.349976)
 scale = Vector2(0.175, 0.175)
 texture = ExtResource("25_gulf4")
 

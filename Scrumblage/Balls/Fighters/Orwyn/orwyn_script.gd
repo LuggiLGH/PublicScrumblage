@@ -20,7 +20,7 @@ const BLACK_HOLE = preload("uid://b0doarpa4u1jf")
 @onready var rocket_launcher = $"../Rotater3/WeaponHolder/RocketLauncher"
 @onready var rocket_launcher_2 = $"../Rotater3/WeaponHolder/RocketLauncher2"
 
-var meter_rate=2.0
+var meter_rate=2
 var addition_rate_max=6
 @onready var sword_orbiter = $"../SwordOrbiter"
 
@@ -32,9 +32,9 @@ var spells = {
 	"SEQUENCE":["3"]},
 	#
 	###MAGIC MISSILES STRONG
-	2:{"COST":40,
-	"CALLABLE":magic_missile_big,
-	"SEQUENCE":["3","3","3"]},
+	#2:{"COST":40,
+	#"CALLABLE":magic_missile_big,
+	#"SEQUENCE":["3","3","3"]},
 	
 	##Flamethrower
 	3:{"COST":30,
@@ -47,9 +47,9 @@ var spells = {
 	"SEQUENCE":["2","2","2"]},
 	#
 	###Bubble
-	5:{"COST":20,
-	"CALLABLE":bubble,
-	"SEQUENCE":["3","3"]},
+	#5:{"COST":20,
+	#"CALLABLE":bubble,
+	#"SEQUENCE":["3","3"]},
 	#
 	###FREEZE
 	6:{"COST":70,
@@ -62,9 +62,9 @@ var spells = {
 	"SEQUENCE":["4"]},
 	#
 	####Sword big
-	8:{"COST":30,
-	"CALLABLE":energy_sword_big,
-	"SEQUENCE":["4"]},
+	#8:{"COST":30,
+	#"CALLABLE":energy_sword_big,
+	#"SEQUENCE":["4"]},
 	
 	9:{"COST":50,
 	"CALLABLE":black_hole_spell,
@@ -207,7 +207,7 @@ func weak_heal():
 	StatusEffectManager.set_effect(ball,ball,"HEALING",10)
 
 	
-@onready var lv = $"../StatsUI/BallStatDisplay/BattleBar/LV"
+@onready var lv = $"../StatsUI/BallStatDisplay/Box/BattleBar/LV"
 
 func _physics_process(delta):
 	if HitstopManager.hitstopped:

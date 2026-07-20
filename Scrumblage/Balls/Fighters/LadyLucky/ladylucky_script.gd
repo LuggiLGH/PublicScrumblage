@@ -1,10 +1,7 @@
 extends BehaviourScript
 const BXTRA_LUCKY = preload("uid://dynicxtol1mta")
 var lucky_health_manager:HealthManager
-@onready var health_chaser: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/Healthbar2/HealthChaser"
-@onready var healthbar: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/Healthbar2/Healthbar"
-@onready var frailbar: TextureProgressBar = $"../StatsUI/BallStatDisplay/BattleBar/Healthbar2/Healthbar/Frail"
-@onready var health_label: Label = $"../StatsUI/BallStatDisplay/BattleBar/Healthbar2/Healthbar/HealthLabel"
+@onready var healthbar = %Healthbar
 @onready var health_manager: HealthManager = $"../HealthManager"
 @onready var spot_light: PointLight2D = $"../SpotLight"
 var luckySpawned:bool = false
@@ -120,16 +117,16 @@ func on_death():
 	await HitstopManager.resume
 
 func health_setted():
-	healthbar.max_value=lucky_health_manager.max_health
-	frailbar.max_value=lucky_health_manager.max_health
-	health_chaser.max_value=lucky_health_manager.max_health
-	health_chaser.value=lucky_health_manager.max_health
+	%Healthbar.max_value=lucky_health_manager.max_health
+	%Frail.max_value=lucky_health_manager.max_health
+	%Frail.max_value=lucky_health_manager.max_health
+	%HealthChaser.value=lucky_health_manager.max_health
 
 
 func health_changed(health):
-	healthbar.value=health
+	%Healthbar.value=health
 	var integer_health:int = health
-	health_label.text=str(integer_health)
+	%HealthLabel.text=str(integer_health)
 
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
@@ -156,7 +153,7 @@ func hit_process(data:Dictionary):
 func _process(_delta):
 	if luckySpawned == false:
 		return
-	health_chaser.value=max(healthbar.value,health_chaser.value-0.15)
+	%HealthChaser.value=max(%Healthbar.value,%HealthChaser.value-0.15)
 	if spotComboTimer > 0:
 		spotComboTimer -= _delta*20
 	if spotComboTimer <= 0:
@@ -174,6 +171,6 @@ func status_visual(callable_str,value):
 
 func purple_bar(value):
 	if value == -1:
-		frailbar.value=0.0
+		%Frailbar.value=0.0
 	else:
-		frailbar.value=min(value,healthbar.value)
+		%Frailbar.value=min(value,%Healthbar.value)

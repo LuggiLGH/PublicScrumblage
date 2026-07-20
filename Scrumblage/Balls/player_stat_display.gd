@@ -5,18 +5,19 @@ class_name BStatDisplay
 @onready var hit_processor:HitProcessor=$"../../HitProcessor"
 @onready var health_manager:HealthManager=$"../../HealthManager"
 @onready var meter_manager:MeterManager=$"../../MeterManager"
-@onready var healthbar:Node = $BattleBar/Healthbar/Healthbar
-@onready var frailbar:Node = $BattleBar/Healthbar/Frail
+@export var box:Node2D
+@export var healthbar:Node
+@export var frailbar:Node
 @export var meterbar:Node
 @export var health_chaser:TextureProgressBar
 @export var status_displayer: Control
-@onready var overhealth: TextureProgressBar = $BattleBar/Healthbar/Overhealth
-
-@onready var armor: TextureProgressBar = $BattleBar/Healthbar/Armor
+@export var overhealth: TextureProgressBar 
+@export var armor: TextureProgressBar
 
 signal max_health
 signal readied
 
+var default_color:Color=Color("00b88a")
 func group_add():
 	add_to_group("BStats")
 	
@@ -34,16 +35,8 @@ func _ready():
 	
 func deactivate(node):
 	if node==ball:
-		var dup = $DescriptionBox.duplicate(1)
-		var dup2 = $BattleBar.duplicate(1)
-		get_tree().get_first_node_in_group("Arena").add_child(dup)
-		get_tree().get_first_node_in_group("Arena").add_child(dup2)
-		dup.scale = scale
-		dup2.scale = scale
-		dup.global_position=$DescriptionBox.global_position
-		dup2.global_position=$BattleBar.global_position
-		dup.modulate=Color("4d4d4db0")
-		dup2.modulate=Color("4d4d4db0")
+		box.deactivate()
+	
 	
 func update_resistance(value):
 	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))
@@ -61,11 +54,11 @@ func health_setted():
 
 func _update_bar_color():
 	if not hit_processor.immune:
-		healthbar.tint_progress = Color("00b88a")
+		healthbar.tint_progress = default_color
 
 
 func purple_bar(value):
-	$BattleBar/Healthbar.purple_bar(value)
+	$Box/BattleBar/Healthbar.purple_bar(value)
 
 func meter_change(value):
 	meterbar.value = value

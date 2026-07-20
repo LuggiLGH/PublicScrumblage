@@ -22,5 +22,6 @@ func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var critcheck = data["CRIT"]
-	if attacker==ball:
+	var id = data["ID"]
+	if attacker==ball and id == "Contact":
 		StatusEffectManager.set_effect(ball,victim,"ELECTRO",2)

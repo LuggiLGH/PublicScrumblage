@@ -20,8 +20,6 @@ func _ready():
 	await loop_pause()
 	Global.game_mode=Global.GAME_MODES.FFA
 	Global.team_fight = true
-	hor_offseter+=85*2
-	offseter+=22*2
 	
 	EventManager.round_time=123
 	
@@ -77,18 +75,16 @@ func setup_stats():
 	var counter := 0
 
 	for i in get_tree().get_nodes_in_group("BStats"):
-		i.get_node("DescriptionBox").visible = false
+		i.box.get_node("DescriptionBox").visible = false
 		
-	for i in get_tree().get_nodes_in_group("BStats"):
-		
-		#i.reparent(arena)
-		i.scale=Vector2(1,1)*1.2
-		i.global_position = b_stat_marker.global_position + Vector2(
-			floor(counter / 2) * hor_offseter,
-			counter % 2 * offseter
-		)
-		counter += 1
-
+	var bstatlist = get_tree().get_nodes_in_group("BStats")
+	
+	for i in bstatlist:
+		print(i.ball)
+	%BStatMarker.set_target(bstatlist[0].box)
+	%BStatMarker2.set_target(bstatlist[1].box)
+	%BStatMarker3.set_target(bstatlist[2].box)
+	%BStatMarker4.set_target(bstatlist[3].box)
 
 func setup_splash_arts(arts):
 	if arts.size() < 2:

@@ -51,11 +51,10 @@ func get_random_position_in_arena(starting_position: Vector2) -> Vector2:
 		var random_factor: float = randf()
 		return last_segment_start.lerp(last_segment_end, random_factor)
 	else:
-		# Fallback if no path could be calculated (e.g., starting position is invalid or no collisions)
-		# This might need more robust error handling depending on game logic
+		# Fallback if no path could be calculated
 		print("Warning: Path calculation failed, returning starting position.")
 		return starting_position
-
+		
 func _calculate_path(start_point: Vector2, initial_direction: Vector2, max_bounces: int) -> Array:
 	var path_segments: Array = []
 	var current_position: Vector2 = start_point
@@ -63,35 +62,32 @@ func _calculate_path(start_point: Vector2, initial_direction: Vector2, max_bounc
 	var world = get_viewport().world_2d
 	var space = world.direct_space_state
 	var ray_length: float = 1500.0
-
 	for _i in range(max_bounces + 1):
 		var ray_end: Vector2 = current_position + current_direction * ray_length
-		var query = PhysicsRayQueryParameters2D.create(current_position, ray_end)
-		query.collision_mask = (1 << 16) | (1 << 0) # layers 17 and 1
-
+		var query := PhysicsRayQueryParameters2D.create(current_position, ray_end)
+		query.collision_mask = (1 << 16) | (1 << 0)
 		var result = space.intersect_ray(query)
 
 		if result:
 			var hit_point: Vector2 = result.position
 			var normal: Vector2 = result.normal
 
-			# Bias the hit point away from the wall towards the center of the arena
-			var towards_center: Vector2 = current_position.direction_to(Global.center)
-			var wall_bias_factor: float = abs(normal.dot(towards_center.normalized())) # Ensure towards_center is normalized
-			var offset_strength: float = 12.0 * wall_bias_factor
-			hit_point = hit_point + towards_center.normalized() * offset_strength
+			var towards_center = (Global.center - hit_point).normalized()
+			var wall_bias_factor = abs(normal.dot(towards_center))
+			var offset_strength = 12.0 * wall_bias_factor
 
+			var biased_point = hit_point + towards_center * offset_strength
+			if (biased_point - hit_point).dot(normal) < 0.0:
+				biased_point = hit_point + normal * 4.0
+			hit_point = biased_point
 			path_segments.append([current_position, hit_point])
-
-			# Calculate the next direction by bouncing off the wall
 			current_direction = current_direction.bounce(normal).normalized()
-			current_position = hit_point
+			current_position = hit_point + current_direction * 0.5
 		else:
-			# No hit, the ray went to the edge of the arena or an open space
-			path_segments.append([current_position, current_position + current_direction * ray_length])
-			break # Exit the loop as we've reached the arena boundary or an open space
-
+			path_segments.append([current_position, current_position])
+			break
 	return path_segments
+
 
 ## Get closest ball aligned with a given direction from a global position
 func closest_to_dir(_ball,dir,world_position,ignore_teammates=true):
@@ -126,7 +122,7 @@ func can_act(ball:BallBodyBase):
 	return ball.enabled
 
 ## Get direction to closest ball
-func dir_closest_ball(ball,default_val =Vector2.ZERO):
+func dir_closest_ball(ball,default_val =Vector2.ZERO)->Vector2:
 	if get_tree()==null:
 		return default_val
 	var group = get_tree().get_nodes_in_group("Main").duplicate()
@@ -150,7 +146,6 @@ func dir_closest_ball(ball,default_val =Vector2.ZERO):
 		return default_val
 
 	var future_pos = closest.global_position
-
 	return ball.global_position.direction_to(future_pos)
 
 ## Get closest ball to ball

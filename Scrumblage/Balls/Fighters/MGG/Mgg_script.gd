@@ -5,7 +5,7 @@ var counter=0.0
 var shot_count=20
 var current_shoots = 0
 var bullet_res = load("res://Balls/Fighters/MGG/MggBullet.tscn")
-@onready var cd = $"../StatsUI/BallStatDisplay/BattleBar/CD"
+@onready var cd = $"../StatsUI/BallStatDisplay/Box/BattleBar/CD"
 @onready var hit_processor = $"../HitProcessor"
 
 var rot_lock=null

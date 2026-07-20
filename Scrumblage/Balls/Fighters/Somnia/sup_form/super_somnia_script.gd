@@ -42,4 +42,4 @@ func flash():
 
 
 func sleep_text():
-	lv.text="IMP COUNT: "+str(floor(imp_count))
+	%LV.text="IMP COUNT: "+str(floor(imp_count))

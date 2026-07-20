@@ -108,6 +108,9 @@ vertical_alignment = 1
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("9_ou1vn")]
 ball = NodePath("..")
 
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+visible = false
+
 [node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
 hurt_switch = false
 

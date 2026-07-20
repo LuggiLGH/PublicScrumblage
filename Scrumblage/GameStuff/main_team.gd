@@ -47,8 +47,7 @@ func _ready():
 	await loop_pause()
 	Global.game_mode = Global.GAME_MODES.DUO
 	EventManager.round_time = 123
-	hor_offseter += 75
-	offseter += 22
+
 	Global.team_fight = true
 
 	$VS.visible = true
@@ -74,6 +73,8 @@ func setup_players():
 		add_child(b)
 		b.set_team(1)
 		p1a["BALL"] = b
+		if !ball1b_res:
+			b.global_position =(spawnpos_1a.global_position+spawnpos_1b.global_position)/2.0
 
 	if ball1b_res:
 		var b = ball1b_res.instantiate()
@@ -81,6 +82,8 @@ func setup_players():
 		add_child(b)
 		b.set_team(1)
 		p1b["BALL"] = b
+		if !ball1a_res:
+			b.global_position =(spawnpos_1a.global_position+spawnpos_1b.global_position)/2.0
 
 	if ball2a_res:
 		var b = ball2a_res.instantiate()
@@ -88,6 +91,8 @@ func setup_players():
 		add_child(b)
 		b.set_team(2)
 		p2a["BALL"] = b
+		if !ball2b_res:
+			b.global_position =(spawnpos_2a.global_position+spawnpos_2b.global_position)/2.0
 
 	if ball2b_res:
 		var b = ball2b_res.instantiate()
@@ -95,6 +100,9 @@ func setup_players():
 		add_child(b)
 		b.set_team(2)
 		p2b["BALL"] = b
+		if !ball2a_res:
+			b.global_position =(spawnpos_2a.global_position+spawnpos_2b.global_position)/2.0
+
 
 
 func setup_stats():
@@ -119,14 +127,16 @@ func setup_stats():
 				dont_hide=true
 				
 		if dont_hide==false:
-			list[i].get_node("DescriptionBox").visible = false
-		#list[i].reparent(arena)
-		list[i].scale = Vector2(1, 1) * 1.1
-		list[i].global_position = b_stat_marker.global_position + Vector2(
-			(counter / 2) * hor_offseter,
-			floor(counter % 2) * offseter
-		)
-		counter += 1
+			list[i].box.get_node("DescriptionBox").visible = false
+		
+		if i==0:
+			%BStatMarker.set_target(list[i].box)
+		elif i==1:
+			%BStatMarker2.set_target(list[i].box)
+		elif i==2:
+			%BStatMarker3.set_target(list[i].box)
+		elif i==3:
+			%BStatMarker4.set_target(list[i].box)
 
 
 func setup_splash_arts(arts):
@@ -134,7 +144,7 @@ func setup_splash_arts(arts):
 	if team1_is_solo():
 		arts[0].reparent(flame_left)
 		arts[0].rotation = -flame_left.rotation
-		arts[0].global_position = vs_spawn_1a.global_position
+		arts[0].global_position = vs_spawn_1a.global_position+Vector2(0,110)
 		if arts[0].alignment_chart:
 			arts[0].alignment_chart.global_position = $VS/Left/ACMarker.global_position
 	else:
@@ -433,7 +443,7 @@ func winner_display():
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(2)
 
-	await get_tree().create_timer(3.4).timeout
+	await get_tree().create_timer(2.7).timeout
 	Global.art_showcase.emit()
 
 

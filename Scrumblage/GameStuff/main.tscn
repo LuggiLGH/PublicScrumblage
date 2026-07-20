@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://2dtcw8lokrkp" path="res://Balls/Fighters/Raylah/ball_raylah.tscn" id="2_es2f0"]
-[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="3_es2f0"]
+[ext_resource type="PackedScene" uid="uid://den6nmn8ht1lo" path="res://Balls/Fighters/Howa/ball_howa.tscn" id="2_dnuga"]
+[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="3_dnuga"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_dnuga"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="13_es2f0"]
+[ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="14_es2f0"]
 [ext_resource type="PackedScene" uid="uid://g0mkg3jdl6rv" path="res://GameStuff/VSSolo.tscn" id="15_82xsv"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="16_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="16_82xsv"]
@@ -100,8 +101,8 @@ _data = {
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_es2f0")
-ball2_res = ExtResource("3_es2f0")
+ball1_res = ExtResource("2_dnuga")
+ball2_res = ExtResource("3_dnuga")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=174541411]
 script = ExtResource("4_0xn6e")
@@ -267,8 +268,15 @@ position = Vector2(759.9999, 1508)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
-[node name="BStatMarker" type="Marker2D" parent="." unique_id=263952029]
-position = Vector2(8, 876.07635)
+[node name="BStatMarker" type="Marker2D" parent="Arena" unique_id=1146257228]
+unique_name_in_owner = true
+position = Vector2(-639, 280)
+script = ExtResource("14_es2f0")
+
+[node name="BStatMarker2" type="Marker2D" parent="Arena" unique_id=919126951]
+unique_name_in_owner = true
+position = Vector2(5, 280)
+script = ExtResource("14_es2f0")
 
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
 position = Vector2(325, 477)

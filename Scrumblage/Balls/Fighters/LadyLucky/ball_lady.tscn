@@ -223,62 +223,74 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 offset_right = 652.48706
 scale = Vector2(0.8661099, 1)
 text = "LADY&LUCKY THE CO-HOSTS"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "Landing attacks sets the other one up for a stunning follow-up.
 Their kisses heal the weaker one."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Ari"
 
-[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="1" unique_id=368834551]
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="1" unique_id=368834551]
 offset_left = 98.0
 offset_right = 465.0
 texture_under = ExtResource("21_aihf8")
 texture_progress = ExtResource("21_aihf8")
 
-[node name="HealthChaser" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="0" unique_id=656825114]
+[node name="HealthChaser" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="0" unique_id=656825114]
 texture_under = ExtResource("22_cla7j")
 texture_progress = ExtResource("22_cla7j")
 
-[node name="Frail" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="1" unique_id=1096384234]
+[node name="Frail" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="1" unique_id=1096384234]
 texture_progress = ExtResource("22_cla7j")
 
-[node name="Overhealth" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="2" unique_id=138407658]
+[node name="Overhealth" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="2" unique_id=138407658]
 texture_progress = ExtResource("22_cla7j")
 
-[node name="Armor" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="3" unique_id=192653395]
+[node name="Armor" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="3" unique_id=192653395]
 texture_progress = ExtResource("22_cla7j")
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="4" unique_id=1875357996]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="4" unique_id=1875357996]
 texture_progress = ExtResource("22_cla7j")
 
-[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="0" unique_id=1229604741]
-offset_left = 14.0
-offset_top = -11.0
-offset_right = 136.0
-offset_bottom = 47.0
+[node name="HealthLabel" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar/Healthbar" index="0" unique_id=1229604741]
+offset_left = 13.0
+offset_top = -12.0
+offset_right = 135.0
+offset_bottom = 52.0
+text = "50"
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("23_46bnx")
 
-[node name="Healthbar2" type="Control" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="5" unique_id=57181995]
+[node name="Healthbar2" type="Control" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="5" unique_id=57181995]
 anchors_preset = 0
-offset_left = 234.0
-offset_top = -6.0
-offset_right = 274.0
-offset_bottom = 34.0
+offset_left = 526.0
+offset_top = 142.0
+offset_right = 566.0
+offset_bottom = 182.0
 
-[node name="HealthChaser" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar2" unique_id=972184850]
+[node name="Frail" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar2" unique_id=1876350308]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 84.0
-offset_top = 11.0
-offset_right = 564.0
-offset_bottom = 97.0
+offset_left = -211.0
+offset_top = -135.0
+offset_right = 269.0
+offset_bottom = -49.0
+texture_progress = ExtResource("22_cla7j")
+tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
+
+[node name="HealthChaser" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar2" unique_id=972184850]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -211.0
+offset_top = -135.0
+offset_right = 269.0
+offset_bottom = -49.0
 step = 0.01
 value = 100.0
 texture_under = ExtResource("22_cla7j")
@@ -286,33 +298,29 @@ texture_progress = ExtResource("22_cla7j")
 tint_under = Color(0.13870001, 0.18145, 0.19, 1)
 tint_progress = Color(0.76, 0.1368, 0.33414662, 1)
 
-[node name="Weapons" type="Node2D" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar2/HealthChaser" unique_id=1862711102]
-position = Vector2(5.0000005, 4.0000005)
+[node name="Weapons" type="Node2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar2/HealthChaser" unique_id=1862711102]
+position = Vector2(-79, -6.9999995)
 rotation = 0.13677461
+scale = Vector2(0.99999994, 0.99999994)
 
-[node name="Healthbar" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar2" unique_id=1998295036]
+[node name="Healthbar" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar2" unique_id=1998295036]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 84.0
-offset_top = 11.0
-offset_right = 564.0
-offset_bottom = 97.0
+offset_left = -211.0
+offset_top = -135.0
+offset_right = 269.0
+offset_bottom = -49.0
 value = 100.0
 texture_progress = ExtResource("22_cla7j")
 tint_progress = Color(0, 0.72, 0.54, 1)
 
-[node name="Frail" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar2/Healthbar" unique_id=1876350308]
+[node name="HealthLabel" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar2/Healthbar" unique_id=1880515844]
+unique_name_in_owner = true
 layout_mode = 0
-offset_right = 480.0
-offset_bottom = 86.0
-texture_progress = ExtResource("22_cla7j")
-tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
-
-[node name="HealthLabel" type="Label" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar2/Healthbar" unique_id=1880515844]
-layout_mode = 0
-offset_left = 14.0
-offset_top = -11.0
-offset_right = 136.0
-offset_bottom = 47.0
+offset_left = 6.0
+offset_top = -10.0
+offset_right = 128.0
+offset_bottom = 48.0
 text = "50"
 label_settings = ExtResource("24_xid3f")
 horizontal_alignment = 1
@@ -334,7 +342,7 @@ scale = Vector2(0.9, 0.9)
 texture = ExtResource("26_ex2kh")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.29913846, 0.09032708, 0.5739984, 1)
+modulate = Color(0.46571928, 0.117186375, 0.54434615, 1)
 grid_value = Vector2(0.49655172, 1.0068965)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

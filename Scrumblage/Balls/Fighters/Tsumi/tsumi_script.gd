@@ -20,7 +20,7 @@ var timer=0.0
 var count:float=1
 var base_count:float=1
 var health_start=10
-@onready var count_label = $"../StatsUI/BallStatDisplay/BattleBar/Icon/Count"
+@onready var count_label = $"../StatsUI/BallStatDisplay/Box/BattleBar/Count"
 var my_stuff = {}
 var stuff_time = {}
 

@@ -44,6 +44,7 @@ func hit_process(data):
 	var flame_meter_gain = 2.5
 	var type = data["TYPE"]
 	var dmg = data["DAMAGE"]
+	var id = data["ID"]
 	if victim.is_in_group("AntiInteract"):
 		return
 	if spawn_list.has(attacker) :
@@ -54,8 +55,9 @@ func hit_process(data):
 			meter_manager.gain_meter(flame_meter_gain*victim.get_value_scale())
 				
 	elif attacker==ball:
-		fireball_orbiter.rotation_speed*=-1.0
-		spin_trigger()
+		if id=="Melee":
+			fireball_orbiter.rotation_speed*=-1.0
+			spin_trigger()
 	#elif victim==ball:
 		#for i in range(dmg):
 			#remove_fireball()

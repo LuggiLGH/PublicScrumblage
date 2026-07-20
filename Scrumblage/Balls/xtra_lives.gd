@@ -1,5 +1,5 @@
 extends Node2D
-@export var stat_controller:Control
+@export var stat_controller:Node
 var ball:BallBodyBase
 
 @onready var heart: Node2D = $Heart
