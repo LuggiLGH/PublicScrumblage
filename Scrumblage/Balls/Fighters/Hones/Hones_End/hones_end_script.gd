@@ -1,10 +1,10 @@
 extends "res://Balls/Fighters/Hones/hones_script.gd"
 # orb
-@onready var orb_ui = $"../StatsUI/BallStatDisplay/BattleBar/Orb"
+@onready var orb_ui = $"../StatsUI/BallStatDisplay/Box/BattleBar/Orb"
 
 # selected dragon
-@onready var dragon_ui = $"../StatsUI/BallStatDisplay/BattleBar/Dragon"
-@onready var dragon_cast = $"../StatsUI/BallStatDisplay/BattleBar/Dragon/DragonCast"
+@onready var dragon_ui = $"../StatsUI/BallStatDisplay/Box/BattleBar/Dragon"
+@onready var dragon_cast = $"../StatsUI/BallStatDisplay/Box/BattleBar/Dragon/DragonCast"
 
 # HONES END
 @onready var aura = $"../Visuals/Aura"
