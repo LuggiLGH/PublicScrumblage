@@ -83,10 +83,11 @@ func status_check(data):
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
+	var type = data["TYPE"]
 	if !attacker == ball or victim.is_in_group("AntiInteract"):
 		return
 	
-	if aggroMode: # if aggromode is on, turn it off after refunding meter
+	if aggroMode && type == ["WEAPON"]: # if aggromode is on, turn it off after refunding meter
 		meter_manager.gain_meter(20 * victim.get_value_scale())
 		aggroModeController = false
 
