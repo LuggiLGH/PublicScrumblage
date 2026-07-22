@@ -170,7 +170,6 @@ func warp(enemy : BallBodyBase): #the actual teleport
 	aggroMode = true
 	blade_afterimager.active=true
 	aggro_timer.start()
-	
 	var minDist = 196
 	if ball == enemy:
 		minDist=0
@@ -183,6 +182,7 @@ func warp(enemy : BallBodyBase): #the actual teleport
 	await get_tree().physics_frame
 	if is_instance_valid(enemy):
 		ball.global_position = enemy.global_position + offSet
+	%WeaponHitbox.ignore_tick.clear()
 	ball.stat_controller.set_base_stat("Ball.freeze", false)
 	
 	# change weapon angle to cone | commented out

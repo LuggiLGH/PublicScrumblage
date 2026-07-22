@@ -9,6 +9,7 @@ func _ready():
 	sleep_gain=1
 	form_speed=780
 	form_rr=8
+	sleep_amount=2
 	
 func gain_sleep(value):
 	imp_count+=value
@@ -22,6 +23,7 @@ func hit_process(data:Dictionary):
 	if spawn_list.has(attacker):
 		StatusEffectManager.set_effect(ball,victim,"SLEEPING",0.75)
 		ParticleSpawner._spawn_particle_effect(SOMNI_POOF,attacker.global_position)
+		SoundQueue.play("res://Balls/Fighters/Somnia/sup_form/shh.wav")
 		attacker.queue_free()
 	return
 

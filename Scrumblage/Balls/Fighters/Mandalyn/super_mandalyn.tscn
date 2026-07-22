@@ -195,7 +195,7 @@ crit_chance = 0.0
 [node name="HealthManager" type="Node2D" parent="." unique_id=1723394857 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("22_ai7j6")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 150.0
+max_health = 125.0
 
 [node name="Calm" type="Node2D" parent="." unique_id=1072487154 node_paths=PackedStringArray("ball")]
 script = ExtResource("23_4f1v2")

@@ -231,6 +231,7 @@ script = ExtResource("10_ohd4v")
 rotater = NodePath("../..")
 
 [node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("11_r4sxw")]
+unique_name_in_owner = true
 position = Vector2(51.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")

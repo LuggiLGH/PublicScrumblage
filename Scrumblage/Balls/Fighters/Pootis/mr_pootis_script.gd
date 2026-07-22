@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 		if !super_charging:
 			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1.2)))
 			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.5)))
-			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,5.5))
+			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,4.5))
 		else:
 			sc.set_base_stat("ContactDamager.contact_damage",0.0)
 			sc.set_base_stat("ContactDamager.knockback",1)

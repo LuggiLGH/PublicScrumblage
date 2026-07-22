@@ -42,7 +42,6 @@
 [ext_resource type="AudioStream" uid="uid://dk6srl0dminnl" path="res://Balls/Fighters/Hanate/Sounds/name_hanate.wav" id="36_mp6jf"]
 [ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="36_xnnf1"]
 [ext_resource type="Texture2D" uid="uid://hsschdbhhwwn" path="res://Balls/Fighters/Hanate/Textures/Default/HanateVS_Super.png" id="37_5tenb"]
-[ext_resource type="PackedScene" uid="uid://bswgwnt11dnq2" path="res://Balls/Components/VSAfter.tscn" id="37_c6prj"]
 [ext_resource type="Texture2D" uid="uid://dbfnb3fxko5g2" path="res://Balls/Fighters/Hanate/Textures/Default/HanateVS.png" id="38_gqmgg"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="40_vfp45"]
 
@@ -250,6 +249,13 @@ angular_damp_mode = 1
 script = ExtResource("1_tlwq3")
 velocity = 700.0
 bounce_speed_boost = 420.0
+
+[node name="StatsUI_BallStatDisplay_DescriptionBox_FolderDescription#Parallax2D" type="Parallax2D" parent="." unique_id=106708000]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(300, 300)
+autoscroll = Vector2(20, 10)
+repeat_times = 8
+follow_viewport = false
 
 [node name="HanateScript" type="Node" parent="." unique_id=454580055]
 script = ExtResource("2_878xu")
@@ -865,45 +871,31 @@ offset_right = -83.0
 offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Folder" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="0" unique_id=281327603]
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="0" unique_id=281327603]
 modulate = Color(0.027200002, 0.055973336, 0.16, 1)
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="1" unique_id=1921250255]
 text = "COSMIC MAGE HANATE"
 
-[node name="FolderDescription" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="2" unique_id=579873522]
+[node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="2" unique_id=579873522]
 modulate = Color(0.25937644, 0.38157278, 0.8233597, 1)
 clip_children = 2
 
-[node name="Parallax2D" type="Parallax2D" parent="StatsUI/BallStatDisplay/DescriptionBox/FolderDescription" index="0" unique_id=106708000]
-scroll_scale = Vector2(0, 0)
-repeat_size = Vector2(300, 300)
-autoscroll = Vector2(20, 10)
-repeat_times = 8
-follow_viewport = false
-
-[node name="Sprite2D" type="Sprite2D" parent="StatsUI/BallStatDisplay/DescriptionBox/FolderDescription/Parallax2D" unique_id=982707099]
-texture = ExtResource("36_16jx6")
-
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
 text = "At full meter, she will cast one of 3 random spells. Starts at max power."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-self_modulate = Color(0.55, 0.9699999, 1, 1)
-text = "SoniverseU"
-
-[node name="BBBack" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="0" unique_id=170438548]
+[node name="BBBack" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="0" unique_id=170438548]
 modulate = Color(1.4369954, 1.0466723, 0.4187615, 1)
 
-[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=368834551]
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=368834551]
 tint_under = Color(0, 0, 0, 1)
 tint_progress = Color(0.100000024, 1, 0.985, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="2" unique_id=634706039]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="2" unique_id=634706039]
 metadata/_edit_use_anchors_ = true
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.1
@@ -933,19 +925,17 @@ offset_top = 252.0
 offset_right = 651.0
 offset_bottom = 252.0
 
-[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="0" unique_id=561303567]
-position = Vector2(-42, 509.56946)
-scale = Vector2(1.065, 1.065)
+[node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
+offset_left = -626.0
+offset_top = -268.0
+offset_right = 831.0
+offset_bottom = 1752.4111
 texture = ExtResource("37_5tenb")
 
-[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1609705451]
-offset_left = -653.0
-offset_top = -289.0725
-offset_right = 568.0
-offset_bottom = 1401.0
-texture = ExtResource("37_5tenb")
+[node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="1" unique_id=140278074]
+position = Vector2(574, 750.41113)
 
-[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=1574032586]
+[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1574032586]
 offset_left = -647.0
 offset_top = -267.0
 offset_right = 548.14197
@@ -953,10 +943,8 @@ offset_bottom = 1297.0
 texture = ExtResource("38_gqmgg")
 expand_mode = 3
 
-[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="1" unique_id=576310533 instance=ExtResource("37_c6prj")]
-visible = false
-position = Vector2(607.0002, 795)
-scale = Vector2(1.06, 1.06)
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
+position = Vector2(-52, 482.41113)
 texture = ExtResource("37_5tenb")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
@@ -972,6 +960,9 @@ grid_value = Vector2(0, 0.46206897)
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.14999998, 0.81583333, 1, 1)
 text = "\"Couldn't handle me like this, could you...\""
+
+[node name="StatsUI_BallStatDisplay_DescriptionBox_FolderDescription_Parallax2D#Sprite2D" type="Sprite2D" parent="." unique_id=982707099]
+texture = ExtResource("36_16jx6")
 
 [node name="Aggresive" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
 script = ExtResource("34_o8y5i")

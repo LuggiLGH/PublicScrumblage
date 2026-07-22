@@ -78,9 +78,10 @@ active = false
 ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.04
-shrink_scale = 0.1
+shrink_scale = 0.01
 duration = 1.0
 starting_a = 1.0
+ending_a = 1.0
 
 [node name="GainHit" type="Node" parent="SomniaScript" unique_id=1914710767 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("5_ojkvk")
@@ -198,7 +199,7 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("25_q7pe7")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 150.0
+max_health = 125.0
 overhealth = null
 armor = null
 
@@ -226,8 +227,7 @@ modulate = Color(0.14117648, 0.043137256, 0.13333334, 1)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 modulate = Color(0.972549, 0.91764706, 0.61960787, 1)
-text = "Falling under her gaze puts you to sleep, setting you up for a critical strike from her nasty club.
-Her demon form is incorporeal."
+text = "Summons dream imps that stab you to sleep."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "A dream turned endless nightmare."
@@ -275,30 +275,36 @@ texture = null
 
 [node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=1609705451 instance=ExtResource("30_agjti")]
 layout_mode = 0
-offset_left = 569.47375
-offset_top = 337.89478
-offset_right = 1570.4738
-offset_bottom = 1756.8948
-scale = Vector2(1.1, 1.1)
+offset_left = 910.5264
+offset_top = 198.94739
+offset_right = 1911.5264
+offset_bottom = 1617.9474
 
-[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect" index="0" unique_id=561303567]
-position = Vector2(-43.052734, 243.3158)
+[node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect" index="1" unique_id=1609705451]
+offset_left = -846.316
+offset_top = -549.48975
+offset_right = 610.684
+offset_bottom = 1470.9214
+scale = Vector2(1.155, 1.155)
 texture = ExtResource("31_37420")
 
-[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect" index="2" unique_id=1609705451]
-offset_left = -545.2632
-offset_top = -658.9474
-offset_right = 474.73682
-offset_bottom = 1144.2106
-texture = ExtResource("31_37420")
-
-[node name="WhiteFlash" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect/DefaultFormRect" index="0" unique_id=594661801]
+[node name="WhiteFlash" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect/SuperFormRect" index="0" unique_id=594661801]
 modulate = Color(1, 1, 1, 0)
 
-[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect" index="3" unique_id=1574032586]
-offset_top = -325.26315
-offset_bottom = 1162.7368
+[node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect/SuperFormRect" index="1" unique_id=140278074]
+position = Vector2(498.31567, 902.0429)
+
+[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect" index="2" unique_id=1574032586]
+offset_left = -917.8949
+offset_top = -225.2792
+offset_right = 149.47351
+offset_bottom = 1262.7208
 texture = ExtResource("30_xwu5e")
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect" index="3" unique_id=561303567]
+position = Vector2(-383.67896, 335.78802)
+scale = Vector2(1.155, 1.155)
+texture = ExtResource("31_37420")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.84106743, 0.78188777, 0.1368298, 1)
