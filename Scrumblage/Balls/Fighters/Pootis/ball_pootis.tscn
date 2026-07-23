@@ -234,7 +234,7 @@ delay_time = 5.25
 script = ExtResource("4_ircr1")
 active = false
 ball = NodePath("../..")
-visual = NodePath("../../Visuals")
+visual = NodePath("")
 
 [node name="MeterAutogain" type="Node" parent="MrPootisScript" unique_id=1960722897 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("5_a7knl")
@@ -268,6 +268,62 @@ texture = ExtResource("8_lmy5w")
 expand_mode = 1
 stretch_mode = 4
 script = ExtResource("9_riju5")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("9_hcq3t")]
+ball = NodePath("..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("9_dr71p")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("16_7heit")
+})
+
+[node name="Charge" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1855065474]
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("13_ircr1")
+script = ExtResource("18_7heit")
+locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("18_lmy5w")
+})
+
+[node name="Grapple" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=1987892849]
+visible = false
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("14_r8ct7")
+script = ExtResource("18_7heit")
+
+[node name="Glasses" type="Node2D" parent="Visuals/Default/Grapple" unique_id=1544364902 node_paths=PackedStringArray("ball")]
+visible = false
+z_index = 1
+script = ExtResource("20_riju5")
+ball = NodePath("")
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/Default/Grapple/Glasses" unique_id=1025607178]
+position = Vector2(-170.66667, -106.66667)
+texture = ExtResource("15_v8n7y")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals/Default/Grapple/Glasses" unique_id=475372025]
+position = Vector2(117.33333, -154.66667)
+texture = ExtResource("16_083c4")
+
+[node name="GrappleTaunt" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="3" unique_id=880428581]
+visible = false
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("9_dr71p")
+script = ExtResource("18_7heit")
+locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("16_7heit")
+})
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("10_h4puv")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
 
 [node name="SuperBoom" type="Area2D" parent="." unique_id=1862090076 node_paths=PackedStringArray("ball")]
 top_level = true
@@ -317,63 +373,6 @@ crit_multiplier = 1.5
 [node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_huhrs")
 ball = NodePath("..")
-
-[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("9_hcq3t")]
-ball = NodePath("..")
-
-[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-scale = Vector2(0.375, 0.375)
-texture = ExtResource("9_dr71p")
-dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("16_7heit")
-})
-
-[node name="Charge" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=435230310]
-visible = false
-scale = Vector2(0.375, 0.375)
-texture = ExtResource("13_ircr1")
-script = ExtResource("18_7heit")
-locked_visual = true
-dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("18_lmy5w")
-})
-
-[node name="Grapple" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=550716538]
-visible = false
-scale = Vector2(0.375, 0.375)
-texture = ExtResource("14_r8ct7")
-script = ExtResource("18_7heit")
-
-[node name="Glasses" type="Node2D" parent="Visuals/Default/Grapple" unique_id=583015153 node_paths=PackedStringArray("ball")]
-visible = false
-z_index = 1
-script = ExtResource("20_riju5")
-ball = NodePath("../../../..")
-
-[node name="Sprite2D" type="Sprite2D" parent="Visuals/Default/Grapple/Glasses" unique_id=1010602074]
-position = Vector2(-170.66667, -106.66667)
-texture = ExtResource("15_v8n7y")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Visuals/Default/Grapple/Glasses" unique_id=1107232912]
-position = Vector2(117.33333, -154.66667)
-texture = ExtResource("16_083c4")
-
-[node name="GrappleTaunt" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="3" unique_id=1487632044]
-visible = false
-scale = Vector2(0.375, 0.375)
-texture = ExtResource("9_dr71p")
-script = ExtResource("18_7heit")
-locked_visual = true
-dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("16_7heit")
-})
-
-[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-scale = Vector2(0.375, 0.375)
-texture = ExtResource("10_h4puv")
-
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
 
 [node name="PootisPoint" type="Node2D" parent="." unique_id=382583132]
 process_mode = 3

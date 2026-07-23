@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://s7g4fbabk0mn" path="res://Balls/Fighters/Mandalyn/mandalynhurt_super.png" id="9_u1uqk"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="10_jkpag"]
 [ext_resource type="Texture2D" uid="uid://blonoh0sjcbba" path="res://Balls/Fighters/Mandalyn/mandalynhurt_summer.png" id="11_iytvj"]
-[ext_resource type="Script" uid="uid://cuf3rfnp8u3ld" path="res://Balls/Bosses/Catchan/traildrawer.gd" id="12_1rac3"]
+[ext_resource type="Script" uid="uid://cuf3rfnp8u3ld" path="res://Balls/Components/traildrawer.gd" id="12_1rac3"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="12_rnpyu"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="13_owpwk"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="14_5fd8b"]
@@ -258,6 +258,15 @@ offset_left = 604.0
 offset_top = 330.0
 offset_right = 604.0
 offset_bottom = 330.0
+
+[node name="WhiteFlash" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" parent_id_path=PackedInt32Array(1609705451, 1609705451) index="0" unique_id=594661801]
+visible = false
+
+[node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" parent_id_path=PackedInt32Array(1609705451, 1609705451) index="1" unique_id=140278074]
+position = Vector2(728, 1006.41113)
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
+position = Vector2(-84, 577)
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.89733064, 0.8273311, 0.064336866, 1)

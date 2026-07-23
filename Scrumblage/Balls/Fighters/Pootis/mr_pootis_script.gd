@@ -10,9 +10,14 @@ func _ready() -> void:
 	super()
 	looper.trigger.connect(charge)
 	ball.bounce_wall.connect(slam_check)
+	EventManager.critter.connect(crit_check)
+
+func crit_check(vall):
+	if vall==ball and charging:
+		can_crit=false
 	
 var charge_time:float=0.0
-
+var can_crit:bool=true
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
@@ -21,7 +26,10 @@ func _physics_process(delta: float) -> void:
 		if !super_charging:
 			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1.2)))
 			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.5)))
-			sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,4.5))
+			if can_crit:
+				sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,4.5))
+			else:
+				sc.set_base_stat("ContactDamager.crit_chance",0)
 		else:
 			sc.set_base_stat("ContactDamager.contact_damage",0.0)
 			sc.set_base_stat("ContactDamager.knockback",1)
@@ -37,7 +45,6 @@ func _physics_process(delta: float) -> void:
 			sc.set_base_stat("BOOM.knockback",700*(1.0-boom_value))
 			if boom_value>=1:
 				sc.set_base_stat("ExplodeHitbox.active",false)
-			
 			
 var charge_dmg = 10
 var charge_velo = 1700
@@ -82,11 +89,11 @@ func clear_grapple():
 
 @onready var pootis_point: Node2D = $"../PootisPoint"
 @onready var default: Node2D = $"../Visuals/Default"
-
+signal grapple_signal
 func grapple(victim):
 	if grappling!=null:
 		return
-	
+	grapple_signal.emit()
 	looper.active=false
 	looper.timer=0.0
 	SoundQueue.play("res://Sounds/hurt_sfx.wav")
@@ -236,7 +243,7 @@ func free_grabbed():
 @onready var meter_manager: MeterManager = $"../MeterManager"
 @onready var meter_autogain: Node = $MeterAutogain
 
-
+signal charge_signal
 
 func charge():
 	if charging or grappling:
@@ -245,6 +252,7 @@ func charge():
 	if meter_manager.is_full():
 		meter_manager.set_meter(65)
 		super_charging=true
+		can_crit=true
 		$AfterImager.delay = 0.01
 		$AfterImager.duration = 0.5
 		$AfterImager.starting_a = 0.9
@@ -252,6 +260,7 @@ func charge():
 		sc.set_base_stat("HitProcessor.immune",true)
 	else:
 		
+		charge_signal.emit()
 		sc.set_base_stat("HitProcessor.damage_scale",0.5)
 		$AfterImager.delay = 0.03
 		$AfterImager.duration = 0.25
@@ -273,7 +282,7 @@ func charge():
 	ball.set_velocity(dir*charge_velo)
 	
 	#sc.set_base_stat("HitProcessor.damage_scale",0.5)
-	
+var charge_slowdown=40
 func uncharge():
 	
 	charging=false

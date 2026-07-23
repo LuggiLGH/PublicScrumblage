@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gho44"]
 [ext_resource type="Script" uid="uid://doxq8rso6rydx" path="res://Balls/Fighters/Hong/hrock_script.gd" id="2_ngio3"]
-[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_niwfk"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_g870x"]
 [ext_resource type="Texture2D" uid="uid://dq8iva06pm6jx" path="res://Balls/Fighters/Hong/RockOutline.png" id="5_ngio3"]
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_18mf3"]
@@ -165,10 +164,6 @@ color_ramp = SubResource("Gradient_anmf2")
 
 [node name="RockScript" type="Node" parent="." unique_id=1793087243]
 script = ExtResource("2_ngio3")
-
-[node name="HitProcessor" type="Node" parent="." unique_id=996111440 node_paths=PackedStringArray("ball")]
-script = ExtResource("4_niwfk")
-ball = NodePath("..")
 
 [node name="WeaponHitbox" parent="." unique_id=1327119416 node_paths=PackedStringArray("ball") instance=ExtResource("5_g870x")]
 scale = Vector2(1.2, 1.2)

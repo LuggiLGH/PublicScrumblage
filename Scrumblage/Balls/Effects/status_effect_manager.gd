@@ -77,7 +77,11 @@ func delay_emit(data):
 func _create_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary):
 	if !is_instance_valid(ball):
 		return null
-	var effect:StatusEffect = effect_list[type].instantiate()
+	var effect:StatusEffect
+	if effect_list.has(type):
+		effect = effect_list[type].instantiate()
+	else:
+		effect = load(type).instantiate()
 	if effect.check_apply(ball)==false:
 		return null
 	

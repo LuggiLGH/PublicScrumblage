@@ -128,7 +128,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 [node name="PointLight2D" type="PointLight2D" parent="VisionRotater" unique_id=639722101]
 z_index = -1
 position = Vector2(992.49994, -5.666667)
-scale = Vector2(2.7730496, 3)
+scale = Vector2(2.773, 4.752)
 color = Color(0.0653085, 0.18839464, 0.10315644, 1)
 energy = 0.6
 blend_mode = 1
@@ -136,7 +136,7 @@ range_item_cull_mask = 32
 texture = ExtResource("14_owskq")
 
 [node name="Area2D" type="Area2D" parent="VisionRotater" unique_id=392973005]
-scale = Vector2(3, 3)
+scale = Vector2(3, 4.752)
 collision_layer = 0
 collision_mask = 64
 
@@ -246,11 +246,18 @@ label_settings = SubResource("LabelSettings_436jm")
 vertical_alignment = 1
 
 [node name="BBBack" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="1" unique_id=170438548]
-modulate = Color(0.54901963, 0.1764706, 0.27058825, 1)
+modulate = Color(0.6174663, 0.030600592, 0.3352912, 1)
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=368834551]
 tint_under = Color(0.14117648, 0.043137256, 0.13333334, 1)
 tint_progress = Color(0.8401228, 0.23810571, 0.41612285, 1)
+
+[node name="HealthChaser" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="0" unique_id=656825114]
+tint_under = Color(0.14117648, 0.043137256, 0.13333334, 1)
+tint_progress = Color(0.9714928, 0.5998148, 0.6814805, 1)
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="4" unique_id=1875357996]
+tint_progress = Color(0.99384445, 0.42603537, 0.5754867, 1)
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=1728433949]
 texture = ExtResource("8_kugco")
@@ -320,8 +327,9 @@ position = Vector2(-142, 1078)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" index="1" unique_id=316822069]
 modulate = Color(0.47843137, 0.68235296, 1, 1)
-text = "“You’re not waking up
-from this!”"
+text = "“YAWN!
+I’m not satisfied yet.
+AGAIN!”"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

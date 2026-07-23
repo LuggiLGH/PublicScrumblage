@@ -16,7 +16,7 @@ var bump_tween:Tween
 var resetter :float=35
 var combo_extend=0.0
 var combo_length=0.12
-
+var max_level=5
 func gain_progress(value):
 	#print(value)
 	value-=(0.85*value*pow((current_rank)/5.0,2))
@@ -24,13 +24,15 @@ func gain_progress(value):
 	
 	combo_extend=combo_length
 	progress=min(progress+value,100)
-	if current_rank<5 and progress>=100:
+	var prev_rank=current_rank
+	if current_rank<max_level and progress>=100:
 		current_rank+=1
 		progress=resetter
 		update_rank_symbol()
 		rank_up_sound()
 	update_ranks_visuals()
-	baller.data_transfer.emit({"ID":"UPDATE_COMBO","RANK":current_rank})
+	if current_rank!=prev_rank:
+		baller.data_transfer.emit({"ID":"UPDATE_COMBO","RANK":current_rank})
 	
 	if bump_tween:
 		bump_tween.kill()
@@ -44,6 +46,8 @@ func hurted(val):
 
 func lose_progress(value):
 	progress-=value
+	
+	var prev_rank=current_rank
 	if progress<=0.0:
 		if current_rank > 1:
 			current_rank-=1
@@ -55,7 +59,9 @@ func lose_progress(value):
 			delete()
 			return
 	update_ranks_visuals()
-	baller.data_transfer.emit({"ID":"UPDATE_COMBO","RANK":current_rank})
+	
+	if current_rank!=prev_rank:
+		baller.data_transfer.emit({"ID":"UPDATE_COMBO","RANK":current_rank})
 
 func rank_up_sound():
 	match current_rank:

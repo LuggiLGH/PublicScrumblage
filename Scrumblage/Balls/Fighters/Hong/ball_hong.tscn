@@ -516,29 +516,29 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
-[node name="Folder" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=281327603]
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=281327603]
 texture = ExtResource("24_kggl3")
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 scale = Vector2(0.975, 1)
 text = "HONG THE ARMAMENT DEVIL"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "On full meter she weapon swaps and triggers an ability.
 Combos increases swap rate."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "TyrantRaveEX / DexterKW"
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "DexterKW"
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_awuvj")
 
-[node name="Hat" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=573717957 node_paths=PackedStringArray("ball")]
+[node name="Hat" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/Icon" index="0" unique_id=1406133737 node_paths=PackedStringArray("ball")]
 position = Vector2(78, 47)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("10_ek1x4")
 script = ExtResource("11_e1ktj")
-ball = NodePath("../../../../..")
+ball = NodePath("../../../../../..")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 offset_left = 1332.0

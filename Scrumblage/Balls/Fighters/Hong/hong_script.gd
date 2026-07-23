@@ -27,29 +27,30 @@ func update_skin():
 		%TFlash.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
 		%TFlash2.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
 	
-
+var combo_tag="COMBO"
 
 func clashed(area):
-	StatusEffectManager.set_effect(ball,ball,"COMBO",10)
-
+	StatusEffectManager.set_effect(ball,ball,combo_tag,10)
+var install_sfx="res://Balls/Fighters/Hong/RADIO.mp3"
 
 func check_s(data):
+	print(data)
+	
+	if data.get("ID","")!="UPDATE_COMBO":
+		return
 	if !installed:
-		if data.get("ID","")=="UPDATE_COMBO":
 			if data.get("RANK",1)!=5:
 				return
-				
 			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
-			SoundQueue.play("res://Balls/Fighters/Hong/RADIO.mp3",0.0,0.6)
+			SoundQueue.play(install_sfx,1.0,0.6)
 			default.set_visual("Install")
 			%TFlash2.emitting = true
 			installed=true
 	else:
-		if data.get("ID","")=="UPDATE_COMBO":
-			if data.get("RANK",1)<4:
-					
-				default.set_visual("Default")
-				installed=false
+		if data.get("RANK",1)<4:
+			
+			default.set_visual("Default")
+			installed=false
 		
 
 var installed=false
@@ -103,6 +104,8 @@ func rock_throw():
 	ball.set_velocity(-dir*800)
 
 func cycle_weapons():
+	
+	meter_manager.clear_meter()
 	var r_value
 	if rotater.visible:
 		r_value=rotater.rotation
@@ -174,6 +177,7 @@ func ODACHI_SPECIAL():
 
 @onready var after_imager: Node = $AfterImager
 
+var gain_scale=15
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -186,7 +190,7 @@ func hit_process(data):
 		if attacker.team!=ball.team:
 			return
 			
-		StatusEffectManager.set_effect(ball,ball,"COMBO",dmg*15*victim.get_value_scale())
+		StatusEffectManager.set_effect(ball,ball,combo_tag,dmg*gain_scale*victim.get_value_scale())
 		
 		if attacker.is_in_group("HongSpearBit"):
 			attacker.queue_free()
@@ -194,7 +198,7 @@ func hit_process(data):
 	if victim==ball:
 		dmg*=2.25
 		var effects = StatusEffectManager.get_effects(ball)
-		var eff = effects.get("COMBO",null)
+		var eff = effects.get(combo_tag,null)
 		if eff != null:
 			eff.hurted(dmg)
 
@@ -248,7 +252,7 @@ func _physics_process(delta):
 			if rotater.modulate.a > 0:
 				rotater.modulate.a = max(0,(10 - swaptimer)/10.0)
 	var effects = StatusEffectManager.get_effects(ball)
-	var eff = effects.get("COMBO",null)
+	var eff = effects.get(combo_tag,null)
 	var gain = 1.0/5.0
 	if eff != null:
 		gain=(eff.current_rank)/5.0
@@ -281,4 +285,3 @@ func _physics_process(delta):
 		return
 	if meter_manager.is_full() && odachiout > 0:
 		cycle_weapons()
-		meter_manager.clear_meter()

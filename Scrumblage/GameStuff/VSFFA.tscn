@@ -35,16 +35,16 @@ transform = Transform2D(1, 0, 0, 1, 650, 650)
 script = ExtResource("1_661yc")
 
 [node name="VsSpawn1" type="Marker2D" parent="." unique_id=350955716]
-position = Vector2(-316, -318)
+position = Vector2(-286, -304)
 
 [node name="VsSpawn2" type="Marker2D" parent="." unique_id=249336043]
-position = Vector2(-389, 207)
+position = Vector2(-389, 238)
 
 [node name="VsSpawn1b" type="Marker2D" parent="." unique_id=290432885]
-position = Vector2(296, -318)
+position = Vector2(326, -232)
 
 [node name="VsSpawn2b" type="Marker2D" parent="." unique_id=2004906439]
-position = Vector2(316, 210)
+position = Vector2(316, 338)
 
 [node name="Left" type="Node2D" parent="." unique_id=1618711971]
 position = Vector2(-676, -456)
@@ -231,6 +231,7 @@ offset_bottom = -459.42432
 scale = Vector2(1.1, 1.1)
 
 [node name="CommunityArt" parent="." unique_id=562241288 instance=ExtResource("9_rxnok")]
+visible = false
 
 [node name="Winner" parent="." unique_id=219818636 instance=ExtResource("10_ah6jx")]
 offset_left = -823.0

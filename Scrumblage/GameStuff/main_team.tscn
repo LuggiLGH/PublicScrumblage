@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://dl8e8ysyow6m" path="res://Balls/Fighters/Somnia/sup_form/super_somnia.tscn" id="2_knh28"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_knh28"]
+[ext_resource type="PackedScene" uid="uid://dl8e8ysyow6m" path="res://Balls/Fighters/Somnia/sup_form/super_somnia.tscn" id="2_owjxr"]
+[ext_resource type="PackedScene" uid="uid://db48jhwuboowx" path="res://Balls/Fighters/Okina/ball_okina.tscn" id="3_knh28"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
-[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="4_knh28"]
+[ext_resource type="PackedScene" uid="uid://c3f1lqvg68hqr" path="res://Balls/Fighters/Axom/ball_axom.tscn" id="4_knh28"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="5_j00ph"]
@@ -51,7 +51,7 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_ohrpx")
-ball1a_res = ExtResource("2_knh28")
+ball1a_res = ExtResource("2_owjxr")
 ball2a_res = ExtResource("3_knh28")
 ball2b_res = ExtResource("4_knh28")
 
@@ -62,6 +62,7 @@ enabled = true
 [node name="MatchLooper" type="Node" parent="." unique_id=165501186]
 script = ExtResource("4_hn4vq")
 loop_count = 3
+loop_rounds = true
 
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
 position = Vector2(650, 487)

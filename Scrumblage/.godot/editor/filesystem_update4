@@ -1,4 +1,3 @@
-res://GameStuff/community_art_showcase.tscn
+res://GameStuff/main.tscn
 res://Fonts/SketchFont.tres
-res://Balls/Fighters/Pootis/ball_pootis.tscn
-res://Balls/Fighters/Pootis/mr_pootis_script.gd
+res://Balls/Fighters/Raylah/ball_raylah.tscn

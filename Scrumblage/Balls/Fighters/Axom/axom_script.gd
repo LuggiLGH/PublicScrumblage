@@ -13,7 +13,7 @@ func _ready():
 
 func update_bs():
 	if bite_label:
-		bite_label.text=str(int(bite_strength*10)/10.0)
+		bite_label.text=str(round(bite_strength*10)/10.0)
 	sc.set_base_stat("SplashDamager.damage",floor(bite_strength))
 
 

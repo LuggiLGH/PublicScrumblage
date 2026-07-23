@@ -99,7 +99,7 @@ ignorable = true
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=670449662 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_s2okx")
 ball = NodePath("../../../../..")
-damage = 2.0
+damage = 3.0
 knockback = 200.0
 crit_chance = 0.0
 
@@ -124,7 +124,7 @@ shape = ExtResource("16_apvve")
 [node name="HealthManager" type="Node2D" parent="." unique_id=110059907 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("9_c6xf1")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 7.0
+max_health = 9.0
 
 [node name="Silly" parent="." unique_id=596282620 node_paths=PackedStringArray("ball") instance=ExtResource("11_rhlin")]
 ball = NodePath("..")

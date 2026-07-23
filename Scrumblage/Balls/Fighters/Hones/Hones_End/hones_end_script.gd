@@ -49,7 +49,7 @@ var fired_water : bool = false
 
 func _ready():
 	super()
-
+	#clear_when_dragons_exist=false
 	description.text =  "\"Sorry pal. Face something you can handle next time.\""
 	$"../Visuals/ShadowAfterImage".texture = preload("uid://bv5n0c3kdbeen")
 	casted_super.connect(activate_orb)
@@ -66,21 +66,22 @@ func hit_process(data:Dictionary):
 	
 	if attacker == ball:
 		if !isCastingSuper:
-			if selected_dragon >= 3:
+			#if selected_dragon >= 3:
+				#selected_dragon = 1
+			#else:
+				#selected_dragon += 1
+			##if crit: # if we crit switch to a dragon we haven't fired
+			if !fired_lightning && selected_dragon != 1:
 				selected_dragon = 1
-			else:
-				selected_dragon += 1
-			if crit: # if we crit switch to a dragon we haven't fired
-				if !fired_lightning && selected_dragon != 1:
-					selected_dragon = 1
-				elif !fired_flame && selected_dragon != 2:
-					selected_dragon = 2
-				elif !fired_water && selected_dragon != 3:
-					selected_dragon = 3
+			elif !fired_flame && selected_dragon != 2:
+				selected_dragon = 2
+			elif !fired_water && selected_dragon != 3:
+				selected_dragon = 3
+					
 		dragon_ui.change_dragon(selected_dragon)
 
 	if aggroMode: # if aggromode is on, turn it off after refunding meter
-		meter_manager.gain_meter(25 * victim.get_value_scale())
+		meter_manager.gain_meter(60 * victim.get_value_scale())
 		aggroModeController = false
 
 func install_check():
@@ -94,6 +95,8 @@ func install_check():
 		SoundQueue.play("res://Balls/Fighters/Hones/Hones_End/SFX/chaos_install.wav", 1.0, 0.7)
 		EventManager.special_move(ball, null, "uid://w01rpevbuv7i")
 		chaos_install = true
+		clear_when_dragons_exist=false
+		%MeterAutogain.gain_rate=20
 		orb_ui.chaos_mode()
 		# enable sigil particles
 		$"../Look/Marker2D/sigilA/SigilParticlesA".emitting = true
@@ -198,7 +201,6 @@ func shoot():
 
 var gain_amount : float = 3.0
 func activate_orb(dragon_name : String): # switch dragon spells whenever casting one so hones isn't stuck casting the same one
-	print("test")
 	if selected_dragon >= 3:
 		selected_dragon = 1
 	else:

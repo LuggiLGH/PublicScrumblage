@@ -91,6 +91,8 @@ func hit_process(data:Dictionary):
 		meter_manager.gain_meter(20 * victim.get_value_scale())
 		aggroModeController = false
 
+
+var clear_when_dragons_exist:bool=true
 func _physics_process(_delta: float) -> void:
 	
 	var dir = Global.dir_closest_ball(ball)
@@ -102,7 +104,7 @@ func _physics_process(_delta: float) -> void:
 	if meter_manager.meter >= meter_manager.max_meter && !isCastingSuper:
 		castSuper()
 	
-	if spawn_list.size()>0:
+	if spawn_list.size()>0 and clear_when_dragons_exist:
 		meter_manager.clear_meter()
 
 func super_check(meter_value):
