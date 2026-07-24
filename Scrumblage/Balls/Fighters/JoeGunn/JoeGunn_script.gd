@@ -82,7 +82,7 @@ func lazer():
 	counter=0.0
 	lazer_scale = 0.0
 	
-	Global.rotate_to(rotater,rot_lock,0.8)
+	rotater.rotate_to(rot_lock,0.8)
 	await delay(2.2)
 	
 	if !Global.can_act(ball):
@@ -196,7 +196,7 @@ func shoot():
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 		
 	counter=0.0
-	Global.rotate_to(rotater,rot_lock,0.1)
+	rotater.rotate_to(rot_lock,0.1)
 	await delay(0.1)
 	
 	if !Global.can_act(ball):

@@ -9,7 +9,7 @@ var i_frame_length:float=0.2
 func _ready():
 	super()
 	update_bs()
-@onready var bite_label: Label = $"../StatsUI/BallStatDisplay/BattleBar/HealthLabel"
+@onready var bite_label: Label = $"../StatsUI/BallStatDisplay/Box/BattleBar/BiteStrength"
 
 func update_bs():
 	if bite_label:

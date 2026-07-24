@@ -5,7 +5,6 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 @onready var aggressive = $"../Aggressive"
 @onready var danger_zone = $"../DangerZone"
-@onready var counter_arms = $"../CounterArms"
 @onready var meter_manager = $"../MeterManager"
 
 @onready var default: Node2D = $"../Visuals/Default"
@@ -18,7 +17,7 @@ var countering=false
 
 func _ready():
 	super()
-	counter_arms.visible=false
+	%DottedLines.visible=false
 	ball.bounce_wall.connect(slam_check)
 	ball.tree_exiting.connect(grab_died)
 	## Looper to trigger counter move
@@ -40,7 +39,7 @@ func counter():
 	#meter_manager.gain_meter(5)
 	countering=true
 	#sc.add_modifier("Ball.linear_velocity",1,0.35,"VeeCountering")
-	counter_arms.visible=true
+	%DottedLines.visible=true
 	default.set_visual("Counter")
 	sc.set_base_stat("HitProcessor.damage_scale",0.01)
 	await delay(0.6)
@@ -51,7 +50,7 @@ func uncounter():
 	if countering==true:
 		sc.remove_modifier("VeeCounter")
 		sc.set_base_stat("HitProcessor.damage_scale",1)
-		counter_arms.visible=false
+		%DottedLines.visible=false
 		default.set_visual("Default")
 		countering=false
 

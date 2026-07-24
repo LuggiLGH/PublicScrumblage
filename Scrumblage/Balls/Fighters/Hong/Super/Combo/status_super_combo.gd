@@ -18,9 +18,49 @@ func rank_up_sound():
 			SoundQueue.play("res://Balls/Effects/Combo/APOCALYTIC.mp3")
 			PopUpManager.pop_text("APOCALYPTIC!!",baller.global_position)
 		5:
+			recent_s=Time.get_ticks_msec()
+			#if abs(Time.get_ticks_msec()-last_sounded)>5000:
+			last_sounded=Time.get_ticks_msec()
 			SoundQueue.play("res://Balls/Effects/Combo/SACRILEGIOUS.mp3")
 			PopUpManager.pop_text("SACRILEGIOUS!!!",baller.global_position)
-		
+		6:
+			recent_s=Time.get_ticks_msec()
+			#if abs(Time.get_ticks_msec()-last_sounded)>5000:
+			last_sounded=Time.get_ticks_msec()
+			SoundQueue.play("res://Balls/Fighters/Hong/Super/Combo/SINFULLY STYLISH.mp3")
+			PopUpManager.pop_text("!!!SINFULLY STYLISH!!!",baller.global_position)
+		7:
+			recent_s=Time.get_ticks_msec()
+			#if abs(Time.get_ticks_msec()-last_sounded)>5000:
+			last_sounded=Time.get_ticks_msec()
+			SoundQueue.play("res://Balls/Fighters/Hong/Super/Combo/SUPER SPIRALING STAR.mp3")
+			PopUpManager.pop_text("!!!!!SUPER SPIRALING STAR!!!!!",baller.global_position)
+var recent_s:=0
+var last_sounded:float=0.0
+
+
+func lose_progress(value):
+	if abs(Time.get_ticks_msec()-recent_s)<1500:
+		return
+	progress-=value
+	
+	var prev_rank=current_rank
+	if progress<=0.0:
+		if current_rank > 1:
+			current_rank-=1
+			
+			combo_extend=combo_length
+			progress=resetter
+			update_rank_symbol()
+		else:
+			delete()
+			return
+	update_ranks_visuals()
+	
+	if current_rank!=prev_rank:
+		baller.data_transfer.emit({"ID":"UPDATE_COMBO","RANK":current_rank})
+
+
 func update_rank_symbol():
 	rank_sss.visible=current_rank==7
 	rank_ss.visible=current_rank==6

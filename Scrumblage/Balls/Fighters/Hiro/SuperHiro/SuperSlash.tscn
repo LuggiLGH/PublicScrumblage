@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://bi00lb2rac8rj"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_5kk1f"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="2_6htih"]
+[ext_resource type="Script" uid="uid://0hbvjvuw8nbd" path="res://Balls/Fighters/Hiro/SuperHiro/superslash_script.gd" id="3_sl2db"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_ngj6j"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_wm1v5"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="5_ujkk2"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="6_6tb2w"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_2rf2m"]
+[ext_resource type="Texture2D" uid="uid://cnyk4oj8jy42h" path="res://Balls/Fighters/Hiro/SuperHiro/Slash1.png" id="7_ayt83"]
+[ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="9_3528r"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="9_d1gjl"]
+[ext_resource type="Texture2D" uid="uid://cfcejxrfsxva5" path="res://Balls/Fighters/Hiro/SuperHiro/Slash2.png" id="9_yem20"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_d81ap"]
+[ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="14_pde1v"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wq4d2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 58.60034
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
+radius = 46.010868
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_dwbtc"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_wq4d2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9964539, 0.8396226), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_3xd07"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_3xd07"]
+_data = [Vector2(0, 0.009433985), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="SuperFireball" type="RigidBody2D" unique_id=1457474136]
+collision_layer = 6
+physics_material_override = SubResource("PhysicsMaterial_wq4d2")
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_5kk1f")
+groups = Array[String](["Projectile", "AntiDeflect"])
+velocity = 1500.0
+bounce_speed_boost = 0.0
+normalizer_speed_up = 60.0
+normalizer_speed_down = 5.0
+auto_cleave = true
+bouncable = false
+ball_collide = false
+
+[node name="SuperFireballScript" type="Node" parent="." unique_id=1793087243]
+script = ExtResource("3_sl2db")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=996111440 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_wm1v5")
+ball = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=928203522]
+z_index = 5
+rotation = -1.5707964
+shape = SubResource("CircleShape2D_75wk7")
+
+[node name="Visual" type="Node2D" parent="." unique_id=2071645700 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_ngj6j")
+ball = NodePath("..")
+metadata/_custom_type_script = "uid://djl47nu36ohpx"
+
+[node name="Scaler" type="Node2D" parent="Visual" unique_id=1038269586 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_ujkk2")
+ball = NodePath("../..")
+
+[node name="FireHitbox" parent="Visual/Scaler" unique_id=1327119416 node_paths=PackedStringArray("ball") instance=ExtResource("6_6tb2w")]
+collision_layer = 0
+collision_mask = 64
+ball = NodePath("../../..")
+tick_wait = 0.1
+
+[node name="FireballHitProjectile" type="Node" parent="Visual/Scaler/FireHitbox" unique_id=1980972544 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_d1gjl")
+ball = NodePath("../../../..")
+id = "Beam"
+damage = 1.0
+knockback_logic = "VELOCITY_BASED"
+directional_strength = 0.3
+self_knockback = 0.0
+crit_chance = 0.0
+hitstop_scale = 0.0
+hurt_sfx = "res://Balls/Fighters/Hiro/SuperHiro/color-bass-stab-2_146bpm_B.wav"
+
+[node name="ClashBouncer" type="Node" parent="Visual/Scaler/FireHitbox" unique_id=1669915008 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_d81ap")
+ball = NodePath("../../../..")
+cleave = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/Scaler/FireHitbox" unique_id=188002948]
+position = Vector2(18, 0)
+scale = Vector2(0.51299304, 0.9322209)
+shape = SubResource("CircleShape2D_6em01")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="TeamColor" type="Sprite2D" parent="Visual" unique_id=1976479679 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_ayt83")
+script = ExtResource("7_2rf2m")
+ball = NodePath("../..")
+
+[node name="Default" type="Node2D" parent="Visual" unique_id=911848045]
+script = ExtResource("9_3528r")
+
+[node name="BSprite" type="Sprite2D" parent="Visual/Default" unique_id=537603785]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_yem20")
+
+[node name="SlashAfterImg" type="CPUParticles2D" parent="Visual/Default/BSprite" unique_id=588358148]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_dwbtc")
+position = Vector2(-1.818181, 0)
+amount = 5
+texture = ExtResource("9_yem20")
+lifetime = 0.7
+speed_scale = 4.0
+local_coords = true
+gravity = Vector2(-900, 0)
+scale_amount_curve = SubResource("Curve_wq4d2")
+color_ramp = SubResource("Gradient_3xd07")
+
+[node name="Hurt" type="Node2D" parent="Visual" unique_id=597735422]
+script = ExtResource("9_3528r")
+
+[node name="Inner" type="Sprite2D" parent="Visual" unique_id=1137297141]
+position = Vector2(14, 0)
+scale = Vector2(0.4124377, 0.48029777)
+texture = ExtResource("9_yem20")
+
+[node name="Twinkle" type="CPUParticles2D" parent="Visual" unique_id=2059442803]
+position = Vector2(18, 0)
+scale = Vector2(0.55, 0.55)
+amount = 25
+texture = ExtResource("2_6htih")
+lifetime = 10.0
+speed_scale = 5.0
+emission_shape = 1
+emission_sphere_radius = 46.66
+gravity = Vector2(0, 0)
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_3xd07")
+
+[node name="BallMovementSync" type="Node" parent="Visual" unique_id=733760233 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_pde1v")
+ball = NodePath("../..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Visual/Scaler/FireHitbox" to="Visual/Scaler/FireHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Visual/Scaler/FireHitbox" to="Visual/Scaler/FireHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Visual/Scaler/FireHitbox" to="Visual/Scaler/FireHitbox" method="_on_body_exited"]

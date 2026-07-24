@@ -110,6 +110,7 @@ ball = NodePath("../../../../..")
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=844693224 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_phi8u")
 ball = NodePath("../../../../..")
+id = "Trident"
 damage = 3.0
 self_knockback = 150.0
 crit_chance = 0.0

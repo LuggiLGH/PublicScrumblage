@@ -156,17 +156,19 @@ self_knockback = 25.0
 script = ExtResource("4_y1l3w")
 ball = NodePath("..")
 
-[node name="CounterArms" type="Sprite2D" parent="." unique_id=1761056221]
-z_index = 1
-position = Vector2(-50, 34)
-scale = Vector2(0.52, 0.52)
-texture = ExtResource("5_j7bam")
-
-[node name="DottedLines" type="Sprite2D" parent="CounterArms" unique_id=248526365]
-modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
-position = Vector2(96.15385, -63.46154)
-scale = Vector2(1.15, 1.15)
+[node name="DottedLines" type="Sprite2D" parent="." unique_id=2003829155]
+unique_name_in_owner = true
+self_modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
+position = Vector2(-7.6293945e-06, -5.722046e-06)
+scale = Vector2(0.598, 0.598)
 texture = ExtResource("3_y1l3w")
+
+[node name="CounterArm" type="Sprite2D" parent="DottedLines" unique_id=2103641240]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(-75.25082, 58.52844)
+scale = Vector2(0.8695652, 0.8695652)
+texture = ExtResource("5_j7bam")
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_n7cwa")]
 ball = NodePath("..")

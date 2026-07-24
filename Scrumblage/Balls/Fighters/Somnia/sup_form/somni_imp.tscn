@@ -43,6 +43,8 @@ ball_scale = 0.8
 groups = Array[String](["Minion"])
 velocity = 720.0
 bounce_speed_boost = 520.0
+normalizer_speed_up = 25.0
+bounce_sfx = ""
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1250026638 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_fd5qq")
@@ -99,7 +101,7 @@ ignorable = true
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=670449662 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_s2okx")
 ball = NodePath("../../../../..")
-damage = 3.0
+damage = 2.0
 knockback = 200.0
 crit_chance = 0.0
 

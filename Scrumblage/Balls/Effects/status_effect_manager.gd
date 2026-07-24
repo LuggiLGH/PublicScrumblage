@@ -79,6 +79,7 @@ func _create_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary
 		return null
 	var effect:StatusEffect
 	if effect_list.has(type):
+		print(type)
 		effect = effect_list[type].instantiate()
 	else:
 		effect = load(type).instantiate()

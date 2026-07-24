@@ -70,7 +70,7 @@ func dash():
 	
 	sc.set_base_stat("Rotater.locked",true)
 		
-	Global.rotate_to(rotater,rot_lock,0.1)
+	rotater.rotate_to(rot_lock,0.1)
 	ball.set_velocity(ball.get_velocity().normalized())
 
 	
@@ -102,7 +102,7 @@ func shoot():
 	if sign(sc.get_stat("Rotater.angular_velocity"))!=sign(diff):
 		rotater.flipper()
 		
-	Global.rotate_to(rotater,rot_lock,0.12)
+	rotater.rotate_to(rot_lock,0.12)
 	
 	sc.set_base_stat("Rotater.locked",true)
 	await delay(0.13)

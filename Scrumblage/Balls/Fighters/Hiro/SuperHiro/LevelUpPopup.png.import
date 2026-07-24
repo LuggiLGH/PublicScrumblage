@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://s7g4fbabk0mn"
-path="res://.godot/imported/mandalynhurt_super.png-0c1507b12676a0b89fe852b1084ddee0.ctex"
+uid="uid://bmasf4mn4uert"
+path="res://.godot/imported/LevelUpPopup.png-c095dcc59caefc9ea26cf7fdde33a4eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Mandalyn/mandalynhurt_super.png"
-dest_files=["res://.godot/imported/mandalynhurt_super.png-0c1507b12676a0b89fe852b1084ddee0.ctex"]
+source_file="res://Balls/Fighters/Hiro/SuperHiro/LevelUpPopup.png"
+dest_files=["res://.godot/imported/LevelUpPopup.png-c095dcc59caefc9ea26cf7fdde33a4eb.ctex"]
 
 [params]
 

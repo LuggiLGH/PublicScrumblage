@@ -22,7 +22,7 @@ func hit_process(data:Dictionary):
 	var victim = data["VICTIM"]
 	
 	if spawn_list.has(attacker):
-		StatusEffectManager.set_effect(ball,victim,"SLEEPING",0.7)
+		StatusEffectManager.set_effect(ball,victim,"SLEEPING",0.9)
 		ParticleSpawner._spawn_particle_effect(SOMNI_POOF,attacker.global_position)
 		SoundQueue.play("res://Balls/Fighters/Somnia/sup_form/shh.wav")
 		attacker.queue_free()
@@ -30,6 +30,7 @@ func hit_process(data:Dictionary):
 
 func flash():
 	SoundQueue.play("res://Sounds/synthwave-pack-music-box-synth_C_minor.wav",0.85,0.6)
+	SoundQueue.play("res://Balls/Fighters/Somnia/sup_form/sigilkore-laugh_138bpm_A#_minor.wav")
 	for i in range(imp_count):
 		spawn_thing(SOMNI_IMP)
 		

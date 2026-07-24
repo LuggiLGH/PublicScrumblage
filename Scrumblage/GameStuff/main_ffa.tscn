@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ctmonysa1h70t" path="res://GameStuff/main_ffa.gd" id="1_knffn"]
 [ext_resource type="PackedScene" uid="uid://dr2ifuygynu0a" path="res://Balls/Fighters/Hong/Super/super_hong.tscn" id="2_rsqdb"]
-[ext_resource type="PackedScene" uid="uid://drnn8fsio3sux" path="res://Balls/Fighters/Mandalyn/super_mandalyn.tscn" id="3_coeju"]
+[ext_resource type="PackedScene" uid="uid://drnn8fsio3sux" path="res://Balls/Fighters/Mandalyn/Super/super_mandalyn.tscn" id="3_coeju"]
 [ext_resource type="PackedScene" uid="uid://dl8e8ysyow6m" path="res://Balls/Fighters/Somnia/sup_form/super_somnia.tscn" id="4_hvge6"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]

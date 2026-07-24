@@ -13,7 +13,7 @@ var current_rank = 1
 var progress:float=0.0
 var bump_tween:Tween
 @onready var holder = $RankRoot/Holder
-var resetter :float=35
+var resetter :float=40
 var combo_extend=0.0
 var combo_length=0.12
 var max_level=5

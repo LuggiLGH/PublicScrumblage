@@ -73,6 +73,22 @@ func get_team_data(b1_name,b2_name):
 
 
 var teamData = {
+	
+	["AXOM","OKINA"]: {
+		"team_name" : "REAVERSHARK",
+		"team_audio" : "res://Balls/Teams/reavershark_teamname.wav",
+		"lines": [
+			{
+				"line": "\"You look tasty!\nShark steak anyone?\"",
+				"color": "OKINA"
+			},
+			{
+				"line": "\"Not cool man.\"",
+				"color": "AXOM"
+			},
+		]
+	},
+	
 	["HANATE","HIRO"]: {
 		"team_name" : "STARFURY",
 		"team_audio" : "res://Balls/Teams/starfury_teamname.wav",

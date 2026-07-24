@@ -28,8 +28,6 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 71.0
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_74pqo"]
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_5n7fx"]
 radius = 29.017237
 
@@ -124,9 +122,6 @@ scale = Vector2(0.3, 0.3)
 texture = ExtResource("10_7e13a")
 script = ExtResource("18_da42a")
 ball = NodePath("../../../../../..")
-dict_skin = Dictionary[String, Texture]({
-"Summer": SubResource("CompressedTexture2D_74pqo")
-})
 
 [node name="Lazer" type="Line2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon" unique_id=244733734 node_paths=PackedStringArray("ball")]
 visible = false

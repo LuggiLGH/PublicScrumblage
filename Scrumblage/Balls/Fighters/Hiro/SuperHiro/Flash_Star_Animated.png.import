@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgttwc6ohcrw7"
-path="res://.godot/imported/mandalyn_super.png-b00a302a3ffe905e7af9aec8e9503aa7.ctex"
+uid="uid://cvhy6pj1v8kk"
+path="res://.godot/imported/Flash_Star_Animated.png-668d84d6d8001ecf6e40f4ec74d9f982.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Mandalyn/mandalyn_super.png"
-dest_files=["res://.godot/imported/mandalyn_super.png-b00a302a3ffe905e7af9aec8e9503aa7.ctex"]
+source_file="res://Balls/Fighters/Hiro/SuperHiro/Flash_Star_Animated.png"
+dest_files=["res://.godot/imported/Flash_Star_Animated.png-668d84d6d8001ecf6e40f4ec74d9f982.ctex"]
 
 [params]
 

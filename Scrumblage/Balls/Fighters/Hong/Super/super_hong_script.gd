@@ -4,7 +4,7 @@ func _ready():
 	super()
 	undrill()
 	combo_tag = "res://Balls/Fighters/Hong/Super/Combo/super_combo.tscn"
-	gain_scale=20
+	gain_scale=200
 	install_sfx ="res://Balls/Fighters/Hong/Super/row.wav"
 var drilled:bool=false
 var drill_time:float=0.0

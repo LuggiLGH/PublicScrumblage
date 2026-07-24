@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1ouixyf73qqv"
-path="res://.godot/imported/mandalynfist_super.png-bca77747472fc8e343fe6a74b2e2553c.ctex"
+uid="uid://pe8rdiblivv8"
+path="res://.godot/imported/VSMandSuper.png-7d2424db4b44cd45cb9f2ff03c68365b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Mandalyn/mandalynfist_super.png"
-dest_files=["res://.godot/imported/mandalynfist_super.png-bca77747472fc8e343fe6a74b2e2553c.ctex"]
+source_file="res://Balls/Fighters/Mandalyn/Super/VSMandSuper.png"
+dest_files=["res://.godot/imported/VSMandSuper.png-7d2424db4b44cd45cb9f2ff03c68365b.ctex"]
 
 [params]
 

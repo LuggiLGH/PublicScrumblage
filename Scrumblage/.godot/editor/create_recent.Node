@@ -1,11 +1,12 @@
+GPUParticles2D
+Sprite2D
+PointLight2D
+Node
+Node2D
 RemoteTransform2D
 AnimationPlayer
-GPUParticles2D
 CollisionPolygon2D
-Sprite2D
-Node
 ColorRect
 Control
-Node2D
 Marker2D
 CanvasLayer

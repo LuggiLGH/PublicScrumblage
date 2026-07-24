@@ -227,7 +227,9 @@ modulate = Color(0.14117648, 0.043137256, 0.13333334, 1)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 modulate = Color(0.972549, 0.91764706, 0.61960787, 1)
-text = "Summons dream imps that stab you to sleep."
+text = "Summons a gang of dream imps that put you to sleep.
+
+"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "A dream turned endless nightmare."
@@ -303,9 +305,9 @@ position = Vector2(498.31567, 902.0429)
 
 [node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect" index="2" unique_id=1574032586]
 offset_left = -917.8949
-offset_top = -225.2792
-offset_right = 149.47351
-offset_bottom = 1262.7208
+offset_top = -210.54236
+offset_right = 109.47351
+offset_bottom = 1232.6317
 texture = ExtResource("30_xwu5e")
 
 [node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect" index="3" unique_id=561303567]

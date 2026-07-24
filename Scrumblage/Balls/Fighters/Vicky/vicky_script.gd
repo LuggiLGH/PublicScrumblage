@@ -62,7 +62,7 @@ func shoot():
 	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
 	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
 
-	Global.rotate_to(rotater,rot_lock,0.2)
+	rotater.rotate_to(rot_lock,0.2)
 	await delay(0.2)
 	
 	if !Global.can_act(ball):

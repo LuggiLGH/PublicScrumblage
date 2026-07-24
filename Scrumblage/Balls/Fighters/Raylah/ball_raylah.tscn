@@ -70,6 +70,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_achks")
 velocity = 580.0
+bounce_speed_boost = 300.0
 skin = "Summer"
 
 [node name="Scaler" type="Node2D" parent="." unique_id=1212770993 node_paths=PackedStringArray("ball")]
