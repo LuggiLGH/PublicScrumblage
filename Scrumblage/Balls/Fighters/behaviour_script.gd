@@ -6,7 +6,7 @@ var creator_script:BehaviourScript
 
 ## Gets reference to ball
 ## Make sure behaviour script is child of main ball
-@onready var ball = get_parent()
+@onready var ball:BallBodyBase = get_parent()
 
 ## Flag that enables/disables the behaviour
 @export var behaviour_active = true

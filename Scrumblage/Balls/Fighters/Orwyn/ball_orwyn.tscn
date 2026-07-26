@@ -208,12 +208,18 @@ script = ExtResource("3_vot6g")
 
 [node name="Looper" type="Node" parent="OrwynScript" unique_id=1056219973]
 script = ExtResource("4_np7e5")
-delay_time = 2.0
-added_rand_time = 2.0
+delay_time = 3.0
+added_rand_time = 3.0
 
 [node name="HitGain" type="Node" parent="OrwynScript" unique_id=109841375 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_kjq44")
 id = "ORWYNMM"
+multiplier = 2.0
+meter_manager = NodePath("../../MeterManager")
+
+[node name="HitGain2" type="Node" parent="OrwynScript" unique_id=1932437458 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_kjq44")
+id = "Contact"
 multiplier = 2.0
 meter_manager = NodePath("../../MeterManager")
 
@@ -332,7 +338,6 @@ scale = Vector2(0.12, 0.12)
 texture = ExtResource("18_ph7ku")
 
 [node name="Rotater3" type="Node2D" parent="." unique_id=623168176 node_paths=PackedStringArray("ball")]
-visible = false
 script = ExtResource("9_8khfe")
 ball = NodePath("..")
 aiming = true
@@ -346,14 +351,13 @@ script = ExtResource("13_7mqly")
 ball = NodePath("../..")
 
 [node name="RocketLauncher" type="Sprite2D" parent="Rotater3/WeaponHolder" unique_id=1703751345]
+visible = false
 position = Vector2(-70.00001, -40.000004)
-scale = Vector2(0.7, 0.7)
 texture = ExtResource("20_8ccgr")
 
 [node name="RocketLauncher2" type="Sprite2D" parent="Rotater3/WeaponHolder" unique_id=1577182767]
 visible = false
 position = Vector2(-146, -40.000004)
-scale = Vector2(0.7, 0.7)
 texture = ExtResource("20_ph7ku")
 
 [node name="Marker2D" type="Marker2D" parent="Rotater3/WeaponHolder" unique_id=1971077546]
@@ -363,18 +367,10 @@ scale = Vector2(0.7, 0.7)
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_4y0xs")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=809842482]
-scale = Vector2(0.175, 0.175)
-
-[node name="Default" parent="Visuals/Default" index="0" unique_id=550018196]
-scale = Vector2(1, 1)
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_4bcan")
 
-[node name="Hurt" parent="Visuals" index="3" unique_id=81481545]
-scale = Vector2(0.175, 0.175)
-
-[node name="Hurt" parent="Visuals/Hurt" index="0" unique_id=1323781346]
-scale = Vector2(1, 1)
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_r8h2d")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]

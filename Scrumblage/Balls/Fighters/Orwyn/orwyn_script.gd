@@ -21,7 +21,7 @@ const BLACK_HOLE = preload("uid://b0doarpa4u1jf")
 @onready var rocket_launcher_2 = $"../Rotater3/WeaponHolder/RocketLauncher2"
 
 var meter_rate=2
-var addition_rate_max=6
+var addition_rate_max=5
 @onready var sword_orbiter = $"../SwordOrbiter"
 
 
@@ -161,7 +161,7 @@ func snowgrave():
 func snowgrave2():
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
-			StatusEffectManager.set_effect(ball,i,"FREEZE",10)
+			StatusEffectManager.set_effect(ball,i,"FREEZE",5)
 			var data_dict={"DAMAGE":10,
 			"ATTACKER":ball,
 			"VICTIM":i,
@@ -212,13 +212,15 @@ func weak_heal():
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
+	looper.added_rand_time = 3 - 3*meter_manager.scale_value()
+	looper.delay_time = 3 - 2.75*meter_manager.scale_value()
 	meter_manager.gain_meter(mana_rate()*delta)
 	lv.text="Mana Rate: "+str(mana_rate())
 	if meter_manager.meter>=100:
 		looper.trigger.emit()
 		
 func mana_rate():
-	return meter_rate + (addition_rate_max-addition_rate_max*(health_manager.health/health_manager.max_health))
+	return meter_rate + (addition_rate_max-addition_rate_max*(pow(health_manager.health_scale(),3)))
 
 @onready var health_manager = $"../HealthManager"
 

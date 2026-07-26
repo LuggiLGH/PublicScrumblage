@@ -14,7 +14,7 @@ func _physics_process(delta):
 			if i.team==ball.team:
 				continue
 			var dir = i.global_position.direction_to(ball.global_position)
-			i.add_velocity(dir*60)
+			i.add_velocity(dir*20)
 			
 	sc.set_base_stat("Ball.ball_scale",1-0.04*sin(prog))
 	if lifetime<=0.0:

@@ -10,7 +10,7 @@ func _physics_process(delta: float) -> void:
 	if !is_instance_valid(hones):
 		return
 	var dir = ball.global_position.direction_to(hones.global_position)
-	ball.add_velocity(dir*16)
+	ball.add_velocity(dir*18)
 	
 	var stuff = $"../Visuals/Area2D".get_overlapping_bodies()
 	for i in stuff:

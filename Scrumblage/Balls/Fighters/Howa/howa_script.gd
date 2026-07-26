@@ -43,7 +43,7 @@ func tug_guy():
 	
 	#StatusEffectManager.set_effect(guy,"STUNNED",0.5)
 	drag_target = guy
-	await delay(2.65)
+	await delay(3)
 	drag_target=null
 var drag_target:BallBodyBase
 @onready var default: Node2D = $"../Visuals/Default"
@@ -63,6 +63,7 @@ func trigger_ability():
 	soulsword.visible=false
 	sc.set_base_stat("Mood.disabled",true)
 	sc.set_base_stat("Hitbox.active",false)
+	sc.set_base_stat("HitboxDamagerSoul.hitstop_scale",1)
 	sc.set_base_stat("Ball.mass",9)
 	sc.set_base_stat("Ball.velocity",100)
 	sc.set_base_stat("Rotater.rotation_rate",0.1)
@@ -71,7 +72,7 @@ func trigger_ability():
 	sc.set_base_stat("HitboxSoul.tick_wait",0.15)
 	sc.set_base_stat("HitboxDamagerSoul.damage",5)
 	sc.set_base_stat("HitboxDamagerSoul.directional_strength",0.25)
-	rotater.adjust_a_velocity(20)
+	rotater.adjust_a_velocity(21)
 	minisword.visible=false
 	update_visuals()
 
@@ -87,11 +88,12 @@ func end_ability():
 	soulsword.visible=true
 	sc.set_base_stat("Mood.disabled",false)
 	sc.set_base_stat("Hitbox.active",true)
+	sc.set_base_stat("HitboxDamagerSoul.hitstop_scale",0)
 	sc.set_base_stat("Ball.mass",3)
 	sc.set_base_stat("Ball.velocity",260)
 	sc.set_base_stat("Rotater.rotation_rate",0.5)
-	sc.set_base_stat("Rotater.bounce_spin_boost",5)
-	sc.set_base_stat("Rotater.normalizer_rate",15)
+	sc.set_base_stat("Rotater.bounce_spin_boost",0)
+	sc.set_base_stat("Rotater.normalizer_rate",12)
 	sc.set_base_stat("HitboxSoul.tick_wait",0.4)
 	sc.set_base_stat("HitboxDamagerSoul.damage",3)
 	sc.set_base_stat("HitboxDamagerSoul.directional_strength",1)
@@ -102,17 +104,23 @@ func end_ability():
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
+	%SoulIcon.rotation_degrees+20*delta
 	gravity_streak.emitting=false
 	if drag_target!=null:
-		drag_target.add_velocity(drag_target.global_position.direction_to(ball.global_position)*2500*delta)
+		drag_target.add_velocity(drag_target.global_position.direction_to(ball.global_position)*2300*delta)
 		gravity_streak.emitting=true
 		gravity_streak.global_position=drag_target.global_position
 		var dir = gravity_streak.global_position.direction_to(ball.global_position)
 		gravity_streak.process_material.direction = Vector3(dir.x, dir.y, 0)
 	energy_emit.emitting=ability_active
 	if ability_active:
-		if abs(rotater.get_a_velocity())<1.75:
+		if abs(rotater.get_a_velocity())<2.5:
 			end_ability()
+	ghost_after.active=abs(rotater.get_a_velocity())>3.5 and !ability_active and weapon_holder_2.visible==true
+	%Autogain.gain_rate = 2.5+3*pow(clamp(soul_count/24.0,0,1),1.5)
+	
+@onready var ghost_after: Node = $"../Rotater/WeaponHolder2/GhostAfter"
+
 @onready var gravity_streak: GPUParticles2D = $GravityStreak
 @onready var energy_emit: GPUParticles2D = $"../EnergyEmit"
 
@@ -168,10 +176,10 @@ var soul_count:float=0
 func gain_soul(valu:float):
 	
 	SoundQueue.play("res://Balls/Fighters/Howa/bloop-fx.wav")
-	set_soul(soul_count+valu)
+	set_soul(soul_count+valu/2.0)
 	if ability_active:
 		return
-	rotater.adjust_a_velocity(10)
+	rotater.adjust_a_velocity(12)
 	
 	
 func set_soul(val):
@@ -185,29 +193,34 @@ func update_visuals():
 		sc.set_base_stat("WeaponHolderSoul.scale",Vector2(0.4 + 0.6*calc_scale()+0.2,0.5 + 0.1*calc_scale()+0.2))
 		return
 	
-	if soul_count>=5:
+	if soul_count>=3:
 		weapon_holder_2.visible = true
 	else:
 		weapon_holder_2.visible = false
-	sc.set_base_stat("HitboxSoul.active",soul_count>=5)
-	sc.set_base_stat("WeaponHolderSoul.scale",Vector2(0.4 + 0.6*calc_scale(),0.5 + 0.1*calc_scale()))
+	sc.set_base_stat("HitboxSoul.active",soul_count>=3)
+	sc.set_base_stat("WeaponHolderSoul.scale",Vector2(0.6 + 0.65*calc_scale(),0.5 + 0.2*calc_scale()))
 	
 	if weapon_holder_2.visible==false:
 		return
 	
 	ability_sword.visible=false
-	if soul_count<10:
+	if soul_count<12:
 		soulsword_3.visible=true
 		soulsword_2.visible=false
 		soulsword.visible=false
-	elif soul_count<15:
+	elif soul_count<18:
 		soulsword_3.visible=false
 		soulsword_2.visible=true
 		soulsword.visible=false
 	else:
 		soulsword_3.visible=false
 		soulsword_2.visible=false
-		soulsword.visible=true
+		
+		if soul_count>=3:
+			soulsword.visible=true
+		else:
+			soulsword.visible=false
+		
 		
 @onready var soulsword: Sprite2D = $"../Rotater/WeaponHolder2/Minisword/Soulsword"
 @onready var soulsword_2: Sprite2D = $"../Rotater/WeaponHolder2/Minisword/Soulsword2"

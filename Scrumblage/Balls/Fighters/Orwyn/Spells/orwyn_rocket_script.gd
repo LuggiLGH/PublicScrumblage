@@ -3,6 +3,7 @@ extends BehaviourScript
 var boomed=false
 func _ready():
 	super()
+	await delay(0.1)
 	ball.bounce_wall.connect(boom.unbind(1))
 	
 		
