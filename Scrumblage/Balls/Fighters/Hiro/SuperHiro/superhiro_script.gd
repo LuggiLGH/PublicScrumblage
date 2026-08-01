@@ -65,9 +65,8 @@ func _physics_process(_delta):
 
 		%LV.scale = Vector2.ONE * base_scale * pulse
 		
-		
 		if level<99:
-			level+=_delta*(20*pow(1.0-health_manager.health_scale(),2.5))
+			level+=_delta*(35*pow(1.0-health_manager.health_scale(),2.5))
 			if %LV.text !="LV." + str(int(level)):
 				%LV.text = "LV." + str(int(level))
 				SoundQueue.play("res://Balls/Fighters/Hiro/SuperHiro/perc-distant-ting.wav",1+0.65*pow(level/99.0,1.5),1.2)
@@ -76,8 +75,8 @@ func _physics_process(_delta):
 				max_level()
 				meter_manager.clear_meter()
 		else:
-			sc.set_base_stat("Hitbox.tick_wait",0.2-0.18*pow(clampf(abs(rotater.get_a_velocity())/10.0,0,1),0.5))
-		
+			sc.set_base_stat("EnergyHitbox.tick_wait",0.2-0.18*pow(clampf(abs(rotater.get_a_velocity())/10.0,0,1),0.25))
+			#print(0.2-0.18*pow(clampf(abs(rotater.get_a_velocity())/10.0,0,1),0.5))
 			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax/InsideMax".modulate = Color.from_hsv(hue, 0.85, 1.0)
 		if meter_manager.is_full():
 				fire_ball_cast()
@@ -104,6 +103,8 @@ func fhit(amt: float, fball):
 func normalize():
 	await delay(0.5)
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/CollisionShape2D".disabled=false
+	
+	$"../Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay/CollisionShape2D".disabled=false
 	#$"../Rotater".aiming=false
 	$"../Rotater/Slashing".stop()
 	%BigBoom.emitting=true
@@ -118,6 +119,7 @@ func fire_ball_cast():
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual".visible=false
 	$"../Rotater/SwordHilt".visible=false
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/CollisionShape2D".disabled=true
+	$"../Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay/CollisionShape2D".disabled=true
 	$"../Rotater/Slashing".play("default",1,false)
 	#while cast_amount>0:
 		#SoundQueue.play("uid://b56n4bjbscnxr",1,0.7)
@@ -213,10 +215,8 @@ func hit_process(data:Dictionary):
 	var id = data["ID"]
 	var crit = data["CRIT"]
 	
-	if id=="Sword" and attacker==ball and !victim.is_in_group("AntiInteract"):
+	if id=="EnergyOverlay" and attacker==ball and !victim.is_in_group("AntiInteract"):
 		var val=1
-		if crit:
-			val=2
 		StatusEffectManager.set_effect(ball,victim,"BURNING",val)
 		StatusEffectManager.set_effect(ball,victim,"CHILLED",val)
 		StatusEffectManager.set_effect(ball,victim,"ELECTRO",val)
@@ -234,11 +234,11 @@ func max_level():
 	%GainHit.multiplier=7.5
 	%Autogain.enabled=true
 	%Looper.active=false
-	sc.set_base_stat("Ball.velocity",760)
-	sc.set_base_stat("Ball.bounce_speed_boost",500)
+	#sc.set_base_stat("Ball.velocity",760)
+	sc.set_base_stat("Ball.bounce_speed_boost",600)
 	sc.set_base_stat("Rotater.bounce_spin_boost",10.5)
 	sc.set_base_stat("ClashBouncer.ignore_clash", true)
-	sc.set_base_stat("HitboxDamager.hitstop_scale",0.1)
+	#sc.set_base_stat("HitboxDamager.hitstop_scale",0.1)
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager".hurt_sfx="res://Balls/Fighters/Hiro/SuperHiro/color-bass-stab-2_146bpm_B.wav"
 			
 	ball.add_to_group("AntiElectrocuted")
@@ -253,5 +253,6 @@ func max_level():
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponMax/InsideMax".visible = true
 	%SuperTrail.emitting=true
 	%Sparkles2.emitting=true
-	sc.set_base_stat("HitboxDamager.damage",1)
+	sc.set_base_stat("HitboxDamager.damage",10)
+	sc.set_base_stat("EnergyHitbox.active",true)
 	

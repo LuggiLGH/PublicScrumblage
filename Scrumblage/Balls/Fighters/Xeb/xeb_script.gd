@@ -22,16 +22,15 @@ func ability():
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
-	
 	sc.set_base_stat("Hitbox.active",throwing==false and ammo_count>0)
-	%ThrowAnim.speed_scale=1.0+pow(clampf(ammo_count/5.0,0,1),2)*1.5
+	%ThrowAnim.speed_scale=1.0+pow(clampf(ammo_count/10.0,0,1),1.5)*2.5
 	if throw_target==null:
 		if ammo_count==0:
 			return
 		throwing=false
 		var vlist=%Vision.get_overlapping_bodies()
 		for i in vlist:
-			if !i is BallBodyBase:
+			if !i is BallBodyBase or i.team==ball.team or !i.is_in_group("Main"):
 				continue
 			if !vision_list.has(i):
 				vision_list[i]=delta*gain_rate
@@ -60,12 +59,15 @@ func _physics_process(delta: float) -> void:
 			for i in vision_list:
 				if vision_list[i]>highest_val:
 					
+					
 					highest=i
 					highest_val=vision_list[i]
-					
+			%AimVFX.modulate.a = clamp(highest_val/100.0,0,1)
+			%ProgressLabel.text = str(int(clamp(highest_val,0,100)))+"%"
 			var target_dir=ball.global_position.direction_to(highest.global_position).angle()
 			%VRotater.rotation=lerp_angle(%VRotater.rotation,target_dir,(3+10*pow(clampf(highest_val/100.0,0,1),2))*delta)
 	else:
+		%AimVFX.modulate.a = 0
 		#%VRotater.visible=false
 		var target_dir=ball.global_position.direction_to(throw_target.global_position).angle()
 		%VRotater.rotation=lerp_angle(%VRotater.rotation,target_dir,17*delta)

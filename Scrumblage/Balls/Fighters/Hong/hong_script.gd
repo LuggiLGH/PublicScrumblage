@@ -34,8 +34,6 @@ func clashed(area):
 var install_sfx="res://Balls/Fighters/Hong/RADIO.mp3"
 
 func check_s(data):
-	print(data)
-	
 	if data.get("ID","")!="UPDATE_COMBO":
 		return
 	if !installed:
@@ -255,7 +253,7 @@ func _physics_process(delta):
 	var eff = effects.get(combo_tag,null)
 	var gain = 1.0/5.0
 	if eff != null:
-		gain=(eff.current_rank)/5.0
+		gain=clamp(eff.current_rank,0,5)/5.0
 	gain=pow(gain,2.5)
 	gain=gain*33+4
 	meter_manager.gain_meter(gain*delta)

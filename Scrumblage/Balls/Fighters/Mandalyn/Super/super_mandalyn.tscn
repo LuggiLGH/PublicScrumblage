@@ -54,7 +54,7 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
 radius = 82.29824
 
-[node name="SuperMandalynBall" type="RigidBody2D" unique_id=220243503]
+[node name="SuperMandalynBall" type="RigidBody2D" unique_id=220243503 groups=["Super"]]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")

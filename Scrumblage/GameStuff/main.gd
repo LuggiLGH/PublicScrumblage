@@ -190,8 +190,10 @@ func winner_display():
 	
 	
 	if winner == null:
+		await get_tree().create_timer(1).timeout
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
+		await get_tree().create_timer(1).timeout
 
 	elif is_p1_winner(winner):
 		$VS/Left.visible = true

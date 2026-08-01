@@ -26,7 +26,8 @@ var ballInfo = {
 	"res://Balls/Fighters/Paprika/ball_paprika.tscn":"PAPRIKA",
 	"res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn":"MANDALYN",
 	"res://Balls/Fighters/Hanate/ball_hanate.tscn":"HANATE",
-	"res://Balls/Fighters/Hones/ball_hones.tscn":"HONES"
+	"res://Balls/Fighters/Hones/ball_hones.tscn":"HONES",
+	"res://Balls/Fighters/Howa/ball_howa.tscn":"HOWA"
 	
 	
 }
@@ -55,7 +56,8 @@ var colorInfo = {
 	"HONES":Color("009971"),
 	"PHIL":Color("eac0f8"),
 	"SHIRT":Color("8339bd"),
-	"KATIE":Color("7ce6c1")
+	"KATIE":Color("7ce6c1"),
+	"HOWA":Color("00ffaf")
 }
 
 func get_team_data(b1_name,b2_name):
@@ -73,22 +75,20 @@ func get_team_data(b1_name,b2_name):
 
 
 var teamData = {
-	
-	["AXOM","OKINA"]: {
-		"team_name" : "REAVERSHARK",
-		"team_audio" : "res://Balls/Teams/reavershark_teamname.wav",
+	["HOWA","HIRO"]: {
+		"team_name" : "OBSIDIANBLADE",
+		"team_audio" : "res://Balls/Teams/obsidianblade_teamname.wav",
 		"lines": [
 			{
-				"line": "\"You look tasty!\nShark steak anyone?\"",
-				"color": "OKINA"
+				"line": "\"Can't beat the mage and warrior duo!\"",
+				"color": "HIRO"
 			},
 			{
-				"line": "\"Not cool man.\"",
-				"color": "AXOM"
+				"line": "\"It IS tried and true for a reason!\"",
+				"color": "HANATE"
 			},
 		]
 	},
-	
 	["HANATE","HIRO"]: {
 		"team_name" : "STARFURY",
 		"team_audio" : "res://Balls/Teams/starfury_teamname.wav",

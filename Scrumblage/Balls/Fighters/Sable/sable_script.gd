@@ -156,7 +156,7 @@ func _physics_process(delta: float) -> void:
 	if fireball_orbiter.rotation_speed>rotation_speed:
 		fireball_orbiter.rotation_speed=lerpf(fireball_orbiter.rotation_speed,rotation_speed,sping_dur*delta)
 		var ratio = (fireball_orbiter.rotation_speed - rotation_speed) / (trigger_spin_speed - rotation_speed)
-		fireball_orbiter.change_radius(radius + r_plus * pow(ratio, 1.5))
+		fireball_orbiter.orbit_radius=(radius + r_plus * pow(ratio, 1.5))
 	if fireball_orbiter.rotation_speed<=deactivate_rot:
 		for i in spawn_list:
 			set_fireball(i,false)

@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://3x4saljarmdv" path="res://Balls/Fighters/Orwyn/Spells/blackhoule.png" id="6_ehdin"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="9_ewxj8"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_rg53j"]
-[ext_resource type="Shader" uid="uid://bnens4yxg7kjx" path="res://Balls/Fighters/Orwyn/Spells/BlackHole.gdshader" id="11_2535l"]
+[ext_resource type="Shader" uid="uid://bnens4yxg7kjx" path="res://Assets/BlackHole.gdshader" id="11_2535l"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="12_rldao"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -20,21 +20,21 @@ friction = 0.0
 _data = [Vector2(0, 0), 0.0, 0.643186, 0, 0, Vector2(0.29113925, 0.37168145), 1.7889119, 1.7889119, 0, 0, Vector2(0.51054853, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_2cfhm"]
+[sub_resource type="CurveTexture" id="CurveTexture_2535l"]
 curve = SubResource("Curve_feee3")
 
 [sub_resource type="Gradient" id="Gradient_s4e5e"]
 offsets = PackedFloat32Array(0.12009804, 0.35049018, 0.5269608, 0.67401963, 0.8112745, 1)
 colors = PackedColorArray(0.4, 0, 0.43529412, 1, 0.92156863, 0.2901961, 0.6117647, 1, 1, 0.30588236, 0.36078432, 1, 1, 0.59607846, 0.4, 1, 1, 0.9254902, 0.5568628, 1, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_om7lw"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rldao"]
 gradient = SubResource("Gradient_s4e5e")
 
 [sub_resource type="Curve" id="Curve_2535l"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_vnn0b"]
+[sub_resource type="CurveTexture" id="CurveTexture_4gsfe"]
 curve = SubResource("Curve_2535l")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
@@ -42,9 +42,9 @@ particle_flag_disable_z = true
 gravity = Vector3(0, 0, 0)
 scale_min = 1.35
 scale_max = 1.35
-scale_curve = SubResource("CurveTexture_vnn0b")
-color_ramp = SubResource("GradientTexture1D_om7lw")
-alpha_curve = SubResource("CurveTexture_2cfhm")
+scale_curve = SubResource("CurveTexture_4gsfe")
+color_ramp = SubResource("GradientTexture1D_rldao")
+alpha_curve = SubResource("CurveTexture_2535l")
 
 [sub_resource type="Curve" id="Curve_cs37f"]
 _limits = [-1.0, 1.0, 0.0, 1.0]

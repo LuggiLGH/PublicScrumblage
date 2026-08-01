@@ -65,7 +65,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	meter_gain_rate+=2.2*delta
+	meter_gain_rate+=2*delta
 	
 	meter_manager.gain_meter(meter_gain_rate*delta)
 	

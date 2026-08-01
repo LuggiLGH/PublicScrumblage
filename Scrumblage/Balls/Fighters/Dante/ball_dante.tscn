@@ -54,12 +54,14 @@ script = ExtResource("2_kq1fk")
 
 [node name="MeterHit" type="Node" parent="DanteScript" unique_id=1153831768 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_8wqwa")
-multiplier = 10.0
+id = "Contact"
+multiplier = 8.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_6kqgs")
 ball = NodePath("..")
+id = "Contact"
 contact_damage = 2.0
 knockback = 35.0
 self_knockback = 25.0

@@ -40,6 +40,7 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="36_nys4i"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="36_ook4n"]
 [ext_resource type="Texture2D" uid="uid://h7okq31y50tm" path="res://Balls/Fighters/Vee/Super/svFireFist.png" id="37_ra1a6"]
+[ext_resource type="Script" uid="uid://dgtkgi62jfn6" path="res://Balls/Components/hitstop_aplayer.gd" id="41_ook4n"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -144,6 +145,87 @@ radius = 70.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ra1a6"]
 radius = 35.0
+
+[sub_resource type="Animation" id="Animation_ra1a6"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ook4n"]
+resource_name = "SpawnFist"
+length = 0.6
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.1, -0.25, 0, 0.25, 0, 1, -0.3, -0.12456077, 0, 0),
+"times": PackedFloat32Array(0, 0.6)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.1, -0.25, 0, 0.25, 0, 1, -0.3, -0.10340339, 0, 0),
+"times": PackedFloat32Array(0, 0.6)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_75dlr"]
+_data = {
+&"RESET": SubResource("Animation_ra1a6"),
+&"SpawnFist": SubResource("Animation_ook4n")
+}
 
 [node name="VeeBall" type="RigidBody2D" unique_id=1403036725]
 collision_layer = 112
@@ -446,6 +528,7 @@ libraries/ = SubResource("AnimationLibrary_idre6")
 
 [node name="Rotater2" type="Node2D" parent="." unique_id=489299329 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
+visible = false
 script = ExtResource("19_i5gro")
 ball = NodePath("..")
 rotation_rate = 12.0
@@ -496,6 +579,7 @@ stat_name = "FistClashBouncer"
 script = ExtResource("22_gu1oo")
 ball = NodePath("../../../../..")
 id = "Fist"
+damage = 0.0
 knockback = 0.0
 directional_strength = 0.0
 self_knockback = 0.0
@@ -507,6 +591,11 @@ position = Vector2(-184, -61.999985)
 rotation = -1.8038528
 scale = Vector2(-0.8, 0.8)
 texture = ExtResource("37_ra1a6")
+
+[node name="FlameFistPlayer" type="AnimationPlayer" parent="Rotater2" unique_id=738965000]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_75dlr")
+script = ExtResource("41_ook4n")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHitbox" to="Rotater/WeaponHitbox" method="_on_area_entered"]

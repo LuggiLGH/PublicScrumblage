@@ -18,7 +18,7 @@ func _ready():
 	#rocket_loop.play()
 	weapon_hitbox.hit_weapon.connect(clash_gain)
 	#ball.bounce.connect(gain_windup)
-	hit_processor.damaged.connect(slow_down.unbind(1))
+	health_manager.damaged.connect(slow_down)
 	health_manager.health_lost.connect(check_crush)
 	
 	#if ball.skin=="Summer":
@@ -32,14 +32,15 @@ func _ready():
 func check_crush(val):
 	if ball.reviving:
 		return
-	if val<=20:
+	if val<=crush_value:
 		crush()
 		
-		
+var crush_value=20
 func slow_down(dmg):
-	meter_manager.lose_meter(dmg*6.5)
 	if thrustering:
-		meter_manager.lose_meter(dmg*15)
+		meter_manager.lose_meter(dmg*20)
+	else:
+		meter_manager.lose_meter(dmg*6.5)
 	
 	
 func scale_val():
@@ -82,7 +83,7 @@ func windup_scaling():
 			summer_particles.emitting=false
 		
 @onready var rocket_loop = $"../RocketLoop"
-
+var gain_rate=12.5
 
 @onready var fist_progress = $"../StatsUI/BallStatDisplay/Box/BattleBar/FistProgress"
 var thrust_count=3
@@ -94,7 +95,7 @@ func _physics_process(delta):
 	
 	windup_scaling()
 	if crushed:
-		meter_manager.gain_meter(60*delta)
+		meter_manager.gain_meter(65*delta)
 	
 	
 	if meter_manager.meter<100.0:
@@ -127,12 +128,8 @@ var thrustering=false
 func jump():
 	if thrustering==true:
 		return
-	#SoundQueue.play("res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
-	#thrust_count-=1
-	#$"../Rotater".aiming=true
 	thrustering=true
 	power_sound()
-	#rocket_loop.volume_db=0
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		return
@@ -159,6 +156,8 @@ func hit_process(data):
 	var gain=15
 	if attacker==ball:
 		meter_manager.gain_meter(gain*victim.get_value_scale())
+
+
 @onready var cpu_particles_2d =$"../ThrusterPivot/CPUParticles2D"
 @onready var cpu_particles_2d_2 = $"../ThrusterPivot/CPUParticles2D2"
 @onready var summer_particles: CPUParticles2D = $"../ThrusterPivot/SummerParticles"

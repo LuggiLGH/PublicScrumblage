@@ -28,4 +28,13 @@ func activate_hitboxes():
 	
 func deactivate_hitboxes():
 	sc.set_base_stat("FistHitbox.active",false)
+
+func charge():
+	super()
+	ball.add_to_group("AntiStatus")
+
+
+func uncharge():
+	super()
+	ball.add_to_group("AntiStatus")
 	

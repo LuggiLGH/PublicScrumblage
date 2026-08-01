@@ -4,7 +4,7 @@ func _ready():
 	super()
 	undrill()
 	combo_tag = "res://Balls/Fighters/Hong/Super/Combo/super_combo.tscn"
-	gain_scale=200
+	gain_scale=20
 	install_sfx ="res://Balls/Fighters/Hong/Super/row.wav"
 var drilled:bool=false
 var drill_time:float=0.0
@@ -22,7 +22,7 @@ func hit_process(data):
 		if attacker.team!=ball.team:
 			return
 		if level>=5:
-			dmg*=3.25
+			dmg*=1.75
 		
 		if id=="DRILLDMG":
 			var extra = pow(clampf(level-5,0,2.0)/2.0,1.3)
@@ -35,11 +35,11 @@ func hit_process(data):
 	elif victim==ball:
 		dmg*=2.25
 		if level==5:
-			dmg*=3
+			dmg*=1.5
 		elif level==6:
-			dmg*=3.5
+			dmg*=2
 		elif level==7:
-			dmg*=4
+			dmg*=3.5
 		var effects = StatusEffectManager.get_effects(ball)
 		var eff = effects.get(combo_tag,null)
 		if eff != null:
@@ -50,22 +50,23 @@ func hit_process(data):
 func drill_move():
 	match level:
 		5:
-			sc.set_base_stat("DrillHolder.scale",1.2*Vector2(1,1))
+			sc.set_base_stat("DrillHolder.scale",1*Vector2(1,1))
 			sc.set_base_stat("DrillHitboxDamager.damage",0.5)
-			sc.set_base_stat("DrillHitboxDamager.hitstop_scale",0.0)
+			sc.set_base_stat("DrillHitboxDamager.hitstop_scale",0.25)
 			drill_time+=0.7
 		6:
-			sc.set_base_stat("DrillHolder.scale",1.5*Vector2(1,1))
+			sc.set_base_stat("DrillHolder.scale",1.3*Vector2(1,1.15))
 			sc.set_base_stat("DrillHitboxDamager.damage",0.75)
-			sc.set_base_stat("DrillHitboxDamager.hitstop_scale",0.3)
+			sc.set_base_stat("DrillHitboxDamager.hitstop_scale",0.2)
 			drill_time+=0.8
 		7:
-			sc.set_base_stat("DrillHolder.scale",1.75*Vector2(1,1))
+			sc.set_base_stat("DrillHolder.scale",1.65*Vector2(1,1.4))
 			sc.set_base_stat("DrillHitboxDamager.damage",1)
-			sc.set_base_stat("DrillHitboxDamager.hitstop_scale",0.7)
-			drill_time+=0.9
+			sc.set_base_stat("DrillHitboxDamager.hitstop_scale",0.1)
+			drill_time+=1
 	sc.set_base_stat("Ball.mass",1)
 	%DrillRotater.visible=true
+	%DrillRotater.global_rotation_degrees=360*randf()
 	sc.set_base_stat("DrillHitbox.active",true)
 	drilled=true
 	SoundQueue.play("res://Balls/Fighters/Hong/Super/drill turn.wav",1,1.2)

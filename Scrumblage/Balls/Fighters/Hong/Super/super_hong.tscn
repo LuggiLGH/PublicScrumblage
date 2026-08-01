@@ -593,7 +593,7 @@ texture = ExtResource("40_bfvqc")
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 modulate = Color(1, 0.21568628, 0.27450982, 1)
 scale = Vector2(0.975, 1)
-text = "HONG THE ARMAMENT DEVIL"
+text = "DAEMON TRIGGER HONG"
 
 [node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="2" unique_id=579873522]
 modulate = Color(0.07450981, 0.047058824, 0.05490196, 1)

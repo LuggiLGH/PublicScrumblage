@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://7meckvgvv1kl"]
 
 [ext_resource type="Script" uid="uid://ump2riesa4lk" path="res://GameStuff/BossStuff/boss_stat_display.gd" id="1_06dbq"]
+[ext_resource type="Script" uid="uid://bmbbojhcu1ned" path="res://Balls/bstat_box.gd" id="2_gj8kt"]
 [ext_resource type="Texture2D" uid="uid://c02icu7mfdkdx" path="res://Assets/FolderDescription.png" id="4_g6ybo"]
 [ext_resource type="Texture2D" uid="uid://fxv1r8rxxlgf" path="res://Assets/FolderBattle.png" id="5_xkxel"]
 [ext_resource type="Script" uid="uid://crcc7128ndwe7" path="res://UI/ui_healthbar_boss.gd" id="6_06dbq"]
@@ -89,6 +90,7 @@ overhealth = NodePath("Box/BattleBar/Healthbar/Overhealth")
 armor = NodePath("Box/BattleBar/Healthbar/Armor")
 
 [node name="Box" type="Node2D" parent="." unique_id=655908497]
+script = ExtResource("2_gj8kt")
 
 [node name="DescriptionBox" type="Control" parent="Box" unique_id=624450934]
 light_mask = 0
@@ -103,17 +105,17 @@ offset_bottom = -435.0
 modulate = Color(0.56078464, 0.63170546, 0.64421976, 1)
 light_mask = 0
 layout_mode = 0
-offset_top = 1.0
-offset_right = 772.0
+offset_left = 1.0
+offset_right = 773.0
 offset_bottom = 456.0
 texture = ExtResource("4_g6ybo")
 
 [node name="Description" type="RichTextLabel" parent="Box/DescriptionBox" unique_id=1737318353]
 light_mask = 0
 layout_mode = 0
-offset_left = 15.0
+offset_left = 16.0
 offset_top = 23.0
-offset_right = 760.0
+offset_right = 761.0
 offset_bottom = 427.0
 theme_override_font_sizes/normal_font_size = 34
 theme_override_font_sizes/bold_font_size = 36
@@ -142,9 +144,9 @@ autowrap_mode = 3
 [node name="StatusDisplayer" type="Control" parent="Box/DescriptionBox" unique_id=1807674758]
 light_mask = 0
 anchors_preset = 0
-offset_left = 12.0
+offset_left = 13.0
 offset_top = -19.0
-offset_right = 12.0
+offset_right = 13.0
 offset_bottom = -19.0
 script = ExtResource("13_oswna")
 
@@ -162,9 +164,9 @@ alignment = 2
 light_mask = 0
 layout_mode = 3
 anchors_preset = 0
-offset_left = 17.0
+offset_left = 28.0
 offset_top = 64.0
-offset_right = 57.0
+offset_right = 68.0
 offset_bottom = 104.0
 
 [node name="BBBack" type="TextureRect" parent="Box/BattleBar" unique_id=170438548]

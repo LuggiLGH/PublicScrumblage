@@ -115,6 +115,10 @@ func process_death(ball:BallBodyBase):
 signal deleting_node
 
 func start_music():
+	if get_tree().get_nodes_in_group("Super").size()>0:
+		MusicManager.play_music(load("res://Music/superballsbattle.mp3"), 1.0, true)
+		return
+		
 	match Global.skin_mode:
 		"Summer":
 			MusicManager.play_music(load("res://Music/Beach Where OCs Go to Ball Lab.mp3"), 1.0, true)

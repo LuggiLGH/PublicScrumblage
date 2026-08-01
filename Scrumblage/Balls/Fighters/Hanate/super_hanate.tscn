@@ -250,13 +250,6 @@ script = ExtResource("1_tlwq3")
 velocity = 700.0
 bounce_speed_boost = 420.0
 
-[node name="StatsUI_BallStatDisplay_DescriptionBox_FolderDescription#Parallax2D" type="Parallax2D" parent="." unique_id=106708000]
-scroll_scale = Vector2(0, 0)
-repeat_size = Vector2(300, 300)
-autoscroll = Vector2(20, 10)
-repeat_times = 8
-follow_viewport = false
-
 [node name="HanateScript" type="Node" parent="." unique_id=454580055]
 script = ExtResource("2_878xu")
 charge_base_damage = 16
@@ -857,7 +850,7 @@ scale_amount_curve = SubResource("Curve_j8xia")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1079331193 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("29_qbt7r")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 150.0
+max_health = 125.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=1203685541]
 script = ExtResource("30_nvuci")
@@ -880,6 +873,16 @@ text = "COSMIC MAGE HANATE"
 [node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="2" unique_id=579873522]
 modulate = Color(0.25937644, 0.38157278, 0.8233597, 1)
 clip_children = 2
+
+[node name="Parallax2D" type="Parallax2D" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/FolderDescription" index="0" unique_id=1987987061]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(300, 300)
+autoscroll = Vector2(20, 10)
+repeat_times = 8
+follow_viewport = false
+
+[node name="Sprite2D" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/FolderDescription/Parallax2D" index="0"]
+texture = ExtResource("36_16jx6")
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
 text = "At full meter, she will cast one of 3 random spells. Starts at max power."
@@ -960,9 +963,6 @@ grid_value = Vector2(0, 0.46206897)
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.14999998, 0.81583333, 1, 1)
 text = "\"Couldn't handle me like this, could you...\""
-
-[node name="StatsUI_BallStatDisplay_DescriptionBox_FolderDescription_Parallax2D#Sprite2D" type="Sprite2D" parent="." unique_id=982707099]
-texture = ExtResource("36_16jx6")
 
 [node name="Aggresive" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
 script = ExtResource("34_o8y5i")

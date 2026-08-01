@@ -153,16 +153,16 @@ func hurt(data):
 			if sfx=="res://Sounds/hurt_sfx.wav":
 				sfx = "res://Sounds/hard-metal-clang-sfx_70bpm_G_major.wav"
 	if calc_dmg>0:
-		stat_controller.set_base_stat(stat_name + ".health", max(health - dmg, 0))
+		stat_controller.set_base_stat(stat_name + ".health", max(health - calc_dmg, 0))
 		
 	if !critted:
 		SoundQueue.play(sfx,pitch_mod+0.25*(randf()-0.5),volume_mod)
 		
-	damaged.emit(dmg)
+	damaged.emit(calc_dmg)
 	health_lost.emit(health)
 	health_changed.emit(health)
 	
-	ball.got_hit.emit()
+	ball.got_hit.emit(data)
 
 func valid_type(type:Array):
 	return type.has("PIERCING_DAMAGE")

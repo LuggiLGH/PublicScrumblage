@@ -15,6 +15,9 @@ func _physics_process(delta: float) -> void:
 func _ready():
 	super()
 	remove_fist()
+	gain_meter_multiplier=1.35
+	#min_grapple_damage=10
+	#dmg_bonus_amount=25
 	
 func _process(delta: float) -> void:
 	%Silly.trigger_chance=0.2*meter_manager.scale_value()+0.2
@@ -28,13 +31,13 @@ var drinking=false
 func counter():
 	if !Global.can_act(ball) or countering or grappling:
 		return
-	SoundQueue.play("res://Balls/Fighters/Vee/Super/opening-a-can-of-beer.wav")
-	SoundQueue.play("res://Balls/Fighters/Vee/Super/drink.wav")
+	
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		return
 	ball.set_velocity(dir*(ball.get_velocity().length()))
-	
+	SoundQueue.play("res://Balls/Fighters/Vee/Super/opening-a-can-of-beer.wav")
+	SoundQueue.play("res://Balls/Fighters/Vee/Super/drink.wav")
 	sc.add_modifier("HitProcessor.crit_immune",2,true,"VeeCounter")
 	sc.add_modifier("Ball.velocity",1,0.65,"VeeCounter")
 	countering=true
@@ -81,14 +84,20 @@ func uncounter():
 			
 			
 func complete_drink():
-	sc.set_base_stat("FistHitbox.active",true)
-	%Rotater2.visible=true
-	%Rotater2.set_a_velocity(sign(%Rotater2.get_a_velocity()))
+	
+	if %Rotater2.visible==false:
+		%Rotater2.set_a_velocity(sign(%Rotater2.get_a_velocity()))
+		sc.set_base_stat("FistHitbox.active",false)
+		%FlameFistPlayer.play("SpawnFist")
+		await %FlameFistPlayer.animation_finished
+		if %Rotater2.visible==true:
+			sc.set_base_stat("FistHitbox.active",true)
+	
 	drinking=false
 
 func remove_fist():
 	sc.set_base_stat("FistHitbox.active",false)
-	%Rotater2.visible=false
+	%FlameFistPlayer.play("RESET")
 	
 func grapple(victim):
 	super(victim)
@@ -96,7 +105,6 @@ func grapple(victim):
 	
 func hit_process(data):
 	super(data)
-	
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var dmg = data["DAMAGE"]
@@ -104,6 +112,6 @@ func hit_process(data):
 	var type = data["TYPE"]
 	
 	if id=="Fist" and attacker==ball and grappling==null:
-		StatusEffectManager.set_effect(ball,victim,"BURNING",4)
+		StatusEffectManager.set_effect(ball,victim,"BURNING",6)
 		remove_fist()
 		alt_counter()

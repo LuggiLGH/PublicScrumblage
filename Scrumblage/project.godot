@@ -45,6 +45,10 @@ window/size/window_width_override=800
 window/size/window_height_override=800
 window/stretch/mode="viewport"
 
+[global_group]
+
+Super=""
+
 [layer_names]
 
 2d_render/layer_1="Players"

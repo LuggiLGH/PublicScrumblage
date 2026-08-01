@@ -1,9 +1,15 @@
 extends "res://Balls/Effects/Combo/status_combo.gd"
 @onready var rank_sss = $RankRoot/Holder/RankSSS
 @onready var rank_ss = $RankRoot/Holder/RankSS
+
 func _ready() -> void:
 	max_level=7
+	super()
 func rank_up_sound():
+	
+	if sound_name_list[current_rank]<5:
+		return
+	sound_name_list[current_rank]=0.0
 	match current_rank:
 		1:
 			SoundQueue.play("res://Balls/Effects/Combo/demonic.mp3")
@@ -40,7 +46,8 @@ var last_sounded:float=0.0
 
 
 func lose_progress(value):
-	if abs(Time.get_ticks_msec()-recent_s)<1500:
+	
+	if abs(Time.get_ticks_msec()-recent_s)<550:
 		return
 	progress-=value
 	

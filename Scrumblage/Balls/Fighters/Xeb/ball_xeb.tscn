@@ -25,6 +25,8 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="23_qhuyp"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="24_qn244"]
 [ext_resource type="AudioStream" uid="uid://d3kateltm07qr" path="res://Balls/Fighters/Xeb/name_thong.wav" id="25_3ghnh"]
+[ext_resource type="Texture2D" uid="uid://bg6571jkd2oxr" path="res://Assets/gradientSquaare.png" id="26_emfkn"]
+[ext_resource type="Script" uid="uid://dvdup3e2ioids" path="res://Balls/Components/AntiRotate.gd" id="27_66xkb"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -73,7 +75,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_0i8al"]
 resource_name = "Throw"
-length = 1.5999999999999999
+length = 1.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -136,6 +138,11 @@ radius = 53.037724
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yeiif"]
 size = Vector2(709, 60)
 
+[sub_resource type="LabelSettings" id="LabelSettings_yeiif"]
+font_size = 20
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [node name="XebBall" type="RigidBody2D" unique_id=1376789563]
 collision_layer = 112
 collision_mask = 17
@@ -154,8 +161,8 @@ velocity = 600.0
 [node name="MusicNoteOrbiter" type="Node2D" parent="." unique_id=402871621]
 unique_name_in_owner = true
 script = ExtResource("2_yk5h3")
-orbit_radius = 160.0
-rotation_speed = 2.0
+orbit_radius = 140.0
+rotation_speed = 4.5
 
 [node name="XebScript" type="Node" parent="." unique_id=436679222]
 script = ExtResource("2_wtopp")
@@ -166,16 +173,16 @@ id = "Trident"
 multiplier = 3.0
 meter_manager = NodePath("../../MeterManager")
 
-[node name="GainHitMelee2" type="Node" parent="XebScript" unique_id=776041140 node_paths=PackedStringArray("meter_manager")]
+[node name="GainHitRange" type="Node" parent="XebScript" unique_id=776041140 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_0i8al")
 id = "TridentThrown"
-multiplier = 5.0
+multiplier = 3.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="Autogain" type="Node" parent="XebScript" unique_id=819299250 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_382i5")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 2.0
+gain_rate = 3.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1359034977 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_a0wqs")
@@ -368,6 +375,34 @@ collision_mask = 64
 position = Vector2(356.16666, 0)
 shape = SubResource("RectangleShape2D_yeiif")
 debug_color = Color(0.94, 0.21620002, 0.2765168, 0.0627451)
+
+[node name="AimVFX" type="TextureRect" parent="VRotater/Vision" unique_id=1147477242]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+z_index = -1
+offset_left = 155.37325
+offset_top = -29.999998
+offset_right = 215.35732
+offset_bottom = 124.03992
+rotation = 1.5707964
+texture = ExtResource("26_emfkn")
+expand_mode = 1
+
+[node name="Node2D" type="Node2D" parent="VRotater/Vision/AimVFX" unique_id=904608324]
+position = Vector2(30.000002, 104.373245)
+
+[node name="ProgressLabel" type="Label" parent="VRotater/Vision/AimVFX/Node2D" unique_id=1719416303 node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+offset_left = -19.666672
+offset_top = -13.999999
+offset_right = 20.333328
+offset_bottom = 14.000001
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "0%"
+label_settings = SubResource("LabelSettings_yeiif")
+horizontal_alignment = 1
+script = ExtResource("27_66xkb")
+target = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="WeaponRotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

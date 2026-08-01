@@ -482,6 +482,33 @@ show_behind_parent = true
 material = SubResource("CanvasItemMaterial_enime")
 texture = ExtResource("25_pv0bg")
 
+[node name="EnergyOverlay" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("15_xfo78")]
+position = Vector2(51.04, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+active = false
+stat_name = "EnergyHitbox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" unique_id=966491599]
+z_index = 1
+position = Vector2(40.95999, -2.842171e-14)
+rotation = 1.5707964
+scale = Vector2(1.0686657, 1.2165071)
+shape = SubResource("CapsuleShape2D_s2kti")
+debug_color = Color(0.95640117, 0, 0.540705, 0.41960785)
+
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" unique_id=1644408012 node_paths=PackedStringArray("ball")]
+script = ExtResource("17_dqtke")
+ball = NodePath("../../../../..")
+id = "EnergyOverlay"
+damage = 1.0
+knockback = 0.0
+directional_strength = 0.0
+self_knockback = 0.0
+crit_chance = 0.0
+hitstop_scale = 0.2
+stat_name = "EnergyHitboxDamager"
+
 [node name="Aggressive" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
 script = ExtResource("24_i1afn")
 ball = NodePath("..")
@@ -626,10 +653,11 @@ offset_right = 742.0
 offset_bottom = 384.0
 
 [node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
-offset_left = -768.0
-offset_top = -418.0
-offset_right = 689.0
-offset_bottom = 1602.4111
+offset_left = -701.0
+offset_top = -427.0
+offset_right = 756.0
+offset_bottom = 1593.4111
+scale = Vector2(0.93, 0.93)
 texture = ExtResource("30_y0e4s")
 
 [node name="Sparkles" type="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="0" unique_id=1485245255]
@@ -657,7 +685,8 @@ offset_right = 181.0
 texture = ExtResource("40_783ol")
 
 [node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
-position = Vector2(-271, 279.41113)
+position = Vector2(-187.79504, 292.3067)
+scale = Vector2(0.93, 0.93)
 texture = ExtResource("30_y0e4s")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
@@ -684,6 +713,10 @@ watching my dream.\""
 [connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" to="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" to="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" to="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" to="Rotater/WeaponHolder/WeaponFlipper/EnergyOverlay" method="_on_body_exited"]
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
