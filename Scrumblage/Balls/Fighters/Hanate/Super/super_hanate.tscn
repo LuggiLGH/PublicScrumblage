@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5v5kr1ai0cy"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_tlwq3"]
-[ext_resource type="Script" uid="uid://c5wcbf8wx66or" path="res://Balls/Fighters/Hanate/SUPERhanate_script.gd" id="2_878xu"]
+[ext_resource type="Script" uid="uid://c5wcbf8wx66or" path="res://Balls/Fighters/Hanate/Super/SUPERhanate_script.gd" id="2_878xu"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_y88ym"]
 [ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_afos1"]
 [ext_resource type="PackedScene" uid="uid://csci2dfu7cv2n" path="res://Balls/Components/after_imager_sb.tscn" id="5_l063o"]
@@ -52,9 +52,9 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_eqj4r"]
 radius = 310.00644
 
-[sub_resource type="Curve" id="Curve_33ot0"]
+[sub_resource type="Curve" id="Curve_wflbm"]
 _limits = [0.0, 1.5, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5487013, 1.1294234), 0.0, 0.0, 0, 0, Vector2(1, 0.8466579), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.5263158), 0.0, 13.605262, 0, 0, Vector2(0.21276598, 1.5), 0.0, 0.0, 0, 0, Vector2(0.87234044, 0), -4.397661, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_33ot0"]
@@ -143,6 +143,11 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.17254902)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ngm6x"]
 size = Vector2(46, 156)
+
+[sub_resource type="Curve" id="Curve_33ot0"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5487013, 1.1294234), 0.0, 0.0, 0, 0, Vector2(1, 0.8466579), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="Curve" id="Curve_mcqm2"]
 _data = [Vector2(0, 0.50064033), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -234,7 +239,7 @@ _data = {
 &"RESET": SubResource("Animation_n7cwa")
 }
 
-[node name="SuperHanateBall" type="RigidBody2D" unique_id=1588355393]
+[node name="SuperHanateBall" type="RigidBody2D" unique_id=1588355393 groups=["Super"]]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
@@ -247,7 +252,6 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_tlwq3")
-velocity = 700.0
 bounce_speed_boost = 420.0
 
 [node name="HanateScript" type="Node" parent="." unique_id=454580055]
@@ -300,14 +304,20 @@ debug_color = Color(0.28643787, 0.5127904, 0.9548108, 0.24313726)
 [node name="SuperAuraBall" type="CPUParticles2D" parent="." unique_id=1743272367]
 position = Vector2(-1.9073486e-06, -2.1769644e-10)
 rotation = 0.00022639148
-amount = 2
+amount = 20
 texture = ExtResource("7_esh7s")
-lifetime = 0.3
-local_coords = true
-gravity = Vector2(0, 0)
-scale_amount_min = 0.65
-scale_amount_max = 0.65
-scale_amount_curve = SubResource("Curve_33ot0")
+lifetime = 0.24
+preprocess = 0.3
+emission_shape = 1
+emission_sphere_radius = 60.0
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, -1000)
+initial_velocity_min = 300.0
+initial_velocity_max = 600.0
+scale_amount_min = 0.2
+scale_amount_max = 0.3
+scale_amount_curve = SubResource("Curve_wflbm")
 color = Color(0.3254902, 1, 0.99607843, 1)
 color_ramp = SubResource("Gradient_33ot0")
 
@@ -704,7 +714,7 @@ script = ExtResource("18_w75gs")
 ball = NodePath("../../../../..")
 damage = 3.0
 self_knockback = 70.0
-crit_multiplier = 1.6
+crit_multiplier = 1.5
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=946663104]
 position = Vector2(-29.04, 0)
@@ -868,10 +878,11 @@ metadata/_edit_use_anchors_ = true
 modulate = Color(0.027200002, 0.055973336, 0.16, 1)
 
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="1" unique_id=1921250255]
+modulate = Color(0.3254902, 1, 0.99607843, 1)
 text = "COSMIC MAGE HANATE"
 
 [node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="2" unique_id=579873522]
-modulate = Color(0.25937644, 0.38157278, 0.8233597, 1)
+modulate = Color(0.48907366, 0.6961669, 1.4448881, 1)
 clip_children = 2
 
 [node name="Parallax2D" type="Parallax2D" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/FolderDescription" index="0" unique_id=1987987061]
@@ -881,14 +892,18 @@ autoscroll = Vector2(20, 10)
 repeat_times = 8
 follow_viewport = false
 
-[node name="Sprite2D" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/FolderDescription/Parallax2D" index="0"]
+[node name="Sprite2D" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/FolderDescription/Parallax2D" unique_id=702418471]
 texture = ExtResource("36_16jx6")
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
-text = "At full meter, she will cast one of 3 random spells. Starts at max power."
+modulate = Color(0.3254902, 1, 0.99607843, 1)
+text = "At full meter, she will cast one of 4 random spells. (WIP: Every 4 weapon hits powers up one of her spells further beyond her previous limits.)"
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "The zenith of cosmic power."
 
 [node name="BBBack" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="0" unique_id=170438548]
-modulate = Color(1.4369954, 1.0466723, 0.4187615, 1)
+modulate = Color(1, 1, 1, 1)
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=368834551]
 tint_under = Color(0, 0, 0, 1)
