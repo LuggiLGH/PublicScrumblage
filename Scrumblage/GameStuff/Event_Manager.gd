@@ -80,11 +80,27 @@ func log_downed(ball:BallBodyBase):
 		if i.team==ball.team:
 			down_count+=1
 			
-	if team_checker[ball.team].size()==down_count:
+	if team_check_dict[ball.team].size()==down_count:
 		var id = ball.team
 		for i in downed:
 			if i.team==id:
 				i.queue_free()
+
+func downed_count(team_id):
+	var count=0
+	for i in EventManager.team_check_dict.get(team_id,[]):
+		if i.reviving:
+			count+=1
+		
+	return count
+
+func alive_count(team_id):
+	var count=0
+	for i in EventManager.team_check_dict.get(team_id,[]):
+		if !i.reviving:
+			count+=1
+		
+	return count
 
 func check_downeds():
 	var team_checker:Dictionary = {}
@@ -126,6 +142,9 @@ func start_music():
 			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
 		
 func win_stinger():
+	if get_tree().get_nodes_in_group("Super").size()>0:
+		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.4)
+		return
 	match Global.skin_mode:
 		"Summer":
 			SoundQueue.play("res://Music/Beach Where OCs Go to WIN.mp3", 1.0, 0.25)
@@ -173,12 +192,14 @@ func count_emit():
 	for i in team_check_dict.keys():
 		count+=team_check_dict[i].size()
 	fighter_count_update.emit(count)
-	
+
+
+signal died
 func something_died():
 	if !round_ongoing:
 		return
 	await get_tree().physics_frame
-			
+	died.emit()
 	team_count_update.emit(team_check_dict.size())
 	count_emit()
 	

@@ -351,6 +351,7 @@ position = Vector2(0, 137)
 collision_layer = 0
 collision_mask = 64
 ball = NodePath("../..")
+anti_dodge = true
 
 [node name="HitboxDamager" type="Node" parent="Visuals/GrabberHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_iux2d")

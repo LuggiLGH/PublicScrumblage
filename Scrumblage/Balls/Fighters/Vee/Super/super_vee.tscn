@@ -433,7 +433,7 @@ offset_bottom = 362.0
 text = "Takes a swig every counter.
 If she finishes her drink, she brings out her fist which triggers another counter on hit."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847 groups=["Super"]]
 text = "Finally got that drink!"
 
 [node name="BBBack" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="0" unique_id=170438548]

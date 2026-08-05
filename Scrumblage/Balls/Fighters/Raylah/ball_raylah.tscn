@@ -69,7 +69,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_achks")
-velocity = 580.0
+velocity = 450.0
 bounce_speed_boost = 300.0
 skin = "Summer"
 
@@ -198,7 +198,7 @@ offset_right = -83.0
 offset_bottom = 166.0
 
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="1" unique_id=1921250255]
-text = "RAYLAH"
+text = "RAYLAH THE Lonely Sovereign"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
 offset_bottom = 362.0
@@ -216,10 +216,10 @@ splasharts = {
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -497.0
-offset_top = -411.0
-offset_right = 562.0
-offset_bottom = 967.0
+offset_left = -536.0
+offset_top = -382.0
+offset_right = 523.0
+offset_bottom = 996.0
 texture = ExtResource("15_h2phi")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]

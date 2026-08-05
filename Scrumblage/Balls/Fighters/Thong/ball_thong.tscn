@@ -189,8 +189,7 @@ metadata/_edit_use_anchors_ = true
 text = "THONG THE SUCCUBUS"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="3" unique_id=794553254]
-text = "She prods you with her electrified pitchfork, then charges in for the kill.
-Flirting with the demon is strictly prohibited."
+text = "She prods you with her electrified pitchfork, then charges in for the kill. Flirting with the demon is strictly prohibited."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "TechyTechyy"

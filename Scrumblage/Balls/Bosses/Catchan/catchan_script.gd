@@ -135,7 +135,7 @@ func charge():
 	sc.add_modifier("Ball.bounce_speed_boost",1,0.0,"Charging")
 	sc.add_modifier("Ball.velocity",1,0.1,"Buildup")
 	sc.add_modifier("Ball.normalizer_speed_down",2,5,"Buildup")
-	SoundQueue.play("res://Balls/Bosses/Catchan/catchanSFX/CATCH_CHARGESTART.wav",1,0.7)
+	SoundQueue.play("res://Balls/Bosses/Catchan/catchanSFX/CATCH_CHARGESTART.wav",1,0.5)
 	if charges == 2:
 		chargeup_ring_2.emitting = true
 	else:
@@ -144,7 +144,7 @@ func charge():
 	
 	$"../Visuals/Default".set_visual("Charge")
 	$"../Visuals/Hurt".set_visual("Charge")
-	SoundQueue.play("res://Balls/Bosses/Catchan/catchanSFX/CATCH_CHARGE.wav",1,0.7)
+	SoundQueue.play("res://Balls/Bosses/Catchan/catchanSFX/CATCH_CHARGE.wav",1,0.5)
 	#afterimager.active = true
 	eyetrails("charge")
 	mid_charge = true
@@ -236,7 +236,7 @@ func missile_launch():
 
 func shoot(position,aggro_dir,spread):
 	var dir = Vector2.from_angle(aggro_dir.angle() + (randf_range((spread*-1),spread)))
-	SoundQueue.play("res://Balls/Bosses/Catchan/catchanSFX/CATCH_MISSILELAUNCH.wav",1,0.7)
+	SoundQueue.play("res://Balls/Bosses/Catchan/catchanSFX/CATCH_MISSILELAUNCH.wav",1,0.5)
 	var missile = spawn_thing(CATCHAN_MISSILE)
 	if position == "left":
 		missile.global_position=launch_l.global_position
@@ -251,11 +251,14 @@ func _physics_process(_delta):
 		$"../Visuals/Default".set_visual("Attack")
 		$"../Visuals/Hurt".set_visual("Attack")
 		eyetrails("attack")
+		MusicManager.stop_music()
 		EventManager.special_move(ball,null,"res://Balls/Bosses/Catchan/catchanSFX/voice/THIS ENDS NOW.ogg")
 		await HitstopManager.resume
 		reset_face()
 		eyetrails("idle")
 		await delay(0.5)
+		
+		MusicManager.play_music(load("res://Balls/Bosses/Catchan/ThisEndsNOW!!!!.mp3"),0)
 		return
 
 func hit_process(data):
@@ -320,11 +323,12 @@ func reset_face():
 func eyetrails(setting):
 	var last_setting
 	if setting == "off":
-		left_eye.visible = false
-		right_eye.visible = false
+		left_eye_mark.visible = false
+		right_eye_mark.visible = false
 	else: 
-		left_eye.visible = true
-		right_eye.visible = true
+		left_eye_mark.visible = true
+		right_eye_mark.visible = true
+		
 	if setting == "last":
 		setting = last_setting
 	if setting == "idle":

@@ -94,12 +94,13 @@ label_settings = SubResource("LabelSettings_7ds35")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=2032282820]
+[node name="Hitbox" type="Area2D" parent="." unique_id=2032282820 node_paths=PackedStringArray("ball")]
 position = Vector2(0, 1)
 scale = Vector2(0.598, 0.598)
 collision_layer = 0
 collision_mask = 96
 script = ExtResource("9_ofnym")
+ball = NodePath("..")
 active = false
 
 [node name="HitboxDamager" type="Node" parent="Hitbox" unique_id=1976208186 node_paths=PackedStringArray("ball")]
@@ -120,12 +121,13 @@ scale = Vector2(0.5340083, 0.5340083)
 shape = SubResource("CircleShape2D_dbd13")
 debug_color = Color(0.77, 0.385, 0.5775, 0.039215688)
 
-[node name="Hitbox2" type="Area2D" parent="." unique_id=1095660418]
+[node name="Hitbox2" type="Area2D" parent="." unique_id=1095660418 node_paths=PackedStringArray("ball")]
 position = Vector2(0, 1)
 scale = Vector2(0.598, 0.598)
 collision_layer = 0
 collision_mask = 96
 script = ExtResource("9_ofnym")
+ball = NodePath("..")
 active = false
 
 [node name="HitboxDamager" type="Node" parent="Hitbox2" unique_id=6328174 node_paths=PackedStringArray("ball")]

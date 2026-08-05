@@ -141,7 +141,8 @@ func update_ranks_visuals():
 func set_target(ball,value,data):
 	baller=ball
 	#print(ball)
-	super(ball,value,data)
+	if super(ball,value,data)==false:
+		return false
 	gain_progress(max(value,resetter))
 	update_rank_symbol()
 

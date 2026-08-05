@@ -230,6 +230,17 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("6_23a7j")
 })
 
+[node name="FistProgress" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="6" unique_id=1334804222]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 30.0
+offset_right = 779.0
+offset_bottom = 286.0
+scale = Vector2(0.35, 0.35)
+fill_mode = 4
+texture_progress = ExtResource("18_jpon5")
+tint_progress = Color(0.29803923, 0.7019608, 0.4862745, 1)
+
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("20_jcv34")
 name_text = "T7"

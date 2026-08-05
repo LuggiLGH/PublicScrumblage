@@ -63,13 +63,13 @@ func windup_scaling():
 		if EventManager.round_ongoing:
 			if ball.skin=="Default":
 				cpu_particles_2d.emitting=true
-				cpu_particles_2d_2.emitting=true
+				$"../ThrusterPivot/CPUParticles2D2".emitting=true
 			elif ball.skin=="Summer":
 				summer_particles.emitting=true
 		else:
 			if ball.skin=="Default":
 				cpu_particles_2d.emitting=false
-				cpu_particles_2d_2.emitting=false
+				$"../ThrusterPivot/CPUParticles2D2".emitting=false
 			elif ball.skin=="Summer":
 				summer_particles.emitting=false
 	else:
@@ -78,7 +78,7 @@ func windup_scaling():
 		sc.set_base_stat("ClashBouncer.cleave",false)
 		if ball.skin=="Default":
 			cpu_particles_2d.emitting=false
-			cpu_particles_2d_2.emitting=false
+			$"../ThrusterPivot/CPUParticles2D2".emitting=false
 		elif ball.skin=="Summer":
 			summer_particles.emitting=false
 		
@@ -88,6 +88,7 @@ var gain_rate=12.5
 @onready var fist_progress = $"../StatsUI/BallStatDisplay/Box/BattleBar/FistProgress"
 var thrust_count=3
 func _physics_process(delta):
+	fist_progress.value = meter_manager.scale_value()*100
 	if HitstopManager.hitstopped:
 		return
 	
@@ -147,19 +148,18 @@ func power_sound():
 
 var can_sound=true
 
+var gain_punch=15
 func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	
 	if victim.is_in_group("AntiInteract"):
 		return
-	var gain=15
 	if attacker==ball:
-		meter_manager.gain_meter(gain*victim.get_value_scale())
+		meter_manager.gain_meter(gain_punch*victim.get_value_scale())
 
 
 @onready var cpu_particles_2d =$"../ThrusterPivot/CPUParticles2D"
-@onready var cpu_particles_2d_2 = $"../ThrusterPivot/CPUParticles2D2"
 @onready var summer_particles: CPUParticles2D = $"../ThrusterPivot/SummerParticles"
 
 func clash_gain(area):

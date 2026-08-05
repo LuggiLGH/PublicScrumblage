@@ -1,11 +1,9 @@
 [gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://b5v5kr1ai0cy" path="res://Balls/Fighters/Hanate/super_hanate.tscn" id="2_owjxr"]
-[ext_resource type="PackedScene" uid="uid://ddo4g0j46rcl5" path="res://Balls/Fighters/Hiro/SuperHiro/super_hiro.tscn" id="3_c5uv3"]
-[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="3_knh28"]
+[ext_resource type="PackedScene" uid="uid://cwgebjckfedpe" path="res://Balls/Fighters/Pootis/Super/super_pootis.tscn" id="2_knh28"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_owjxr"]
+[ext_resource type="PackedScene" uid="uid://c7yki3ppsb65o" path="res://Balls/Fighters/Dave/ball_dave.tscn" id="3_sc88k"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
@@ -52,10 +50,9 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_ohrpx")
-ball1a_res = ExtResource("2_owjxr")
-ball1b_res = ExtResource("3_c5uv3")
-ball2a_res = ExtResource("3_knh28")
-ball2b_res = ExtResource("3_owjxr")
+ball1a_res = ExtResource("2_knh28")
+ball2a_res = ExtResource("3_sc88k")
+ball2b_res = ExtResource("3_sc88k")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1102797375]
 script = ExtResource("6_knh28")

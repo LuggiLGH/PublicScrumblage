@@ -2,9 +2,9 @@ extends BehaviourScript
 
 @onready var contact_damager = $"../ContactDamager"
 @onready var hit_processor = $"../HitProcessor"
-@onready var health_manager = $"../HealthManager"
+@onready var health_manager:HealthManager = $"../HealthManager"
 @onready var visuals = $"../Visuals"
-@onready var meter_manager = $"../MeterManager"
+@onready var meter_manager:MeterManager = $"../MeterManager"
 @onready var cast = $"../Ability/RayCast2D"
 @onready var line = $"../Ability/Line2D"
 @onready var scast = $"../Ability/ShapeCast2D"
@@ -59,11 +59,12 @@ func hit_process(data):
 func update_scale():
 	sc.set_base_stat("Ball.velocity", 900.0 + 2050.0 * pow(scale_val(), 1.5))
 	sc.set_base_stat("Ball.mass", 1 - 0.9 * pow(scale_val(), 1.5))
-	#sc.set_base_stat("ContactDamager.contact_damage", 2 + 3 * scale_val())
-	
-	var dodge_val=0.0+0.65 * pow(scale_val(),1.1)
+	var dodge_val=base_dodge+max_dodge * pow(scale_val(),1.5)
 	sc.set_base_stat("Ball.dodge_rate",dodge_val)
-	
+
+var max_dodge = 0.65
+var base_dodge=0
+
 func scale_val():
 	return pow(min(1.0, float(meter_manager.meter) / float(meter_manager.max_meter)), 1.5)
 

@@ -27,7 +27,8 @@ var ballInfo = {
 	"res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn":"MANDALYN",
 	"res://Balls/Fighters/Hanate/ball_hanate.tscn":"HANATE",
 	"res://Balls/Fighters/Hones/ball_hones.tscn":"HONES",
-	"res://Balls/Fighters/Howa/ball_howa.tscn":"HOWA"
+	"res://Balls/Fighters/Howa/ball_howa.tscn":"HOWA",
+	"res://Balls/Fighters/Tsumi/ball_tsumi.tscn":"TSUMI"
 	
 	
 }
@@ -57,7 +58,8 @@ var colorInfo = {
 	"PHIL":Color("eac0f8"),
 	"SHIRT":Color("8339bd"),
 	"KATIE":Color("7ce6c1"),
-	"HOWA":Color("00ffaf")
+	"HOWA":Color("00ffaf"),
+	"TSUMI":Color("53bfec")
 }
 
 func get_team_data(b1_name,b2_name):
@@ -75,6 +77,28 @@ func get_team_data(b1_name,b2_name):
 
 
 var teamData = {
+	["HONES","TSUMI"]: {
+		"team_name" : "CARPAL TUNNEL",
+		"team_audio" : "res://Balls/Teams/carpal_tunnel_teamname.wav",
+		"lines": [
+			{
+				"line": "\"So... we're chill right?\"",
+				"color": "TSUMI"
+			},
+			{
+				"line": "\"Why wouldn't we be?\"",
+				"color": "HONES"
+			},
+			{
+				"line": "\"Aren't you an assassin?\"",
+				"color": "TSUMI"
+			},
+			{
+				"line": "\"Not anymore.\nBesides these fights.\"",
+				"color": "HONES"
+			},
+		]
+	},
 	["HOWA","HIRO"]: {
 		"team_name" : "OBSIDIANBLADE",
 		"team_audio" : "res://Balls/Teams/obsidianblade_teamname.wav",

@@ -119,6 +119,7 @@ process_material = SubResource("ParticleProcessMaterial_nayn7")
 unique_name_in_owner = true
 visible = false
 show_behind_parent = true
+light_mask = 0
 z_index = -1
 material = SubResource("ShaderMaterial_lykh2")
 offset_left = -378.0
@@ -255,10 +256,24 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("6_qkpdx")
 })
 
+[node name="FistProgress" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="6" unique_id=738789425]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 30.0
+offset_right = 779.0
+offset_bottom = 286.0
+scale = Vector2(0.35, 0.35)
+fill_mode = 4
+texture_progress = ExtResource("23_qu3mp")
+tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
+tint_progress = Color(0.29803923, 0.7019608, 0.4862745, 1)
+
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("26_j1sj6")
 name_text = "T7"
-splasharts = {}
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
 offset_left = -487.0

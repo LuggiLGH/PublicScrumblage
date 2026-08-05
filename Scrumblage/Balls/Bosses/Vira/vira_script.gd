@@ -37,7 +37,7 @@ var purp_aggro = load("uid://bbgdckffq5hg")
 @onready var slash_particle: GPUParticles2D = $"../SlashParticle"
 @onready var slash_particle_2: GPUParticles2D = $"../SlashParticle2"
 @onready var health_manager: HealthManager = $"../HealthManager"
-const VIRA_BULLET = preload("uid://cg3upkbqofb45")
+const VIRA_BULLET = preload("res://Balls/Bosses/Vira/vira_bullet.tscn")
 @onready var possession_audio: AudioStreamPlayer = $"../PossessionAudio"
 
 @onready var vira_ears: Sprite2D = $"../Visuals/BunnyEars/ViraEars"
@@ -56,12 +56,14 @@ const VIRA_BULLET = preload("uid://cg3upkbqofb45")
 @onready var portal_3: GPUParticles2D = $"../Portals/Portal3"
 @onready var portal_4: GPUParticles2D = $"../Portals/Portal4"
 
+
 func _ready():
 	super()
 	if !hasIntro || Global.game_mode != 1: # to skip intro
 		myself.visible = true
 	$ChargeLooper.trigger.connect(attack_sequence)
 	ball.bounce_wall.connect(wall_bounce)
+	EventManager.died.connect(possess_check)	
 @onready var vira_spawn_animation = $"../VIRASpawnAnim/VIRASpawnAnim"
 
 
@@ -80,7 +82,7 @@ func camera_shake(amount : float):
 	shake_camera.emit(amount)
 
 func attack_sequence():
-	if active_takeover:
+	if active_takeover or dying:
 		return
 	if health_manager.health <= health_manager.max_health / 2 and !crisis_mode:
 		crisis_mode = true
@@ -88,8 +90,12 @@ func attack_sequence():
 			sequence = 3
 		$"../Visuals/Default".set_visual("Phase2")
 		$"../Visuals/Hurt".set_visual("Phase2")
+		SoundQueue.play("res://Balls/Bosses/Vira/viraSFX/VIRA_WOKE.wav",1,0.7)
+		%Phase2Eye1.emitting = true
+		%Phase2Eye2.emitting = true
 		EventManager.special_move(ball,null,"res://Balls/Bosses/Vira/viraSFX/VIRA_PHASE2.wav")
 		await HitstopManager.resume
+		await delay(0.5)
 		reset_face()
 		return
 	if sequence == 1 or sequence == 3:
@@ -126,7 +132,7 @@ func takeover_charge():
 	if dir == Vector2.ZERO:
 		return
 	ball.set_velocity(dir*(2500))
-	takeover_hitbox.active = true
+	sc.set_base_stat("TakeoverDash.active",true)
 
 func wall_bounce(testVar):
 	if mid_charge:
@@ -145,13 +151,16 @@ func end_charge():
 		is_charging = false
 		mid_charge = false
 		yes_weapon()
-		takeover_hitbox.active = false
+		sc.set_base_stat("TakeoverDash.active",false)
 		print("Done Charging")
 		if !active_takeover:
 			sc.set_base_stat("Ball.ball_collide",true)
 			sc.set_base_stat("HitProcessor.immune",false)
 			ball.remove_from_group("AntiGrapple")
-			sequence = 3
+			if crisis_mode:
+				sequence = 5
+			else:
+				sequence = 3
 			reset_face()
 		else:
 			if crisis_mode:
@@ -177,14 +186,14 @@ func spin_slash():
 			return
 		ball.set_velocity(dir*(1500))
 		await delay(0.1)
-		spin_hitbox.active = true
+		sc.set_base_stat("CounterSlash.active",true)
 		SoundQueue.play("res://Balls/Bosses/Vira/viraSFX/VIRA_SPINATK.wav",1,0.7)
 		if slash_cycle == 2:
 			slash_particle_2.emitting = true
 		else:
 			slash_particle.emitting = true
 		await delay(0.2)
-		spin_hitbox.active = false
+		sc.set_base_stat("CounterSlash.active",false)
 		sc.remove_modifier("Buildup")
 		yes_weapon()
 		slash_cycle -= 1
@@ -211,13 +220,13 @@ func shoot_attack():
 		cycles = 1
 	while cycles > 0:
 		shoot(point_1.global_position)
-		await delay(0.2/cycle_speed)
+		await delay(0.15/cycle_speed)
 		shoot(point_2.global_position)
-		await delay(0.4/cycle_speed)
+		await delay(0.3/cycle_speed)
 		shoot(point_3.global_position)
-		await delay(0.2/cycle_speed)
+		await delay(0.15/cycle_speed)
 		shoot(point_4.global_position)
-		await delay(0.4/cycle_speed)
+		await delay(0.3/cycle_speed)
 		cycles -= 1
 	await delay(0.2)
 	sc.remove_modifier("Buildup")
@@ -236,23 +245,42 @@ func shoot(point_no):
 	bullet.global_position=point_no
 
 func no_weapon():
-	weapon_hitbox.active = false
+	sc.set_base_stat("Hitbox.active",false)
 	weapon.visible = false
 
 func yes_weapon():
-	weapon_hitbox.active = true
+	sc.set_base_stat("Hitbox.active",true)
 	weapon.visible = true
 
+var shatter_amount=0
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var boxID = data["ID"]
 	if attacker == ball and boxID == "Takeover" and victim.is_in_group("Main"):
+		#if EventManager.team_check_dict[victim.team].size()>1:
 		active_takeover = true
 		StatusEffectManager.set_effect(ball,victim,"STUNNED",0.5)
 		takeover(ball.team,victim.team,victim)
 		end_charge()
-
+		
+	if victim==takeover_victim:
+		shatter_amount+=data["NEGATED_DMG"]/2.0
+		%ShatterBuildup.text=str(int(shatter_amount))
+		
+func possess_check():
+	if active_takeover and takeover_victim:
+		if EventManager.alive_count(takeover_victim_team) > 1:
+			return
+		else:
+				
+			takeover_victim.stat_controller.remove_modifier("VIRUS")
+			no_weapon()
+			%SelfSlash.emitting = true
+			takeover_victim.set_team(takeover_victim_team)
+			sc.set_base_stat("SelfDamageHitbox.active",true)
+	return
+	
 func takeover(my_team,victim_team,victim_ball):
 	EventManager.special_move(ball,null,"res://Balls/Bosses/Vira/viraSFX/VIRA_LAUGH1.wav")
 	takeover_timer = 600
@@ -262,40 +290,72 @@ func takeover(my_team,victim_team,victim_ball):
 	$"../Visuals/Default".set_visual("Virus")
 	$"../Visuals/Hurt".set_visual("Virus")
 	possession_audio.playing = true
-	clash_bouncer.ignore_clash = true
+	sc.set_base_stat("HitboxDamager.knockback",0)
+	sc.set_base_stat("ClashBouncer.ignore_clash",true)
+	sc.set_base_stat("ClashBouncer.cleave",true)
+	sc.set_base_stat("Rotater.rotation_rate",9)
 	vira_ears.visible = false
 	possession_ears.visible = true
 	scythe_1.visible = false
 	scythe_2.visible = true
 	sc.set_base_stat("Ball.ball_scale",victim_ball.ball_scale)
 	print("My team: "+str(ball.team)+". Their team: "+str(victim_ball.team))
+	shatter_amount=0
+	%ShatterBuildup.text="0"
 	takeover_victim = victim_ball
 	takeover_victim_team = victim_team
-	takeover_victim.set_team(my_team)
-	if victim_ball.is_in_group("NeedsDamage") or true:
-		takeover_victim.stat_controller.add_modifier("HitProcessor.damage_scale",1,0,"VIRUS")
+	takeover_victim.defeated.connect(takeover_remove.bind(takeover_victim))
+	
+	if EventManager.alive_count(takeover_victim_team)>1:
+		takeover_victim.set_team(my_team)
 		takeover_victim.stat_controller.add_modifier("HitProcessor.knockback_scale",1,0.0,"VIRUS")
 		takeover_victim.stat_controller.add_modifier("HitProcessor.crit_immune",2,true,"VIRUS")
+		takeover_victim.stat_controller.add_modifier("HitProcessor.damage_scale",1,0,"VIRUS")
+		takeover_victim.stat_controller.add_modifier("Ball.velocity",1,1.5,"VIRUS")
+		takeover_victim.stat_controller.add_modifier("Mood.disabled",2,true,"VIRUS")
+		sc.set_base_stat("SelfDamageHitbox.active",false)
 	else:
-		takeover_victim.stat_controller.set_base_stat("HitProcessor.immune",true)
-	takeover_victim.stat_controller.add_modifier("Ball.velocity",1,1.5,"VIRUS")
-	takeover_victim.stat_controller.add_modifier("Mood.disabled",2,true,"VIRUS")
+		print("SINGLE")
+		no_weapon()
+		sc.set_base_stat("SelfDamageHitbox.active",true)
+	
 	ball.add_to_group("AntiGrapple")
 	takeover_victim.add_to_group("AntiGrapple")
 	ball.add_to_group("AntiStatus")
 	takeover_victim.add_to_group("AntiStatus")
 
 
+func takeover_remove(tv):
+	if tv==takeover_victim:
+		end_takeover()
+		takeover_victim=null
+		
+
+
 func _physics_process(_delta):
-	if active_takeover:
+	var decrease_rate:float=1.0
+	if active_takeover and takeover_victim!=null:
+		if EventManager.alive_count(takeover_victim_team)<=1:
+			decrease_rate=5.0
+			
 		ball.global_position = takeover_victim.global_position
 		takeover_progress.value = takeover_timer
+		
 		if HitstopManager.hitstopped == false:
-			takeover_timer -= 60 * _delta
+			takeover_timer -= 60 * _delta * decrease_rate
+			
+			%SelfSlash.emitting = %SelfDamage.active==true
 	if takeover_timer <= 0 and active_takeover:
 		end_takeover()
+	if health_manager.health <= 0 and !dying:
+		dying = true
+		death()
+	if dying:
+		var hue = fmod(Time.get_ticks_msec() / 200.0 * 0.25, 1.0)
+		$"../Visuals/Default/Death".self_modulate = Color.from_hsv(hue, 1.0, 1.0)
 
 func end_takeover():
+	print("Takeover Ended")
 	SoundQueue.play("res://Balls/Bosses/Vira/viraSFX/VIRA_POSSESSEND.wav",1,0.7)
 	reset_face()
 	takeover_victim.set_team(takeover_victim_team)
@@ -303,7 +363,11 @@ func end_takeover():
 	active_takeover = false
 	takeover_progress.visible = false
 	possession_audio.playing = false
-	clash_bouncer.ignore_clash = false
+	no_weapon()
+	sc.set_base_stat("ClashBouncer.cleave",true)
+	sc.set_base_stat("ClashBouncer.ignore_clash",false)
+	sc.set_base_stat("Rotater.rotation_rate",3.5)
+	sc.set_base_stat("HitboxDamager.knockback",100)
 	vira_ears.visible = true
 	possession_ears.visible = false
 	scythe_1.visible = true
@@ -319,6 +383,34 @@ func end_takeover():
 	takeover_victim.remove_from_group("AntiStatus")
 	takeover_victim.remove_from_group("AntiGrapple")
 	StatusEffectManager.set_effect(ball,takeover_victim,"STUNNED",2)
+	if shatter_amount>0:
+		StatusEffectManager.set_effect(ball,takeover_victim,"SHATTER",shatter_amount)
+	%SelfSlash.emitting = false
+	sc.set_base_stat("SelfDamageHitbox.active",false)
+	await delay(1)
+	
+	yes_weapon()
+	
+var dying = false
+
+func death():
+	EventManager.lock_health.emit()
+	$"../Visuals/Default".set_visual("Death")
+	MusicManager.stop_music()
+	SoundQueue.play("res://Balls/Bosses/Vira/viraSFX/VIRA_DEATH.wav",1,0.7)
+	$"../DyingRumble".playing = true
+	sc.set_base_stat("CounterSlash.active",false)
+	ball.pre_defeated.emit()
+	scythe_1.visible = false
+	Global.quake_trigger.emit(1)
+	EventManager.special_move(ball,null,"res://Sounds/death_boom.mp3")
+	await HitstopManager.resume
+	$"../HitProcessor".immune = true
+	sc.set_base_stat("Ball.velocity",0)
+	sc.set_base_stat("Ball.ball_collide", false)
+	sc.set_base_stat("Mood.disabled",true)
+	no_weapon()
+	$"../DeathAnim/DeathAnim".play("death")
 
 func reset_face():
 	$"../Visuals/Default".set_visual("Default")

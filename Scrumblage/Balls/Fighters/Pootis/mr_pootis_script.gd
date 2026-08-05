@@ -15,12 +15,15 @@ func _ready() -> void:
 func crit_check(vall):
 	if vall==ball and charging:
 		can_crit=false
-	
+
 var charge_time:float=0.0
 var can_crit:bool=true
+
+var extra_gain = 3
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
+	%MeterAutogain.gain_rate = 1.5 + extra_gain*(1.0-%HealthManager.health_scale())
 	if charging:
 		sc.set_base_stat("Ball.bounce_speed_boost",ball.get_velocity().length())
 		if !super_charging:
@@ -35,22 +38,25 @@ func _physics_process(delta: float) -> void:
 			sc.set_base_stat("ContactDamager.knockback",1)
 			sc.set_base_stat("ContactDamager.crit_chance",0)
 		charge_time+=delta
-		if ball.get_velocity().length()<80 and charge_time>0.15:
+		if ball.get_velocity().length()<80 and charge_time>0.15 or charge_time > 2:
 			uncharge()
 	else:
 		if boom_value < 1:
 			boom_value += delta
-			collision_shape_2d.shape.radius = boom_value*1500
-			sc.set_base_stat("BOOM.damage",8*(1.0-boom_value))
-			sc.set_base_stat("BOOM.knockback",700*(1.0-boom_value))
+			collision_shape_2d.shape.radius = boom_value*1000
+			sc.set_base_stat("BOOM.damage",boom_dmg*clampf(1.0-boom_value,0,1))
+			sc.set_base_stat("BOOM.knockback",700*clampf(1.0-boom_value,0,1))
 			if boom_value>=1:
 				sc.set_base_stat("ExplodeHitbox.active",false)
-			
+		else:
+			super_boom.active=false
+var boom_dmg = 8
 var charge_dmg = 10
 var charge_velo = 1700
 var charge_knockback = 600
 var crit_rate = 1
 
+var charge_resist=0.5
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -69,6 +75,9 @@ var super_charging=false
 var grappling
 
 func clear_grapple():
+	super_boom.active=false
+	super_boom.ignore_list.clear()
+	looper.active=true
 	ball.remove_from_group("AntiGrapple")
 	ball.remove_from_group("AntiStatus")
 	if Global.game_mode==Global.GAME_MODES.ONEVONE:
@@ -90,9 +99,11 @@ func clear_grapple():
 @onready var pootis_point: Node2D = $"../PootisPoint"
 @onready var default: Node2D = $"../Visuals/Default"
 signal grapple_signal
+
 func grapple(victim):
 	if grappling!=null:
 		return
+	super_boom.ignore_list.append(victim)
 	grapple_signal.emit()
 	looper.active=false
 	looper.timer=0.0
@@ -106,7 +117,6 @@ func grapple(victim):
 	grappling.tree_exiting.connect(clear_grapple)
 	var b_state_controller:StatController=victim.stat_controller
 	b_state_controller.add_modifier("Global.Enabled",0,false,"POOGrapple")
-	#b_state_controller.add_modifier("HitProcessor.immune",2,false,"VeeGrapple")
 	grapple_transform.remote_path=victim.get_path()
 	var dir = ball.global_position.direction_to(victim.global_position)
 	
@@ -131,7 +141,7 @@ func grapple(victim):
 	sc.set_base_stat("Ball.freeze_physics",false)
 	
 	sc.set_base_stat("Ball.gravity_scale",2)
-	ball.set_velocity(Vector2.UP*(4100))
+	ball.set_velocity(Vector2.UP*(upjump))
 	
 	if Global.game_mode==Global.GAME_MODES.ONEVONE:
 		MusicManager.pause_music()
@@ -159,7 +169,7 @@ func grapple(victim):
 		SoundQueue.play("res://Balls/Fighters/Pootis/buster.wav")
 	
 
-
+var upjump=4100
 
 func slam_check(wall):
 	if wall.name=="Ground" and grappling!=null and ball.get_velocity().y<0:
@@ -180,11 +190,9 @@ func slam_check(wall):
 		#var bodies = danger_zone.get_overlapping_bodies()
 		#bodies.erase(ball)
 		#bodies.erase(grappling)
-		super_boom.ignore_tick[grappling]=3.0
 		grapple_damage(grappling)
 		boom_aoe()
 		free_grabbed()
-		
 		Global.quake_trigger.emit(1.25)
 		#for i in bodies:
 			#if !i is BallBodyBase:
@@ -197,15 +205,15 @@ func slam_check(wall):
 		ball.set_velocity(Global.get_random_direction()*200)
 		StatusEffectManager.set_effect(ball,ball,"INSTAHEAL",10)
 
-
+var g_dmg=40
 func grapple_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
-	var data_dict={"DAMAGE":40,
+	var data_dict={"DAMAGE":g_dmg,
 				"ATTACKER":ball,
 				"VICTIM":victim,
 				"KNOCKBACK":380,
 				"DIRECTION":dir,
-				"SELF_KNOCKBACK":ball.get_velocity().length(),
+				"SELF_KNOCKBACK":0,
 				"CRIT_CHANCE":1.0,
 				"CRIT_MULTIPLIER":1,
 				"TYPE":["EXPLOSION"],
@@ -219,10 +227,12 @@ func grapple_damage(victim):
 var boom_value = 1.0
 
 func boom_aoe():
+	boom_value=0
 	await HitstopManager.resume
 	super_boom.global_position=ball.global_position
-	sc.set_base_stat("ExplodeHitbox.active",true)
-	boom_value=0
+	
+	super_boom.ignore_tick.clear()
+	super_boom.active=true
 	$"../SuperBoom/CPUParticles2D".emitting=true
 
 
@@ -261,7 +271,7 @@ func charge():
 	else:
 		
 		charge_signal.emit()
-		sc.set_base_stat("HitProcessor.damage_scale",0.5)
+		sc.set_base_stat("HitProcessor.damage_scale",charge_resist)
 		$AfterImager.delay = 0.03
 		$AfterImager.duration = 0.25
 		$AfterImager.starting_a = 0.6

@@ -3,7 +3,7 @@
 extends Node
 
 var num_players = 200
-var bus = "Master"
+var bus = "SoundEffect"
 
 var available = []
 var queue = []

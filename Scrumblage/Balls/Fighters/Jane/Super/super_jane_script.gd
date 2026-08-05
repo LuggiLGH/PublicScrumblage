@@ -10,7 +10,7 @@ func switch_to_bat():
 	%Batbox.visible=true
 	sc.set_base_stat("BatHitboxDamager.crit_chance",1)
 	sc.set_base_stat("Rotater.rotation_rate",6)
-	sc.set_base_stat("Ball.velocity",820)
+	sc.set_base_stat("Ball.velocity",850)
 	
 
 func switch_to_knife():

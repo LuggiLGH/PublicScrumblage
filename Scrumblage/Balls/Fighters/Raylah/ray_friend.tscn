@@ -41,7 +41,6 @@ ball_scale = 0.01
 groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 200.0
 bounce_speed_boost = 0.0
-normalizer_speed_down = 10.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 ball_collide = false
 
@@ -100,8 +99,8 @@ shape = ExtResource("9_083rq")
 [node name="HitProcessor" type="Node" parent="." unique_id=991229323 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_iuh0u")
 ball = NodePath("..")
-immune = true
 crit_immune = true
+mute_numbers = true
 
 [node name="Scaler" type="Node2D" parent="." unique_id=2068021685 node_paths=PackedStringArray("ball")]
 script = ExtResource("11_vhl5o")
@@ -120,7 +119,6 @@ debug_color = Color(0.9871281, 0, 0.32127082, 0.41960785)
 [node name="ClashBouncer" type="Node" parent="Scaler/WeaponHitbox" unique_id=855284402 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_ntano")
 ball = NodePath("../../..")
-ignore_clash = true
 
 [node name="HitboxDamager" type="Node" parent="Scaler/WeaponHitbox" unique_id=573332402 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_uuqa8")

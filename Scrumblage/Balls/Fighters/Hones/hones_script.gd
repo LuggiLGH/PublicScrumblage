@@ -68,7 +68,7 @@ func _ready():
 	sigil_b.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	sigil_b.scale.y = 0.0
 	
-	if ball.skin == "Summer":
+	if ball.skin == "Summer" and description:
 		description.text =  "\"Aren't we here to relax...?!\""
 		$"../Visuals/ShadowAfterImage".texture = preload("uid://bemi784pmetxc")
 		

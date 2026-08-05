@@ -66,7 +66,7 @@ func _physics_process(_delta):
 		%LV.scale = Vector2.ONE * base_scale * pulse
 		
 		if level<99:
-			level+=_delta*(35*pow(1.0-health_manager.health_scale(),2.5))
+			level+=_delta*(35*pow(1.0-health_manager.health_scale(),3.5))
 			if %LV.text !="LV." + str(int(level)):
 				%LV.text = "LV." + str(int(level))
 				SoundQueue.play("res://Balls/Fighters/Hiro/SuperHiro/perc-distant-ting.wav",1+0.65*pow(level/99.0,1.5),1.2)

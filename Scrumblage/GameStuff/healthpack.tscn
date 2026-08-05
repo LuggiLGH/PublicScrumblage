@@ -27,6 +27,7 @@ delete_on_defeat = false
 default_dodge_effect = false
 ball_collide = false
 grav_ignore_ceiling = false
+is_ball = false
 metadata/_custom_type_script = "uid://ckpfcnw0bipfi"
 
 [node name="Healthpack" type="Node2D" parent="." unique_id=732061734]

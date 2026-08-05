@@ -15,10 +15,10 @@
 friction = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
-radius = 31.016125
+radius = 32.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d0mkl"]
-radius = 33.0
+radius = 35.0
 
 [sub_resource type="Curve" id="Curve_1paqm"]
 _data = [Vector2(0, 1), 0.0, -2.3820217, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -40,7 +40,6 @@ groups = Array[String](["Projectile"])
 velocity = 1500.0
 bounce_speed_boost = 0.0
 ball_collide = false
-wall_collide = false
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_p5kjm")]
 ball = NodePath("..")
@@ -54,6 +53,7 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 modulate = Color(0.5833335, 0, 1, 1)
+scale = Vector2(0.65, 0.65)
 texture = ExtResource("3_1paqm")
 
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
@@ -79,8 +79,10 @@ ball = NodePath("../..")
 script = ExtResource("9_sngls")
 ball = NodePath("../../..")
 damage = 3.0
+directional_strength = 0.706
 self_knockback = 0.0
 crit_chance = 0.0
+hitstop_scale = 0.481
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/BulletHitbox" unique_id=806267003]
 shape = SubResource("CircleShape2D_d0mkl")

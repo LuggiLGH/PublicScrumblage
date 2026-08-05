@@ -52,6 +52,11 @@ var effects = StatusEffectManager.get_effects(ball)
 
 var initial_team: int = -1;
 
+# Base stats for ball that change when casting spells
+@onready var base_velocity: float = 650.0
+@onready var base_rotation_rate: float = 6.0
+@onready var base_bounce_spin_boost: float = 10.0
+
 func _ready():
 	super()
 	ball.bounce_wall.connect(slam_check_wall)
@@ -66,10 +71,13 @@ func _ready():
 	await EventManager.round_start
 	initial_team = ball.team
 	particle_recolorer()
-	
-	
-	
+	get_base_stats()
 
+func get_base_stats():
+	base_velocity = sc.get_stat("Ball.velocity")
+	base_rotation_rate = sc.get_stat("Rotater.rotation_rate")
+	base_bounce_spin_boost = sc.get_stat("Rotater.bounce_spin_boost")
+	
 ## When kissed (by Thong), change the textures of the non-hurt sprites.
 func kiss_check(data):
 	if data.get("ID","")=="KISSED":
@@ -249,9 +257,9 @@ func charge_end():
 	
 	charge_has_hit = false
 	
-	sc.set_base_stat("Rotater.rotation_rate",7)
-	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
-	sc.set_base_stat("Ball.velocity",650)
+	sc.set_base_stat("Rotater.rotation_rate",base_rotation_rate)
+	sc.set_base_stat("Rotater.bounce_spin_boost",base_bounce_spin_boost)
+	sc.set_base_stat("Ball.velocity",base_velocity)
 	active=false
 	
 	# so sometimes she takes full damage while charging but not exploded yet and
@@ -317,6 +325,7 @@ func lazer():
 	## Enable our collisions 
 	#weapon_hitbox.active = false
 	sc.set_base_stat("LazerHitbox.collision_disabled",false)
+	sc.set_base_stat("ClashBouncer.ignorable", true)
 	
 	lazer_sound()
 	
@@ -361,7 +370,7 @@ func lazer_sound():
 ## Disables everything
 func lazer_end():
 	#weapon_hitbox.active = true
-	%ClashBouncer.projectile_deflecter = false
+	sc.set_base_stat("ClashBouncer.ignorable", false)
 	autogain.enabled=true
 	sc.set_base_stat("LazerHitbox.collision_disabled",true)
 	$"../LazerLoop".stop()
@@ -376,9 +385,9 @@ func lazer_end():
 	%BeamParticles.visible=false
 	
 	lazer_collision.disabled=true
-	sc.set_base_stat("Rotater.rotation_rate",6)
-	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
-	sc.set_base_stat("Ball.velocity",650)
+	sc.set_base_stat("Rotater.rotation_rate",base_rotation_rate)
+	sc.set_base_stat("Rotater.bounce_spin_boost",base_bounce_spin_boost)
+	sc.set_base_stat("Ball.velocity",base_velocity)
 	sc.set_base_stat("Mood.disabled",false)
 
 	lazer_area.visible=false
@@ -426,6 +435,7 @@ func starstorm():
 	
 	await delay(0.2)
 	
+	sc.set_base_stat("ClashBouncer.ignorable", true)
 	starstorming = true
 	shoot()
 
@@ -490,15 +500,15 @@ func shoot_star():
 
 ## Return stats to normal
 func shoot_end():
-	
-	sc.set_base_stat("Ball.velocity",650)
+	sc.set_base_stat("ClashBouncer.ignorable", false)
+	sc.set_base_stat("Ball.velocity",base_velocity)
 	active = false
 	starstorming = false
 	autogain.gain_rate*=2.0
 	#autogain.enabled=true
 	$"../Visuals/Default".set_visual("Default")
 	sc.set_base_stat("Rotater.locked",false)
-	sc.set_base_stat("Rotater.bounce_spin_boost",10.0)
+	sc.set_base_stat("Rotater.bounce_spin_boost",base_bounce_spin_boost)
 
 var lazer_scale = 0.0
 

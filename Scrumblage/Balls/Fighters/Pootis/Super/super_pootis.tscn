@@ -17,31 +17,28 @@
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="15_62rol"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="15_qyjk7"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="16_7tqxw"]
-[ext_resource type="Texture2D" uid="uid://be5qgaqkjdrja" path="res://Balls/Fighters/Pootis/PootisMain.png" id="16_e2hrg"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="17_3fc2g"]
 [ext_resource type="Texture2D" uid="uid://duw4llql5ha0c" path="res://Balls/Fighters/Pootis/PootisMainSummer.png" id="17_q7n06"]
 [ext_resource type="Texture2D" uid="uid://bo7n0b0l5ebhq" path="res://Balls/Fighters/Pootis/Super/arm.png" id="18_45e6n"]
-[ext_resource type="Texture2D" uid="uid://dtl8l1j0p42kp" path="res://Balls/Fighters/Pootis/PootisActive.png" id="18_wr0ao"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="19_2xcf3"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="19_pvh1c"]
 [ext_resource type="Script" uid="uid://dgtkgi62jfn6" path="res://Balls/Components/hitstop_aplayer.gd" id="20_7tqxw"]
 [ext_resource type="Texture2D" uid="uid://bpx581mtlri6c" path="res://Balls/Fighters/Pootis/PootisActiveSummer.png" id="20_r5i4q"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="20_tx1m0"]
-[ext_resource type="Texture2D" uid="uid://dnixt7lwcofi2" path="res://Balls/Fighters/Pootis/PootisRage.png" id="21_4px5q"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="21_38yhd"]
-[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="22_r4gcj"]
-[ext_resource type="Texture2D" uid="uid://ddtu85at8spsb" path="res://Balls/Fighters/Pootis/pball4summer1.png" id="23_sgngi"]
-[ext_resource type="Texture2D" uid="uid://78qwb6k0vbgv" path="res://Balls/Fighters/Pootis/pball4summer2.png" id="24_6twy2"]
-[ext_resource type="Texture2D" uid="uid://by3x7qauu2o1p" path="res://Balls/Fighters/Pootis/PootisHurt.png" id="25_7hbjk"]
+[ext_resource type="Texture2D" uid="uid://yo3cbhdw1kar" path="res://Balls/Fighters/Pootis/Super/ELpball1.png" id="24_3fc2g"]
+[ext_resource type="Texture2D" uid="uid://bj0lm7ycksa3g" path="res://Balls/Fighters/Pootis/Super/ELpball2.png" id="26_45e6n"]
 [ext_resource type="Script" uid="uid://dv56f1bnu8vuy" path="res://Balls/Fighters/Pootis/PootisPoint.gd" id="26_f32he"]
 [ext_resource type="Texture2D" uid="uid://bqe0jnunhpwsr" path="res://Balls/Fighters/Pootis/pbust/2.png" id="27_mdo4x"]
 [ext_resource type="Texture2D" uid="uid://d3bvvniayd0oa" path="res://Balls/Fighters/Pootis/pbust/3.png" id="28_ak1bm"]
 [ext_resource type="Texture2D" uid="uid://bq3myog375lrl" path="res://Balls/Fighters/Pootis/pbust/4.png" id="29_3aj06"]
+[ext_resource type="Texture2D" uid="uid://chwfsyxyfy0qi" path="res://Balls/Fighters/Pootis/Super/ELpball4.png" id="29_pvh1c"]
 [ext_resource type="Texture2D" uid="uid://cbv6wxdh1auu4" path="res://Balls/Fighters/Pootis/pbust/5.png" id="30_6x3c0"]
 [ext_resource type="Texture2D" uid="uid://b5prxlcalomyl" path="res://Balls/Fighters/Pootis/pbust/6.png" id="31_cxjj6"]
 [ext_resource type="Texture2D" uid="uid://e0exsysqb747" path="res://Balls/Fighters/Pootis/pbust/7.png" id="32_426re"]
 [ext_resource type="Texture2D" uid="uid://bnh4hkbbysf56" path="res://Balls/Fighters/Pootis/pbust/8.png" id="33_n4ky7"]
 [ext_resource type="Texture2D" uid="uid://byb56cb0tvvdu" path="res://Balls/Fighters/Pootis/pbust/9.png" id="34_t3pdx"]
+[ext_resource type="Texture2D" uid="uid://c07ynqcp41bj4" path="res://Balls/Fighters/Pootis/Super/ELpball3.png" id="34_tx1m0"]
 [ext_resource type="Texture2D" uid="uid://dee02wk44lhmp" path="res://Balls/Fighters/Pootis/pbust/10.png" id="35_ygfp0"]
 [ext_resource type="Texture2D" uid="uid://demckr514akn3" path="res://Balls/Fighters/Pootis/pbust/12.png" id="36_bbeah"]
 [ext_resource type="Texture2D" uid="uid://dfomu4f61drw6" path="res://Balls/Fighters/Pootis/pbust/13.png" id="37_6hi1w"]
@@ -55,10 +52,12 @@
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="45_j0e4g"]
 [ext_resource type="AudioStream" uid="uid://u5m6o2v33j7a" path="res://Balls/Fighters/Pootis/name_pootis.wav" id="46_s0oh8"]
 [ext_resource type="Texture2D" uid="uid://w3xp3yqour4s" path="res://Balls/Fighters/Pootis/PootisVS.png" id="47_6ga2h"]
-[ext_resource type="Texture2D" uid="uid://gaida2b4wxv6" path="res://Balls/Fighters/Pootis/VSPootissummer.png" id="48_lsatc"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="49_lboy7"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="50_t7jkw"]
 [ext_resource type="AudioStream" uid="uid://c4mfqb7koiaa1" path="res://Sounds/operatic.wav" id="51_7ut84"]
+[ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="53_62rol"]
+[ext_resource type="Texture2D" uid="uid://bx8xa8u7maj57" path="res://Balls/Fighters/Pootis/Super/a-4.png" id="54_62rol"]
+[ext_resource type="Texture2D" uid="uid://d17cpbaoipe6t" path="res://Balls/Fighters/Pootis/Super/Crowd.png" id="56_dcthc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -419,7 +418,85 @@ _data = {
 &"RESET": SubResource("Animation_n7cwa")
 }
 
-[node name="MrPootisBall" type="RigidBody2D" unique_id=1651906983]
+[sub_resource type="Animation" id="Animation_nsl7r"]
+resource_name = "Cheer"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/1:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(1573, -0.25, 0, 0.3, -9.400757, 855.9728, -0.26367348, 99.92413, 0.4333333, -164.21997, 1573, -0.03333336, -110.641846, 0.25, 0),
+"times": PackedFloat32Array(0, 0.46666667, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/2:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(1639, -0.25, 0, 0.13333334, 15.579834, 896.40857, -0.23278767, 53.275696, 0.46666667, -106.80115, 1639, -0.16666669, -194.98962, 0.25, 0),
+"times": PackedFloat32Array(0, 0.4, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/3:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0),
+"points": PackedFloat32Array(1709, -0.25, 0, 0.13333334, -794.90076, 950, -0.054650124, 12.501216, 0.4, -91.5, 1709, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.33333334, 1)
+}
+
+[sub_resource type="Animation" id="Animation_xgp1h"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/1:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1573, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/2:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1639, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/3:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1709, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e2usx"]
+_data = {
+&"Cheer": SubResource("Animation_nsl7r"),
+&"RESET": SubResource("Animation_xgp1h")
+}
+
+[node name="MrPootisBall" type="RigidBody2D" unique_id=1651906983 groups=["Super"]]
 collision_layer = 112
 collision_mask = 17
 mass = 4.0
@@ -439,6 +516,7 @@ velocity = 200.0
 bounce_speed_boost = 150.0
 normalizer_speed_down = 30.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
+grav_ignore_ceiling = false
 
 [node name="MrPootisScript" type="Node" parent="." unique_id=340361340]
 script = ExtResource("2_7tqxw")
@@ -454,6 +532,7 @@ ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 
 [node name="MeterAutogain" type="Node" parent="MrPootisScript" unique_id=1960722897 node_paths=PackedStringArray("meter_manager")]
+unique_name_in_owner = true
 script = ExtResource("5_nfnqc")
 meter_manager = NodePath("../../MeterManager")
 gain_rate = 1.5
@@ -494,12 +573,11 @@ collision_mask = 96
 script = ExtResource("10_8ljxi")
 ball = NodePath("..")
 active = false
-tick_wait = 5.0
+tick_wait = 3.0
 type = ["EXPLOSION"]
 stat_name = "ExplodeHitbox"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SuperBoom" unique_id=1052798638]
-visible = false
 shape = SubResource("CircleShape2D_x18y3")
 debug_color = Color(0.99, 0, 0.23099978, 0.039215688)
 
@@ -529,6 +607,7 @@ script = ExtResource("13_vagpr")
 enabled = false
 ball = NodePath("..")
 knockback = 400.0
+self_knockback = 0.0
 crit_multiplier = 1.5
 
 [node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
@@ -603,14 +682,12 @@ ball = NodePath("../../../../..")
 disable = true
 cleave = true
 ignore_clash = true
-ignorable = true
-projectile_deflecter = true
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=977124162 node_paths=PackedStringArray("ball")]
 script = ExtResource("11_x4mu0")
 ball = NodePath("../../../../..")
 id = "ARMS"
-damage = 3.0
+damage = 1.0
 knockback = 20.0
 directional_strength = 0.2
 self_knockback = 0.0
@@ -632,14 +709,12 @@ ball = NodePath("../../../../..")
 disable = true
 cleave = true
 ignore_clash = true
-ignorable = true
-projectile_deflecter = true
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" unique_id=180881238 node_paths=PackedStringArray("ball")]
 script = ExtResource("11_x4mu0")
 ball = NodePath("../../../../..")
 id = "ARMS"
-damage = 3.0
+damage = 1.0
 knockback = 20.0
 directional_strength = 0.2
 self_knockback = 0.0
@@ -650,14 +725,15 @@ ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 scale = Vector2(0.37, 0.37)
-texture = ExtResource("16_e2hrg")
+texture = ExtResource("24_3fc2g")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("17_q7n06")
 })
 
 [node name="Charge" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=435230310]
+visible = false
 scale = Vector2(0.37, 0.37)
-texture = ExtResource("18_wr0ao")
+texture = ExtResource("26_45e6n")
 script = ExtResource("19_2xcf3")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
@@ -667,27 +743,13 @@ dict_skin = Dictionary[String, Texture]({
 [node name="Grapple" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=550716538]
 visible = false
 scale = Vector2(0.37, 0.37)
-texture = ExtResource("21_4px5q")
+texture = ExtResource("29_pvh1c")
 script = ExtResource("19_2xcf3")
-
-[node name="Glasses" type="Node2D" parent="Visuals/Default/Grapple" unique_id=583015153 node_paths=PackedStringArray("ball")]
-visible = false
-z_index = 1
-script = ExtResource("22_r4gcj")
-ball = NodePath("../../../..")
-
-[node name="Sprite2D" type="Sprite2D" parent="Visuals/Default/Grapple/Glasses" unique_id=1010602074]
-position = Vector2(-170.66667, -106.66667)
-texture = ExtResource("23_sgngi")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Visuals/Default/Grapple/Glasses" unique_id=1107232912]
-position = Vector2(117.33333, -154.66667)
-texture = ExtResource("24_6twy2")
 
 [node name="GrappleTaunt" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="3" unique_id=1487632044]
 visible = false
 scale = Vector2(0.37, 0.37)
-texture = ExtResource("16_e2hrg")
+texture = ExtResource("29_pvh1c")
 script = ExtResource("19_2xcf3")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
@@ -696,10 +758,33 @@ dict_skin = Dictionary[String, Texture]({
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 scale = Vector2(0.37, 0.37)
-texture = ExtResource("25_7hbjk")
+texture = ExtResource("34_tx1m0")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
+
+[node name="Hitbox" parent="Visuals" unique_id=1872231273 node_paths=PackedStringArray("ball") instance=ExtResource("20_tx1m0")]
+scale = Vector2(0.65, 0.65)
+collision_layer = 0
+collision_mask = 32
+monitoring = false
+ball = NodePath("../..")
+active = false
+stat_name = "Squash"
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Visuals/Hitbox" unique_id=540418096]
+position = Vector2(126, -1)
+scale = Vector2(1.1, 1.1)
+polygon = PackedVector2Array(-28.181816, 60.90909, -49.090904, 92.727264, -90.90909, 108.18181, -140, 109.99999, -185.45453, 88.18181, -199.0909, 60.90909, -178.18181, 36.363636, -40.90909, 38.181816)
+
+[node name="HitboxDamager" type="Node" parent="Visuals/Hitbox" unique_id=1153333358 node_paths=PackedStringArray("ball")]
+script = ExtResource("11_x4mu0")
+ball = NodePath("../../..")
+damage = 5.0
+knockback = 200.0
+crit_chance = 1.0
+crit_multiplier = 1.0
+stat_name = "SquashDamager"
 
 [node name="PootisPoint" type="Node2D" parent="." unique_id=382583132]
 process_mode = 3
@@ -713,7 +798,7 @@ scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_xgp1h")
 
 [node name="GrappleTransform" type="RemoteTransform2D" parent="." unique_id=344061469]
-position = Vector2(0, -153)
+position = Vector2(0, -135)
 update_rotation = false
 update_scale = false
 
@@ -721,6 +806,7 @@ update_scale = false
 shape = ExtResource("41_mve74")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
+unique_name_in_owner = true
 script = ExtResource("42_8y8j7")
 hitprocessor = NodePath("../HitProcessor")
 max_health = 125.0
@@ -758,17 +844,13 @@ max_value = 200.0
 value = 200.0
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
-texture = ExtResource("16_e2hrg")
-dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("20_r5i4q")
-})
+texture = ExtResource("26_45e6n")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("46_s0oh8")
 name_text = "Mr. Pootis"
 splasharts = {
-"Default": NodePath("TextureRect"),
-"Summer": NodePath("Summer")
+"Default": NodePath("TextureRect")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -777,19 +859,40 @@ offset_top = -272.99997
 offset_right = 320.0
 offset_bottom = 835.7999
 scale = Vector2(1.2, 1.2)
+texture = null
+
+[node name="SpecialVS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=2064926473 instance=ExtResource("53_62rol")]
+layout_mode = 0
+offset_left = 411.0
+offset_top = 418.0
+offset_right = 411.0
+offset_bottom = 418.0
+
+[node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
+offset_left = -746.8333
+offset_top = -895.5
+offset_right = 738.1667
+offset_bottom = 1108.5
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("54_62rol")
+
+[node name="WhiteFlash" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="0" unique_id=594661801]
+visible = false
+
+[node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="1" unique_id=140278074]
+position = Vector2(747.2619, 1001.4929)
+
+[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1574032586]
+offset_left = -428.49988
+offset_top = -407.5564
+offset_right = 393.16675
+offset_bottom = 689.791
 texture = ExtResource("47_6ga2h")
 
-[node name="Summer" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=959540526]
-light_mask = 1024
-layout_mode = 0
-offset_left = -472.0
-offset_top = -272.99997
-offset_right = 320.0
-offset_bottom = 835.7999
-scale = Vector2(1.2, 1.2)
-texture = ExtResource("48_lsatc")
-expand_mode = 4
-stretch_mode = 4
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
+position = Vector2(-1.4761963, 106.19577)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("54_62rol")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.14330259, 0.44433275, 0.7726724, 1)
@@ -804,7 +907,8 @@ grid_value = Vector2(-0.3448276, 0.6827586)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(444730092, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.7058824, 0.2, 0.15686275, 1)
-text = "\"Next time, pick on someone your own tiny-baby size!\""
+text = "\"Everyone's waiting for me.
+hoping to see my bravery.\""
 
 [node name="Boom2" type="Node2D" parent="." unique_id=1363308927]
 visible = false
@@ -831,6 +935,31 @@ ball = NodePath("..")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=460902542]
 stream = ExtResource("51_7ut84")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1424186255]
+
+[node name="Cheer" type="AnimationPlayer" parent="CanvasLayer" unique_id=888643020]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_e2usx")
+
+[node name="1" type="Sprite2D" parent="CanvasLayer" unique_id=174178635]
+modulate = Color(0.35759628, 0.19089729, 0.12578666, 1)
+position = Vector2(636, 1573)
+scale = Vector2(2, 2)
+texture = ExtResource("56_dcthc")
+
+[node name="2" type="Sprite2D" parent="CanvasLayer" unique_id=1974975570]
+modulate = Color(0.20937562, 3.429316e-07, 0.0072430884, 1)
+position = Vector2(708.99994, 1639)
+scale = Vector2(-2.5, 2.5)
+texture = ExtResource("56_dcthc")
+
+[node name="3" type="Sprite2D" parent="CanvasLayer" unique_id=358232046]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(595, 1709)
+scale = Vector2(3, 3)
+texture = ExtResource("56_dcthc")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
 [connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
@@ -840,7 +969,12 @@ stream = ExtResource("51_7ut84")
 [connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" method="_on_area_exited"]
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2" method="_on_body_exited"]
+[connection signal="area_entered" from="Visuals/Hitbox" to="Visuals/Hitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Visuals/Hitbox" to="Visuals/Hitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Visuals/Hitbox" to="Visuals/Hitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Visuals/Hitbox" to="Visuals/Hitbox" method="_on_body_exited"]
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

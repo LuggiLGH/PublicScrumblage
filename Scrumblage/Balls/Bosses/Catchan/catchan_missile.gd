@@ -17,7 +17,7 @@ func hit_process(data):
 		delete()
 
 func delete():
-	SoundQueue.play("res://Balls/Bosses/Catchan/catchanSFX/CATCH_EXPLODE.wav",1,0.7)
+	SoundQueue.play("res://Balls/Bosses/Catchan/catchanSFX/CATCH_EXPLODE.wav",1,0.3)
 	var explode = spawn_thing(EXPLOSION,true,false)
 	explode.scale = Vector2(0.5,0.5)
 	ball.queue_free()

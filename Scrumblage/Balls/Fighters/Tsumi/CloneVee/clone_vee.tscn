@@ -26,7 +26,7 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tf6wp"]
-radius = 203.08865
+radius = 227.01982
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7bam"]
 radius = 66.0303
@@ -183,17 +183,6 @@ texture = ExtResource("9_eaxni")
 label_settings = ExtResource("12_ht32u")
 health_component = NodePath("../../HealthManager")
 
-[node name="CounterArms" type="Sprite2D" parent="." unique_id=1761056221]
-z_index = 1
-position = Vector2(-50, 34)
-scale = Vector2(0.52, 0.52)
-texture = ExtResource("6_fynub")
-
-[node name="DottedLines" type="Sprite2D" parent="CounterArms" unique_id=248526365]
-modulate = Color(0.95, 0.95, 0.95, 0.36078432)
-position = Vector2(96.15385, -63.46154)
-texture = ExtResource("7_7h18c")
-
 [node name="Rotater" type="Node2D" parent="." unique_id=1654624486 node_paths=PackedStringArray("ball")]
 script = ExtResource("13_m4mt8")
 ball = NodePath("..")
@@ -261,6 +250,20 @@ frame = 6
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Boom2" unique_id=1437290295]
 libraries/ = SubResource("AnimationLibrary_idre6")
+
+[node name="DottedLines" type="Sprite2D" parent="." unique_id=1717353066]
+unique_name_in_owner = true
+self_modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
+position = Vector2(-7.6293945e-06, -5.722046e-06)
+scale = Vector2(0.598, 0.598)
+texture = ExtResource("7_7h18c")
+
+[node name="CounterArm" type="Sprite2D" parent="DottedLines" unique_id=624331101]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(-75.25082, 58.52844)
+scale = Vector2(0.8695652, 0.8695652)
+texture = ExtResource("6_fynub")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHitbox" to="Rotater/WeaponHitbox" method="_on_area_entered"]

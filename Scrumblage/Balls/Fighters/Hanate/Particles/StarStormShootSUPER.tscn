@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://deke6sfo4r2lg"]
 
 [ext_resource type="Script" uid="uid://b5ilm8rs5xk8p" path="res://Particle FX/particle_script.gd" id="1_30tkf"]
-[ext_resource type="Texture2D" uid="uid://cabf3x2jn8ccw" path="res://Balls/Fighters/Hanate/Textures/StarStormTrail.png" id="2_gpxh8"]
+[ext_resource type="Texture2D" uid="uid://dj61etcl714op" path="res://Balls/Fighters/Hanate/Textures/StarStormTrail.png" id="2_gpxh8"]
 [ext_resource type="Script" uid="uid://nnc2xdnvvv3f" path="res://Particle FX/particle_emit_start.gd" id="3_emvxa"]
-[ext_resource type="Texture2D" uid="uid://ba0xi41vgpy0n" path="res://Balls/Fighters/Hanate/Textures/BeamShockwave.png" id="4_xpjet"]
-[ext_resource type="Texture2D" uid="uid://cqohobepmj58x" path="res://Balls/Fighters/Hanate/Textures/HanateStar.png" id="5_hv5bf"]
+[ext_resource type="Texture2D" uid="uid://cn5svai1offj2" path="res://Balls/Fighters/Hanate/Textures/BeamShockwave.png" id="4_xpjet"]
+[ext_resource type="Texture2D" uid="uid://bc2sc2ev4xoo3" path="res://Balls/Fighters/Hanate/Textures/HanateStar.png" id="5_hv5bf"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8d61n"]
 

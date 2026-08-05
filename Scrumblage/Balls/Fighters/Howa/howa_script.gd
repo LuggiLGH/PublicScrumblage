@@ -117,7 +117,7 @@ func _physics_process(delta: float) -> void:
 		if abs(rotater.get_a_velocity())<2.5:
 			end_ability()
 	ghost_after.active=abs(rotater.get_a_velocity())>3.5 and !ability_active and weapon_holder_2.visible==true
-	%Autogain.gain_rate = 2.5+3*pow(clamp(soul_count/24.0,0,1),1.5)
+	%Autogain.gain_rate = 2.5+3.5*pow(clamp(soul_count/24.0,0,1),1.5)
 	
 @onready var ghost_after: Node = $"../Rotater/WeaponHolder2/GhostAfter"
 

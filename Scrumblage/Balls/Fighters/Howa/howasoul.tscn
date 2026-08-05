@@ -77,6 +77,7 @@ script = ExtResource("2_7dnsp")
 ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+z_index = -1
 scale = Vector2(0.496, 0.496)
 ball = NodePath("../..")
 

@@ -16,10 +16,9 @@ func _ready():
 	super()
 	meter_manager.meter_full.connect(ability)
 	spawn_thing(RAY_FRIEND)
-	spawn_thing(RAY_FRIEND)
 
 func ability():
-	$"../Scaler/GPUParticles2D".emitting=true
+	
 	$"../Scaler/SplashHitbox".detect_tick()
 	EventManager.special_move(ball,load("res://Balls/Fighters/Raylah/YellEffect/Yell.png"),"res://Balls/Fighters/Raylah/YellEffect/raylah yell.mp3")
 	meter_manager.clear_meter()
@@ -28,8 +27,11 @@ func ability():
 		i.behaviour_script.unsleep()
 		i.behaviour_script.cd=i.behaviour_script.cooldown
 	$"../Visuals/Default".set_visual("Yell")
+	
+	$"../Scaler/GPUParticles2D".emitting=true
 	await delay(0.3)
 	$"../Visuals/Default".set_visual("Default")
+	spawn_thing(RAY_FRIEND)
 	
 func grab_ball(rock):
 	sc.set_base_stat("Ball.velocity",100)
@@ -55,7 +57,7 @@ func grab_ball(rock):
 	
 	rock.set_velocity(throw_dir*rock.behaviour_script.thrown_velocity)
 	ball.set_velocity(-throw_dir*800)
-	sc.set_base_stat("Ball.velocity",600)
+	sc.set_base_stat("Ball.velocity",450.0)
 	await get_tree().physics_frame
 	
 	rock.behaviour_script.thrown()

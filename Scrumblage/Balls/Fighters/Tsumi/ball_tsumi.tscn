@@ -66,7 +66,6 @@ angular_damp_mode = 1
 script = ExtResource("1_prg5t")
 velocity = 525.0
 bounce_speed_boost = 300.0
-skin = "Summer"
 
 [node name="TsumiScript" type="Node" parent="." unique_id=295797837]
 script = ExtResource("2_n4k4t")

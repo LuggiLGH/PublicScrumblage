@@ -163,7 +163,7 @@ func grapple_slam():
 	if grapple_status != null:
 		grapple_status.clear_grapple()
 		grab_guy.remove_from_group("Invisible")
-	var data_dict={"DAMAGE":10,
+	var data_dict={"DAMAGE":12,
 		"ATTACKER":ball,
 		"VICTIM":grab_guy,
 		"KNOCKBACK":0.0,

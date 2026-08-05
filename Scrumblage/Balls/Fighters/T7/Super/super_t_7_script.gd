@@ -2,14 +2,13 @@ extends "res://Balls/Fighters/T7/t_7_script.gd"
 
 func _ready():
 	super()
-	#gain_rate=15
 	crush_value=30
+	gain_punch=20
 func _physics_process(delta):
 	super(delta)
 	
 	if HitstopManager.hitstopped:
 		return
-	
 	
 	%Sucker.emitting=thrustering
 	%BlackHoleShader.visible=thrustering
@@ -20,8 +19,15 @@ func _physics_process(delta):
 			if i.team==ball.team:
 				continue
 			var dir = i.global_position.direction_to(ball.global_position)
-			i.add_velocity(dir*25)
+			i.add_velocity(dir*35)
 
+func slow_down(dmg):
+	if thrustering:
+		meter_manager.lose_meter(dmg*15)
+	else:
+		meter_manager.lose_meter(dmg*5)
+	
+	
 func jump():
 	if thrustering==true:
 		return

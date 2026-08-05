@@ -223,6 +223,11 @@ bounce_speed_boost = 150.0
 normalizer_speed_down = 30.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 
+[node name="GrappleTransform" type="RemoteTransform2D" parent="." unique_id=344061469]
+position = Vector2(0, -153)
+update_rotation = false
+update_scale = false
+
 [node name="MrPootisScript" type="Node" parent="." unique_id=340361340]
 script = ExtResource("2_rrlon")
 
@@ -234,9 +239,10 @@ delay_time = 5.25
 script = ExtResource("4_ircr1")
 active = false
 ball = NodePath("../..")
-visual = NodePath("")
+visual = NodePath("../../Visuals")
 
 [node name="MeterAutogain" type="Node" parent="MrPootisScript" unique_id=1960722897 node_paths=PackedStringArray("meter_manager")]
+unique_name_in_owner = true
 script = ExtResource("5_a7knl")
 meter_manager = NodePath("../../MeterManager")
 gain_rate = 1.5
@@ -294,11 +300,10 @@ scale = Vector2(0.37, 0.37)
 texture = ExtResource("14_r8ct7")
 script = ExtResource("18_7heit")
 
-[node name="Glasses" type="Node2D" parent="Visuals/Default/Grapple" unique_id=1544364902 node_paths=PackedStringArray("ball")]
+[node name="Glasses" type="Node2D" parent="Visuals/Default/Grapple" unique_id=1544364902]
 visible = false
 z_index = 1
 script = ExtResource("20_riju5")
-ball = NodePath("")
 
 [node name="Sprite2D" type="Sprite2D" parent="Visuals/Default/Grapple/Glasses" unique_id=1025607178]
 position = Vector2(-170.66667, -106.66667)
@@ -385,15 +390,11 @@ position = Vector2(-20, 0)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_xgp1h")
 
-[node name="GrappleTransform" type="RemoteTransform2D" parent="." unique_id=344061469]
-position = Vector2(0, -153)
-update_rotation = false
-update_scale = false
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
 shape = ExtResource("12_huhrs")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
+unique_name_in_owner = true
 script = ExtResource("11_e50oj")
 hitprocessor = NodePath("../HitProcessor")
 

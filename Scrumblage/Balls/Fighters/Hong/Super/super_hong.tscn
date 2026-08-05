@@ -38,6 +38,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="37_7ef24"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="38_7o10r"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="39_36wm0"]
+[ext_resource type="FontFile" uid="uid://cmj7ucikekvwj" path="res://Balls/Fighters/Hong/Super/raglan punch.otf" id="40_6jfhw"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="40_bfvqc"]
 [ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="40_y5xvk"]
 [ext_resource type="AudioStream" uid="uid://br3fu3hfitkiv" path="res://Balls/Fighters/Hong/name_hong.wav" id="41_05bae"]
@@ -85,6 +86,11 @@ colors = PackedColorArray(7.7505527, 0, 1.0301907, 1, 1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kggl3"]
 size = Vector2(161.04294, 34.28489)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kvlg7"]
+font = ExtResource("40_6jfhw")
+font_size = 32
+font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
 
 [sub_resource type="Curve" id="Curve_hs6kp"]
 _data = [Vector2(0, 0.049031258), 0.0, 10.173936, 0, 0, Vector2(0.11873351, 0.86121), 0.5126849, 0.5126849, 0, 0, Vector2(0.22427441, 0.18782127), 0.0, 0.0, 0, 0, Vector2(0.3271768, 0.7995255), 0.0, 0.0, 0, 0, Vector2(0.4538259, 0.2443654), 0.0, 0.0, 0, 0, Vector2(0.62532985, 0.5270858), -0.85233754, -0.85233754, 0, 0, Vector2(1, 0), 0.30721647, 0.0, 0, 0]
@@ -594,13 +600,16 @@ texture = ExtResource("40_bfvqc")
 modulate = Color(1, 0.21568628, 0.27450982, 1)
 scale = Vector2(0.975, 1)
 text = "DAEMON TRIGGER HONG"
+label_settings = SubResource("LabelSettings_kvlg7")
 
 [node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="2" unique_id=579873522]
 modulate = Color(0.07450981, 0.047058824, 0.05490196, 1)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 modulate = Color(1, 0.21568628, 0.27450982, 1)
-text = "Drills through S rank into triple S, greatly increasing her combo reward, at a higher risk."
+text = "Drills into triple SSS rank, 
+greatly increasing her combo reward, at a higher risk."
+label_settings = SubResource("LabelSettings_kvlg7")
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 modulate = Color(1, 0.21568628, 0.27450982, 1)

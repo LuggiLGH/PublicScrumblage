@@ -68,9 +68,10 @@ func check_apply(ball)->bool:
 	
 func set_target(ball,value,data):
 	if !is_instance_valid(ball):
-		return
+		return false
 	baller=ball
 	ball.tree_exiting.connect(queue_free)
+	return true
 
 func delete():
 	queue_free()
