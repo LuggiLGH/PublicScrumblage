@@ -37,7 +37,7 @@ _data = [Vector2(0, 1), 0.0, -2.3820217, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
-radius = 50.0
+radius = 58.664585
 
 [node name="CometCutter" type="RigidBody2D" unique_id=1457474136]
 collision_layer = 6
@@ -74,7 +74,6 @@ starting_a = 0.8
 [node name="HitGain" type="Node" parent="CutterScript" unique_id=2003131446]
 script = ExtResource("4_hhsb7")
 id = "CUTTER"
-multiplier = 1.25
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1120529529 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_4wul8")
@@ -136,7 +135,7 @@ MAX_LENGTH = 30
 
 [node name="Sprite2D" type="Sprite2D" parent="Rotater/CutterPath/PathFollow2D" unique_id=2062855103]
 self_modulate = Color(0.3254902, 1, 0.99607843, 1)
-scale = Vector2(0.306, 0.306)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("7_bvbun")
 script = ExtResource("8_he37o")
 rotation_speed = 50.0
@@ -157,32 +156,31 @@ ball = NodePath("../../../../..")
 script = ExtResource("4_7ycmi")
 ball = NodePath("../../../..")
 
-[node name="CutterHitbox" parent="Rotater/CutterPath/PathFollow2D/Scaler" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("5_p14fp")]
+[node name="FireHitbox" parent="Rotater/CutterPath/PathFollow2D/Scaler" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("5_p14fp")]
 collision_layer = 0
 collision_mask = 64
 ball = NodePath("../../../../..")
 
-[node name="CutterStat" type="Node" parent="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" unique_id=213449330 node_paths=PackedStringArray("ball")]
+[node name="FireballHitProjectile" type="Node" parent="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" unique_id=213449330 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_7aj5q")
 ball = NodePath("../../../../../..")
 id = "CUTTER"
-damage = 5.0
-directional_strength = 0.3
+damage = 6.0
+directional_strength = 0.05
 crit_chance = 0.0
 crit_multiplier = 1.0
 hurt_sfx = "uid://demlibtpi4247"
-stat_name = "Cutters"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" unique_id=307030857]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" unique_id=307030857]
 shape = SubResource("CircleShape2D_6em01")
 debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
 
-[node name="ClashBouncer" type="Node" parent="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" unique_id=1385135535 node_paths=PackedStringArray("ball")]
+[node name="ClashBouncer" type="Node" parent="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" unique_id=1385135535 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_h5wrq")
 ball = NodePath("../../../../../..")
 ignorable = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="area_entered" from="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" to="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" method="_on_area_entered"]
-[connection signal="body_entered" from="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" to="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" method="_on_body_entered"]
-[connection signal="body_exited" from="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" to="Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox" method="_on_body_exited"]
+[connection signal="area_entered" from="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" to="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" to="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" to="Rotater/CutterPath/PathFollow2D/Scaler/FireHitbox" method="_on_body_exited"]

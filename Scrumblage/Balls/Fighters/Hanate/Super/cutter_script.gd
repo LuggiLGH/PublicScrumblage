@@ -4,19 +4,12 @@ extends BehaviourScript
 @onready var hit_gain: Node = $HitGain
 @onready var rotater = $"../Rotater"
 var reverse_path = false
-	
+
 func reverse():
 	reverse_path = true
 	%PathFollow2D.progress_ratio = 0.90
 
-func size_increase() -> void:
-	$"../Rotater/CutterPath/PathFollow2D/Sprite2D".scale = Vector2(0.4, 0.4)
-	$"../Rotater/CutterPath/PathFollow2D/Scaler/CutterHitbox/CollisionShape2D".shape.radius = 66.0
-	
 func _physics_process(delta: float) -> void:
-	var dmg_mod = min(1, 1 - (abs(0.5 - %PathFollow2D.progress_ratio) if !reverse else abs(-0.5 + %PathFollow2D.progress_ratio)))
-	
-	sc.set_base_stat("Cutters.damage", (5 * dmg_mod))
 	if HitstopManager.hitstopped:
 		return
 	if !reverse_path:
@@ -34,6 +27,7 @@ var slash_res = load("res://Balls/Fighters/Hanate/Particles/Slash.tscn")
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
+	var id = data["ID"]
 	
 	if attacker == ball:
 		ParticleSpawner._spawn_particle_effect(slash_res, victim.global_position)
