@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvmu0inva51rb"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_qqn8a"]
-[ext_resource type="Script" uid="uid://djodl53vn6xuc" path="res://Balls/Fighters/Hanate/Super/starstormSUPER_script.gd" id="2_x3eoh"]
+[ext_resource type="Script" uid="uid://cji2ljs7yk28m" path="res://Balls/Fighters/Hanate/starstorm_script.gd" id="2_ueiff"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_8xu0w"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="5_r4m70"]
 [ext_resource type="Texture2D" uid="uid://dwdmgvgd74a2q" path="res://Assets/dotted-circle.png" id="6_5bcpc"]
@@ -9,12 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="6_x3eoh"]
 [ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="7_mulfl"]
 
-
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r4m70"]
-radius = 172.02615
+radius = 200.0
 
 [sub_resource type="Curve" id="Curve_lo3w4"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.19691119, 1), 0.0, 0.0, 0, 0]
@@ -91,7 +90,7 @@ point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_5bcpc"]
 offsets = PackedFloat32Array(0, 0.125, 0.6736111)
-colors = PackedColorArray(0.8764274, 0.94573575, 1, 0, 1, 1, 1, 1, 0.22000003, 0.7009999, 1, 0)
+colors = PackedColorArray(0.8764274, 0.94573575, 1, 0, 1, 1, 1, 1, 0.3254902, 1, 1, 0)
 
 [node name="Starstorm Area" type="RigidBody2D" unique_id=1936899489]
 z_index = -1
@@ -112,7 +111,7 @@ ball_collide = false
 wall_collide = false
 
 [node name="SplashScript" type="Node" parent="." unique_id=12117130]
-script = ExtResource("2_x3eoh")
+script = ExtResource("2_ueiff")
 
 [node name="HitGain" type="Node" parent="SplashScript" unique_id=243492461]
 script = ExtResource("3_8xu0w")
@@ -142,10 +141,10 @@ local_coords = true
 gravity = Vector2(0, 0)
 angular_velocity_min = 150.0
 angular_velocity_max = 200.0
-scale_amount_min = 1.41
-scale_amount_max = 1.41
+scale_amount_min = 1.65
+scale_amount_max = 1.65
 scale_amount_curve = SubResource("Curve_lo3w4")
-color = Color(0.47843137, 0.61960787, 1, 0.15686275)
+color = Color(0.3254902, 1, 1, 0.15686275)
 
 [node name="AreaDotted" type="CPUParticles2D" parent="." unique_id=785348167]
 emitting = false
@@ -157,10 +156,10 @@ local_coords = true
 gravity = Vector2(0, 0)
 angular_velocity_min = 150.0
 angular_velocity_max = 200.0
-scale_amount_min = 0.45
-scale_amount_max = 0.45
+scale_amount_min = 0.52
+scale_amount_max = 0.52
 scale_amount_curve = SubResource("Curve_lo3w4")
-color = Color(0.86, 0.89733326, 1, 1)
+color = Color(0.85882354, 1, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1666511629]
 shape = SubResource("CircleShape2D_x3eoh")
@@ -194,8 +193,8 @@ local_coords = true
 direction = Vector2(0, 0)
 spread = 0.0
 gravity = Vector2(0, 0)
-scale_amount_min = 0.65
-scale_amount_max = 0.65
+scale_amount_min = 0.85
+scale_amount_max = 0.85
 scale_amount_curve = SubResource("Curve_r4m70")
 color_ramp = SubResource("Gradient_5bcpc")
 
