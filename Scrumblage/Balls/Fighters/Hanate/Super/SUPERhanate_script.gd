@@ -50,6 +50,7 @@ func cutter() -> void:
 	active = true
 	
 	%CutterStart.emitting = true
+	sc.set_base_stat("ParryHitbox.active", true)
 	sc.set_base_stat("ParryBouncer.disable", false)
 	sc.set_base_stat("ParryBouncer.ignorable", false)
 	sc.set_base_stat("Ball.velocity",200)
@@ -75,6 +76,7 @@ func cutter() -> void:
 		cutter_end()
 		return
 	
+	sc.set_base_stat("ParryHitbox.active", false)
 	sc.set_base_stat("ParryBouncer.disable", true)
 	sc.set_base_stat("ParryBouncer.ignorable", true)
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".active = false
@@ -82,7 +84,7 @@ func cutter() -> void:
 	shoot_cutters()
 	
 	if cutter_upgrade:
-		await delay(0.55)
+		await delay(0.6)
 		SoundQueue.play("uid://be7kgr5gnpj61",0.7,0.75)
 		shoot_cutters()
 
