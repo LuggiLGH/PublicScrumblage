@@ -53,6 +53,7 @@ var downed:Array = []
 
 signal update_extra_lives
 
+var super_battle: bool = false
 func set_extra_lives(ball:BallBodyBase,count:int):
 	extra_lives[ball]=count
 	update_extra_lives.emit(ball,count)
@@ -60,6 +61,8 @@ func set_extra_lives(ball:BallBodyBase,count:int):
 func _ready() -> void:
 	await get_tree().process_frame
 	round_set.emit()
+	if get_tree().get_nodes_in_group("Super").size()>0:
+		super_battle = true
 
 func log_revived(ball:BallBodyBase):
 	downed.erase(ball)
@@ -131,10 +134,9 @@ func process_death(ball:BallBodyBase):
 signal deleting_node
 
 func start_music():
-	if get_tree().get_nodes_in_group("Super").size()>0:
+	if super_battle:
 		MusicManager.play_music(load("res://Music/superballsbattle.mp3"), 1.0, true)
 		return
-		
 	match Global.skin_mode:
 		"Summer":
 			MusicManager.play_music(load("res://Music/Beach Where OCs Go to Ball Lab.mp3"), 1.0, true)
@@ -142,7 +144,7 @@ func start_music():
 			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
 		
 func win_stinger():
-	if get_tree().get_nodes_in_group("Super").size()>0:
+	if super_battle:
 		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.4)
 		return
 	match Global.skin_mode:
