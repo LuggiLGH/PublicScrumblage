@@ -63,6 +63,8 @@ func _ready() -> void:
 	round_set.emit()
 	if get_tree().get_nodes_in_group("Super").size()>0:
 		super_battle = true
+		await get_tree().create_timer(1.58).timeout
+		SoundQueue.play("res://Sounds/Transforms.wav",1.0, 1.2)
 
 func log_revived(ball:BallBodyBase):
 	downed.erase(ball)
@@ -135,7 +137,8 @@ signal deleting_node
 
 func start_music():
 	if super_battle:
-		MusicManager.play_music(load("res://Music/superballsbattle.mp3"), 1.0, true)
+		await get_tree().create_timer(1.65).timeout
+		MusicManager.play_music(load("res://Music/superballsbattle.mp3"), 0.0, true)
 		return
 	match Global.skin_mode:
 		"Summer":
@@ -145,7 +148,7 @@ func start_music():
 		
 func win_stinger():
 	if super_battle:
-		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.4)
+		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.5)
 		return
 	match Global.skin_mode:
 		"Summer":

@@ -242,7 +242,7 @@ tracks/6/keys = {
 }
 tracks/7/type = "value"
 tracks/7/imported = false
-tracks/7/enabled = true
+tracks/7/enabled = false
 tracks/7/path = NodePath("AnimationPlayer/Flash:playing")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
@@ -282,6 +282,7 @@ script = ExtResource("2_k2224")
 [node name="Flash" type="AudioStreamPlayer" parent="AnimationPlayer" unique_id=1838697413]
 stream = ExtResource("3_grfq4")
 volume_db = -5.0
+bus = &"SoundEffect"
 
 [node name="SuperFormRect" type="TextureRect" parent="." unique_id=1609705451]
 modulate = Color(0.972457, 1, 1, 1)
@@ -297,7 +298,6 @@ texture = ExtResource("5_1ovxl")
 stretch_mode = 2
 
 [node name="WhiteFlash" type="ColorRect" parent="SuperFormRect" unique_id=594661801]
-modulate = Color(1, 1, 1, 0.99595296)
 layout_mode = 0
 offset_left = -274.0
 offset_top = -242.0
@@ -310,7 +310,7 @@ remote_path = NodePath("../../CPUParticles2D")
 
 [node name="DefaultFormRect" type="TextureRect" parent="." unique_id=1574032586]
 visible = false
-modulate = Color(0, 0, 0, 1)
+modulate = Color(0.97, 1, 1, 1)
 light_mask = 32768
 layout_mode = 0
 offset_left = -566.0
