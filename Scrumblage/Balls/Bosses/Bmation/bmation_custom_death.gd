@@ -11,7 +11,7 @@ func custom_death_play() -> void:
 	$"../../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".active = false
 	SoundQueue.play("res://Balls/Bosses/Bmation/beta raor.wav", 0.75, 1.2)
 	MusicManager.stop_music(0.5)
-	$"../../HitProcessor".immune = true
+	EventManager.lock_health.emit()
 	
 	await HitstopManager.resume
 
@@ -20,6 +20,7 @@ func custom_death_play() -> void:
 	ball.stat_controller.set_base_stat("Ball.ball_collide", false)
 	ball.stat_controller.set_base_stat("Mood.disabled",true)
 	loop_death_sound = true
+	$"../../Scaler/Death".amount = 5 * ball.stat_controller.get_stat("Ball.ball_scale")
 	$"../../Scaler/Death".emitting = true
 	
 	await get_tree().create_timer(3).timeout
@@ -44,5 +45,5 @@ func _physics_process(delta: float) -> void:
 	if death_sound_timer <= 0 and loop_death_sound:
 		SoundQueue.play("res://Balls/Bosses/Bmation/boom_m.wav", 0.8, 0.7)
 		$"../../Visuals".add_quake(1.5)
-		Global.quake_trigger.emit(0.3)
+		Global.quake_trigger.emit(0.6)
 		death_sound_timer = 0.12

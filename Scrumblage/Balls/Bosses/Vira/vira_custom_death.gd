@@ -13,7 +13,7 @@ func custom_death_play() -> void:
 	Global.quake_trigger.emit(1)
 	EventManager.special_move(ball,null,"res://Sounds/death_boom.mp3")
 	await HitstopManager.resume
-	$"../../HitProcessor".immune = true
+	EventManager.lock_health.emit()
 	ball.stat_controller.set_base_stat("Ball.velocity",0)
 	ball.stat_controller.set_base_stat("Ball.ball_collide", false)
 	ball.stat_controller.set_base_stat("Mood.disabled",true)
