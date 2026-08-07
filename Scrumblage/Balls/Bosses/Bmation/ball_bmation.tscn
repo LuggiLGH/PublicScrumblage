@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="22_ocxjq"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="23_6iral"]
 [ext_resource type="PackedScene" uid="uid://7meckvgvv1kl" path="res://GameStuff/BossStuff/boss_stat_display.tscn" id="23_lvkx8"]
+[ext_resource type="Script" uid="uid://diu5cg3nacwgg" path="res://Balls/Bosses/Bmation/bmation_custom_death.gd" id="23_uppdv"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="24_isl1g"]
 [ext_resource type="Texture2D" uid="uid://b8crouxug0gpm" path="res://Balls/Bosses/Bmation/not_beta_2 - Copy.png" id="24_yt1xn"]
 [ext_resource type="AudioStream" uid="uid://ch56as1p2w6vm" path="res://Balls/Bosses/Bmation/name_beta.wav" id="25_e7g8j"]
@@ -63,6 +64,49 @@ scale_min = 0.19999999
 scale_max = 0.39999998
 scale_curve = SubResource("CurveTexture_wa7vk")
 color_ramp = SubResource("GradientTexture1D_usgql")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uppdv"]
+gradient = SubResource("Gradient_sj1e5")
+
+[sub_resource type="Curve" id="Curve_um8p2"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.8011273), 0.0, 2.1220376, 0, 0, Vector2(1, 1.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8n25r"]
+curve = SubResource("Curve_um8p2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ilo4p"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 120.0
+gravity = Vector3(0, 20, 0)
+scale_min = 0.39999998
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_8n25r")
+color_ramp = SubResource("GradientTexture1D_uppdv")
+
+[sub_resource type="Gradient" id="Gradient_8n25r"]
+offsets = PackedFloat32Array(0, 0.7336683)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ilo4p"]
+gradient = SubResource("Gradient_8n25r")
+
+[sub_resource type="Curve" id="Curve_uppdv"]
+_limits = [0.0, 20.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 4.8154106, 0, 0, Vector2(1, 20), 33.05963, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_um8p2"]
+curve = SubResource("Curve_uppdv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mqf0c"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_um8p2")
+color = Color(0.20228338, 0.53, 0.159, 1)
+color_ramp = SubResource("GradientTexture1D_ilo4p")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fww6g"]
 size = Vector2(61.538, 88.462)
@@ -583,6 +627,67 @@ point_count = 2
 offsets = PackedFloat32Array(0, 0.61009175)
 colors = PackedColorArray(0.17641911, 0.17641908, 0.17641908, 1, 0.67, 0.67, 0.67, 0)
 
+[sub_resource type="Animation" id="Animation_uppdv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Visuals:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Rotater:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_um8p2"]
+resource_name = "death_modulation"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Visuals:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Rotater:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8n25r"]
+_data = {
+&"RESET": SubResource("Animation_uppdv"),
+&"death_modulation": SubResource("Animation_um8p2")
+}
+
 [node name="AltBetaBall" type="RigidBody2D" unique_id=1651906983 groups=["Boss"]]
 collision_layer = 112
 collision_mask = 17
@@ -611,6 +716,26 @@ amount = 12
 texture = ExtResource("2_7eooa")
 lifetime = 2.0
 process_material = SubResource("ParticleProcessMaterial_qvnnk")
+
+[node name="Death" type="GPUParticles2D" parent="Scaler" unique_id=463704144]
+z_index = 1
+emitting = false
+amount = 5
+texture = ExtResource("2_7eooa")
+lifetime = 0.5
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_ilo4p")
+
+[node name="DeathBurst" type="GPUParticles2D" parent="Scaler" unique_id=211665087]
+emitting = false
+amount = 4
+texture = ExtResource("33_fdvov")
+lifetime = 0.5
+one_shot = true
+speed_scale = 0.4
+explosiveness = 0.75
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_mqf0c")
 
 [node name="ContactDamage" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_t4oes")
@@ -765,6 +890,10 @@ max_health = 500.0
 script = ExtResource("20_yt1xn")
 drain_per_second = 0.5
 
+[node name="CustomDeath" type="Node" parent="HealthManager" unique_id=917595526]
+script = ExtResource("23_uppdv")
+metadata/_custom_type_script = "uid://c2xbsfrec2qu6"
+
 [node name="MeterManager" type="Node" parent="." unique_id=1002660597]
 script = ExtResource("23_6iral")
 
@@ -776,10 +905,10 @@ offset_top = -1606.0
 offset_right = 2597.0
 offset_bottom = -1566.0
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="1" unique_id=1921250255]
 text = "THE ABETAMATION"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="3" unique_id=794553254]
 offset_top = 179.0
 offset_bottom = 402.0
 text = "A mutant offshoot of the Beta clones.
@@ -787,14 +916,11 @@ Origin for it's creation is unknown.
 
 Note: Keep a watchful eye on subjects for any tampering."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = ""
-
-[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" parent_id_path=PackedInt32Array(444730092, 1875357996) index="0" unique_id=1229604741]
+[node name="HealthLabel" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar/Healthbar" parent_id_path=PackedInt32Array(444730092, 1875357996) index="0" unique_id=1229604741]
 offset_left = 6.0
 offset_right = 128.0
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
 offset_top = -20.0
 offset_bottom = 110.0
 texture = ExtResource("7_t4oes")
@@ -839,38 +965,32 @@ offset_top = -76.0
 offset_bottom = 303.0
 text = "\"GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET BACK GET\""
 
-[node name="BossDisplay" parent="StatsUI" unique_id=750446237 node_paths=PackedStringArray("meterbar", "health_chaser") instance=ExtResource("23_lvkx8")]
+[node name="BossDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("23_lvkx8")]
 offset_left = 1150.0
 offset_top = -1104.0
 offset_right = 1190.0
 offset_bottom = -1064.0
 custom_music_override = ExtResource("28_8p1ug")
-custom_music_override_ender = "res://Music/hit it win.mp3"
-meterbar = NodePath("BattleBar/Meterbar")
-health_chaser = NodePath("BattleBar/Healthbar/HealthChaser")
+custom_music_override_ender = "A:/Soni/Documents/Scrumblage/Scrumblage/Balls/Bosses/Bmation/GET GET GET BACK(Win...).mp3"
 
-[node name="Description" parent="StatsUI/BossDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1737318353]
+[node name="Description" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1737318353]
 text = "[b]CANCEROUS GROWTH[/b]
-Their size permanently expands in size.
+Size increases are permanent.
 [b]ROARING RAMPAGE[/b]
 They gain a damage resistance of up to 65% before entering their 3-armed rampage.
 [b]DEEP ROT MITOSIS[/b]
 As more of their body falls into disrepair, they spawn more homunculi."
 
-[node name="Healthbar" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=634706039]
+[node name="Healthbar" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=634706039]
 offset_left = 15.0
 offset_right = 55.0
 
-[node name="Healthbar" parent="StatsUI/BossDisplay/BattleBar/Healthbar" index="4" unique_id=1875357996]
-offset_left = -5.0
-offset_right = 1453.0
-
-[node name="Name" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1322474825]
+[node name="Name" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1322474825]
 offset_left = 79.0
 offset_right = 694.0
 text = "THE ABETAMATION"
 
-[node name="Icon" parent="StatsUI/BossDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=735791092]
+[node name="Icon" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=735791092]
 offset_left = -101.0
 offset_right = 29.0
 scale = Vector2(1.3, 1.3)
@@ -1066,6 +1186,10 @@ scale_amount_max = 7.0
 scale_amount_curve = SubResource("Curve_xc2vp")
 color = Color(0.66245234, 0.66245234, 0.6624523, 1)
 color_ramp = SubResource("Gradient_vvfev")
+
+[node name="DeathModulation" type="AnimationPlayer" parent="." unique_id=340207656]
+root_node = NodePath("../AudioStreamPlayer2D")
+libraries/ = SubResource("AnimationLibrary_8n25r")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
