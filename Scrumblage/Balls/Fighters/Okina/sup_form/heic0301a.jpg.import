@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6jlieenjsvld"
-path="res://.godot/imported/honesVS.png-e3dada69f3b9f066c33011ce239cd9a0.ctex"
+uid="uid://dpjmuee2nq6d"
+path="res://.godot/imported/heic0301a.jpg-8aff45f8e52921a33fab4b35c85fee52.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Hones/Hones_End/honesVS.png"
-dest_files=["res://.godot/imported/honesVS.png-e3dada69f3b9f066c33011ce239cd9a0.ctex"]
+source_file="res://Balls/Fighters/Okina/sup_form/heic0301a.jpg"
+dest_files=["res://.godot/imported/heic0301a.jpg-8aff45f8e52921a33fab4b35c85fee52.ctex"]
 
 [params]
 

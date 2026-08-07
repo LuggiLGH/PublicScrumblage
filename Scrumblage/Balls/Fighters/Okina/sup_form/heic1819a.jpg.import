@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://beh2l46bf2sv0"
-path="res://.godot/imported/uiToothEmpty.png-ed85ac38616411e53fe0b53344c52049.ctex"
+uid="uid://c1fjhckv27btx"
+path="res://.godot/imported/heic1819a.jpg-0fac220c60b5ab8239b0a18249219516.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Hones/Hones_End/uiToothEmpty.png"
-dest_files=["res://.godot/imported/uiToothEmpty.png-ed85ac38616411e53fe0b53344c52049.ctex"]
+source_file="res://Balls/Fighters/Okina/sup_form/heic1819a.jpg"
+dest_files=["res://.godot/imported/heic1819a.jpg-0fac220c60b5ab8239b0a18249219516.ctex"]
 
 [params]
 

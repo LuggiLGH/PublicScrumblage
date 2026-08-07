@@ -41,11 +41,11 @@
 [ext_resource type="Texture2D" uid="uid://bf7kt88osm7jq" path="res://Balls/Fighters/Hones/uiToothNull.png" id="39_3p3cu"]
 [ext_resource type="AudioStream" uid="uid://d2mkwhemg1cd5" path="res://Balls/Fighters/Hones/Hones_End/name_hones.wav" id="40_ds270"]
 [ext_resource type="Texture2D" uid="uid://ddo4uiwafpk68" path="res://Balls/Fighters/Hones/uiTooth.png" id="40_i032p"]
-[ext_resource type="Texture2D" uid="uid://7m5ctm1p3ikw" path="res://Balls/Fighters/Hones/Hones_End/honesEndVS.png" id="41_llvaj"]
 [ext_resource type="Texture2D" uid="uid://cpgd307r7fbke" path="res://Balls/Fighters/Hones/Hones_End/ui/uiSerpant.png" id="41_yddr1"]
 [ext_resource type="Texture2D" uid="uid://bnm03xrg1kcte" path="res://Balls/Fighters/Hones/uiToothGlow.png" id="42_wkg0e"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="43_wp36a"]
 [ext_resource type="AudioStream" uid="uid://d04clg05mn0qr" path="res://Balls/Fighters/Hones/Hones_End/SFX/superCast.ogg" id="44_nm57m"]
+[ext_resource type="Texture2D" uid="uid://7m5ctm1p3ikw" path="res://Balls/Fighters/Hones/Hones_End/honesEndVS.png" id="45_3p3cu"]
 [ext_resource type="AudioStream" uid="uid://gqlc7iwa6o2q" path="res://Balls/Fighters/Hones/Hones_End/SFX/superFire.ogg" id="45_ae66h"]
 [ext_resource type="AudioStream" uid="uid://r2vqyw13q2k4" path="res://Balls/Fighters/Hones/Hones_End/shadow.ogg" id="46_1pnh2"]
 [ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="46_3p3cu"]
@@ -421,7 +421,8 @@ modulate = Color(0.09019608, 0.09411765, 0.15686275, 1)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 self_modulate = Color(0, 0.77133346, 0.89, 1)
-text = "Has access to all the elemental dragons."
+text = "Has access to the elemental dragons. 
+After casting all three he stops holding back."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 self_modulate = Color(1, 0, 0, 1)
@@ -663,12 +664,12 @@ offset_right = 818.0
 offset_bottom = 231.0
 
 [node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
-offset_left = -844.0
-offset_top = -209.0
-offset_right = 656.0
-offset_bottom = 1811.4111
+offset_left = -885.0
+offset_top = -219.0
+offset_right = 615.0
+offset_bottom = 1801.4111
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("41_llvaj")
+texture = ExtResource("45_3p3cu")
 
 [node name="OldEmbers" type="GPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="0" unique_id=1838704554 groups=["Super"]]
 light_mask = 0
@@ -699,9 +700,9 @@ texture = ExtResource("47_i032p")
 
 [node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
 modulate = Color(18.892157, 18.892157, 18.892157, 1)
-position = Vector2(-94, 543.0906)
+position = Vector2(-135, 533.0906)
 scale = Vector2(0.9, 0.9)
-texture = ExtResource("41_llvaj")
+texture = ExtResource("45_3p3cu")
 scale_amount_min = 0.97
 scale_amount_max = 0.97
 
