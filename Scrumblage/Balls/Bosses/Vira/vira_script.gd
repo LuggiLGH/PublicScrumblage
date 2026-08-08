@@ -82,7 +82,7 @@ func camera_shake(amount : float):
 	shake_camera.emit(amount)
 
 func attack_sequence():
-	if active_takeover or dying:
+	if active_takeover:
 		return
 	if health_manager.health <= health_manager.max_health / 2 and !crisis_mode:
 		crisis_mode = true
@@ -183,8 +183,9 @@ func spin_slash():
 		await delay(0.3)
 		var dir = Global.dir_closest_ball(ball)
 		if dir == Vector2.ZERO:
-			return
-		ball.set_velocity(dir*(1500))
+			ball.set_velocity(Vector2(randi_range(-1,1), randi_range(-1,1)) * 1500)
+		else:
+			ball.set_velocity(dir*(1500))
 		await delay(0.1)
 		sc.set_base_stat("CounterSlash.active",true)
 		SoundQueue.play("res://Balls/Bosses/Vira/viraSFX/VIRA_SPINATK.wav",1,0.7)
@@ -347,12 +348,6 @@ func _physics_process(_delta):
 			%SelfSlash.emitting = %SelfDamage.active==true
 	if takeover_timer <= 0 and active_takeover:
 		end_takeover()
-	if health_manager.health <= 0 and !dying:
-		dying = true
-		death()
-	if dying:
-		var hue = fmod(Time.get_ticks_msec() / 200.0 * 0.25, 1.0)
-		$"../Visuals/Default/Death".self_modulate = Color.from_hsv(hue, 1.0, 1.0)
 
 func end_takeover():
 	print("Takeover Ended")
@@ -390,27 +385,6 @@ func end_takeover():
 	await delay(1)
 	
 	yes_weapon()
-	
-var dying = false
-
-func death():
-	EventManager.lock_health.emit()
-	$"../Visuals/Default".set_visual("Death")
-	MusicManager.stop_music()
-	SoundQueue.play("res://Balls/Bosses/Vira/viraSFX/VIRA_DEATH.wav",1,0.7)
-	$"../DyingRumble".playing = true
-	sc.set_base_stat("CounterSlash.active",false)
-	ball.pre_defeated.emit()
-	scythe_1.visible = false
-	Global.quake_trigger.emit(1)
-	EventManager.special_move(ball,null,"res://Sounds/death_boom.mp3")
-	await HitstopManager.resume
-	$"../HitProcessor".immune = true
-	sc.set_base_stat("Ball.velocity",0)
-	sc.set_base_stat("Ball.ball_collide", false)
-	sc.set_base_stat("Mood.disabled",true)
-	no_weapon()
-	$"../DeathAnim/DeathAnim".play("death")
 
 func reset_face():
 	$"../Visuals/Default".set_visual("Default")

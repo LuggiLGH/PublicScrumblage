@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="23_avghe"]
 [ext_resource type="Texture2D" uid="uid://p3rea1bxtknn" path="res://Balls/Bosses/Vira/viraIMG/VIRA_SCYTHE2.png" id="23_wb7up"]
 [ext_resource type="Texture2D" uid="uid://d1vfamm5o2tlq" path="res://Balls/Bosses/Vira/viraIMG/VIRA_SCYTHESPIN.png" id="30_4knpj"]
+[ext_resource type="Script" uid="uid://d25hjknwgupf3" path="res://Balls/Bosses/Vira/vira_custom_death.gd" id="32_w8oxe"]
 [ext_resource type="Texture2D" uid="uid://qwuo2tb8jg1s" path="res://Balls/Bosses/Vira/viraIMG/VIRA_VSART.png" id="32_wb7up"]
 [ext_resource type="Texture2D" uid="uid://cvgdaul2nj5lp" path="res://Balls/Bosses/Vira/progressKirkle.png" id="34_3fm54"]
 [ext_resource type="AudioStream" uid="uid://k2hy65j46dfv" path="res://Balls/Bosses/Vira/viraSFX/VS VIRA (IN-GAME VER).mp3" id="35_3jjjp"]
@@ -85,6 +86,7 @@ color_ramp = SubResource("GradientTexture1D_om7lw")
 
 [sub_resource type="SystemFont" id="SystemFont_vnn0b"]
 font_names = PackedStringArray("Century Gothic")
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_yeiif"]
 font = SubResource("SystemFont_vnn0b")
@@ -1498,6 +1500,7 @@ process_material = SubResource("ParticleProcessMaterial_m04eg")
 
 [node name="GlitchEffect" type="ColorRect" parent="Visuals" unique_id=597848838]
 light_mask = 0
+z_index = 4096
 material = SubResource("ShaderMaterial_hvy85")
 offset_left = -1500.0
 offset_top = -1500.0
@@ -1552,6 +1555,7 @@ process_material = SubResource("ParticleProcessMaterial_gskrr")
 shape = SubResource("CircleShape2D_0xm2m")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
+visible = false
 script = ExtResource("8_bb1f6")
 ball = NodePath("..")
 bounce_spin_boost = 3.0
@@ -1626,8 +1630,10 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("16_yv23t")
 hitprocessor = NodePath("../HitProcessor")
-defeat_when_0 = false
 max_health = 500.0
+
+[node name="CustomDeath" type="Node" parent="HealthManager" unique_id=1929736585]
+script = ExtResource("32_w8oxe")
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("17_3srcg")
@@ -1782,6 +1788,7 @@ text = "\"HAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHA
 label_settings = SubResource("LabelSettings_mtan6")
 
 [node name="BossDisplay" parent="StatsUI" unique_id=1893175426 instance=ExtResource("20_u43lw")]
+z_index = -1
 offset_left = 164.0
 offset_top = -548.0
 offset_right = 204.0
@@ -1968,13 +1975,16 @@ script = ExtResource("38_3jjjp")
 
 [node name="Laugh" type="AudioStreamPlayer" parent="BANNER" unique_id=1417488189]
 stream = ExtResource("39_wb7up")
+bus = &"SoundEffect"
 
 [node name="Laugh2" type="AudioStreamPlayer" parent="BANNER" unique_id=1758351064]
 stream = ExtResource("40_mtan6")
+bus = &"SoundEffect"
 
 [node name="IntroLoop" type="AudioStreamPlayer" parent="BANNER" unique_id=330443348]
 stream = ExtResource("41_4knpj")
 volume_db = -50.0
+bus = &"SoundEffect"
 parameters/looping = true
 
 [node name="DeathAnim" type="Node" parent="." unique_id=554825703]
@@ -1984,6 +1994,7 @@ libraries/ = SubResource("AnimationLibrary_hvy85")
 
 [node name="WhiteFade" type="ColorRect" parent="DeathAnim" unique_id=1417114039]
 modulate = Color(1, 1, 1, 0)
+light_mask = 0
 z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1998,6 +2009,7 @@ scale = Vector2(1.5, 1.5)
 
 [node name="WhiteFade2" type="ColorRect" parent="DeathAnim" unique_id=1448635741]
 modulate = Color(1, 1, 1, 0)
+light_mask = 0
 z_index = 30
 anchors_preset = 15
 anchor_right = 1.0
@@ -2040,9 +2052,11 @@ scale = Vector2(1.5, 1.5)
 
 [node name="SpawnSound" type="AudioStreamPlayer" parent="VIRASpawnAnim" unique_id=1686917118]
 stream = ExtResource("45_3jjjp")
+bus = &"SoundEffect"
 
 [node name="SpawnLaugh" type="AudioStreamPlayer" parent="VIRASpawnAnim" unique_id=374871052]
 stream = ExtResource("42_wb7up")
+bus = &"SoundEffect"
 
 [node name="Silouhette" type="Sprite2D" parent="." unique_id=1229387197]
 z_index = 10
@@ -2053,14 +2067,17 @@ texture = ExtResource("8_vx8a7")
 [node name="DyingRumble" type="AudioStreamPlayer" parent="." unique_id=998331238]
 stream = ExtResource("47_rmbvr")
 volume_db = 0.7
+bus = &"SoundEffect"
 
 [node name="tv off" type="AudioStreamPlayer" parent="." unique_id=1651234104]
 stream = ExtResource("50_fqx3w")
 volume_db = 0.7
+bus = &"SoundEffect"
 
 [node name="PossessionAudio" type="AudioStreamPlayer" parent="." unique_id=1611753561]
 stream = ExtResource("38_chlxp")
 volume_db = 0.7
+bus = &"SoundEffect"
 parameters/looping = true
 
 [node name="Eyeshine1" type="GPUParticles2D" parent="." unique_id=37367213]
@@ -2118,6 +2135,7 @@ texture = ExtResource("49_m04eg")
 [connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
 [connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
 [connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+[connection signal="custom_death" from="HealthManager" to="HealthManager/CustomDeath" method="_on_death"]
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]

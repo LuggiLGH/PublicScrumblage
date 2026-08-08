@@ -398,7 +398,7 @@ collision_mask = 96
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionRadius" unique_id=1122784847]
 shape = SubResource("CircleShape2D_eqj4r")
-debug_color = Color(0.28643787, 0.5127904, 0.9548108, 0.24313726)
+debug_color = Color(0.285, 0.5066667, 0.95, 0.09019608)
 
 [node name="SuperAuraBall" type="CPUParticles2D" parent="." unique_id=1743272367]
 position = Vector2(-1.9073486e-06, -2.1769644e-10)
@@ -592,7 +592,7 @@ color = Color(1, 1, 1, 0.5137255)
 [node name="CutterStart" type="CPUParticles2D" parent="." unique_id=1185722976]
 unique_name_in_owner = true
 emitting = false
-amount = 2
+amount = 3
 texture = ExtResource("13_d5u6u")
 lifetime = 0.5
 one_shot = true
@@ -628,8 +628,11 @@ health_component = NodePath("../../HealthManager")
 shape = SubResource("CircleShape2D_0xm2m")
 
 [node name="CutterParry" type="Area2D" parent="." unique_id=718833402 node_paths=PackedStringArray("ball")]
+collision_layer = 112
+collision_mask = 112
 script = ExtResource("17_1muk7")
 ball = NodePath("..")
+active = false
 tick_wait = 0.1
 type = ["PARRY"]
 stat_name = "ParryHitbox"
@@ -645,9 +648,21 @@ ignorable = true
 projectile_deflecter = true
 stat_name = "ParryBouncer"
 
+[node name="HitboxDamager" type="Node" parent="CutterParry" unique_id=741464802 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_w75gs")
+ball = NodePath("../..")
+damage = 0.5
+knockback = 500.0
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 1.0
+hitstop_scale = 0.0
+hurt_sfx = "uid://c53i1vqlwpjly"
+stat_name = "ParryDamager"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutterParry" unique_id=197701797]
 shape = SubResource("CircleShape2D_mqf0c")
-debug_color = Color(0, 1, 0.69803923, 0.41960785)
+debug_color = Color(0, 1, 0.6999998, 0.15686275)
 
 [node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
 script = ExtResource("16_5wcs0")
@@ -1008,7 +1023,7 @@ texture = ExtResource("36_16jx6")
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
 modulate = Color(0.3254902, 1, 0.99607843, 1)
-text = "At full meter, she will cast one of 4 random spells. Every three crystal hits powers up one of her spells beyond their previous limits."
+text = "Starts with some power. Every three crystal hits powers up one of her spells beyond their previous limits."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "The zenith of cosmic power."
@@ -1232,10 +1247,12 @@ libraries/ = SubResource("AnimationLibrary_flx30")
 [node name="LazerStart" type="AudioStreamPlayer2D" parent="." unique_id=1900402326]
 stream = ExtResource("33_d7abn")
 volume_db = 5.0
+bus = &"SoundEffect"
 
 [node name="LazerLoop" type="AudioStreamPlayer2D" parent="." unique_id=199009865]
 stream = ExtResource("34_wlq3w")
 volume_db = 5.0
+bus = &"SoundEffect"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

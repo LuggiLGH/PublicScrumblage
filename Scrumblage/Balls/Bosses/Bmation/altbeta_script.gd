@@ -117,7 +117,7 @@ var runthrough=true
 func ability():
 	if active==false:
 		ability_start_s.emit()
-		SoundQueue.play("res://Balls/Bosses/Beta_alt/beta raor.wav")
+		SoundQueue.play("res://Balls/Bosses/Bmation/beta raor.wav")
 		if runthrough:
 			ball.bouncable=false
 		default.set_visual("Rampage")

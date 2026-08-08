@@ -26,7 +26,11 @@ signal damaged
 signal health_setted
 signal overhealth_changed 
 signal armor_changed
+signal custom_death
+
 var stat_controller:StatController
+
+var has_custom_death: bool = false
 
 func health_scale():
 	return health/max_health
@@ -70,8 +74,13 @@ func _ready():
 	
 	EventManager.round_end.connect(decay_destruct)
 	ball.revive.connect(revive_function)
-
-
+	
+	for child in get_children():
+		if child is CustomDeathAnimation:
+			child.ball = ball
+			has_custom_death = true
+			custom_death.connect(child._on_death)
+			
 var decay_val=0
 
 func _physics_process(delta: float) -> void:
@@ -186,6 +195,9 @@ func decrease_health(val):
 func check_dead(health):
 	if health<=0:
 		if defeat_when_0==true:
+			if has_custom_death:
+				custom_death.emit()
+				return
 			if special_dead==true :
 				return
 				

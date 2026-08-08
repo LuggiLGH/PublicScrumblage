@@ -162,6 +162,7 @@ scale_amount_curve = SubResource("Curve_lo3w4")
 color = Color(0.85882354, 1, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1666511629]
+visible = false
 shape = SubResource("CircleShape2D_x3eoh")
 disabled = true
 
