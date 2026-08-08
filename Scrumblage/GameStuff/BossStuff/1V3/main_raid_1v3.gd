@@ -95,6 +95,8 @@ func _ready():
 
 	if boss_num < 3:
 		$VS/Top.visible = false
+		flame_left.texture = preload("uid://dpfnfbxvsricf")
+		flame_right.texture = preload("uid://dpfnfbxvsricf")
 
 	await intro_sequence()
 
@@ -391,7 +393,7 @@ func setup_stats():
 	%BStatMarker2.set_target(bstatlist[1].box)
 	%BStatMarker3.set_target(bstatlist[2].box)
 
-	bstatlist[3].box.visible=false
+	bstatlist[boss_num].box.visible=false
 	boss_stats.position = Vector2(-55, -115)
 	
 	boss.position = Vector2(724, 1100)
