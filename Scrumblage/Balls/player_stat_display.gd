@@ -30,6 +30,7 @@ func _ready():
 	health_manager.hitprocessor.set_damage_scale.connect(update_resistance)
 	ball.set_dodge_rate.connect(update_dodge_rate)
 	hit_processor.set_immune.connect(_update_bar_color.unbind(1))
+	default_color = healthbar.tint_progress
 	readied.emit()
 	EventManager.deleting_node.connect(deactivate)
 	
