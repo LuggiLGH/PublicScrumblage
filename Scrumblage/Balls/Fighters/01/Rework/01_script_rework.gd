@@ -1,0 +1,538 @@
+extends BehaviourScript
+
+@onready var gun_rotater = $"../GunRotater"
+@onready var lazer_collision = $"../GunRotater/LazerArea/CollisionShape2D"
+@onready var lazer_area = $"../GunRotater/LazerArea"
+@onready var looper: Node = $Looper
+@onready var punch_looper: Node = $PunchLooper
+@onready var target_marker = $"../TargetMarker"
+
+var bullet_res = load("res://Balls/Fighters/01/Rework/01Bullet_NEW.tscn")
+var rot_lock = null
+var active :bool = false
+var charging :bool = false
+var shooting: bool = false
+var lazering :bool = false
+
+var target_marked :bool = false
+
+@export var base_width := 0.8
+@export var amplitude := 0.08
+@export var speed := 40.0
+
+## Stats that are reset to when 01 finishes an action
+
+@onready var base_velocity :float = 500.0
+@onready var base_bounce_speed_boost :float = 400.0
+@onready var base_rotation_rate :float = 3.75
+@onready var base_bounce_spin_boost :float = 8.0
+
+func _ready():
+	super()
+	if ball.skin == "Summer":
+		$"../Visuals/Default/Default".texture=load("res://Balls/Fighters/01/01ballsummer1.png")
+		$"../Visuals/Default/Lazering".texture = load("res://Balls/Fighters/01/01ballsummer3.png")
+		$"../Visuals/Hurt/Hurt".texture=load("res://Balls/Fighters/01/01ballsummer2.png")
+		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Gun".texture=load("res://Balls/Fighters/01/01gunsummer.png")
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerRect".visible=true
+		$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".texture=load("res://Balls/Fighters/01/01ballsummer1.png")
+	
+	lazer_area.visible=false
+	## When status affect is applied, connect to this function
+	EventManager.status_effected.connect(status_lazer)
+	## Shoot on timed trigger
+	looper.trigger.connect(shoot)
+	punch_looper.trigger.connect(dash_punch)
+	
+	await EventManager.round_start
+	get_base_stats()
+
+## Base stat getting in case they get modified
+func get_base_stats() -> void:
+	base_velocity = sc.get_stat("Ball.velocity")
+	base_bounce_speed_boost = sc.get_stat("Ball.bounce_speed_boost")
+	base_rotation_rate = sc.get_stat("GunRotater.rotation_rate")
+	base_bounce_spin_boost = sc.get_stat("GunRotater.bounce_spin_boost")
+	
+## While we shoot lazer, if we are afflicted by status effects that disable our behaviour script
+## Hide the lazer
+func status_lazer(data):
+	var victim = data["VICTIM"]
+	var strength = data["STRENGTH"]
+	if victim==ball:
+		if strength != -1:
+			if sc.get_stat("BehaviourScript.behaviour_active")==false:
+				lazer_area.visible=false
+				$"../GunRotater/BeamParticles".visible = false
+				sc.set_base_stat("LazerHitbox.collision_disabled",true)
+				lazer_loop.volume_db=-80
+		else:
+			if sc.get_stat("BehaviourScript.behaviour_active")==true:
+				lazer_area.visible=lazering
+				$"../GunRotater/BeamParticles".visible = lazering
+				sc.set_base_stat("LazerHitbox.collision_disabled",!lazering)
+				lazer_loop.volume_db=7
+
+@onready var autogain: Node = $Autogain
+
+@export_category("Laser Balancing")
+## Time laser takes to charge up in seconds.
+@export var laser_charge_time: float = 2.2
+
+## Aim speed of the laser when it starts, decays over time. Multiplied by 1.25 when a target is applied.
+@export var initial_laser_aim_speed: float = 0.011
+
+## Called when out lazer starts
+## Disable out shoot trigger loop
+## Set out active flag to true to indicate we are shooting
+func lazer():
+	if active:
+		return
+	punch_end()
+	
+	looper.active=false
+	punch_looper.active = false
+	active=true
+	autogain.enabled=false
+	
+	## rot_lock is our target angle to aim before firing lazer
+	$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Node2D/Count".visible=false
+	cannon_toggle()
+	punch_toggle()
+	anims.play("RESET")
+	anims.play("cannon_takeout")
+	SoundQueue.play("res://Balls/Fighters/01/Rework/01_LASERCHARGE.wav", 1.0, 1.08)
+	
+	var dir = Global.dir_closest_ball(ball)
+	if dir == Vector2.ZERO:
+		dir = Vector2.RIGHT.rotated(gun_rotater.rotation)
+	rot_lock = dir.angle()
+	
+	gun_rotater.rotate_to(rot_lock,0.8)
+	
+	sc.set_base_stat("GunRotater.rotation_rate",0)
+	sc.set_base_stat("GunRotater.bounce_spin_boost",0.0)
+	sc.set_base_stat("Ball.velocity",25)
+	sc.set_base_stat("Mood.disabled",true)
+	
+	lazer_scale = 0.0
+	
+	$"../Visuals/Default".set_visual("Lazering")
+	
+	var speed_scale_twn := create_tween()
+	
+	%LaserChargeUp.emitting=true
+	%LaserChargeUp.speed_scale=1.5
+	speed_scale_twn.tween_property(%LaserChargeUp, "speed_scale", 8, 1.8)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN)
+	
+	## Power up and wait delay before releasing lazer
+	await delay(laser_charge_time)
+	
+	## Check if we can fire before enabling things
+	if !Global.can_act(ball):
+		lazer_end()
+		return
+	
+	## Enable our collisions 
+	Global.quake_trigger.emit(1.8)
+	
+	sc.set_base_stat("LazerHitbox.collision_disabled",false)
+	%LaserChargeUp.emitting = false
+	$"../GunRotater/BeamParticles".visible = true
+	%BeamBurst.restart()
+	%BeamCircle.emitting = true
+	%BeamLines.emitting = true
+	%BeamWave.emitting = true
+	
+	gun_rotater.locked = false if !target_marked else true
+	gun_rotater.aiming = true if !target_marked else false
+	gun_rotater.aim_speed = 0.011 * (1 if !target_marked else 1.5)
+	
+	lazer_sound()
+	
+	lazering = true
+	
+	lazer_area.visible = true
+	
+	var tween := create_tween()
+	
+	tween.tween_property(self, "lazer_scale", 0.1, 0.15)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN)
+
+	tween.tween_property(self, "lazer_scale", 1.2, 0.08)\
+		.set_trans(Tween.TRANS_EXPO)\
+		.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(self, "lazer_scale", 1.0, 0.05)
+	await tween.finished
+	ball.set_velocity((ball.get_velocity()-Vector2.RIGHT.rotated(gun_rotater.rotation)*500))
+		
+@onready var lazer_start = $"../LazerStart"
+@onready var lazer_loop = $"../LazerLoop"
+
+## Lazer sfx setip
+func lazer_sound():
+	lazer_start.play()
+	lazer_loop.play()
+
+## Function when lazer ends.
+## Disables evernthing
+func lazer_end():
+	anims.play("fist_takeout")
+	%BeamLines.emitting = false
+	%BeamCircle.emitting = false
+	%BeamWave.emitting = false
+	
+	SoundQueue.play("res://Balls/Fighters/01/Rework/01_EXHAUST.wav", 1.0, 0.7)
+	%SmokeL.restart()
+	%SmokeR.restart()
+	
+	punch_toggle()
+	cannon_toggle()
+	$"../GunRotater/BeamParticles".visible = false
+	
+	autogain.enabled = true
+	looper.active = true
+	punch_looper.active = true
+	sc.set_base_stat("LazerHitbox.collision_disabled",true)
+	$"../LazerLoop".stop()
+	rot_lock = null
+	$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Node2D/Count".visible = true
+	gun_rotater.aiming = false
+	gun_rotater.locked = false
+	lazering = false
+	$"../Visuals/Default".set_visual("Default")
+	lazer_collision.disabled = true
+	var retract_tween := create_tween()
+	sc.set_base_stat("GunRotater.rotation_rate",base_rotation_rate)
+	sc.set_base_stat("GunRotater.bounce_spin_boost",base_bounce_spin_boost)
+	sc.set_base_stat("Ball.velocity",base_velocity)
+	sc.set_base_stat("Mood.disabled",false)
+	
+	retract_tween.tween_property(self, "lazer_scale", 0.01, 0.05)\
+		.set_trans(Tween.TRANS_EXPO)\
+		.set_ease(Tween.EASE_IN)
+	await retract_tween.finished
+	
+	lazer_area.scale.y = 0.01
+	lazer_area.visible = false
+	active=false
+
+var lazer_scale = 0.0
+@onready var meter_manager = $"../MeterManager"
+
+var lazer_tick = 0.0
+
+## For Super 01 maybe
+var lazer_duration :float = 1.0
+
+func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
+	
+	## If sequence is active dynamically calculate visual for lazer
+	if active:
+		var t := Time.get_ticks_msec() / 1000.0
+		var width = base_width + sin(t * speed) * amplitude
+		width = width * lazer_scale
+		lazer_area.scale.y=width
+		lazer_tick+=delta
+		
+		## If lazer beam is firing, lose meter and adjust the aiming strength of rotater.
+		## rotater.aim_speed is not tracked by stat_controller so we adjust directly
+		if lazering:
+			meter_manager.lose_meter((20*delta)/lazer_duration)
+			
+			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,0.004,0.3*delta)
+			if meter_manager.meter<=0:
+				lazer_end()
+	else:
+		## While not shooting lazer, check if meter is full to trigger lazer
+		if meter_manager.meter == meter_manager.max_meter and !lazering and !charging and !shooting and rot_lock == null:
+			lazer()
+	
+	## If we are shooting lazer, add velocity pushback on ball opposite to direction
+	## Of the rotater
+	if lazering:
+		var dir = -gun_rotater.vec_dir()
+		ball.add_velocity(dir*650*delta)
+	
+	if charging:
+		var target_ball = Global.closest_to_dir(ball,ball.get_velocity().normalized(),ball.global_position)
+		var current_dir = ball.get_velocity().normalized()
+		var desired_dir = (target_ball.global_position - ball.global_position).normalized()
+		
+		var current_angle = current_dir.angle()
+		var desired_angle = desired_dir.angle()
+		var new_angle = lerp_angle(current_angle, desired_angle, 1.7 * delta)
+		
+		var new_dir = Vector2.RIGHT.rotated(new_angle)
+		ball.set_velocity(new_dir * ball.get_velocity().length())
+		
+		var val = ball.get_velocity().angle()
+		
+		gun_rotater.rotation = lerp_angle(gun_rotater.rotation, val, 0.8)
+	
+	# Aiming override when theres a marked target
+	if (shooting or lazering) and target_marked:
+		var target_dir = ball.global_position.direction_to(target_marker.global_position)
+		gun_rotater.rotation = lerp_angle(gun_rotater.rotation, target_dir.angle(), gun_rotater.aim_speed)
+	
+## If bullet connects, gain meter
+func bullet_connect(amt:float,bullet):
+	if active:
+		return
+	if bullet.team == ball.team:
+		meter_manager.gain_meter(amt)
+
+@onready var anims = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/TextureAnims"
+
+## Sets all the tag stuff here
+
+func hit_process(data:Dictionary):
+	var attacker = data["ATTACKER"]
+	var victim = data["VICTIM"]
+	var id = data["ID"]
+	
+	if victim.is_in_group("AntiInteract"):
+		return
+	
+	## Tag stuff
+	if attacker == ball:
+		if id == "01MarkATK":
+			if !victim.is_in_group("Main"):
+				%Punch.restart()
+			if victim.is_in_group("Main"): 
+				StatusEffectManager.set_effect(ball,victim,"STUNNED",0.2,{"SFXMUTE":true})
+				SoundQueue.play("res://Balls/Fighters/01/Rework/01_CHARGEHIT.wav")
+				Global.quake_trigger.emit(1.2)
+				
+				punch_visual.visible = false
+				mark_hitbox.visible = false
+				sc.set_base_stat("MarkHitbox.active", false)
+				HitstopManager.set_histop(0.3)
+				%Punch.restart()
+				
+				await %Punch.finished
+				
+				target_marker.apply_tag(victim)
+				target_marked = true
+				SoundQueue.play("res://Balls/Fighters/01/Rework/01_LOCKON.wav", 1.0, 1.2)
+				%Target.restart()
+				var particle_scale = victim.stat_controller.get_stat("Ball.ball_scale")
+				%Target.scale = Vector2(particle_scale, particle_scale)
+	
+	if victim == ball:
+		if data["TYPE"].has("STATUS_EFFECT"):
+			return
+		if charging:
+			punch_end()
+		#if windup_charge:
+			#windup_charge=false
+			#punch_end()
+@export_category("Dash Punch Balancing")
+## Adjustment speed before charge starts.
+@export var charge_aim_speed :float = 0.1
+
+## Velocity at which 01 is launched at during the charge.
+@export var charge_velocity :float = 1800
+
+
+var windup_charge=false
+## Punch that tags the enemy if it lands
+func dash_punch():
+	#%HealthManager.add_armor(1)
+	windup_charge=true
+	looper.timer = 0
+	punch_hitbox.visible = false
+	$"../Visuals/Default".set_visual("Punch")
+	anims.play("RESET")
+	anims.play("wind_up")
+	sc.set_base_stat("PunchHitbox.active", false)
+	SoundQueue.play("res://Balls/Fighters/01/Rework/01_CHARGEWINDUP.wav", 1.0, 0.8)
+	
+	var dir = Global.dir_closest_ball(ball,gun_rotater.vec_dir())
+	rot_lock = dir.angle()
+	var diff = wrapf(rot_lock - gun_rotater.rotation, -PI, PI)
+	if sign(sc.get_stat("GunRotater.angular_velocity"))!=sign(diff):
+		gun_rotater.flipper()
+	
+	gun_rotater.aiming = true
+	gun_rotater.aim_speed = charge_aim_speed
+	sc.set_base_stat("Mood.disabled", true)
+	sc.set_base_stat("Ball.velocity",50.0)
+	sc.set_base_stat("Ball.bounce_speed_boost",0.0)
+	sc.set_base_stat("Ball.normalizer_speed_down", 100.0)
+	sc.set_base_stat("GunRotater.rotation_rate",0.01)
+	sc.set_base_stat("GunRotater.bounce_spin_boost",0.0)
+	
+	gun_rotater.rotate_to(rot_lock,0.25)
+	await delay(0.65)
+	if windup_charge==false:
+		return
+	charging = true
+	windup_charge=false
+	
+	%DashBurst.restart()
+	%BootFlame2.restart()
+	%BootFlame1.restart()
+	%BootTrail2.emitting = true
+	%BootTrail1.emitting = true
+	
+	gun_rotater.aiming = false
+	gun_rotater.locked = true
+	SoundQueue.play("res://Balls/Fighters/01/Rework/01_CHARGE.wav", 1.0, 0.8)
+	
+	var charge = gun_rotater.vec_dir()
+	ball.set_velocity(charge*(charge_velocity))
+	mark_toggle()
+	sc.set_base_stat("Ball.normalizer_speed_down", 20.0)
+	
+	await delay(0.4)
+	if !target_marked: mark_toggle()
+	punch_end()
+
+@export_category("Bullet Balancing")
+## Amount of bullets shot per volley.
+@export var shot_count :int = 3
+
+## Volley count against marked target
+@export var marked_count:int = 5
+
+## Aim speed when a target is applied.
+@export var shooting_aim_speed :float = 0.2
+
+## Time between bullets in a volley in seconds.
+@export var shoot_delay :float = 0.15
+
+## Time between bullets in a volley in seconds.
+@export var marked_delay :float = 0.1
+
+## Script for shooting bullets and aiming
+func shoot():
+	anims.play("RESET")
+	anims.play("gun_takeout")
+	punch_toggle()
+	gun_toggle()
+	shooting = true
+	var dir = Global.dir_closest_ball(ball,gun_rotater.vec_dir())
+	rot_lock = dir.angle()
+	var diff = wrapf(rot_lock - gun_rotater.rotation, -PI, PI)
+	if sign(sc.get_stat("GunRotater.angular_velocity"))!=sign(diff):
+		gun_rotater.flipper()
+		
+	gun_rotater.rotate_to(rot_lock,0.07)
+	
+	gun_rotater.locked = true
+	
+	gun_rotater.aim_speed = shooting_aim_speed
+	sc.set_base_stat("GunRotater.rotation_rate",0.01)
+	sc.set_base_stat("GunRotater.bounce_spin_boost",0.0)
+	
+	await delay(0.07)
+	
+	if !Global.can_act(ball):
+		shoot_end()
+		return
+			
+	var shoot_amounts = shot_count
+	var delay = shoot_delay
+	if target_marked:
+		#shoot_amounts=marked_count
+		delay = marked_delay
+	for i in range(shoot_amounts):
+		shoot_bullet()
+		await delay(delay)
+		if !Global.can_act(ball):
+			shoot_end()
+			return
+	shoot_end()
+		
+func shoot_end():
+	shooting = false
+	gun_rotater.locked = false
+	anims.play("fist_takeout")
+	punch_toggle()
+	gun_toggle()
+	sc.set_base_stat("GunRotater.locked",false)
+	rot_lock=null
+	target_marked = false
+	target_marker.remove_tag()
+	sc.set_base_stat("Mood.disabled", false)
+	sc.set_base_stat("GunRotater.rotation_rate",base_rotation_rate)
+	sc.set_base_stat("GunRotater.bounce_spin_boost",base_bounce_spin_boost)
+
+func punch_end():
+	charging = false
+	%BootTrail2.emitting = false
+	%BootTrail1.emitting = false
+	$"../Visuals/Default".set_visual("Default")
+	punch_visual.visible = true
+	punch_hitbox.visible = true
+	anims.play("fist_takeout")
+	sc.set_base_stat("PunchHitbox.active", true)
+	sc.set_base_stat("GunRotater.locked",false)
+	rot_lock = null
+	gun_rotater.aiming = false
+	gun_rotater.locked = false
+	sc.set_base_stat("Mood.disabled", false)
+	sc.set_base_stat("Ball.velocity",base_velocity)
+	sc.set_base_stat("Ball.bounce_speed_boost",base_bounce_speed_boost)
+	sc.set_base_stat("GunRotater.rotation_rate",base_rotation_rate)
+	sc.set_base_stat("GunRotater.bounce_spin_boost",base_bounce_spin_boost)
+
+@onready var gun_visual = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Gun"
+@onready var cannon_visual = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon"
+@onready var punch_visual = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Fist"
+
+@onready var punch_hitbox = $"../GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox"
+@onready var mark_hitbox = $"../GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox"
+@onready var gun_hitbox = $"../GunRotater/WeaponHolder/WeaponFlipper/GunHitbox"
+@onready var cannon_hitbox = $"../GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox"
+
+var bullet_start_speed=1600
+var focused_bullet_speed=2000
+## Spawns bullet
+func shoot_bullet():
+	SoundQueue.play("res://Balls/Fighters/01/Rework/01_GUNSHOT.wav",1,0.45)
+	var dir =Vector2.RIGHT.rotated(gun_rotater.rotation)
+	var b_vel=bullet_start_speed
+	if target_marked:
+		b_vel=focused_bullet_speed
+		
+	var newb = spawn_thing(bullet_res)
+	newb.set_velocity(dir*b_vel)
+	newb.global_position= $"../GunRotater/BulletSpawn".global_position
+	
+	
+	var script=newb.get_node("BulletScript")
+	script.connected.connect(bullet_connect.bind(newb))
+	
+
+## Toggle punch hitbox and visibility
+func punch_toggle():
+	punch_visual.visible = !punch_visual.visible
+	punch_hitbox.visible = !punch_hitbox.visible
+	sc.set_base_stat("PunchHitbox.active", !sc.get_stat("PunchHitbox.active"))
+
+## Toggle charge hitbox and visibility
+func mark_toggle():
+	mark_hitbox.visible = !mark_hitbox.visible
+	sc.set_base_stat("MarkHitbox.active", !sc.get_stat("MarkHitbox.active"))
+
+## Toggle gun hitbox and visibility
+func gun_toggle():
+	gun_visual.visible = !gun_visual.visible
+	#gun_hitbox.visible = !gun_hitbox.visible
+	#sc.set_base_stat("GunHitbox.active", !sc.get_stat("GunHitbox.active"))
+
+## Toggle cannon hitbox and visibility
+func cannon_toggle():
+	cannon_visual.visible = !cannon_visual.visible
+	cannon_hitbox.visible = !cannon_hitbox.visible
+	sc.set_base_stat("CannonHitbox.active", !sc.get_stat("CannonHitbox.active"))
+	

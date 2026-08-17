@@ -159,6 +159,7 @@ var lazer_scale = 0.0
 
 var lazer_tick=0.0
 
+var lazer_duration : float= 1.0
 
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
@@ -175,7 +176,7 @@ func _physics_process(delta):
 		## If lazer beam is firing, lose meter and adjust the aiming strength of rotater.
 		## rotater.aim_speed is not tracked by stat_controller so we adjust directly
 		if lazering:
-			meter_manager.lose_meter(17.5*delta)
+			meter_manager.lose_meter((17.5*delta)/lazer_duration)
 			
 			rotater.aim_speed=lerpf(rotater.aim_speed,0.004,0.3*delta)
 			if meter_manager.meter<=0:

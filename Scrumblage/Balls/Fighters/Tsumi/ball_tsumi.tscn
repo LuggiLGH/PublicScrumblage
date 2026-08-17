@@ -191,6 +191,9 @@ text = "TSUMI & SKETCH THE ARTISTS"
 text = "Draws temporary doodle clones of fighters he's faced.
 Meter fills faster throughout the match as he gains more inspiration."
 
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Brodtsumi"
+
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_5ewtr")
 dict_skin = Dictionary[String, Texture]({

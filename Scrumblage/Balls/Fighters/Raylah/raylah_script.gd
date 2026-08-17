@@ -17,21 +17,26 @@ func _ready():
 	meter_manager.meter_full.connect(ability)
 	spawn_thing(RAY_FRIEND)
 
-func ability():
-	
-	$"../Scaler/SplashHitbox".detect_tick()
-	EventManager.special_move(ball,load("res://Balls/Fighters/Raylah/YellEffect/Yell.png"),"res://Balls/Fighters/Raylah/YellEffect/raylah yell.mp3")
-	meter_manager.clear_meter()
-	spawn_thing(RAY_MACE)
-	for i in spawn_list:
-		i.behaviour_script.unsleep()
-		i.behaviour_script.cd=i.behaviour_script.cooldown
-	$"../Visuals/Default".set_visual("Yell")
-	
-	$"../Scaler/GPUParticles2D".emitting=true
-	await delay(0.3)
-	$"../Visuals/Default".set_visual("Default")
 	spawn_thing(RAY_FRIEND)
+func ability():
+	$"../Scaler/SplashHitbox".detect_tick()
+	var detect_list = $"../Scaler/SplashHitbox".get_overlapping_bodies()
+	EventManager.special_move(ball,null,"res://Balls/Fighters/Raylah/YellEffect/raylah yell.mp3")
+	meter_manager.clear_meter()
+	for i in spawn_list:
+		if detect_list.has(i):
+			i.behaviour_script.cd=i.behaviour_script.cooldown
+			i.behaviour_script.unsleep()
+	$"../Visuals/Default".set_visual("Yell")
+	$"../Scaler/AnimationPlayer".play("Yell")
+	$"../Scaler/GPUParticles2D".emitting=true
+	
+	var mace=spawn_thing(RAY_MACE)
+	await delay(0.3)
+	
+	if throwing==false:
+		grab_ball(mace)
+	$"../Visuals/Default".set_visual("Default")
 	
 func grab_ball(rock):
 	sc.set_base_stat("Ball.velocity",100)
@@ -73,7 +78,7 @@ func hit_process(data:Dictionary):
 	var victim = data["VICTIM"]
 	var id = data["ID"]
 	if id == "RAYYELL" and attacker == ball:
-		StatusEffectManager.set_effect(ball,victim,"SPOOKED",3)
+		StatusEffectManager.set_effect(ball,victim,"SPOOKED",4)
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:

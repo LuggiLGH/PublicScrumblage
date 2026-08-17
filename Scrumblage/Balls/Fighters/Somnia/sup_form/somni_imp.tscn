@@ -126,7 +126,7 @@ shape = ExtResource("16_apvve")
 [node name="HealthManager" type="Node2D" parent="." unique_id=110059907 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("9_c6xf1")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 9.0
+max_health = 7.0
 
 [node name="Silly" parent="." unique_id=596282620 node_paths=PackedStringArray("ball") instance=ExtResource("11_rhlin")]
 ball = NodePath("..")

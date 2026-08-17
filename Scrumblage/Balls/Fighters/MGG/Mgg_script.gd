@@ -113,7 +113,8 @@ func _physics_process(delta):
 		if meter_manager.meter<=0.0:
 			overclock_end()
 		
-	cd.value=100*min(1,(speed_stacks/bullet_needed))
+	if cd:
+		cd.value=100*min(1,(speed_stacks/bullet_needed))
 
 	
 	

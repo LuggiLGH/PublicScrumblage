@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://cwgebjckfedpe" path="res://Balls/Fighters/Pootis/Super/super_pootis.tscn" id="2_knh28"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://c7yki3ppsb65o" path="res://Balls/Fighters/Dave/ball_dave.tscn" id="3_sc88k"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
@@ -50,7 +49,7 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_ohrpx")
-ball1a_res = ExtResource("2_knh28")
+ball1a_res = ExtResource("3_sc88k")
 ball2a_res = ExtResource("3_sc88k")
 ball2b_res = ExtResource("3_sc88k")
 

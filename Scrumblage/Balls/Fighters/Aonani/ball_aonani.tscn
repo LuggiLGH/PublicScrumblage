@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c2nxa7vxu5sxt" path="res://Balls/Components/lazer_beam.gd" id="2_i43ro"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_0h8p4"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_c3lac"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="5_6pbgj"]
 [ext_resource type="Texture2D" uid="uid://dk5s8d5jjptea" path="res://Balls/Fighters/Aonani/AonaniMain.png" id="5_i43ro"]
 [ext_resource type="Texture2D" uid="uid://bmyqlaxgce450" path="res://Balls/Fighters/Aonani/Beach_Flower.png" id="6_ee47h"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="6_ym8du"]
@@ -41,7 +42,7 @@ bounce = 1.0
 radius = 71.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5n7fx"]
-radius = 29.017237
+radius = 33.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n54ly"]
 radius = 43.745186
@@ -64,8 +65,22 @@ ball_scale = 1.3
 velocity = 240.0
 bounce_speed_boost = 200.0
 
+[node name="StatsUI_BallStatDisplay_BattleBar_Icon#BeachFlower" type="Sprite2D" parent="." unique_id=329848723]
+z_index = 1
+position = Vector2(70, 65)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_ee47h")
+script = ExtResource("7_enixm")
+
 [node name="AonaniScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_0h8p4")
+
+[node name="AI" type="Node" parent="AonaniScript" unique_id=2074759388 node_paths=PackedStringArray("ball", "visual")]
+script = ExtResource("5_6pbgj")
+active = false
+ball = NodePath("../..")
+visual = NodePath("../../Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon")
+delay = 0.025
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_0h8p4")
@@ -194,7 +209,7 @@ crit_chance = 0.0
 [node name="Rotater2" type="Node2D" parent="." unique_id=716953276 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_ym8du")
 ball = NodePath("..")
-rotation_rate = 3.0
+rotation_rate = 5.0
 normalizer_rate = 5.0
 bounce_spin_boost = 0.0
 spin_dir = -1.0
@@ -270,26 +285,18 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "AONANI THE QUEEN"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "This crystal empress fire lazers while spawning turrets onto the field. 
 Pieces will lay dormant until commanded by her light."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Tugboat"
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("5_i43ro")
-
-[node name="BeachFlower" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=329848723 node_paths=PackedStringArray("ball")]
-z_index = 1
-position = Vector2(70, 65)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6_ee47h")
-script = ExtResource("7_enixm")
-ball = NodePath("../../../../..")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("29_7cog4")

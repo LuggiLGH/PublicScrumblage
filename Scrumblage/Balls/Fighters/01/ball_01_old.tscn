@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://04trgdyixemq"]
+[gd_scene format=3 uid="uid://dfdjgcob3d8wf"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_q4vue"]
 [ext_resource type="Script" uid="uid://cfdks8du6qnqo" path="res://Balls/Fighters/01/01_script.gd" id="2_5l0mj"]
@@ -31,12 +31,12 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_cobot"]
 [ext_resource type="Texture2D" uid="uid://csvj33h3e8wqh" path="res://Balls/Fighters/01/01VS.png" id="21_1qnd6"]
 [ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="21_2wlvj"]
-[ext_resource type="AudioStream" uid="uid://c8xwmqb6s12e6" path="res://Balls/Fighters/01/lazer_hardcore_start.wav" id="24_7b3gh"]
-[ext_resource type="AudioStream" uid="uid://dcpoixswj6be8" path="res://Balls/Fighters/01/lazer_hardcore_loop.wav" id="24_jj262"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="26_2a3jm"]
 [ext_resource type="AudioStream" uid="uid://b5gtd35qqo6o4" path="res://Balls/Fighters/01/lazer_hardcore_end.wav" id="26_v3h5u"]
 [ext_resource type="Texture2D" uid="uid://105gup5tegny" path="res://Balls/Fighters/01/VSART_3.png" id="27_0e1xe"]
 [ext_resource type="Texture2D" uid="uid://dgphhx2oljkof" path="res://Balls/Fighters/01/01gunsummer.png" id="27_7arvj"]
+[ext_resource type="AudioStream" uid="uid://c8xwmqb6s12e6" path="res://Balls/Fighters/01/lazer_hardcore_start.wav" id="35_o7q5y"]
+[ext_resource type="AudioStream" uid="uid://dcpoixswj6be8" path="res://Balls/Fighters/01/lazer_hardcore_loop.wav" id="36_plegv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -353,11 +353,11 @@ script = ExtResource("18_5l0mj")
 ball = NodePath("..")
 
 [node name="LazerStart" type="AudioStreamPlayer2D" parent="." unique_id=1900402326]
-stream = ExtResource("24_7b3gh")
+stream = ExtResource("35_o7q5y")
 volume_db = 3.0
 
 [node name="LazerLoop" type="AudioStreamPlayer2D" parent="." unique_id=199009865]
-stream = ExtResource("24_jj262")
+stream = ExtResource("36_plegv")
 volume_db = 3.0
 
 [node name="LazerEnd" type="AudioStreamPlayer2D" parent="." unique_id=2067442767]

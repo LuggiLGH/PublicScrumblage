@@ -60,4 +60,4 @@ func _process(delta):
 
 	
 func dynamic_width():
-	return 35*pow(battery/max_battery,2) 
+	return 35*pow(battery/max_battery,0.5) 

@@ -14,6 +14,7 @@ var spawn_pool = {
 	"Axom":preload("res://Balls/Fighters/Tsumi/CloneAxom/clone_axom.tscn"),
 	"Hones":preload("res://Balls/Fighters/Tsumi/CloneHones/clone_hones.tscn"),
 	"Kordell":preload("res://Balls/Fighters/Tsumi/CloneKordell/clone_kordell.tscn"),
+	"Mgg":preload("res://Balls/Fighters/Tsumi/CloneMGG/clone_mgg.tscn")
 }
 ##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
 

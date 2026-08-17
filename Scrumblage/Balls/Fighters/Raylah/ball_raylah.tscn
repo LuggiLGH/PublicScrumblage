@@ -10,22 +10,104 @@
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="5_sceuq"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_t1rf7"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_g4sby"]
+[ext_resource type="Texture2D" uid="uid://bi26ahge3wgkj" path="res://Balls/Fighters/Raylah/YellEffect/Yell.png" id="6_sceuq"]
 [ext_resource type="Texture2D" uid="uid://hn37y0eeivwb" path="res://Balls/Fighters/Raylah/Raylah_-_Default.png" id="8_7qcel"]
 [ext_resource type="Texture2D" uid="uid://do875aap01kf8" path="res://Balls/Fighters/Raylah/Raylah_-_Yell.png" id="9_jne0m"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="9_sceuq"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="9_xxk40"]
 [ext_resource type="Texture2D" uid="uid://ckir25ujl6mri" path="res://Balls/Fighters/Raylah/Raylah_-_Hurt.png" id="11_7qcel"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="14_p86do"]
 [ext_resource type="Texture2D" uid="uid://c1hej23d3c8dk" path="res://Balls/Fighters/Raylah/Raylah_Render_Crop_-_Ball.png" id="15_h2phi"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="19_rqtmc"]
+[ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="20_7qcel"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="23_2nym1"]
+[ext_resource type="AudioStream" uid="uid://dqfo5outt3t86" path="res://Balls/Fighters/Raylah/name_raylah.wav" id="23_sceuq"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="24_oi5ny"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="25_d1yjg"]
-[ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Balls/Fighters/Vee/name_vee.wav" id="26_u3bx5"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="29_jlbth"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="Animation" id="Animation_sceuq"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scaler/Yell:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Scaler/Yell:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Scaler/Yell:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_83t3s"]
+resource_name = "Yell"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scaler/Yell:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.06666667, 0.10136783, 1, -0.05, 0, 0.26666665, 0.74040914, 0, -0.03333336, 0.261328, 0.25, 0),
+"times": PackedFloat32Array(0, 0.13333334, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Scaler/Yell:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.06666667, 0.10136783, 1, -0.05, 0, 0.26666665, 0.74040914, 0, -0.03333336, 0.24306774, 0.25, 0),
+"times": PackedFloat32Array(0, 0.13333334, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Scaler/Yell:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.06666667, -0.0029823128, -0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, -0.1, 0, 0, 0, 0, 0, -0.20000002, -0.00596801, 0.25, 0),
+"times": PackedFloat32Array(0, 0.13333334, 0.23333333, 0.34885195, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qaq4w"]
+_data = {
+&"RESET": SubResource("Animation_sceuq"),
+&"Yell": SubResource("Animation_83t3s")
+}
 
 [sub_resource type="Gradient" id="Gradient_83t3s"]
 offsets = PackedFloat32Array(0, 0.6469388, 1)
@@ -35,7 +117,7 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6510204, 1, 1, 1, 0)
 gradient = SubResource("Gradient_83t3s")
 
 [sub_resource type="Curve" id="Curve_qaq4w"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 2.628912, 0, 0, Vector2(1, 1), 4.2915343e-07, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_vnn0b"]
@@ -44,6 +126,8 @@ curve = SubResource("Curve_qaq4w")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 0, 0)
+scale_min = 0.79999995
+scale_max = 0.79999995
 scale_curve = SubResource("CurveTexture_vnn0b")
 color_ramp = SubResource("GradientTexture1D_yeiif")
 
@@ -70,12 +154,16 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_achks")
 velocity = 450.0
-bounce_speed_boost = 300.0
+bounce_speed_boost = 400.0
 skin = "Summer"
 
 [node name="Scaler" type="Node2D" parent="." unique_id=1212770993 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_a4r8e")
 ball = NodePath("..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Scaler" unique_id=654121795]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_qaq4w")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Scaler" unique_id=1275823270]
 process_mode = 3
@@ -85,12 +173,13 @@ texture = ExtResource("3_a4r8e")
 lifetime = 0.4
 one_shot = true
 explosiveness = 0.5
+local_coords = true
 process_material = SubResource("ParticleProcessMaterial_yeiif")
 
 [node name="SplashHitbox" parent="Scaler" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("4_jne0m")]
 scale = Vector2(1.2, 1.2)
 collision_layer = 0
-collision_mask = 64
+collision_mask = 16448
 ball = NodePath("../..")
 active = false
 anti_dodge = true
@@ -110,6 +199,11 @@ crit_chance = 0.0
 crit_multiplier = 1.0
 stat_name = "YellHitbox"
 
+[node name="Yell" type="Sprite2D" parent="Scaler" unique_id=265014838]
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("6_sceuq")
+offset = Vector2(20, 10)
+
 [node name="RaylahScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_h2phi")
 
@@ -126,11 +220,18 @@ added_rand_time = 3.0
 [node name="Autogain" type="Node" parent="RaylahScript" unique_id=1704600241 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_w3gyv")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 6.0
+gain_rate = 2.5
+
+[node name="HitGain" type="Node" parent="RaylahScript" unique_id=1385610725 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("9_sceuq")
+id = "Contact"
+multiplier = 3.0
+meter_manager = NodePath("../../MeterManager")
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_t1rf7")
 ball = NodePath("..")
+id = "Contact"
 contact_damage = 2.0
 knockback = 35.0
 self_knockback = 25.0
@@ -197,19 +298,25 @@ offset_top = 126.0
 offset_right = -83.0
 offset_bottom = 166.0
 
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="0" unique_id=281327603]
+texture = ExtResource("20_7qcel")
+
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="1" unique_id=1921250255]
-text = "RAYLAH THE Lonely Sovereign"
+text = "RAYLAH THE LONELY SOVEREIGN"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
 offset_bottom = 362.0
-text = "Counter-grapples enemies with her flame-arm.
-Taking damage makes her next grapple stronger."
+text = "Throws Friendlings at enemies.
+Her yell awakens nearby Friendlings, spooks enemies, and brings out Mace."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Trigger"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_7qcel")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
-name_sound = ExtResource("26_u3bx5")
+name_sound = ExtResource("23_sceuq")
 name_text = "Raylah"
 splasharts = {
 "Default": NodePath("TextureRect")

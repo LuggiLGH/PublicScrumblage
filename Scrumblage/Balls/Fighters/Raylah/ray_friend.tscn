@@ -37,7 +37,6 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_wc7rv")
-ball_scale = 0.01
 groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 200.0
 bounce_speed_boost = 0.0
@@ -100,6 +99,7 @@ shape = ExtResource("9_083rq")
 script = ExtResource("8_iuh0u")
 ball = NodePath("..")
 crit_immune = true
+hitstop_scale = 0.0
 mute_numbers = true
 
 [node name="Scaler" type="Node2D" parent="." unique_id=2068021685 node_paths=PackedStringArray("ball")]

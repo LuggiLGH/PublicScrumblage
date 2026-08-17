@@ -64,9 +64,9 @@ func _physics_process(delta: float) -> void:
 		meter_manager.lose_meter(lose_meter_rate*delta)
 	else:
 		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.125*delta))
-		meter_manager.lose_meter(lose_meter_rate/2.0*delta)
+		meter_manager.lose_meter(lose_meter_rate/3.0*delta)
 
-var lose_meter_rate=11
+var lose_meter_rate=10
 func counter():
 	if !Global.can_act(ball) or countering:
 		return

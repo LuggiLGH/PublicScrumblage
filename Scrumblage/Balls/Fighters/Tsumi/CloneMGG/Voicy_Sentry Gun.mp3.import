@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnenclbuy4u5k"
+path="res://.godot/imported/Voicy_Sentry Gun.mp3-2f68b772e6ef20f1558dceb7bb0b26f7.mp3str"
+
+[deps]
+
+source_file="res://Balls/Fighters/Tsumi/CloneMGG/Voicy_Sentry Gun.mp3"
+dest_files=["res://.godot/imported/Voicy_Sentry Gun.mp3-2f68b772e6ef20f1558dceb7bb0b26f7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

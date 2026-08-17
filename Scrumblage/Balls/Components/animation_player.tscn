@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cdey3sswgqp7x"]
+[gd_scene format=3 uid="uid://cdey3sswgqp7x"]
 
 [ext_resource type="Script" uid="uid://dxat6ohk7h87y" path="res://Balls/visual_player.gd" id="1_dga6p"]
 
@@ -116,9 +116,7 @@ _data = {
 &"RESET": SubResource("Animation_14jqa")
 }
 
-[node name="AnimationPlayer" type="AnimationPlayer"]
+[node name="AnimationPlayer" type="AnimationPlayer" unique_id=169648827]
 process_mode = 3
-libraries = {
-&"": SubResource("AnimationLibrary_dporx")
-}
+libraries/ = SubResource("AnimationLibrary_dporx")
 script = ExtResource("1_dga6p")

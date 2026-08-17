@@ -16,8 +16,8 @@ func _ready():
 	super()
 	remove_fist()
 	gain_meter_multiplier=1.35
-	#min_grapple_damage=10
-	#dmg_bonus_amount=25
+	min_grapple_damage=10
+	dmg_bonus_amount=25
 	
 func _process(delta: float) -> void:
 	%Silly.trigger_chance=0.2*meter_manager.scale_value()+0.2

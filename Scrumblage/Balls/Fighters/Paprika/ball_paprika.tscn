@@ -44,6 +44,12 @@ script = ExtResource("1_3yvrn")
 velocity = 580.0
 bounce_speed_boost = 400.0
 
+[node name="StatsUI_BallStatDisplay_BattleBar_Icon#SummerHat" type="Sprite2D" parent="." unique_id=844507010]
+position = Vector2(70, 16)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_n51o8")
+script = ExtResource("11_dt8p3")
+
 [node name="PaprikaScript" type="Node" parent="." unique_id=2124890197]
 script = ExtResource("2_n4in7")
 
@@ -127,28 +133,21 @@ script = ExtResource("15_8c18o")
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=1675542345 instance=ExtResource("13_7lxn6")]
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="1" unique_id=1921250255]
 text = "PAPRIKA THE HIVEMIND"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="3" unique_id=794553254]
 text = "Gains meter by dealing damage and bouncing around.
 On full meter they summon a clone with half their health."
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "VivaLaPK"
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "p"
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(1675542345, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1675542345, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_8offi")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("15_g83gx")
 })
-
-[node name="SummerHat" type="Sprite2D" parent="StatsUI/BallStatDisplay/BattleBar/Icon" index="0" unique_id=844507010 node_paths=PackedStringArray("ball")]
-position = Vector2(70, 16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("9_n51o8")
-script = ExtResource("11_dt8p3")
-ball = NodePath("../../../../..")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1675542345, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("15_7lxn6")
@@ -176,7 +175,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.29655358, 0.5491345, 0.19376068, 1)
+modulate = Color(0.4714559, 0.860505, 0.33294344, 1)
 grid_value = Vector2(-0.99310344, -1)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1675542345, 1935891313) index="5" unique_id=2127130666]

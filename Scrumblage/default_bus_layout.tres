@@ -20,13 +20,6 @@ band_db/320_hz = -14.2
 band_db/1000_hz = -13.3
 band_db/3200_hz = -5.3
 
-[sub_resource type="AudioEffectEQ" id="AudioEffectEQ_g28q7"]
-resource_name = "EQ"
-band_db/32_hz = -9.0
-band_db/100_hz = -5.0
-band_db/3200_hz = -5.0
-band_db/10000_hz = -10.0
-
 [resource]
 bus/0/volume_db = -3.815014
 bus/0/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
@@ -47,5 +40,3 @@ bus/2/mute = false
 bus/2/bypass_fx = false
 bus/2/volume_db = 0.0
 bus/2/send = &"Master"
-bus/2/effect/0/effect = SubResource("AudioEffectEQ_g28q7")
-bus/2/effect/0/enabled = true

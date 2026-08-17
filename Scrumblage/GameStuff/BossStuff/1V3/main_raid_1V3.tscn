@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cxfo0ihu6vcqm"]
 
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
-[ext_resource type="PackedScene" uid="uid://8kj8m45juyov" path="res://Balls/Bosses/Vira/bossball_vira.tscn" id="2_0so2k"]
-[ext_resource type="PackedScene" uid="uid://dl8e8ysyow6m" path="res://Balls/Fighters/Somnia/sup_form/super_somnia.tscn" id="3_urx6i"]
+[ext_resource type="PackedScene" uid="uid://bua665nrlcrgi" path="res://Balls/Bosses/Catchan/bossball_catchan.tscn" id="2_urx6i"]
+[ext_resource type="PackedScene" uid="uid://bakfim8mubf6q" path="res://Balls/Fighters/Hones/ball_hones.tscn" id="3_0so2k"]
+[ext_resource type="PackedScene" uid="uid://db48jhwuboowx" path="res://Balls/Fighters/Okina/ball_okina.tscn" id="4_0so2k"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
+[ext_resource type="PackedScene" uid="uid://2dtcw8lokrkp" path="res://Balls/Fighters/Raylah/ball_raylah.tscn" id="5_xpk01"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_jttai"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_urx6i"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o44fx"]
@@ -43,13 +45,10 @@ size = Vector2(2290.0764, 241.99992)
 
 [node name="MainRaid" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_h2w3j")
-boss_res = ExtResource("2_0so2k")
-b1_extra_lives = 0
-ball1a_res = ExtResource("3_urx6i")
-b2_extra_lives = 0
-ball1b_res = ExtResource("3_urx6i")
-b3_extra_lives = 0
-ball1c_res = ExtResource("3_urx6i")
+boss_res = ExtResource("2_urx6i")
+ball1a_res = ExtResource("3_0so2k")
+ball1b_res = ExtResource("4_0so2k")
+ball1c_res = ExtResource("5_xpk01")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1418057878]
 script = ExtResource("6_urx6i")
