@@ -84,7 +84,7 @@ func windup_scaling():
 		
 @onready var rocket_loop = $"../RocketLoop"
 var gain_rate=12.5
-
+var thrust_speed=40
 @onready var fist_progress = $"../StatsUI/BallStatDisplay/Box/BattleBar/FistProgress"
 var thrust_count=3
 func _physics_process(delta):
@@ -113,7 +113,7 @@ func _physics_process(delta):
 			return
 			
 		$"../ThrusterPivot".rotation = dir.angle()
-		ball.add_velocity(dir*40)
+		ball.add_velocity(dir*thrust_speed)
 		#if thruster_duration<=0.0:
 			#$"../Rotater".aiming=false
 	else:

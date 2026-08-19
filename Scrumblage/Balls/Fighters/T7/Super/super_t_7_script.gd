@@ -1,9 +1,10 @@
 extends "res://Balls/Fighters/T7/t_7_script.gd"
-
+var pull_speed=40
 func _ready():
 	super()
 	crush_value=30
 	gain_punch=20
+	thrust_speed=30
 func _physics_process(delta):
 	super(delta)
 	
@@ -19,7 +20,7 @@ func _physics_process(delta):
 			if i.team==ball.team:
 				continue
 			var dir = i.global_position.direction_to(ball.global_position)
-			i.add_velocity(dir*35)
+			i.add_velocity(dir*pull_speed)
 
 func slow_down(dmg):
 	if thrustering:

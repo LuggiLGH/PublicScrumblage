@@ -46,6 +46,7 @@ radius = 52.463715
 radius = 270.0
 
 [node name="AxomBall" type="RigidBody2D" unique_id=1629520744]
+modulate = Color(0.3090309, 0.7713064, 0.8998318, 1)
 collision_layer = 112
 collision_mask = 17
 mass = 2.0
@@ -200,6 +201,7 @@ script = ExtResource("16_ackxd")
 [node name="StatsUI" type="Node" parent="." unique_id=137483384]
 
 [node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("17_t7xax")]
+modulate = Color(0.30980393, 0.77254903, 0.8980392, 1)
 offset_left = 44.0
 offset_top = 143.0
 offset_right = 84.0
@@ -246,6 +248,7 @@ scale = Vector2(0.175, 0.175)
 texture = ExtResource("25_j7vwv")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+modulate = Color(0.30980393, 0.77254903, 0.8980392, 1)
 name_sound = ExtResource("24_j7vwv")
 name_text = "Axom"
 splasharts = {

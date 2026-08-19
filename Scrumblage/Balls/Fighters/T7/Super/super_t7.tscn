@@ -5,21 +5,21 @@
 [ext_resource type="PackedScene" uid="uid://csci2dfu7cv2n" path="res://Balls/Components/after_imager_sb.tscn" id="3_5ldbv"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_tp2yf"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_a267v"]
-[ext_resource type="Texture2D" uid="uid://b8uoo8bhejg8q" path="res://Balls/Fighters/T7/t7main.png" id="5_8ragy"]
 [ext_resource type="Texture2D" uid="uid://bhnx6p36e3ivu" path="res://Assets/ringThin.png" id="5_ed0cc"]
 [ext_resource type="Shader" uid="uid://bnens4yxg7kjx" path="res://Assets/BlackHole.gdshader" id="6_dsui0"]
 [ext_resource type="Texture2D" uid="uid://dpojm64gvdubi" path="res://Balls/Fighters/T7/t7main_summer.png" id="6_qkpdx"]
-[ext_resource type="Texture2D" uid="uid://c88gvtqla5xy6" path="res://Balls/Fighters/T7/t7_ph.png" id="7_hltlf"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_2gdsq"]
-[ext_resource type="Texture2D" uid="uid://d33oh08oalmcw" path="res://Balls/Fighters/T7/t7hurt.png" id="9_7eb6y"]
+[ext_resource type="Texture2D" uid="uid://c6tfgg00wjwmg" path="res://Balls/Fighters/T7/Super/superT7.png" id="9_jjda6"]
 [ext_resource type="Texture2D" uid="uid://clvs7t4bcd6ws" path="res://Balls/Fighters/T7/t7hurt_summer.png" id="10_oggxd"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="11_1f37k"]
+[ext_resource type="Texture2D" uid="uid://n3um5degvqt" path="res://Balls/Fighters/T7/Super/SUPERsuperT7.png" id="11_ed0cc"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="12_t1ern"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="13_6bafh"]
+[ext_resource type="Texture2D" uid="uid://6mky3pffkgm5" path="res://Balls/Fighters/T7/Super/hurtsuperT7.png" id="13_dsui0"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="14_2hcy6"]
-[ext_resource type="Texture2D" uid="uid://c07lwb45krkeq" path="res://Balls/Fighters/T7/t7_fist.png" id="15_cn37l"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="16_mwxv0"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="18_aoxyh"]
+[ext_resource type="Texture2D" uid="uid://cq3q3jhbgfvyx" path="res://Balls/Fighters/T7/Super/superT7fist.png" id="19_5em0b"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="19_8mwrw"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="20_3pw25"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="21_ic3mm"]
@@ -29,22 +29,24 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="25_l5fon"]
 [ext_resource type="AudioStream" uid="uid://b7shjeugbuclt" path="res://Balls/Fighters/T7/name_t7.wav" id="26_j1sj6"]
 [ext_resource type="Texture2D" uid="uid://jb4p8p84ew81" path="res://Balls/Fighters/T7/VS7.png" id="27_038iw"]
+[ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="29_5em0b"]
 [ext_resource type="AudioStream" uid="uid://60tqai656iu2" path="res://Sounds/rocket_loop.wav" id="29_p8sj4"]
+[ext_resource type="Texture2D" uid="uid://b2owaosmo5a50" path="res://Balls/Fighters/T7/Super/superT7splashart.png" id="30_lku68"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
 
 [sub_resource type="Curve" id="Curve_5em0b"]
-_data = [Vector2(0, 0), 0.0, 0.643186, 0, 0, Vector2(0.29113925, 0.37168145), 1.7889119, 1.7889119, 0, 0, Vector2(0.51054853, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.033554465, 0, 0, Vector2(0.3648069, 0.43333334), 3.0618582, 3.0618582, 0, 0, Vector2(0.51054853, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_2cfhm"]
 curve = SubResource("Curve_5em0b")
 
 [sub_resource type="Gradient" id="Gradient_lku68"]
-offsets = PackedFloat32Array(0.12009804, 0.35049018, 0.5269608, 0.67401963, 0.8112745, 1)
-colors = PackedColorArray(0.4, 0, 0.43529412, 1, 0.92156863, 0.2901961, 0.6117647, 1, 1, 0.30588236, 0.36078432, 1, 1, 0.59607846, 0.4, 1, 1, 0.9254902, 0.5568628, 1, 1, 1, 1, 1)
+offsets = PackedFloat32Array(0.2325, 0.4425, 0.5425, 0.6625)
+colors = PackedColorArray(0.021912027, 2.1797214e-05, 0.061197676, 1, 0.4, 0, 0.43529412, 1, 0.78219324, 0.19773597, 0.57398546, 1, 0.9021366, 0, 0.3521368, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_om7lw"]
 gradient = SubResource("Gradient_lku68")
@@ -80,6 +82,10 @@ size = Vector2(36.70601, 86.51918)
 [sub_resource type="CircleShape2D" id="CircleShape2D_jcv34"]
 radius = 32.0
 
+[sub_resource type="Gradient" id="Gradient_5em0b"]
+offsets = PackedFloat32Array(0, 0.1873385, 0.4638243, 0.71705425, 0.866, 0.998, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.607887, 0.6240697, 1, 0.86883765, 0, 0.28968698, 1, 0.5157904, 0.20401484, 0.55913323, 0.96182644, 0.14155507, 0.032745276, 0.30754533, 0.8862745, 0.24367982, 0.33100605, 0.3588213, 0.6123904, 0.014554787, 0.120252974, 0.17163202, 0)
+
 [node name="T7Ball" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
 collision_mask = 17
@@ -112,6 +118,7 @@ z_index = -1
 emitting = false
 amount = 4
 texture = ExtResource("5_ed0cc")
+lifetime = 0.8
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_nayn7")
 
@@ -133,7 +140,7 @@ texture = ExtResource("23_qu3mp")
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("5_8ragy")
+texture = ExtResource("9_jjda6")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("6_qkpdx")
 })
@@ -141,12 +148,12 @@ dict_skin = Dictionary[String, Texture]({
 [node name="Phos" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=139710482]
 visible = false
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("7_hltlf")
+texture = ExtResource("11_ed0cc")
 script = ExtResource("8_2gdsq")
 locked_visual = true
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-texture = ExtResource("9_7eb6y")
+texture = ExtResource("13_dsui0")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("10_oggxd")
 })
@@ -184,7 +191,7 @@ position = Vector2(-1, 0)
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
 position = Vector2(-39.039978, 1)
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("15_cn37l")
+texture = ExtResource("19_5em0b")
 script = ExtResource("16_mwxv0")
 skin_name = "Default"
 ball = NodePath("../../../../../..")
@@ -224,9 +231,13 @@ max_health = 125.0
 
 [node name="CPUParticles2D" parent="ThrusterPivot" unique_id=2073711723 instance=ExtResource("22_hgc6g")]
 position = Vector2(-61, -34)
+amount = 16
+color_ramp = SubResource("Gradient_5em0b")
 
 [node name="CPUParticles2D2" parent="ThrusterPivot" unique_id=281381555 instance=ExtResource("22_hgc6g")]
 position = Vector2(-61, 28)
+amount = 16
+color_ramp = SubResource("Gradient_5em0b")
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("24_hy8yv")
@@ -251,7 +262,7 @@ At 20% health, he enters his Phosphorant Pink form."
 text = "Glislock"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
-texture = ExtResource("5_8ragy")
+texture = ExtResource("9_jjda6")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("6_qkpdx")
 })
@@ -280,7 +291,34 @@ offset_left = -487.0
 offset_top = -378.0
 offset_right = 513.0
 offset_bottom = 1022.0
+texture = null
+
+[node name="SpecialVS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=2064926473 instance=ExtResource("29_5em0b")]
+layout_mode = 0
+offset_left = 497.0
+offset_top = 345.0
+offset_right = 497.0
+offset_bottom = 345.0
+
+[node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
+offset_left = -706.0
+offset_top = -469.0
+offset_right = 526.0
+offset_bottom = 1061.0
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("30_lku68")
+
+[node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="1" unique_id=140278074]
+position = Vector2(614, 768)
+
+[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1574032586]
+modulate = Color(0, 0, 0, 1)
 texture = ExtResource("27_038iw")
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
+position = Vector2(-92.19995, 299.30005)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("30_lku68")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.47040033, 0.15279175, 0.54463696, 1)
@@ -310,4 +348,5 @@ stream = ExtResource("29_p8sj4")
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS"]
 [editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

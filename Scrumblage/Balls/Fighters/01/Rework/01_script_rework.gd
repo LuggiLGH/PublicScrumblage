@@ -263,19 +263,20 @@ func _physics_process(delta):
 	
 	if charging:
 		var target_ball = Global.closest_to_dir(ball,ball.get_velocity().normalized(),ball.global_position)
-		var current_dir = ball.get_velocity().normalized()
-		var desired_dir = (target_ball.global_position - ball.global_position).normalized()
-		
-		var current_angle = current_dir.angle()
-		var desired_angle = desired_dir.angle()
-		var new_angle = lerp_angle(current_angle, desired_angle, 1.7 * delta)
-		
-		var new_dir = Vector2.RIGHT.rotated(new_angle)
-		ball.set_velocity(new_dir * ball.get_velocity().length())
-		
-		var val = ball.get_velocity().angle()
-		
-		gun_rotater.rotation = lerp_angle(gun_rotater.rotation, val, 0.8)
+		if target_ball:
+			var current_dir = ball.get_velocity().normalized()
+			var desired_dir = (target_ball.global_position - ball.global_position).normalized()
+			
+			var current_angle = current_dir.angle()
+			var desired_angle = desired_dir.angle()
+			var new_angle = lerp_angle(current_angle, desired_angle, 2 * delta)
+			
+			var new_dir = Vector2.RIGHT.rotated(new_angle)
+			ball.set_velocity(new_dir * ball.get_velocity().length())
+			
+			var val = ball.get_velocity().angle()
+			
+			gun_rotater.rotation = lerp_angle(gun_rotater.rotation, val, 0.8)
 	
 	# Aiming override when theres a marked target
 	if (shooting or lazering) and target_marked:
@@ -401,7 +402,7 @@ func dash_punch():
 @export var shot_count :int = 3
 
 ## Volley count against marked target
-@export var marked_count:int = 5
+@export var marked_count:int = 4
 
 ## Aim speed when a target is applied.
 @export var shooting_aim_speed :float = 0.2
@@ -442,7 +443,7 @@ func shoot():
 	var shoot_amounts = shot_count
 	var delay = shoot_delay
 	if target_marked:
-		#shoot_amounts=marked_count
+		shoot_amounts=marked_count
 		delay = marked_delay
 	for i in range(shoot_amounts):
 		shoot_bullet()

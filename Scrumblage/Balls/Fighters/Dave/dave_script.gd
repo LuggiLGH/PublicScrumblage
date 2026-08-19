@@ -5,7 +5,7 @@ extends BehaviourScript
 var countering=false
 
 var bonus_reduction=0.5
-var bonus_damage=6.0
+var bonus_damage=7.0
 var bonus_speed = 1200
 var bonus_norm = 100
 @onready var after_imager: Node = $AfterImager
@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 		after_imager.active=false
 	sc.set_base_stat("Mood.trigger_chance",0.2+0.2*(pow(meter_manager.scale_value(),2)))
 	sc.set_base_stat("ContactDamager.crit_chance",max_crit_chance*(pow(meter_manager.scale_value(),3.5)))
-	sc.set_base_stat("ContactDamager.contact_damage",2+round(bonus_damage*(pow(meter_manager.scale_value(),1))))
+	sc.set_base_stat("ContactDamager.contact_damage",3+round(bonus_damage*(pow(meter_manager.scale_value(),1))))
 	if !countering:
 		sc.set_base_stat("Ball.velocity",600 + bonus_speed*meter_manager.scale_value())
 		sc.set_base_stat("HitProcessor.knockback_scale",1.0-(0.35+0.65*(meter_manager.scale_value())))
