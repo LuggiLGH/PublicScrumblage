@@ -12,10 +12,16 @@ func _ready():
 	
 	if ball.skin == "Summer":
 		$"../Boom2/Sprite2D".modulate = Color(4.165, 0.965, 3.205, 0.337)
-		%Burst.color_ramp = load("uid://bitdp1by4ok33")
+		%Burst.color_ramp = load("uid://bluilm85q3kpy")
 		$"../AreaCircle".color = Color("f24cff28")
 		$"../AreaDotted".color = Color("ffdbeeff")
-		#%Spread.color_ramp = load("uid://db0m786gdvcjb")
+		
+	if ball.skin == "Halloween":
+		$"../Boom2/Sprite2D".modulate = Color(0.0, 6.277, 0.775, 0.337)
+		%Burst.color_ramp = load("uid://bu4umes7exh7r")
+		$"../AreaCircle".color = Color("4dff7f28")
+		$"../AreaDotted".color = Color("dbffe6ff")
+		pass
 
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]

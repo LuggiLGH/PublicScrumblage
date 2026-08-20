@@ -20,14 +20,17 @@
 [ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="14_bu7sy"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="14_mbnqn"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="15_d3ajk"]
+[ext_resource type="Texture2D" uid="uid://dcvtdayyotbpm" path="res://Balls/Fighters/Hanate/Textures/Halloween/HanateMain-Halloween.png" id="15_mc1or"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="16_cv05o"]
 [ext_resource type="Texture2D" uid="uid://mxs5cv23irta" path="res://Balls/Fighters/Hanate/Textures/Summer/HanateCast-Summer.png" id="16_qorqs"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="17_yl5c3"]
 [ext_resource type="Texture2D" uid="uid://cih4anxivdhyj" path="res://Balls/Fighters/Hanate/Textures/Summer/HanateHurt-Summer.png" id="18_gx6s0"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="18_thonm"]
+[ext_resource type="Texture2D" uid="uid://qelha4v4sl1j" path="res://Balls/Fighters/Hanate/Textures/Halloween/HanateCast-Halloween.png" id="19_vn51a"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="20_dgbpc"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="21_o2hqj"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="22_1grp2"]
+[ext_resource type="Texture2D" uid="uid://cbyfcvpfuok3i" path="res://Balls/Fighters/Hanate/Textures/Halloween/HanateHurt-Halloween.png" id="22_76hq8"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="23_0qhfc"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="24_5et40"]
 [ext_resource type="Texture2D" uid="uid://b46qa5lw3g4x4" path="res://Balls/Fighters/Hanate/Textures/Default/HanateMain.png" id="25_1dqvo"]
@@ -41,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://cn20c5kkq8hkn" path="res://Balls/Fighters/Hanate/Textures/ThinLine.png" id="31_irub1"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="31_o2hqj"]
 [ext_resource type="Texture2D" uid="uid://dk4avqerrkc0f" path="res://Balls/Fighters/Hanate/Textures/Summer/HanateCrystal-Summer.png" id="31_qorqs"]
+[ext_resource type="Texture2D" uid="uid://cuenhp2pnqg4i" path="res://Balls/Fighters/Hanate/Textures/Halloween/HanateCrystal-Halloween.png" id="32_nw5x4"]
 [ext_resource type="Texture2D" uid="uid://cn5svai1offj2" path="res://Balls/Fighters/Hanate/Textures/BeamShockwave.png" id="32_tpen3"]
 [ext_resource type="AudioStream" uid="uid://dk6srl0dminnl" path="res://Balls/Fighters/Hanate/Sounds/name_hanate.wav" id="35_lfecx"]
 [ext_resource type="Texture2D" uid="uid://dsb7segwdsp6x" path="res://Balls/Fighters/Hanate/Textures/Summer/HanateShield-Summer.png" id="35_tpen3"]
@@ -48,7 +52,9 @@
 [ext_resource type="Texture2D" uid="uid://b0h0nyqyj52nc" path="res://Balls/Fighters/Hanate/Textures/Default/HanateStarBlue.png" id="42_284wm"]
 [ext_resource type="Script" uid="uid://db6o5mlii3s5b" path="res://GameStuff/icon_skin_swapper.gd" id="43_502xl"]
 [ext_resource type="Texture2D" uid="uid://bg82xwu808jpt" path="res://Balls/Fighters/Hanate/Textures/Summer/HanateStar-Summer.png" id="43_airi2"]
+[ext_resource type="Texture2D" uid="uid://cjqfk5s6qvty" path="res://Balls/Fighters/Hanate/Textures/Halloween/HanateStar-Halloween.png" id="43_vbq1m"]
 [ext_resource type="Texture2D" uid="uid://bbdtncl4hutwm" path="res://Balls/Fighters/Hanate/Textures/Summer/HanateVS-Summer.png" id="46_qorqs"]
+[ext_resource type="Texture2D" uid="uid://ct5h6k8rhk0jv" path="res://Balls/Fighters/Hanate/Textures/Halloween/HanateVS-Halloween.png" id="47_ovyra"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -256,6 +262,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_eeueq")
 bounce_speed_boost = 420.0
+skin = "Halloween"
 
 [node name="HanateScript" type="Node" parent="." unique_id=454580055]
 script = ExtResource("2_j8xia")
@@ -470,6 +477,7 @@ ball = NodePath("..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("25_1dqvo")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("15_mc1or"),
 "Summer": ExtResource("13_gx6s0")
 })
 
@@ -479,12 +487,14 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("13_j8xia")
 script = ExtResource("14_mbnqn")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("19_vn51a"),
 "Summer": ExtResource("16_qorqs")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("9_1dqvo")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("22_76hq8"),
 "Summer": ExtResource("18_gx6s0")
 })
 
@@ -707,6 +717,7 @@ texture = ExtResource("28_4n2mw")
 script = ExtResource("30_mbnqn")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("32_nw5x4"),
 "Summer": ExtResource("31_qorqs")
 })
 
@@ -884,6 +895,7 @@ texture = ExtResource("42_284wm")
 expand_mode = 5
 script = ExtResource("43_502xl")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("43_vbq1m"),
 "Summer": ExtResource("43_airi2")
 })
 
@@ -911,6 +923,7 @@ name_sound = ExtResource("35_lfecx")
 name_text = "Hanate"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Halloween": NodePath("HalloweenRect"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -930,6 +943,17 @@ offset_top = -453.0
 offset_right = 598.01
 offset_bottom = 1137.0
 texture = ExtResource("46_qorqs")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1833573060]
+light_mask = 1024
+layout_mode = 0
+offset_left = -617.0
+offset_top = -453.0
+offset_right = 598.01
+offset_bottom = 1137.0
+texture = ExtResource("47_ovyra")
 expand_mode = 3
 stretch_mode = 4
 

@@ -166,9 +166,6 @@ colors = PackedColorArray(1, 1, 1, 1, 0.3254902, 1, 1, 0.34117648)
 [sub_resource type="Gradient" id="Gradient_lfecx"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.17254902)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngm6x"]
-size = Vector2(46, 156)
-
 [sub_resource type="Curve" id="Curve_33ot0"]
 _limits = [0.0, 1.5, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5487013, 1.1294234), 0.0, 0.0, 0, 0, Vector2(1, 0.8466579), 0.0, 0.0, 0, 0]
@@ -854,10 +851,6 @@ scale_amount_max = 0.1
 scale_amount_curve = SubResource("Curve_yu6du")
 color = Color(1, 1, 1, 0.5137255)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=59426571]
-position = Vector2(-17.54, 0)
-shape = SubResource("RectangleShape2D_ngm6x")
-
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1414683577 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
 script = ExtResource("23_2eo47")
@@ -882,8 +875,8 @@ texture = ExtResource("21_cfkcd")
 lifetime = 0.3
 local_coords = true
 gravity = Vector2(0, 0)
-scale_amount_min = 1.15
-scale_amount_max = 1.15
+scale_amount_min = 1.2
+scale_amount_max = 1.2
 scale_amount_curve = SubResource("Curve_33ot0")
 color = Color(0.3254902, 1, 0.99607843, 1)
 color_ramp = SubResource("Gradient_33ot0")
@@ -891,7 +884,7 @@ color_ramp = SubResource("Gradient_33ot0")
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1068405007 node_paths=PackedStringArray("ball")]
 position = Vector2(11, 0)
 rotation = -1.5707964
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.78, 0.78)
 texture = ExtResource("24_0lj74")
 script = ExtResource("25_qc7g0")
 ball = NodePath("../../../../../..")
@@ -982,6 +975,9 @@ scale_amount_min = 1.2
 scale_amount_max = 1.2
 scale_amount_curve = SubResource("Curve_mbnqn")
 color_ramp = SubResource("Gradient_j8xia")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=877556760]
+polygon = PackedVector2Array(-20.04, -87, 8.959999, -2, -19.04, 91, -48.04, 66, -46.04, -68)
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1079331193 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("29_qbt7r")

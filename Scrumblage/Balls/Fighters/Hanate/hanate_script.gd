@@ -668,7 +668,6 @@ func scale(meter_scale: float) -> void:
 		#base_width += (0.7 / max_stacks)
 	
 	# When you reach max stacks, spells power up even more
-	await delay(0.1)
 	if scale_hits == max_stacks:
 		scale_label.self_modulate = max_stack_color
 		maxed = true
@@ -695,22 +694,41 @@ func scale(meter_scale: float) -> void:
 ## Recolors all of Hanate's particles (and other effects) based on the skin
 func particle_recolorer() -> void:
 	if ball.skin == "Summer":
-		$"../Rotater/LazerArea/ColorRect2".color = Color(0.929, 0.271, 0.686)
+		$"../Rotater/LazerArea/ColorRect2".color = Color("ed45afff")
 		$"../Boom2/Sprite2D".modulate = Color(4.165, 0.965, 3.205, 0.337)
 		
-		%StarParticles.color_ramp = load("uid://lgy16rtcrr1r")
-		%HanateShine.color_ramp = load("uid://bg1g360virnv8")
-		%FireGather.color_ramp = load("uid://dsxeyevqe00tl")
-		%FirePath.color_ramp = load("uid://0pkh44ryoyca")
-		%DashBurst.color_ramp = load("uid://bitdp1by4ok33")
-		%DashEndParticles.color_ramp = load("uid://db0m786gdvcjb")
-		%EnergyGather.color_ramp = load("uid://b8km8r2cngcgj")
-		%GatherShine.color_ramp = load("uid://sw7de4d47dse")
-		%BeamReadyParticles.color_ramp = load("uid://d4jjan3o6x3wg")
-		%CrystalShine.color_ramp = load("uid://rid4bd123uv1")
+		%StarParticles.color_ramp = load("uid://dxy4yxyvd0dq")
+		%HanateShine.color_ramp = load("uid://ct4n60ia5j6uc")
+		%FireGather.color_ramp = load("uid://bw1sge5ob4d5b")
+		%FirePath.color_ramp = load("uid://dhw77knsi6tdl")
+		%DashBurst.color_ramp = load("uid://bluilm85q3kpy")
+		%DashEndParticles.color_ramp = load("uid://0y1rl6dg6ot1")
+		%EnergyGather.color_ramp = load("uid://bjvv6mf1kawil")
+		%GatherShine.color_ramp = load("uid://du55jxl13jf5")
+		%BeamReadyParticles.color_ramp = load("uid://b04booyvokwai")
+		%CrystalShine.color_ramp = load("uid://hk7hb6pi5oqw")
 		
 		kissed_texture = preload("uid://dn0x4kh0vlb64")
 		max_stack_color = Color.LIGHT_PINK
 		shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShoot-Summer.tscn")
+	
+	if ball.skin == "Halloween":
+		$"../Rotater/LazerArea/ColorRect2".color = Color("1BFF5Cff")
+		$"../Boom2/Sprite2D".modulate = Color(0.0, 6.277, 0.775, 0.337)
 		
-		print("recolored particles for " + ball.skin)
+		%StarParticles.color_ramp = load("uid://dxbr1e1bdrufk")
+		%HanateShine.color_ramp = load("uid://cfs8xjvig1gqn")
+		%FireGather.color_ramp = load("uid://yhuqddvd2oxa")
+		%FirePath.color_ramp = load("uid://bqpxjpcieqjj2")
+		%DashBurst.color_ramp = load("uid://bu4umes7exh7r")
+		%DashEndParticles.color_ramp = load("uid://rn8uhuxbdbne")
+		%EnergyGather.color_ramp = load("uid://7ev7e7im2j21")
+		%GatherShine.color_ramp = load("uid://dy4pl148nh7or")
+		%BeamReadyParticles.color_ramp = load("uid://62lx5adawnod")
+		%CrystalShine.color_ramp = load("uid://dfk5p03f3pgkb")
+		
+		kissed_texture = preload("uid://b535wv5sxe18o")
+		max_stack_color = Color.PALE_GREEN
+		shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShoot-Halloween.tscn")
+		
+	print("recolored particles for " + ball.skin)
