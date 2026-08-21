@@ -262,7 +262,6 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_eeueq")
 bounce_speed_boost = 420.0
-skin = "Halloween"
 
 [node name="HanateScript" type="Node" parent="." unique_id=454580055]
 script = ExtResource("2_j8xia")
@@ -915,6 +914,7 @@ vertical_alignment = 1
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="6" unique_id=1728433949]
 texture = ExtResource("25_1dqvo")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("15_mc1or"),
 "Summer": ExtResource("13_gx6s0")
 })
 
