@@ -2143,6 +2143,7 @@ modulate = Color(1, 0.3062852, 0.44618207, 1)
 text = "\"As if I excpected anything more from YOU.\""
 
 [node name="BossDisplay" parent="StatsUI" unique_id=1893175426 instance=ExtResource("30_itpuc")]
+z_index = -5
 offset_left = 164.0
 offset_top = -548.0
 offset_right = 204.0

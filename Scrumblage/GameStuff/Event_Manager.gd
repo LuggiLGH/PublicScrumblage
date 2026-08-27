@@ -133,6 +133,7 @@ func process_death(ball:BallBodyBase):
 		ball.queue_free()
 		await get_tree().process_frame
 		check_downeds()
+		
 signal deleting_node
 
 func start_music():

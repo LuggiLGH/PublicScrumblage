@@ -14,14 +14,15 @@ const ORWYN_FLAME = preload("uid://bsx46sbbevchd")
 const ORWYN_ROCKET = preload("uid://c0vrule7k3j37")
 const SWORD_ORBITER = preload("uid://cxikwnmmxv83v")
 const BLACK_HOLE = preload("uid://b0doarpa4u1jf")
+const ORWYN_NUKE = preload("uid://d3onu65gvkb4f")
 
 
 @onready var rocket_marker = $"../Rotater3/WeaponHolder/Marker2D"
 @onready var rocket_launcher = $"../Rotater3/WeaponHolder/RocketLauncher"
 @onready var rocket_launcher_2 = $"../Rotater3/WeaponHolder/RocketLauncher2"
 
-var meter_rate=2
-var addition_rate_max=5
+var meter_rate=1.5
+var addition_rate_max=0
 @onready var sword_orbiter = $"../SwordOrbiter"
 
 
@@ -31,13 +32,13 @@ var spells = {
 	"CALLABLE":magic_missile_small,
 	"SEQUENCE":["3"]},
 	#
-	###MAGIC MISSILES STRONG
-	#2:{"COST":40,
-	#"CALLABLE":magic_missile_big,
-	#"SEQUENCE":["3","3","3"]},
+	##MAGIC MISSILES STRONG
+	2:{"COST":30,
+	"CALLABLE":magic_missile_big,
+	"SEQUENCE":["3","3","3"]},
 	
 	##Flamethrower
-	3:{"COST":30,
+	3:{"COST":25,
 	"CALLABLE":flamethrower,
 	"SEQUENCE":["1","1","1"]},
 	
@@ -70,6 +71,10 @@ var spells = {
 	"CALLABLE":black_hole_spell,
 	"SEQUENCE":["2","2","5","5","2","5"]},
 	
+	10:{"COST":100,
+	"CALLABLE":nuke_spell,
+	"SEQUENCE":["1","2","3","4","5","1","2","3","4","5","1","2","3","4","5"]},
+	
 }
 @onready var meter_manager = $"../MeterManager"
 var casting=false
@@ -98,8 +103,15 @@ func energy_sword_big():
 func bubble():
 	health_manager.add_overhealth(20)
 
+func nuke_spell():
+	SoundQueue.play("res://Balls/Fighters/Orwyn/Spells/impact-metallic-hard-hit.wav")
+	var new_missile = spawn_thing(ORWYN_NUKE)
+	new_missile.set_velocity(600*Vector2.RIGHT.rotated(rotater_3.global_rotation))
+	new_missile.global_position=$"../Rotater/WeaponHolder/Hand1".global_position
+	ball.add_velocity(300*-Vector2.RIGHT.rotated(rotater_3.global_rotation))
+
 func rocket():
-	
+	SoundQueue.play("res://Sounds/reloaded-weapon-weapon-sound-fx_A#.wav",1,2)
 	sc.add_modifier("Ball.velocity",1,0.3,"ORW_ROCKET")
 	spelling=true
 	rotater.visible=false
@@ -108,16 +120,18 @@ func rocket():
 	rocket_launcher.visible=true
 	rocket_launcher_2.visible=false
 	
-	await delay(3)
+	await delay(3 - 1.5 * (1.0-health_manager.health_scale()))
 	rocket_launcher.visible=false
 	rocket_launcher_2.visible=true
+	
+	SoundQueue.play("res://Sounds/railgun-sound_101bpm_D_minor.wav",1,0.6)
 	sc.remove_modifier("ORW_ROCKET")
 	var new_missile = spawn_thing(ORWYN_ROCKET)
 	new_missile.set_velocity(900*Vector2.RIGHT.rotated(rotater_3.global_rotation))
 	new_missile.global_position=$"../Rotater3/WeaponHolder/Marker2D".global_position
 	ball.add_velocity(600*-Vector2.RIGHT.rotated(rotater_3.global_rotation))
 	
-	await delay(0.5)
+	await delay(0.5- 0.25 * (1.0-health_manager.health_scale()))
 	rotater.visible=true
 	rotater_2.visible=true
 	rotater_3.visible=false
@@ -125,18 +139,19 @@ func rocket():
 	spelling=false
 	
 func flamethrower():
+	SoundQueue.play("res://Sounds/flame-woosh.wav",1,2)
 	spelling=true
 	flame_loop()
-	sc.add_modifier("Rotater.rotation_rate",1,2,"ORW_FLAMETHROWER")
+	sc.add_modifier("Rotater.rotation_rate",1,1.7,"ORW_FLAMETHROWER")
 	sc.add_modifier("Rotater.bounce_spin_boost",1,0.2,"ORW_FLAMETHROWER")
 	#sc.add_modifier("Ball.velocity",1,0.3,"ORW_FLAMETHROWER")
-	await delay(3)
+	await delay(3 - 1.5 * (1.0-health_manager.health_scale()))
 	spelling=false
 	sc.remove_modifier("ORW_FLAMETHROWER")
 
 func flame_loop():
 	while spelling==true:
-		var initial_velocity=900
+		var initial_velocity=950
 		var new_missile = spawn_thing(ORWYN_FLAME)
 		
 		var holder=weapon_holder
@@ -152,7 +167,7 @@ func flame_loop():
 		new_missile2.global_position=holder2.global_position
 		new_missile2.set_velocity(initial_velocity*Vector2.RIGHT.rotated(deg_to_rad(holder2.global_rotation_degrees+rot_offset2)))
 	
-		await delay(0.025)
+		await delay(0.03 - 0.015 * (1.0-health_manager.health_scale()))
 	
 
 func snowgrave():
@@ -161,7 +176,7 @@ func snowgrave():
 func snowgrave2():
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
-			StatusEffectManager.set_effect(ball,i,"FREEZE",5)
+			StatusEffectManager.set_effect(ball,i,"FREEZE",8)
 			var data_dict={"DAMAGE":10,
 			"ATTACKER":ball,
 			"VICTIM":i,
@@ -183,24 +198,28 @@ func black_hole_spell():
 	
 
 func magic_missile_small():
-	_spawn_missile(0.0,weapon_holder)
 	
+	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.6)
+	spelling=true
+	#for i in range(int(1 + 3*(1-health_manager.health_scale()))):
+	_spawn_missile(0.0,weapon_holder)
 	_spawn_missile(0.0,weapon_holder2)
+	await delay(0.15)
+	spelling=false
 
 ##20 DMG THEORETICAL
 func magic_missile_big():
 	spelling=true
 	
+	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.6)
 	_spawn_missile(-5.0,weapon_holder)
 	_spawn_missile(-10.0,weapon_holder)
+	await delay(0.25)
+	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.6)
 	_spawn_missile(5.0,weapon_holder)
 	_spawn_missile(10.0,weapon_holder)
 	
-	await delay(1)
-	_spawn_missile(-10.0,weapon_holder2)
-	_spawn_missile(-5.0,weapon_holder)
-	_spawn_missile(10.0,weapon_holder2)
-	_spawn_missile(5.0,weapon_holder)
+	await delay(0.15)
 	spelling=false
 
 func weak_heal():
@@ -212,12 +231,11 @@ func weak_heal():
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
-	looper.added_rand_time = 3 - 3*meter_manager.scale_value()
-	looper.delay_time = 3 - 2.75*meter_manager.scale_value()
+	looper.delay_time = 3.5 - 3*(1.0-health_manager.health_scale())
 	meter_manager.gain_meter(mana_rate()*delta)
-	lv.text="Mana Rate: "+str(mana_rate())
+	lv.text="Cast Delay: "+str(round(looper.delay_time*10)/10)
 	if meter_manager.meter>=100:
-		looper.trigger.emit()
+		cast_spell(spells[10])
 		
 func mana_rate():
 	return meter_rate + (addition_rate_max-addition_rate_max*(pow(health_manager.health_scale(),3)))
@@ -258,7 +276,7 @@ func cast_spell(spell_data:Dictionary):
 	
 	var cast_length = sequence.size()
 	
-	var cast_delay = base_cast_delay-0.175*min(cast_length/8.0,1.0)
+	var cast_delay = (base_cast_delay-0.175*min(cast_length/8.0,1.0) )/( 1.0 + (1.0 * (1.0-health_manager.health_scale())))
 	var counter=0
 	while counter<cast_length:
 		SoundQueue.play("res://Sounds/slap-clap.wav",1.1-randf()*0.3,0.6)

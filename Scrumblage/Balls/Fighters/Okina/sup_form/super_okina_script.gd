@@ -5,7 +5,7 @@ extends "res://Balls/Fighters/Okina/okina_script.gd"
 # soul okina appears when the meter fills up after the first portal spawn
 
 const BXTRA_SOUL_OKINA = preload("uid://0ik0ktb8llj5")
-var first_portal : bool = false
+var first_portal : bool = true
 var soulkina_spawned : bool = false
 
 signal trigger_soul_swing
@@ -24,6 +24,7 @@ func take_dmg(data):
 
 func swing():
 	super()
+	await delay(0.5)
 	trigger_soul_swing.emit()
 
 func portal():
@@ -32,20 +33,18 @@ func portal():
 
 	if first_portal:
 		if !soulkina_spawned:
-			# spawn soulkina on the second meter full
 			await get_tree().physics_frame
 			soulkina_spawned = true
 			EventManager.special_move(ball, null, "res://Balls/Fighters/Okina/sup_form/SFX/soulkina_spawn.ogg")
 			thing = spawn_thing(BXTRA_SOUL_OKINA)
-			var SO_hit = thing.get_node("HitProcessor")
-			SO_hit.hit_data_extend.connect(take_dmg)
+			#var SO_hit = thing.get_node("HitProcessor")
+			#SO_hit.hit_data_extend.connect(take_dmg)
 			var SO_script = thing.get_node("OkinaScript")
 			SO_script.okina = ball
 			trigger_soul_swing.connect(Callable(SO_script, "swing"))
 		else:
 			thing = spawn_thing(BALL_OKINA_PORTAL)
 	else:
-		first_portal = true
 		thing = spawn_thing(BALL_OKINA_PORTAL)
 
 

@@ -228,7 +228,7 @@ func hit_reg(data):
 			
 	##If we hit someone
 	elif attacker==ball:
-		if self_knockback!=null and dir!=null and !victim.is_in_group("AntiSelfKnockback"):
+		if self_knockback!=null and dir!=null and !attacker.is_in_group("AntiSelfKnockback"):
 			## Knock ourselves away based off directional strength too
 			if self_knockback>0.0:
 				await get_tree().physics_frame

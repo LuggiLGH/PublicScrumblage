@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="29_5em0b"]
 [ext_resource type="AudioStream" uid="uid://60tqai656iu2" path="res://Sounds/rocket_loop.wav" id="29_p8sj4"]
 [ext_resource type="Texture2D" uid="uid://b2owaosmo5a50" path="res://Balls/Fighters/T7/Super/superT7splashart.png" id="30_lku68"]
+[ext_resource type="AudioStream" uid="uid://yulw42x0crxl" path="res://Balls/Fighters/T7/Super/brass_loop.wav" id="33_lku68"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -71,7 +72,7 @@ alpha_curve = SubResource("CurveTexture_2cfhm")
 shader = ExtResource("6_dsui0")
 shader_parameter/_ShowDebugColors = false
 shader_parameter/_DistortionStrenght = 0.5
-shader_parameter/_Attenuation = 20.0
+shader_parameter/_Attenuation = 15.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
@@ -99,6 +100,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_rnbpd")
+groups = Array[String](["Main", "Super"])
 bounce_speed_boost = 320.0
 
 [node name="T7Script" type="Node" parent="." unique_id=802057626]
@@ -250,16 +252,36 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=281327603]
+modulate = Color(0.14509805, 0.13333334, 0.15686275, 1)
+
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
-text = "T7 THE SUPERHERO"
+modulate = Color(0.8117647, 0.8117647, 0.8117647, 1)
+text = "VOID BORNE T7"
+
+[node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="2" unique_id=579873522]
+modulate = Color(0.046097852, 0.038335294, 0.07040822, 1)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Ramps up fist to gain power. 
-Maxing out engages his rocket boots.
-At 20% health, he enters his Phosphorant Pink form."
+modulate = Color(0.46666667, 0.15294118, 0.54509807, 1)
+text = "Max ramp-up now activates a gravitation pull and grants him armor."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "Glislock"
+text = "Servant to the malicious"
+
+[node name="BBBack" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="0" unique_id=170438548]
+modulate = Color(0.2630269, 0.22169599, 0.2996292, 1)
+
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="1" unique_id=368834551]
+tint_under = Color(0.8107067, 0.8130577, 0.81247556, 1)
+tint_progress = Color(0.59607846, 0.1764706, 0.65882355, 1)
+
+[node name="HealthChaser" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="0" unique_id=656825114]
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(0.6202194, 0.12671763, 0.3088987, 1)
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="4" unique_id=1875357996]
+tint_progress = Color(0.69411767, 0.23137255, 0.3529412, 1)
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("9_jjda6")
@@ -277,11 +299,11 @@ scale = Vector2(0.35, 0.35)
 fill_mode = 4
 texture_progress = ExtResource("23_qu3mp")
 tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
-tint_progress = Color(0.29803923, 0.7019608, 0.4862745, 1)
+tint_progress = Color(0.8117647, 0.8117647, 0.8117647, 1)
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("26_j1sj6")
-name_text = "T7"
+name_text = "T7★"
 splasharts = {
 "Default": NodePath("TextureRect")
 }
@@ -296,15 +318,15 @@ texture = null
 [node name="SpecialVS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=2064926473 instance=ExtResource("29_5em0b")]
 layout_mode = 0
 offset_left = 497.0
-offset_top = 345.0
+offset_top = 392.0
 offset_right = 497.0
-offset_bottom = 345.0
+offset_bottom = 392.0
 
 [node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
-offset_left = -706.0
-offset_top = -469.0
-offset_right = 526.0
-offset_bottom = 1061.0
+offset_left = -669.0
+offset_top = -416.0
+offset_right = 563.0
+offset_bottom = 1114.0
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("30_lku68")
 
@@ -312,11 +334,10 @@ texture = ExtResource("30_lku68")
 position = Vector2(614, 768)
 
 [node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1574032586]
-modulate = Color(0, 0, 0, 1)
 texture = ExtResource("27_038iw")
 
 [node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
-position = Vector2(-92.19995, 299.30005)
+position = Vector2(-55.19995, 352.30005)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("30_lku68")
 
@@ -332,12 +353,16 @@ offset_bottom = 142.0
 grid_value = Vector2(0.3448276, 0.7034483)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
-modulate = Color(0.45882353, 1, 0.6, 1)
-text = "\"That was fun!
-One more round!?\""
+modulate = Color(0.69411767, 0.23137255, 0.3529412, 1)
+text = "\"Accept the cold embrace of the Void\""
 
 [node name="RocketLoop" type="AudioStreamPlayer2D" parent="." unique_id=1422280790]
 stream = ExtResource("29_p8sj4")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=64061250]
+unique_name_in_owner = true
+stream = ExtResource("33_lku68")
+bus = &"SoundEffect"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

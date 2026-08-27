@@ -597,7 +597,8 @@ func hit_process(data):
 			#if victim.stat_controller.get_stat("HealthManager.health") <= 0:
 				#return
 	## If hit someone with the weapon and dealt at least one damage while also not currently casting spells, scale
-		if dmg >= 0.1 && type == ["WEAPON", "CRYSTAL"] && !active:
+	## We now scale while casting spells ( && !active) has been removed
+		if dmg >= 0.1 && type == ["WEAPON", "CRYSTAL"]: 
 			## If the main opponent wasn't hit, only gain partial scaling
 			if meter_scale<1: partial_scale(meter_scale)
 			else: 

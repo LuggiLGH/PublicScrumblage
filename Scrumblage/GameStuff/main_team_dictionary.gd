@@ -28,7 +28,9 @@ var ballInfo = {
 	"res://Balls/Fighters/Hanate/ball_hanate.tscn":"HANATE",
 	"res://Balls/Fighters/Hones/ball_hones.tscn":"HONES",
 	"res://Balls/Fighters/Howa/ball_howa.tscn":"HOWA",
-	"res://Balls/Fighters/Tsumi/ball_tsumi.tscn":"TSUMI"
+	"res://Balls/Fighters/Tsumi/ball_tsumi.tscn":"TSUMI",
+	"res://Balls/Fighters/MGG/ball_mgg.tscn":"MGG"
+	
 	
 	
 }
@@ -59,7 +61,8 @@ var colorInfo = {
 	"SHIRT":Color("8339bd"),
 	"KATIE":Color("7ce6c1"),
 	"HOWA":Color("00ffaf"),
-	"TSUMI":Color("53bfec")
+	"TSUMI":Color("53bfec"),
+	"MGG":Color("2475bd"),
 }
 
 func get_team_data(b1_name,b2_name):
@@ -77,6 +80,24 @@ func get_team_data(b1_name,b2_name):
 
 
 var teamData = {
+	["MGG","KATIE"]: {
+		"team_name" : "PRACTICAL PROBLEMS",
+		"team_audio" : "res://Balls/Teams/practicalproblems_teamname.wav",
+		"lines": [
+			{
+				"line": "\"OH OH!1 THINK YOU CAN UPGRADE MY GUNS FOR FREE!? >:D\"",
+				"color": "MGG"
+			},
+			{
+				"line": "\"I’ll do it for a tangerine!\"",
+				"color": "KATIE"
+			},
+			{
+				"line": "\"IS THAT LIKE A GRENADE OR SOM3THING? :v\"",
+				"color": "MGG"
+			},
+		]
+	},
 	["HONES","TSUMI"]: {
 		"team_name" : "CARPAL TUNNEL",
 		"team_audio" : "res://Balls/Teams/carpal_tunnel_teamname.wav",

@@ -37,8 +37,10 @@ func check_crush(val):
 		
 var crush_value=20
 func slow_down(dmg):
+	if dmg<=0:
+		return
 	if thrustering:
-		meter_manager.lose_meter(dmg*20)
+		meter_manager.lose_meter(max(dmg,1)*20)
 	else:
 		meter_manager.lose_meter(dmg*6.5)
 	
@@ -87,6 +89,10 @@ var gain_rate=12.5
 var thrust_speed=40
 @onready var fist_progress = $"../StatsUI/BallStatDisplay/Box/BattleBar/FistProgress"
 var thrust_count=3
+
+
+func stop_thrusters():
+	thrustering=false
 func _physics_process(delta):
 	fist_progress.value = meter_manager.scale_value()*100
 	if HitstopManager.hitstopped:
@@ -100,8 +106,7 @@ func _physics_process(delta):
 	
 	
 	if meter_manager.meter<100.0:
-		thrustering=false
-		#rocket_loop.volume_db=-80
+		stop_thrusters()
 		
 	
 	
@@ -155,7 +160,7 @@ func hit_process(data):
 	
 	if victim.is_in_group("AntiInteract"):
 		return
-	if attacker==ball:
+	if attacker==ball and thrustering==false:
 		meter_manager.gain_meter(gain_punch*victim.get_value_scale())
 
 

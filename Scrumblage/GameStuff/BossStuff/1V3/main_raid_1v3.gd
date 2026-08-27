@@ -41,7 +41,7 @@ var p2a: Dictionary = {}
 
 var team_duration=0.7
 
-var TEAM = load("res://Sounds/TeamAudio/team.wav")
+var CHALLENGERS = load("res://GameStuff/BossStuff/1V3/challengers.wav")
 var RAID_MODE = load("res://GameStuff/BossStuff/Sound/raid_mode.wav")
 var ALERT = load("res://GameStuff/BossStuff/Sound/alert.wav")
 var FAILURE = load("res://GameStuff/BossStuff/Sound/failure.wav")
@@ -71,6 +71,8 @@ var player3 : bool = true
 var player3_num : int = 2
 
 func _ready():
+	
+	await loop_pause()
 	Global.game_mode=Global.GAME_MODES.DUO
 	EventManager.round_time = 999
 	Global.team_fight = true
@@ -261,7 +263,7 @@ func sound_boss():
 func intro_sequence():
 	await get_tree().create_timer(0.2).timeout
 
-	$Camera2D.add_quake(1.8)
+	Global.quake_trigger.emit(1.8)
 	SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
 
 	await get_tree().create_timer(1.16).timeout
@@ -359,13 +361,13 @@ func is_p2_winner(winner):
 	
 func winner_audio(_p):
 	if !boss_won:
-		audio_stream_player.stream = TEAM
+		audio_stream_player.stream = CHALLENGERS
 		audio_stream_player.play()
 
-		await get_tree().create_timer(1.2).timeout
-
-		audio_stream_player.stream = TTS_WINS
-		audio_stream_player.play()
+		#await get_tree().create_timer(1.2).timeout
+#
+		#audio_stream_player.stream = TTS_WINS
+		#audio_stream_player.play()
 	else:
 		audio_stream_player.stream = FAILURE
 		audio_stream_player.play()

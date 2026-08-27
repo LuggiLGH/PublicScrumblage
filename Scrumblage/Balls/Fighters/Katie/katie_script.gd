@@ -19,15 +19,21 @@ func _ready():
 	weapon_hitbox.hit_ball.connect(hit_turret)
 
 var heal_amount=8
-
+var ally_heal_cd=10
+var ally_heal_tick=0
 ## When we hit a turret, check it's type and tea,
 ## If valid target, we heal it
 func hit_turret(target:BallBodyBase):
 	if target.is_in_group("Robot") and target.team==ball.team:
+		var h_amount=heal_amount
 		if target.stat_controller.get_stat("HealthManager.health")==null:
 			return
+		if !spawn_list.has(target):
+			h_amount=4
+		if !spawn_list.has(target) and ally_heal_tick<ally_heal_cd:
+			return
 		if target.stat_controller.get_stat("HealthManager.health")< target.stat_controller.get_stat("HealthManager.max_health"):
-			StatusEffectManager.set_effect(ball.get_root_creator(),target,"INSTAHEAL",heal_amount)
+			StatusEffectManager.set_effect(ball.get_root_creator(),target,"INSTAHEAL",h_amount)
 			rotater.flipper()
 			#var dir = (target.global_position.direction_to(ball.global_position)).normalized()
 
@@ -86,7 +92,7 @@ func scrap_meter():
 func _physics_process(delta):
 	if !Global.can_act(ball) or ball.freezed:
 		return
-		
+	ally_heal_tick+=delta
 	if scrap_boost>0.0:
 		var boost_amt = 15
 		var extra_gain = min(boost_amt*delta,max(0,scrap_boost-boost_amt*delta))

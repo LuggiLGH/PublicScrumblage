@@ -711,7 +711,7 @@ position = Vector2(-29.04, 0)
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1068405007 node_paths=PackedStringArray("ball")]
 position = Vector2(11, 0)
 rotation = -1.5707964
-scale = Vector2(0.78, 0.78)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("28_4n2mw")
 script = ExtResource("30_mbnqn")
 ball = NodePath("../../../../../..")
@@ -810,7 +810,7 @@ scale_amount_curve = SubResource("Curve_mbnqn")
 color_ramp = SubResource("Gradient_j8xia")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1282364059]
-polygon = PackedVector2Array(-20.04, -87, 8.959999, -2, -19.04, 91, -48.04, 66, -46.04, -68)
+polygon = PackedVector2Array(-18.04, -77, 8.959999, -2, -16.04, 78, -46.04, 59, -44.04, -65)
 
 [node name="ShieldPart" type="Node2D" parent="." unique_id=89199071]
 unique_name_in_owner = true

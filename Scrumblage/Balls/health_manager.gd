@@ -153,7 +153,7 @@ func hurt(data):
 		if calc_dmg<=1:
 			#set_armor(round((armor-calc_dmg*0.25)*10.0)/10.0)
 			set_armor(armor-calc_dmg)
-			
+			calc_dmg=0
 		else:
 			stat_controller.set_base_stat(stat_name + ".armor", max(armor - 1, 0))
 			calc_dmg=0

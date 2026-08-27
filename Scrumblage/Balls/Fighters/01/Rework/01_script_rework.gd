@@ -402,7 +402,7 @@ func dash_punch():
 @export var shot_count :int = 3
 
 ## Volley count against marked target
-@export var marked_count:int = 4
+@export var marked_count:int = 5
 
 ## Aim speed when a target is applied.
 @export var shooting_aim_speed :float = 0.2

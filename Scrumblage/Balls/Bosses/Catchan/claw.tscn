@@ -456,6 +456,7 @@ texture = ExtResource("10_oq5i6")
 [node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_cpkh0")
 ball = NodePath("..")
+hitstop_scale = 0.0
 damage_cap = 1.0
 
 [node name="SpawnNodes" type="Node" parent="." unique_id=570725458]

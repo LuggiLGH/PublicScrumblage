@@ -67,6 +67,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_u1uqk")
+groups = Array[String](["Main", "Super"])
 
 [node name="SuperMandalynScript" type="Node" parent="." unique_id=1366621914]
 script = ExtResource("2_r26p2")

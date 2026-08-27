@@ -240,6 +240,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_uyhkf")
+groups = Array[String](["Main", "Super"])
 bounce_speed_boost = 360.0
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1201662292]

@@ -28,10 +28,11 @@
 [ext_resource type="Texture2D" uid="uid://dsq3n5cgykyk8" path="res://Balls/Fighters/Orwyn/Spells/RocketLauncher2.png" id="20_ph7ku"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="21_hfasy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="22_32b8m"]
-[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="23_hbmj1"]
 [ext_resource type="Texture2D" uid="uid://cd7e87mf7b2o4" path="res://Balls/Fighters/Orwyn/OrwynVS.png" id="24_f56fb"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="25_sb0jn"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="27_ph7ku"]
+[ext_resource type="AudioStream" uid="uid://q1bia7gso3yq" path="res://Balls/Fighters/Orwyn/orwyn_name.wav" id="30_3547o"]
+[ext_resource type="FontFile" uid="uid://bvccexgmjev6v" path="res://Balls/Fighters/Orwyn/Spells/tngan.ttf" id="32_3547o"]
 [ext_resource type="Texture2D" uid="uid://dey56akas4wuw" path="res://Balls/Fighters/Orwyn/Spells/bg_snowfall.png" id="33_h3f58"]
 [ext_resource type="Texture2D" uid="uid://bg6571jkd2oxr" path="res://Assets/gradientSquaare.png" id="33_yn3h1"]
 [ext_resource type="Texture2D" uid="uid://p1ig2bs1urgw" path="res://Balls/Fighters/Orwyn/Spells/Deltarune_-_Sprite_-_IceShock.png" id="34_c410k"]
@@ -44,6 +45,12 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_mp268"]
+line_spacing = -3.0
+font = ExtResource("32_3547o")
+font_size = 36
+outline_size = 2
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
 particle_flag_disable_z = true
@@ -208,19 +215,12 @@ script = ExtResource("3_vot6g")
 
 [node name="Looper" type="Node" parent="OrwynScript" unique_id=1056219973]
 script = ExtResource("4_np7e5")
-delay_time = 3.0
-added_rand_time = 3.0
+delay_time = 5.0
 
 [node name="HitGain" type="Node" parent="OrwynScript" unique_id=109841375 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_kjq44")
 id = "ORWYNMM"
-multiplier = 2.0
-meter_manager = NodePath("../../MeterManager")
-
-[node name="HitGain2" type="Node" parent="OrwynScript" unique_id=1932437458 node_paths=PackedStringArray("meter_manager")]
-script = ExtResource("4_kjq44")
-id = "Contact"
-multiplier = 2.0
+multiplier = 6.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1702066021 node_paths=PackedStringArray("ball")]
@@ -233,7 +233,6 @@ ball = NodePath("..")
 id = "Contact"
 knockback = 35.0
 self_knockback = 250.0
-crit_chance = 0.065
 
 [node name="OrwynClap" type="Sprite2D" parent="." unique_id=153139568]
 visible = false
@@ -399,8 +398,9 @@ metadata/_edit_use_anchors_ = true
 text = "ORWYN THE WIZARD"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
-text = "Fires aimed bullets from his arm.
-Overtime he stores energy and releases it into an energy beam."
+text = "Gains mana from his Magic Missiles!
+Stronger spells cost more mana!
+The lower his health, the quicker he casts!"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Atastic"
@@ -423,13 +423,13 @@ offset_left = 220.0
 offset_top = 32.0
 offset_right = 434.0
 offset_bottom = 101.0
-text = "Mana Rate: "
+text = "Cast Delay: "
 label_settings = ExtResource("27_ph7ku")
 vertical_alignment = 1
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1663641561, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
-name_sound = ExtResource("23_hbmj1")
-name_text = "01"
+name_sound = ExtResource("30_3547o")
+name_text = "Orwyn"
 splasharts = {
 "Default": NodePath("TextureRect")
 }
@@ -452,8 +452,9 @@ offset_right = 87.0
 grid_value = Vector2(0.32413793, 0)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
-modulate = Color(0.3764706, 0.5176471, 0.42745098, 1)
-text = "\"Situation handled. Heading back now, Amber.\""
+modulate = Color(0.5294118, 0.3019608, 0.42745098, 1)
+text = "LEGALIZE NUCLEAR BOMBS"
+label_settings = SubResource("LabelSettings_mp268")
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
 script = ExtResource("25_sb0jn")

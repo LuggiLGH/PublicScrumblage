@@ -49,6 +49,7 @@ boss_res = ExtResource("2_urx6i")
 ball1a_res = ExtResource("3_0so2k")
 ball1b_res = ExtResource("4_jttai")
 ball1c_res = ExtResource("5_xpk01")
+space_to_play = true
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1418057878]
 script = ExtResource("6_urx6i")
@@ -286,3 +287,5 @@ position = Vector2(650, 900)
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
+
+[editable path="VS"]

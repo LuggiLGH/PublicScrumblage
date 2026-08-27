@@ -37,6 +37,7 @@ func hit_process(data):
 			SoundQueue.play("res://Balls/Fighters/Dave/Dave-Explosion-Extra-SFX.mp3")
 			danger_zone.detect_tick()
 			boom.play("Boom",0)
+			boom.reset_section()
 			meter_manager.set_meter(70)
 			
 	#elif attacker==ball:
@@ -52,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		after_imager.duration =(0.07+0.5*pow(meter_manager.scale_value(),1.2))
 	else:
 		after_imager.active=false
-	sc.set_base_stat("Mood.trigger_chance",0.2+0.2*(pow(meter_manager.scale_value(),2)))
+	sc.set_base_stat("Mood.trigger_chance",0.2+0.3*(pow(meter_manager.scale_value(),2)))
 	sc.set_base_stat("ContactDamager.crit_chance",max_crit_chance*(pow(meter_manager.scale_value(),3.5)))
 	sc.set_base_stat("ContactDamager.contact_damage",3+round(bonus_damage*(pow(meter_manager.scale_value(),1))))
 	if !countering:

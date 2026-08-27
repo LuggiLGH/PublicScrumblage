@@ -6,7 +6,7 @@ extends BehaviourScript
 
 var swingval :float= 9
 var counter:float=0.0
-var dmg:int=10
+var dmg:int=8
 var self_knockbak_amount = 200
 var knockbak_amount = 350
 var boost_amount=0.8
@@ -19,7 +19,7 @@ var drain_counter=0.0
 
 var okina:BallBodyBase=null
 var portal_list:Array
-var enabled = true
+var enabled = false
 var full:bool=false
 
 func _ready():
@@ -69,12 +69,7 @@ func _physics_process(delta):
 		return
 	scrape_sfx.set_delay(0.5-0.42*pow(swing_scale(),0.2))
 	
-	
-	swing_cd+=20*delta
-	if swing_cd>=100:
-		swing()
-		swing_cd=0
-	cd.value=swing_cd
+	cd.value=100-%MeterManager.scale_value()*100
 	
 	# teleport
 	if enabled==false:
@@ -93,30 +88,30 @@ func _physics_process(delta):
 func swing():
 	rotater.set_a_velocity(-sign(rotater.get_a_velocity())*(swingval))
 	
-	ball.set_velocity(ball.get_velocity().normalized()*(ball.get_velocity().length()+525))
+	#ball.set_velocity(ball.get_velocity().normalized()*(ball.get_velocity().length()+525))
 	sc.set_base_stat("Ball.bounce_speed_boost",0.0)
-	cd.value=swing_cd
 	await delay(0.7)
 	sc.set_base_stat("Ball.bounce_speed_boost",260)
 
 @onready var cpu_particles_2d = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/SparkleBase"
 
-var swing_cd:float=0.0
 
 func teleported():
 	sc.set_base_stat("HitProcessor.immune",true)
 	
 	swing()
-	var dir = Global.dir_closest_ball(ball)
-	if dir==Vector2(0,0):
-		dir =Global.get_random_direction()
-	ball.set_velocity(dir*ball.get_velocity().length())
+	#var dir = Global.dir_closest_ball(ball)
+	#if dir==Vector2(0,0):
+		#dir =Global.get_random_direction()
+	#ball.set_velocity(dir*ball.get_velocity().length())
 
 func swing_scale():
 	#print(rotater.get_a_velocity())
 	return min(1.0,abs(abs(rotater.get_a_velocity())-abs(rotater.rotation_rate))/swingval)
 
 func teleport(thing):
+	if !meter_manager.is_full():
+		return
 	var valid_list= []
 	for i in portal_list:
 		if i!=ball:
@@ -129,9 +124,11 @@ func teleport(thing):
 	if exit==null:
 		return
 	if thing==okina:
-		exit.behaviour_script.deactivate(85)
+		exit.behaviour_script.deactivate(0)
+		deactivate(0)
 	else:
 		exit.behaviour_script.deactivate(75)
+		deactivate(75)
 	await get_tree().physics_frame
 	thing.global_position=exit.global_position
 	SoundQueue.play("res://Sounds/video-game-fx-shot-portal-crossing-4.wav",0.7,0.6)

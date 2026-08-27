@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_rg53j"]
 [ext_resource type="Shader" uid="uid://bnens4yxg7kjx" path="res://Assets/BlackHole.gdshader" id="11_2535l"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="12_rldao"]
+[ext_resource type="AudioStream" uid="uid://yulw42x0crxl" path="res://Balls/Fighters/T7/Super/brass_loop.wav" id="13_rldao"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -177,12 +178,18 @@ shape = SubResource("CircleShape2D_ccef2")
 debug_color = Color(0, 0.5950001, 0.7, 0)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=73079519]
+light_mask = 0
 material = SubResource("ShaderMaterial_yeiif")
 offset_left = -383.0
 offset_top = -382.0
 offset_right = 374.0
 offset_bottom = 375.0
 texture = ExtResource("12_rldao")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=121140120]
+unique_name_in_owner = true
+stream = ExtResource("13_rldao")
+bus = &"SoundEffect"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="WeaponHitbox" to="WeaponHitbox" method="_on_area_entered"]
