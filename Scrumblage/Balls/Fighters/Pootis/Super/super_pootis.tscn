@@ -511,7 +511,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_senxe")
-ball_scale = 1.7
+ball_scale = 1.5
 velocity = 200.0
 bounce_speed_boost = 150.0
 normalizer_speed_down = 30.0
@@ -539,7 +539,7 @@ gain_rate = 1.5
 
 [node name="GainHurt" type="Node" parent="MrPootisScript" unique_id=1343625610 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("6_7hen4")
-multiplier = 1.2
+multiplier = 2.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="BounceShaker" type="Node" parent="MrPootisScript" unique_id=1133287753]

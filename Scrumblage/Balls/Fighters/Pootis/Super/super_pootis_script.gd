@@ -8,7 +8,7 @@ func _ready() -> void:
 	deactivate_hitboxes()
 	charge_slowdown=35
 	upjump=1200
-	g_dmg=15
+	g_dmg=10
 	boom_dmg=4
 	charge_resist=0.01
 
@@ -65,6 +65,8 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	if HitstopManager.hitstopped:
 		return
+	
+	sc.set_base_stat("Ball.ball_scale",lerp(sc.get_stat("Ball.ball_scale"),target_scale,delta*4))
 	sc.set_base_stat("Squash.monitoring", ball.get_velocity().y>0.0 and grappling)
 
 
@@ -129,13 +131,16 @@ func activate_hitboxes():
 func deactivate_hitboxes():
 	sc.set_base_stat("FistHitbox.active",false)
 
+var target_scale = 1.5
 func charge():
 	super()
 	ball.add_to_group("AntiStatus")
 	
 	sc.set_base_stat("Ball.mass",9)
+	target_scale=1.8
 
 func uncharge():
 	super()
+	target_scale=1.5
 	sc.set_base_stat("Ball.mass",4)
 	

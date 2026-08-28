@@ -1,1 +1,0 @@
-res://Teams/team.gd

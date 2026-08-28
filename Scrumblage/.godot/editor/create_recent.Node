@@ -1,14 +1,4 @@
-GPUParticles2D
-Node
-CollisionShape2D
-CollisionPolygon2D
-Sprite2D
 AnimationPlayer
-AudioStreamPlayer
-Label
-AnimationTree
-ColorRect
-CanvasLayer
-RemoteTransform2D
+AnimatedSprite2D
+Sprite2D
 Node2D
-TextureRect
