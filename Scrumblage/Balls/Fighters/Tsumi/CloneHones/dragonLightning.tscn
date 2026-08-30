@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_jxn1j"]
 [ext_resource type="Script" uid="uid://c1uovqji51lrw" path="res://Balls/Fighters/Hones/Hones_End/dragons/lightning/dragonLightning_script.gd" id="2_8to1t"]
-[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_rhjk2"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_mwwnq"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_1ag4f"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_nh01u"]
@@ -80,11 +79,6 @@ ball_collide = false
 
 [node name="dragonScript" type="Node" parent="." unique_id=1538254061]
 script = ExtResource("2_8to1t")
-
-[node name="HitProcessor" type="Node" parent="." unique_id=2121608133 node_paths=PackedStringArray("ball")]
-script = ExtResource("3_rhjk2")
-ball = NodePath("..")
-knockback_scale = 0.0
 
 [node name="Visuals" type="Node2D" parent="." unique_id=487229136 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_mwwnq")

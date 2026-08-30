@@ -2,17 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_d20db"]
 [ext_resource type="Script" uid="uid://cvsbrhygoj25i" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/frozenHydra_script.gd" id="2_peaxx"]
-[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_cwt7y"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_oh8je"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_bk2ja"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_l6bdx"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="8_83ofx"]
 [ext_resource type="Texture2D" uid="uid://bsphxq1vlo03x" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/hydraAfterImage.png" id="8_ggyyn"]
 [ext_resource type="Texture2D" uid="uid://co81bp8sfiq66" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/frozenHydraTeam.png" id="8_peaxx"]
+[ext_resource type="Script" uid="uid://bawroy2ih2tpf" path="res://GameStuff/animated_team_color.gd" id="9_6spsp"]
+[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://GameStuff/animated_skin_swapper.gd" id="9_83ofx"]
 [ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="11_gfp4q"]
 [ext_resource type="Texture2D" uid="uid://oyuvmoy7e22v" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/frozenHydra.png" id="12_ggyyn"]
-[ext_resource type="Script" uid="uid://dsavj3xa7hvxo" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/team_hdra.gd" id="14_pkb85"]
-[ext_resource type="Script" uid="uid://b4ook1y3chhh5" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/hydra_sprite.gd" id="16_mxp31"]
 [ext_resource type="AudioStream" uid="uid://ej8x5lfpxxqf" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/hydraCharge.ogg" id="17_mxp31"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -49,11 +48,6 @@ ball_collide = false
 
 [node name="dragonScript" type="Node" parent="." unique_id=1538254061]
 script = ExtResource("2_peaxx")
-
-[node name="HitProcessor" type="Node" parent="." unique_id=2121608133 node_paths=PackedStringArray("ball")]
-script = ExtResource("3_cwt7y")
-ball = NodePath("..")
-knockback_scale = 0.0
 
 [node name="Visuals" type="Node2D" parent="." unique_id=487229136 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_oh8je")
@@ -93,7 +87,7 @@ color_ramp = SubResource("Gradient_awwjl")
 texture = ExtResource("8_peaxx")
 hframes = 2
 vframes = 2
-script = ExtResource("14_pkb85")
+script = ExtResource("9_6spsp")
 ball = NodePath("../..")
 visuals = NodePath("..")
 
@@ -104,11 +98,12 @@ ball = NodePath("../..")
 [node name="Default" type="Node2D" parent="Visuals" unique_id=1803251557]
 script = ExtResource("11_gfp4q")
 
-[node name="Default" type="Sprite2D" parent="Visuals/Default" unique_id=1623512055]
+[node name="Default" type="Sprite2D" parent="Visuals/Default" unique_id=1623512055 node_paths=PackedStringArray("ball")]
 texture = ExtResource("12_ggyyn")
 hframes = 2
 vframes = 2
-script = ExtResource("16_mxp31")
+script = ExtResource("9_83ofx")
+ball = NodePath("../../..")
 
 [node name="Hurt" type="Node2D" parent="Visuals" unique_id=19356701]
 visible = false
