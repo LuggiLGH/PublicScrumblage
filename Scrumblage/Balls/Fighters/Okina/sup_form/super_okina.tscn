@@ -10,18 +10,19 @@
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="6_dq00l"]
 [ext_resource type="Texture2D" uid="uid://cmwr62ef5iyby" path="res://Balls/Fighters/Okina/Okina_Default.png" id="7_oxnvh"]
 [ext_resource type="Texture2D" uid="uid://bpqktqdhmlqxi" path="res://Balls/Fighters/Okina/Beach_Okina_Default.png" id="8_iecex"]
-[ext_resource type="Texture2D" uid="uid://fbop0p0fkvm3" path="res://Balls/Fighters/Okina/Beach_Okina_flower_hurt.png" id="9_d5ixy"]
-[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="10_38yco"]
-[ext_resource type="Texture2D" uid="uid://bc3mdxgfj7r8n" path="res://Balls/Fighters/Okina/Okina_Hurt.png" id="11_opou2"]
+[ext_resource type="Texture2D" uid="uid://bwqrcek2giabp" path="res://Balls/Fighters/Okina/sup_form/Sprites/superOkinaDefault.png" id="9_dq00l"]
+[ext_resource type="Texture2D" uid="uid://bkdl2egnpn5o1" path="res://Balls/Fighters/Okina/sup_form/Sprites/superOkinaHurt.png" id="11_6sk4k"]
 [ext_resource type="Texture2D" uid="uid://ckmtstfti7ty0" path="res://Balls/Fighters/Okina/Beach_Okina_Hurt_2.png" id="12_t8qmr"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="13_muxrg"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="14_t1vp0"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="15_e01iq"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="16_7f7qj"]
-[ext_resource type="Texture2D" uid="uid://bbke5k1qk4qvy" path="res://Balls/Fighters/Okina/Okina_Sword.png" id="17_j1akp"]
+[ext_resource type="Texture2D" uid="uid://cbp7l1y41cwgo" path="res://Balls/Fighters/Okina/sup_form/Sprites/superokina_sword_INACTIVE.png" id="17_08vfx"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="18_rvuem"]
 [ext_resource type="Texture2D" uid="uid://cd13syvlemmuk" path="res://Balls/Fighters/Okina/Beach_Okina_sword_weapon_concretepillar_headass.png" id="19_vtcvv"]
 [ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="20_mxdw7"]
+[ext_resource type="Texture2D" uid="uid://1hsos7p0r7pb" path="res://Balls/Fighters/Okina/sup_form/Sprites/sword_active.png" id="20_r7dd1"]
+[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://GameStuff/animated_skin_swapper.gd" id="21_6sk4k"]
 [ext_resource type="Texture2D" uid="uid://bpausigd8vnbt" path="res://Assets/Star.png" id="21_i70pj"]
 [ext_resource type="Texture2D" uid="uid://ch0e8ij85ugby" path="res://Balls/Fighters/Okina/Beach_Okina_barnacle_particle.png" id="22_510bx"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="23_kd55r"]
@@ -183,30 +184,16 @@ shape = SubResource("CircleShape2D_0xm2m")
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("7_oxnvh")
+texture = ExtResource("9_dq00l")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("8_iecex")
 })
 
-[node name="Sprite2D" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=76039529 node_paths=PackedStringArray("ball")]
-visible = false
-position = Vector2(87.27272, -89.090904)
-texture = ExtResource("9_d5ixy")
-script = ExtResource("10_38yco")
-ball = NodePath("../../../..")
-
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-texture = ExtResource("11_opou2")
+texture = ExtResource("11_6sk4k")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("12_t8qmr")
 })
-
-[node name="Sprite2D" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="0" unique_id=867182889 node_paths=PackedStringArray("ball")]
-visible = false
-position = Vector2(75.97187, -85.454544)
-texture = ExtResource("9_d5ixy")
-script = ExtResource("10_38yco")
-ball = NodePath("../../../..")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -240,8 +227,20 @@ position = Vector2(349, -41)
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
 position = Vector2(175.99997, 0)
 rotation = 1.5707964
-texture = ExtResource("17_j1akp")
+texture = ExtResource("17_08vfx")
 script = ExtResource("18_rvuem")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("19_vtcvv")
+})
+
+[node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=394199516 node_paths=PackedStringArray("ball")]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(175.99997, 0)
+rotation = 1.5707964
+texture = ExtResource("20_r7dd1")
+hframes = 4
+script = ExtResource("21_6sk4k")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("19_vtcvv")
