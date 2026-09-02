@@ -1,8 +1,10 @@
 extends BehaviourScript
 @onready var rotater:Rotater = $"../Rotater"
 @onready var meter_manager = $"../MeterManager"
-@onready var health_manager = $"../HealthManager"
+#@onready var health_manager = $"../HealthManager"
 @onready var scrape_sfx: Node = $ScrapeSfx
+@onready var default_2: Sprite2D = $"../Visuals/Default/Default2"
+@onready var weapon_2: Sprite2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon2"
 
 var swingval :float= 9
 var counter:float=0.0
@@ -30,6 +32,7 @@ func _ready():
 	meter_manager.meter_full.connect(activate)
 	await get_tree().physics_frame
 	scrape_sfx.trigger.connect(sfx_scrape)
+	$"../Visuals/Warp".emitting = true
 	#update_sword()
 
 @onready var summer_base: GPUParticles2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BarnacleBase"
@@ -57,7 +60,8 @@ func _physics_process(delta):
 	sc.set_base_stat("HitboxDamager.self_knockback",max(25,int(self_knockbak_amount*swing_scale())))
 	
 	sc.set_base_stat("HitboxDamager.crit_chance",0.12*pow(swing_scale(),2))
-
+	weapon_2.modulate.a = swing_scale()
+	default_2.modulate.a = swing_scale()
 	#sc.set_base_stat("ClashBouncer.projectile_deflecter",swing_scale()>10.75)
 	sc.set_base_stat("ClashBouncer.ignore_clash",dmg_calc>1)
 	weapon.modulate = lerp(Color.WHITE,Color.RED,swing_scale())

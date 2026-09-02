@@ -3,12 +3,17 @@ extends "res://Balls/Fighters/Okina/okina_script.gd"
 
 # soul okina can't clash and does half the damage
 # soul okina appears when the meter fills up after the first portal spawn
+@onready var weapon_2: Sprite2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon2"
 
 const BXTRA_SOUL_OKINA = preload("uid://0ik0ktb8llj5")
 var first_portal : bool = true
 var soulkina_spawned : bool = false
 
 signal trigger_soul_swing
+
+func _ready():
+	super()
+	weapon_2.modulate.a = 0.0
 
 func take_dmg(data):
 	var attacker = data["ATTACKER"]
@@ -26,6 +31,10 @@ func swing():
 	super()
 	await delay(0.5)
 	trigger_soul_swing.emit()
+
+func _physics_process(delta):
+	super(delta)
+	weapon_2.modulate.a = swing_scale()
 
 func portal():
 	meter_manager.clear_meter()
