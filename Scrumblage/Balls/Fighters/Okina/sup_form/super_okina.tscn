@@ -346,7 +346,7 @@ texture = ExtResource("30_ero0k")
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="3" unique_id=794553254]
 modulate = Color(0.9607843, 0.9882353, 0.73333335, 1)
-text = "At full meter, summons her Soul. Soul Okina counts as a portal with a very low cooldown."
+text = "At full meter, summons her Soul. Pure Soul Okina counts as a portal with a very low cooldown."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Okina"

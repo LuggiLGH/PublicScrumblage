@@ -60,8 +60,8 @@ func _physics_process(delta):
 	sc.set_base_stat("HitboxDamager.self_knockback",max(25,int(self_knockbak_amount*swing_scale())))
 	
 	sc.set_base_stat("HitboxDamager.crit_chance",0.12*pow(swing_scale(),2))
-	weapon_2.modulate.a = swing_scale()
-	default_2.modulate.a = swing_scale()
+	#weapon_2.modulate.a = swing_scale()
+	#default_2.modulate.a = swing_scale()
 	#sc.set_base_stat("ClashBouncer.projectile_deflecter",swing_scale()>10.75)
 	sc.set_base_stat("ClashBouncer.ignore_clash",dmg_calc>1)
 	weapon.modulate = lerp(Color.WHITE,Color.RED,swing_scale())
@@ -91,11 +91,21 @@ func _physics_process(delta):
 
 func swing():
 	rotater.set_a_velocity(-sign(rotater.get_a_velocity())*(swingval))
+	weapon_2.modulate.a = 1.0
+	default_2.modulate.a = 1.0
 	
 	#ball.set_velocity(ball.get_velocity().normalized()*(ball.get_velocity().length()+525))
 	sc.set_base_stat("Ball.bounce_speed_boost",0.0)
 	await delay(0.7)
 	sc.set_base_stat("Ball.bounce_speed_boost",260)
+	
+	await delay(0.8)
+	var star_fade_tween : Tween
+	if star_fade_tween:
+		star_fade_tween.kill()
+	star_fade_tween = create_tween()
+	star_fade_tween.tween_property(weapon_2, "modulate:a", 0.0, 1.0).set_trans(Tween.TRANS_CUBIC)
+	star_fade_tween.parallel().tween_property(default_2, "modulate:a", 0.0, 1.0)
 
 @onready var cpu_particles_2d = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/SparkleBase"
 
