@@ -15,7 +15,8 @@ func _ready():
 	star_res = preload("res://Balls/Fighters/Hanate/Super/StarstormSUPER.tscn")
 	shootPart_res = preload("res://Balls/Fighters/Hanate/Particles/StarStormShootSUPER.tscn")
 	maxed = true
-
+	actual_gain_rate = autogain.gain_rate
+	
 func get_base_stats():
 	super()
 	base_bounce_speed_boost = sc.get_stat("Ball.bounce_speed_boost")
@@ -58,7 +59,7 @@ func cutter() -> void:
 	sc.set_base_stat("Ball.bounce_speed_boost",0)
 	
 	autogain.enabled=true
-	autogain.gain_rate/=2
+	autogain.gain_rate = actual_gain_rate / 2
 	meter_manager.set_meter(0)
 	
 	$"../Visuals/Default".set_visual("Casting")
@@ -76,6 +77,7 @@ func cutter() -> void:
 		cutter_end()
 		return
 	
+	casting = true
 	sc.set_base_stat("ParryHitbox.active", false)
 	sc.set_base_stat("ParryBouncer.disable", true)
 	sc.set_base_stat("ParryBouncer.ignorable", true)
@@ -129,7 +131,8 @@ func shoot_cutters():
 func cutter_end() -> void:
 	$"../Visuals/Default".set_visual("Default")
 	active = false
-	autogain.gain_rate*=2
+	casting = false
+	autogain.gain_rate = actual_gain_rate
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".active = true
 	sc.set_base_stat("Ball.velocity",base_velocity)
 	sc.set_base_stat("Ball.bounce_speed_boost",base_bounce_speed_boost)
@@ -172,6 +175,7 @@ func scale(meter_scale: float) -> void:
 		upgrade_hits += 1
 		scale_label.text = str(upgrade_hits)
 		autogain.gain_rate += 0.75
+		actual_gain_rate += 0.75
 	
 	if upgrade_hits % upgrade_hit_count == 0 and !all_upgrades:
 		upgrade_spell()
