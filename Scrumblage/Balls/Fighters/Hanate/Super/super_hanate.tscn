@@ -53,6 +53,7 @@
 [ext_resource type="Texture2D" uid="uid://ffrb2wtimqt6" path="res://Balls/Fighters/Hanate/Super/Upgrade3.png" id="39_d5u6u"]
 [ext_resource type="Texture2D" uid="uid://b3pqejcdi6fre" path="res://Balls/Fighters/Hanate/Super/Upgrade4.png" id="40_gajus"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="40_vfp45"]
+[ext_resource type="AudioStream" uid="uid://cdv3wl2l2s0ch" path="res://Balls/Fighters/Hanate/Sounds/name_hanate_kern.wav" id="47_fjbcs"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -995,13 +996,8 @@ scale_amount_max = 1.2
 scale_amount_curve = SubResource("Curve_mbnqn")
 color_ramp = SubResource("Gradient_j8xia")
 
-<<<<<<< Updated upstream
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=877556760]
 polygon = PackedVector2Array(-20.04, -87, 8.959999, -2, -19.04, 91, -48.04, 66, -46.04, -68)
-=======
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=910781571]
-polygon = PackedVector2Array(-18.04, -77, 8.959999, -2, -16.04, 78, -46.04, 59, -44.04, -65)
->>>>>>> Stashed changes
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1079331193 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("29_qbt7r")

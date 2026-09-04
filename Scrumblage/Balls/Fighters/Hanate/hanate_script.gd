@@ -57,6 +57,8 @@ var initial_team: int = -1;
 @onready var base_rotation_rate: float = 6.0
 @onready var base_bounce_spin_boost: float = 10.0
 
+var actual_gain_rate : float = 10.0
+
 func _ready():
 	super()
 	ball.bounce_wall.connect(slam_check_wall)
@@ -171,6 +173,7 @@ func charge():
 
 	## Enable and set Hanate's contact damage
 	charging = true
+	casting = true
 	charged_at_time = Time.get_ticks_msec()
 	charge_time = 1.2
 	
@@ -404,7 +407,7 @@ func starstorm():
 	active = true
 	
 	autogain.enabled=true
-	autogain.gain_rate/=2.0
+	autogain.gain_rate = actual_gain_rate / 2.0
 	meter_manager.set_meter(0)
 	
 	sc.set_base_stat("Ball.velocity",130)
@@ -435,6 +438,7 @@ func starstorm():
 	
 	await delay(0.2)
 	
+	casting = true
 	sc.set_base_stat("ClashBouncer.ignorable", true)
 	starstorming = true
 	shoot()
@@ -504,7 +508,8 @@ func shoot_end():
 	sc.set_base_stat("Ball.velocity",base_velocity)
 	active = false
 	starstorming = false
-	autogain.gain_rate*=2.0
+	casting = false
+	autogain.gain_rate = actual_gain_rate
 	#autogain.enabled=true
 	$"../Visuals/Default".set_visual("Default")
 	sc.set_base_stat("Rotater.locked",false)
@@ -597,8 +602,7 @@ func hit_process(data):
 			#if victim.stat_controller.get_stat("HealthManager.health") <= 0:
 				#return
 	## If hit someone with the weapon and dealt at least one damage while also not currently casting spells, scale
-	## We now scale while casting spells ( && !active) has been removed
-		if dmg >= 0.1 && type == ["WEAPON", "CRYSTAL"]: 
+		if dmg >= 0.1 && type == ["WEAPON", "CRYSTAL"] && !casting: 
 			## If the main opponent wasn't hit, only gain partial scaling
 			if meter_scale<1: partial_scale(meter_scale)
 			else: 
@@ -659,6 +663,7 @@ func scale(meter_scale: float) -> void:
 		%BeamGather.amount += 1
 	# Faster Meter Gain
 		autogain.gain_rate += 1
+		actual_gain_rate += 1
 	# Starstorm Scaling
 		shoot_delay -= (0.1 / max_stacks)
 		# Every 3 hits, increase star count by 1
@@ -674,6 +679,7 @@ func scale(meter_scale: float) -> void:
 		maxed = true
 
 		autogain.gain_rate = 25
+		actual_gain_rate = 25
 		
 		%HanateShine.emitting = true
 		SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)
@@ -691,7 +697,7 @@ func scale(meter_scale: float) -> void:
 		
 		lazer_area.tick_wait = 0.08
 		star_count += 1
-		
+
 ## Recolors all of Hanate's particles (and other effects) based on the skin
 func particle_recolorer() -> void:
 	if ball.skin == "Summer":
@@ -732,4 +738,8 @@ func particle_recolorer() -> void:
 		max_stack_color = Color.PALE_GREEN
 		shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShoot-Halloween.tscn")
 		
-	print("recolored particles for " + ball.skin)
+	if ball.skin == "Slime":
+		ball.bounce_sfx = "res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav"
+		kissed_texture = preload("uid://c3v8yajr0vyrd")
+		
+	print("applied cosmetic changes for " + ball.skin + " skin")
