@@ -33,7 +33,7 @@ var spells = {
 	"SEQUENCE":["3"]},
 	#
 	##MAGIC MISSILES STRONG
-	2:{"COST":30,
+	2:{"COST":20,
 	"CALLABLE":magic_missile_big,
 	"SEQUENCE":["3","3","3"]},
 	
@@ -53,9 +53,9 @@ var spells = {
 	#"SEQUENCE":["3","3"]},
 	#
 	###FREEZE
-	6:{"COST":70,
-	"CALLABLE":snowgrave,
-	"SEQUENCE":["5","4","1","5","2","2","5","1","5"]},
+	#6:{"COST":70,
+	#"CALLABLE":snowgrave,
+	#"SEQUENCE":["5","4","1","5","2","2","5","1","5"]},
 	##
 	####Sword small
 	7:{"COST":10,
@@ -167,7 +167,7 @@ func flame_loop():
 		new_missile2.global_position=holder2.global_position
 		new_missile2.set_velocity(initial_velocity*Vector2.RIGHT.rotated(deg_to_rad(holder2.global_rotation_degrees+rot_offset2)))
 	
-		await delay(0.03 - 0.015 * (1.0-health_manager.health_scale()))
+		await delay(0.04 - 0.02 * (1.0-health_manager.health_scale()))
 	
 
 func snowgrave():
@@ -199,7 +199,7 @@ func black_hole_spell():
 
 func magic_missile_small():
 	
-	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.6)
+	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.4)
 	spelling=true
 	#for i in range(int(1 + 3*(1-health_manager.health_scale()))):
 	_spawn_missile(0.0,weapon_holder)
@@ -211,11 +211,11 @@ func magic_missile_small():
 func magic_missile_big():
 	spelling=true
 	
-	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.6)
+	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.4)
 	_spawn_missile(-5.0,weapon_holder)
 	_spawn_missile(-10.0,weapon_holder)
 	await delay(0.25)
-	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.6)
+	SoundQueue.play("res://Sounds/melodic-synth-spell.wav",1,0.4)
 	_spawn_missile(5.0,weapon_holder)
 	_spawn_missile(10.0,weapon_holder)
 	

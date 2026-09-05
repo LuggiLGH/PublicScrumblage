@@ -22,7 +22,10 @@ class_name HitProcessor
 
 ## Scale damage ball takes
 ## Less that 1 counts as damage resistance
-@export var damage_scale:float=1.0
+@export var damage_scale:float=1.0:
+	set(val):
+		damage_scale=val
+		set_damage_scale.emit(damage_scale)
 
 ## Scale the knockback force they recieve
 @export var knockback_scale:float=1.0

@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://dqosfejnd31ja" path="res://Balls/Fighters/Somnia/sup_form/super_somnia_script.gd" id="2_agjti"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_td7n8"]
 [ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_knpw0"]
-[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="5_ojkvk"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_50w0k"]
 [ext_resource type="PackedScene" uid="uid://csci2dfu7cv2n" path="res://Balls/Components/after_imager_sb.tscn" id="6_56fts"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_xahbf"]
@@ -61,6 +60,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_agjti")
 ball_scale = 1.1
+groups = Array[String](["Main", "Super"])
 velocity = 550.0
 bounce_speed_boost = 400.0
 
@@ -70,7 +70,7 @@ script = ExtResource("2_agjti")
 [node name="Autogain" type="Node" parent="SomniaScript" unique_id=2024673706 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_td7n8")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 10.0
+gain_rate = 12.5
 
 [node name="AfterImager" type="Node" parent="SomniaScript" unique_id=1860450248 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_knpw0")
@@ -82,10 +82,6 @@ shrink_scale = 0.01
 duration = 1.0
 starting_a = 1.0
 ending_a = 1.0
-
-[node name="GainHit" type="Node" parent="SomniaScript" unique_id=1914710767 node_paths=PackedStringArray("meter_manager")]
-script = ExtResource("5_ojkvk")
-meter_manager = NodePath("../../MeterManager")
 
 [node name="AfterImagerSB" parent="SomniaScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("6_56fts")]
 ball = NodePath("../..")
@@ -296,9 +292,6 @@ offset_right = 610.684
 offset_bottom = 1470.9214
 scale = Vector2(1.155, 1.155)
 texture = ExtResource("31_37420")
-
-[node name="WhiteFlash" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect/SuperFormRect" index="0" unique_id=594661801]
-modulate = Color(1, 1, 1, 0)
 
 [node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/DefaultFormRect/SuperFormRect" index="1" unique_id=140278074]
 position = Vector2(498.31567, 902.0429)

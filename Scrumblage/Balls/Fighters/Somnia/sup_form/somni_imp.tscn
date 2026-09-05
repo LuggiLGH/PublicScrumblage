@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://ca2h6bjisgqg3" path="res://Balls/Fighters/Somnia/sup_form/scrumblage_employees_knife.png" id="14_lc7u3"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="15_j81qc"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="16_apvve"]
+[ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="17_apvve"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
 friction = 0.0
@@ -127,6 +128,10 @@ shape = ExtResource("16_apvve")
 script = ExtResource("9_c6xf1")
 hitprocessor = NodePath("../HitProcessor")
 max_health = 7.0
+
+[node name="Decrease" type="Node" parent="HealthManager" unique_id=704606162]
+script = ExtResource("17_apvve")
+drain_per_second = 1.25
 
 [node name="Silly" parent="." unique_id=596282620 node_paths=PackedStringArray("ball") instance=ExtResource("11_rhlin")]
 ball = NodePath("..")

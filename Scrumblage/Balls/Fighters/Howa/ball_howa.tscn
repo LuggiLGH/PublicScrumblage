@@ -323,7 +323,7 @@ color_ramp = SubResource("GradientTexture1D_hanq7")
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rby1w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rby1w"]
-radius = 335.7629
+radius = 342.8839
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
@@ -619,9 +619,9 @@ script = ExtResource("17_15o38")
 ball = NodePath("../../../..")
 id = "Sword"
 damage = 3.0
-directional_strength = 0.7
+knockback = 30.0
+directional_strength = 0.5
 self_knockback = 0.0
-crit_chance = 0.0
 hitstop_scale = 0.0
 stat_name = "HitboxDamagerSoul"
 

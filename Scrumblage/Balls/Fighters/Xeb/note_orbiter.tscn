@@ -7,9 +7,9 @@
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="4_wcdxt"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="6_cpxq5"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="7_lm06x"]
+[ext_resource type="Texture2D" uid="uid://soxvrhbfl0iu" path="res://Balls/Fighters/Xeb/Xeb_Note.png" id="8_1v3sr"]
 [ext_resource type="Script" uid="uid://dnr5sjumah302" path="res://Balls/Effects/AntiRotateOrbiter.gd" id="8_tou26"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="10_qogot"]
-[ext_resource type="Texture2D" uid="uid://cshaeh3rsgqsk" path="res://Balls/Fighters/Phil/shield.png" id="11_w122r"]
 [ext_resource type="Texture2D" uid="uid://dxua7vpwpknhx" path="res://Balls/Fighters/Phil/summershield.png" id="12_5cbhu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mv40s"]
@@ -17,10 +17,10 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mv40s"]
-radius = 51.0392
+radius = 37.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6f1o7"]
-radius = 48.04165
+radius = 36.013885
 
 [node name="MusicNote" type="RigidBody2D" unique_id=598568445]
 collision_layer = 0
@@ -84,7 +84,8 @@ visible = false
 hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("11_w122r")
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_1v3sr")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("12_5cbhu")
 })

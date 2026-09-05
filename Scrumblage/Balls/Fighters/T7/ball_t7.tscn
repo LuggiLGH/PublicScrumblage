@@ -238,7 +238,9 @@ offset_right = 779.0
 offset_bottom = 286.0
 scale = Vector2(0.35, 0.35)
 fill_mode = 4
+texture_under = ExtResource("18_jpon5")
 texture_progress = ExtResource("18_jpon5")
+tint_under = Color(0.14117648, 0.16078432, 0.2627451, 1)
 tint_progress = Color(0.29803923, 0.7019608, 0.4862745, 1)
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]

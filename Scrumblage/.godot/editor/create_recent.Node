@@ -1,4 +1,9 @@
-AnimationPlayer
-AnimatedSprite2D
+Label
+Node
 Sprite2D
+RemoteTransform2D
+AudioStreamPlayer
+AnimationPlayer
+CollisionPolygon2D
 Node2D
+AnimatedSprite2D

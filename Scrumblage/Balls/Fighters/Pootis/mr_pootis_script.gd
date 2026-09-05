@@ -19,18 +19,20 @@ func crit_check(vall):
 var charge_time:float=0.0
 var can_crit:bool=true
 
-var extra_gain = 3
+var extra_gain = 1.5
+var bonus_h_gain = 1.2
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
 	%MeterAutogain.gain_rate = 1.5 + extra_gain*(1.0-%HealthManager.health_scale())
+	%GainHurt.multiplier = 1.2 + bonus_h_gain * (1.0-%HealthManager.health_scale())
 	if charging:
 		sc.set_base_stat("Ball.bounce_speed_boost",ball.get_velocity().length())
 		if !super_charging:
 			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1.2)))
 			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.5)))
 			if can_crit:
-				sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,4.5))
+				sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,3))
 			else:
 				sc.set_base_stat("ContactDamager.crit_chance",0)
 		else:
@@ -218,7 +220,7 @@ func grapple_damage(victim):
 				"CRIT_MULTIPLIER":1,
 				"TYPE":["EXPLOSION"],
 				"SFX":"",
-				"ID":"VEEGRAPPLE"}
+				"ID":"POOGRAPPLE"}
 	EventManager.hit.emit(data_dict)
 
 @onready var super_boom: Hitbox = $"../SuperBoom"

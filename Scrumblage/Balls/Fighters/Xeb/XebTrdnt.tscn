@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="7_x2fda"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="8_sx28p"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="9_e0a0r"]
+[ext_resource type="Texture2D" uid="uid://4ssrqpubcx52" path="res://Balls/Fighters/Xeb/Xeb_Lantern.png" id="11_ohk65"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -57,8 +58,8 @@ scale = Vector2(1, 1)
 texture = null
 
 [node name="ThrownWeapon" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=455583155 node_paths=PackedStringArray("ball")]
-position = Vector2(-87.04001, -1)
-scale = Vector2(0.5097303, 0.8)
+position = Vector2(-70.00001, -1)
+rotation = 0.7853982
 texture = ExtResource("3_ylc7d")
 script = ExtResource("4_ohk65")
 ball = NodePath("../../../..")
@@ -109,11 +110,23 @@ cleave = true
 ignore_clash = true
 ignorable = true
 
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Visuals" unique_id=737604655]
+position = Vector2(-193, 0)
+remote_path = NodePath("../../Lantern")
+update_rotation = false
+update_scale = false
+
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
 script = ExtResource("6_ylc7d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
 shape = SubResource("CircleShape2D_75wk7")
+
+[node name="Lantern" type="Sprite2D" parent="." unique_id=1832251705]
+position = Vector2(-193, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("11_ohk65")
+offset = Vector2(0, 70)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Visuals/Scaler/PickupArea" to="Visuals/Scaler/PickupArea" method="_on_area_entered"]

@@ -1,15 +1,23 @@
 extends BehaviourScript
+
 @onready var meter_manager = $"../MeterManager"
 const BLACKPOOL = preload("uid://bwy8pgobgedg7")
 @onready var detector = $"../Detector"
 
 var duration:float=7.5
+var log_entity:Array
 
 func _ready():
 	super()
 	void_duration.text=str(duration)
-	
+	%Loop.trigger.connect(pool_dmg)
 
+func pool_dmg():
+	for i in log_entity:
+		print(i.name)
+		StatusEffectManager.set_effect(ball,i,"SHATTER",1)
+	log_entity.clear()
+	
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -80,11 +88,9 @@ func create_pool():
 	meter_gain_rate=base_gain_rate
 	
 	SoundQueue.play("res://Sounds/dark-techno-fx-dark-shot.wav",1,0.65)
-	var new_pool = BLACKPOOL.instantiate()
+	var new_pool = spawn_thing(BLACKPOOL)
 	new_pool.global_position=ball.global_position
-	new_pool.ball=ball
-	new_pool.duration = duration
-	ball.get_parent().add_child(new_pool)
+	new_pool.behaviour_script.duration = duration
 	ball.tree_exiting.connect(new_pool.queue_free)
 	duration+=2.5
 	void_duration.text=str(duration)

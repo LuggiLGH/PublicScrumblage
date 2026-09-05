@@ -65,14 +65,16 @@ func trigger_ability():
 	sc.set_base_stat("Hitbox.active",false)
 	sc.set_base_stat("HitboxDamagerSoul.hitstop_scale",1)
 	sc.set_base_stat("Ball.mass",9)
+	sc.set_base_stat("HitProcessor.immune",true)
 	sc.set_base_stat("Ball.velocity",100)
 	sc.set_base_stat("Rotater.rotation_rate",0.1)
-	sc.set_base_stat("Rotater.normalizer_rate",6)
+	sc.set_base_stat("Rotater.normalizer_rate",5)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0)
 	sc.set_base_stat("HitboxSoul.tick_wait",0.15)
 	sc.set_base_stat("HitboxDamagerSoul.damage",5)
+	sc.set_base_stat("HitboxDamagerSoul.knockback",0)
 	sc.set_base_stat("HitboxDamagerSoul.directional_strength",0.25)
-	rotater.adjust_a_velocity(21)
+	rotater.adjust_a_velocity(24)
 	minisword.visible=false
 	update_visuals()
 
@@ -86,10 +88,12 @@ func end_ability():
 	weapon_hitbox.visible=true
 	ability_sword.visible=false
 	soulsword.visible=true
+	sc.set_base_stat("HitProcessor.immune",false)
 	sc.set_base_stat("Mood.disabled",false)
 	sc.set_base_stat("Hitbox.active",true)
 	sc.set_base_stat("HitboxDamagerSoul.hitstop_scale",0)
 	sc.set_base_stat("Ball.mass",3)
+	sc.set_base_stat("HitboxDamager.knockback",30)
 	sc.set_base_stat("Ball.velocity",260)
 	sc.set_base_stat("Rotater.rotation_rate",0.5)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0)

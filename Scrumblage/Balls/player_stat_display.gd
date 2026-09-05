@@ -34,13 +34,20 @@ func _ready():
 	readied.emit()
 	EventManager.deleting_node.connect(deactivate)
 	
+	update_resistance(health_manager.hitprocessor.damage_scale)
+	
 func deactivate(node):
 	if node==ball:
 		box.deactivate()
 	
 	
 func update_resistance(value):
-	status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))
+	if value<1:
+		status_displayer.update_wide("res://Assets/Shield.png",int((1-value)*100))
+	elif value>1:
+		status_displayer.update_wide("res://Assets/ShieldBroken.png",int((value)*100))
+	else:
+		status_displayer.update_wide("res://Assets/Shield.png",0)
 
 func update_dodge_rate(value):
 	status_displayer.update_wide("res://Assets/Wing.png",int((value)*100))

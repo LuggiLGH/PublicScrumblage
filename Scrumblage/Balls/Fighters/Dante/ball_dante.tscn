@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_hhunl"]
 [ext_resource type="Script" uid="uid://custt1jkjdbef" path="res://Balls/Fighters/Dante/dante_script.gd" id="2_kq1fk"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_8wqwa"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_ethyr"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_6kqgs"]
 [ext_resource type="Texture2D" uid="uid://cck6to65kc3hh" path="res://Balls/Fighters/Dante/DanteMain.png" id="5_ipy4t"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_n0leo"]
@@ -57,6 +58,11 @@ script = ExtResource("3_8wqwa")
 id = "Contact"
 multiplier = 8.0
 meter_manager = NodePath("../../MeterManager")
+
+[node name="Loop" type="Node" parent="DanteScript" unique_id=195103307]
+unique_name_in_owner = true
+script = ExtResource("4_ethyr")
+delay_time = 0.15
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_6kqgs")

@@ -78,8 +78,9 @@ func update_rank_symbol():
 	rank_d.visible=current_rank==1
 
 func update_ranks_visuals():
-	rank_s.value=progress
-	rank_a.value=progress
-	rank_b.value=progress
-	rank_c.value=progress
-	rank_d.value=progress
+	if rank_s:
+		rank_s.value=progress
+		rank_a.value=progress
+		rank_b.value=progress
+		rank_c.value=progress
+		rank_d.value=progress

@@ -248,6 +248,7 @@ meter_manager = NodePath("../../MeterManager")
 gain_rate = 1.5
 
 [node name="GainHurt" type="Node" parent="MrPootisScript" unique_id=1343625610 node_paths=PackedStringArray("meter_manager")]
+unique_name_in_owner = true
 script = ExtResource("6_hcq3t")
 multiplier = 1.2
 meter_manager = NodePath("../../MeterManager")
@@ -438,7 +439,7 @@ dict_skin = Dictionary[String, Texture]({
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(444730092, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("35_tmres")
-name_text = "Mr. Pootis★"
+name_text = "Mr. Pootis"
 splasharts = {
 "Default": NodePath("TextureRect"),
 "Summer": NodePath("Summer")

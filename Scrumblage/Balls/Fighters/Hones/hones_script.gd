@@ -41,6 +41,7 @@ var canWarp = true
 var canSuperWarp = true
 
 signal critController(aggroBool)
+var last_warped:int=0
 
 var aggroMode = false
 var aggroModeController = false:
@@ -94,7 +95,11 @@ func hit_process(data:Dictionary):
 
 var clear_when_dragons_exist:bool=true
 func _physics_process(_delta: float) -> void:
-	
+	if spawn_list.size()>0 and clear_when_dragons_exist:
+		meter_manager.clear_meter()
+	if HitstopManager.hitstopped:
+		return
+	last_warped+=_delta
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
@@ -104,8 +109,6 @@ func _physics_process(_delta: float) -> void:
 	if meter_manager.meter >= meter_manager.max_meter && !isCastingSuper:
 		castSuper()
 	
-	if spawn_list.size()>0 and clear_when_dragons_exist:
-		meter_manager.clear_meter()
 
 func super_check(meter_value):
 	if meter_value >= 100 && !isCastingSuper && !isWarping:
@@ -168,6 +171,9 @@ func beginWarp(): # begins casting the warp, tween and everything
 	HitstopManager.set_histop(0.3)
 	
 func warp(enemy : BallBodyBase): #the actual teleport
+	if ball.process_mode==PROCESS_MODE_DISABLED:
+		return
+	last_warped=0
 	aggroModeController = true # begin critWindow
 	aggroMode = true
 	blade_afterimager.active=true
@@ -274,6 +280,8 @@ func shoot():
 	newd.global_position = $"../Look/Marker2D".global_position
 
 func dragonHit(amt: float, enemy : BallBodyBase, dragon):
+	#if last_warped<0.6:
+		#return
 	warp(enemy)
-	if dragon.team == ball.team:
-		meter_manager.gain_meter(amt)
+	#if dragon.team == ball.team:
+		#meter_manager.gain_meter(amt)

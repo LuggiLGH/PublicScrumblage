@@ -221,6 +221,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_gcxkb")
+groups = Array[String](["Main", "Super"])
 bounce_speed_boost = 320.0
 
 [node name="SuperTrail" type="CPUParticles2D" parent="." unique_id=2012300181]

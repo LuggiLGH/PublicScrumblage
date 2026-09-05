@@ -145,7 +145,6 @@ func grabbed() -> void:
 	awoken = false
 	sleeping = false
 	grabbbbb = true
-	sleep_buildup = 0.0
 
 
 func thrown() -> void:
@@ -168,15 +167,14 @@ func thrown() -> void:
 	awoken = true
 	sleeping = false
 	grabbbbb = false
-	sleep_buildup = 0.0
-
+	
 	await delay(0.01)
 	if awoken and is_instance_valid(ball):
 		sc.set_base_stat("Ball.ball_collide", true)
 		#if crit:
 			#sc.set_base_stat("ContactDamager.crit_chance", 1)
 
-
+var still_delay=0
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped or not is_instance_valid(ball):
 		return
@@ -184,6 +182,7 @@ func _physics_process(delta: float) -> void:
 	var vel_len = ball.get_velocity().length()
 
 	if awoken:
+		sleep_buildup += delta
 		var velocity_ratio := 0.0
 		if thrown_velocity > 0:
 			velocity_ratio = clamp(vel_len / thrown_velocity, 0.0, 1.0)
@@ -196,7 +195,6 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(progress):
 		progress.value = 100.0 * cd / cooldown
 
-	sleep_buildup += delta
 	cd += delta
 
 	if cd > cooldown and sleeping:
@@ -204,8 +202,10 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if awoken and not grabbbbb and vel_len < 500:
-		if sleep_buildup > max_buildup:
+		still_delay+=delta
+		if sleep_buildup > max_buildup and still_delay>0.5:
 			sleep()
 	else:
-		sleep_buildup = min(sleep_buildup,max_buildup-0.5)
+		still_delay=0
+
 var max_buildup=4

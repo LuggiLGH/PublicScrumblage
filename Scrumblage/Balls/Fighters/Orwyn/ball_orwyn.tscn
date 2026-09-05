@@ -398,8 +398,7 @@ metadata/_edit_use_anchors_ = true
 text = "ORWYN THE WIZARD"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
-text = "Gains mana from his Magic Missiles!
-Stronger spells cost more mana!
+text = "Magic Missiles give him mana. Stronger spells cost more mana!
 The lower his health, the quicker he casts!"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]

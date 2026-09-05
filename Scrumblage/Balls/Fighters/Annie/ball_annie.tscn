@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://c14gr1kww0tl3"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_7m3aw"]
+[ext_resource type="Script" uid="uid://1pmybc21v2jx" path="res://Balls/Fighters/Annie/annie_script.gd" id="2_cb2db"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_mfco2"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_mxp1g"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_dtb3v"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_mkrs5"]
+[ext_resource type="Texture2D" uid="uid://c6154u3pfqb5d" path="res://Balls/Fighters/Annie/annieDefault.png" id="7_xk1l0"]
+[ext_resource type="Texture2D" uid="uid://b1v7f8vqk72g1" path="res://Balls/Fighters/Annie/ACADEMY/annieDefautl_academy.png" id="8_5ql4d"]
+[ext_resource type="Texture2D" uid="uid://cdndhead4k4ls" path="res://Balls/Fighters/Annie/annieHurt.png" id="8_e1lq8"]
+[ext_resource type="Texture2D" uid="uid://ww0mysfk3lp1" path="res://Balls/Fighters/Annie/OFFICE/annie_normal_office.png" id="9_jof38"]
+[ext_resource type="Texture2D" uid="uid://gjlivhaie1um" path="res://Balls/Fighters/Annie/annie_hat.png" id="10_gdfvy"]
+[ext_resource type="Texture2D" uid="uid://ypgfw1vafu7s" path="res://Balls/Fighters/Annie/ACADEMY/annieHurt_academy.png" id="10_jempe"]
+[ext_resource type="Texture2D" uid="uid://cct8s8dxmulq6" path="res://Balls/Fighters/Annie/HALLOWEEN/annieDefault_halloween.png" id="10_mv013"]
+[ext_resource type="Texture2D" uid="uid://bl7imwaepjkji" path="res://Balls/Fighters/Annie/OFFICE/annie_hurt_office.png" id="12_gdfvy"]
+[ext_resource type="Texture2D" uid="uid://bdj7d8rkfsalp" path="res://Balls/Fighters/Annie/ACADEMY/annie_vs_academy.png" id="14_18j61"]
+[ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="15_xkvcx"]
+[ext_resource type="Texture2D" uid="uid://dm148b5j01yyr" path="res://Balls/Fighters/Annie/HALLOWEEN/annieHurt_halloween.png" id="15_y32in"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_ve5wa"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_w0nh8"]
+[ext_resource type="Texture2D" uid="uid://bsicw1efn3jdp" path="res://Balls/Fighters/Annie/OFFICE/annie_vs_office.png" id="18_jempe"]
+[ext_resource type="Texture2D" uid="uid://bkx28dncxmcy7" path="res://Balls/Fighters/Annie/annie_vs3.png" id="18_jof38"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_wkfms"]
+[ext_resource type="Texture2D" uid="uid://4to2chtdk7bt" path="res://Balls/Fighters/Annie/NOTES/musicnote1.png" id="20_clsf5"]
+[ext_resource type="AudioStream" uid="uid://0d377ppyhv7e" path="res://Balls/Fighters/Annie/name_annie.wav" id="20_gni4i"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="21_wlrtg"]
+[ext_resource type="Texture2D" uid="uid://b38o7gllv7g7m" path="res://Balls/Fighters/Annie/HALLOWEEN/annie_vs_halloween.png" id="24_clsf5"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="27_wlrtg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[node name="AnnieBall" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_7m3aw")
+velocity = 500.0
+bounce_speed_boost = 300.0
+
+[node name="AnnieScript" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_cb2db")
+version = "V1.4.0"
+date = "AUGUST/20/2026"
+
+[node name="MeterAutogain" type="Node" parent="AnnieScript" unique_id=781797826 node_paths=PackedStringArray("meter_manager")]
+unique_name_in_owner = true
+script = ExtResource("3_mfco2")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 5.0
+
+[node name="Looper" type="Node" parent="AnnieScript" unique_id=1717433084]
+script = ExtResource("4_mxp1g")
+delay_time = 4.0
+
+[node name="LooperLevi" type="Node" parent="AnnieScript" unique_id=310114090]
+script = ExtResource("4_mxp1g")
+active = false
+delay_time = 0.5
+added_rand_time = 0.5
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_dtb3v")
+ball = NodePath("..")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_mkrs5")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("7_xk1l0")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("10_mv013"),
+"OCWA": ExtResource("8_5ql4d"),
+"OCWO": ExtResource("9_jof38")
+})
+
+[node name="Hat" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1668376159]
+visible = false
+position = Vector2(-4.7683716e-07, -7.6293945e-06)
+rotation = 0.1534513
+scale = Vector2(1.0681813, 1.0681813)
+texture = ExtResource("10_gdfvy")
+offset = Vector2(-5.1063848, -76.59577)
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+position = Vector2(0, 0)
+texture = ExtResource("8_e1lq8")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("15_y32in"),
+"OCWA": ExtResource("10_jempe"),
+"OCWO": ExtResource("12_gdfvy")
+})
+
+[node name="Hat" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="0" unique_id=252459327]
+visible = false
+position = Vector2(0, -1.1920929e-07)
+rotation = -0.30813685
+scale = Vector2(1.0681813, 1.0681813)
+texture = ExtResource("10_gdfvy")
+offset = Vector2(-5.106385, -76.59578)
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+visible = false
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Cautious" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
+script = ExtResource("15_xkvcx")
+ball = NodePath("..")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("16_ve5wa")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="." unique_id=315959434]
+script = ExtResource("17_w0nh8")
+
+[node name="StatsUI" type="Node" parent="." unique_id=137483384]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("18_wkfms")]
+offset_left = 44.0
+offset_top = 143.0
+offset_right = 84.0
+offset_bottom = 183.0
+
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+text = "ANNIE THE HEATHEN"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+text = "Hums lullabies which burst and grant her stacks of Echo on hit. 
+Leviathan consumes Echo stacks to attack."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "m00nZarella | va: sturmnwhier"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+scale = Vector2(0.9417426, 0.9417426)
+texture = ExtResource("7_xk1l0")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("10_mv013"),
+"OCWA": ExtResource("8_5ql4d"),
+"OCWO": ExtResource("9_jof38")
+})
+
+[node name="Hat" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/Icon" index="0" unique_id=1205656283]
+position = Vector2(64.55674, 73.05163)
+rotation = 0.11666577
+scale = Vector2(0.5283779, 0.5283779)
+texture = ExtResource("10_gdfvy")
+offset = Vector2(-4.145935, -89.13794)
+
+[node name="Musicnote1" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="6" unique_id=262341958]
+position = Vector2(561, 68.00001)
+scale = Vector2(0.3846152, 0.3846152)
+texture = ExtResource("20_clsf5")
+
+[node name="EchoCount" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="7" unique_id=1757196698]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 508.0
+offset_top = 34.0
+offset_right = 615.0
+offset_bottom = 117.0
+text = "0"
+label_settings = ExtResource("21_wlrtg")
+horizontal_alignment = 1
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_sound = ExtResource("20_gni4i")
+name_text = "ANNIE"
+splasharts = {
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("TextureRect4"),
+"OCWA": NodePath("TextureRect2"),
+"OCWO": NodePath("TextureRect3")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -449.00003
+offset_top = -318.6001
+offset_right = 491.58707
+offset_bottom = 998.2218
+scale = Vector2(0.9685441, 0.9685441)
+texture = ExtResource("18_jof38")
+
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1091668496]
+light_mask = 32768
+layout_mode = 0
+offset_left = -512.0
+offset_top = -335.40002
+offset_right = 411.0
+offset_bottom = 956.7999
+texture = ExtResource("14_18j61")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=578541521]
+light_mask = 32768
+layout_mode = 0
+offset_left = -512.0
+offset_top = -335.3999
+offset_right = 415.0
+offset_bottom = 962.4
+texture = ExtResource("18_jempe")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="TextureRect4" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=1240346369]
+light_mask = 33792
+layout_mode = 0
+offset_left = -475.0
+offset_top = -362.0
+offset_right = 466.96173
+offset_bottom = 956.74646
+scale = Vector2(1.0000407, 1.0000407)
+texture = ExtResource("24_clsf5")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.16952875, 0.48897168, 0.739137, 1)
+grid_value = Vector2(-0.33103448, 0.3862069)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
+offset_left = -48.0
+offset_top = 56.0
+offset_right = -8.0
+offset_bottom = 96.0
+grid_value = Vector2(-0.33103448, 0.3862069)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.4774459, 0.43943632, 0.863506, 1)
+text = "\"I'm sorry that it had to be this way, truly...\""
+
+[node name="ContactDamager" type="Node" parent="." unique_id=1777122637 node_paths=PackedStringArray("ball")]
+script = ExtResource("27_wlrtg")
+ball = NodePath("..")
+id = "Contact"
+knockback = 250.0
+self_knockback = 100.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

@@ -1,7 +1,7 @@
 extends BehaviourScript
 
 var vision_list:Dictionary={}
-var gain_rate=50
+var gain_rate=60
 var lose_rate=20
 var throw_target=null
 func _ready():
@@ -84,7 +84,11 @@ func throw_trident():
 	sc.set_base_stat("Ball.velocity",300)
 	
 var throwing=false
-var ammo_count=1
+var ammo_count=1:
+	set(val):
+		ammo_count = val
+		%CustomMood.trigger_chance= 0.5 if ammo_count==0 else 0.2
+			
 
 func collect_trident():
 	ammo_count+=1

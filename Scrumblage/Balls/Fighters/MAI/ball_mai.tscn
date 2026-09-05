@@ -1,0 +1,414 @@
+[gd_scene format=3 uid="uid://oile2fv84yyx"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_du5mb"]
+[ext_resource type="Script" uid="uid://bcrsg8te780mx" path="res://Balls/Fighters/MAI/mai_script.gd" id="2_857xc"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_rt3tj"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_02pbb"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="5_li3do"]
+[ext_resource type="PackedScene" uid="uid://b48diwstu3njg" path="res://Balls/Fighters/MAI/particle_wifi.tscn" id="5_vs5u0"]
+[ext_resource type="Texture2D" uid="uid://crxbcnrguit25" path="res://Balls/Fighters/MAI/MaiHurt.png" id="6_dwomk"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="6_shvd6"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="7_av528"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="8_txxmn"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="9_tvkid"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="10_0rxs0"]
+[ext_resource type="Texture2D" uid="uid://bajwb0cc6mk0a" path="res://Balls/Fighters/MAI/MAIBLADE.png" id="11_r4sat"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="12_cbmh2"]
+[ext_resource type="Texture2D" uid="uid://dpalxanlqyw7c" path="res://Balls/Fighters/MAI/MaiLauncher.png" id="12_tv6qi"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_ltjex"]
+[ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="13_t0nil"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_5cx4v"]
+[ext_resource type="Texture2D" uid="uid://bwg1ugvkugchi" path="res://Balls/Fighters/MAI/Mic.png" id="14_dwomk"]
+[ext_resource type="Script" uid="uid://dgtkgi62jfn6" path="res://Balls/Components/hitstop_aplayer.gd" id="15_cbmh2"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_vyx30"]
+[ext_resource type="AudioStream" uid="uid://cmlbkex74pxhw" path="res://Balls/Fighters/MAI/robotic.wav" id="16_4tocu"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="16_i6ya1"]
+[ext_resource type="AudioStream" uid="uid://dbp8ndsm3ncdv" path="res://Balls/Fighters/MAI/laser-metal-snare_A#_minor.wav" id="17_0q6ej"]
+[ext_resource type="Texture2D" uid="uid://blkere2drjvfb" path="res://Balls/Fighters/MAI/MaiDefault.png" id="17_wuijy"]
+[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="18_f3odd"]
+[ext_resource type="Texture2D" uid="uid://buqlgn866i2xg" path="res://Balls/Fighters/MAI/MaiVS.png" id="20_jh5pl"]
+[ext_resource type="AudioStream" uid="uid://dy5med17xw4qf" path="res://Balls/Fighters/MAI/mai_name.wav" id="27_lu2wt"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vs5u0"]
+radius = 59.0
+
+[sub_resource type="Animation" id="Animation_t0nil"]
+resource_name = "BringOutSaw"
+length = 2.5000000000000004
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SawWeapon:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-73, -0.25, 0, 0.1, 79.5, -14.5, 0, 0, 0.16666666, 109, 38.5, 0, 0, 0.19999999, -21, 41, -0.1333332, 61.5, 0, 0, 20, -0.26666665, -65, 0, 0, 20.5, -0.096383214, 20, 0, 0, 13.5, -0.096383095, -12, 0, 0, 13.5, -0.09638333, 7, 0, 0, 13.5, -0.096383095, -3, 0, 0),
+"times": PackedFloat32Array(0, 0.2, 0.73333335, 1.3666666, 1.6333332, 1.8333334, 2.0333333, 2.3000002, 2.5)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SawWeapon/WeaponVisual/SawNode:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.4000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../../MAIScript")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"mid_spawn"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SawPlayer/AudioStreamPlayer:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SawPlayer/AudioStreamPlayer2:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.3666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_4tocu"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SawWeapon:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-73, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SawWeapon/WeaponVisual/SawNode:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SawPlayer/AudioStreamPlayer:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SawPlayer/AudioStreamPlayer2:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0q6ej"]
+_data = {
+&"BringOutSaw": SubResource("Animation_t0nil"),
+&"RESET": SubResource("Animation_4tocu")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[node name="MAIBall" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_du5mb")
+
+[node name="MAIScript" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_857xc")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_rt3tj")
+ball = NodePath("..")
+
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
+script = ExtResource("5_li3do")
+ball = NodePath("..")
+rotation_rate = 4.5
+normalizer_rate = 6.0
+flipper_min = 13.0
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
+position = Vector2(76, 0)
+script = ExtResource("6_shvd6")
+ball = NodePath("../..")
+
+[node name="WeaponFlipper" type="Node2D" parent="Rotater/WeaponHolder" unique_id=811104591 node_paths=PackedStringArray("rotater")]
+script = ExtResource("7_av528")
+rotater = NodePath("../..")
+
+[node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("8_txxmn")]
+unique_name_in_owner = true
+position = Vector2(51.04, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+
+[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_tvkid")
+ball = NodePath("../../../../..")
+
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_0rxs0")
+ball = NodePath("../../../../..")
+id = "Mic"
+damage = 3.0
+self_knockback = 200.0
+hitstop_scale = 0.2
+
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
+position = Vector2(-1, 0)
+
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
+position = Vector2(-21.04, 7)
+rotation = 0.5581991
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_dwomk")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1811403526]
+position = Vector2(-24.04, 4)
+rotation = 2.2492278
+polygon = PackedVector2Array(-29.68893, 38.060055, -66.12097, 26.325222, -74.67592, -6.596092, -55.23559, -28.688492, -8.578564, -39.324394, 11.00354, -22.998306, 41.612812, -23.267448, 67.94723, 3.0289154)
+
+[node name="SawWeapon" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("8_txxmn")]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(-73, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+active = false
+tick_wait = 0.1
+stat_name = "SawHitbox"
+
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" unique_id=1169865160]
+position = Vector2(-9.040001, 0)
+
+[node name="SawNode" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon/WeaponVisual" unique_id=1713504485]
+position = Vector2(11.959999, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("11_r4sat")
+script = ExtResource("12_cbmh2")
+
+[node name="RotNode" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon/WeaponVisual/SawNode" unique_id=101772145 node_paths=PackedStringArray("other_target", "ball")]
+unique_name_in_owner = true
+script = ExtResource("13_t0nil")
+other_target = NodePath("..")
+ball = NodePath("../../../../../../..")
+rotation_rate = 240.0
+
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon/WeaponVisual" unique_id=1944276212]
+position = Vector2(-16.04, 1)
+rotation = 1.5707964
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("12_tv6qi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" unique_id=419367308]
+position = Vector2(2.9599915, 0)
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_vs5u0")
+
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" unique_id=2081956555 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_0rxs0")
+ball = NodePath("../../../../..")
+id = "Saw"
+damage = 1.0
+knockback = 35.0
+directional_strength = 0.721
+self_knockback = 0.0
+crit_chance = 0.0
+hitstop_scale = 0.161
+hurt_sfx = "res://Sounds/industrial-mechanics-shorty_G#_major.wav"
+stat_name = "SawHitboxDamager"
+
+[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" unique_id=412820519 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_tvkid")
+ball = NodePath("../../../../..")
+cleave = true
+ignore_clash = true
+ignorable = true
+stat_name = "SawClashBouncer"
+
+[node name="SawPlayer" type="AnimationPlayer" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=440900860]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_0q6ej")
+script = ExtResource("15_cbmh2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Rotater/WeaponHolder/WeaponFlipper/SawPlayer" unique_id=196272677]
+process_mode = 3
+stream = ExtResource("16_4tocu")
+bus = &"SoundEffect"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="Rotater/WeaponHolder/WeaponFlipper/SawPlayer" unique_id=1115991394]
+process_mode = 3
+stream = ExtResource("17_0q6ej")
+bus = &"SoundEffect"
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_02pbb")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("17_wuijy")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("6_dwomk")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="CPUParticles2D" parent="Visuals" unique_id=2010550268 instance=ExtResource("5_vs5u0")]
+position = Vector2(40, -46)
+scale = Vector2(2, 2)
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("13_ltjex")]
+ball = NodePath("..")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+unique_name_in_owner = true
+script = ExtResource("14_5cx4v")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="." unique_id=315959434]
+script = ExtResource("15_vyx30")
+
+[node name="StatsUI" type="Node" parent="." unique_id=137483384]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("16_i6ya1")]
+offset_left = -185.0
+offset_top = 173.0
+offset_right = -145.0
+offset_bottom = 213.0
+
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+text = "MAI THE IDOL"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+text = "Spawns saws which she can redirect with her microphone."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Zelisinhell"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("17_wuijy")
+
+[node name="RechargeLabel" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=711279668]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 218.0
+offset_top = 48.0
+offset_right = 407.0
+offset_bottom = 84.0
+text = "Recharge:10"
+label_settings = ExtResource("18_f3odd")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_sound = ExtResource("27_lu2wt")
+name_text = "MAI"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -556.0
+offset_top = -393.0072
+offset_right = 524.0
+offset_bottom = 1055.0
+texture = ExtResource("20_jh5pl")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.78850085, 0.28549445, 0.20027748, 1)
+grid_value = Vector2(0.32413793, -0.0068965517)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
+offset_left = 47.0
+offset_top = -1.0
+offset_right = 87.0
+offset_bottom = 39.0
+grid_value = Vector2(0.32413793, -0.0068965517)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.9098039, 0.15294118, 0.10980392, 1)
+text = "Encore?"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
+[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" to="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" to="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" to="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" to="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" method="_on_body_exited"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

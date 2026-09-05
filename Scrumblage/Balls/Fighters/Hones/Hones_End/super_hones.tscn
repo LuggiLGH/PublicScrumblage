@@ -684,9 +684,6 @@ speed_scale = 2.0
 visibility_rect = Rect2(-100, -500, 200, 600)
 process_material = SubResource("ParticleProcessMaterial_c4dyq")
 
-[node name="WhiteFlash" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="1" unique_id=594661801]
-modulate = Color(1, 1, 1, 0)
-
 [node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="2" unique_id=140278074]
 position = Vector2(750, 723.41113)
 

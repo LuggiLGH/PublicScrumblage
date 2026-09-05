@@ -15,8 +15,8 @@ var throwing=false
 func _ready():
 	super()
 	meter_manager.meter_full.connect(ability)
+	
 	spawn_thing(RAY_FRIEND)
-
 	spawn_thing(RAY_FRIEND)
 func ability():
 	$"../Scaler/SplashHitbox".detect_tick()

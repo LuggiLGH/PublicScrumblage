@@ -42,7 +42,6 @@ script = ExtResource("1_h5ex5")
 groups = Array[String](["Projectile", "AntiDeflect"])
 velocity = 200.0
 bounce_speed_boost = 0.0
-normalizer_speed_down = 25.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
 ball_collide = false
 

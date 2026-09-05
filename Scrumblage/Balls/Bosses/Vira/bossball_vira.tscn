@@ -35,7 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="23_avghe"]
 [ext_resource type="Texture2D" uid="uid://p3rea1bxtknn" path="res://Balls/Bosses/Vira/viraIMG/VIRA_SCYTHE2.png" id="23_wb7up"]
 [ext_resource type="Texture2D" uid="uid://d1vfamm5o2tlq" path="res://Balls/Bosses/Vira/viraIMG/VIRA_SCYTHESPIN.png" id="30_4knpj"]
-[ext_resource type="Script" uid="uid://d25hjknwgupf3" path="res://Balls/Bosses/Vira/vira_custom_death.gd" id="32_w8oxe"]
+[ext_resource type="Script" uid="uid://cuh8katug6n1n" path="res://Balls/Bosses/Vira/vira_custom_death.gd" id="32_w8oxe"]
 [ext_resource type="Texture2D" uid="uid://qwuo2tb8jg1s" path="res://Balls/Bosses/Vira/viraIMG/VIRA_VSART.png" id="32_wb7up"]
 [ext_resource type="Texture2D" uid="uid://cvgdaul2nj5lp" path="res://Balls/Bosses/Vira/progressKirkle.png" id="34_3fm54"]
 [ext_resource type="AudioStream" uid="uid://k2hy65j46dfv" path="res://Balls/Bosses/Vira/viraSFX/VS VIRA (IN-GAME VER).mp3" id="35_3jjjp"]
@@ -1657,7 +1657,7 @@ debug_color = Color(0.77, 0.385, 0.5775, 0.039215688)
 script = ExtResource("14_yhyge")
 ball = NodePath("../..")
 id = "SpinSlash"
-damage = 7.0
+damage = 5.0
 knockback = 350.0
 self_knockback = 0.0
 crit_chance = 100.0

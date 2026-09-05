@@ -27,9 +27,9 @@ func _physics_process(delta: float) -> void:
 			if i == ball.creator_ball:
 				returning=true
 		if returning:
-			ball.global_position=lerp(ball.global_position,ball.creator_ball.global_position,10*delta)
+			ball.global_position=lerp(ball.global_position,ball.creator_ball.global_position,13*delta)
 			sc.set_base_stat("Ball.ball_scale",lerpf(sc.get_stat("Ball.ball_scale"),0.1,5*delta))
-			if sc.get_stat("Ball.ball_scale") <=0.11:
+			if sc.get_stat("Ball.ball_scale") <=0.15:
 				ball.queue_free()
 				creator_script.collect_trident()
 				return
