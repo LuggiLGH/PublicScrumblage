@@ -7,6 +7,12 @@ extends Sprite2D
 @export var visuals:Node2D
 @export var dict_skin:Dictionary[String,Texture]={}
 
+## This controls wether or not it plays.
+@export var active : bool = true
+
+## Controls what the sprite animates on, every 2, or 3 frames for example.
+@export var animate_on : int = 3
+
 var looper = 0.0
 
 func _enter_tree():
@@ -35,7 +41,8 @@ func set_team(t_id:int):
 			modulate=Color(0.248, 0.62, 0.0, 1.0)
 
 func _process(delta):
-	looper += delta
+	if active:
+		looper += delta
 
 	if looper >= 3.0 / 30.0:
 		looper -= 3.0 / 30.0

@@ -6,22 +6,23 @@
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_6p6yr"]
 [ext_resource type="PackedScene" uid="uid://csci2dfu7cv2n" path="res://Balls/Components/after_imager_sb.tscn" id="5_xy03g"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_6payg"]
-[ext_resource type="Texture2D" uid="uid://cmwr62ef5iyby" path="res://Balls/Fighters/Okina/Okina_Default.png" id="7_ipwmu"]
-[ext_resource type="Texture2D" uid="uid://2xkw3ew31g4u" path="res://Balls/Fighters/Okina/sup_form/Particles.png" id="8_iuxvh"]
+[ext_resource type="Texture2D" uid="uid://bdovisoihpwr6" path="res://Balls/Fighters/Okina/sup_form/Sprites/soul_okina.png" id="7_samgg"]
+[ext_resource type="Texture2D" uid="uid://d0mk5xa1xaqup" path="res://Balls/Fighters/Okina/sup_form/Sprites/soul_okina_active.png" id="8_bv2u8"]
+[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://GameStuff/animated_skin_swapper.gd" id="9_samgg"]
+[ext_resource type="Texture2D" uid="uid://ck804pl8pd5xr" path="res://Balls/Fighters/Hong/cool_awesome_swap_star.png" id="11_samgg"]
 [ext_resource type="Texture2D" uid="uid://bc3mdxgfj7r8n" path="res://Balls/Fighters/Okina/Okina_Hurt.png" id="11_w1ffb"]
-[ext_resource type="Texture2D" uid="uid://dpjmuee2nq6d" path="res://Balls/Fighters/Okina/sup_form/heic0301a.jpg" id="12_7eb2o"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="13_bce5n"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="14_18clu"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="15_5ehkl"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="16_jecfu"]
-[ext_resource type="Texture2D" uid="uid://bbke5k1qk4qvy" path="res://Balls/Fighters/Okina/Okina_Sword.png" id="17_drccb"]
+[ext_resource type="Texture2D" uid="uid://84twx42vatdw" path="res://Balls/Fighters/Okina/sup_form/Sprites/soulkina_sword_INACTIVE.png" id="17_xy03g"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="18_8vtls"]
 [ext_resource type="Texture2D" uid="uid://cd13syvlemmuk" path="res://Balls/Fighters/Okina/Beach_Okina_sword_weapon_concretepillar_headass.png" id="19_nsm5w"]
+[ext_resource type="Texture2D" uid="uid://tf58rfvwxrfy" path="res://Balls/Fighters/Okina/sup_form/Sprites/soul_sword_active.png" id="20_7eb2o"]
 [ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="20_ockmx"]
 [ext_resource type="Texture2D" uid="uid://bpausigd8vnbt" path="res://Assets/Star.png" id="21_3wq1i"]
 [ext_resource type="Texture2D" uid="uid://ch0e8ij85ugby" path="res://Balls/Fighters/Okina/Beach_Okina_barnacle_particle.png" id="22_2pqt7"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="23_hduvv"]
-[ext_resource type="Texture2D" uid="uid://c1fjhckv27btx" path="res://Balls/Fighters/Okina/sup_form/heic1819a.jpg" id="23_sqamk"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="24_vxhdq"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="27_dx4u2"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="29_fpq8t"]
@@ -32,9 +33,6 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pitpm"]
-blend_mode = 1
 
 [sub_resource type="Curve" id="Curve_xy03g"]
 _limits = [-30.0, 30.0, 0.0, 1.0]
@@ -180,32 +178,22 @@ shape = SubResource("CircleShape2D_0xm2m")
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-modulate = Color(0, 1, 0.16666651, 1)
-clip_children = 2
-texture = ExtResource("7_ipwmu")
+texture = ExtResource("7_samgg")
+hframes = 4
+locked_visual = true
 
-[node name="TextureRect" type="TextureRect" parent="Visuals/Default/Default" index="0" unique_id=1043314646]
-material = SubResource("CanvasItemMaterial_pitpm")
-offset_left = -341.81818
-offset_top = -732.7273
-offset_right = 938.1818
-offset_bottom = 547.2727
-texture = ExtResource("12_7eb2o")
-stretch_mode = 1
+[node name="Default2" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1626427272 node_paths=PackedStringArray("ball")]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_bv2u8")
+hframes = 4
+script = ExtResource("9_samgg")
+ball = NodePath("../../..")
+locked_visual = true
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-modulate = Color(0, 1, 0.16666651, 1)
 clip_children = 2
 texture = ExtResource("11_w1ffb")
-
-[node name="TextureRect" type="TextureRect" parent="Visuals/Hurt/Hurt" index="0" unique_id=1939316543]
-material = SubResource("CanvasItemMaterial_pitpm")
-offset_left = -341.81818
-offset_top = -732.7273
-offset_right = 938.1818
-offset_bottom = 547.2727
-texture = ExtResource("12_7eb2o")
-stretch_mode = 1
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
 visible = false
@@ -214,18 +202,20 @@ disable = true
 
 [node name="Warp" type="CPUParticles2D" parent="Visuals" unique_id=1667850271]
 show_behind_parent = true
-top_level = true
+z_index = -1
 emitting = false
 amount = 9
-texture = ExtResource("8_iuxvh")
+texture = ExtResource("11_samgg")
+lifetime = 0.8
 one_shot = true
 preprocess = 0.2
+local_coords = true
 gravity = Vector2(0, 0)
 angular_velocity_min = -360.0
 angular_velocity_max = 360.0
 angle_curve = SubResource("Curve_xy03g")
-scale_amount_min = 0.2
-scale_amount_max = 0.4
+scale_amount_min = 0.4
+scale_amount_max = 0.6
 scale_amount_curve = SubResource("Curve_7eb2o")
 color = Color(0.22799991, 0.57, 0, 1)
 color_ramp = SubResource("Gradient_sqamk")
@@ -244,7 +234,6 @@ texture_progress = ExtResource("29_fpq8t")
 tint_under = Color(0.17641911, 0.17641908, 0.17641908, 1)
 
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
-modulate = Color(0, 1, 0.3166666, 1)
 script = ExtResource("13_bce5n")
 ball = NodePath("..")
 rotation_rate = 0.2
@@ -271,25 +260,26 @@ position = Vector2(-1, 0)
 position = Vector2(349, -41)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
-clip_children = 2
 position = Vector2(175.99997, 0)
 rotation = 1.5707964
-texture = ExtResource("17_drccb")
+texture = ExtResource("17_xy03g")
 script = ExtResource("18_8vtls")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("19_nsm5w")
 })
 
-[node name="TextureRect" type="TextureRect" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon" unique_id=1072870094]
-material = SubResource("CanvasItemMaterial_pitpm")
-offset_left = -274.00003
-offset_top = -411.00003
-offset_right = 1006.0
-offset_bottom = 869.0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("23_sqamk")
-stretch_mode = 1
+[node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1634859460 node_paths=PackedStringArray("ball")]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(175.99997, 0)
+rotation = 1.5707964
+texture = ExtResource("20_7eb2o")
+hframes = 4
+script = ExtResource("9_samgg")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("19_nsm5w")
+})
 
 [node name="SparkleFollow" type="GPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1052116413]
 position = Vector2(349, -41)

@@ -28,3 +28,10 @@ func teleport(thing):
 	thing.global_position=exit.global_position
 	SoundQueue.play("res://Sounds/video-game-fx-shot-portal-crossing-4.wav",0.7,0.6)
 	
+func activate():
+	super()
+	$"../Visuals/Default/Stars".emitting = true
+
+func deactivate_visual():
+	super()
+	$"../Visuals/Default/Stars".emitting = false
