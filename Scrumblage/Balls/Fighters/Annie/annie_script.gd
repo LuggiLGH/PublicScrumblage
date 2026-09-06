@@ -20,7 +20,6 @@ var echo_hit_count:float=0:
 ## [READY FUNCTION] //////////////////////////////////////////////////////////
 func _ready():
 	super()
-	checkVersion()
 	check_the_fit()
 	looper_levi.active = false
 	sc = ball.stat_controller
@@ -172,20 +171,13 @@ func check_the_fit():
 	match Global.skin_mode:
 		"OCWA":
 			skin_mode = "OCWA"
-			print("yeah ts academy big dog")
+			#print("yeah ts academy big dog")
 			winquote.modulate = Color(0.507, 0.454, 0.776)
 		"OCWO":
 			winquote.text ="\"You were absolutely magnificent, Leviathan~!\""
 			winquote.modulate = Color(0.342, 0.243, 0.677, 1.0)
 		"Halloween":
-			$"../Visuals/Default/Default/Hat".visible = false
-			$"../Visuals/Hurt/Hurt/Hat".visible = false
-			$"../Visuals/Hurt".rotation_degrees = -38.9
-			$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon/Hat".visible = false
+			#included to avoid the default match option.
+			pass
 		_:
 			skin_mode = "Default"
-		
-func checkVersion():
-	print("Currently Using Annie ", version, "!")
-	print("Date released: ", date)
-	print("This is message is to indicate if this build is outdated or not. Thank you if you are using the right version! <3 - Emza\n")

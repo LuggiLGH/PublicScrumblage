@@ -161,6 +161,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="Hat" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/Icon" index="0" unique_id=1205656283]
+visible = false
 position = Vector2(64.55674, 73.05163)
 rotation = 0.11666577
 scale = Vector2(0.5283779, 0.5283779)
@@ -227,9 +228,9 @@ stretch_mode = 4
 light_mask = 33792
 layout_mode = 0
 offset_left = -475.0
-offset_top = -362.0
+offset_top = -376.0
 offset_right = 466.96173
-offset_bottom = 956.74646
+offset_bottom = 942.74646
 scale = Vector2(1.0000407, 1.0000407)
 texture = ExtResource("24_clsf5")
 expand_mode = 4

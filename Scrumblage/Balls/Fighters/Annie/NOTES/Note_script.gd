@@ -90,7 +90,7 @@ func check_the_fit():
 		"OCWO":
 			note_node.modulate = Color(1.77, 0.0, 0.387)
 		"Halloween":
-			animation.play("spinn",-1, [-1.5,-1,-0.5,0.5,1,1.5].pick_random())
+			#animation.play("spinn",-1, [-1.5,-1,-0.5,0.5,1,1.5].pick_random())
 			note_spritelist1 = note_spritelist2
 			
 			particle1.texture = load("res://Balls/Fighters/Annie/HALLOWEEN/particle2_halloween.png")

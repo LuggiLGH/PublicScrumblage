@@ -179,7 +179,7 @@ disabled = true
 libraries/ = SubResource("AnimationLibrary_8hcut")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1480762983]
-modulate = Color(0.17, 0.17, 0.17, 0.59607846)
+modulate = Color(1, 1, 1, 0.6509804)
 top_level = true
 z_index = 5
 material = SubResource("CanvasItemMaterial_n4lg2")
