@@ -26,12 +26,27 @@ func update_skin():
 		%RockSpawn.texture=load("res://Balls/Fighters/Hong/summer_Rock.png")
 		%TFlash.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
 		%TFlash2.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
-	
+	elif ball.skin == "Halloween":
+		odachi.rotation_degrees = -113.9
+		
+		%Spear.rotation_degrees = 80.0
+		%Spear.position = Vector2(121.907,-38.368)
+		%Spear.scale = Vector2(-0.491,0.491)
+		%Spear.flip_h = true
+		
+		%Kanobo.rotation_degrees = 245.7
+		%Kanobo.position = Vector2(59.323,-38.365)
+		
+		%RockSpawn.texture=load("")
+		%TFlash.texture=load("res://Balls/Fighters/Hong/Halloween/hong_halloween_ball_transform.png")
+		%TFlash2.texture=load("res://Balls/Fighters/Hong/Halloween/hong_halloween_ball_transform.png")
+		
 var combo_tag="COMBO"
 
 func clashed(area):
 	StatusEffectManager.set_effect(ball,ball,combo_tag,10)
 var install_sfx="res://Balls/Fighters/Hong/RADIO.mp3"
+var life_liber_sfx ="res://Balls/Fighters/Hong/Halloween/LIFE FIBER SYNCHRONIZE!.mp3"
 
 func check_s(data):
 	if data.get("ID","")!="UPDATE_COMBO":
@@ -39,8 +54,12 @@ func check_s(data):
 	if !installed:
 			if data.get("RANK",1)!=5:
 				return
-			EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
-			SoundQueue.play(install_sfx,1.0,0.6)
+			if ball.skin == "Halloween":
+				EventManager.special_move(ball,load("res://Balls/Fighters/Hong/Halloween/LIFE_FIBER_SYNCHRONIZE.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
+				SoundQueue.play(life_liber_sfx,1.0,2.0)
+			else:
+				EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
+				SoundQueue.play(install_sfx,1.0,0.6)
 			default.set_visual("Install")
 			%TFlash2.emitting = true
 			installed=true
@@ -101,6 +120,11 @@ func rock_throw():
 	
 	ball.set_velocity(-dir*800)
 
+var sparkle_list = [
+	"res://Balls/Fighters/Hong/Halloween/kill la kill sparkle 2.ogg",
+	"res://Balls/Fighters/Hong/Halloween/kill la kill sparkle.ogg"
+]
+
 func cycle_weapons():
 	
 	meter_manager.clear_meter()
@@ -123,7 +147,10 @@ func cycle_weapons():
 	while new_val==weapon_index:
 		new_val=randi_range(1,3)
 	swaptimer = 0
-	SoundQueue.play("res://Balls/Fighters/Hong/Swap.wav",0.0,0.6)
+	if ball.skin == "Halloween":
+		SoundQueue.play(sparkle_list.pick_random(),0.0,0.6)
+	else:
+		SoundQueue.play("res://Balls/Fighters/Hong/Swap.wav",0.0,0.6)
 	%TFlash.emitting = true
 	$"../CPUParticles2D".emitting=true
 	weapon_index=new_val

@@ -7,12 +7,14 @@
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_18mf3"]
 [ext_resource type="Texture2D" uid="uid://cau4dc5ghxobd" path="res://Balls/Fighters/Hong/Rock.png" id="7_f0rrs"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_anmf2"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="8_nudhc"]
 [ext_resource type="Texture2D" uid="uid://c50tt4nybywmk" path="res://Balls/Fighters/Hong/summer_Rock-white.png" id="8_pkqrw"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="9_db5jc"]
 [ext_resource type="Texture2D" uid="uid://3c80lkc45jrw" path="res://Balls/Fighters/Hong/summer_Rock.png" id="9_pkqrw"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="9_wqaci"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_riqi1"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="11_db5jc"]
+[ext_resource type="Texture2D" uid="uid://c2ct7t8qu1dbc" path="res://Balls/Fighters/Hong/Halloween/mako_ball.png" id="11_kuiil"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="12_2sovo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -178,6 +180,7 @@ texture = ExtResource("5_ngio3")
 script = ExtResource("7_18mf3")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("8_nudhc"),
 "Summer": ExtResource("8_pkqrw")
 })
 
@@ -188,6 +191,7 @@ texture = ExtResource("7_f0rrs")
 script = ExtResource("8_anmf2")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_kuiil"),
 "Summer": ExtResource("9_pkqrw")
 })
 
