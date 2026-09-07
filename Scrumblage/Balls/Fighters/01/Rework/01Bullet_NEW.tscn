@@ -26,8 +26,8 @@ _data = [Vector2(0, 1), 0.0, -2.3820217, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_qw1xf"]
-offsets = PackedFloat32Array(0.39130434, 0.6640316, 1)
-colors = PackedColorArray(0.9764706, 0.9529412, 0.27450982, 1, 1, 0.42352942, 0, 1, 0.6516374, 0.100038715, 0, 1)
+offsets = PackedFloat32Array(0.39130434, 0.6640316, 0.9916318)
+colors = PackedColorArray(0.87058824, 0.69411767, 0.23921569, 1, 1, 0.42352942, 0, 1, 0.49126637, 0.0648528, 1.92523e-07, 1)
 
 [node name="01Bullet" type="RigidBody2D" unique_id=1936899489]
 z_index = -1
@@ -50,6 +50,7 @@ ball_collide = false
 ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+visible = false
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("3_vuiyc")
 
@@ -57,7 +58,6 @@ texture = ExtResource("3_vuiyc")
 hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-modulate = Color(0.9764706, 0.9529412, 0.27450982, 1)
 scale = Vector2(1, 1)
 texture = ExtResource("3_307h7")
 locked_visual = true
@@ -111,12 +111,12 @@ ignorable = true
 
 [node name="Trail" type="Line2D" parent="Node" unique_id=1958814598]
 z_index = -5
-width = 32.0
+width = 33.0
 width_curve = SubResource("Curve_307h7")
-default_color = Color(0.9764706, 0.9529412, 0.27450982, 1)
+default_color = Color(0.87058824, 0.69411767, 0.23921569, 1)
 gradient = SubResource("Gradient_qw1xf")
 script = ExtResource("9_qw1xf")
-MAX_LENGTH = 12
+MAX_LENGTH = 14
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Scaler/BulletHitbox" to="Scaler/BulletHitbox" method="_on_area_entered"]

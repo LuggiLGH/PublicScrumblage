@@ -921,20 +921,22 @@ splasharts = {
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -617.0
-offset_top = -453.0
-offset_right = 598.01
-offset_bottom = 1137.0
+offset_left = -551.0
+offset_top = -429.00003
+offset_right = 664.01
+offset_bottom = 1161.0
+scale = Vector2(0.885, 0.885)
 texture = ExtResource("26_m8fic")
 expand_mode = 3
 
 [node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2070622741]
 light_mask = 1024
 layout_mode = 0
-offset_left = -617.0
-offset_top = -453.0
-offset_right = 598.01
-offset_bottom = 1137.0
+offset_left = -551.0
+offset_top = -429.00003
+offset_right = 664.01
+offset_bottom = 1161.0
+scale = Vector2(0.885, 0.885)
 texture = ExtResource("46_qorqs")
 expand_mode = 3
 stretch_mode = 4
@@ -942,10 +944,11 @@ stretch_mode = 4
 [node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1833573060]
 light_mask = 1024
 layout_mode = 0
-offset_left = -617.0
-offset_top = -453.0
-offset_right = 598.01
-offset_bottom = 1137.0
+offset_left = -551.0
+offset_top = -429.00003
+offset_right = 664.01
+offset_bottom = 1161.0
+scale = Vector2(0.885, 0.885)
 texture = ExtResource("47_ovyra")
 expand_mode = 3
 stretch_mode = 4
@@ -953,10 +956,11 @@ stretch_mode = 4
 [node name="SlimeRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=918165419]
 light_mask = 1024
 layout_mode = 0
-offset_left = -617.0
-offset_top = -453.0
-offset_right = 598.01
-offset_bottom = 1137.0
+offset_left = -551.0
+offset_top = -429.00003
+offset_right = 664.01
+offset_bottom = 1161.0
+scale = Vector2(0.885, 0.885)
 texture = ExtResource("53_vn51a")
 expand_mode = 3
 stretch_mode = 4

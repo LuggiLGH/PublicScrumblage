@@ -27,6 +27,9 @@ var target_marked :bool = false
 @onready var base_rotation_rate :float = 3.75
 @onready var base_bounce_spin_boost :float = 8.0
 
+@onready var ball_description = $"../StatsUI/BallStatDisplay/Box/DescriptionBox/Description"
+@onready var ball_name = $"../StatsUI/BallStatDisplay/Box/DescriptionBox/Name"
+@onready var win_quote = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description"
 func _ready():
 	super()
 	if ball.skin == "Summer":
@@ -37,7 +40,12 @@ func _ready():
 		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
 		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerRect".visible=true
 		$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".texture=load("res://Balls/Fighters/01/01ballsummer1.png")
-	
+		
+	if ball.skin == "Halloween":
+		$"../GunRotater/LazerArea/ColorRect2/ColorRect3".color = Color("FFFFFF")
+		$"../GunRotater/LazerArea/ColorRect2/LaserEndOuter/LaserEndInner".self_modulate = Color("FFFFFF")
+		$"../Visuals/Default/Lazering".locked_visual = true
+		
 	lazer_area.visible=false
 	## When status affect is applied, connect to this function
 	EventManager.status_effected.connect(status_lazer)
@@ -45,8 +53,18 @@ func _ready():
 	looper.trigger.connect(shoot)
 	punch_looper.trigger.connect(dash_punch)
 	
+	if ball.skin == "Amber":
+		win_quote.text = "\"Looks like I had this one covered, bro! Hehe!\""
+		win_quote.modulate = Color("C9391E")
+		ball_name.text = "AMBER THE MECHANIC"
+		ball_description.text = "Shoots bullets from her gun. Occasionally charges in to mark her target. At full meter, she releases stored energy with a big laser."
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_sound = load("res://Balls/Fighters/01/name_amber.wav")
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_text = "Amber"
+		
 	await EventManager.round_start
 	get_base_stats()
+	#if get_tree().current_scene.get_node("HanateBall") && ball.skin == "Amber":
+		#win_quote.text = "\"Sorry about that! Could I treat you to dinner after this to make it up?\""
 
 ## Base stat getting in case they get modified
 func get_base_stats() -> void:
@@ -102,8 +120,11 @@ func lazer():
 	punch_toggle()
 	anims.play("RESET")
 	anims.play("cannon_takeout")
-	SoundQueue.play("res://Balls/Fighters/01/Rework/01_LASERCHARGE.wav", 1.0, 1.08)
 	
+	SoundQueue.play("res://Balls/Fighters/01/Rework/01_LASERCHARGE.wav", 1.0, 1.08)
+	if ball.skin == "Halloween":
+		SoundQueue.play("uid://c6g7wxu7wbyqd")
+		
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(gun_rotater.rotation)
@@ -121,10 +142,15 @@ func lazer():
 	$"../Visuals/Default".set_visual("Lazering")
 	
 	var speed_scale_twn := create_tween()
+	var laser_charge_particle = %LaserChargeUp
 	
-	%LaserChargeUp.emitting=true
-	%LaserChargeUp.speed_scale=1.5
-	speed_scale_twn.tween_property(%LaserChargeUp, "speed_scale", 8, 1.8)\
+	if ball.skin == "Halloween":
+		laser_charge_particle = %LaserChargeUpAlt
+		%Afterimager.active = true
+	
+	laser_charge_particle.emitting=true
+	laser_charge_particle.speed_scale=1.5
+	speed_scale_twn.tween_property(laser_charge_particle, "speed_scale", 8, 1.8)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN)
 	
@@ -140,7 +166,7 @@ func lazer():
 	Global.quake_trigger.emit(1.8)
 	
 	sc.set_base_stat("LazerHitbox.collision_disabled",false)
-	%LaserChargeUp.emitting = false
+	laser_charge_particle.emitting = false
 	$"../GunRotater/BeamParticles".visible = true
 	%BeamBurst.restart()
 	%BeamCircle.emitting = true
@@ -191,6 +217,9 @@ func lazer_end():
 	%SmokeL.restart()
 	%SmokeR.restart()
 	
+	if ball.skin == "Halloween":
+		%Afterimager.active = false
+		
 	punch_toggle()
 	cannon_toggle()
 	$"../GunRotater/BeamParticles".visible = false
@@ -227,10 +256,20 @@ var lazer_scale = 0.0
 
 var lazer_tick = 0.0
 
-## For Super 01 maybe
-var lazer_duration :float = 1.0
+## How much shooting the laser depletes the meter every second.
+@export var laser_depletion : float = 20
+
+@onready var lazering_sprite = $"../Visuals/Default/Lazering/Overlay"
 
 func _physics_process(delta):
+	if ball.skin == "Halloween":
+		var hue = fmod(Time.get_ticks_msec() / 300.0 * 0.25, 1.0)
+		lazering_sprite.modulate = Color.from_hsv(hue, 1.0, 1.0)
+		$"../GunRotater/LazerArea/ColorRect2".color = Color.from_hsv(hue, 1.0, 1.0)
+		$"../GunRotater/LazerArea/ColorRect2/LaserEndOuter".self_modulate = Color.from_hsv(hue, 1.0, 1.0)
+		%BeamWave.color = Color.from_hsv(hue, 1.0, 1.0)
+		%LaserChargeUpAlt.color = Color.from_hsv(hue, 1.0, 1.0)
+		
 	if HitstopManager.hitstopped:
 		return
 	
@@ -245,7 +284,7 @@ func _physics_process(delta):
 		## If lazer beam is firing, lose meter and adjust the aiming strength of rotater.
 		## rotater.aim_speed is not tracked by stat_controller so we adjust directly
 		if lazering:
-			meter_manager.lose_meter((20*delta)/lazer_duration)
+			meter_manager.lose_meter(laser_depletion*delta)
 			
 			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,0.004,0.3*delta)
 			if meter_manager.meter<=0:
@@ -293,7 +332,6 @@ func bullet_connect(amt:float,bullet):
 @onready var anims = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/TextureAnims"
 
 ## Sets all the tag stuff here
-
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -344,6 +382,19 @@ func hit_process(data:Dictionary):
 
 
 var windup_charge=false
+
+var jarona1 = "uid://cfwcu7fb5wpfg"
+var jarona2 = "uid://cmhwe4sgbae5v"
+var jarona3 = "uid://lovh102l3vg"
+var jarona4 = "uid://bmlmsvqe8qtg3"
+
+var jaronaVO = [
+	jarona1,
+	jarona2,
+	jarona3,
+	jarona4	
+]
+
 ## Punch that tags the enemy if it lands
 func dash_punch():
 	#%HealthManager.add_armor(1)
@@ -373,6 +424,11 @@ func dash_punch():
 	
 	gun_rotater.rotate_to(rot_lock,0.25)
 	await delay(0.65)
+	
+	if ball.skin == "Halloween":
+		var random_voice = jaronaVO.pick_random()
+		SoundQueue.play(random_voice)
+	
 	if windup_charge==false:
 		return
 	charging = true
@@ -443,6 +499,7 @@ func shoot():
 	var shoot_amounts = shot_count
 	var delay = shoot_delay
 	if target_marked:
+		SoundQueue.play("uid://cafyjjrvfwq2v")
 		shoot_amounts=marked_count
 		delay = marked_delay
 	for i in range(shoot_amounts):

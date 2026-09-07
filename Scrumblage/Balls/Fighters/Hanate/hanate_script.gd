@@ -67,7 +67,7 @@ func _ready():
 	
 	## When status affect is applied, connect to this function
 	EventManager.status_effected.connect(status_affected)
-	
+
 	ball.data_transfer.connect(kiss_check)
 	
 	await EventManager.round_start
@@ -344,6 +344,8 @@ func lazer():
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN)
 
+	sc.set_base_stat("HitboxDamager.damage", 1)
+	
 	%BeamLines.emitting = true
 	%BeamCircle.emitting = true
 	%BeamWave.emitting = true
@@ -380,6 +382,7 @@ func lazer_end():
 	rotater.aiming=false
 	lazering=false
 	casting=false
+	sc.set_base_stat("HitboxDamager.damage", 3)
 	
 	$"../Visuals/Default".set_visual("Default")
 	%BeamLines.emitting = false
@@ -607,7 +610,6 @@ func hit_process(data):
 			if meter_scale<1: partial_scale(meter_scale)
 			else: 
 				scale(meter_scale)
-		
 
 ## Gain meter
 func meter_gain(meter_scale) -> void:
@@ -698,6 +700,8 @@ func scale(meter_scale: float) -> void:
 		lazer_area.tick_wait = 0.08
 		star_count += 1
 
+@onready var win_quote = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description"
+
 ## Recolors all of Hanate's particles (and other effects) based on the skin
 func particle_recolorer() -> void:
 	if ball.skin == "Summer":
@@ -741,5 +745,10 @@ func particle_recolorer() -> void:
 	if ball.skin == "Slime":
 		ball.bounce_sfx = "res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav"
 		kissed_texture = preload("uid://c3v8yajr0vyrd")
-		
+	
+	#var closest = Global.closest_ball(ball)
+	
+	#if closest.name == "01Ball" and closest.skin == "Amber":
+		#win_quote.text = "\"Sorry about that! I'll be sure to make it up to you later, promise!\""
+				
 	print("applied cosmetic changes for " + ball.skin + " skin")
