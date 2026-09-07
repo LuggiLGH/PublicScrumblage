@@ -499,7 +499,7 @@ func shoot():
 	var shoot_amounts = shot_count
 	var delay = shoot_delay
 	if target_marked:
-		SoundQueue.play("uid://cafyjjrvfwq2v")
+		if ball.skin == "Halloween": SoundQueue.play("uid://cafyjjrvfwq2v")
 		shoot_amounts=marked_count
 		delay = marked_delay
 	for i in range(shoot_amounts):
