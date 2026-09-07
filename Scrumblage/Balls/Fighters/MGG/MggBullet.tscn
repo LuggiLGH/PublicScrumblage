@@ -11,7 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://cgl766kfyj54i" path="res://Assets/bullet.png" id="10_m4tid"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="11_2fhr6"]
 [ext_resource type="Texture2D" uid="uid://dyherfw2m4p6x" path="res://Balls/Fighters/MGG/Bullet2.png" id="11_fmrft"]
+[ext_resource type="Texture2D" uid="uid://bxrg06i028vog" path="res://Balls/Fighters/MGG/Halloween/bullet1_halloween.png" id="11_r34at"]
 [ext_resource type="Texture2D" uid="uid://t347m8605tce" path="res://Balls/Fighters/MGG/smoke.png" id="12_fmrft"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="13_01wb5"]
+[ext_resource type="Texture2D" uid="uid://bjbxqb0qc35nd" path="res://Balls/Fighters/MGG/Halloween/bullet2_halloween.png" id="14_tqhrv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -119,12 +122,20 @@ hurt_switch = false
 rotation = 1.5707964
 scale = Vector2(1, 1)
 texture = ExtResource("10_m4tid")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_r34at")
+})
 
-[node name="Burning" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=493833549]
+[node name="Burning" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=493833549 node_paths=PackedStringArray("ball")]
 visible = false
 position = Vector2(1.2499962, 0)
 rotation = 1.5707964
 texture = ExtResource("11_fmrft")
+script = ExtResource("13_01wb5")
+ball = NodePath("../../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("14_tqhrv")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
 visible = false

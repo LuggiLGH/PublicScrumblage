@@ -47,11 +47,18 @@ var min_delay = 0.075
 var heat_active=false
 @onready var overclock_sprite = $"../Visuals/Overclock"
 
+@onready var overheat_miku_sfx = $"../OverheatMikuGG"
+
 func overclock():
-	
-	EventManager.special_move(ball,null,"res://Balls/Fighters/MGG/OverheatMGG.wav")
+	if ball.skin == "Halloween":
+		EventManager.special_move(ball,null,"res://Balls/Fighters/MGG/Halloween/OverheatMikuGG.wav")
+	else: 
+		EventManager.special_move(ball,null,"res://Balls/Fighters/MGG/OverheatMGG.wav")
 	heat_active=true
-	weapon_flipper.modulate=Color("fc835b")
+	if ball.skin == "Halloween":
+		weapon_flipper.modulate = Color(1.102, 1.977, 2.173, 1.0)
+	else:
+		weapon_flipper.modulate=Color("fc835b")
 	current_shoots=0.0
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox2".visible=true
 	sc.set_base_stat("Hitbox.active",false)
@@ -101,7 +108,10 @@ func _physics_process(delta):
 			sc.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-scale_val())))
 			sc.set_base_stat("Rotater.rotation_rate", max(0.05,base_rotation*(1.0-scale_val())))
 		meter_manager.lose_meter(1.5*delta)
-		weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))
+		if ball.skin == "Halloween":
+			weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color(1.102, 1.977, 2.173, 1.0),0.75*(meter_manager.meter/meter_manager.max_meter))
+		else:
+			weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))
 	
 	else:
 		meter_manager.lose_meter(18*delta)
@@ -132,7 +142,11 @@ func set_shot_count(val):
 @onready var health_manager: HealthManager = $"../HealthManager"
 
 func gunshot_sound():
-	SoundQueue.play("res://Balls/Fighters/MGG/MachineGunShot.wav",0.6+scale_val()*0.7+0.2*randf(),0.5)
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("res://Balls/Fighters/MGG/Halloween/Pew_Kumi.wav",0.8+scale_val()*0.7+0.2*randf(),0.3)
+		_:
+			SoundQueue.play("res://Balls/Fighters/MGG/MachineGunShot.wav",0.6+scale_val()*0.7+0.2*randf(),0.5)
 
 func shoot_bullet(burning=false):
 	
@@ -149,7 +163,10 @@ func shoot_bullet(burning=false):
 	if burning:
 		start_velo=5000
 		newb.get_node("Smoke").emitting=true
-		weapon_flipper.modulate = Color("fc835b")
+		if ball.skin == "Halloween":
+			weapon_flipper.modulate = Color(1.102, 1.977, 2.173, 1.0)
+		else:
+			weapon_flipper.modulate = Color("fc835b")
 		burning_bullet_list.append(newb)
 		newb.tree_exiting.connect(delete_bullet.bind(newb))
 		newb.get_node("Visuals").get_node("Default").get_node("Burning").visible=true
@@ -175,7 +192,10 @@ func shoot_bullet(burning=false):
 		
 		newb2.get_node("Smoke").emitting=true
 		var dir2=Vector2.RIGHT.rotated(weapon_hitbox_2.global_rotation)
-		weapon_flipper.modulate = Color("fc835b")
+		if ball.skin == "Halloween":
+			weapon_flipper.modulate = Color(1.102, 1.977, 2.173, 1.0)
+		else:
+			weapon_flipper.modulate = Color("fc835b")
 		burning_bullet_list.append(newb2)
 		newb2.tree_exiting.connect(delete_bullet.bind(newb2))
 		
