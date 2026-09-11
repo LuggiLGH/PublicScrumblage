@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_s4ky5"]
 [ext_resource type="Texture2D" uid="uid://lva5qer3rily" path="res://Balls/Fighters/Katie/whitebullet.png" id="8_fmrft"]
 [ext_resource type="Texture2D" uid="uid://cgl766kfyj54i" path="res://Assets/bullet.png" id="10_m4tid"]
+[ext_resource type="Texture2D" uid="uid://b7rx8v78h1mr1" path="res://Balls/Fighters/MGG/Halloween/team_bullet_halloween.png" id="10_r34at"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="11_2fhr6"]
 [ext_resource type="Texture2D" uid="uid://dyherfw2m4p6x" path="res://Balls/Fighters/MGG/Bullet2.png" id="11_fmrft"]
 [ext_resource type="Texture2D" uid="uid://bxrg06i028vog" path="res://Balls/Fighters/MGG/Halloween/bullet1_halloween.png" id="11_r34at"]
@@ -114,6 +115,9 @@ rotation = 1.5707964
 scale = Vector2(1.18, 1.1)
 texture = ExtResource("8_fmrft")
 ball = NodePath("../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("10_r34at")
+})
 
 [node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
 hurt_switch = false
