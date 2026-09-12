@@ -35,6 +35,11 @@ func _ready():
 
 func hit_process(data):
 	
+	if ball.skin == "Halloween":
+		if data["VICTIM"] == ball and data["DAMAGE"] >= 10.0:
+			$"../Visuals/HalloweenRings".emitting = true
+			SoundQueue.play("res://Sounds/LoseRings.wav")
+	
 	if data["ATTACKER"] != ball:
 		return
 	
@@ -128,8 +133,12 @@ func pre_calc_path():
 	ball.set_velocity(exit_direction * ball.get_velocity().length())
 	
 	bloop_line()
-	SoundQueue.play("res://Sounds/blitz.wav", 1, 1)
+	if ball.skin == "Halloween":
+		SoundQueue.play("res://Sounds/PeelRelease.wav")
+	else:
+		SoundQueue.play("res://Sounds/blitz.wav", 1, 1)
 	HitstopManager.set_histop(0.3)
+	
 	
 	var main_targets = []
 	

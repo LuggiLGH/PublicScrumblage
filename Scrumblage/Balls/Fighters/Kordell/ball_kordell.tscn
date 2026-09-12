@@ -7,15 +7,19 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vwy3f"]
 [ext_resource type="Texture2D" uid="uid://c8f6gedbndxho" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt.png" id="6_whpig"]
 [ext_resource type="Texture2D" uid="uid://4p6sje282n5l" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_2.png" id="7_1v6kp"]
+[ext_resource type="Texture2D" uid="uid://dlyoeiw6sil3m" path="res://Balls/Fighters/Kordell/KordellHALLOWEEN_ClackVSArt_01.png" id="8_c202n"]
 [ext_resource type="Texture2D" uid="uid://ncltf4r26mix" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_02_summer.png" id="9_if688"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_2rdh1"]
 [ext_resource type="Texture2D" uid="uid://cesbv50gq7ynq" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_01_summer.png" id="10_3akcr"]
 [ext_resource type="Texture2D" uid="uid://wibdbkjruo5s" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_.png" id="11_1v6kp"]
 [ext_resource type="AudioStream" uid="uid://d308aasysxux1" path="res://Balls/Fighters/Kordell/name_kordell.wav" id="11_3akcr"]
+[ext_resource type="Texture2D" uid="uid://c0gjb6wf48m6p" path="res://Balls/Fighters/Kordell/KordellHALLOWEEN_ClackVSArt_02.png" id="11_bjfhv"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_dfwhn"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_acdci"]
+[ext_resource type="Texture2D" uid="uid://spbschb21pln" path="res://Balls/Fighters/Kordell/ring_.png" id="12_ohmlk"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_3akcr"]
 [ext_resource type="Texture2D" uid="uid://06dycv5gh6fd" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_summer.png" id="15_c202n"]
+[ext_resource type="Texture2D" uid="uid://ghqski3vb104" path="res://Balls/Fighters/Kordell/KordellHALLOWEEN_ClackVSArt.png" id="18_6qh4p"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -23,6 +27,9 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1v6kp"]
 radius = 55.0
+
+[sub_resource type="Gradient" id="Gradient_vkqn5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
@@ -78,17 +85,34 @@ ball = NodePath("..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_whpig")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("8_c202n"),
 "Summer": ExtResource("10_3akcr")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_1v6kp")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_bjfhv"),
 "Kordell": ExtResource("9_if688")
 })
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
+
+[node name="HalloweenRings" type="CPUParticles2D" parent="Visuals" unique_id=1728955449]
+z_index = -1
+emitting = false
+amount = 16
+texture = ExtResource("12_ohmlk")
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+spread = 180.0
+initial_velocity_min = 42.11
+initial_velocity_max = 1000.0
+scale_amount_min = 5.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_vkqn5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=154154748]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -116,9 +140,13 @@ text = "Speeds up over time, gaining attack power and dodge chance.
 At max speed he preforms a BLITZ!
 He retains momentum if it hits."
 
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "kseg507"
+
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(410816553, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_whpig")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("8_c202n"),
 "Summer": ExtResource("10_3akcr")
 })
 
@@ -149,6 +177,17 @@ offset_top = -267.0
 offset_right = 564.0
 offset_bottom = 1133.0
 texture = ExtResource("15_c202n")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=331331404]
+light_mask = 1024
+layout_mode = 0
+offset_left = -436.0
+offset_top = -267.0
+offset_right = 564.0
+offset_bottom = 1133.0
+texture = ExtResource("18_6qh4p")
 expand_mode = 4
 stretch_mode = 4
 
