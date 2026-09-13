@@ -24,7 +24,9 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_wkfms"]
 [ext_resource type="Texture2D" uid="uid://4to2chtdk7bt" path="res://Balls/Fighters/Annie/NOTES/musicnote1.png" id="20_clsf5"]
 [ext_resource type="AudioStream" uid="uid://0d377ppyhv7e" path="res://Balls/Fighters/Annie/name_annie.wav" id="20_gni4i"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="21_ojohg"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="21_wlrtg"]
+[ext_resource type="Texture2D" uid="uid://cf6qj2ygx0igs" path="res://Balls/Fighters/Annie/HALLOWEEN/musicnote1_halloween.png" id="22_0ugiw"]
 [ext_resource type="Texture2D" uid="uid://b38o7gllv7g7m" path="res://Balls/Fighters/Annie/HALLOWEEN/annie_vs_halloween.png" id="24_clsf5"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="27_wlrtg"]
 
@@ -145,7 +147,7 @@ offset_bottom = 183.0
 text = "ANNIE THE HEATHEN"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Hums lullabies which burst and grant her stacks of Echo on hit. 
+text = "Hums lullabies which burst and grant her stacks of Echo on hit.
 Leviathan consumes Echo stacks to attack."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
@@ -168,10 +170,15 @@ scale = Vector2(0.5283779, 0.5283779)
 texture = ExtResource("10_gdfvy")
 offset = Vector2(-4.145935, -89.13794)
 
-[node name="Musicnote1" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="6" unique_id=262341958]
+[node name="Musicnote1" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="6" unique_id=262341958 node_paths=PackedStringArray("ball")]
 position = Vector2(561, 68.00001)
 scale = Vector2(0.3846152, 0.3846152)
 texture = ExtResource("20_clsf5")
+script = ExtResource("21_ojohg")
+ball = NodePath("../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("22_0ugiw")
+})
 
 [node name="EchoCount" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="7" unique_id=1757196698]
 unique_name_in_owner = true
@@ -239,6 +246,23 @@ stretch_mode = 4
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.16952875, 0.48897168, 0.739137, 1)
 grid_value = Vector2(-0.33103448, 0.3862069)
+
+[node name="STABILITY" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="1" unique_id=1411069510]
+text = "S
+T
+A
+B
+L
+E"
+
+[node name="CHAOS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="2" unique_id=831338025]
+text = "C
+H
+A
+O
+T
+I
+C"
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
 offset_left = -48.0
