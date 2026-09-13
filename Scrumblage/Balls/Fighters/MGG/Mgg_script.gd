@@ -84,7 +84,7 @@ var accel_rate = 1
 
 func scale_val():
 	
-	return min(1.0,pow(speed_stacks/bullet_needed,0.7))
+	return min(1.0,pow(speed_stacks/bullet_needed,0.65))
 @onready var gpu_particles_2d: GPUParticles2D = $"../GPUParticles2D"
 
 var bullet_needed=12

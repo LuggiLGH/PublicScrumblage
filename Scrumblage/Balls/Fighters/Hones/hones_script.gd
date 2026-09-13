@@ -41,7 +41,7 @@ var canWarp = true
 var canSuperWarp = true
 
 signal critController(aggroBool)
-var last_warped:int=0
+var last_warped:float=0
 
 var aggroMode = false
 var aggroModeController = false:
@@ -280,8 +280,9 @@ func shoot():
 	newd.global_position = $"../Look/Marker2D".global_position
 
 func dragonHit(amt: float, enemy : BallBodyBase, dragon):
-	#if last_warped<0.6:
-		#return
+	if last_warped<0.3:
+		return
+	last_warped=0.0
 	warp(enemy)
 	#if dragon.team == ball.team:
 		#meter_manager.gain_meter(amt)

@@ -8,8 +8,8 @@ func _ready() -> void:
 
 func update_scale():
 	sc.set_base_stat("Ball.velocity", 900.0 + 4750.0 * pow(scale_val(), 3))
-	sc.set_base_stat("Ball.mass", 1 - 0.99 * pow(scale_val(), 1.5))
-	var dodge_val=base_dodge+max_dodge * pow(scale_val(),1.5)
+	sc.set_base_stat("Ball.mass", 1 - 0.99 * pow(scale_val(), 1.4))
+	var dodge_val=base_dodge+max_dodge * pow(scale_val(),1.4)
 	sc.set_base_stat("Ball.dodge_rate",dodge_val)
 	sc.set_base_stat("Ball.normalizer_speed_up",40 + 1000* pow(scale_val(), 2))
 	

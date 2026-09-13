@@ -53,9 +53,9 @@ var spells = {
 	#"SEQUENCE":["3","3"]},
 	#
 	###FREEZE
-	#6:{"COST":70,
-	#"CALLABLE":snowgrave,
-	#"SEQUENCE":["5","4","1","5","2","2","5","1","5"]},
+	6:{"COST":70,
+	"CALLABLE":snowgrave,
+	"SEQUENCE":["5","4","1","5","2","2","5","1","5"]},
 	##
 	####Sword small
 	7:{"COST":10,
@@ -176,8 +176,8 @@ func snowgrave():
 func snowgrave2():
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
-			StatusEffectManager.set_effect(ball,i,"FREEZE",8)
-			var data_dict={"DAMAGE":10,
+			StatusEffectManager.set_effect(ball,i,"FREEZE",10)
+			var data_dict={"DAMAGE":15,
 			"ATTACKER":ball,
 			"VICTIM":i,
 			

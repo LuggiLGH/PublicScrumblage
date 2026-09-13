@@ -248,7 +248,7 @@ collision_mask = 65632
 [node name="Line2D" type="Line2D" parent="Ability" unique_id=1066124658]
 position = Vector2(-557, -450)
 points = PackedVector2Array(0, 100, 0, 0)
-default_color = Color(0, 0.5500002, 1, 1)
+default_color = Color(0, 0.7166667, 1, 1)
 
 [node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_lywcw")

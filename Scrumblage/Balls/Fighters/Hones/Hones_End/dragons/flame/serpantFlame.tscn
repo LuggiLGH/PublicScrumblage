@@ -7,11 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_0egoq"]
 [ext_resource type="Texture2D" uid="uid://dfnwmrx20wo6q" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantHeadTeam.png" id="5_w7omg"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_uqw3n"]
-[ext_resource type="Script" uid="uid://bawroy2ih2tpf" path="res://Balls/Fighters/Hones/Hones_End/animated_team_color.gd" id="9_m8fey"]
+[ext_resource type="Script" uid="uid://bawroy2ih2tpf" path="res://GameStuff/animated_team_color.gd" id="9_m8fey"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="10_6scjm"]
 [ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="11_4c362"]
 [ext_resource type="Texture2D" uid="uid://rjf1x4tf5qg6" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantHeadSheet.png" id="11_w7omg"]
-[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://Balls/Fighters/Hones/Hones_End/animated_skin_swapper.gd" id="13_7mqx4"]
+[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://GameStuff/animated_skin_swapper.gd" id="13_7mqx4"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="14_d7ulq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -96,12 +96,13 @@ min_speed = 0.0
 [node name="Default" type="Node2D" parent="Visuals" unique_id=1803251557]
 script = ExtResource("11_4c362")
 
-[node name="Default" type="Sprite2D" parent="Visuals/Default" unique_id=416692358]
+[node name="Default" type="Sprite2D" parent="Visuals/Default" unique_id=416692358 node_paths=PackedStringArray("ball")]
 rotation = -1.5707964
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("11_w7omg")
 hframes = 3
 script = ExtResource("13_7mqx4")
+ball = NodePath("../../..")
 
 [node name="Hurt" type="Node2D" parent="Visuals" unique_id=19356701]
 

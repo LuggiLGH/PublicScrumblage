@@ -58,7 +58,7 @@ ball = NodePath("..")
 [node name="FireballHitProjectile" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_ikq0c")
 ball = NodePath("../..")
-damage = 0.0
+damage = 0.1
 knockback_logic = "VELOCITY_BASED"
 knockback = 0.0
 self_knockback = 0.0

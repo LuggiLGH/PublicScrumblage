@@ -203,8 +203,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_jpg85")
 hitprocessor = NodePath("../HitProcessor")
-overhealth = null
-armor = null
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_ym6lq")
@@ -224,8 +222,9 @@ texture = ExtResource("21_gqo1w")
 text = "SOMNIA THE DREAM DEMON"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Falling under her gaze puts you to sleep, setting you up for a critical strike from her nasty club.
-Her demon form is incorporeal."
+text = "Her gaze puts you to sleep, setting up her club for a free critical hit.
+Becomes incorporeal while someone
+is sleeping."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "KelvinDoesArt"

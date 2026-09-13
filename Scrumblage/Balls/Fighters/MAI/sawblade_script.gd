@@ -32,7 +32,7 @@ func _physics_process(delta):
 		%Seek.rotation_strength = seek_strength
 		seek_strength = lerpf(seek_strength,0.0,delta*1.85)
 		var sval = pow(clampf(ball.get_velocity().length()/triggered_velocity,0.0,1.0),1.15)
-		sc.set_base_stat("Hitbox.tick_wait",lerpf(0.1,0.05,sval))
+		sc.set_base_stat("Hitbox.tick_wait",lerpf(0.1,0.04,sval))
 		%RotNode.rotation_rate=240 + 500+sval
 		
 var seek_strength:float=0.0
