@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c0adevcsklt0j" path="res://Balls/Fighters/Raylah/Mace_-_Activated.png" id="5_qjajk"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="6_6nyxu"]
 [ext_resource type="Texture2D" uid="uid://c3dxqdhiqepkd" path="res://Balls/Fighters/Mandalyn/mandalynfist.png" id="7_ggrtv"]
+[ext_resource type="Texture2D" uid="uid://cjfwgdilp6c0b" path="res://Balls/Fighters/Raylah/Halloween/Mace - Activated - Halloween.png" id="8_0l2ow"]
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="8_o8q1s"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="9_a4wgv"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="10_h5ex5"]
@@ -39,7 +40,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_h5ex5")
-groups = Array[String](["Projectile", "AntiDeflect"])
+groups = Array[String](["Projectile", "AntiDeflect", "Mace"])
 velocity = 200.0
 bounce_speed_boost = 0.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
@@ -87,6 +88,9 @@ visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("5_qjajk")
 script = ExtResource("6_6nyxu")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("8_0l2ow")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_ggrtv")

@@ -24,6 +24,15 @@ var grabbbbb := false
 
 func _ready() -> void:
 	super()
+	ball.skin = Global.skin_mode
+	#print("skin: ", ball.skin)
+	print(ball.name)
+	if ball.skin == "Halloween":
+		if ball.is_in_group("Friendling"):
+			progress.texture_under = load("res://Balls/Fighters/Raylah/Halloween/Standard Friendling - Deactivated - Halloween.png")
+			progress.texture_progress = load("res://Balls/Fighters/Raylah/Halloween/Standard Friendling - Deactivated - Halloween.png")
+		else:
+			progress.texture_under = load("res://Balls/Fighters/Raylah/Halloween/Mace - Deactivated - Halloween.png")
 	if start_alive:
 		unsleep()
 	else:

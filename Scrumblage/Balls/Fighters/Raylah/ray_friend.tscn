@@ -9,8 +9,11 @@
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="5_ntano"]
 [ext_resource type="Texture2D" uid="uid://c3dxqdhiqepkd" path="res://Balls/Fighters/Mandalyn/mandalynfist.png" id="6_uuqa8"]
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="7_gfthh"]
+[ext_resource type="Texture2D" uid="uid://bhrvgnydioj6d" path="res://Balls/Fighters/Raylah/Halloween/Standard Friendling - Activated - Halloween.png" id="8_gfthh"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="8_iuh0u"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="9_083rq"]
+[ext_resource type="Texture2D" uid="uid://b1gwhmkhnbt7e" path="res://Balls/Fighters/Raylah/Halloween/Standard Friendling - Accessory - Halloween - Front.png" id="9_iuh0u"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="10_x6bew"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="11_vhl5o"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_7qwet"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_ntano"]
@@ -37,7 +40,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_wc7rv")
-groups = Array[String](["Projectile", "AntiDeflect"])
+groups = Array[String](["Projectile", "AntiDeflect", "Friendling"])
 velocity = 200.0
 bounce_speed_boost = 0.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
@@ -77,11 +80,30 @@ texture_under = ExtResource("3_vhl5o")
 texture_progress = ExtResource("3_vhl5o")
 tint_under = Color(0.28778416, 0.28778404, 0.287784, 1)
 
+[node name="HalloweenEars" type="Sprite2D" parent="Visuals/Default/Default/Progress" unique_id=1152654658 node_paths=PackedStringArray("ball")]
+show_behind_parent = true
+position = Vector2(127.27268, 20.00003)
+texture = ExtResource("9_iuh0u")
+script = ExtResource("10_x6bew")
+skin_name = "Halloween"
+ball = NodePath("../../../../..")
+
 [node name="Awaken" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=963425528]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("4_7qwet")
 script = ExtResource("5_ntano")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("8_gfthh")
+})
+
+[node name="HalloweenEars" type="Sprite2D" parent="Visuals/Default/Awaken" unique_id=1618823483 node_paths=PackedStringArray("ball")]
+show_behind_parent = true
+position = Vector2(0, -107.27273)
+texture = ExtResource("9_iuh0u")
+script = ExtResource("10_x6bew")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_uuqa8")
@@ -93,6 +115,7 @@ dict_skin = Dictionary[String, Texture]({
 visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=464037801]
+visible = false
 shape = ExtResource("9_083rq")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=991229323 node_paths=PackedStringArray("ball")]
@@ -113,6 +136,7 @@ ball = NodePath("../..")
 active = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/WeaponHitbox" unique_id=1325503818]
+visible = false
 shape = SubResource("CircleShape2D_gfthh")
 debug_color = Color(0.9871281, 0, 0.32127082, 0.41960785)
 

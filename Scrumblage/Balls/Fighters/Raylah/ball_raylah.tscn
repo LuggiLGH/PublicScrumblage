@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ddanqaaf40lwh" path="res://Balls/Fighters/Raylah/raylah_script.gd" id="2_h2phi"]
 [ext_resource type="Texture2D" uid="uid://c8irh5wbqyk12" path="res://Balls/Fighters/Raylah/YellEffect/Asset_Circle.png" id="3_a4r8e"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_tcm1r"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="4_g5fiq"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_jne0m"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_w3gyv"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="5_sceuq"]
@@ -13,18 +14,25 @@
 [ext_resource type="Texture2D" uid="uid://bi26ahge3wgkj" path="res://Balls/Fighters/Raylah/YellEffect/Yell.png" id="6_sceuq"]
 [ext_resource type="Texture2D" uid="uid://hn37y0eeivwb" path="res://Balls/Fighters/Raylah/Raylah_-_Default.png" id="8_7qcel"]
 [ext_resource type="Texture2D" uid="uid://do875aap01kf8" path="res://Balls/Fighters/Raylah/Raylah_-_Yell.png" id="9_jne0m"]
+[ext_resource type="Texture2D" uid="uid://bj2c0yy20our6" path="res://Balls/Fighters/Raylah/Halloween/YellEffect/Asset Name - Halloween.png" id="9_lufu1"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="9_sceuq"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="9_xxk40"]
 [ext_resource type="Texture2D" uid="uid://ckir25ujl6mri" path="res://Balls/Fighters/Raylah/Raylah_-_Hurt.png" id="11_7qcel"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="14_p86do"]
 [ext_resource type="Texture2D" uid="uid://c1hej23d3c8dk" path="res://Balls/Fighters/Raylah/Raylah_Render_Crop_-_Ball.png" id="15_h2phi"]
+[ext_resource type="Texture2D" uid="uid://gb1vlsxvw8kc" path="res://Balls/Fighters/Raylah/Halloween/Raylah - Default - Halloween.png" id="17_l83wq"]
+[ext_resource type="Texture2D" uid="uid://bgxlr7e4rqxsf" path="res://Balls/Fighters/Raylah/Halloween/Raylah Accessory - Halloween - Behind.png" id="18_mb8oo"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="19_rqtmc"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="19_vth1f"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="20_7qcel"]
+[ext_resource type="Texture2D" uid="uid://6f7ggatp8myg" path="res://Balls/Fighters/Raylah/Halloween/Raylah - Yell - Halloween.png" id="22_kq1ja"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="23_2nym1"]
 [ext_resource type="AudioStream" uid="uid://dqfo5outt3t86" path="res://Balls/Fighters/Raylah/name_raylah.wav" id="23_sceuq"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="24_oi5ny"]
+[ext_resource type="Texture2D" uid="uid://dft14jwryjxm8" path="res://Balls/Fighters/Raylah/Halloween/Raylah - Hurt - Halloween.png" id="24_qpwcy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="25_d1yjg"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="29_jlbth"]
+[ext_resource type="Texture2D" uid="uid://bpjsqinpa7ddg" path="res://Balls/Fighters/Raylah/Halloween/Raylah Render Full - Halloween.png" id="32_mb8oo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -155,7 +163,6 @@ angular_damp_mode = 1
 script = ExtResource("1_achks")
 velocity = 450.0
 bounce_speed_boost = 400.0
-skin = "Summer"
 
 [node name="Scaler" type="Node2D" parent="." unique_id=1212770993 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_a4r8e")
@@ -186,6 +193,7 @@ anti_dodge = true
 stat_name = "SplashHitbox"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/SplashHitbox" unique_id=634260637]
+visible = false
 scale = Vector2(0.8333333, 0.8333333)
 shape = SubResource("CircleShape2D_g5fiq")
 debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
@@ -199,10 +207,15 @@ crit_chance = 0.0
 crit_multiplier = 1.0
 stat_name = "YellHitbox"
 
-[node name="Yell" type="Sprite2D" parent="Scaler" unique_id=265014838]
+[node name="Yell" type="Sprite2D" parent="Scaler" unique_id=265014838 node_paths=PackedStringArray("ball")]
 scale = Vector2(1e-05, 1e-05)
 texture = ExtResource("6_sceuq")
 offset = Vector2(20, 10)
+script = ExtResource("4_g5fiq")
+ball = NodePath("../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("9_lufu1")
+})
 
 [node name="RaylahScript" type="Node" parent="." unique_id=815719418]
 script = ExtResource("2_h2phi")
@@ -245,14 +258,29 @@ collision_layer = 0
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCheck" unique_id=1327836287]
+visible = false
 shape = SubResource("CircleShape2D_h2phi")
 debug_color = Color(0.8081644, 0.40570903, 0.22991115, 0.41960785)
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("9_xxk40")]
 ball = NodePath("..")
 
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+z_index = -1
+
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_7qcel")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("17_l83wq")
+})
+
+[node name="HalloweenEars" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1113280432 node_paths=PackedStringArray("ball")]
+z_index = -1
+position = Vector2(0, -30.90909)
+texture = ExtResource("18_mb8oo")
+script = ExtResource("19_vth1f")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
 
 [node name="Yell" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=868006031]
 visible = false
@@ -261,9 +289,31 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("9_jne0m")
 script = ExtResource("14_p86do")
 locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("22_kq1ja")
+})
+
+[node name="HalloweenEars" type="Sprite2D" parent="Visuals/Default/Yell" unique_id=666255773 node_paths=PackedStringArray("ball")]
+z_index = -1
+position = Vector2(0, -30.90909)
+texture = ExtResource("18_mb8oo")
+script = ExtResource("19_vth1f")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("11_7qcel")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("24_qpwcy")
+})
+
+[node name="HalloweenEars" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="0" unique_id=767891133 node_paths=PackedStringArray("ball")]
+z_index = -1
+position = Vector2(0, -30.90909)
+texture = ExtResource("18_mb8oo")
+script = ExtResource("19_vth1f")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -281,6 +331,7 @@ update_rotation = false
 update_scale = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
+visible = false
 shape = SubResource("CircleShape2D_0xm2m")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
@@ -314,12 +365,26 @@ text = "Trigger"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_7qcel")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("17_l83wq")
+})
+
+[node name="HalloweenEars" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/Icon" index="0" unique_id=267241732 node_paths=PackedStringArray("ball")]
+visible = false
+show_behind_parent = true
+position = Vector2(65, 49)
+scale = Vector2(0.50489557, 0.50489557)
+texture = ExtResource("18_mb8oo")
+script = ExtResource("19_vth1f")
+skin_name = "Halloween"
+ball = NodePath("../../../../../..")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("23_sceuq")
 name_text = "Raylah"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("TextureRect2")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -329,9 +394,38 @@ offset_right = 523.0
 offset_bottom = 996.0
 texture = ExtResource("15_h2phi")
 
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=241455490]
+light_mask = 33792
+layout_mode = 0
+offset_left = -536.0
+offset_top = -413.0
+offset_right = 523.0
+offset_bottom = 965.0
+scale = Vector2(1.1171465, 1.1171465)
+texture = ExtResource("32_mb8oo")
+expand_mode = 4
+stretch_mode = 4
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.57284623, 0.094542384, 0.4211847, 1)
 grid_value = Vector2(0.99310344, 0.64827585)
+
+[node name="STABILITY" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="1" unique_id=1411069510]
+text = "S
+T
+A
+B
+L
+E"
+
+[node name="CHAOS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="2" unique_id=831338025]
+text = "C
+H
+A
+O
+T
+I
+C"
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
 offset_left = 144.0

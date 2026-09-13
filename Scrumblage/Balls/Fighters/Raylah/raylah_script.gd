@@ -21,7 +21,11 @@ func _ready():
 func ability():
 	$"../Scaler/SplashHitbox".detect_tick()
 	var detect_list = $"../Scaler/SplashHitbox".get_overlapping_bodies()
-	EventManager.special_move(ball,null,"res://Balls/Fighters/Raylah/YellEffect/raylah yell.mp3")
+	if ball.skin == "Halloween":
+		$"../Scaler/GPUParticles2D".texture = load("res://Balls/Fighters/Raylah/Halloween/YellEffect/Asset Circle - Halloween.png")
+		EventManager.special_move(ball,null,"res://Balls/Fighters/Raylah/Halloween/YellEffect/Raylah Yell - Halloween.mp3")
+	else:
+		EventManager.special_move(ball,null,"res://Balls/Fighters/Raylah/YellEffect/raylah yell.mp3")
 	meter_manager.clear_meter()
 	for i in spawn_list:
 		if detect_list.has(i):
