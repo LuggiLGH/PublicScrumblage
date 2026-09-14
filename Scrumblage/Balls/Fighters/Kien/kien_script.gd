@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 	%Looper.delay_time = lerpf(4.0,4.0,%HealthManager.health_scale())
 	sc.set_base_stat("Rotater.rotation_rate",lerpf(sc.get_stat("Rotater.rotation_rate"),lerpf(0,10,pow(emotion_stage/5.0,1.35)),delta))
 	sc.set_base_stat("Rotater.bounce_spin_boost",lerpf(0,7,pow(emotion_stage/5.0,1.35)))
-	sc.set_base_stat("HitboxDamager.crit_chance",crit)
+	sc.set_base_stat("HitboxDamager.crit_chance",crit+1)
 	sc.set_base_stat("Ball.velocity",lerpf(150,820,pow(emotion_stage/5.0,1.3)))
 	sc.set_base_stat("Ball.bounce_speed_boost",lerpf(9,450,pow(emotion_stage/5.0,1.5)))
 	

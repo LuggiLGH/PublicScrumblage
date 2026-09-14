@@ -160,10 +160,16 @@ func flipper():
 func _physics_process(delta):
 	if ball.freezed:
 		return
+	
 	if locked or HitstopManager.hitstopped:
 		return
-
-	if aiming:
+		
+	
+	var can_aim = aiming
+	if ball.behaviour_script:
+			if ball.behaviour_script.behaviour_active==false:
+				can_aim=false
+	if can_aim:
 		var dir 
 		if aim_mode=="Nearest To Self":
 			dir = Global.dir_closest_ball(ball)

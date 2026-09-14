@@ -74,7 +74,7 @@ func trigger_ability():
 	sc.set_base_stat("HitboxDamagerSoul.damage",5)
 	sc.set_base_stat("HitboxDamagerSoul.knockback",0)
 	sc.set_base_stat("HitboxDamagerSoul.directional_strength",0.25)
-	rotater.adjust_a_velocity(24)
+	rotater.adjust_a_velocity(22)
 	minisword.visible=false
 	update_visuals()
 
@@ -97,7 +97,7 @@ func end_ability():
 	sc.set_base_stat("Ball.velocity",260)
 	sc.set_base_stat("Rotater.rotation_rate",0.5)
 	sc.set_base_stat("Rotater.bounce_spin_boost",0)
-	sc.set_base_stat("Rotater.normalizer_rate",12)
+	sc.set_base_stat("Rotater.normalizer_rate",13)
 	sc.set_base_stat("HitboxSoul.tick_wait",0.4)
 	sc.set_base_stat("HitboxDamagerSoul.damage",3)
 	sc.set_base_stat("HitboxDamagerSoul.directional_strength",1)
@@ -121,7 +121,7 @@ func _physics_process(delta: float) -> void:
 		if abs(rotater.get_a_velocity())<2.5:
 			end_ability()
 	ghost_after.active=abs(rotater.get_a_velocity())>3.5 and !ability_active and weapon_holder_2.visible==true
-	%Autogain.gain_rate = 2.5+3.5*pow(clamp(soul_count/24.0,0,1),1.5)
+	%Autogain.gain_rate = 4+4*pow(clamp(soul_count/24.0,0,1),1.5)
 	
 @onready var ghost_after: Node = $"../Rotater/WeaponHolder2/GhostAfter"
 
@@ -134,7 +134,7 @@ func steal_prox():
 	for i in danger_zone.get_overlapping_bodies():
 		if i.team == ball.team:
 			continue
-		var data_dict={"DAMAGE":0.5,
+		var data_dict={"DAMAGE":0.1,
 			"ATTACKER":ball,
 			"VICTIM":i,
 			"SFX":"res://Balls/Fighters/Howa/fire-hi-hat-vol-3-glitchy-hiss.wav",
