@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cyp4pnoxjsrc"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_7p0lx"]
-[ext_resource type="Script" uid="uid://cj7vudv30b1om" path="res://Balls/Fighters/JoeGunn/BulletJoeGunn_script.gd" id="2_srr8j"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_wc0bs"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_km2c6"]
 [ext_resource type="Texture2D" uid="uid://c25nsl7ahina6" path="res://Assets/326-3268104_clip-art-black-and-white-download-cannon-ball-clipart-circle.png" id="5_tdf2p"]
@@ -33,10 +32,8 @@ script = ExtResource("1_7p0lx")
 groups = Array[String](["Projectile"])
 velocity = 1700.0
 bounce_speed_boost = 0.0
-normalizer_rate = 30.0
-
-[node name="BulletScript" type="Node" parent="." unique_id=12117130]
-script = ExtResource("2_srr8j")
+ball_collide = false
+wall_collide = false
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_wc0bs")
@@ -46,7 +43,6 @@ ball = NodePath("..")
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-type = "PROJECTILE"
 
 [node name="Sprite2D" type="Sprite2D" parent="BulletHitbox" unique_id=209735902]
 scale = Vector2(0.1, 0.1)
@@ -57,6 +53,7 @@ script = ExtResource("6_2yt4g")
 ball = NodePath("../..")
 self_knockback = 0.0
 crit_chance = 0.0
+hitstop_scale = 0.3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
 shape = SubResource("CircleShape2D_d0mkl")
@@ -65,6 +62,7 @@ debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
 [node name="ClashBouncer" type="Node" parent="BulletHitbox" unique_id=968759462 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_vrbcb")
 ball = NodePath("../..")
+ignorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
 shape = SubResource("CircleShape2D_75wk7")

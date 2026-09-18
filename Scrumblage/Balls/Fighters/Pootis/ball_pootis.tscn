@@ -232,8 +232,9 @@ update_scale = false
 script = ExtResource("2_rrlon")
 
 [node name="Looper" type="Node" parent="MrPootisScript" unique_id=2033924576]
+unique_name_in_owner = true
 script = ExtResource("3_huhrs")
-delay_time = 5.25
+delay_time = 6.0
 
 [node name="AfterImager" type="Node" parent="MrPootisScript" unique_id=971896381 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_ircr1")

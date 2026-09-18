@@ -8,12 +8,11 @@ var awoken := false
 var b_scale: float = 0.01
 var sleeping := true
 var cd: float = 0.0
-var sleep_buildup := 0.0
 var grabbbbb := false
 
-@export var thrown_velocity: float = 1100
+@export var thrown_velocity: float = 1300
 @export var bounce_to_enemy: bool = false
-@export var damage: float = 5
+@export var damage: float = 4
 @export var crit: bool = false
 @export var stun: bool = false
 @export var cooldown := 8
@@ -47,8 +46,8 @@ func bounce_awaken(_ball) -> void:
 	if not awoken:
 		return
 	if _ball.team == ball.team and creator_script == _ball.behaviour_script.creator_script:
-		if not awake_bump:
-			sleep()
+		#if not awake_bump:
+			#sleep()
 
 		_ball.behaviour_script.unsleep()
 		_ball.behaviour_script.thrown()
@@ -81,7 +80,7 @@ func sleep() -> void:
 	awoken = false
 	sleeping = true
 	grabbbbb = false
-	sleep_buildup = 0.0
+	awoken_duration = 0.0
 
 	cd = 0.0
 
@@ -96,7 +95,6 @@ func unsleep() -> void:
 	ball.bounce_sfx = ""
 	after_imager.active = false
 	default.set_visual("Default")
-	sc.set_base_stat("Ball.normalizer_speed_down", 30)
 	sc.set_base_stat("Ball.mass", 2)
 	sc.set_base_stat("Ball.velocity", 50)
 	sc.set_base_stat("Ball.ball_collide", true)
@@ -110,7 +108,6 @@ func unsleep() -> void:
 	awoken = false
 	sleeping = false
 	grabbbbb = false
-	sleep_buildup = 0.0
 
 
 func hit_process(data: Dictionary) -> void:
@@ -141,7 +138,6 @@ func grabbed() -> void:
 	default.set_visual("Default")
 	sc.set_base_stat("Ball.ball_collide", false)
 	sc.set_base_stat("Hitbox.active", false)
-	sc.set_base_stat("Ball.normalizer_speed_down", 30)
 	sc.set_base_stat("Ball.velocity", 50)
 	sc.set_base_stat("Ball.mass", 2)
 
@@ -164,7 +160,6 @@ func thrown() -> void:
 	after_imager.active = true
 	default.set_visual("Awaken")
 	sc.set_base_stat("Ball.mass", throw_mass)
-	sc.set_base_stat("Ball.normalizer_speed_down", 25)
 	sc.set_base_stat("Ball.velocity", 0)
 	sc.set_base_stat("Hitbox.active", true)
 	sc.set_base_stat("HitboxDamager.damage", damage)
@@ -172,7 +167,7 @@ func thrown() -> void:
 		sc.set_base_stat("Ball.wall_collide", true)
 
 	sc.set_base_stat("Ball.ball_collide", false)
-
+	awoken_duration = min(awoken_duration,max_buildup)
 	awoken = true
 	sleeping = false
 	grabbbbb = false
@@ -184,18 +179,22 @@ func thrown() -> void:
 			#sc.set_base_stat("ContactDamager.crit_chance", 1)
 
 var still_delay=0
+var awoken_duration=0:
+	set(val):
+		awoken_duration=val
+		sc.set_base_stat("Ball.normalizer_speed_down",lerpf(5,100,pow(clampf(awoken_duration/6.0,0.0,1.0),1.45)))
+		print(ball.normalizer_speed_down)
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped or not is_instance_valid(ball):
 		return
-
+	
 	var vel_len = ball.get_velocity().length()
 
 	if awoken:
-		sleep_buildup += delta
 		var velocity_ratio := 0.0
 		if thrown_velocity > 0:
 			velocity_ratio = clamp(vel_len / thrown_velocity, 0.0, 1.0)
-		sc.set_base_stat("HitboxDamager.damage", int(damage * pow(velocity_ratio, 0.6)))
+		sc.set_base_stat("HitboxDamager.damage", (damage * pow(velocity_ratio, 2)))
 
 	if b_scale < 0.9 and not sleeping:
 		b_scale = min(0.9, b_scale + delta * 7)
@@ -209,10 +208,12 @@ func _physics_process(delta: float) -> void:
 	if cd > cooldown and sleeping:
 		unsleep()
 		return
-
+	
+	if awoken and not grabbbbb:
+		awoken_duration+=delta
 	if awoken and not grabbbbb and vel_len < 500:
 		still_delay+=delta
-		if sleep_buildup > max_buildup and still_delay>0.5:
+		if awoken_duration > max_buildup and still_delay>0.5:
 			sleep()
 	else:
 		still_delay=0

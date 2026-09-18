@@ -45,7 +45,7 @@ script = ExtResource("2_ar3tv")
 
 [node name="FireballOrbiter" type="Node2D" parent="." unique_id=1279070742]
 script = ExtResource("3_ujlv4")
-orbit_radius = 115.0
+orbit_radius = 155.0
 rotation_speed = 2.0
 
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
@@ -89,6 +89,10 @@ script = ExtResource("14_e7bar")
 
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "SABLE THE "
+
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+text = "Conjures fireballs which are extinguished by damage.
+"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("9_dl1oc")

@@ -17,7 +17,8 @@ func _ready():
 	meter_manager.meter_full.connect(ability)
 	
 	spawn_thing(RAY_FRIEND)
-	spawn_thing(RAY_FRIEND)
+	var fr2=spawn_thing(RAY_FRIEND)
+	fr2.get_node("FriendlingScript").cooldown=4
 func ability():
 	$"../Scaler/SplashHitbox".detect_tick()
 	var detect_list = $"../Scaler/SplashHitbox".get_overlapping_bodies()
@@ -82,7 +83,7 @@ func hit_process(data:Dictionary):
 	var victim = data["VICTIM"]
 	var id = data["ID"]
 	if id == "RAYYELL" and attacker == ball:
-		StatusEffectManager.set_effect(ball,victim,"SPOOKED",4)
+		StatusEffectManager.set_effect(ball,victim,"SPOOKED",3)
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:

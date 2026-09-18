@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bi26ahge3wgkj" path="res://Balls/Fighters/Raylah/YellEffect/Yell.png" id="6_sceuq"]
 [ext_resource type="Texture2D" uid="uid://hn37y0eeivwb" path="res://Balls/Fighters/Raylah/Raylah_-_Default.png" id="8_7qcel"]
 [ext_resource type="Texture2D" uid="uid://do875aap01kf8" path="res://Balls/Fighters/Raylah/Raylah_-_Yell.png" id="9_jne0m"]
-[ext_resource type="Texture2D" uid="uid://bj2c0yy20our6" path="res://Balls/Fighters/Raylah/Halloween/YellEffect/Asset Name - Halloween.png" id="9_lufu1"]
+[ext_resource type="Texture2D" uid="uid://bmyxuq6akc2sp" path="res://Balls/Fighters/Raylah/Halloween/YellEffect/Asset Name - Halloween.png" id="9_lufu1"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="9_sceuq"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="9_xxk40"]
 [ext_resource type="Texture2D" uid="uid://ckir25ujl6mri" path="res://Balls/Fighters/Raylah/Raylah_-_Hurt.png" id="11_7qcel"]
@@ -161,7 +161,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_achks")
-velocity = 450.0
+velocity = 580.0
 bounce_speed_boost = 400.0
 
 [node name="Scaler" type="Node2D" parent="." unique_id=1212770993 node_paths=PackedStringArray("ball")]
@@ -409,23 +409,6 @@ stretch_mode = 4
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.57284623, 0.094542384, 0.4211847, 1)
 grid_value = Vector2(0.99310344, 0.64827585)
-
-[node name="STABILITY" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="1" unique_id=1411069510]
-text = "S
-T
-A
-B
-L
-E"
-
-[node name="CHAOS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="2" unique_id=831338025]
-text = "C
-H
-A
-O
-T
-I
-C"
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
 offset_left = 144.0

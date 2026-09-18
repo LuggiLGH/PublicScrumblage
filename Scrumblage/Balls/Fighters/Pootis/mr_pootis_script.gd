@@ -24,15 +24,18 @@ var bonus_h_gain = 1.2
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
+	if !charging:
+		print(%Looper.progress_scale())
+		sc.set_base_stat("HitProcessor.damage_scale",lerpf(1.0,charge_resist,pow(%Looper.progress_scale(),1.5)))
 	%MeterAutogain.gain_rate = 1.5 + extra_gain*(1.0-%HealthManager.health_scale())
 	%GainHurt.multiplier = 1.2 + bonus_h_gain * (1.0-%HealthManager.health_scale())
 	if charging:
 		sc.set_base_stat("Ball.bounce_speed_boost",ball.get_velocity().length())
 		if !super_charging:
-			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1.2)))
-			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.5)))
+			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,0.8)))
+			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,0.8)))
 			if can_crit:
-				sc.set_base_stat("ContactDamager.crit_chance",crit_rate*pow(ball.get_velocity().length()/charge_velo,3))
+				sc.set_base_stat("ContactDamager.crit_chance",lerpf(0.1,crit_rate,pow(ball.get_velocity().length()/charge_velo,2)))
 			else:
 				sc.set_base_stat("ContactDamager.crit_chance",0)
 		else:
@@ -54,9 +57,9 @@ func _physics_process(delta: float) -> void:
 			super_boom.active=false
 var boom_dmg = 8
 var charge_dmg = 10
-var charge_velo = 1700
+var charge_velo = 1800
 var charge_knockback = 600
-var crit_rate = 1
+var crit_rate = 0.3
 
 var charge_resist=0.5
 func hit_process(data):
@@ -271,9 +274,8 @@ func charge():
 		
 		sc.set_base_stat("HitProcessor.immune",true)
 	else:
-		
-		charge_signal.emit()
 		sc.set_base_stat("HitProcessor.damage_scale",charge_resist)
+		charge_signal.emit()
 		$AfterImager.delay = 0.03
 		$AfterImager.duration = 0.25
 		$AfterImager.starting_a = 0.6

@@ -11,10 +11,10 @@ var pool_position=0
 var rotation_speed
 var radius
 
-var trigger_spin_speed:float=9
+var trigger_spin_speed:float=12
 var sping_dur:float=0.65
 var fireball_cd:float=2.5
-var r_plus:float = 135
+var r_plus:float = 175
 var max_f_ball=5
 var souls = {}
 var deactivate_rot = 5
@@ -156,7 +156,7 @@ func _physics_process(delta: float) -> void:
 	if fireball_orbiter.rotation_speed>rotation_speed:
 		fireball_orbiter.rotation_speed=lerpf(fireball_orbiter.rotation_speed,rotation_speed,sping_dur*delta)
 		var ratio = (fireball_orbiter.rotation_speed - rotation_speed) / (trigger_spin_speed - rotation_speed)
-		fireball_orbiter.orbit_radius=(radius + r_plus * pow(ratio, 1.5))
+		fireball_orbiter.orbit_radius=lerpf(fireball_orbiter.orbit_radius,radius + r_plus * pow(ratio, 1.5),delta*5)
 	if fireball_orbiter.rotation_speed<=deactivate_rot:
 		for i in spawn_list:
 			set_fireball(i,false)
