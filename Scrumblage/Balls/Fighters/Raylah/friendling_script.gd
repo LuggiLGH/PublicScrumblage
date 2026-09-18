@@ -24,9 +24,13 @@ var grabbbbb := false
 
 func _ready() -> void:
 	super()
+	if !get_tree():
+		pass
+	await get_tree().physics_frame
 	ball.skin = Global.skin_mode
 	#print("skin: ", ball.skin)
 	print(ball.name)
+	ball.set_skin.emit()
 	if ball.skin == "Halloween":
 		if ball.is_in_group("Friendling"):
 			progress.texture_under = load("res://Balls/Fighters/Raylah/Halloween/Standard Friendling - Deactivated - Halloween.png")
