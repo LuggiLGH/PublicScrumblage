@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drmjxyg4txx2p"]
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ygqij"]
-[ext_resource type="Script" uid="uid://c1uovqji51lrw" path="res://Balls/Fighters/Hones/Hones_End/dragons/lightning/dragonLightning_script.gd" id="2_nhqwm"]
+[ext_resource type="Script" uid="uid://iiikbl3w87o3" path="res://Balls/Fighters/Hones/dragonLightning_script.gd" id="2_poojq"]
 [ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_4jw7k"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_8n7uk"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_xou32"]
@@ -78,7 +78,7 @@ bounce_speed_boost = 250.0
 ball_collide = false
 
 [node name="dragonScript" type="Node" parent="." unique_id=1538254061]
-script = ExtResource("2_nhqwm")
+script = ExtResource("2_poojq")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=487229136 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_4jw7k")
