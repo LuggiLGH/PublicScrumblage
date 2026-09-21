@@ -45,7 +45,11 @@ func _ready():
 		$"../GunRotater/LazerArea/ColorRect2/ColorRect3".color = Color("FFFFFF")
 		$"../GunRotater/LazerArea/ColorRect2/LaserEndOuter/LaserEndInner".self_modulate = Color("FFFFFF")
 		$"../Visuals/Default/Lazering".locked_visual = true
-		
+	
+	if Global.skin_mode == "Filler":
+		ball.skin = "Amber"
+		ball.set_skin.emit()
+	
 	lazer_area.visible=false
 	## When status affect is applied, connect to this function
 	EventManager.status_effected.connect(status_lazer)
@@ -53,7 +57,7 @@ func _ready():
 	looper.trigger.connect(shoot)
 	punch_looper.trigger.connect(dash_punch)
 	
-	if ball.skin == "Amber":
+	if ball.skin == "Amber" or "Filler":
 		win_quote.text = "\"Looks like I had this one covered, bro! Hehe!\""
 		win_quote.modulate = Color("C9391E")
 		ball_name.text = "AMBER THE MECHANIC"
@@ -556,7 +560,10 @@ var bullet_start_speed=1600
 var focused_bullet_speed=2000
 ## Spawns bullet
 func shoot_bullet():
-	SoundQueue.play("res://Balls/Fighters/01/Rework/01_GUNSHOT.wav",1,0.45)
+	if ball.skin == "Amber" or "Filler":
+		SoundQueue.play("res://Balls/Fighters/01/Amber/AMBER_GUNSHOT.ogg", 1, 0.45)
+	else:
+		SoundQueue.play("res://Balls/Fighters/01/Rework/01_GUNSHOT.wav",1,0.45)
 	var dir =Vector2.RIGHT.rotated(gun_rotater.rotation)
 	var b_vel=bullet_start_speed
 	if target_marked:

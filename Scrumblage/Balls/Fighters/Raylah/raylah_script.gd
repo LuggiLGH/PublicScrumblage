@@ -16,8 +16,9 @@ func _ready():
 	super()
 	meter_manager.meter_full.connect(ability)
 	
-	spawn_thing(RAY_FRIEND)
-	spawn_thing(RAY_FRIEND)
+	for i in 2:
+		var newF = spawn_thing(RAY_FRIEND)
+		newF.skin = ball.skin
 func ability():
 	$"../Scaler/SplashHitbox".detect_tick()
 	var detect_list = $"../Scaler/SplashHitbox".get_overlapping_bodies()

@@ -24,6 +24,10 @@ func _ready():
 	meter_manager.meter_full.connect(portal)
 	meter_manager.meter=100
 	scrape_sfx.trigger.connect(sfx_scrape)
+	
+	if Global.skin_mode == "Filler":
+		sc.set_base_stat("Ball.ball_scale", 0.7)
+	
 	#update_sword()
 
 @onready var summer_base: GPUParticles2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BarnacleBase"

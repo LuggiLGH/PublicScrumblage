@@ -31,6 +31,7 @@ var stuff_time = {}
 @onready var weapon_spawn: Sprite2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/WeaponSpawn"
 
 @onready var auto_gain: Node = $AutoGain
+@onready var animation_player: AnimationPlayer = $"../Cutscene/AnimationPlayer"
 
 		
 func _ready():
@@ -40,6 +41,22 @@ func _ready():
 	set_count(12.5)
 	count_label.text=str(health_start)
 	set_hstart(10)
+	
+	var closest_opponent = Global.closest_ball(ball)
+	
+	await EventManager.round_start
+	if ball.skin == "Filler" && closest_opponent.name == "PaprikaBall":
+		HitstopManager.timer = -1.0
+		HitstopManager.hitstopped = true
+		HitstopManager.set_stop.emit(true)
+		
+		animation_player.play('ActualCutscene')
+		await animation_player.animation_finished
+		HitstopManager.timer = 0.0
+		HitstopManager.hitstopped = false
+		HitstopManager.set_stop.emit(false)
+		
+	
 func set_hstart(val):
 	health_start=val
 	count_label.text=str(int(floor(health_start)))

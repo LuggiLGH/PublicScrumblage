@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_ti82t"]
 [ext_resource type="Texture2D" uid="uid://b4wb36x8x8fso" path="res://Balls/Fighters/Paprika/Seagull_1.png" id="6_8khdb"]
 [ext_resource type="Texture2D" uid="uid://c6pmi1ktgp06n" path="res://Balls/Fighters/Paprika/PaprikaClone.png" id="6_duo83"]
+[ext_resource type="Texture2D" uid="uid://cpbue4n1uif3h" path="res://Balls/Fighters/Paprika/Filler/zergpaprikaling.png" id="7_8khdb"]
 [ext_resource type="Texture2D" uid="uid://c1wh66ywuday3" path="res://Balls/Fighters/Paprika/Seagull_wing.png" id="7_hvmsd"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="8_8ig4o"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_1ifyc"]
@@ -62,6 +63,7 @@ hurt_switch = false
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_duo83")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("7_8khdb"),
 "Summer": ExtResource("6_8khdb")
 })
 
@@ -74,6 +76,9 @@ ball = NodePath("../../../..")
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_duo83")
+dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("7_8khdb")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")

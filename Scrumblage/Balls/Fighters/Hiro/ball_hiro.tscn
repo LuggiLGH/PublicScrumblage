@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bkdfbtjspssit" path="res://Balls/Fighters/Hiro/Hiro_ClackSwordAlt.png" id="16_8tmth"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="17_4k2pq"]
 [ext_resource type="Texture2D" uid="uid://cl1ibjlljxp7j" path="res://Balls/Fighters/Hiro/Hiro_ClackSummer_Sword1.png" id="18_74xjd"]
+[ext_resource type="Texture2D" uid="uid://uym75vagyjja" path="res://Balls/Fighters/Hiro/Hiro_ClackLv1Sword.png" id="18_etlvk"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_qfl7y"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_wbdh0"]
 [ext_resource type="Texture2D" uid="uid://cu8wwn1jsxtxn" path="res://Balls/Fighters/Hiro/Hiro_ClackSummer_Sword2.png" id="19_skaat"]
@@ -146,7 +147,7 @@ position = Vector2(-1, 0)
 position = Vector2(-4.0000153, 0)
 rotation = 1.5707964
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("15_wbdh0")
+texture = ExtResource("18_etlvk")
 script = ExtResource("17_4k2pq")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({

@@ -159,6 +159,7 @@ name_sound = ExtResource("11_3akcr")
 name_text = "Kordell"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Halloween": NodePath("HalloweenRect"),
 "Summer": NodePath("SummerRect")
 }
 

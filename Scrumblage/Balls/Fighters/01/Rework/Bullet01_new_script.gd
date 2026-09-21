@@ -6,10 +6,23 @@ var i_see_you:bool = false
 
 var bounce_count = 2
 
+var amber_line_gradient : Dictionary = {
+	0.0 : Color("2876d3"),
+	0.2 : Color("aad4ff"),
+	0.66 : Color("aad4ff"),
+	1.0 : Color("ffffffff")
+}
+
 func _ready():
 	super()
 	ball.bounce_wall.connect(bounced.unbind(1))
 	
+	if ball.skin == "Filler" or "Amber":
+		var gradient : Gradient = Gradient.new()
+		gradient.offsets = amber_line_gradient.keys()
+		gradient.colors = amber_line_gradient.values()
+		$"../Node/Trail".default_color = Color("aad4ff")
+		$"../Node/Trail".gradient = gradient
 	if creator_script.target_marked:
 		i_see_you = true
 

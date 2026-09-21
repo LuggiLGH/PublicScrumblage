@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://rdlgb8nvwryp" path="res://Balls/Fighters/Hones/dragon/dragonSprite.gd" id="16_awwjl"]
 [ext_resource type="Texture2D" uid="uid://dmhsnr88tqm41" path="res://Balls/Fighters/Hones/Halloween/helldragon/helldragon_sheet.png" id="16_dv75e"]
 [ext_resource type="Texture2D" uid="uid://cb5tge3ngwhka" path="res://Balls/Fighters/Hones/Summer/hydra/frozenHydra.png" id="17_awwjl"]
+[ext_resource type="Texture2D" uid="uid://b28r4o7w7p6c8" path="res://Balls/Fighters/Hones/Filler/dragon_sheet.png" id="20_yj84o"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -182,6 +183,7 @@ hframes = 2
 vframes = 2
 script = ExtResource("16_awwjl")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("20_yj84o"),
 "Halloween": ExtResource("16_dv75e"),
 "Summer": ExtResource("17_awwjl")
 })

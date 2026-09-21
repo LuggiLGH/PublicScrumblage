@@ -87,6 +87,8 @@ func _ready():
 		description.text = "\"Judgement is upon you. (...rad.)\""
 		$"../Visuals/ShadowAfterImage".texture = preload("uid://b1wf51u0ysm2u")
 		selected_sigil_color = skin_sigil_colors[2]
+	elif ball.skin == "Filler":
+		$"../Visuals/ShadowAfterImage".texture = preload("uid://gl4umo7liy26")
 	
 	if ball.is_in_group("Super"):
 		selected_sigil_color = skin_sigil_colors[0]
