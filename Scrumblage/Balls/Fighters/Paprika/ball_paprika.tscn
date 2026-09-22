@@ -151,6 +151,7 @@ text = "p"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1675542345, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_8offi")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("12_5tvn4"),
 "Summer": ExtResource("15_g83gx")
 })
 

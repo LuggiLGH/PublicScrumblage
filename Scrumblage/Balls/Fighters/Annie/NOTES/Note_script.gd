@@ -10,31 +10,21 @@ extends BehaviourScript
 
 var annie = load("uid://c14gr1kww0tl3")
 
-var note1 = load("res://Balls/Fighters/Annie/NOTES/musicnote1.png")
-var note2 = load("res://Balls/Fighters/Annie/NOTES/musicnote2.png")
-
-var note3 = load("res://Balls/Fighters/Annie/HALLOWEEN/musicnote1_halloween.png")
-var note4 = load("res://Balls/Fighters/Annie/HALLOWEEN/musicnote2_halloween.png")
-
-var note_spritelist1 = [
-	note2, note1,
-]
-
-var note_spritelist2 = [
-	note3, note4
-]
-
 func _ready():
-	# When spawned, pick a random texture.
 	super()
-	check_the_fit()
-	
-	var rand_note
-	rand_note = note_spritelist1.pick_random()
-	%Sprite2D.texture = rand_note
+	match [1,2].pick_random():
+		1:
+			%Note1.visible = true
+			%Note2.visible = false
+		2:
+			%Note1.visible = false
+			%Note2.visible = true
 	
 	ball.bounce_wall.connect(bounced.unbind(1))
-	print(bounce_count, " Ready")
+	if ball.skin == "Filler":
+		%Note1.scale = Vector2(0.669,0.669)
+		%Note2.scale = Vector2(0.669,0.669)
+	#print(bounce_count, " Ready")
 	
 # Bounce count is set to 5. When it hits a wall or a ball (excluding Annie or Leviathan), the counter goes down.
 var bounce_count=5
@@ -42,7 +32,7 @@ var bounce_count=5
 func bounced():
 	bounce_count-=1
 	%BounceCount.text = str(bounce_count)
-	print(bounce_count)
+	#print(bounce_count)
 	if bounce_count <= 0:
 		sc.set_base_stat("HitboxDamagerNote.crit_chance", 1.0)
 		sc.set_base_stat("HitboxDamagerNote.crit_multiplier", 2.0)
@@ -61,8 +51,6 @@ func echo():
 	sc.set_base_stat("Ball.freeze", true)
 	animation.play("boom")
 	
-	
-		
 	await animation.animation_finished
 	delete()
 
@@ -82,27 +70,3 @@ func hit_process(data):
 
 func delete():
 	ball.queue_free()
-
-func check_the_fit():
-	match Global.skin_mode:
-		"OCWA":
-			note_node.modulate = Color(2.311, 1.121, 3.22)
-		"OCWO":
-			note_node.modulate = Color(1.77, 0.0, 0.387)
-		"Halloween":
-			#animation.play("spinn",-1, [-1.5,-1,-0.5,0.5,1,1.5].pick_random())
-			note_spritelist1 = note_spritelist2
-			
-			particle1.texture = load("res://Balls/Fighters/Annie/HALLOWEEN/particle2_halloween.png")
-			particle2.texture = load("res://Balls/Fighters/Annie/HALLOWEEN/particle3_halloween.png")
-			particle3.texture = load("res://Balls/Fighters/Annie/HALLOWEEN/particle1_halloween.png")
-var paused = false
-func _physics_process(delta: float) -> void:
-	if HitstopManager.hitstopped:
-		if animation.is_playing() and animation.current_animation == "spinn":
-			paused = true
-			animation.pause()
-	else:
-		if paused:
-			paused = false
-			animation.play()

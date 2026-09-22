@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="5_31atc"]
 [ext_resource type="Texture2D" uid="uid://br42o2tdsfex5" path="res://Balls/Fighters/Annie/LEVI/levactual.png" id="5_o8m8r"]
 [ext_resource type="Texture2D" uid="uid://dob32gykgmdhw" path="res://Balls/Fighters/Annie/LEVI/Fade.png" id="5_qd528"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_08lhw"]
+[ext_resource type="Texture2D" uid="uid://d2uvyt0x1qij2" path="res://Balls/Fighters/Annie/HALLOWEEN/levactual_halloween.png" id="9_cn85a"]
+[ext_resource type="Texture2D" uid="uid://cpsrifrq7gwcp" path="res://Balls/Fighters/Annie/FILLER/levactual_Filler.png" id="10_l8jtv"]
 [ext_resource type="AudioStream" uid="uid://dyko63dpi2acu" path="res://Sounds/fast-woosh.wav" id="10_pamjf"]
 [ext_resource type="Texture2D" uid="uid://nfsqugajo84a" path="res://Balls/Moods/Cautious.png" id="11_pamjf"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_u4bvd"]
@@ -181,9 +184,15 @@ script = ExtResource("5_31atc")
 ball = NodePath("..")
 metadata/_custom_type_script = "uid://d3q1owtaibrfl"
 
-[node name="Sprite2D" type="Sprite2D" parent="LeviHitbox" unique_id=851755012]
+[node name="Sprite2D" type="Sprite2D" parent="LeviHitbox" unique_id=851755012 node_paths=PackedStringArray("ball")]
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("5_o8m8r")
+script = ExtResource("8_08lhw")
+ball = NodePath("../..")
+dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("10_l8jtv"),
+"Halloween": ExtResource("9_cn85a")
+})
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeviHitbox" unique_id=320938512]
 position = Vector2(0, 78)

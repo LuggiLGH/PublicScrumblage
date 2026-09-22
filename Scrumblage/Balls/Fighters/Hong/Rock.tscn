@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gho44"]
 [ext_resource type="Script" uid="uid://doxq8rso6rydx" path="res://Balls/Fighters/Hong/hrock_script.gd" id="2_ngio3"]
+[ext_resource type="Script" uid="uid://dolosxi7fqa6q" path="res://Balls/Components/generic_cpu_particle_skin_swapper.gd" id="3_f8tca"]
+[ext_resource type="Texture2D" uid="uid://b1867n1i212l7" path="res://Balls/Fighters/Hong/Butcher/FillerRock.png" id="4_058sl"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_g870x"]
 [ext_resource type="Texture2D" uid="uid://dq8iva06pm6jx" path="res://Balls/Fighters/Hong/RockOutline.png" id="5_ngio3"]
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_18mf3"]
@@ -14,6 +16,7 @@
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="9_wqaci"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_riqi1"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="11_db5jc"]
+[ext_resource type="Texture2D" uid="uid://b1efideehfop2" path="res://Balls/Fighters/Hong/Butcher/FillerRockOutline.png" id="11_dsa5w"]
 [ext_resource type="Texture2D" uid="uid://c2ct7t8qu1dbc" path="res://Balls/Fighters/Hong/Halloween/mako_ball.png" id="11_kuiil"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="12_2sovo"]
 
@@ -122,7 +125,7 @@ velocity = 400.0
 bounce_speed_boost = 500.0
 ball_collide = false
 
-[node name="TFlash" type="CPUParticles2D" parent="." unique_id=541046996]
+[node name="TFlash" type="CPUParticles2D" parent="." unique_id=541046996 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
 z_index = 5
 material = SubResource("CanvasItemMaterial_2sovo")
@@ -138,8 +141,13 @@ scale_amount_min = 1.2
 scale_amount_max = 1.2
 scale_amount_curve = SubResource("Curve_anmf2")
 color_ramp = SubResource("Gradient_pkqrw")
+script = ExtResource("3_f8tca")
+ball = NodePath("..")
+dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("4_058sl")
+})
 
-[node name="RockExplode" type="CPUParticles2D" parent="." unique_id=1180254653]
+[node name="RockExplode" type="CPUParticles2D" parent="." unique_id=1180254653 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
 z_index = 5
 material = SubResource("CanvasItemMaterial_db5jc")
@@ -163,6 +171,11 @@ scale_amount_min = 0.8
 scale_amount_max = 1.1
 scale_amount_curve = SubResource("Curve_2sovo")
 color_ramp = SubResource("Gradient_anmf2")
+script = ExtResource("3_f8tca")
+ball = NodePath("..")
+dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("4_058sl")
+})
 
 [node name="RockScript" type="Node" parent="." unique_id=1793087243]
 script = ExtResource("2_ngio3")
@@ -180,6 +193,7 @@ texture = ExtResource("5_ngio3")
 script = ExtResource("7_18mf3")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("11_dsa5w"),
 "Halloween": ExtResource("8_nudhc"),
 "Summer": ExtResource("8_pkqrw")
 })
@@ -191,6 +205,7 @@ texture = ExtResource("7_f0rrs")
 script = ExtResource("8_anmf2")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("4_058sl"),
 "Halloween": ExtResource("11_kuiil"),
 "Summer": ExtResource("9_pkqrw")
 })

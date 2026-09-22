@@ -18,14 +18,9 @@ func hit_process(data:Dictionary):
 		StatusEffectManager.set_effect(ball.creator_ball,data["VICTIM"],"STUNNED",1)
 
 func check_the_fit():
-	match Global.skin_mode:
+	match ball.skin:
 		"OCWA":
-			levi.texture = load("res://Balls/Fighters/Annie/ACADEMY/levactual_academy.png")
 			audio.stream = load("res://Balls/Fighters/Annie/SFX/truckkunSummoned.ogg")
-		"OCWO":
-			levi.texture = load("res://Balls/Fighters/Annie/OFFICE/levactual_office2.png")
-		"Halloween":
-			levi.texture = load("res://Balls/Fighters/Annie/HALLOWEEN/levactual_halloween.png")
 
 func randomizePitch():
 	var pitchChange = randf_range(0.9, 1.0)
