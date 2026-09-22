@@ -36,7 +36,7 @@ func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	if burning_bullet_list.has(attacker):
-		StatusEffectManager.set_effect(ball,victim,"BURNING",0.5,{"SOURCE":ball})
+		StatusEffectManager.set_effect(ball,victim,"BURNING",0.65,{"SOURCE":ball})
 	#if attacker == ball and meter_manager.meter>50.0:
 		#StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 		
@@ -77,7 +77,7 @@ func overclock_end():
 	#sc.set_base_stat("ClashBouncer.ignore_clash",false)
 	overclock_sprite.visible=false
 
-var cooldown = 0.24
+var cooldown = 0.22
 var speed_stacks=0
 var fastest_rate=0.08
 var fastestest_rate=0.04
@@ -115,8 +115,8 @@ func _physics_process(delta):
 	
 		sc.set_base_stat("HitProcessor.damage_scale",1)
 	else:
-		sc.set_base_stat("HitProcessor.damage_scale",2)
-		meter_manager.lose_meter(20*delta)
+		sc.set_base_stat("HitProcessor.damage_scale",1.5)
+		meter_manager.lose_meter(25*delta)
 		counter+=delta
 		if counter>fastestest_rate:
 			shoot_bullet(true)

@@ -26,6 +26,7 @@ func update_skin():
 		%RockSpawn.texture=load("res://Balls/Fighters/Hong/summer_Rock.png")
 		%TFlash.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
 		%TFlash2.texture=load("res://Balls/Fighters/Hong/hong_summer_assetts_2_1.png")
+	
 	elif ball.skin == "Halloween":
 		odachi.rotation_degrees = -113.9
 		
@@ -180,22 +181,23 @@ func cycle_weapons():
 			sc.set_base_stat("Hitbox5.collision_disabled",true)
 			sc.set_base_stat("Hitbox3.collision_disabled",false)
 
-
+var odachi_swing_speed=25
 var odachi_timer:float=0.0
 func ODACHI_SPECIAL():
 	if odachi_active.visible:
 		return
 	SoundQueue.play("res://Sounds/wind-slash-sfx_A.wav",0.0,0.7)
-	rotater.set_a_velocity(rotater.spin_dir*23)
+	rotater.set_a_velocity(rotater.spin_dir*odachi_swing_speed)
 	odachi.visible=false
 	odachi_active.visible=true
 	sc.add_modifier("HitProcessor.knockback_scale",2,0.0,"ODACHISPECIAL")
+	sc.add_modifier("HitboxDamager.hitstop_scale",2,0.7,"ODACHISPECIAL")
 	sc.add_modifier("Ball.velocity",1,0.4,"ODACHISPECIAL")
 	sc.add_modifier("ClashBouncer.ignore_clash",2,true,"ODACHISPECIAL")
-	sc.add_modifier("HitboxDamager.damage",0,1,"ODACHISPECIAL")
-	sc.add_modifier("Hitbox.tick_wait",2,0.2,"ODACHISPECIAL")
+	sc.set_base_stat("HitboxDamager.damage",3)
+	
 	sc.add_modifier("HitboxDamager.knockback",2,0,"ODACHISPECIAL")
-	sc.add_modifier("Rotater.normalizer_rate",0,3,"ODACHISPECIAL")
+	sc.add_modifier("Rotater.normalizer_rate",2,1.7,"ODACHISPECIAL")
 	sc.add_modifier("HitboxDamager.self_knockback",2,0.0,"ODACHISPECIAL")
 	sc.add_modifier("Mood.disabled",2,true,"ODACHISPECIAL")
 	sc.add_modifier("Ball.mass",2,9,"ODACHISPECIAL")
@@ -294,6 +296,7 @@ func _physics_process(delta):
 	
 	if odachi_timer>0.0:
 		odachiout = -20
+		sc.set_base_stat("Hitbox.tick_wait",lerpf(0.3,0.1,clampf(1.0-odachi_timer/1.0,0.0,1.0)))
 		odachi_timer-=delta
 		%OdachiUnsheathed.visible = true
 		%OdachiIdle.visible = false
@@ -303,7 +306,9 @@ func _physics_process(delta):
 			sc.remove_modifier("ODACHISPECIAL")
 			
 			after_imager.active=false
+		sc.set_base_stat("HitboxDamager.damage",3)
 	else:
+		sc.set_base_stat("HitboxDamager.damage",2)
 		odachiout += 1
 		if %OdachiUnsheathed.visible == true:
 			swaptimer = 2

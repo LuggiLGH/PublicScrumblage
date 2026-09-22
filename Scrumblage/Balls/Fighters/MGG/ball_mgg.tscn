@@ -85,6 +85,7 @@ angular_damp_mode = 1
 script = ExtResource("1_xdpb2")
 velocity = 750.0
 bounce_speed_boost = 240.0
+skin = "Halloween"
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1457472121]
 amount = 10
@@ -295,8 +296,8 @@ metadata/_edit_use_anchors_ = true
 text = "M.G.G. THE PEACEMAKER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
-text = "Machine Gun Girl fires faster over time, slowing down when taking damage.
-Overheating engages their barrage."
+text = "Fires faster over time, building heat. Slows from damage.
+Overheating fires flaming bullets, but has a 50% damage vulnurability."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Kaz/Jamk1812"

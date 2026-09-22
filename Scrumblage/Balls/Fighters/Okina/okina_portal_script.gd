@@ -8,6 +8,10 @@ var enabled=false
 
 func _ready():
 	super()
+	
+	if ball.skin == "Filler":
+		
+		sc.set_base_stat("Ball.ball_scale", 0.5)
 	meter_manager.meter_full.connect(activate)
 	meter_manager.meter=98
 @onready var cd: TextureProgressBar = $"../Visuals/CD"

@@ -146,6 +146,7 @@ angular_damp_mode = 1
 script = ExtResource("1_wpiek")
 velocity = 150.0
 bounce_speed_boost = 260.0
+skin = "Filler"
 
 [node name="OkinaScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_i1v7n")
@@ -382,13 +383,13 @@ stretch_mode = 4
 [node name="FillerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=539940398]
 light_mask = 1024
 layout_mode = 0
-offset_left = -432.99994
-offset_top = -145.99998
-offset_right = 842.00006
-offset_bottom = 1129.0
+offset_left = -359.99994
+offset_top = 76.0
+offset_right = 743.52936
+offset_bottom = 1089.8235
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("36_db13k")
-expand_mode = 4
+expand_mode = 1
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(508223044, 1935891313) index="0" unique_id=858608945]

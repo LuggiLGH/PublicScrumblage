@@ -13,7 +13,6 @@ var hydra_image = preload("uid://cij4hf6nxr3yr")
 
 var dl_dmg : int = 3
 var meter_gain : float = 5.0
-var set_dragon_dmg : bool = false
 
 var bounceTimer : float = 2.0
 
@@ -37,8 +36,7 @@ func _ready():
 	ball.bounce_wall.connect(bounced.unbind(1))
 	await delay(0.1)
 	can_bounce = true
-	if install:
-		sc.set_base_stat("HitboxDamager.damage", 8)
+	dmg_set()
 
 var bounce_count = 3
 
@@ -101,21 +99,25 @@ func aim(duration: float):
 	await tween.finished
 	return
 
+func dmg_set():
+	dl_dmg = randf_range(1.0, 8.0)
+	if install:
+		dl_dmg = 8
+	sc.set_base_stat("HitboxDamager.damage", dl_dmg/2.0)
+	
 func hit_process(data):
-	if (!set_dragon_dmg && !install):
-		dl_dmg = randf_range(1.0, 8.0)
-		if (!is_instance_valid(ball)):
-			return
-		sc.set_base_stat("HitboxDamager.damage", dl_dmg)
-		set_dragon_dmg = true
+	
+	if (!is_instance_valid(ball)):
+		return
+	dmg_set()
+	
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker == ball:
-		StatusEffectManager.set_effect(ball,victim,"CHILLED", 3)
+		StatusEffectManager.set_effect(ball,victim,"CHILLED", dl_dmg)
 		connected.emit(meter_gain*victim.get_value_scale(), victim)
-	set_dragon_dmg = false
 
 func delete():
 	ball.queue_free()

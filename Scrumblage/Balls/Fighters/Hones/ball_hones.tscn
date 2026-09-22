@@ -61,7 +61,6 @@
 [ext_resource type="Texture2D" uid="uid://bnm03xrg1kcte" path="res://Balls/Fighters/Hones/uiToothGlow.png" id="35_dre2v"]
 [ext_resource type="Script" uid="uid://f6qsypubafkf" path="res://Balls/Fighters/Hones/progress_bar.gd" id="35_yr6jh"]
 [ext_resource type="Texture2D" uid="uid://drnjwhqfjtayw" path="res://Balls/Fighters/Hones/Halloween/honesDagger_Halloween.png" id="36_0kimo"]
-[ext_resource type="Script" uid="uid://bem4an5qo5n8q" path="res://Balls/Fighters/Hones/generic_sound_swapper.gd" id="37_ialbp"]
 [ext_resource type="AudioStream" uid="uid://c2bn8qh1djhd1" path="res://Balls/Fighters/Hones/Summer/hydra/castSuper.ogg" id="38_n6g4x"]
 [ext_resource type="Texture2D" uid="uid://cen5g6cmwjx1o" path="res://Balls/Fighters/Hones/Halloween/honesIcon_Halloween.png" id="39_0ct8j"]
 [ext_resource type="AudioStream" uid="uid://byga1a5mokihy" path="res://Balls/Fighters/Hones/Summer/hydra/superFire.wav" id="40_5b3wk"]
@@ -70,7 +69,7 @@
 [ext_resource type="AudioStream" uid="uid://bwndlcjlfl7ar" path="res://Balls/Fighters/Hones/Halloween/SFX/hellbike_cast.ogg" id="53_1o3jt"]
 [ext_resource type="Texture2D" uid="uid://6hdfneqdgfd5" path="res://Balls/Fighters/Hones/Filler/honesVS.png" id="54_36qyp"]
 [ext_resource type="AudioStream" uid="uid://bof0t6gd4qo5q" path="res://Balls/Fighters/Hones/Halloween/SFX/hellbike_fire.ogg" id="56_0ct8j"]
-[ext_resource type="Script" uid="uid://bem4an5qo5n8q" path="res://Balls/Components/generic_sound_swapper.gd" id="71_fkmir"]
+[ext_resource type="Script" uid="uid://bem4an5qo5n8q" path="res://Balls/Fighters/Hones/generic_sound_swapper.gd" id="71_fkmir"]
 [ext_resource type="AudioStream" uid="uid://bb32rps54kjfc" path="res://Balls/Fighters/Hones/Filler/bad_to_the_bone.ogg" id="72_yhok4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -164,10 +163,6 @@ meter_manager = NodePath("../../MeterManager")
 [node name="warpCheckTimer" type="Timer" parent="HonesScript" unique_id=696813216]
 unique_name_in_owner = true
 wait_time = 5.0
-script = ExtResource("7_pvjew")
-
-[node name="aggroTimer" type="Timer" parent="HonesScript" unique_id=1447468147]
-one_shot = true
 script = ExtResource("7_pvjew")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
@@ -538,7 +533,7 @@ ball = NodePath("..")
 
 [node name="SuperCast" type="AudioStreamPlayer2D" parent="." unique_id=270217070]
 stream = ExtResource("24_uuciw")
-script = ExtResource("37_ialbp")
+script = ExtResource("71_fkmir")
 dict_sound = Dictionary[String, AudioStream]({
 "Halloween": ExtResource("53_1o3jt"),
 "Summer": ExtResource("38_n6g4x")
@@ -546,7 +541,7 @@ dict_sound = Dictionary[String, AudioStream]({
 
 [node name="SuperFire" type="AudioStreamPlayer2D" parent="." unique_id=2083929745]
 stream = ExtResource("25_ohd4v")
-script = ExtResource("37_ialbp")
+script = ExtResource("71_fkmir")
 dict_sound = Dictionary[String, AudioStream]({
 "Halloween": ExtResource("56_0ct8j"),
 "Summer": ExtResource("40_5b3wk")
@@ -558,11 +553,10 @@ stream = ExtResource("26_r4sxw")
 [node name="Warp" type="AudioStreamPlayer2D" parent="." unique_id=1192652589]
 stream = ExtResource("27_b0jw2")
 
-[node name="hello" type="AudioStreamPlayer2D" parent="." unique_id=351210560 node_paths=PackedStringArray("ball")]
+[node name="hello" type="AudioStreamPlayer2D" parent="." unique_id=351210560]
 stream = ExtResource("28_avei3")
 volume_db = -2.0
 script = ExtResource("71_fkmir")
-ball = NodePath("..")
 dict_sound = Dictionary[String, AudioStream]({
 "Filler": ExtResource("72_yhok4")
 })

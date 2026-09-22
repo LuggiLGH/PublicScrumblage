@@ -4,13 +4,17 @@ extends VSBase
 var team1_name: String = "Team Red"
 var team1_audio : String
 @export var ball1a_res: Resource
+@export var skin_name_1a: String = "Default"
 @export var ball1b_res: Resource
+@export var skin_name_1b: String = "Default"
 
 @export_category("Team 2")
 var team2_name: String = "Team Blue"
 var team2_audio : String
 @export var ball2a_res: Resource
+@export var skin_name_2a: String = "Default"
 @export var ball2b_res: Resource
+@export var skin_name_2b: String = "Default"
 
 var p1a: Dictionary = {}
 var p1b: Dictionary = {}
@@ -70,6 +74,7 @@ func _ready():
 func setup_players():
 	if ball1a_res:
 		var b = ball1a_res.instantiate()
+		b.skin=skin_name_1a
 		b.global_position = spawnpos_1a.global_position
 		add_child(b)
 		b.set_team(1)
@@ -79,6 +84,7 @@ func setup_players():
 
 	if ball1b_res:
 		var b = ball1b_res.instantiate()
+		b.skin=skin_name_1b
 		b.global_position = spawnpos_1b.global_position
 		add_child(b)
 		b.set_team(1)
@@ -88,6 +94,7 @@ func setup_players():
 
 	if ball2a_res:
 		var b = ball2a_res.instantiate()
+		b.skin=skin_name_2a
 		b.global_position = spawnpos_2a.global_position
 		add_child(b)
 		b.set_team(2)
@@ -97,6 +104,7 @@ func setup_players():
 
 	if ball2b_res:
 		var b = ball2b_res.instantiate()
+		b.skin=skin_name_2b
 		b.global_position = spawnpos_2b.global_position
 		add_child(b)
 		b.set_team(2)

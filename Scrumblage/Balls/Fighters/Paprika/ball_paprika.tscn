@@ -46,12 +46,7 @@ angular_damp_mode = 1
 script = ExtResource("1_3yvrn")
 velocity = 580.0
 bounce_speed_boost = 400.0
-
-[node name="StatsUI_BallStatDisplay_BattleBar_Icon#SummerHat" type="Sprite2D" parent="." unique_id=844507010]
-position = Vector2(70, 16)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("9_n51o8")
-script = ExtResource("11_dt8p3")
+skin = "Filler"
 
 [node name="PaprikaScript" type="Node" parent="." unique_id=2124890197]
 script = ExtResource("2_n4in7")
@@ -65,7 +60,7 @@ meter_manager = NodePath("../../MeterManager")
 [node name="Autogain" type="Node" parent="PaprikaScript" unique_id=36597701 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_7lxn6")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 25.0
+gain_rate = 20.0
 
 [node name="GainHitClone" type="Node" parent="PaprikaScript" unique_id=1996509668 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_8offi")

@@ -17,7 +17,6 @@ extends BehaviourScript
 
 @onready var warpCheckTimer: Timer = $warpCheckTimer
 @onready var meter_manager: MeterManager = $"../MeterManager"
-@onready var aggro_timer: Timer = $aggroTimer
 @onready var hitbox_damager: HitboxDamager = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager"
 @onready var weapon_hitbox: Hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 
@@ -68,7 +67,6 @@ func _ready():
 	super()
 	gain_hit.gained.connect(super_check)
 	warpCheckTimer.timeout.connect(warp_check)
-	aggro_timer.timeout.connect(endAggro)
 	critController.connect(aggro_check) # controls hones' critrate depending on if isAggro is true
 	EventManager.status_effected.connect(status_check)
 
@@ -104,12 +102,15 @@ func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
-	if !attacker == ball or victim.is_in_group("AntiInteract"):
-		return
+	if attacker == ball:
+		if victim.is_in_group("AntiInteract"):
+			return
 	
-	if aggroMode && type == ["WEAPON"]: # if aggromode is on, turn it off after refunding meter
-		meter_manager.gain_meter(20 * victim.get_value_scale())
-		aggroModeController = false
+		if aggroMode && type == ["WEAPON"]: # if aggromode is on, turn it off after refunding meter
+			meter_manager.gain_meter(20 * victim.get_value_scale())
+			aggroModeController = false
+	elif victim == ball and aggroMode:
+		aggro_time+=data["DAMAGE"]*0.3
 
 
 var clear_when_dragons_exist:bool=true
@@ -118,6 +119,11 @@ func _physics_process(_delta: float) -> void:
 		meter_manager.clear_meter()
 	if HitstopManager.hitstopped:
 		return
+	if aggroMode:
+		aggro_time+=_delta
+		if aggro_time>aggro_duration:
+			endAggro()
+			
 	last_warped+=_delta
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
@@ -188,15 +194,18 @@ func beginWarp(): # begins casting the warp, tween and everything
 	warpCheckTimer.start()
 	
 	HitstopManager.set_histop(0.3)
-	
+
+var aggro_time=0.0
+var aggro_duration=1.2
+
 func warp(enemy : BallBodyBase): #the actual teleport
 	if ball.process_mode==PROCESS_MODE_DISABLED:
 		return
 	last_warped=0
 	aggroModeController = true # begin critWindow
 	aggroMode = true
+	aggro_time=0.0
 	blade_afterimager.active=true
-	aggro_timer.start()
 	var minDist = 196
 	if ball == enemy:
 		minDist=0

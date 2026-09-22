@@ -33,6 +33,9 @@ var prefreeze_a_velocity: float
 ## Aiming flag overrides base behaviour, makes rotater aim at nearest enemy
 @export var aiming: bool = false
 @export_enum( "Nearest To Self","Closest To Direction") var aim_mode: String = "Nearest To Self"
+## Lerp for interpolated rotation, use small values under 1
+## Linear for linear values, use numbers above 1, ex. 60 is 60 degrees per sec
+@export_enum("Lerp", "Linear") var aim_method: String = "Lerp"
 @export var aim_speed: float = 0.1
 
 ## This is direction rotater starts spinning
@@ -150,7 +153,7 @@ func flipper():
 		return
 	
 	## Use magnitude to calculate speed then apply flip
-	var speed = max(abs(get_a_velocity()), flipper_min)
+	var speed = max(get_a_velocity(true), flipper_min)
 	spin_dir *= -1.0
 	
 	set_a_velocity(speed * spin_dir)
@@ -170,18 +173,25 @@ func _physics_process(delta):
 			if ball.behaviour_script.behaviour_active==false:
 				can_aim=false
 	if can_aim:
-		var dir 
-		if aim_mode=="Nearest To Self":
+		var dir
+		if aim_mode == "Nearest To Self":
 			dir = Global.dir_closest_ball(ball)
 		elif aim_mode == "Closest To Direction":
-			dir = Global.closest_to_dir(ball,vec_dir(),ball.global_position,true)
-			if dir==null:
+			dir = Global.closest_to_dir(ball, vec_dir(), ball.global_position, true)
+			if dir == null:
 				dir = vec_dir()
 			else:
 				dir = ball.global_position.direction_to(dir.global_position)
+
 		if dir == Vector2.ZERO:
 			dir = Vector2.RIGHT.rotated(rotation)
-		rotation = lerp_angle(rotation, dir.angle(), aim_speed)
+
+		var target_angle = dir.angle()
+
+		if aim_method == "Lerp":
+			rotation = lerp_angle(rotation, target_angle, aim_speed)
+		elif aim_method == "Linear":
+			rotation = move_toward_angle(rotation,target_angle,deg_to_rad(aim_speed) * delta)
 	else:
 		rotation_degrees += angular_velocity
 
@@ -191,11 +201,14 @@ func _physics_process(delta):
 
 	set_a_velocity(new_speed * spin_dir)
 
-
+func move_toward_angle(from: float, to: float, amount: float) -> float:
+	var diff = wrapf(to - from, -PI, PI)
+	return from+clamp(diff, -amount, amount)
+	
 func spin_bounce_boost():
 	var speed = max(0, rotation_rate + bounce_spin_boost)
 	if !bounce_spin_boost<0:
-		speed = max(speed,abs(get_a_velocity()))
+		speed = max(speed,get_a_velocity(true))
 	set_a_velocity(speed * spin_dir)
 
 func hitstop_effect(truefalse):
@@ -226,7 +239,7 @@ func set_a_velocity(val):
 func add_a_velocity(val):
 	if locked:
 		return
-	var speed = abs(get_a_velocity()) + val
+	var speed = get_a_velocity(true) + val
 	set_a_velocity(speed * spin_dir)
 
 ## Set a velocity to certain strength, keep direction

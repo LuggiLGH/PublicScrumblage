@@ -8,7 +8,6 @@ const BODY_SEGMENT = preload("uid://bd2ntjcf2i28v")
 
 var dl_dmg : int = 3
 var meter_gain : float = 5.0
-var set_dragon_dmg : bool = false
 var speed : float = 300
 
 var bounceTimer : float = 2.0
@@ -30,9 +29,9 @@ var segment_array : Array = []
 
 func _ready():
 	super()
+	
 	await delay(0.1)
-	if install:
-		sc.set_base_stat("HitboxDamager.damage", 4)
+	dmg_set()
 	for i in range(segment_amount):
 		# spawn body segment
 		await get_tree().physics_frame
@@ -53,6 +52,12 @@ func _ready():
 	await delay(2)
 	delete()
 
+
+func dmg_set():
+	dl_dmg = randf_range(1.0, 8.0)
+	if install:
+		dl_dmg = 8
+		
 func _physics_process(delta):
 	if turning:
 		var dir = Vector2.RIGHT.rotated(rotater.rotation)
@@ -62,21 +67,17 @@ func _physics_process(delta):
 		i.move_segment()
 
 func hit_process(data):
-	if (!set_dragon_dmg && !install):
-		dl_dmg = randi_range(1, 8)
-		if (!is_instance_valid(ball)):
-			return
-		sc.set_base_stat("HitboxDamager.damage", dl_dmg)
-		set_dragon_dmg = true
+	dmg_set()
+
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if victim.is_in_group("AntiInteract"):
 		return
 	if attacker == ball:
 		#print(attacker)
-		StatusEffectManager.set_effect(ball,victim,"BURNING", 1, {"SOURCE":attacker})
+		StatusEffectManager.set_effect(ball,victim,"BURNING", dl_dmg, {"SOURCE":attacker})
 		connected.emit(meter_gain*victim.get_value_scale(), victim)
-	set_dragon_dmg = false
+
 
 func delete():
 	ball.queue_free()

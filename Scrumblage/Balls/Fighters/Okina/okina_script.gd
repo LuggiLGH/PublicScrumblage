@@ -25,8 +25,13 @@ func _ready():
 	meter_manager.meter=100
 	scrape_sfx.trigger.connect(sfx_scrape)
 	
-	if Global.skin_mode == "Filler":
-		sc.set_base_stat("Ball.ball_scale", 0.7)
+	if ball.skin == "Filler":
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_text = "Tiny Okina"
+		sc.set_base_stat("Ball.ball_scale", 0.5)
+		cooldown=30
+		dmg=5
+		autogain.gain_rate=12
+		
 	
 	#update_sword()
 
@@ -45,7 +50,7 @@ func sfx_scrape():
 	rotater.set_a_velocity(sign(rotater.get_a_velocity())*max(1.4,abs(rotater.get_a_velocity())))
 
 @onready var weapon_holder = $"../Rotater/WeaponHolder"
-
+var cooldown:float=100.0
 
 			
 @onready var cd: TextureProgressBar = $"../StatsUI/BallStatDisplay/Box/BattleBar/CD"
@@ -67,8 +72,8 @@ func _physics_process(delta):
 	sc.set_base_stat("ClashBouncer.ignore_clash",dmg_calc>1)
 	weapon.modulate = lerp(Color.WHITE,Color.RED,swing_scale())
 	
-	
-	sc.set_base_stat("HitProcessor.immune",swing_scale()>0.7)
+	if !ball.skin == "Filler":
+		sc.set_base_stat("HitProcessor.immune",swing_scale()>0.7)
 	
 	if ball.freezed==true:
 		return
@@ -76,10 +81,10 @@ func _physics_process(delta):
 	
 	
 	swing_cd+=20*delta
-	if swing_cd>=100:
+	if swing_cd>=cooldown:
 		swing()
 		swing_cd=0
-	cd.value=swing_cd
+	cd.value=swing_cd/cooldown
 
 func swing():
 	rotater.set_a_velocity(-sign(rotater.get_a_velocity())*(swingval))
@@ -103,7 +108,9 @@ func portal():
 	thing.set_velocity(Global.get_random_direction()*500)
 
 func teleported():
-	sc.set_base_stat("HitProcessor.immune",true)
+	
+	if !ball.skin == "Filler":
+		sc.set_base_stat("HitProcessor.immune",true)
 	
 	swing()
 	var dir = Global.dir_closest_ball(ball)

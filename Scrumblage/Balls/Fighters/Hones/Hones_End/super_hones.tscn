@@ -201,9 +201,6 @@ meter_manager = NodePath("../../MeterManager")
 unique_name_in_owner = true
 wait_time = 5.0
 
-[node name="aggroTimer" type="Timer" parent="HonesScript" unique_id=1447468147]
-one_shot = true
-
 [node name="AfterImager" parent="HonesScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("7_yddr1")]
 ball = NodePath("../..")
 visual = NodePath("../../Visuals")

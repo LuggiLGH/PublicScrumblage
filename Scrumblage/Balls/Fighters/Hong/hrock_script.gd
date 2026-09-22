@@ -41,7 +41,7 @@ func hit_process(data):
 	var critted = data["CRIT"]
 	
 	if attacker==ball:
-		victim.set_velocity(victim.get_velocity().normalized()*victim.get_velocity()/3.0)
+		StatusEffectManager.set_effect(ball,victim,"STUNNED",1)
 		delete()
 		
 @onready var danger_zone: Hitbox = $"../DangerZone"

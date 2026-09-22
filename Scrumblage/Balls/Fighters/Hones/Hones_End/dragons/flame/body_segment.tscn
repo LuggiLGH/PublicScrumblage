@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwx0cjueal6yd" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/body_segment.gd" id="1_4xatj"]
 [ext_resource type="Texture2D" uid="uid://b8osipxjojac0" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantBodyTeam.png" id="2_xwip1"]
-[ext_resource type="Script" uid="uid://bawroy2ih2tpf" path="res://Balls/Fighters/Hones/Hones_End/animated_team_color.gd" id="4_j78hx"]
+[ext_resource type="Script" uid="uid://bawroy2ih2tpf" path="res://GameStuff/animated_team_color.gd" id="4_j78hx"]
 [ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="5_invt2"]
 [ext_resource type="Texture2D" uid="uid://cbncwc5qwk13j" path="res://Balls/Effects/Burning/Flame.png" id="5_yr75g"]
 [ext_resource type="Texture2D" uid="uid://dvtldw6att2yt" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantBodySheet.png" id="6_w0mwg"]
@@ -86,7 +86,7 @@ type = ["PROJECTILE"]
 
 [node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=22879360]
 script = ExtResource("10_qbfdj")
-damage = 3.0
+damage = 0.0
 knockback_logic = "VELOCITY_BASED"
 self_knockback = 0.0
 crit_chance = 0.0
