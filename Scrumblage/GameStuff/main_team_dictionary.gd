@@ -419,42 +419,39 @@ var teamData = {
 			},
 		]
 	},
-	
+	["AXOM","KORDELL"]: {
+		"team_name" : "WHY ARE YOU BLUE",
+		"team_audio" : "res://Balls/Teams/team_whyareyoublue.wav",
+		"lines": [
+			{
+				"line": "\"AXOM WHY THE FUCK ARE YOU BLUE\"",
+				"color": "KORDELL"
+			},
+			{
+				"line": "\"shhhh.... it's okay...\"",
+				"color": "AXOM"
+			},
+			{
+				"line": "\"hue shifted\"",
+				"color": "AXOM"
+			},
+		]
+	},
 }
 
 ## TEMPLATES ##
 # for anything more than 3 lines you can just add onto it and change line_amount to the appropiate amount
-	#"2LINETEAM": {
-	#"p1_text_color": Color("000000ff"), # CHAR 1
-	#"p2_text_color": Color("000000ff"), # CHAR 2
-		#"line_amount": 2, 
+	#["CHAR1","CHAR2"]: {
+		#"team_name" : "TEAM_NAME",
+		#"team_audio" : "TEAMAUDIO",
 		#"lines": [
 			#{
-				#"line": "\"TEXT\"",
-				#"color": "p1_text_color"
+				#"line": "\"LINE_HERE\"",
+				#"color": "CHARNAME"
 			#},
 			#{
-				#"line": "\"TEXT\"",
-				#"color": "p2_text_color"
-			#},
-		#]
-	#},
-#"3LINETEAM": {
-	#"p1_text_color": Color("000000ff"), # CHAR 1
-	#"p2_text_color": Color("000000ff"), # CHAR 2
-		#"line_amount": 3, 
-		#"lines": [
-			#{
-				#"line": "\"TEXT\"",
-				#"color": "p1_text_color"
-			#},
-			#{
-				#"line": "\"TEXT\"",
-				#"color": "p2_text_color"
-			#},
-			#{
-				#"line": "\"TEXT\"",
-				#"color": "p1_text_color"
+				#"line": "\"LINE_2_HERE\"",
+				#"color": "CHARNAME"
 			#},
 		#]
 	#},
