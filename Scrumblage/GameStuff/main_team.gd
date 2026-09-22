@@ -4,17 +4,17 @@ extends VSBase
 var team1_name: String = "Team Red"
 var team1_audio : String
 @export var ball1a_res: Resource
-@export var skin_name_1a: String = "Default"
+@export var skin_name_1a: String = ""
 @export var ball1b_res: Resource
-@export var skin_name_1b: String = "Default"
+@export var skin_name_1b: String = ""
 
 @export_category("Team 2")
 var team2_name: String = "Team Blue"
 var team2_audio : String
 @export var ball2a_res: Resource
-@export var skin_name_2a: String = "Default"
+@export var skin_name_2a: String = ""
 @export var ball2b_res: Resource
-@export var skin_name_2b: String = "Default"
+@export var skin_name_2b: String = ""
 
 var p1a: Dictionary = {}
 var p1b: Dictionary = {}

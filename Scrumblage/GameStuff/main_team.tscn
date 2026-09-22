@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
+[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_knh28"]
 [ext_resource type="PackedScene" uid="uid://cy7jciygke7j0" path="res://Balls/Fighters/Hong/ball_hong.tscn" id="2_sc88k"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
-[ext_resource type="PackedScene" uid="uid://bgx4bvmpl1aei" path="res://Balls/Fighters/Paprika/ball_paprika.tscn" id="3_sc88k"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
+[ext_resource type="PackedScene" uid="uid://c3f1lqvg68hqr" path="res://Balls/Fighters/Axom/ball_axom.tscn" id="4_owjxr"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
+[ext_resource type="PackedScene" uid="uid://cfdryaktdtpi4" path="res://Balls/Fighters/Dante/ball_dante.tscn" id="5_c5uv3"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="5_j00ph"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_knh28"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="6_y6bsw"]
@@ -50,12 +52,14 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_ohrpx")
-ball1a_res = ExtResource("2_sc88k")
+ball1a_res = ExtResource("2_knh28")
 skin_name_1a = "Halloween"
 ball1b_res = ExtResource("2_sc88k")
-ball2a_res = ExtResource("3_sc88k")
-skin_name_2a = "Filler"
-ball2b_res = ExtResource("3_sc88k")
+skin_name_1b = "Halloween"
+ball2a_res = ExtResource("4_owjxr")
+skin_name_2a = "Halloween"
+ball2b_res = ExtResource("5_c5uv3")
+skin_name_2b = "Halloween"
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1102797375]
 script = ExtResource("6_knh28")

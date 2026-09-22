@@ -5,9 +5,9 @@ extends Node2D
 @export var space_to_play:bool=false
 
 @export var ball1_res: Resource
-@export var skin_name: String = "Default"
+@export var skin_name: String = ""
 @export var ball2_res: Resource
-@export var skin_name_2: String = "Default"
+@export var skin_name_2: String = ""
 
 @onready var spawnpos_1 = $Spawnpos1
 @onready var spawnpos_2 = $Spawnpos2

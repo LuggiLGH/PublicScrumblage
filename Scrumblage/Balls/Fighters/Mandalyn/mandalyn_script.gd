@@ -34,7 +34,7 @@ func _ready():
 	
 	$"../FistBall/FistBall".skin=ball.skin
 	$"../FistBall/FistBall".set_skin.emit()
-		
+	
 		
 func shake():
 	Global.quake_trigger.emit(0.25)
