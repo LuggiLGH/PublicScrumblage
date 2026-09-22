@@ -69,6 +69,7 @@
 [ext_resource type="AudioStream" uid="uid://bwndlcjlfl7ar" path="res://Balls/Fighters/Hones/Halloween/SFX/hellbike_cast.ogg" id="53_1o3jt"]
 [ext_resource type="Texture2D" uid="uid://6hdfneqdgfd5" path="res://Balls/Fighters/Hones/Filler/honesVS.png" id="54_36qyp"]
 [ext_resource type="AudioStream" uid="uid://bof0t6gd4qo5q" path="res://Balls/Fighters/Hones/Halloween/SFX/hellbike_fire.ogg" id="56_0ct8j"]
+[ext_resource type="AudioStream" uid="uid://ccu7tc3lp7bkf" path="res://Balls/Fighters/Hones/Filler/raah.ogg" id="69_fkmir"]
 [ext_resource type="Script" uid="uid://bem4an5qo5n8q" path="res://Balls/Fighters/Hones/generic_sound_swapper.gd" id="71_fkmir"]
 [ext_resource type="AudioStream" uid="uid://bb32rps54kjfc" path="res://Balls/Fighters/Hones/Filler/bad_to_the_bone.ogg" id="72_yhok4"]
 
@@ -531,17 +532,19 @@ text = "\"Sorry pal, how about I make you somethin' later?\""
 script = ExtResource("23_xa4s0")
 ball = NodePath("..")
 
-[node name="SuperCast" type="AudioStreamPlayer2D" parent="." unique_id=270217070]
+[node name="SuperCast" type="AudioStreamPlayer2D" parent="." unique_id=270217070 node_paths=PackedStringArray("ball")]
 stream = ExtResource("24_uuciw")
 script = ExtResource("71_fkmir")
+ball = NodePath("..")
 dict_sound = Dictionary[String, AudioStream]({
 "Halloween": ExtResource("53_1o3jt"),
 "Summer": ExtResource("38_n6g4x")
 })
 
-[node name="SuperFire" type="AudioStreamPlayer2D" parent="." unique_id=2083929745]
+[node name="SuperFire" type="AudioStreamPlayer2D" parent="." unique_id=2083929745 node_paths=PackedStringArray("ball")]
 stream = ExtResource("25_ohd4v")
 script = ExtResource("71_fkmir")
+ball = NodePath("..")
 dict_sound = Dictionary[String, AudioStream]({
 "Halloween": ExtResource("56_0ct8j"),
 "Summer": ExtResource("40_5b3wk")
@@ -550,13 +553,19 @@ dict_sound = Dictionary[String, AudioStream]({
 [node name="BeginWarp" type="AudioStreamPlayer2D" parent="." unique_id=1262150667]
 stream = ExtResource("26_r4sxw")
 
-[node name="Warp" type="AudioStreamPlayer2D" parent="." unique_id=1192652589]
+[node name="Warp" type="AudioStreamPlayer2D" parent="." unique_id=1192652589 node_paths=PackedStringArray("ball")]
 stream = ExtResource("27_b0jw2")
+script = ExtResource("71_fkmir")
+ball = NodePath("..")
+dict_sound = Dictionary[String, AudioStream]({
+"Filler": ExtResource("69_fkmir")
+})
 
-[node name="hello" type="AudioStreamPlayer2D" parent="." unique_id=351210560]
+[node name="hello" type="AudioStreamPlayer2D" parent="." unique_id=351210560 node_paths=PackedStringArray("ball")]
 stream = ExtResource("28_avei3")
 volume_db = -2.0
 script = ExtResource("71_fkmir")
+ball = NodePath("..")
 dict_sound = Dictionary[String, AudioStream]({
 "Filler": ExtResource("72_yhok4")
 })
