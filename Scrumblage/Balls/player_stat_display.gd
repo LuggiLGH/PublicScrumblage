@@ -48,6 +48,7 @@ func update_resistance(value):
 		status_displayer.update_wide("res://Assets/ShieldBroken.png",int((value)*100))
 	else:
 		status_displayer.update_wide("res://Assets/Shield.png",0)
+		status_displayer.update_wide("res://Assets/ShieldBroken.png",0)
 
 func update_dodge_rate(value):
 	status_displayer.update_wide("res://Assets/Wing.png",int((value)*100))

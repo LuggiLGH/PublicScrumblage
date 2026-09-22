@@ -48,7 +48,6 @@ ball_collide = false
 
 [node name="FriendlingScript" type="Node" parent="." unique_id=1904802406]
 script = ExtResource("2_vhl5o")
-damage = 3.0
 
 [node name="AfterImager" type="Node" parent="FriendlingScript" unique_id=1479038556 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("3_7qwet")

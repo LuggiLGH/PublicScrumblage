@@ -75,6 +75,7 @@ func windup_scaling():
 			elif ball.skin=="Summer":
 				summer_particles.emitting=false
 	else:
+		ball.remove_from_group("AntiStatus")
 		sc.set_base_stat("HitboxDamager.self_knockback",75)
 		sc.set_base_stat("HitProcessor.damage_scale",1)
 		sc.set_base_stat("ClashBouncer.cleave",false)
@@ -87,14 +88,13 @@ func windup_scaling():
 @onready var rocket_loop = $"../RocketLoop"
 var gain_rate=12.5
 var thrust_speed=40
-@onready var fist_progress = $"../StatsUI/BallStatDisplay/Box/BattleBar/FistProgress"
+
 var thrust_count=3
 
 
 func stop_thrusters():
 	thrustering=false
 func _physics_process(delta):
-	fist_progress.value = meter_manager.scale_value()*100
 	if HitstopManager.hitstopped:
 		return
 	
@@ -102,7 +102,7 @@ func _physics_process(delta):
 	
 	windup_scaling()
 	if crushed:
-		meter_manager.gain_meter(65*delta)
+		meter_manager.gain_meter(70*delta)
 	
 	
 	if meter_manager.meter<100.0:

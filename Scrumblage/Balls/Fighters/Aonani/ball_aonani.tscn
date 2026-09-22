@@ -327,15 +327,15 @@ script = ExtResource("29_mgns8")
 ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.4253085, 0.8446792, 0.37647328, 1)
-grid_value = Vector2(-1, -0.64827585)
+modulate = Color(0.5176811, 0.84578854, 0.31204414, 1)
+grid_value = Vector2(-0.6689655, -0.99310344)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = -145.0
-offset_top = -94.0
-offset_right = -105.0
-offset_bottom = -54.0
-grid_value = Vector2(-1, -0.64827585)
+offset_left = -97.0
+offset_top = -144.0
+offset_right = -57.0
+offset_bottom = -104.0
+grid_value = Vector2(-0.6689655, -0.99310344)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.84313726, 0.69411767, 0.92156863, 1)

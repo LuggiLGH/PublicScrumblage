@@ -28,7 +28,7 @@ func _ready():
 func slow_down(dmg):
 	
 	if !heat_active:
-		speed_stacks -= dmg * 0.5
+		speed_stacks -= dmg * 0.65
 		speed_stacks = max(0,speed_stacks)
 
 	
@@ -77,17 +77,17 @@ func overclock_end():
 	#sc.set_base_stat("ClashBouncer.ignore_clash",false)
 	overclock_sprite.visible=false
 
-var cooldown = 0.4
+var cooldown = 0.24
 var speed_stacks=0
-var fastest_rate=0.04
+var fastest_rate=0.08
+var fastestest_rate=0.04
 var accel_rate = 1
 
 func scale_val():
-	
 	return min(1.0,pow(speed_stacks/bullet_needed,0.65))
 @onready var gpu_particles_2d: GPUParticles2D = $"../GPUParticles2D"
 
-var bullet_needed=12
+var bullet_needed=10
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
@@ -113,10 +113,12 @@ func _physics_process(delta):
 		else:
 			weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))
 	
+		sc.set_base_stat("HitProcessor.damage_scale",1)
 	else:
-		meter_manager.lose_meter(18*delta)
+		sc.set_base_stat("HitProcessor.damage_scale",2)
+		meter_manager.lose_meter(20*delta)
 		counter+=delta
-		if counter>fastest_rate:
+		if counter>fastestest_rate:
 			shoot_bullet(true)
 			counter=0.0
 			ball.stat_controller.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-min(1,speed_stacks/bullet_needed))))
@@ -173,9 +175,9 @@ func shoot_bullet(burning=false):
 		
 		#newb.stat_controller.set_base_stat("HitboxDamager.damage",0)
 	newb.set_velocity(dir*start_velo)
-	ball.add_velocity(-dir * 120)
+	ball.add_velocity(-dir * 80)
 	if abs(rotater.angular_velocity)<=2.5:
-		rotater.add_a_velocity(1)
+		rotater.add_a_velocity(0.7)
 		
 	var pos = marker_2d.global_position
 	if ray_cast_2d.is_colliding():
@@ -200,10 +202,10 @@ func shoot_bullet(burning=false):
 		newb2.tree_exiting.connect(delete_bullet.bind(newb2))
 		
 		newb2.set_velocity(dir2*start_velo)
-		ball.add_velocity(-dir2 * 90)
+		ball.add_velocity(-dir2 * 80)
 		newb2.get_node("Visuals").get_node("Default").get_node("Burning").visible=true
 		if abs(rotater.angular_velocity)<=5:
-			rotater.add_a_velocity(0.75)
+			rotater.add_a_velocity(0.5)
 			
 		var pos2 = marker_2d_2.global_position
 		if ray_cast_2d_2.is_colliding():

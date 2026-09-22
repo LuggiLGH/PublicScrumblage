@@ -30,7 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="21_y6i4m"]
 [ext_resource type="Texture2D" uid="uid://bbhd0dxdfw83w" path="res://Balls/Fighters/MGG/Halloween/mgg_halloween_gun.png" id="22_6raig"]
 [ext_resource type="Texture2D" uid="uid://c7ovn5iocwtbc" path="res://Balls/Fighters/MGG/Halloween/mgg_halloween_vsart.png" id="29_bxflt"]
-[ext_resource type="AudioStream" uid="uid://btpt1mgtsdht1" path="res://Balls/Fighters/MGG/Halloween/OverheatMikuGG.wav" id="31_jngj7"]
+[ext_resource type="AudioStream" uid="uid://cmutt4p8s2d02" path="res://Balls/Fighters/MGG/Halloween/OverheatMikuGG.wav" id="31_jngj7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -368,23 +368,6 @@ stretch_mode = 4
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.763929, 0.16333823, 0.21842578, 1)
 grid_value = Vector2(0.6827586, 0.013793103)
-
-[node name="STABILITY" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="1" unique_id=1411069510]
-text = "S
-T
-A
-B
-L
-E"
-
-[node name="CHAOS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="2" unique_id=831338025]
-text = "C
-H
-A
-O
-T
-I
-C"
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]
 offset_left = 99.0

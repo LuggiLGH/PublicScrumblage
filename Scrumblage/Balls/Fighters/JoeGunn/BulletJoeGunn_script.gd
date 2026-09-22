@@ -6,9 +6,12 @@ var meter_gain :float = 6.5
 func _ready():
 	super()
 	ball.bounce_wall.connect(bounced.unbind(1))
-	
+var bcount=2
 func bounced():
-	ball.set_wall_collide(false)
+	bcount-=1
+	if bcount==0:
+		ball.set_wall_collide(false)
+	
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]

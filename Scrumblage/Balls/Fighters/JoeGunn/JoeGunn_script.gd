@@ -1,240 +1,169 @@
 extends BehaviourScript
-@onready var rotater = $"../Rotater"
-
-var counter=0.0
-var shot_count=3
-var bullet_res = load("res://Balls/Fighters/01/01Bullet.tscn")
-
-var rot_lock=null
-var active=false
-var lazering=false
-@onready var lazer_collision = $"../Rotater/LazerArea/CollisionShape2D"
-@onready var lazer_area = $"../Rotater/LazerArea"
-
-
 
 func _ready():
 	super()
-	lazer_area.visible=false
-	sc=ball.stat_controller
-	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer".clash.connect(clash_inc)
-	EventManager.status_effected.connect(status_lazer)
+	%Gun.visible=false
+	%Smg.visible=false
+	%Baton.visible=false
+	%Gun2.visible=false
+	%Smg2.visible=false
+	%Baton2.visible=false
 	
-	
-func status_lazer(data):
-	var victim = data["VICTIM"]
-	var type = data["EFFECT"]
-	var strength = data["STRENGTH"]
-	if victim==ball:
-	
-		if strength != -1:
-			if type.has("SLEEPING") or type.has("PETRIFY"):
-				lazer_area.visible=false
-				$"../Rotater/LazerArea/CollisionShape2D".disabled=true
-		else:
+var weapon_tags=[
+	"Baton","Knuckle","Gun","Smg"
+]
+var weapon1_state="Attenae":
+	set(val):
+		weapon1_state=val
+		%Attennae.visible=weapon1_state=="Attenae"
+		sc.set_base_stat("Attenae1Hitbox.active",weapon1_state=="Attenae")
+		
+		%Gun.visible = weapon1_state=="Gun"
+		
+		%Smg.visible = weapon1_state=="Smg"
+		
+		%Rotater.flipper_min = 1 if weapon1_state!="Baton" else 9
+		%Baton.visible = weapon1_state=="Baton"
+		sc.set_base_stat("Baton1Hitbox.active",weapon1_state=="Baton")
+		
+		%Knuckle.visible = weapon1_state=="Knuckle"
+		sc.set_base_stat("Knuckle1Hitbox.active",weapon1_state=="Knuckle")
+		sc.set_base_stat("Rotater.bounce_spin_boost",9 if weapon1_state=="Knuckle" else 2)
+		sc.set_base_stat("Rotater.normalizer_rate",6 if weapon1_state=="Knuckle" else 9)
+		
+var weapon2_state="Attenae":
+	set(val):
+		weapon2_state=val
+		%Attennae2.visible=weapon2_state=="Attenae"
+		sc.set_base_stat("Attenae2Hitbox.active",weapon2_state=="Attenae")
+		
+		%Gun2.visible = weapon2_state=="Gun"
+		%Smg2.visible = weapon2_state=="Smg"
+		
+		%Rotater2.flipper_min = 1 if weapon2_state!="Baton" else 9
+		%Baton2.visible = weapon2_state=="Baton"
+		sc.set_base_stat("Baton2Hitbox.active",weapon2_state=="Baton")
+		
+		%Knuckle2.visible = weapon2_state=="Knuckle"
+		sc.set_base_stat("Knuckle2Hitbox.active",weapon2_state=="Knuckle")
+		sc.set_base_stat("Rotater2.bounce_spin_boost",9 if weapon2_state=="Knuckle" else 2)
+		sc.set_base_stat("Rotater2.normalizer_rate",6 if weapon2_state=="Knuckle" else 9)
+var w1_upkeep:float=0
+var w2_upkeep:float=0
+
+var duration:float=6
+func hit_process(data:Dictionary):
+	if data["ATTACKER"]==ball:
+		if data["ID"]=="ATT1":
+			%HealthManager.add_overhealth(4)
+			weapon1_state = weapon_tags.pick_random()
+			w1_upkeep = duration
+		if data["ID"]=="ATT2":
+			%HealthManager.add_overhealth(4)
+			weapon2_state = weapon_tags.pick_random()
+			w2_upkeep = duration
+
+var frenzystacks=0:
+	set(val):
+		if frenzystacks!=val:
+			frenzystacks=val
+			var bounce_amount = 350
 			
-			if type.has("SLEEPING") or type.has("PETRIFY"):
-				lazer_area.visible=lazering
+			if frenzystacks==1:
+				bounce_amount+=100
+			if frenzystacks==2:
+				bounce_amount+=225
 				
-				$"../Rotater/LazerArea/CollisionShape2D".disabled=!lazering
+			sc.set_base_stat("Ball.velocity",bounce_amount)
+			
+			sc.set_base_stat("Rotater.rotation_rate",2+pow(frenzystacks,2))
+			sc.set_base_stat("Rotater2.rotation_rate",3.2+pow(frenzystacks,2))
 
+var gun1_time:float=0.0
+var gun2_time:float=0.0
+var gun_cd:float=1.2
+var gun_bullet_speed:float=1400
+var gun_delay = 0.2
 
-func clash_inc():
-	if rot_lock!=null:
-		return
-	set_shot_count(shot_count+1)
+var smg1_time:float=0.0
+var smg2_time:float=0.0
+var smg_cd:float=2.2
+var smg_bullet_speed:float=1800
+var spray_delay = 0.04
+var spray_count=8
 
-var lazer_hit=false
-
-func hit_process(data):
-	var attacker = data.get("ATTACKER",null)
-	var victim = data.get("VICTIM",null)
-	var id = data.get("ID",null)
-	var crit = data.get("CRIT",false)
-	if attacker==ball:
-		if id == "melee":
-			var inc = 1
-			if crit:
-				inc = 2
-			set_shot_count(shot_count+inc)
-		if id == "LAZER":
-			if !lazer_hit:
-				lazer_hit=true
-				StatusEffectManager.set_effect(ball,victim,"SOURCE",1,{"SOURCE":ball})
-				#meter_manager.lose_meter(10)
-		
-
-func lazer():
-	if active:
-		return
-	active=true
-	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=false
-	var dir = Global.dir_closest_ball(ball)
-	if dir == Vector2.ZERO:
-		dir = Vector2.RIGHT.rotated(rotater.rotation)
-	rot_lock = dir.angle()
-	
-	sc.add_modifier("Rotater.locked",1,true,"LAZERLOCK")
-	sc.set_base_stat("Rotater.rotation_rate",0.1)
-	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
-	sc.set_base_stat("Ball.velocity",25)
-	sc.set_base_stat("Mood.disabled",true)
-	counter=0.0
-	lazer_scale = 0.0
-	
-	rotater.rotate_to(rot_lock,0.8)
-	await delay(2.2)
-	
-	if !Global.can_act(ball):
-		lazer_end()
-		return
-	
-	lazer_collision.disabled=false
-	lazering=true
-	
-	lazer_area.visible=true
-	var tween := create_tween()
-	tween.tween_property(self, "lazer_scale", 0.1, 0.15)\
-		.set_trans(Tween.TRANS_SINE)\
-		.set_ease(Tween.EASE_IN)
-
-	tween.tween_property(self, "lazer_scale", 1.2, 0.08)\
-		.set_trans(Tween.TRANS_EXPO)\
-		.set_ease(Tween.EASE_OUT)
-
-	tween.tween_property(self, "lazer_scale", 1.0, 0.05)
-	await tween.finished
-	ball.set_velocity((ball.get_velocity()-Vector2.RIGHT.rotated(rotater.rotation)*2000))
-		
-	
-
-func lazer_end():
-	rot_lock=null
-	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".visible=true
-	set_shot_count(3)
-	sc.remove_modifier("LAZERLOCK")
-	counter=0.0
-	lazering=false
-	lazer_collision.disabled=true
-	var retract_tween := create_tween()
-	sc.set_base_stat("Rotater.rotation_rate",2)
-	sc.set_base_stat("Rotater.bounce_spin_boost",4.0)
-	sc.set_base_stat("Ball.velocity",500)
-	sc.set_base_stat("Mood.disabled",false)
-	retract_tween.tween_property(self, "lazer_scale", 0.01, 0.12)\
-		.set_trans(Tween.TRANS_EXPO)\
-		.set_ease(Tween.EASE_IN)
-	await retract_tween.finished
-	lazer_area.scale.y=0.01
-	lazer_area.visible=false
-	active=false
-
-var lazer_scale = 0.0
-@export var base_width := 0.8
-@export var amplitude := 0.2
-@export var speed := 28.0
-@onready var meter_manager = $"../MeterManager"
-
-var lazer_tick=0.0
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
+	var calc_f=0
+	if w1_upkeep>0:
+		calc_f+=1
+		w1_upkeep = max(0.0,w1_upkeep-delta)
+		if w1_upkeep<=0:
+			weapon1_state="Attenae"
 	
-	if active:
-		var t := Time.get_ticks_msec() / 1000.0
-		var width = base_width + sin(t * speed) * amplitude
-		width = width * lazer_scale
-		lazer_area.scale.y=width
-		lazer_tick+=delta
-		if lazer_tick>0.2 and behaviour_active:
-			lazer_tick=0.0
-			var zapped = lazer_area.get_overlapping_bodies()
-			for i in zapped:
-				lazer_area._on_body_entered(i)
+	if w2_upkeep>0:
+		calc_f+=1
+		w2_upkeep = max(0.0,w2_upkeep-delta)
+		if w2_upkeep<=0:
+			weapon2_state="Attenae"
+	frenzystacks=calc_f
+	
+	if weapon1_state=="Gun":
+		gun1_time+=delta+delta*(frenzystacks-1)/2.0
+		if gun1_time>gun_cd:
+			gun1_time=0
+			shoot1()
+	
+	if weapon2_state=="Gun":
+		gun2_time+=delta+delta*(frenzystacks-1)/2.0
+		if gun2_time>gun_cd:
+			gun2_time=0
+			shoot2()
+	
+	if weapon1_state=="Smg":
+		smg1_time+=delta+delta*(frenzystacks-1)/2.0
+		if smg1_time>smg_cd:
+			smg1_time=0
+			spray1()
+	
+	if weapon2_state=="Smg":
+		smg2_time+=delta+delta*(frenzystacks-1)/2.0
+		if smg2_time>smg_cd:
+			smg2_time=0
+			spray2()
 			
-		if lazering:
-			meter_manager.lose_meter(30*delta)
-			if meter_manager.meter<=0:
-				lazer_end()
-	else:
-		if meter_manager.meter==meter_manager.max_meter and lazering==false and rot_lock==null:
-			lazer()
+const JOE_GUNN_BULLET = preload("uid://cyp4pnoxjsrc")
+const JOE_GUNN_MINI_BULLET = preload("uid://cvyf3ff2xoh6e")
 	
-	if !active:
-		#meter_manager.gain_meter(4.5*delta) 
-		counter+=delta
-		if counter>4.25:
-			shoot()
+func shoot1():
+	await %Rotater.rotate_to(Global.dir_closest_ball(ball,%Rotater.rotation).angle(),gun_delay)
+	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.7)
+	var newbullet=spawn_thing(JOE_GUNN_BULLET)
+	newbullet.global_position = %Gun1Spawn.global_position
+	newbullet.set_velocity(gun_bullet_speed*%Rotater.vec_dir())
 	
-	if lazering:
-		var dir = -Vector2.RIGHT.rotated(rotater.rotation)
-		ball.add_velocity(dir*20)
+func shoot2():
+	await %Rotater2.rotate_to(Global.dir_closest_ball(ball,%Rotater2.rotation).angle(),gun_delay)
+	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.7)
+	var newbullet=spawn_thing(JOE_GUNN_BULLET)
+	newbullet.global_position = %Gun2Spawn.global_position
+	newbullet.set_velocity(gun_bullet_speed*%Rotater2.vec_dir())
 
-	lazer_hit=false
 
-func bullet_connect(amt:float,bullet):
-	if active:
-		return
-	if bullet.team==ball.team:
-		meter_manager.gain_meter(6.5)
-
-func shoot():
-	if active==true:
-		return
-	var dir = Global.dir_closest_ball(ball)
-	if dir == Vector2.ZERO:
-		dir = Vector2.RIGHT.rotated(rotater.rotation)
-	rot_lock = dir.angle()
-	var diff = wrapf(rot_lock - rotater.rotation, -PI, PI)
-	if sign(sc.get_stat("Rotater.angular_velocity"))!=sign(diff):
-		rotater.flipper()
-		
 	
-	sc.set_base_stat("Rotater.locked",true)
-	sc.set_base_stat("Rotater.rotation_rate",0.01)
-	sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
-	sc.set_base_stat("Rotater.angular_velocity",sign(sc.get_stat("Rotater.angular_velocity")))
-		
-	counter=0.0
-	rotater.rotate_to(rot_lock,0.1)
-	await delay(0.1)
+func spray1():
+	for i in range(spray_count):
+		await delay(spray_delay)
+		SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1.4,0.4)
+		var newbullet=spawn_thing(JOE_GUNN_MINI_BULLET)
+		newbullet.global_position = %Smg1Spawn.global_position
+		newbullet.set_velocity(smg_bullet_speed*(%Rotater.vec_dir()*4+Global.get_random_direction()).normalized())
 	
-	if !Global.can_act(ball):
-		shoot_end()
-		return
-			
-	var shoot_amounts=shot_count
-	for i in range(shoot_amounts):
-		shoot_bullet()
-		await delay(0.2)
-		if !Global.can_act(ball):
-			shoot_end()
-			return
-	shoot_end()
-		
-func shoot_end():
-	
-	sc.set_base_stat("Rotater.locked",false)
-	rot_lock=null
-	sc.set_base_stat("Rotater.rotation_rate",2.6)
-	sc.set_base_stat("Rotater.bounce_spin_boost",5.0)
-
-func set_shot_count(val):
-	shot_count=3
-	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Node2D/Count".text=str(shot_count)
-	
-func scale_val():
-	return pow((min(float(shot_count),20)/20.0),2)
-
-func shoot_bullet():
-	
-	SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.1)
-	set_shot_count(shot_count-1)
-	var dir =Vector2.RIGHT.rotated(rotater.rotation)
-	var newb = spawn_thing(bullet_res)
-	
-	newb.set_velocity(dir*1550)
-	newb.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".global_position
-	
-	var script=newb.get_node("BulletScript")
-	script.connected.connect(bullet_connect.bind(newb))
+func spray2():
+	for i in range(spray_count):
+		await delay(spray_delay)
+		SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1.4,0.4)
+		var newbullet=spawn_thing(JOE_GUNN_MINI_BULLET)
+		newbullet.global_position = %Smg2Spawn.global_position
+		newbullet.set_velocity(smg_bullet_speed*(%Rotater2.vec_dir()*4+Global.get_random_direction()).normalized())

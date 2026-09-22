@@ -48,8 +48,9 @@ ball_collide = false
 
 [node name="MaceScript" type="Node" parent="." unique_id=1904802406]
 script = ExtResource("2_w17x5")
-thrown_velocity = 1250.0
+thrown_velocity = 1500.0
 bounce_to_enemy = true
+damage = 6.0
 stun = true
 cooldown = 24
 awake_bump = true
