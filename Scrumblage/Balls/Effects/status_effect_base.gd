@@ -63,6 +63,8 @@ func bstat_effect(callable_str,value):
 
 func check_apply(ball)->bool:
 	if ball.is_in_group("AntiStatus"):
+		var antistat:Node2D = PopUpManager.pop_text("STATUS NEGATED!",ball.global_position)
+		antistat.get_node("Label").label_settings = load("res://Fonts/TextPopupFontNegated.tres")
 		return false
 	return true
 	

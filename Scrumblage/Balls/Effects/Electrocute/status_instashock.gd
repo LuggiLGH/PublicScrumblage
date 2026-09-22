@@ -82,7 +82,7 @@ func stuncheck(data):
 	baller.stat_controller.add_modifier("Rotater.aiming",2,false,"STUNSTOP")
 	mod_list.append("STUNSTOP"+str(stun_id_local))
 	
-	await STimer.delay(0.15+0.1*strength)
+	await STimer.delay(0.1*strength)
 	if is_instance_valid(baller):
 		baller.stat_controller.remove_modifier("STUNSTOP"+str(stun_id_local))
 		mod_list.erase("STUNSTOP"+str(stun_id_local))

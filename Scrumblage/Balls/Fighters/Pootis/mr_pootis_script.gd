@@ -19,14 +19,14 @@ func crit_check(vall):
 var charge_time:float=0.0
 var can_crit:bool=true
 
-var extra_gain = 1.5
+var extra_gain = 0.75
 var bonus_h_gain = 1.2
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
 	if !charging:
 		print(%Looper.progress_scale())
-		sc.set_base_stat("HitProcessor.damage_scale",lerpf(1.0,charge_resist,pow(%Looper.progress_scale(),1.5)))
+		sc.set_base_stat("HitProcessor.damage_scale",lerpf(1.0,charge_resist,1.0-%HealthManager.health_scale()))
 	%MeterAutogain.gain_rate = 1.5 + extra_gain*(1.0-%HealthManager.health_scale())
 	%GainHurt.multiplier = 1.2 + bonus_h_gain * (1.0-%HealthManager.health_scale())
 	if charging:
@@ -210,7 +210,7 @@ func slam_check(wall):
 		ball.set_velocity(Global.get_random_direction()*200)
 		StatusEffectManager.set_effect(ball,ball,"INSTAHEAL",10)
 
-var g_dmg=40
+var g_dmg=30
 func grapple_damage(victim):
 	var dir = ball.global_position.direction_to(victim.global_position)
 	var data_dict={"DAMAGE":g_dmg,
@@ -295,7 +295,6 @@ func charge():
 	await get_tree().physics_frame
 	ball.set_velocity(dir*charge_velo)
 	
-	#sc.set_base_stat("HitProcessor.damage_scale",0.5)
 var charge_slowdown=40
 func uncharge():
 	
@@ -306,8 +305,6 @@ func uncharge():
 	sc.set_base_stat("Ball.normalizer_speed_down",30)
 	sc.set_base_stat("HitProcessor.knockback_scale",1.0)
 	sc.set_base_stat("Ball.velocity",200)
-	#sc.set_base_stat("HitProcessor.damage_scale",1)
-	sc.set_base_stat("HitProcessor.damage_scale",1)
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",150)
 	after_imager.active=false

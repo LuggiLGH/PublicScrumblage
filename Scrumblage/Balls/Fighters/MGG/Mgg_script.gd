@@ -175,9 +175,9 @@ func shoot_bullet(burning=false):
 		
 		#newb.stat_controller.set_base_stat("HitboxDamager.damage",0)
 	newb.set_velocity(dir*start_velo)
-	ball.add_velocity(-dir * 120)
+	ball.add_velocity(-dir * 80)
 	if abs(rotater.angular_velocity)<=2.5:
-		rotater.add_a_velocity(1)
+		rotater.add_a_velocity(0.7)
 		
 	var pos = marker_2d.global_position
 	if ray_cast_2d.is_colliding():
@@ -202,10 +202,10 @@ func shoot_bullet(burning=false):
 		newb2.tree_exiting.connect(delete_bullet.bind(newb2))
 		
 		newb2.set_velocity(dir2*start_velo)
-		ball.add_velocity(-dir2 * 90)
+		ball.add_velocity(-dir2 * 80)
 		newb2.get_node("Visuals").get_node("Default").get_node("Burning").visible=true
 		if abs(rotater.angular_velocity)<=5:
-			rotater.add_a_velocity(0.75)
+			rotater.add_a_velocity(0.5)
 			
 		var pos2 = marker_2d_2.global_position
 		if ray_cast_2d_2.is_colliding():

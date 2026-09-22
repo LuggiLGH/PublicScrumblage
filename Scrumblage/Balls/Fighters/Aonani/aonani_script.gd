@@ -26,14 +26,14 @@ func set_active(truefalse):
 		$AI.active=truefalse
 	if truefalse:
 		rotater.adjust_a_velocity(2.2)
-		sc.set_base_stat("HitboxDamager2.damage", hand_base_damage+1)
+		#sc.set_base_stat("HitboxDamager2.damage", hand_base_damage+1)
 		sc.set_base_stat("Rotater.rotation_rate", 0.5)
 		sc.set_base_stat("Rotater.normalizer_rate", 0.55)
 		sc.set_base_stat("Rotater2.rotation_rate", 9.3)
 		sc.set_base_stat("Ball.velocity", 50.0)
 		sc.set_base_stat("Ball.bounce_speed_boost", 10.0)
 	else:
-		sc.set_base_stat("HitboxDamager2.damage", hand_base_damage)
+		#sc.set_base_stat("HitboxDamager2.damage", hand_base_damage)
 		sc.set_base_stat("Rotater.rotation_rate", 2)
 		sc.set_base_stat("Rotater.normalizer_rate", 6)
 		sc.set_base_stat("Rotater2.rotation_rate", 5)

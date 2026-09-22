@@ -3,6 +3,11 @@ var delay=1.0
 
 @onready var sprite_2d = $Sprite2D
 
+func _ready() -> void:
+	await get_tree().process_frame
+	if HitstopManager.hitstopped:
+		await HitstopManager.resume
+	sprite_2d.visible=true
 	
 func set_target(ball,value,data):
 	super(ball,value,data)
@@ -50,9 +55,9 @@ func _physics_process(delta):
 		return
 	counter-=delta
 	
-	sprite_2d.visible=true
+	
 	wave_progress+=delta
-	sprite_2d.scale=Vector2(0.2,0.2)*(1.0+(0.2*sin(wave_progress*15)))
+	sprite_2d.scale=Vector2(0.25,0.25)*(1.0+(0.2*sin(wave_progress*15)))
 	sprite_2d.global_position=baller.global_position+Vector2(0,-85)
 	tt_track+=delta
 	if tt_track>trigger_time:

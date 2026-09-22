@@ -2,14 +2,13 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_wvth6"]
 [ext_resource type="Script" uid="uid://dkpyngm1fovhn" path="res://Balls/Fighters/MGG/BulletMgg_script.gd" id="2_n8daj"]
-[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_cqwvc"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="4_tq3f3"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_srg7g"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_m4tid"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_s4ky5"]
 [ext_resource type="Texture2D" uid="uid://lva5qer3rily" path="res://Balls/Fighters/Katie/whitebullet.png" id="8_fmrft"]
 [ext_resource type="Texture2D" uid="uid://cgl766kfyj54i" path="res://Assets/bullet.png" id="10_m4tid"]
-[ext_resource type="Texture2D" uid="uid://b7rx8v78h1mr1" path="res://Balls/Fighters/MGG/Halloween/team_bullet_halloween.png" id="10_r34at"]
+[ext_resource type="Texture2D" uid="uid://b3jvwfwvrtuix" path="res://Balls/Fighters/MGG/Halloween/team_bullet_halloween.png" id="10_r34at"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="11_2fhr6"]
 [ext_resource type="Texture2D" uid="uid://dyherfw2m4p6x" path="res://Balls/Fighters/MGG/Bullet2.png" id="11_fmrft"]
 [ext_resource type="Texture2D" uid="uid://bxrg06i028vog" path="res://Balls/Fighters/MGG/Halloween/bullet1_halloween.png" id="11_r34at"]
@@ -66,10 +65,6 @@ ball_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
 script = ExtResource("2_n8daj")
-
-[node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
-script = ExtResource("3_cqwvc")
-ball = NodePath("..")
 
 [node name="Smoke" type="GPUParticles2D" parent="." unique_id=1899028595]
 z_index = -1

@@ -3,13 +3,12 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ixfbv"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_165x7"]
 [ext_resource type="Texture2D" uid="uid://dyciyv6cx1o12" path="res://Balls/Fighters/BrokenCrossbow/01bullet_outline.png" id="3_bn32g"]
-[ext_resource type="Texture2D" uid="uid://bor3fu0fmd3vo" path="res://Balls/Fighters/BrokenCrossbow/01bullet.png" id="4_2etre"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="5_awp5g"]
-[ext_resource type="Script" uid="uid://b4vr3euswhgy0" path="res://Balls/Fighters/BrokenCrossbow/Bullet01_new_script.gd" id="6_xxgfv"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="7_rjbj1"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="8_dn5b1"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="9_8s0di"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_gicst"]
+[ext_resource type="Script" uid="uid://bcrt3urr55psg" path="res://Balls/Fighters/BrokenCrossbow/Brokenarrow_script.gd" id="10_oetsq"]
 [ext_resource type="Script" uid="uid://wo0goqu3m1j8" path="res://Balls/Bosses/Vira/trail.gd" id="11_yyijc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -29,7 +28,7 @@ point_count = 2
 offsets = PackedFloat32Array(0.39130434, 0.6640316, 0.9916318)
 colors = PackedColorArray(0.87058824, 0.69411767, 0.23921569, 1, 1, 0.42352942, 0, 1, 0.49126637, 0.0648528, 1.92523e-07, 1)
 
-[node name="01Bullet" type="RigidBody2D" unique_id=1936899489]
+[node name="Arrow" type="RigidBody2D" unique_id=1936899489]
 z_index = -1
 collision_layer = 6
 physics_material_override = SubResource("PhysicsMaterial_d2ti1")
@@ -42,9 +41,12 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_ixfbv")
 groups = Array[String](["Projectile"])
-velocity = 1500.0
+velocity = 600.0
 bounce_speed_boost = 0.0
+normalizer_speed_up = 0.0
+normalizer_speed_down = 0.0
 ball_collide = false
+wall_collide = false
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_165x7")]
 ball = NodePath("..")
@@ -59,7 +61,7 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 scale = Vector2(1, 1)
-texture = ExtResource("4_2etre")
+texture = ExtResource("3_bn32g")
 locked_visual = true
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
@@ -68,9 +70,6 @@ visible = false
 [node name="BallMovementSync" type="Node" parent="Visuals" unique_id=1420654877 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_awp5g")
 ball = NodePath("../..")
-
-[node name="BulletScript" type="Node" parent="." unique_id=12117130]
-script = ExtResource("6_xxgfv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
 shape = SubResource("CircleShape2D_75wk7")
@@ -88,13 +87,10 @@ ball = NodePath("../..")
 [node name="FireballHitProjectile" type="Node" parent="Scaler/BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_8s0di")
 ball = NodePath("../../..")
-id = "01Bullet"
-damage = 3.0
-knockback = 10.0
-directional_strength = 0.2
+id = "Arrow"
+damage = 14.0
 self_knockback = 0.0
 crit_chance = 0.0
-hitstop_scale = 0.25
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/BulletHitbox" unique_id=806267003]
 shape = SubResource("CircleShape2D_vuiyc")
@@ -117,6 +113,9 @@ default_color = Color(0.87058824, 0.69411767, 0.23921569, 1)
 gradient = SubResource("Gradient_qw1xf")
 script = ExtResource("11_yyijc")
 MAX_LENGTH = 14
+
+[node name="ArrowScript" type="Node" parent="." unique_id=2125598435]
+script = ExtResource("10_oetsq")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Scaler/BulletHitbox" to="Scaler/BulletHitbox" method="_on_area_entered"]

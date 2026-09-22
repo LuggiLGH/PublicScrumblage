@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_vsf11"]
 [ext_resource type="Script" uid="uid://ccnxlqvuauvjl" path="res://Balls/Fighters/Tsumi/CloneMGG/BulletMgg_script.gd" id="2_o7oa3"]
-[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_xwi5d"]
 [ext_resource type="Texture2D" uid="uid://c6scd3yjbkpub" path="res://Balls/Fighters/Tsumi/CloneMGG/smoke.png" id="4_dfj12"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_2cy7a"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_jx15x"]
@@ -61,10 +60,6 @@ ball_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
 script = ExtResource("2_o7oa3")
-
-[node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
-script = ExtResource("3_xwi5d")
-ball = NodePath("..")
 
 [node name="Smoke" type="GPUParticles2D" parent="." unique_id=1899028595]
 z_index = -1

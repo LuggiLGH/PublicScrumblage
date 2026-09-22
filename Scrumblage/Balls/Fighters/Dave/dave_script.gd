@@ -4,8 +4,8 @@ extends BehaviourScript
 
 var countering=false
 
-var bonus_reduction=0.5
-var bonus_damage=7.0
+var bonus_reduction=0.3
+var bonus_damage=6.0
 var bonus_speed = 1200
 var bonus_norm = 100
 @onready var after_imager: Node = $AfterImager
@@ -17,6 +17,7 @@ func _ready():
 	super()
 	counter_arms.visible=false
 	$CounterLooper.trigger.connect(counter)
+	#ball.bounce.connect(shockwave)
 
 func hit_process(data):
 	var nd = data["NEGATED_DMG"]
@@ -27,9 +28,9 @@ func hit_process(data):
 	if type.has("STATUS_EFFECT"):
 		return
 	if victim==ball:
-		var scaler = 1.5
+		var scaler = 0.75
 		if countering:
-			scaler = 4.5
+			scaler = 1.5
 			$"../CPUParticles2D".emitting=true
 			SoundQueue.play("res://Balls/Fighters/Dave/skillCharged.wav",0.8+0.2*randf(),0.85)
 		meter_manager.gain_meter((nd+dmg)*scaler)
@@ -40,12 +41,26 @@ func hit_process(data):
 			boom.reset_section()
 			meter_manager.set_meter(70)
 			
-	#elif attacker==ball:
-		#
-		#meter_manager.lose_meter(dmg*3)
+	elif attacker==ball and data["ID"]=="CONTACT":
+		meter_manager.lose_meter(max(0,dmg-3)*3)
 
 var max_crit_chance=0.2
+#func shockwave():
+	#if countering:
+		#return
+	#print("SHOCKWAVE")
+	#meter_manager.lose_meter(1)
+	#%ShockRoot.scale = lerpf(0.75,1.5,meter_manager.scale_value()) * Vector2(1,1)
+	#sc.set_base_stat("WaveDamage.damage",round(bonus_damage*meter_manager.scale_value()))
+	#
+	#%Shockwave.restart()
+	#%Shockwave.emitting=true
+	#%Shockwave.amount_ratio=meter_manager.scale_value()
+	#%DangerZone2.ignore_tick={}
+	#%DangerZone2.detect_tick()
+
 func _physics_process(delta: float) -> void:
+	#%Shockwave.amount_ratio = meter_manager.scale_value()
 	if HitstopManager.hitstopped:
 		return
 	if meter_manager.scale_value()>0.3:
@@ -54,20 +69,21 @@ func _physics_process(delta: float) -> void:
 	else:
 		after_imager.active=false
 	sc.set_base_stat("Mood.trigger_chance",0.2+0.3*(pow(meter_manager.scale_value(),2)))
-	sc.set_base_stat("ContactDamager.crit_chance",max_crit_chance*(pow(meter_manager.scale_value(),3.5)))
-	sc.set_base_stat("ContactDamager.contact_damage",3+round(bonus_damage*(pow(meter_manager.scale_value(),1))))
 	if !countering:
+		sc.set_base_stat("ContactDamager.contact_damage",2+round(bonus_damage*meter_manager.scale_value()))
 		sc.set_base_stat("Ball.velocity",600 + bonus_speed*meter_manager.scale_value())
 		sc.set_base_stat("HitProcessor.knockback_scale",1.0-(0.35+0.65*(meter_manager.scale_value())))
 		sc.set_base_stat("Ball.normalizer_speed_up",28 + bonus_norm*meter_manager.scale_value())
-		sc.set_base_stat("HitProcessor.damage_scale",1-bonus_reduction*meter_manager.scale_value())
+		#sc.set_base_stat("HitProcessor.damage_scale",1-bonus_reduction*meter_manager.scale_value())
 		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.25*delta))
-		meter_manager.lose_meter(lose_meter_rate*delta)
+		meter_manager.lose_meter(lmr()*delta)
 	else:
 		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.125*delta))
-		meter_manager.lose_meter(lose_meter_rate/3.0*delta)
+		meter_manager.lose_meter(lmr()/2.0*delta)
 
-var lose_meter_rate=10
+func lmr():
+	return 0.25+lose_meter_rate * pow(meter_manager.scale_value(),2)
+var lose_meter_rate=5
 func counter():
 	if !Global.can_act(ball) or countering:
 		return
@@ -98,4 +114,5 @@ func uncounter():
 		sc.remove_modifier("DaveCounter")
 		counter_arms.visible=false
 		countering=false
+		sc.add_modifier("HitProcessor.damage_scale",2,1,"DaveCounter")
 		#sc.remove_modifier("VeeCountering")

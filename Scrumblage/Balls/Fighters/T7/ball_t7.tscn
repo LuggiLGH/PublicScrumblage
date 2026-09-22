@@ -230,19 +230,6 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": ExtResource("6_23a7j")
 })
 
-[node name="FistProgress" type="TextureProgressBar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="6" unique_id=1334804222]
-layout_mode = 0
-offset_left = 523.0
-offset_top = 30.0
-offset_right = 779.0
-offset_bottom = 286.0
-scale = Vector2(0.35, 0.35)
-fill_mode = 4
-texture_under = ExtResource("18_jpon5")
-texture_progress = ExtResource("18_jpon5")
-tint_under = Color(0.14117648, 0.16078432, 0.2627451, 1)
-tint_progress = Color(0.29803923, 0.7019608, 0.4862745, 1)
-
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("20_jcv34")
 name_text = "T7"
@@ -270,15 +257,15 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.47040033, 0.15279175, 0.54463696, 1)
-grid_value = Vector2(0.3448276, 0.7034483)
+modulate = Color(0.53156006, 0.12015581, 0.47126806, 1)
+grid_value = Vector2(0.6689655, 0.6689655)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = 50.0
-offset_top = 102.0
-offset_right = 90.0
-offset_bottom = 142.0
-grid_value = Vector2(0.3448276, 0.7034483)
+offset_left = 97.0
+offset_top = 97.0
+offset_right = 137.0
+offset_bottom = 137.0
+grid_value = Vector2(0.6689655, 0.6689655)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.45882353, 1, 0.6, 1)
