@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://radr8b1k417o"
+path="res://.godot/imported/record scratch.mp3-b07375503578e0e7033805537633a167.mp3str"
+
+[deps]
+
+source_file="res://Balls/Fighters/Tsumi/FillerWeek/SFX/record scratch.mp3"
+dest_files=["res://.godot/imported/record scratch.mp3-b07375503578e0e7033805537633a167.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

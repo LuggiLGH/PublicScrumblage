@@ -1,4 +1,5 @@
 extends BehaviourScript
+@onready var health_manager: HealthManager = $"../HealthManager"
 @onready var meter_manager = $"../MeterManager"
 @onready var rotater = $"../Rotater"
 var active:bool=false
@@ -33,6 +34,7 @@ var stuff_time = {}
 @onready var auto_gain: Node = $AutoGain
 @onready var animation_player: AnimationPlayer = $"../Cutscene/AnimationPlayer"
 
+const SIDEWALK_MAP = preload("uid://b2x8nf3amjf1x")
 		
 func _ready():
 	super()
@@ -42,10 +44,18 @@ func _ready():
 	count_label.text=str(health_start)
 	set_hstart(10)
 	
+	health_manager.health_changed.connect(scream)
+	
 	var closest_opponent = Global.closest_ball(ball)
+	
+	if Global.skin_mode == "Filler" && Global.game_mode == Global.GAME_MODES.ONEVONE:
+		var parent = ball.get_parent()
+		var arena = parent.get_node("Arena/StageBackground")
+		arena.texture = SIDEWALK_MAP
 	
 	await EventManager.round_start
 	if ball.skin == "Filler" && closest_opponent.name == "PaprikaBall":
+		MusicManager.pause_music()
 		HitstopManager.timer = -1.0
 		HitstopManager.hitstopped = true
 		HitstopManager.set_stop.emit(true)
@@ -55,8 +65,14 @@ func _ready():
 		HitstopManager.timer = 0.0
 		HitstopManager.hitstopped = false
 		HitstopManager.set_stop.emit(false)
-		
-	
+		MusicManager.play_music(load("res://Balls/Fighters/Tsumi/FillerWeek/song that plays when getting jumped by paprikas i guess.mp3"), 0.0, true)
+
+var scream_played : bool = false
+func scream(health):
+	if health <= 2 && !scream_played && ball.skin == "Filler":
+		SoundQueue.play("res://Balls/Fighters/Tsumi/FillerWeek/SFX/scream.ogg", 1.0, 1.0)
+		scream_played = true
+
 func set_hstart(val):
 	health_start=val
 	count_label.text=str(int(floor(health_start)))
