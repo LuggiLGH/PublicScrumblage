@@ -70,6 +70,10 @@ func _ready():
 
 	ball.data_transfer.connect(kiss_check)
 	
+	if Global.skin_mode == "Filler":
+		ball.skin = "Slime"
+		ball.set_skin.emit()
+	
 	await EventManager.round_start
 	initial_team = ball.team
 	particle_recolorer()

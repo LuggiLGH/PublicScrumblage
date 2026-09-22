@@ -56,6 +56,14 @@ var rotOffset = 80.0: # the offset rotation applied to hones' weapon when he war
 	set(value):
 		rotOffset = clamp(value, 0.0, INF);
 
+var skin_sigil_colors : Array = [
+	Color("ffffffff"), # default
+	Color("3d87ff"), # summer
+	Color("ff622e") # halloween
+]
+
+var selected_sigil_color : Color = Color("ffffffff")
+
 func _ready():
 	super()
 	gain_hit.gained.connect(super_check)
@@ -69,11 +77,22 @@ func _ready():
 	sigil_b.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	sigil_b.scale.y = 0.0
 	
+	await delay(0.1)
+	
 	if ball.skin == "Summer" and description:
 		description.text =  "\"Aren't we here to relax...?!\""
 		$"../Visuals/ShadowAfterImage".texture = preload("uid://bemi784pmetxc")
-		
-	await delay(0.1)
+		selected_sigil_color = skin_sigil_colors[1]
+	elif ball.skin == "Halloween" && description:
+		description.text = "\"Judgement is upon you. (...rad.)\""
+		$"../Visuals/ShadowAfterImage".texture = preload("uid://b1wf51u0ysm2u")
+		selected_sigil_color = skin_sigil_colors[2]
+	elif ball.skin == "Filler":
+		$"../Visuals/ShadowAfterImage".texture = preload("uid://gl4umo7liy26")
+	
+	if ball.is_in_group("Super"):
+		selected_sigil_color = skin_sigil_colors[0]
+	
 	warpCheckTimer.start()
 
 func status_check(data):
@@ -238,9 +257,9 @@ func castSuper():
 	var closestBody = Global.closest_ball(ball)
 	var tween = get_tree().create_tween()
 	var target : Vector2
-	tween.tween_property(sigil_a, 'modulate', Color(1.0, 1.0, 1.0, 1.0), 1.0)
+	tween.tween_property(sigil_a, 'modulate', selected_sigil_color, 1.0)
 	tween.parallel().tween_property(sigil_a, 'scale:y', 2.0, 1.0)
-	tween.parallel().tween_property(sigil_b, 'modulate', Color(1.0, 1.0, 1.0, 1.0), 1.0)
+	tween.parallel().tween_property(sigil_b, 'modulate', selected_sigil_color, 1.0)
 	tween.parallel().tween_property(sigil_b, 'scale:y', 3.0, 1.0)
 	await delay(1.0)
 	if fired == false:

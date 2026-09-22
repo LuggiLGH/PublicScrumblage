@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://t5tjdn8au3ys" path="res://Balls/Fighters/01/Bullet01_new_script.gd" id="3_qw1xf"]
 [ext_resource type="Texture2D" uid="uid://nobuwcts7rkf" path="res://Balls/Fighters/01/01bullet_outline.png" id="3_vuiyc"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="4_vuiyc"]
+[ext_resource type="Texture2D" uid="uid://cc43xo42t6vqn" path="res://Balls/Fighters/01/Amber/amberOCBL_bullet.png" id="5_ow5kn"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="5_vuiyc"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="6_ow5kn"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="7_mhyjh"]
@@ -62,6 +63,9 @@ hurt_switch = false
 scale = Vector2(1, 1)
 texture = ExtResource("3_307h7")
 locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Amber": ExtResource("5_ow5kn")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
 visible = false

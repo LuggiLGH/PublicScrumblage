@@ -58,8 +58,6 @@
 friction = 0.0
 bounce = 1.0
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8v0tk"]
-
 [sub_resource type="Curve" id="Curve_ipon1"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9583334, 0.31578952), -1.7267838, 0.0, 0, 0]
 point_count = 2
@@ -239,9 +237,6 @@ position = Vector2(0.21546958, -1.1920929e-07)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("12_f3irq")
 script = ExtResource("11_w36sh")
-dict_skin = Dictionary[String, Texture]({
-"Summer": SubResource("CompressedTexture2D_8v0tk")
-})
 
 [node name="WarpHurt" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="2" unique_id=298225155]
 visible = false
