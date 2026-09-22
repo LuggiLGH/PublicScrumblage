@@ -4,70 +4,70 @@
 [ext_resource type="Script" uid="uid://djxweo50l6qo0" path="res://Balls/Fighters/01/01_script.gd" id="2_dykog"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_bqyxv"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_x666m"]
-[ext_resource type="Texture2D" uid="uid://bw34p0ixx34w2" path="res://Balls/Fighters/01/laserorb.png" id="5_r6plg"]
+[ext_resource type="Texture2D" uid="uid://bw34p0ixx34w2" path="res://Balls/Fighters/01/Textures/Default/laserorb.png" id="5_r6plg"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_hl0px"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_8bhjq"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="7_dpi57"]
-[ext_resource type="Texture2D" uid="uid://d888lywoiyua" path="res://Balls/Fighters/01/01Main.png" id="8_um32e"]
+[ext_resource type="Texture2D" uid="uid://d888lywoiyua" path="res://Balls/Fighters/01/Textures/Default/01Main.png" id="8_um32e"]
 [ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="8_yn42t"]
-[ext_resource type="Texture2D" uid="uid://7be1pghdgaq7" path="res://Balls/Fighters/01/01ballsummer1.png" id="9_2gg0w"]
-[ext_resource type="Texture2D" uid="uid://dih1mw5ss5eul" path="res://Balls/Fighters/01/01BALL_4.png" id="10_xeoia"]
+[ext_resource type="Texture2D" uid="uid://7be1pghdgaq7" path="res://Balls/Fighters/01/Textures/Summer/01ballsummer1.png" id="9_2gg0w"]
+[ext_resource type="Texture2D" uid="uid://dih1mw5ss5eul" path="res://Balls/Fighters/01/Textures/Default/01BALL_4.png" id="10_xeoia"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_wtijj"]
-[ext_resource type="Texture2D" uid="uid://bsp54wwq74msm" path="res://Balls/Fighters/01/01Blast.png" id="12_1knes"]
-[ext_resource type="Texture2D" uid="uid://balgksik41ill" path="res://Balls/Fighters/01/01ballsummer3.png" id="13_y6lbt"]
-[ext_resource type="Texture2D" uid="uid://bft57gpgekywk" path="res://Balls/Fighters/01/01Hurt.png" id="14_lqvth"]
-[ext_resource type="Texture2D" uid="uid://bauw14lp8aaxg" path="res://Balls/Fighters/01/01ballsummer2.png" id="15_21vj1"]
-[ext_resource type="Texture2D" uid="uid://uovbo1t38xtu" path="res://Balls/Fighters/01/Textures/01_HW1.png" id="15_aj7d3"]
+[ext_resource type="Texture2D" uid="uid://bsp54wwq74msm" path="res://Balls/Fighters/01/Textures/Default/01Blast.png" id="12_1knes"]
+[ext_resource type="Texture2D" uid="uid://balgksik41ill" path="res://Balls/Fighters/01/Textures/Summer/01ballsummer3.png" id="13_y6lbt"]
+[ext_resource type="Texture2D" uid="uid://bft57gpgekywk" path="res://Balls/Fighters/01/Textures/Default/01Hurt.png" id="14_lqvth"]
+[ext_resource type="Texture2D" uid="uid://bauw14lp8aaxg" path="res://Balls/Fighters/01/Textures/Summer/01ballsummer2.png" id="15_21vj1"]
+[ext_resource type="Texture2D" uid="uid://uovbo1t38xtu" path="res://Balls/Fighters/01/Textures/Halloween/01_HW1.png" id="15_aj7d3"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="16_1gvtq"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="17_2k8s0"]
-[ext_resource type="Texture2D" uid="uid://dxn34ko8kwvk4" path="res://Balls/Fighters/01/Amber/amberOCBL_1.png" id="17_8skbe"]
-[ext_resource type="Texture2D" uid="uid://cbu35bpo80id2" path="res://Balls/Fighters/01/Flame.png" id="17_xeoia"]
-[ext_resource type="Texture2D" uid="uid://d4dhdqe5y3jhy" path="res://Balls/Fighters/01/Textures/01_HW2.png" id="18_m7e16"]
+[ext_resource type="Texture2D" uid="uid://d10ipgun07npb" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_1.png" id="17_k4p85"]
+[ext_resource type="Texture2D" uid="uid://cbu35bpo80id2" path="res://Balls/Fighters/01/Textures/Default/Flame.png" id="17_xeoia"]
+[ext_resource type="Texture2D" uid="uid://d4dhdqe5y3jhy" path="res://Balls/Fighters/01/Textures/Halloween/01_HW2.png" id="18_m7e16"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="18_mdgud"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="18_wtijj"]
 [ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="19_3i1i2"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="20_fia26"]
+[ext_resource type="Texture2D" uid="uid://c66qiloxdpd5r" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_3.png" id="21_63vx8"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="21_bdtye"]
-[ext_resource type="Texture2D" uid="uid://bnv162prhwyng" path="res://Balls/Fighters/01/Textures/01_HW4.png" id="21_bi3td"]
-[ext_resource type="Texture2D" uid="uid://dwl47nra1xyb5" path="res://Balls/Fighters/01/Amber/amberOCBL_3.png" id="21_o3gpi"]
+[ext_resource type="Texture2D" uid="uid://bnv162prhwyng" path="res://Balls/Fighters/01/Textures/Halloween/01_HW4.png" id="21_bi3td"]
 [ext_resource type="Script" uid="uid://drhn6w30sbyxh" path="res://Balls/Components/parent_seeker.gd" id="22_hdied"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="22_u6062"]
-[ext_resource type="Texture2D" uid="uid://ly86no5hu50u" path="res://Balls/Fighters/01/Textures/01_HW4_OVER.png" id="22_yq2br"]
+[ext_resource type="Texture2D" uid="uid://ly86no5hu50u" path="res://Balls/Fighters/01/Textures/Halloween/01_HW4_OVER.png" id="22_yq2br"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="23_ds8yx"]
 [ext_resource type="Texture2D" uid="uid://cn20c5kkq8hkn" path="res://Balls/Fighters/Hanate/Textures/ThinLine.png" id="23_lqvth"]
-[ext_resource type="Texture2D" uid="uid://csx8x778uj0ka" path="res://Balls/Fighters/01/01gun.png" id="24_0s7k8"]
+[ext_resource type="Texture2D" uid="uid://csx8x778uj0ka" path="res://Balls/Fighters/01/Textures/Default/01gun.png" id="24_0s7k8"]
 [ext_resource type="Texture2D" uid="uid://cn5svai1offj2" path="res://Balls/Fighters/Hanate/Textures/BeamShockwave.png" id="24_21vj1"]
-[ext_resource type="Texture2D" uid="uid://byyxu4wxbmkt" path="res://Balls/Fighters/01/Textures/01_HW3.png" id="24_n7l2f"]
+[ext_resource type="Texture2D" uid="uid://byyxu4wxbmkt" path="res://Balls/Fighters/01/Textures/Halloween/01_HW3.png" id="24_n7l2f"]
 [ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="25_1gvtq"]
+[ext_resource type="Texture2D" uid="uid://bfdjvng1wyp1x" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_4.png" id="25_8skbe"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="25_m7a8o"]
-[ext_resource type="Texture2D" uid="uid://0l34ikx5qvhv" path="res://Balls/Fighters/01/Amber/amberOCBL_4.png" id="25_plun2"]
-[ext_resource type="Texture2D" uid="uid://btdns581432ud" path="res://Balls/Fighters/01/Laser_end.png" id="26_4r6kf"]
-[ext_resource type="Texture2D" uid="uid://dgphhx2oljkof" path="res://Balls/Fighters/01/01gunsummer.png" id="26_mp1oi"]
+[ext_resource type="Texture2D" uid="uid://btdns581432ud" path="res://Balls/Fighters/01/Textures/Default/Laser_end.png" id="26_4r6kf"]
+[ext_resource type="Texture2D" uid="uid://dgphhx2oljkof" path="res://Balls/Fighters/01/Textures/Summer/01gunsummer.png" id="26_mp1oi"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="27_f5k4p"]
-[ext_resource type="Texture2D" uid="uid://ci6ovrv15qkg" path="res://Balls/Fighters/01/01BALL_LASERCANNON.png" id="27_x666m"]
+[ext_resource type="Texture2D" uid="uid://ci6ovrv15qkg" path="res://Balls/Fighters/01/Textures/Default/01BALL_LASERCANNON.png" id="27_x666m"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="28_mmb6m"]
-[ext_resource type="Texture2D" uid="uid://12kcuylxsgkl" path="res://Balls/Fighters/01/01BALL_LASERMETER.png" id="28_r6plg"]
-[ext_resource type="Texture2D" uid="uid://bm0wqj1yu537h" path="res://Balls/Fighters/01/01BALL_FIST1.png" id="29_7unq8"]
-[ext_resource type="Script" uid="uid://bkimrny3hgbml" path="res://Balls/Fighters/01/01_laser_meter.gd" id="29_r6plg"]
+[ext_resource type="Texture2D" uid="uid://12kcuylxsgkl" path="res://Balls/Fighters/01/Textures/Default/01BALL_LASERMETER.png" id="28_r6plg"]
+[ext_resource type="Texture2D" uid="uid://bm0wqj1yu537h" path="res://Balls/Fighters/01/Textures/Default/01BALL_FIST1.png" id="29_7unq8"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="29_y46vo"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="30_paart"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="31_8710c"]
-[ext_resource type="Texture2D" uid="uid://c1ftjyms86hvm" path="res://Balls/Fighters/01/Amber/amberOCBL_2.png" id="31_wgemb"]
-[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="32_8642y"]
+[ext_resource type="Texture2D" uid="uid://c3hrpy8ra3soi" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_2.png" id="31_o3gpi"]
+[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/Sounds/Default/name_01.wav" id="32_8642y"]
 [ext_resource type="Texture2D" uid="uid://c8cms8uigb443" path="res://Assets/Circular_Outline.png" id="32_um32e"]
-[ext_resource type="Texture2D" uid="uid://bgk2sjlcshcgu" path="res://Balls/Fighters/01/01BALL_FIST2.png" id="33_hl0px"]
-[ext_resource type="Texture2D" uid="uid://csvj33h3e8wqh" path="res://Balls/Fighters/01/01VS.png" id="33_qj202"]
-[ext_resource type="Texture2D" uid="uid://105gup5tegny" path="res://Balls/Fighters/01/VSART_3.png" id="34_gc0dl"]
+[ext_resource type="Texture2D" uid="uid://bgk2sjlcshcgu" path="res://Balls/Fighters/01/Textures/Default/01BALL_FIST2.png" id="33_hl0px"]
+[ext_resource type="Texture2D" uid="uid://csvj33h3e8wqh" path="res://Balls/Fighters/01/Textures/Default/01VS.png" id="33_qj202"]
+[ext_resource type="Texture2D" uid="uid://105gup5tegny" path="res://Balls/Fighters/01/Textures/Summer/VSART_3.png" id="34_gc0dl"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="35_2ncb7"]
 [ext_resource type="Script" uid="uid://cs53r7gqbl36i" path="res://Balls/Fighters/01/attach_marker.gd" id="35_xeoia"]
-[ext_resource type="Texture2D" uid="uid://cb80drn4ivfyi" path="res://Balls/Fighters/01/01TARGET.png" id="41_1knes"]
-[ext_resource type="Texture2D" uid="uid://dibiunfsc6bcq" path="res://Balls/Fighters/01/Amber/amberOCBL_fist1.png" id="45_kgsvo"]
-[ext_resource type="Texture2D" uid="uid://ckyee4bwarfca" path="res://Balls/Fighters/01/Amber/amberOCBL_gun.png" id="47_paltk"]
-[ext_resource type="Texture2D" uid="uid://yqg4gex4dwb0" path="res://Balls/Fighters/01/Amber/AmberVS.png" id="49_itj6r"]
-[ext_resource type="AudioStream" uid="uid://bsksb7ymqwxl1" path="res://Balls/Fighters/01/01_LASERFIRE.wav" id="49_y6lbt"]
-[ext_resource type="Texture2D" uid="uid://bw0xa3nn4c16t" path="res://Balls/Fighters/01/Textures/01_HWVSArt.png" id="50_irrdq"]
-[ext_resource type="Script" uid="uid://bqk3oudxcfwdl" path="res://Balls/Components/generic_gpu_particle_skin_swapper.gd" id="52_o3gpi"]
-[ext_resource type="Texture2D" uid="uid://bi3shdn4egqw3" path="res://Balls/Fighters/01/Amber/amberOCBL_fist2.png" id="53_plun2"]
+[ext_resource type="Texture2D" uid="uid://cb80drn4ivfyi" path="res://Balls/Fighters/01/Textures/Default/01TARGET.png" id="41_1knes"]
+[ext_resource type="Texture2D" uid="uid://v7og2f38yvmo" path="res://Balls/Fighters/01/Textures/Halloween/01laserHW.png" id="43_kabny"]
+[ext_resource type="Texture2D" uid="uid://6a88arif6p4m" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_fist1.png" id="45_63vx8"]
+[ext_resource type="Texture2D" uid="uid://davu2r8tx8ge8" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_gun.png" id="47_o3gpi"]
+[ext_resource type="Texture2D" uid="uid://yqg4gex4dwb0" path="res://Balls/Fighters/01/Textures/Amber/AmberVS.png" id="49_itj6r"]
+[ext_resource type="AudioStream" uid="uid://bsksb7ymqwxl1" path="res://Balls/Fighters/01/Sounds/Default/01_LASERFIRE.wav" id="49_y6lbt"]
+[ext_resource type="Script" uid="uid://bkimrny3hgbml" path="res://Balls/Fighters/01/01_laser_meter.gd" id="50_8skbe"]
+[ext_resource type="Texture2D" uid="uid://bw0xa3nn4c16t" path="res://Balls/Fighters/01/Textures/Halloween/01_HWVSArt.png" id="50_irrdq"]
+[ext_resource type="Texture2D" uid="uid://uci4i0wuvp51" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_cannon.png" id="50_plun2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -414,6 +414,10 @@ scale_max = 0.7
 scale_curve = SubResource("CurveTexture_ptfh0")
 color_ramp = SubResource("GradientTexture1D_y7jf3")
 
+[sub_resource type="Curve" id="Curve_yn42t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.84269667), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ngm6x"]
 size = Vector2(85.54, 60)
 
@@ -474,6 +478,7 @@ script = ExtResource("1_dykog")
 groups = Array[String](["Main", "Robot"])
 velocity = 500.0
 bounce_speed_boost = 400.0
+skin = "Amber"
 
 [node name="LaserChargeUp" type="CPUParticles2D" parent="." unique_id=196745771]
 unique_name_in_owner = true
@@ -509,8 +514,8 @@ linear_accel_max = 75.42
 radial_accel_min = -300.0
 radial_accel_max = -200.0
 radial_accel_curve = SubResource("Curve_b7r6n")
-scale_amount_min = 0.06
-scale_amount_max = 0.08
+scale_amount_min = 0.09
+scale_amount_max = 0.11
 scale_amount_curve = SubResource("Curve_yu6du")
 
 [node name="SmokeL" type="CPUParticles2D" parent="." unique_id=362066449]
@@ -585,6 +590,17 @@ shrink_scale = 0.7
 duration = 0.25
 starting_a = 0.5
 
+[node name="PowerUp" type="Node" parent="01Script" unique_id=1449293211 node_paths=PackedStringArray("ball", "visual")]
+unique_name_in_owner = true
+script = ExtResource("8_yn42t")
+active = false
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
+delay = 0.05
+shrink_scale = 1.5
+duration = 0.25
+starting_a = 0.5
+
 [node name="DashBurst" type="CPUParticles2D" parent="." unique_id=577493465]
 unique_name_in_owner = true
 emitting = false
@@ -629,7 +645,7 @@ ball = NodePath("..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_um32e")
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("17_8skbe"),
+"Amber": ExtResource("17_k4p85"),
 "Halloween": ExtResource("15_aj7d3"),
 "Summer": ExtResource("9_2gg0w")
 })
@@ -640,7 +656,7 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("10_xeoia")
 script = ExtResource("11_wtijj")
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("21_o3gpi"),
+"Amber": ExtResource("21_63vx8"),
 "Halloween": ExtResource("18_m7e16"),
 "Summer": ExtResource("9_2gg0w")
 })
@@ -652,7 +668,7 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("12_1knes")
 script = ExtResource("11_wtijj")
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("25_plun2"),
+"Amber": ExtResource("25_8skbe"),
 "Halloween": ExtResource("21_bi3td"),
 "Summer": ExtResource("13_y6lbt")
 })
@@ -667,8 +683,7 @@ ball = NodePath("../../../..")
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("14_lqvth")
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("31_wgemb"),
-"Filler": ExtResource("31_wgemb"),
+"Amber": ExtResource("31_o3gpi"),
 "Halloween": ExtResource("24_n7l2f"),
 "Summer": ExtResource("15_21vj1")
 })
@@ -882,7 +897,7 @@ texture = ExtResource("29_7unq8")
 script = ExtResource("25_m7a8o")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("45_kgsvo"),
+"Amber": ExtResource("45_63vx8"),
 "Summer": ExtResource("26_mp1oi")
 })
 
@@ -895,19 +910,21 @@ texture = ExtResource("24_0s7k8")
 script = ExtResource("25_m7a8o")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("47_paltk"),
+"Amber": ExtResource("47_o3gpi"),
 "Summer": ExtResource("26_mp1oi")
 })
 
 [node name="Cannon" type="Sprite2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=280072781 node_paths=PackedStringArray("ball")]
 visible = false
-z_index = -1
+z_index = -2
 position = Vector2(62.960007, 34)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("27_x666m")
 script = ExtResource("25_m7a8o")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Amber": ExtResource("50_plun2"),
+"Halloween": ExtResource("43_kabny"),
 "Summer": ExtResource("26_mp1oi")
 })
 
@@ -919,10 +936,22 @@ offset_bottom = -54.0
 value = 100.0
 fill_mode = 1
 texture_progress = ExtResource("28_r6plg")
-script = ExtResource("29_r6plg")
+script = ExtResource("50_8skbe")
 metadata/_edit_use_anchors_ = true
 
-[node name="Punch" type="GPUParticles2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=293657764 node_paths=PackedStringArray("ball")]
+[node name="AfterimagerCannon" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon" unique_id=834943979 node_paths=PackedStringArray("ball", "visual")]
+unique_name_in_owner = true
+script = ExtResource("8_yn42t")
+active = false
+ball = NodePath("../../../../../..")
+visual = NodePath("..")
+delay = 0.04
+shrink_scale = 0.7
+duration = 0.25
+starting_a = 0.5
+spawn_z_index = -3
+
+[node name="Punch" type="GPUParticles2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=293657764]
 unique_name_in_owner = true
 position = Vector2(-117, 0)
 emitting = false
@@ -935,11 +964,6 @@ speed_scale = 1.1
 fixed_fps = 0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_yp8eq")
-script = ExtResource("52_o3gpi")
-ball = NodePath("../../../../..")
-dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("53_plun2")
-})
 
 [node name="Aftershock" type="GPUParticles2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Punch" unique_id=4940893]
 position = Vector2(91, 0)
@@ -952,6 +976,19 @@ speed_scale = 1.5
 fixed_fps = 0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_mqf0c")
+
+[node name="LaserCharge" type="CPUParticles2D" parent="GunRotater/WeaponHolder/WeaponFlipper" unique_id=260049948]
+unique_name_in_owner = true
+position = Vector2(319, 0)
+emitting = false
+amount = 1
+texture = ExtResource("18_wtijj")
+lifetime = 0.05
+local_coords = true
+gravity = Vector2(0, 0)
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_yn42t")
 
 [node name="GunHitbox" parent="GunRotater/WeaponHolder/WeaponFlipper" unique_id=1301379483 node_paths=PackedStringArray("ball") instance=ExtResource("27_f5k4p")]
 visible = false
@@ -1175,7 +1212,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_um32e")
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("17_8skbe"),
+"Amber": ExtResource("17_k4p85"),
 "Halloween": ExtResource("15_aj7d3"),
 "Summer": ExtResource("9_2gg0w")
 })

@@ -7,7 +7,7 @@ extends BehaviourScript
 @onready var punch_looper: Node = $PunchLooper
 @onready var target_marker = $"../TargetMarker"
 
-var bullet_res = load("res://Balls/Fighters/01/01Bullet_NEW.tscn")
+var bullet_res = load("uid://ckxlawi3jm2r5")
 var rot_lock = null
 var active :bool = false
 var charging :bool = false
@@ -30,22 +30,31 @@ var target_marked :bool = false
 @onready var ball_description = $"../StatsUI/BallStatDisplay/Box/DescriptionBox/Description"
 @onready var ball_name = $"../StatsUI/BallStatDisplay/Box/DescriptionBox/Name"
 @onready var win_quote = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description"
+
+@onready var cannon_anim = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/TextureAnims".get_animation("cannon_takeout")
+
+@onready var laser_outer_rect = $"../GunRotater/LazerArea/ColorRect2"
+@onready var laser_inner_rect = $"../GunRotater/LazerArea/ColorRect2/ColorRect3"
+@onready var laser_outer_texture = $"../GunRotater/LazerArea/ColorRect2/LaserEndOuter"
+@onready var laser_inner_texture = $"../GunRotater/LazerArea/ColorRect2/LaserEndOuter/LaserEndInner"
+
 func _ready():
 	super()
-	if ball.skin == "Summer":
-		$"../Visuals/Default/Default".texture=load("res://Balls/Fighters/01/01ballsummer1.png")
-		$"../Visuals/Default/Lazering".texture = load("res://Balls/Fighters/01/01ballsummer3.png")
-		$"../Visuals/Hurt/Hurt".texture=load("res://Balls/Fighters/01/01ballsummer2.png")
-		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Gun".texture=load("res://Balls/Fighters/01/01gunsummer.png")
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect".visible=false
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART/SummerRect".visible=true
-		$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".texture=load("res://Balls/Fighters/01/01ballsummer1.png")
-		
 	if ball.skin == "Halloween":
 		$"../GunRotater/LazerArea/ColorRect2/ColorRect3".color = Color("FFFFFF")
 		$"../GunRotater/LazerArea/ColorRect2/LaserEndOuter/LaserEndInner".self_modulate = Color("FFFFFF")
 		$"../Visuals/Default/Lazering".locked_visual = true
-	
+		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon".light_mask = 0
+		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon/TextureProgressBar".visible = false
+		
+		var cannon_scale_track = cannon_anim.find_track("Cannon:scale", 0)
+		var cannon_position_track = cannon_anim.find_track("Cannon:position", 0)
+		cannon_anim.track_set_key_value(cannon_position_track, 1, Vector2(105, -6))
+		cannon_anim.track_set_key_value(cannon_position_track, 2, Vector2(90, -6))
+		cannon_anim.track_set_key_value(cannon_scale_track, 1, Vector2(0.68, 0.68))
+		cannon_anim.track_set_key_value(cannon_scale_track, 2, Vector2(0.65, 0.65))
+		ball.set_skin.emit()
+		
 	if ball.skin == "Filler":
 		ball.skin = "Amber"
 		ball.set_skin.emit()
@@ -62,18 +71,20 @@ func _ready():
 		win_quote.modulate = Color("C9391E")
 		ball_name.text = "AMBER THE MECHANIC"
 		ball_description.text = "Shoots bullets from her gun. Occasionally charges in to mark her target. At full meter, she releases stored energy with a big laser."
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_sound = load("res://Balls/Fighters/01/name_amber.wav")
-		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_text = "Amber"
+		%Punch.texture = load("uid://e5fpvfytm0m6")
 		
-		charge_delay = 0.3
-		after_delay=0.25
-		$PunchLooper.set_delay(3)
-		$Looper.set_delay(7)
-		turn_str=0.7
-		charge_velocity=1500
-		dash_down_norm=170
-		shot_count=4
-		marked_count=6
+		gun_visual.offset = Vector2(-38, 0)
+		cannon_visual.offset = Vector2(-112, -36)
+		laser_outer_rect.color = Color("FFEE73")
+		laser_outer_texture.self_modulate = Color("FFEE73")
+		laser_inner_rect.color = Color("fffae8")
+		laser_inner_texture.self_modulate = Color("fffaef")
+		%BeamWave.color = Color("fffaef")
+		%LaserChargeUp.color = Color(13.867, 1.706, 0.698)
+		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon/TextureProgressBar".visible = false
+		
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_sound = load("uid://0qfm3pdgweaw")
+		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_text = "Amber"
 		
 	await EventManager.round_start
 	get_base_stats()
@@ -123,7 +134,6 @@ func lazer():
 		return
 	punch_end()
 	
-	gun_rotater.aim_method="Linear"
 	looper.active=false
 	punch_looper.active = false
 	active=true
@@ -136,7 +146,7 @@ func lazer():
 	anims.play("RESET")
 	anims.play("cannon_takeout")
 	
-	SoundQueue.play("res://Balls/Fighters/01/01_LASERCHARGE.wav", 1.0, 1.08)
+	SoundQueue.play("uid://cf55saiuqhqqk", 1.0, 1.08)
 	if ball.skin == "Halloween":
 		SoundQueue.play("uid://c6g7wxu7wbyqd")
 		
@@ -161,7 +171,21 @@ func lazer():
 	
 	if ball.skin == "Halloween":
 		laser_charge_particle = %LaserChargeUpAlt
-		%Afterimager.active = true
+		%PowerUp.active = true
+		%AfterimagerCannon.active = true
+		%LaserCharge.emitting = true
+		var charge_scale_min_twn := create_tween()
+		var charge_scale_max_twn := create_tween()
+		
+		%LaserCharge.scale_amount_min = 0.1
+		%LaserCharge.scale_amount_max = 0.1
+		charge_scale_min_twn.tween_property(%LaserCharge, "scale_amount_min", 0.5, 1.8)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN)
+		
+		charge_scale_min_twn.tween_property(%LaserCharge, "scale_amount_max", 0.5, 1.8)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN)
 	
 	laser_charge_particle.emitting=true
 	laser_charge_particle.speed_scale=1.5
@@ -188,9 +212,14 @@ func lazer():
 	%BeamLines.emitting = true
 	%BeamWave.emitting = true
 	
+	if ball.skin == "Halloween":
+		%PowerUp.active = false
+		%Afterimager.active = true
+		%LaserCharge.emitting = false
+	
 	gun_rotater.locked = false if !target_marked else true
 	gun_rotater.aiming = true if !target_marked else false
-	gun_rotater.aim_speed = 50
+	gun_rotater.aim_speed = 0.011 * (1 if !target_marked else 1.5)
 	
 	lazer_sound()
 	
@@ -228,12 +257,13 @@ func lazer_end():
 	%BeamCircle.emitting = false
 	%BeamWave.emitting = false
 	
-	SoundQueue.play("res://Balls/Fighters/01/01_EXHAUST.wav", 1.0, 0.7)
+	SoundQueue.play("uid://b75byflmy75h2", 1.0, 0.7)
 	%SmokeL.restart()
 	%SmokeR.restart()
 	
 	if ball.skin == "Halloween":
 		%Afterimager.active = false
+		%AfterimagerCannon.active = false
 		
 	punch_toggle()
 	cannon_toggle()
@@ -247,7 +277,6 @@ func lazer_end():
 	rot_lock = null
 	$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Node2D/Count".visible = true
 	gun_rotater.aiming = false
-	gun_rotater.aim_method="Lerp"
 	gun_rotater.locked = false
 	lazering = false
 	$"../Visuals/Default".set_visual("Default")
@@ -271,7 +300,7 @@ var lazer_scale = 0.0
 @onready var meter_manager = $"../MeterManager"
 
 var lazer_tick = 0.0
-var turn_str=2
+
 ## How much shooting the laser depletes the meter every second.
 @export var laser_depletion : float = 20
 
@@ -285,6 +314,7 @@ func _physics_process(delta):
 		$"../GunRotater/LazerArea/ColorRect2/LaserEndOuter".self_modulate = Color.from_hsv(hue, 1.0, 1.0)
 		%BeamWave.color = Color.from_hsv(hue, 1.0, 1.0)
 		%LaserChargeUpAlt.color = Color.from_hsv(hue, 1.0, 1.0)
+		%LaserCharge.color = Color.from_hsv(hue, 1.0, 1.0)
 		
 	if HitstopManager.hitstopped:
 		return
@@ -302,7 +332,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter(laser_depletion*delta)
 			
-			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,5,0.3*delta)
+			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,0.004,0.3*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
@@ -324,7 +354,7 @@ func _physics_process(delta):
 			
 			var current_angle = current_dir.angle()
 			var desired_angle = desired_dir.angle()
-			var new_angle = lerp_angle(current_angle, desired_angle, turn_str * delta)
+			var new_angle = lerp_angle(current_angle, desired_angle, 2 * delta)
 			
 			var new_dir = Vector2.RIGHT.rotated(new_angle)
 			ball.set_velocity(new_dir * ball.get_velocity().length())
@@ -363,7 +393,7 @@ func hit_process(data:Dictionary):
 				%Punch.restart()
 			if victim.is_in_group("Main"): 
 				StatusEffectManager.set_effect(ball,victim,"STUNNED",0.2,{"SFXMUTE":true})
-				SoundQueue.play("res://Balls/Fighters/01/01_CHARGEHIT.wav")
+				SoundQueue.play("uid://dxoubdkkskm7n")
 				Global.quake_trigger.emit(1.2)
 				
 				punch_visual.visible = false
@@ -376,7 +406,7 @@ func hit_process(data:Dictionary):
 				
 				target_marker.apply_tag(victim)
 				target_marked = true
-				SoundQueue.play("res://Balls/Fighters/01/01_LOCKON.wav", 1.0, 1.2)
+				SoundQueue.play("uid://dw4d5mbf4okl5", 1.0, 1.2)
 				%Target.restart()
 				var particle_scale = victim.stat_controller.get_stat("Ball.ball_scale")
 				%Target.scale = Vector2(particle_scale, particle_scale)
@@ -396,6 +426,8 @@ func hit_process(data:Dictionary):
 ## Velocity at which 01 is launched at during the charge.
 @export var charge_velocity :float = 1800
 
+## Amount of time in seconds before 01 dashes.
+@export var charge_delay = 0.65
 
 var windup_charge=false
 
@@ -410,19 +442,20 @@ var jaronaVO = [
 	jarona3,
 	jarona4	
 ]
+
 var dash_down_norm = 100
-var charge_delay = 0.65
+
 ## Punch that tags the enemy if it lands
 func dash_punch():
 	#%HealthManager.add_armor(1)
-	$Looper.active=false
 	windup_charge=true
+	looper.timer = 0
 	punch_hitbox.visible = false
 	$"../Visuals/Default".set_visual("Punch")
 	anims.play("RESET")
 	anims.play("wind_up")
 	sc.set_base_stat("PunchHitbox.active", false)
-	SoundQueue.play("res://Balls/Fighters/01/01_CHARGEWINDUP.wav", 1.0, 0.8)
+	SoundQueue.play("uid://bg24cjw0rcvu3", 1.0, 0.8)
 	
 	var dir = Global.dir_closest_ball(ball,gun_rotater.vec_dir())
 	rot_lock = dir.angle()
@@ -459,22 +492,22 @@ func dash_punch():
 	
 	gun_rotater.aiming = false
 	gun_rotater.locked = true
-	SoundQueue.play("res://Balls/Fighters/01/01_CHARGE.wav", 1.0, 0.8)
+	SoundQueue.play("uid://dd752262hjef6", 1.0, 0.8)
 	
 	var charge = gun_rotater.vec_dir()
 	ball.set_velocity(charge*(charge_velocity))
 	mark_toggle()
 	sc.set_base_stat("Ball.normalizer_speed_down", 20.0)
 	
-	await delay(after_delay)
+	await delay(0.4)
 	if !target_marked: mark_toggle()
 	punch_end()
-var after_delay=0.4
+
 @export_category("Bullet Balancing")
 ## Amount of bullets shot per volley.
 @export var shot_count :int = 3
 
-## Volley count against marked target
+## Volley count against marked target.
 @export var marked_count:int = 5
 
 ## Aim speed when a target is applied.
@@ -488,7 +521,6 @@ var after_delay=0.4
 
 ## Script for shooting bullets and aiming
 func shoot():
-	$PunchLooper.active=false
 	anims.play("RESET")
 	anims.play("gun_takeout")
 	punch_toggle()
@@ -529,8 +561,6 @@ func shoot():
 	shoot_end()
 		
 func shoot_end():
-	
-	$PunchLooper.active=true
 	shooting = false
 	gun_rotater.locked = false
 	anims.play("fist_takeout")
@@ -545,7 +575,6 @@ func shoot_end():
 	sc.set_base_stat("GunRotater.bounce_spin_boost",base_bounce_spin_boost)
 
 func punch_end():
-	$Looper.active=true
 	charging = false
 	%BootTrail2.emitting = false
 	%BootTrail1.emitting = false
@@ -577,14 +606,7 @@ var bullet_start_speed=1600
 var focused_bullet_speed=2000
 ## Spawns bullet
 func shoot_bullet():
-
-	SoundQueue.play("res://Balls/Fighters/01/01_GUNSHOT.wav",1,0.45)
-
-	if ball.skin == "Amber" or "Filler":
-		SoundQueue.play("res://Balls/Fighters/01/Amber/AMBER_GUNSHOT.ogg", 1, 0.45)
-	else:
-		SoundQueue.play("res://Balls/Fighters/01/01_GUNSHOT.wav",1,0.45)
-
+	SoundQueue.play("uid://bi8vri2w0jcvq",1,0.45)
 	var dir =Vector2.RIGHT.rotated(gun_rotater.rotation)
 	var b_vel=bullet_start_speed
 	if target_marked:
@@ -593,7 +615,6 @@ func shoot_bullet():
 	var newb = spawn_thing(bullet_res)
 	newb.set_velocity(dir*b_vel)
 	newb.global_position= $"../GunRotater/BulletSpawn".global_position
-	
 	
 	var script=newb.get_node("BulletScript")
 	script.connected.connect(bullet_connect.bind(newb))
@@ -621,4 +642,3 @@ func cannon_toggle():
 	cannon_visual.visible = !cannon_visual.visible
 	cannon_hitbox.visible = !cannon_hitbox.visible
 	sc.set_base_stat("CannonHitbox.active", !sc.get_stat("CannonHitbox.active"))
-	

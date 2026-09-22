@@ -17,6 +17,7 @@ func _process(delta: float) -> void:
 		%Target.scale = Vector2(particle_scale, particle_scale)
 	else:
 		%Target.visible = false
+		if is_instance_valid(parent_ball): parent_ball.behaviour_script.target_marked = false
 
 func remove_tag() -> void:
 	if is_instance_valid(target_ball):
