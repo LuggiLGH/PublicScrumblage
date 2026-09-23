@@ -46,10 +46,10 @@ func _ready():
 	
 	var gradient_chosen = default_gradient
 	
-	if Global.skin_mode == "Summer":
+	if ball.skin == "Summer":
 		after_images.texture = hydra_image
 		gradient_chosen = summer_gradient
-	elif Global.skin_mode == "Halloween":
+	elif ball.skin == "Halloween":
 		after_images.texture = HELLDRAGON_AFTERIMAGE
 		gradient_chosen = halloween_gradient
 	
