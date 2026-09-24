@@ -478,7 +478,6 @@ script = ExtResource("1_dykog")
 groups = Array[String](["Main", "Robot"])
 velocity = 500.0
 bounce_speed_boost = 400.0
-skin = "Amber"
 
 [node name="LaserChargeUp" type="CPUParticles2D" parent="." unique_id=196745771]
 unique_name_in_owner = true

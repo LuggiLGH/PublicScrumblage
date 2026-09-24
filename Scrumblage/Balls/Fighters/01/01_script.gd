@@ -82,6 +82,11 @@ func _ready():
 		%BeamWave.color = Color("fffaef")
 		%LaserChargeUp.color = Color(13.867, 1.706, 0.698)
 		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon/TextureProgressBar".visible = false
+		$"../LazerLoop".stream = load("uid://ddtuvnvie4hj6")
+		
+		shoot_sound = "uid://bi84lk3yn6qmr"
+		charge_hit_sound = "uid://dlvffo5bps7ei"
+		laser_charge_sound = "uid://6kcp56aa04sd"
 		
 		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_sound = load("uid://0qfm3pdgweaw")
 		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_text = "Amber"
@@ -126,6 +131,8 @@ func status_lazer(data):
 ## Aim speed of the laser when it starts, decays over time. Multiplied by 1.25 when a target is applied.
 @export var initial_laser_aim_speed: float = 0.011
 
+var laser_charge_sound := "uid://cf55saiuqhqqk"
+
 ## Called when out lazer starts
 ## Disable out shoot trigger loop
 ## Set out active flag to true to indicate we are shooting
@@ -146,7 +153,7 @@ func lazer():
 	anims.play("RESET")
 	anims.play("cannon_takeout")
 	
-	SoundQueue.play("uid://cf55saiuqhqqk", 1.0, 1.08)
+	SoundQueue.play(laser_charge_sound, 1.0, 1.08)
 	if ball.skin == "Halloween":
 		SoundQueue.play("uid://c6g7wxu7wbyqd")
 		
@@ -377,6 +384,8 @@ func bullet_connect(amt:float,bullet):
 
 @onready var anims = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/TextureAnims"
 
+var charge_hit_sound := "uid://dxoubdkkskm7n"
+
 ## Sets all the tag stuff here
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
@@ -393,7 +402,7 @@ func hit_process(data:Dictionary):
 				%Punch.restart()
 			if victim.is_in_group("Main"): 
 				StatusEffectManager.set_effect(ball,victim,"STUNNED",0.2,{"SFXMUTE":true})
-				SoundQueue.play("uid://dxoubdkkskm7n")
+				SoundQueue.play(charge_hit_sound)
 				Global.quake_trigger.emit(1.2)
 				
 				punch_visual.visible = false
@@ -604,9 +613,12 @@ func punch_end():
 
 var bullet_start_speed=1600
 var focused_bullet_speed=2000
+
+var shoot_sound := "uid://bi8vri2w0jcvq"
+
 ## Spawns bullet
 func shoot_bullet():
-	SoundQueue.play("uid://bi8vri2w0jcvq",1,0.45)
+	SoundQueue.play(shoot_sound,1,0.6)
 	var dir =Vector2.RIGHT.rotated(gun_rotater.rotation)
 	var b_vel=bullet_start_speed
 	if target_marked:
