@@ -153,6 +153,7 @@ func aggro_check(isAggro : bool):
 		$"../Visuals/Default".set_visual("Warp")
 		#hitbox_damager.crit_chance = 1.0
 	elif !isAggro:
+		blade_afterimager.active=false
 		shadow_after_image.emitting = false
 		#sc.set_base_stat("HitboxDamager.crit_multiplier", 2.0)
 		sc.set_base_stat("HitboxDamager.crit_chance", 0.0)

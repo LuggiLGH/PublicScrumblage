@@ -15,7 +15,8 @@ var spawn_pool = {
 	"Axom":preload("res://Balls/Fighters/Tsumi/CloneAxom/clone_axom.tscn"),
 	"Hones":preload("res://Balls/Fighters/Tsumi/CloneHones/clone_hones.tscn"),
 	"Kordell":preload("res://Balls/Fighters/Tsumi/CloneKordell/clone_kordell.tscn"),
-	"Mgg":preload("res://Balls/Fighters/Tsumi/CloneMGG/clone_mgg.tscn")
+	"Mgg":preload("res://Balls/Fighters/Tsumi/CloneMGG/clone_mgg.tscn"),
+	"Paprika":preload("res://Balls/Fighters/Tsumi/ClonePaprika/clone_paprika.tscn"),
 }
 ##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
 
@@ -52,6 +53,8 @@ func _ready():
 		var parent = ball.get_parent()
 		var arena = parent.get_node("Arena/StageBackground")
 		arena.texture = SIDEWALK_MAP
+	else:
+		$"../Cutscene".visible = false
 	
 	await EventManager.round_start
 	if ball.skin == "Filler" && closest_opponent.name == "PaprikaBall":

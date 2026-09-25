@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cm6tk1bjdp2yj"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ff0ah"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_ig4wu"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_qnhy0"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_00goo"]
+[ext_resource type="Texture2D" uid="uid://bcepmoxjd5ygn" path="res://Balls/Fighters/Tsumi/ClonePaprika/PaprikaClone.png" id="5_64ri6"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_c8y3n"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_1txek"]
+[ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="12_trpcp"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
+radius = 56.0
+
+[node name="PaprikaBall" type="RigidBody2D" unique_id=1278451734]
+collision_layer = 112
+collision_mask = 17
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_ylutg")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_ff0ah")
+ball_scale = 0.9
+groups = Array[String](["Minion"])
+velocity = 720.0
+bounce_speed_boost = 520.0
+
+[node name="ContactDamager" type="Node" parent="." unique_id=325447552 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_ig4wu")
+ball = NodePath("..")
+id = "CloneHit"
+knockback = 0.1
+hitstop_scale = 0.0
+
+[node name="HitProcessor" type="Node" parent="." unique_id=1250026638 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_qnhy0")
+ball = NodePath("..")
+hitstop_scale = 0.0
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_00goo")]
+scale = Vector2(0.8, 0.8)
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("5_64ri6")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("5_64ri6")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=532061604]
+shape = SubResource("CircleShape2D_duo83")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=110059907 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("10_c8y3n")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="." unique_id=853440115]
+script = ExtResource("11_1txek")
+
+[node name="Silly" parent="." unique_id=596282620 node_paths=PackedStringArray("ball") instance=ExtResource("12_trpcp")]
+ball = NodePath("..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]
+[editable path="Silly"]
