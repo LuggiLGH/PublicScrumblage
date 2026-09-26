@@ -70,6 +70,9 @@ func update_skin():
 	if ball.skin == "Summer":
 		$"../VisionRotater/PointLight2D".texture=load("res://Balls/Fighters/Somnia/VisionConeOcean.png")
 		$"../VisionRotater/PointLight2D".color=Color(0.28, 0.11, 0.009, 1.0)
+	elif ball.skin == "Halloween":
+		$"../VisionRotater/PointLight2D".texture=load("res://Balls/Fighters/Somnia/VisionConeCrest.png")
+		$"../VisionRotater/PointLight2D".color=Color(0.0, 0.193, 0.22, 1.0)
 
 
 ##Override onhit for hitbox to make sleeping targets get critted.
@@ -91,6 +94,8 @@ var flashing=0.0
 func flash():
 	sleep_amount+=sleep_gain
 	SoundQueue.play("res://Sounds/synthwave-pack-music-box-synth_C_minor.wav",0.85,0.6)
+	if ball.skin == "Halloween":
+		SoundQueue.play("res://Balls/Fighters/Somnia/Halloween/halloween_sleep.ogg", 1.0, 1)
 	slept.clear()
 	point_light_2d.energy=2
 	var tween = create_tween()
