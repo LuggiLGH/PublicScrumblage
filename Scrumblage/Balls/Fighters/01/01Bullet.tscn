@@ -28,8 +28,8 @@ _data = [Vector2(0, 1), 0.0, -2.3820217, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_atbsi"]
-offsets = PackedFloat32Array(0.35443038, 0.6772152, 1)
-colors = PackedColorArray(0.6142763, 0.10381792, 0.06957985, 1, 1, 0.43529412, 0.16470589, 1, 0.87058824, 0.69411767, 0.23921569, 1)
+offsets = PackedFloat32Array(0, 0.14545454, 0.44545454)
+colors = PackedColorArray(0.8, 0.13546668, 0.088000014, 1, 1, 0.43529412, 0.16470589, 1, 0.87058824, 0.69411767, 0.23921569, 1)
 
 [node name="01Bullet" type="RigidBody2D" unique_id=1936899489]
 z_index = -1
