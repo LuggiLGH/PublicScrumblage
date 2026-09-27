@@ -22,17 +22,22 @@
 [ext_resource type="Texture2D" uid="uid://c1hej23d3c8dk" path="res://Balls/Fighters/Raylah/Raylah_Render_Crop_-_Ball.png" id="15_h2phi"]
 [ext_resource type="Texture2D" uid="uid://gb1vlsxvw8kc" path="res://Balls/Fighters/Raylah/Halloween/Raylah - Default - Halloween.png" id="17_l83wq"]
 [ext_resource type="Texture2D" uid="uid://bgxlr7e4rqxsf" path="res://Balls/Fighters/Raylah/Halloween/Raylah Accessory - Halloween - Behind.png" id="18_mb8oo"]
+[ext_resource type="Texture2D" uid="uid://cbb3saj8qr60y" path="res://Balls/Fighters/Raylah/Filler/Raylah - Default - Sugar_Rush.png" id="18_pckfa"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="19_rqtmc"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="19_vth1f"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="20_7qcel"]
+[ext_resource type="Texture2D" uid="uid://dlb7f2nvlox6s" path="res://Balls/Fighters/Raylah/Filler/Raylah Accessory - Sugar_Rush - Behind.png" id="21_1rvxg"]
 [ext_resource type="Texture2D" uid="uid://6f7ggatp8myg" path="res://Balls/Fighters/Raylah/Halloween/Raylah - Yell - Halloween.png" id="22_kq1ja"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="23_2nym1"]
 [ext_resource type="AudioStream" uid="uid://dqfo5outt3t86" path="res://Balls/Fighters/Raylah/name_raylah.wav" id="23_sceuq"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="24_oi5ny"]
 [ext_resource type="Texture2D" uid="uid://dft14jwryjxm8" path="res://Balls/Fighters/Raylah/Halloween/Raylah - Hurt - Halloween.png" id="24_qpwcy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="25_d1yjg"]
+[ext_resource type="Texture2D" uid="uid://b5kjdfrhmyu6a" path="res://Balls/Fighters/Raylah/Filler/Raylah - Yell - Sugar_Rush.png" id="25_i4bsy"]
+[ext_resource type="Texture2D" uid="uid://dwp7i537anemk" path="res://Balls/Fighters/Raylah/Filler/Raylah - Hurt - Sugar_Rush.png" id="28_dn6h8"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="29_jlbth"]
 [ext_resource type="Texture2D" uid="uid://bpjsqinpa7ddg" path="res://Balls/Fighters/Raylah/Halloween/Raylah Render Full - Halloween.png" id="32_mb8oo"]
+[ext_resource type="Texture2D" uid="uid://dcgsq8puuot82" path="res://Balls/Fighters/Raylah/Filler/Raylah Render Full - Sugar_Rush.png" id="37_1rvxg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -271,6 +276,7 @@ z_index = -1
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_7qcel")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("18_pckfa"),
 "Halloween": ExtResource("17_l83wq")
 })
 
@@ -282,14 +288,22 @@ script = ExtResource("19_vth1f")
 skin_name = "Halloween"
 ball = NodePath("../../../..")
 
+[node name="FillerHatYay" type="Sprite2D" parent="Visuals/Default/Default" index="1" unique_id=523799885 node_paths=PackedStringArray("ball")]
+z_index = -1
+position = Vector2(-5.454545, -41.818176)
+texture = ExtResource("21_1rvxg")
+script = ExtResource("19_vth1f")
+skin_name = "Filler"
+ball = NodePath("../../../..")
+
 [node name="Yell" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=868006031]
 visible = false
-position = Vector2(1.2154694, 1)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("9_jne0m")
 script = ExtResource("14_p86do")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("25_i4bsy"),
 "Halloween": ExtResource("22_kq1ja")
 })
 
@@ -301,9 +315,18 @@ script = ExtResource("19_vth1f")
 skin_name = "Halloween"
 ball = NodePath("../../../..")
 
+[node name="FillerHatYay" type="Sprite2D" parent="Visuals/Default/Yell" unique_id=1750099999 node_paths=PackedStringArray("ball")]
+z_index = -1
+position = Vector2(-5.454545, -41.818176)
+texture = ExtResource("21_1rvxg")
+script = ExtResource("19_vth1f")
+skin_name = "Filler"
+ball = NodePath("../../../..")
+
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("11_7qcel")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("28_dn6h8"),
 "Halloween": ExtResource("24_qpwcy")
 })
 
@@ -313,6 +336,14 @@ position = Vector2(0, -30.90909)
 texture = ExtResource("18_mb8oo")
 script = ExtResource("19_vth1f")
 skin_name = "Halloween"
+ball = NodePath("../../../..")
+
+[node name="FillerHatYay" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="1" unique_id=1089630435 node_paths=PackedStringArray("ball")]
+z_index = -1
+position = Vector2(-5.454545, -41.818176)
+texture = ExtResource("21_1rvxg")
+script = ExtResource("19_vth1f")
+skin_name = "Filler"
 ball = NodePath("../../../..")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
@@ -384,6 +415,7 @@ name_sound = ExtResource("23_sceuq")
 name_text = "Raylah"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Filler": NodePath("TextureRect3"),
 "Halloween": NodePath("TextureRect2")
 }
 
@@ -403,6 +435,18 @@ offset_right = 523.0
 offset_bottom = 965.0
 scale = Vector2(1.1171465, 1.1171465)
 texture = ExtResource("32_mb8oo")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=771367412]
+light_mask = 33792
+layout_mode = 0
+offset_left = -544.0
+offset_top = -316.0
+offset_right = 515.0
+offset_bottom = 1062.0
+scale = Vector2(1.1171465, 1.1171465)
+texture = ExtResource("37_1rvxg")
 expand_mode = 4
 stretch_mode = 4
 

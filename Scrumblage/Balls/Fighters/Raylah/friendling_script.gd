@@ -26,7 +26,7 @@ func _ready() -> void:
 	if !get_tree():
 		pass
 	await get_tree().physics_frame
-	ball.skin = Global.skin_mode
+	ball.skin = ball.get_root_creator().skin
 	#print("skin: ", ball.skin)
 	print(ball.name)
 	ball.set_skin.emit()
@@ -36,6 +36,12 @@ func _ready() -> void:
 			progress.texture_progress = load("res://Balls/Fighters/Raylah/Halloween/Standard Friendling - Deactivated - Halloween.png")
 		else:
 			progress.texture_under = load("res://Balls/Fighters/Raylah/Halloween/Mace - Deactivated - Halloween.png")
+	elif ball.skin == "Filler":
+		if ball.is_in_group("Friendling"):
+			progress.texture_under = load("res://Balls/Fighters/Raylah/Filler/Standard Friendling - Deactivated - Sugar_Rush.png")
+			progress.texture_progress = load("res://Balls/Fighters/Raylah/Filler/Standard Friendling - Deactivated - Sugar_Rush.png")
+		else:
+			progress.texture_under = load("res://Balls/Fighters/Raylah/Filler/Mace - Deactivated - Sugar_Rush.png")
 	if start_alive:
 		unsleep()
 	else:

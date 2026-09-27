@@ -14,6 +14,7 @@
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="9_083rq"]
 [ext_resource type="Texture2D" uid="uid://b1gwhmkhnbt7e" path="res://Balls/Fighters/Raylah/Halloween/Standard Friendling - Accessory - Halloween - Front.png" id="9_iuh0u"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="10_x6bew"]
+[ext_resource type="Texture2D" uid="uid://cnfc4q1it0wo7" path="res://Balls/Fighters/Raylah/Filler/Standard Friendling - Activated - Sugar_Rush.png" id="11_iuh0u"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="11_vhl5o"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_7qwet"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_ntano"]
@@ -93,6 +94,7 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("4_7qwet")
 script = ExtResource("5_ntano")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("11_iuh0u"),
 "Halloween": ExtResource("8_gfthh")
 })
 

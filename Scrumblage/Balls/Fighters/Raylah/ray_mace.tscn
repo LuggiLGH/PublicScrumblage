@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c3dxqdhiqepkd" path="res://Balls/Fighters/Mandalyn/mandalynfist.png" id="7_ggrtv"]
 [ext_resource type="Texture2D" uid="uid://cjfwgdilp6c0b" path="res://Balls/Fighters/Raylah/Halloween/Mace - Activated - Halloween.png" id="8_0l2ow"]
 [ext_resource type="Texture2D" uid="uid://cidqjkg8gpwm0" path="res://Balls/Fighters/Mandalyn/mandalynfist_summer.png" id="8_o8q1s"]
+[ext_resource type="Texture2D" uid="uid://c1er2s008y162" path="res://Balls/Fighters/Raylah/Filler/Mace - Activated - Sugar_Rush.png" id="9_1ac5k"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="9_a4wgv"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="10_h5ex5"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_w17x5"]
@@ -90,6 +91,7 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("5_qjajk")
 script = ExtResource("6_6nyxu")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("9_1ac5k"),
 "Halloween": ExtResource("8_0l2ow")
 })
 
