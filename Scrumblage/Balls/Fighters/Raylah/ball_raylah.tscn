@@ -397,6 +397,7 @@ text = "Trigger"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_7qcel")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("18_pckfa"),
 "Halloween": ExtResource("17_l83wq")
 })
 
