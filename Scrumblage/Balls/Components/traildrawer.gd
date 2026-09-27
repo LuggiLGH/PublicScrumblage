@@ -6,10 +6,13 @@ var queue : Array
 @export var invis_reset:bool=true
 
 func _ready() -> void:
+	var fps_mult = Engine.get_frames_per_second() / 60
+	MAX_LENGTH *= fps_mult
 	global_position=Vector2(0,0)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if HitstopManager.hitstopped: return
 	visible= target.is_visible_in_tree()
 	if visible==false:
 		queue.clear()

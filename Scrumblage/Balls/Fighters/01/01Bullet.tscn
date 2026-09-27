@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="10_s1yyg"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="11_ivwh2"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_14ciw"]
-[ext_resource type="Script" uid="uid://wo0goqu3m1j8" path="res://Balls/Bosses/Vira/trail.gd" id="13_i0dcr"]
+[ext_resource type="Script" uid="uid://cuf3rfnp8u3ld" path="res://Balls/Components/traildrawer.gd" id="13_jhqfm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -117,14 +117,15 @@ ignorable = true
 
 [node name="Node" type="Node" parent="." unique_id=1935868464]
 
-[node name="Trail" type="Line2D" parent="Node" unique_id=1958814598]
+[node name="Trail" type="Line2D" parent="Node" unique_id=1958814598 node_paths=PackedStringArray("target")]
 z_index = -5
 width = 33.0
 width_curve = SubResource("Curve_307h7")
 default_color = Color(0.87058824, 0.69411767, 0.23921569, 1)
 gradient = SubResource("Gradient_atbsi")
-script = ExtResource("13_i0dcr")
-MAX_LENGTH = 10
+script = ExtResource("13_jhqfm")
+target = NodePath("../../Marker")
+MAX_LENGTH = 14
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Scaler/BulletHitbox" to="Scaler/BulletHitbox" method="_on_area_entered"]

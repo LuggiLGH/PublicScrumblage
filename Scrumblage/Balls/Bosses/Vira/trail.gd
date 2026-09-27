@@ -3,8 +3,13 @@ extends Line2D
 var queue : Array
 @export var MAX_LENGTH : int
 
+func _ready() -> void:
+	var fps_mult = Engine.get_frames_per_second() / 60
+	MAX_LENGTH *= fps_mult
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if HitstopManager.hitstopped: return
 	var pos = marker.global_position
 	queue.push_front(pos)
 	if queue.size() > MAX_LENGTH:
