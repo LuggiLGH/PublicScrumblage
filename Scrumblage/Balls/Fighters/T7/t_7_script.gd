@@ -75,7 +75,6 @@ func windup_scaling():
 			elif ball.skin=="Summer":
 				summer_particles.emitting=false
 	else:
-		ball.remove_from_group("AntiStatus")
 		sc.set_base_stat("HitboxDamager.self_knockback",75)
 		sc.set_base_stat("HitProcessor.damage_scale",1)
 		sc.set_base_stat("ClashBouncer.cleave",false)

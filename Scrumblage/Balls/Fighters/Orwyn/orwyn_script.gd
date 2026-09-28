@@ -231,7 +231,7 @@ func weak_heal():
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
-	looper.delay_time = 3.5 - 3*(1.0-health_manager.health_scale())
+	looper.delay_time = 3.5 - 2.75*(1.0-health_manager.health_scale())
 	meter_manager.gain_meter(mana_rate()*delta)
 	lv.text="Cast Delay: "+str(round(looper.delay_time*10)/10)
 	if meter_manager.meter>=100:

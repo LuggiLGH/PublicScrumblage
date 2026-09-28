@@ -226,7 +226,7 @@ func lazer():
 	
 	gun_rotater.locked = false if !target_marked else true
 	gun_rotater.aiming = true if !target_marked else false
-	gun_rotater.aim_speed = 0.011 * (1 if !target_marked else 1.5)
+	gun_rotater.aim_speed = 0.015 * (1 if !target_marked else 1.5)
 	
 	lazer_sound()
 	
@@ -339,7 +339,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter(laser_depletion*delta)
 			
-			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,0.004,0.3*delta)
+			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,0.004,0.275*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:

@@ -69,7 +69,7 @@ func setup_players():
 	if ball1_res:
 		var b1 = ball1_res.instantiate()
 		b1.global_position = spawnpos_1.global_position
-		b1.skin=skin_name
+		b1.skin=skin_name if skin_name!="" else "Default"
 		add_child(b1)
 		b1.set_team(1)
 		p1["BALL"] = b1
@@ -77,7 +77,8 @@ func setup_players():
 	if ball2_res:
 		var b2 = ball2_res.instantiate()
 		b2.global_position = spawnpos_2.global_position
-		b2.skin=skin_name_2
+		
+		b2.skin=skin_name_2 if skin_name_2!="" else "Default"
 		add_child(b2)
 		b2.set_team(2)
 		p2["BALL"] = b2

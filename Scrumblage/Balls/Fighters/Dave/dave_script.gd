@@ -28,9 +28,9 @@ func hit_process(data):
 	if type.has("STATUS_EFFECT"):
 		return
 	if victim==ball:
-		var scaler = 0.75
+		var scaler = 0.6
 		if countering:
-			scaler = 1.5
+			scaler = 1.8
 			$"../CPUParticles2D".emitting=true
 			SoundQueue.play("res://Balls/Fighters/Dave/skillCharged.wav",0.8+0.2*randf(),0.85)
 		meter_manager.gain_meter((nd+dmg)*scaler)
@@ -83,7 +83,8 @@ func _physics_process(delta: float) -> void:
 
 func lmr():
 	return 0.25+lose_meter_rate * pow(meter_manager.scale_value(),2)
-var lose_meter_rate=5
+	
+var lose_meter_rate=2.25
 func counter():
 	if !Global.can_act(ball) or countering:
 		return

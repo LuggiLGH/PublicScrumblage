@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7jq0x6b6bcuh"
-path="res://.godot/imported/mandalynhurt.png-c09f4928e61d0cb5f8d74e32f2488b50.ctex"
+path="res://.godot/imported/mandalynhurt.png-215efe16a976daf4c6dd41ef19867634.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Mandalyn/Halloween/mandalynhurt.png"
-dest_files=["res://.godot/imported/mandalynhurt.png-c09f4928e61d0cb5f8d74e32f2488b50.ctex"]
+source_file="res://Balls/Fighters/Mandalyn/New folder/mandalynhurt.png"
+dest_files=["res://.godot/imported/mandalynhurt.png-215efe16a976daf4c6dd41ef19867634.ctex"]
 
 [params]
 
