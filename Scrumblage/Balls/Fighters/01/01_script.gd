@@ -103,7 +103,7 @@ func _ready():
 		dash_down_norm=120
 		shot_count=4
 		marked_count=6
-		charge_aim_speed=0.3
+		charge_aim_speed=0.2
 		
 	await EventManager.round_start
 	get_base_stats()
