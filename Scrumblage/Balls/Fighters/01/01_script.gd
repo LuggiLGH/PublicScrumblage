@@ -97,7 +97,7 @@ func _ready():
 		charge_delay = 0.3
 		after_delay=0.25
 		$PunchLooper.set_delay(4)
-		$Looper.set_delay(9)
+		$Looper.set_delay(9.5)
 		turn_str=0.7
 		charge_velocity=1650
 		dash_down_norm=120
