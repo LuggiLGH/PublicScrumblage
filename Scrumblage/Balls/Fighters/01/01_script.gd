@@ -99,7 +99,7 @@ func _ready():
 		$PunchLooper.set_delay(4)
 		$Looper.set_delay(9.5)
 		turn_str=0.7
-		charge_velocity=1650
+		charge_velocity=1550
 		dash_down_norm=120
 		shot_count=4
 		marked_count=6
