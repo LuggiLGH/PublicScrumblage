@@ -566,7 +566,7 @@ delay_time = 3.9
 
 [node name="PunchLooper" type="Node" parent="01Script" unique_id=848270121]
 script = ExtResource("3_bqyxv")
-delay_time = 10.0
+delay_time = 9.75
 
 [node name="Autogain" type="Node" parent="01Script" unique_id=433179568 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_x666m")
