@@ -13,6 +13,10 @@ var amber_line_gradient : Dictionary = {
 	1.0 : Color("ffffffff")
 }
 
+var target_ball = null
+
+var homing_lifetime : float = 1.5
+
 func _ready():
 	super()
 	ball.bounce_wall.connect(bounced.unbind(1))
@@ -28,6 +32,9 @@ func _ready():
 		$"../Node/Trail".default_color = Color("aad4ff")
 		$"../Node/Trail".gradient = gradient
 		
+	if creator_script.target_marker.target_ball !=null:
+		target_ball = creator_script.target_marker.target_ball
+		
 func bounced():
 	bounce_count-=1
 	if bounce_count<=0:
@@ -35,20 +42,24 @@ func bounced():
 
 var turn_speed=5
 func _physics_process(delta: float) -> void:
+	if HitstopManager.hitstopped: return
+	
 	if i_see_you and %BulletHitbox:
 		%BulletHitbox.anti_dodge = true
 	
-	if creator_script.target_marker.target_ball !=null:
-		var target_ball = creator_script.target_marker.target_ball
+	if target_ball != null and i_see_you:
 		var current_dir = ball.get_velocity().normalized()
 		var desired_dir = (target_ball.global_position - ball.global_position).normalized()
 		
 		var current_angle = current_dir.angle()
 		var desired_angle = desired_dir.angle()
-		var new_angle = lerp_angle(current_angle, desired_angle, turn_speed * delta)
+		var new_angle = lerp_angle(current_angle, desired_angle, (homing_lifetime/1.5)*turn_speed * delta)
 		
 		var new_dir = Vector2.RIGHT.rotated(new_angle)
 		ball.set_velocity(new_dir * ball.get_velocity().length())
+		
+		homing_lifetime -= delta
+	
 		
 func hit_process(data):
 	var attacker=data["ATTACKER"]

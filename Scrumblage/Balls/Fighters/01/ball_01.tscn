@@ -576,7 +576,7 @@ gain_rate = 2.5
 [node name="GainHit" type="Node" parent="01Script" unique_id=988507184 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("7_dpi57")
 id = "01Bullet"
-multiplier = 0.75
+multiplier = 0.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="Afterimager" type="Node" parent="01Script" unique_id=1791886350 node_paths=PackedStringArray("ball", "visual")]
@@ -1181,6 +1181,7 @@ position = Vector2(152, 0)
 unique_name_in_owner = true
 script = ExtResource("29_y46vo")
 hitprocessor = NodePath("../HitProcessor")
+max_health = 500.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=1203685541]
 script = ExtResource("30_paart")

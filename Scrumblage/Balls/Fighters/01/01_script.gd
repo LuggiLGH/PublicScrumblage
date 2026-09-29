@@ -38,6 +38,9 @@ var target_marked :bool = false
 @onready var laser_outer_texture = $"../GunRotater/LazerArea/ColorRect2/LaserEndOuter"
 @onready var laser_inner_texture = $"../GunRotater/LazerArea/ColorRect2/LaserEndOuter/LaserEndInner"
 
+var after_delay=0.4
+var turn_str=2
+
 func _ready():
 	super()
 	if ball.skin == "Halloween":
@@ -70,7 +73,7 @@ func _ready():
 		win_quote.text = "\"Looks like I had this one covered, bro! Hehe!\""
 		win_quote.modulate = Color("C9391E")
 		ball_name.text = "AMBER THE MECHANIC"
-		ball_description.text = "Shoots bullets from her gun. Occasionally charges in to mark her target. At full meter, she releases stored energy with a big laser."
+		ball_description.text = "Charges in to mark targets. \nOccasionally fires a barrage from her blaster. \nAt full meter, she releases stored energy with a big laser."
 		%Punch.texture = load("uid://e5fpvfytm0m6")
 		
 		gun_visual.offset = Vector2(-38, 0)
@@ -90,6 +93,17 @@ func _ready():
 		
 		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_sound = load("uid://0qfm3pdgweaw")
 		$"../StatsUI/BallStatDisplay/VsSplash/SPLASHART".name_text = "Amber"
+		
+		charge_delay = 0.3
+		after_delay=0.25
+		$PunchLooper.set_delay(4)
+		$Looper.set_delay(9)
+		turn_str=0.7
+		charge_velocity=1650
+		dash_down_norm=120
+		shot_count=4
+		marked_count=6
+		charge_aim_speed=0.3
 		
 	await EventManager.round_start
 	get_base_stats()
@@ -129,7 +143,7 @@ func status_lazer(data):
 @export var laser_charge_time: float = 2.2
 
 ## Aim speed of the laser when it starts, decays over time. Multiplied by 1.25 when a target is applied.
-@export var initial_laser_aim_speed: float = 0.011
+@export var initial_laser_aim_speed: float = 35
 
 var laser_charge_sound := "uid://cf55saiuqhqqk"
 
@@ -149,7 +163,7 @@ func lazer():
 	## rot_lock is our target angle to aim before firing lazer
 	$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Node2D/Count".visible=false
 	cannon_toggle()
-	punch_toggle()
+	punch_toggle(false)
 	anims.play("RESET")
 	anims.play("cannon_takeout")
 	
@@ -224,9 +238,9 @@ func lazer():
 		%Afterimager.active = true
 		%LaserCharge.emitting = false
 	
-	gun_rotater.locked = false if !target_marked else true
-	gun_rotater.aiming = true if !target_marked else false
-	gun_rotater.aim_speed = 0.015 * (1 if !target_marked else 1.5)
+	$"../GunRotater".aim_method = "Linear"
+	gun_rotater.aiming = true
+	gun_rotater.aim_speed = initial_laser_aim_speed
 	
 	lazer_sound()
 	
@@ -259,6 +273,8 @@ func lazer_sound():
 ## Function when lazer ends.
 ## Disables evernthing
 func lazer_end():
+	
+	$"../GunRotater".aim_method = "Lerp"
 	anims.play("fist_takeout")
 	%BeamLines.emitting = false
 	%BeamCircle.emitting = false
@@ -272,7 +288,7 @@ func lazer_end():
 		%Afterimager.active = false
 		%AfterimagerCannon.active = false
 		
-	punch_toggle()
+	punch_toggle(true)
 	cannon_toggle()
 	$"../GunRotater/BeamParticles".visible = false
 	
@@ -339,7 +355,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter(laser_depletion*delta)
 			
-			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,0.004,0.275*delta)
+			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,5,0.4*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
@@ -361,7 +377,7 @@ func _physics_process(delta):
 			
 			var current_angle = current_dir.angle()
 			var desired_angle = desired_dir.angle()
-			var new_angle = lerp_angle(current_angle, desired_angle, 2 * delta)
+			var new_angle = lerp_angle(current_angle, desired_angle, turn_str * delta)
 			
 			var new_dir = Vector2.RIGHT.rotated(new_angle)
 			ball.set_velocity(new_dir * ball.get_velocity().length())
@@ -452,13 +468,12 @@ var jaronaVO = [
 	jarona4	
 ]
 
-var dash_down_norm = 100
+var dash_down_norm = 90
 
 ## Punch that tags the enemy if it lands
 func dash_punch():
 	#%HealthManager.add_armor(1)
 	windup_charge=true
-	looper.timer = 0
 	punch_hitbox.visible = false
 	$"../Visuals/Default".set_visual("Punch")
 	anims.play("RESET")
@@ -481,7 +496,6 @@ func dash_punch():
 	sc.set_base_stat("GunRotater.rotation_rate",0.01)
 	sc.set_base_stat("GunRotater.bounce_spin_boost",0.0)
 	
-	gun_rotater.rotate_to(rot_lock,0.25)
 	await delay(charge_delay)
 	
 	if ball.skin == "Halloween":
@@ -505,11 +519,10 @@ func dash_punch():
 	
 	var charge = gun_rotater.vec_dir()
 	ball.set_velocity(charge*(charge_velocity))
-	mark_toggle()
-	sc.set_base_stat("Ball.normalizer_speed_down", 20.0)
+	mark_toggle(true)
 	
-	await delay(0.4)
-	if !target_marked: mark_toggle()
+	await delay(after_delay)
+	if !target_marked: mark_toggle(false)
 	punch_end()
 
 @export_category("Bullet Balancing")
@@ -530,10 +543,12 @@ func dash_punch():
 
 ## Script for shooting bullets and aiming
 func shoot():
+	
+	punch_looper.active = false
 	anims.play("RESET")
 	anims.play("gun_takeout")
-	punch_toggle()
-	gun_toggle()
+	punch_toggle(false)
+	gun_toggle(true)
 	shooting = true
 	var dir = Global.dir_closest_ball(ball,gun_rotater.vec_dir())
 	rot_lock = dir.angle()
@@ -571,10 +586,12 @@ func shoot():
 		
 func shoot_end():
 	shooting = false
+	
+	$PunchLooper.active=true
 	gun_rotater.locked = false
 	anims.play("fist_takeout")
-	punch_toggle()
-	gun_toggle()
+	punch_toggle(true)
+	gun_toggle(false)
 	sc.set_base_stat("GunRotater.locked",false)
 	rot_lock=null
 	target_marked = false
@@ -584,12 +601,16 @@ func shoot_end():
 	sc.set_base_stat("GunRotater.bounce_spin_boost",base_bounce_spin_boost)
 
 func punch_end():
+	sc.set_base_stat("Ball.normalizer_speed_down", 20.0)
 	charging = false
+	$Looper.active=true
 	%BootTrail2.emitting = false
 	%BootTrail1.emitting = false
 	$"../Visuals/Default".set_visual("Default")
 	punch_visual.visible = true
 	punch_hitbox.visible = true
+	mark_hitbox.visible=false
+	sc.set_base_stat("MarkHitbox.active", false)
 	anims.play("fist_takeout")
 	sc.set_base_stat("PunchHitbox.active", true)
 	sc.set_base_stat("GunRotater.locked",false)
@@ -618,6 +639,7 @@ var shoot_sound := "uid://bi8vri2w0jcvq"
 
 ## Spawns bullet
 func shoot_bullet():
+	$PunchLooper.active=false
 	SoundQueue.play(shoot_sound,1,0.6)
 	var dir =Vector2.RIGHT.rotated(gun_rotater.rotation)
 	var b_vel=bullet_start_speed
@@ -633,19 +655,19 @@ func shoot_bullet():
 	
 
 ## Toggle punch hitbox and visibility
-func punch_toggle():
-	punch_visual.visible = !punch_visual.visible
-	punch_hitbox.visible = !punch_hitbox.visible
-	sc.set_base_stat("PunchHitbox.active", !sc.get_stat("PunchHitbox.active"))
+func punch_toggle(true_false):
+	punch_visual.visible = true_false
+	punch_hitbox.visible = true_false
+	sc.set_base_stat("PunchHitbox.active", true_false)
 
 ## Toggle charge hitbox and visibility
-func mark_toggle():
-	mark_hitbox.visible = !mark_hitbox.visible
-	sc.set_base_stat("MarkHitbox.active", !sc.get_stat("MarkHitbox.active"))
+func mark_toggle(truefalse):
+	mark_hitbox.visible = truefalse
+	sc.set_base_stat("MarkHitbox.active", truefalse)
 
 ## Toggle gun hitbox and visibility
-func gun_toggle():
-	gun_visual.visible = !gun_visual.visible
+func gun_toggle(truefalse):
+	gun_visual.visible = truefalse
 	#gun_hitbox.visible = !gun_hitbox.visible
 	#sc.set_base_stat("GunHitbox.active", !sc.get_stat("GunHitbox.active"))
 

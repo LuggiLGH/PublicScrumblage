@@ -78,6 +78,8 @@ func _ready():
 	initial_team = ball.team
 	particle_recolorer()
 	get_base_stats()
+	
+	
 
 func get_base_stats():
 	base_velocity = sc.get_stat("Ball.velocity")
@@ -750,9 +752,9 @@ func particle_recolorer() -> void:
 		ball.bounce_sfx = "res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav"
 		kissed_texture = preload("uid://c3v8yajr0vyrd")
 	
-	#var closest = Global.closest_ball(ball)
+	var closest = Global.closest_ball(ball)
 	
-	#if closest.name == "01Ball" and closest.skin == "Amber":
-		#win_quote.text = "\"Sorry about that! I'll be sure to make it up to you later, promise!\""
+	if closest.name == "01Ball" and closest.skin == "Amber":
+		win_quote.text = "\"Sorry about that! I'll be sure to make it up to you later, promise!\""
 				
 	print("applied cosmetic changes for " + ball.skin + " skin")

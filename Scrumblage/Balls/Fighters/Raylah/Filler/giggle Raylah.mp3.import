@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://be8kexswwc1pw"
+path="res://.godot/imported/giggle Raylah.mp3-d133fcf2eb519b8b706cb59d5fc321ac.mp3str"
+
+[deps]
+
+source_file="res://Balls/Fighters/Raylah/Filler/giggle Raylah.mp3"
+dest_files=["res://.godot/imported/giggle Raylah.mp3-d133fcf2eb519b8b706cb59d5fc321ac.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

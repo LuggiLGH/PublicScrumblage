@@ -189,31 +189,31 @@ func _physics_process(delta):
 		var target_angle = dir.angle()
 
 		if aim_method == "Lerp":
-			rotation = lerp_angle(rotation, target_angle, aim_speed)
+			rotation = lerp_angle(rotation, target_angle, clampf(aim_speed, 0.0, 1.0))
 		elif aim_method == "Linear":
-			rotation = move_toward_angle(rotation,target_angle,deg_to_rad(aim_speed) * delta)
+			var diff = angle_difference(rotation, target_angle)
+			var max_step = deg_to_rad(aim_speed) * delta
+			rotation += clampf(diff, -max_step, max_step)
 	else:
 		rotation_degrees += angular_velocity
 
 	var current_speed = abs(angular_velocity)
 	var target_speed = rotation_rate
-	var new_speed = move_toward(current_speed, target_speed, normalizer_rate * delta)
+	# in _physics_process, replace the normalizer block:
+	var new_speed = move_toward(abs(angular_velocity), rotation_rate, normalizer_rate * delta)
+	angular_velocity = new_speed * spin_dir   # local only, don't write back to stat_controller
 
-	set_a_velocity(new_speed * spin_dir)
 
-func move_toward_angle(from: float, to: float, amount: float) -> float:
-	var diff = wrapf(to - from, -PI, PI)
-	return from+clamp(diff, -amount, amount)
 	
 func spin_bounce_boost():
 	var speed = max(0, rotation_rate + bounce_spin_boost)
 	if !bounce_spin_boost<0:
 		speed = max(speed,get_a_velocity(true))
 	set_a_velocity(speed * spin_dir)
-
 func hitstop_effect(truefalse):
 	if truefalse:
-		prefreeze_a_velocity = angular_velocity
+		if angular_velocity != 0.0:
+			prefreeze_a_velocity = angular_velocity
 		angular_velocity = 0.0
 	else:
 		angular_velocity = prefreeze_a_velocity
