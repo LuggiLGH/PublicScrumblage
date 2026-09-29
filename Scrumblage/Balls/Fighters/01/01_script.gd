@@ -387,7 +387,7 @@ func _physics_process(delta):
 			gun_rotater.rotation = lerp_angle(gun_rotater.rotation, val, 0.8)
 	
 	# Aiming override when theres a marked target
-	if (shooting or lazering) and target_marked:
+	if shooting and target_marked:
 		var target_dir = ball.global_position.direction_to(target_marker.global_position)
 		gun_rotater.rotation = lerp_angle(gun_rotater.rotation, target_dir.angle(), gun_rotater.aim_speed)
 	
