@@ -176,7 +176,7 @@ func lazer():
 		dir = Vector2.RIGHT.rotated(gun_rotater.rotation)
 	rot_lock = dir.angle()
 	
-	gun_rotater.rotate_to(rot_lock,0.8)
+	gun_rotater.rotate_to(rot_lock,laser_charge_time)
 	
 	sc.set_base_stat("GunRotater.rotation_rate",0)
 	sc.set_base_stat("GunRotater.bounce_spin_boost",0.0)
