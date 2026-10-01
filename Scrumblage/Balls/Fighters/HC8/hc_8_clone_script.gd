@@ -7,7 +7,11 @@ var base_ball:BallBodyBase
 
 signal lazer_toggle
 var wave_pattern=0.0
-var toggle=false
+var toggle=false:
+	set(val):
+		toggle=val
+		ball.set_collision_layer_value(6,toggle)
+		ball.set_collision_layer_value(7,toggle)
 var toggle_timer=0.0
 var clone_list=[]
 var tick_count=0
@@ -32,7 +36,9 @@ func _ready():
 	wall.toggle(toggle)
 	ball.tree_exiting.connect(clear_clones)
 	clone_list.append(wall)
-	
+	if ball.skin=="Halloween":
+		$"../Area2D/Line2D".texture=load("res://Balls/Fighters/HC8/Halloween/tentacle.png")
+		$"../Area2D/Line2D".texture_repeat=2
 func set_base(_base_ball):
 	base_ball=_base_ball
 	wall.set_wall(ball,_base_ball)
@@ -69,7 +75,12 @@ func activate():
 	creator_script.health_manager.add_overhealth(5)
 	if clone_list.size()==0:
 		return
-	SoundQueue.play("res://Sounds/ting_C_major.wav",1,0.7)
+	
+	if ball.skin=="Halloween":
+		SoundQueue.play("res://Balls/Fighters/HC8/Halloween/Static.wav",1,0.7)
+	
+	else:
+		SoundQueue.play("res://Sounds/ting_C_major.wav",1,0.7)
 	toggle=true
 	lazer_toggle.emit(toggle)
 	sc.set_base_stat("HitProcessor.immune",false)

@@ -12,11 +12,13 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="8_txxmn"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="9_tvkid"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="10_0rxs0"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="11_7m4cm"]
 [ext_resource type="Texture2D" uid="uid://bajwb0cc6mk0a" path="res://Balls/Fighters/MAI/MAIBLADE.png" id="11_r4sat"]
-[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="12_cbmh2"]
+[ext_resource type="Texture2D" uid="uid://58m4lripvhyv" path="res://Balls/Fighters/MAI/Halloween/MAIMICFRED.png" id="12_1yroc"]
 [ext_resource type="Texture2D" uid="uid://dpalxanlqyw7c" path="res://Balls/Fighters/MAI/MaiLauncher.png" id="12_tv6qi"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_ltjex"]
 [ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="13_t0nil"]
+[ext_resource type="Texture2D" uid="uid://cjx7gwu13r8vd" path="res://Balls/Fighters/MAI/Halloween/MAIBLADEfred.png" id="14_1yroc"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_5cx4v"]
 [ext_resource type="Texture2D" uid="uid://bwg1ugvkugchi" path="res://Balls/Fighters/MAI/Mic.png" id="14_dwomk"]
 [ext_resource type="Script" uid="uid://dgtkgi62jfn6" path="res://Balls/Components/hitstop_aplayer.gd" id="15_cbmh2"]
@@ -24,10 +26,14 @@
 [ext_resource type="AudioStream" uid="uid://cmlbkex74pxhw" path="res://Balls/Fighters/MAI/robotic.wav" id="16_4tocu"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="16_i6ya1"]
 [ext_resource type="AudioStream" uid="uid://dbp8ndsm3ncdv" path="res://Balls/Fighters/MAI/laser-metal-snare_A#_minor.wav" id="17_0q6ej"]
+[ext_resource type="Texture2D" uid="uid://dawo45o25m5ue" path="res://Balls/Fighters/MAI/Halloween/MAILAUNCHERFRED.png" id="17_4ik5s"]
 [ext_resource type="Texture2D" uid="uid://blkere2drjvfb" path="res://Balls/Fighters/MAI/MaiDefault.png" id="17_wuijy"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="18_f3odd"]
 [ext_resource type="Texture2D" uid="uid://buqlgn866i2xg" path="res://Balls/Fighters/MAI/MaiVS.png" id="20_jh5pl"]
+[ext_resource type="Texture2D" uid="uid://dcyor7ww14y5k" path="res://Balls/Fighters/MAI/Halloween/MAIBALLFRED.png" id="21_4ik5s"]
+[ext_resource type="Texture2D" uid="uid://dpsvv6yon6phu" path="res://Balls/Fighters/MAI/Halloween/MAIBALLFREDHURT.png" id="25_qxady"]
 [ext_resource type="AudioStream" uid="uid://dy5med17xw4qf" path="res://Balls/Fighters/MAI/mai_name.wav" id="27_lu2wt"]
+[ext_resource type="Texture2D" uid="uid://ciubsrgg5nj80" path="res://Balls/Fighters/MAI/Halloween/MAIFREDDY.png" id="29_yvw5p"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -219,11 +225,15 @@ hitstop_scale = 0.2
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
 position = Vector2(-21.04, 7)
 rotation = 0.5581991
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("14_dwomk")
+script = ExtResource("11_7m4cm")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("12_1yroc")
+})
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1811403526]
 position = Vector2(-24.04, 4)
@@ -243,11 +253,15 @@ stat_name = "SawHitbox"
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" unique_id=1169865160]
 position = Vector2(-9.040001, 0)
 
-[node name="SawNode" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon/WeaponVisual" unique_id=1713504485]
+[node name="SawNode" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon/WeaponVisual" unique_id=1713504485 node_paths=PackedStringArray("ball")]
 position = Vector2(11.959999, 0)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("11_r4sat")
-script = ExtResource("12_cbmh2")
+script = ExtResource("11_7m4cm")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("14_1yroc")
+})
 
 [node name="RotNode" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon/WeaponVisual/SawNode" unique_id=101772145 node_paths=PackedStringArray("other_target", "ball")]
 unique_name_in_owner = true
@@ -256,11 +270,16 @@ other_target = NodePath("..")
 ball = NodePath("../../../../../../..")
 rotation_rate = 240.0
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon/WeaponVisual" unique_id=1944276212]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon/WeaponVisual" unique_id=1944276212 node_paths=PackedStringArray("ball")]
 position = Vector2(-16.04, 1)
 rotation = 1.5707964
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("12_tv6qi")
+script = ExtResource("11_7m4cm")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("17_4ik5s")
+})
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/SawWeapon" unique_id=419367308]
 position = Vector2(2.9599915, 0)
@@ -311,9 +330,15 @@ ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("17_wuijy")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("21_4ik5s")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_dwomk")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("25_qxady")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -358,6 +383,9 @@ text = "Zelisinhell"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("17_wuijy")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("21_4ik5s")
+})
 
 [node name="RechargeLabel" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=711279668]
 unique_name_in_owner = true
@@ -373,7 +401,8 @@ label_settings = ExtResource("18_f3odd")
 name_sound = ExtResource("27_lu2wt")
 name_text = "MAI"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("TextureRect2")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -382,6 +411,17 @@ offset_top = -393.0072
 offset_right = 524.0
 offset_bottom = 1055.0
 texture = ExtResource("20_jh5pl")
+
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=939644041]
+light_mask = 33792
+layout_mode = 0
+offset_left = -556.0
+offset_top = -393.0072
+offset_right = 524.0
+offset_bottom = 1055.0
+texture = ExtResource("29_yvw5p")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.78850085, 0.28549445, 0.20027748, 1)

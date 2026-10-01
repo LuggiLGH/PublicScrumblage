@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_y2mx3"]
 [ext_resource type="PackedScene" uid="uid://c36lao2k2h12j" path="res://Balls/Fighters/HC8/hc8_electrowall.tscn" id="2_m2qsp"]
+[ext_resource type="Texture2D" uid="uid://n4vrkp6b1j03" path="res://Balls/Fighters/HC8/Halloween/tentacle.png" id="3_ekirk"]
 [ext_resource type="Script" uid="uid://duo78cghh722l" path="res://Balls/Fighters/HC8/hc_8_clone_script.gd" id="3_kgw34"]
 [ext_resource type="Script" uid="uid://c6nruyxmqkoa" path="res://Balls/Fighters/HC8/elemental_stun.gd" id="4_rqt10"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_ekirk"]
@@ -11,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dkde4wtifomh8" path="res://Balls/Fighters/HC8/Hc8Freeze.png" id="8_y2mx3"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="9_eb8kd"]
 [ext_resource type="Texture2D" uid="uid://db4m8h326r2aq" path="res://Balls/Fighters/HC8/SummerHc8Freeze.png" id="9_m2qsp"]
+[ext_resource type="Texture2D" uid="uid://b30o4h34s0jok" path="res://Balls/Fighters/HC8/Halloween/4.png" id="11_rqt10"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -42,7 +44,10 @@ value_scale = 0.0
 damage_id = "HC8BEAM"
 
 [node name="Line2D" parent="Area2D" index="0" unique_id=301426990]
+texture_repeat = 2
 default_color = Color(0.17122558, 0.8709781, 0.9863208, 1)
+texture = ExtResource("3_ekirk")
+texture_mode = 1
 
 [node name="HC8Script" type="Node" parent="." unique_id=802057626]
 script = ExtResource("3_kgw34")
@@ -75,7 +80,9 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_y2mx3")
+locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_rqt10"),
 "Summer": ExtResource("9_m2qsp")
 })
 

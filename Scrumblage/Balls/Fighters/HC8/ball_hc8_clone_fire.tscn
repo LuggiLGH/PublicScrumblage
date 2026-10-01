@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_3r712"]
 [ext_resource type="Texture2D" uid="uid://bmfv1xekavyrv" path="res://Balls/Fighters/HC8/Hc8Fire.png" id="8_5xxt3"]
 [ext_resource type="Texture2D" uid="uid://q61rsj8lsn0r" path="res://Balls/Fighters/HC8/SummerHc8Fire.png" id="9_4ovpt"]
+[ext_resource type="Texture2D" uid="uid://b7iqfumlac3df" path="res://Balls/Fighters/HC8/Halloween/1.png" id="11_o7s7x"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -20,7 +21,7 @@ bounce = 1.0
 radius = 55.0
 
 [node name="HC8BallFire" type="RigidBody2D" unique_id=1629520744]
-collision_layer = 112
+collision_layer = 16
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
 gravity_scale = 0.0
@@ -43,6 +44,7 @@ damage_id = "HC8BEAM"
 
 [node name="Line2D" parent="Area2D" index="0" unique_id=301426990]
 default_color = Color(0.9628081, 0.31005925, 0.29622984, 1)
+texture_mode = 1
 
 [node name="HC8Script" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_cxspt")
@@ -76,7 +78,9 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_5xxt3")
+locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_o7s7x"),
 "Summer": ExtResource("9_4ovpt")
 })
 
