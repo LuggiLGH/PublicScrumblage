@@ -100,7 +100,7 @@ func _physics_process(delta):
 			sc.set_base_stat("Ball.velocity",620.0-550.0*scale_val())
 			sc.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-scale_val())))
 			sc.set_base_stat("Rotater.rotation_rate", max(0.05,base_rotation*(1.0-scale_val())))
-		meter_manager.lose_meter(1.5*delta)
+		meter_manager.lose_meter(1.65*delta)
 		weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))
 	
 	else:

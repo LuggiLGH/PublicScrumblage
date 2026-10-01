@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b32awbsihr4n"
-path="res://.godot/imported/Hat.png-b81e87540a6466d6eb09a2512c1ca470.ctex"
+uid="uid://c6ehxdbpbb76i"
+path="res://.godot/imported/vig.png-383474bba01b23f7f254c54846f72f09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Mandalyn/New folder/Hat.png"
-dest_files=["res://.godot/imported/Hat.png-b81e87540a6466d6eb09a2512c1ca470.ctex"]
+source_file="res://GameStuff/Halloween_Assets/vig.png"
+dest_files=["res://.godot/imported/vig.png-383474bba01b23f7f254c54846f72f09.ctex"]
 
 [params]
 

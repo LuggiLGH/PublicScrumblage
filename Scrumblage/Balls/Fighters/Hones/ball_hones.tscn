@@ -494,10 +494,10 @@ stretch_mode = 4
 [node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1551531319]
 light_mask = 1024
 layout_mode = 0
-offset_left = -652.0
-offset_top = -408.0
-offset_right = 673.0
-offset_bottom = 1092.0
+offset_left = -665.0
+offset_top = -324.4718
+offset_right = 581.0
+offset_bottom = 1086.0942
 texture = ExtResource("43_rmhi5")
 expand_mode = 4
 stretch_mode = 4

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1ws4gv2pehmq"
-path="res://.godot/imported/VSMand.png-da601b83b2998da3cedb65d04a413876.ctex"
+uid="uid://caplksukv04v0"
+path="res://.godot/imported/mandalyn.png-bd9463923da69858f473c28e2e493807.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Mandalyn/New folder/VSMand.png"
-dest_files=["res://.godot/imported/VSMand.png-da601b83b2998da3cedb65d04a413876.ctex"]
+source_file="res://Balls/Fighters/Mandalyn/Halloween/mandalyn.png"
+dest_files=["res://.godot/imported/mandalyn.png-bd9463923da69858f473c28e2e493807.ctex"]
 
 [params]
 

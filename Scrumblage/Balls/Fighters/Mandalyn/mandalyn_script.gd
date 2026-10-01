@@ -35,7 +35,12 @@ func _ready():
 	$"../FistBall/FistBall".skin=ball.skin
 	$"../FistBall/FistBall".set_skin.emit()
 	
-		
+	if ball.skin=="Halloween":
+		$"../Rotater/WeaponHolder/WeaponHitbox/HitFlipper".hurt_sfx = "res://Balls/Fighters/Mandalyn/Halloween/cartoon-bonk-sound.wav"
+		$"../FistBall/FistBall/Scaler/WeaponHitbox/HitboxDamager".hurt_sfx = "res://Balls/Fighters/Mandalyn/Halloween/cartoon-bonk-sound.wav"
+		$"../FistBall/FistBall".bounce_sfx="res://Balls/Fighters/Mandalyn/Halloween/drum-boing_83bpm_B_minor.wav"
+
+
 func shake():
 	Global.quake_trigger.emit(0.25)
 #

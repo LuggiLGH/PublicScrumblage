@@ -11,4 +11,4 @@ func toggle(truefalse):
 		emitting=truefalse
 		$Grass.emitting=truefalse
 	if bscript.ball.skin=="Halloween":
-		%Bubbles.emitting=truefalse
+		%Digital.emitting=truefalse

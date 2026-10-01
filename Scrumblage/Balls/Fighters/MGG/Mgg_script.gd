@@ -36,7 +36,7 @@ func hit_process(data):
 	var attacker = data.get("ATTACKER",null)
 	var victim = data.get("VICTIM",null)
 	if burning_bullet_list.has(attacker):
-		StatusEffectManager.set_effect(ball,victim,"BURNING",0.65,{"SOURCE":ball})
+		StatusEffectManager.set_effect(ball,victim,"BURNING",0.5,{"SOURCE":ball})
 	#if attacker == ball and meter_manager.meter>50.0:
 		#StatusEffectManager.set_effect(victim,"BURNING",1,{"SOURCE":ball})
 		

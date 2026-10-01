@@ -67,7 +67,7 @@ func _ready():
 	await delay(0.1)
 	dmg_set()
 
-var bounce_count = 4
+var bounce_count = 5
 
 func dmg_set():
 	dl_dmg = randf_range(1.0, 8.0)

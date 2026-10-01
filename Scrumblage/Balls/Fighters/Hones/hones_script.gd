@@ -111,7 +111,7 @@ func hit_process(data:Dictionary):
 			meter_manager.gain_meter(20 * victim.get_value_scale())
 			aggroModeController = false
 	elif victim == ball and aggroMode:
-		aggro_time+=data["DAMAGE"]*0.3
+		aggro_time+=data["DAMAGE"]*0.22
 
 
 var clear_when_dragons_exist:bool=true
