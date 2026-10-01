@@ -1,7 +1,7 @@
 class_name CreditsRoller
 extends Control
 
-@export var names: Array[String] = ['Yoshikage Kira','Xthe_the','Rony Martinez','Litto || 𐔌՞. .՞𐦯..','AdiminFancoeur','amlot','Syed Zain Haider','Moss','MegaDeku','Koi_Fyshyerman','Mole','Luggi','D0mUnit','DesireDelta','ZelisinHell','dex','Lyra♡Cat♡','critatonic']
+@export var names: Array[String] = ['The CXFH CLAN ARCHIVES','Yoshikage Kira','Xthe_the','Rony Martinez','Litto || 𐔌՞. .՞𐦯..','AdiminFancoeur','amlot','Syed Zain Haider','Moss','MegaDeku','Koi_Fyshyerman','Mole','Luggi','D0mUnit','DesireDelta','ZelisinHell','dex','Lyra♡Cat♡','critatonic']
 @export var scroll_speed: float = 1450.0
 @export var gap_between_names: int = 50
 @export var font_size: int = 50

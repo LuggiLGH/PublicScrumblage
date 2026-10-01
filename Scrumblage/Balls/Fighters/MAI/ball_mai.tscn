@@ -238,7 +238,7 @@ dict_skin = Dictionary[String, Texture]({
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1811403526]
 position = Vector2(-24.04, 4)
 rotation = 2.2492278
-polygon = PackedVector2Array(-29.68893, 38.060055, -66.12097, 26.325222, -74.67592, -6.596092, -55.23559, -28.688492, -8.578564, -39.324394, 11.00354, -22.998306, 41.612812, -23.267448, 67.94723, 3.0289154)
+polygon = PackedVector2Array(-29.68893, 38.060055, -66.12097, 26.325222, -74.67592, -6.596092, -55.23559, -28.688492, -8.578564, -39.324394, 67.37612, -24.768097, 67.94723, 3.0289154)
 
 [node name="SawWeapon" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("8_txxmn")]
 unique_name_in_owner = true

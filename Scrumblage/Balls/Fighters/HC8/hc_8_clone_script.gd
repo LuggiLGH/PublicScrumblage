@@ -24,6 +24,7 @@ func pu():
 	
 func _ready():
 	super()
+	toggle=toggle
 	deactivate()
 	ball.add_to_group("AntiGrapple")
 	creator_script.ball.knocked_down.connect(kd)
@@ -59,7 +60,7 @@ func hit_process(data):
 	var id = data["ID"]
 	
 	if victim==ball and toggle:
-		var multiplier=5
+		var multiplier=6.5
 		meter_manager.lose_meter(dmg*multiplier)
 	
 	if attacker==ball:
@@ -99,7 +100,7 @@ func clear_clones():
 	for i in clone_list:
 		i.queue_free()
 
-var gain_rate=12.5
+var gain_rate=12
 
 func _physics_process(delta):
 	if HitstopManager.hitstopped or !is_instance_valid(base_ball):
