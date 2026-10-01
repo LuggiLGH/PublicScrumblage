@@ -12,6 +12,10 @@ func _ready():
 	super()
 	meter_manager.meter_empty.connect(stealth_end)
 	EventManager.status_effected.connect(status)
+	if ball.skin == "Halloween":
+		%Bandana.visible = true
+		%Bandana2.visible = true
+		ball.pre_defeated.connect(janejanejaaane)
 
 ## While we shoot lazer, if we are afflicted by status effects that disable our behaviour script
 ## Hide the lazer
@@ -36,12 +40,30 @@ func stealth_activate():
 		
 		sneaky.aggress=true
 		sc.set_base_stat("Mood.trigger_chance",0.25)
+		if ball.skin == "Halloween":
+			%Box.visible = true
 		
 
 var unstealth_delay=0.5
 func stealth_end():
 	if stealthed==true:
-		SoundQueue.play("res://Balls/Fighters/Jane/Spy_uncloak.wav",1,0.5)
+		if ball.skin == "Halloween":
+			%Box.visible = false
+			%BoxUnstealth.emitting = true
+			SoundQueue.play("res://Balls/Fighters/Jane/Halloween/metal gear solid alert.mp3", 1,0.7)
+			
+			var parent = ball.get_parent()
+			var victim
+			
+			for child in parent.get_children():
+				if child is BallBodyBase:
+					if child.is_in_group("Main") and child.team != ball.team:
+						for mood in child.get_children():
+							if mood is Mood:
+								PopUpManager.emote_effect(child, load("res://Balls/Fighters/Jane/Halloween/jane_halloween_alert.png"), mood.effect_offset*1.2)
+			
+		else:
+			SoundQueue.play("res://Balls/Fighters/Jane/Spy_uncloak.wav",1,0.5)
 		stealthed=false
 		sc.set_base_stat("ClashBouncer.ignore_clash",false)
 		sc.set_base_stat("ClashBouncer.ignorable",false)
@@ -74,7 +96,8 @@ func _physics_process(delta):
 	
 func stealth_check():
 	if ball.dodge_rate==1.0:
-		ball.set_modulate(Color("ffffff7e"))
+		if ball.skin != "Halloween":
+			ball.set_modulate(Color("ffffff7e"))
 	else:
 		ball.set_modulate(Color("ffffffff"))
 		
@@ -104,3 +127,6 @@ func hit_process(data):
 	else:
 		if id=="KNIFE":
 			meter_manager.gain_meter(stab_gain*victim.get_value_scale())
+
+func janejanejaaane():
+	SoundQueue.play("res://Balls/Fighters/Jane/Halloween/jane_death_scream.mp3",1,1.0)

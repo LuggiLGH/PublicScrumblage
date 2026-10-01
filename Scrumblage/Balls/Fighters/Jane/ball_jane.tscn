@@ -9,13 +9,18 @@
 [ext_resource type="Texture2D" uid="uid://bd3hvnli1dci4" path="res://Balls/Fighters/Jane/JaneBallHurt.png" id="7_5c7iw"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_lng6t"]
 [ext_resource type="Texture2D" uid="uid://ck8nnkdru3n0l" path="res://Balls/Fighters/Jane/janeIdle.png" id="7_mknpr"]
+[ext_resource type="Texture2D" uid="uid://io0wru1tvkty" path="res://Balls/Fighters/Jane/Halloween/jane_halloween_ball.png" id="8_2ukov"]
 [ext_resource type="Texture2D" uid="uid://c6kmtf570mjs0" path="res://Balls/Fighters/Jane/janeHurt.png" id="9_8pq0h"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="10_cpyx8"]
+[ext_resource type="Texture2D" uid="uid://dlri3srhbsbro" path="res://Balls/Fighters/Jane/Halloween/boxtrot2.png" id="10_lng6t"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_5rliu"]
+[ext_resource type="Texture2D" uid="uid://b06nu4tk45yif" path="res://Balls/Fighters/Jane/Halloween/jane_halloween_ball_hurt.png" id="11_qlbid"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_w4mf4"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="12_20ry3"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="12_w4mf4"]
-[ext_resource type="Texture2D" uid="uid://bjj4u5jc78otq" path="res://Balls/Fighters/Jane/jane_knife.png" id="13_sv1jp"]
+[ext_resource type="Texture2D" uid="uid://yhqr0avuv600" path="res://Balls/Fighters/Jane/Halloween/Bandana.png" id="13_681cf"]
+[ext_resource type="Script" uid="uid://cuf3rfnp8u3ld" path="res://Balls/Components/traildrawer.gd" id="13_qlbid"]
+[ext_resource type="Texture2D" uid="uid://bjj4u5jc78otq" path="res://Assets/jane_knife.png" id="13_sv1jp"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_bpdr3"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_6arsi"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_md3bx"]
@@ -24,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="21_sv1jp"]
 [ext_resource type="Texture2D" uid="uid://dy4rdmnw4k6at" path="res://Balls/Fighters/Jane/JaneBallBigRender.png" id="22_5c7iw"]
 [ext_resource type="Texture2D" uid="uid://dorvcokp27rq7" path="res://Balls/Fighters/Jane/zdhndfghsdfgfdgj.png" id="24_lng6t"]
+[ext_resource type="Texture2D" uid="uid://dxe8h8q537mto" path="res://Balls/Fighters/Jane/Halloween/jane_halloween_vsart.png" id="25_8pq0h"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -31,6 +37,18 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
+
+[sub_resource type="Curve" id="Curve_dxoup"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.011235952), -2.4079003, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_bqdjo"]
+offsets = PackedFloat32Array(0.36923078, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_34c8u"]
+_data = [Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.77528095), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2rswg"]
 size = Vector2(18.23711, 46.246807)
@@ -71,12 +89,14 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(1931958084, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_2rswg")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("8_2ukov"),
 "Summer": ExtResource("7_mknpr")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(1931958084, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_5c7iw")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_qlbid"),
 "Summer": ExtResource("9_8pq0h")
 })
 
@@ -85,6 +105,67 @@ health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1119280641]
 shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Box" type="Sprite2D" parent="CollisionShape2D" unique_id=1568064680]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -7.999999)
+scale = Vector2(0.17, 0.17)
+texture = ExtResource("10_lng6t")
+
+[node name="BoxUnstealth" type="CPUParticles2D" parent="CollisionShape2D" unique_id=813661407]
+unique_name_in_owner = true
+emitting = false
+amount = 1
+texture = ExtResource("10_lng6t")
+one_shot = true
+direction = Vector2(0, -10)
+spread = 15.77
+gravity = Vector2(0, 1200)
+initial_velocity_min = 813.68
+initial_velocity_max = 813.68
+angular_velocity_min = -307.94
+angular_velocity_max = 270.52
+scale_amount_min = 0.17
+scale_amount_max = 0.17
+scale_amount_curve = SubResource("Curve_dxoup")
+color_ramp = SubResource("Gradient_bqdjo")
+
+[node name="Bandana" type="Line2D" parent="CollisionShape2D" unique_id=467690491 node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+visible = false
+top_level = true
+z_index = -1
+position = Vector2(0, -23)
+width = 50.0
+width_curve = SubResource("Curve_34c8u")
+default_color = Color(0.09043627, 0.11251002, 0.14802551, 1)
+texture = ExtResource("13_681cf")
+texture_mode = 1
+script = ExtResource("13_qlbid")
+target = NodePath("../B1")
+MAX_LENGTH = 10
+
+[node name="B1" type="Marker2D" parent="CollisionShape2D" unique_id=881056074]
+position = Vector2(0, -23)
+
+[node name="Bandana2" type="Line2D" parent="CollisionShape2D" unique_id=360748714 node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+visible = false
+top_level = true
+z_index = -1
+position = Vector2(0, 23)
+width = 50.0
+width_curve = SubResource("Curve_34c8u")
+default_color = Color(0.09043627, 0.11251002, 0.14802551, 1)
+texture = ExtResource("13_681cf")
+texture_mode = 1
+script = ExtResource("13_qlbid")
+target = NodePath("../B2")
+MAX_LENGTH = 10
+
+[node name="B2" type="Marker2D" parent="CollisionShape2D" unique_id=538529557]
+position = Vector2(0, 23)
 
 [node name="Rotater" type="Node2D" parent="." unique_id=1569215835 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_cpyx8")
@@ -160,6 +241,7 @@ text = "SilentManJoe"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(859076928, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_2rswg")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("8_2ukov"),
 "Summer": ExtResource("7_mknpr")
 })
 
@@ -184,6 +266,7 @@ name_sound = ExtResource("21_2rswg")
 name_text = "Jane"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Halloween": NodePath("HalloweenRect"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -203,9 +286,37 @@ texture = ExtResource("24_lng6t")
 expand_mode = 4
 stretch_mode = 4
 
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=2136351502]
+light_mask = 33792
+layout_mode = 0
+offset_left = -449.0
+offset_top = -410.0
+offset_right = 551.0
+offset_bottom = 990.0
+texture = ExtResource("25_8pq0h")
+expand_mode = 4
+stretch_mode = 4
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.43241397, 0.13660714, 0.5845557, 1)
 grid_value = Vector2(0.32413793, 0.9862069)
+
+[node name="STABILITY" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="1" unique_id=1411069510]
+text = "S
+T
+A
+B
+L
+E"
+
+[node name="CHAOS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="2" unique_id=831338025]
+text = "C
+H
+A
+O
+T
+I
+C"
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="5" unique_id=2127130666]
 offset_left = 47.0
