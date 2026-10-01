@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://bakfim8mubf6q" path="res://Balls/Fighters/Hones/ball_hones.tscn" id="2_dnuga"]
-[ext_resource type="PackedScene" uid="uid://buxerww0fpka" path="res://Balls/Fighters/MGG/ball_mgg.tscn" id="2_uhj3k"]
+[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="2_0akiv"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="3_0akiv"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dg2dcbdi6lnbm" path="res://GameStuff/scoreboard.tscn" id="7_074og"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_dnuga"]
+[ext_resource type="PackedScene" uid="uid://cmnd5u8qapp2m" path="res://GameStuff/Halloween_Assets/halloween_background.tscn" id="11_0akiv"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="13_es2f0"]
 [ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="14_es2f0"]
 [ext_resource type="PackedScene" uid="uid://g0mkg3jdl6rv" path="res://GameStuff/VSSolo.tscn" id="15_82xsv"]
@@ -22,7 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="21_es2f0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="22_dnuga"]
-[ext_resource type="Texture2D" uid="uid://bd8wexrun12xq" path="res://Assets/bat.png" id="23_ejy2k"]
+[ext_resource type="Texture2D" uid="uid://bdvptk7kwo68b" path="res://GameStuff/Halloween_Assets/BatSprites.png" id="23_uhj3k"]
 [ext_resource type="Texture2D" uid="uid://c6ehxdbpbb76i" path="res://GameStuff/Halloween_Assets/vig.png" id="24_uhj3k"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
@@ -101,8 +102,14 @@ _data = {
 &"zip": SubResource("Animation_ejy2k")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_y42sx"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
 [sub_resource type="Gradient" id="Gradient_uhj3k"]
-colors = PackedColorArray(0, 0, 0, 1, 0.10762148, 0.16545236, 0.1576832, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.1733459, 0.22578216, 0.21089032, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_om7lw"]
 gradient = SubResource("Gradient_uhj3k")
@@ -118,9 +125,10 @@ initial_velocity_max = 400.0
 angular_velocity_min = -5.000016
 angular_velocity_max = 4.999984
 gravity = Vector3(-800, -300, 0)
-scale_min = 0.5
-scale_max = 1.4
+scale_max = 3.0
 color_initial_ramp = SubResource("GradientTexture1D_om7lw")
+anim_speed_min = 10.0
+anim_speed_max = 10.0
 
 [sub_resource type="Animation" id="Animation_uhj3k"]
 resource_name = "IntroSpooky"
@@ -142,7 +150,7 @@ tracks/1/path = NodePath("%SpookyParticles:emitting")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.86666673),
+"times": PackedFloat32Array(0.76666665),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -182,8 +190,8 @@ _data = {
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_uhj3k")
-ball2_res = ExtResource("2_dnuga")
+ball1_res = ExtResource("2_0akiv")
+ball2_res = ExtResource("3_0akiv")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=174541411]
 script = ExtResource("4_0xn6e")
@@ -262,7 +270,14 @@ offset_right = 560.0
 offset_bottom = 178.0
 texture = ExtResource("1_4c57u")
 
-[node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("13_es2f0")]
+[node name="HalloweenBackground2" parent="Arena" unique_id=1390674956 instance=ExtResource("11_0akiv")]
+offset_left = -571.0
+offset_top = -521.0
+offset_right = 549.0
+offset_bottom = 182.0
+skin_name = "Halloween"
+
+[node name="SummerBackground" parent="Arena" unique_id=44359202 instance=ExtResource("13_es2f0")]
 visible = false
 clip_children = 2
 offset_left = -560.0
@@ -431,14 +446,15 @@ layer = 9
 
 [node name="SpookyParticles" type="GPUParticles2D" parent="Special" unique_id=1682603771]
 unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_y42sx")
 position = Vector2(2145, 1294)
 emitting = false
-amount = 40
-texture = ExtResource("23_ejy2k")
+amount = 50
+texture = ExtResource("23_uhj3k")
 lifetime = 3.0
 one_shot = true
 preprocess = 0.56
-explosiveness = 0.77
+explosiveness = 0.67
 use_fixed_seed = true
 seed = 2110411760
 visibility_rect = Rect2(-2000, -1000, 500, 200)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bd8wexrun12xq"
-path="res://.godot/imported/bat.png-9cccb89d8e3a8af22c6820f2b6c5fa6d.ctex"
+uid="uid://bp0kvje15ftlp"
+path="res://.godot/imported/t7weenfist.png-92d8a3710f61b299ded09641fdfd952a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/bat.png"
-dest_files=["res://.godot/imported/bat.png-9cccb89d8e3a8af22c6820f2b6c5fa6d.ctex"]
+source_file="res://Balls/Fighters/T7/Halloween/t7weenfist.png"
+dest_files=["res://.godot/imported/t7weenfist.png-92d8a3710f61b299ded09641fdfd952a.ctex"]
 
 [params]
 
