@@ -41,7 +41,6 @@
 [ext_resource type="Texture2D" uid="uid://b305djj7hioin" path="res://Balls/Fighters/Hanate/Textures/Default/HanateShield.png" id="27_y5akx"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="28_1dqvo"]
 [ext_resource type="Texture2D" uid="uid://k08lxqwqapa5" path="res://Balls/Fighters/Hanate/Textures/Default/HanateCrystal (2).png" id="28_4n2mw"]
-[ext_resource type="AudioStream" uid="uid://b5gtd35qqo6o4" path="res://Balls/Fighters/01/lazer_hardcore_end.wav" id="30_406sl"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="30_mbnqn"]
 [ext_resource type="Texture2D" uid="uid://cn20c5kkq8hkn" path="res://Balls/Fighters/Hanate/Textures/ThinLine.png" id="31_irub1"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="31_o2hqj"]
@@ -1008,11 +1007,6 @@ volume_db = 5.026
 [node name="LazerLoop" type="AudioStreamPlayer2D" parent="." unique_id=199009865]
 stream = ExtResource("60_1andk")
 volume_db = 4.351
-pitch_scale = 1.02
-
-[node name="LazerEnd" type="AudioStreamPlayer2D" parent="." unique_id=2067442767]
-stream = ExtResource("30_406sl")
-volume_db = 3.0
 pitch_scale = 1.02
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

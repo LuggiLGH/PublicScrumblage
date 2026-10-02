@@ -40,15 +40,26 @@ func hit_process(data:Dictionary):
 
 		
 func attack():
-	var rand_trail = str(randi_range(1,2))
-	SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_trail_" + rand_trail + ".wav", 1.0, 0.45)
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://c0rvrrmjji8ti", 1.0, 0.45)
+		_:
+			var rand_trail = str(randi_range(1,2))
+			SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_trail_" + rand_trail + ".wav", 1.0, 0.45)
+	
 	$"../AreaCircle".emitting = true
 	$"../AreaDotted".emitting = true
 	
 	await delay(0.7)
-	var rand_explode = str(randi_range(1,4))
-	SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_explode_" + rand_explode + ".wav", 1.0, 0.45)
-	SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_land.wav", 1.3, 0.3)
+	
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://cwr4hmf060ooh", 1.0, 0.8)
+		_:
+			var rand_explode = str(randi_range(1,4))
+			SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_explode_" + rand_explode + ".wav", 1.0, 0.45)
+			SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_land.wav", 1.3, 0.3)
+	
 	Global.quake_trigger.emit(0.8)
 	
 	$"../AreaCircle".visible = false

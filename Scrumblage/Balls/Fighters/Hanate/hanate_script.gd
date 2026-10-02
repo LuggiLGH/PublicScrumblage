@@ -79,7 +79,7 @@ func _ready():
 	particle_recolorer()
 	get_base_stats()
 	
-	
+var spell_ready_sfx := "uid://du7q4whl7sh2k"
 
 func get_base_stats():
 	base_velocity = sc.get_stat("Ball.velocity")
@@ -155,7 +155,12 @@ func charge():
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN)
 	
-	SoundQueue.play("uid://bsqrxc238b11a",1,0.7)
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://dto5hmu4s8odn",1, 0.8)
+		_:
+			SoundQueue.play("uid://bsqrxc238b11a",1,0.7)
+			
 	## Power up and wait delay before dashing
 	await delay(0.6)
 	
@@ -163,14 +168,19 @@ func charge():
 	%HanateShine.emitting = true
 	%FireGather.emitting=false
 	%GenericGather.emitting=false
-	SoundQueue.play("uid://du7q4whl7sh2k",1,0.8)
+	SoundQueue.play(spell_ready_sfx,1,0.8)
 	weapon_hitbox.active = false
 	
 	await delay(0.1)
 	
 	sc.set_base_stat("Ball.velocity",0)
 	%FirePath.emitting = true
-	SoundQueue.play("uid://bpc1kcybd8mhr",0.9,0.5)
+	
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://j0i3ke0jv6da")
+		_:
+			SoundQueue.play("uid://bpc1kcybd8mhr",0.9,0.5)
 	
 	## Check if we can dash before enabling things
 	if !Global.can_act(ball):
@@ -211,7 +221,11 @@ func explosion():
 	$"../Boom2".global_position=ball.global_position
 	$"../Boom2/AnimationPlayer".play("Boom")
 	Global.quake_trigger.emit(2.2)
-	SoundQueue.play("uid://bg3c6abvkejm0",1,0.5)
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://dh1lis5l6joig",1,1.1)
+		_:
+			SoundQueue.play("uid://bg3c6abvkejm0",1,0.5)
 	var bodies = danger_zone.get_overlapping_bodies()
 	bodies.erase(ball)
 		#await get_tree().process_frame
@@ -310,7 +324,11 @@ func lazer():
 	rotater.aiming=true
 	rotater.aim_speed= 0.05
 	
-	SoundQueue.play("uid://ud5tbqj4o0h0",1.25,0.8)
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://dskwu46keeatv", 1.0)
+		_:
+			SoundQueue.play("uid://ud5tbqj4o0h0",1.25,0.8)
 	
 	## Power up and wait delay before releasing lazer
 	await delay(0.75)
@@ -319,7 +337,7 @@ func lazer():
 	%BeamReadyParticles.emitting = true
 	beam_charge_particles.emitting=false
 	%BeamGather.emitting = false
-	SoundQueue.play("uid://du7q4whl7sh2k",1,0.8)
+	SoundQueue.play(spell_ready_sfx,1,0.8)
 	
 	await delay(0.25)
 	
@@ -368,14 +386,11 @@ func lazer():
 		
 @onready var lazer_start = $"../LazerStart"
 @onready var lazer_loop = $"../LazerLoop"
-@onready var lazer_ender = $"../LazerEnd"
 
 ## Lazer sfx setip
 func lazer_sound():
 	lazer_start.play()
 	lazer_loop.play()
-	await lazer_loop.finished
-	lazer_ender.play()
 
 ## Function when lazer ends
 ## Disables everything
@@ -432,7 +447,11 @@ func starstorm():
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN)
 	
-	SoundQueue.play("uid://8q62vhaxketb")
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://bhv4e7ty2nmfb", 1.0, 0.95)
+		_:
+			SoundQueue.play("uid://8q62vhaxketb")
 	
 	await delay(0.5)
 	
@@ -441,7 +460,7 @@ func starstorm():
 	rotater.rotate_to(4.7,0.2)
 	
 	%CrystalShine.emitting = true
-	SoundQueue.play("uid://du7q4whl7sh2k",1,0.8)
+	SoundQueue.play(spell_ready_sfx,1,0.8)
 	%BeamGather.emitting = false
 	beam_charge_particles.emitting = false
 	
@@ -474,7 +493,12 @@ var shootPart_res = preload("res://Balls/Fighters/Hanate/Particles/StarStormShoo
 
 ## Shoot a star and spawn it with different targetting modes
 func shoot_star():
-	SoundQueue.play("uid://d2l7fdjl003uj", 1.0, 0.5)
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://d4ggoice6wv7", 1.0, 0.9)
+		_:
+			SoundQueue.play("uid://d2l7fdjl003uj", 1.0, 0.5)
+	
 	var position = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual".global_position
 	ParticleSpawner._spawn_particle_effect(shootPart_res, position)
 	await delay(randf_range(0.2,0.3))
@@ -690,8 +714,14 @@ func scale(meter_scale: float) -> void:
 		actual_gain_rate = 25
 		
 		%HanateShine.emitting = true
-		SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)
-		SoundQueue.play("uid://cwxtxy1fuqo1f", 1.1, 0.8)
+		
+		match ball.skin:
+			"Halloween":
+				SoundQueue.play("uid://buoijdtjgxvxw", 1, 1.1)
+				SoundQueue.play("uid://b551gfvy1ix62", 1, 0.7)
+			_:
+				SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)
+				SoundQueue.play("uid://cwxtxy1fuqo1f", 1.1, 0.8)
 		
 		base_width += 0.8
 		%BeamCircle.scale_amount_min += 0.35
@@ -710,51 +740,58 @@ func scale(meter_scale: float) -> void:
 
 ## Recolors all of Hanate's particles (and other effects) based on the skin
 func particle_recolorer() -> void:
-	if ball.skin == "Summer":
-		$"../Rotater/LazerArea/ColorRect2".color = Color("ed45afff")
-		$"../Boom2/Sprite2D".modulate = Color(4.165, 0.965, 3.205, 0.337)
-		
-		%StarParticles.color_ramp = load("uid://dxy4yxyvd0dq")
-		%HanateShine.color_ramp = load("uid://ct4n60ia5j6uc")
-		%FireGather.color_ramp = load("uid://bw1sge5ob4d5b")
-		%FirePath.color_ramp = load("uid://dhw77knsi6tdl")
-		%DashBurst.color_ramp = load("uid://bluilm85q3kpy")
-		%DashEndParticles.color_ramp = load("uid://0y1rl6dg6ot1")
-		%EnergyGather.color_ramp = load("uid://bjvv6mf1kawil")
-		%GatherShine.color_ramp = load("uid://du55jxl13jf5")
-		%BeamReadyParticles.color_ramp = load("uid://b04booyvokwai")
-		%CrystalShine.color_ramp = load("uid://hk7hb6pi5oqw")
-		
-		kissed_texture = preload("uid://dn0x4kh0vlb64")
-		max_stack_color = Color.LIGHT_PINK
-		shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShoot-Summer.tscn")
-	
-	if ball.skin == "Halloween":
-		$"../Rotater/LazerArea/ColorRect2".color = Color("1BFF5Cff")
-		$"../Boom2/Sprite2D".modulate = Color(0.0, 6.277, 0.775, 0.337)
-		
-		%StarParticles.color_ramp = load("uid://dxbr1e1bdrufk")
-		%HanateShine.color_ramp = load("uid://cfs8xjvig1gqn")
-		%FireGather.color_ramp = load("uid://yhuqddvd2oxa")
-		%FirePath.color_ramp = load("uid://bqpxjpcieqjj2")
-		%DashBurst.color_ramp = load("uid://bu4umes7exh7r")
-		%DashEndParticles.color_ramp = load("uid://rn8uhuxbdbne")
-		%EnergyGather.color_ramp = load("uid://7ev7e7im2j21")
-		%GatherShine.color_ramp = load("uid://dy4pl148nh7or")
-		%BeamReadyParticles.color_ramp = load("uid://62lx5adawnod")
-		%CrystalShine.color_ramp = load("uid://dfk5p03f3pgkb")
-		
-		kissed_texture = preload("uid://b535wv5sxe18o")
-		max_stack_color = Color.PALE_GREEN
-		shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShoot-Halloween.tscn")
-		
-	if ball.skin == "Slime":
-		ball.bounce_sfx = "res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav"
-		kissed_texture = preload("uid://c3v8yajr0vyrd")
+	match ball.skin:
+		"Summer":
+			$"../Rotater/LazerArea/ColorRect2".color = Color("ed45afff")
+			$"../Boom2/Sprite2D".modulate = Color(4.165, 0.965, 3.205, 0.337)
+			
+			%StarParticles.color_ramp = load("uid://dxy4yxyvd0dq")
+			%HanateShine.color_ramp = load("uid://ct4n60ia5j6uc")
+			%FireGather.color_ramp = load("uid://bw1sge5ob4d5b")
+			%FirePath.color_ramp = load("uid://dhw77knsi6tdl")
+			%DashBurst.color_ramp = load("uid://bluilm85q3kpy")
+			%DashEndParticles.color_ramp = load("uid://0y1rl6dg6ot1")
+			%EnergyGather.color_ramp = load("uid://bjvv6mf1kawil")
+			%GatherShine.color_ramp = load("uid://du55jxl13jf5")
+			%BeamReadyParticles.color_ramp = load("uid://b04booyvokwai")
+			%CrystalShine.color_ramp = load("uid://hk7hb6pi5oqw")
+			
+			kissed_texture = preload("uid://dn0x4kh0vlb64")
+			max_stack_color = Color.LIGHT_PINK
+			shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShoot-Summer.tscn")
+			
+		"Halloween":
+			$"../Rotater/LazerArea/ColorRect2".color = Color("1BFF5Cff")
+			$"../Boom2/Sprite2D".modulate = Color(0.0, 6.277, 0.775, 0.337)
+			
+			%StarParticles.color_ramp = load("uid://dxbr1e1bdrufk")
+			%HanateShine.color_ramp = load("uid://cfs8xjvig1gqn")
+			%FireGather.color_ramp = load("uid://yhuqddvd2oxa")
+			%FirePath.color_ramp = load("uid://bqpxjpcieqjj2")
+			%DashBurst.color_ramp = load("uid://bu4umes7exh7r")
+			%DashEndParticles.color_ramp = load("uid://rn8uhuxbdbne")
+			%EnergyGather.color_ramp = load("uid://7ev7e7im2j21")
+			%GatherShine.color_ramp = load("uid://dy4pl148nh7or")
+			%BeamReadyParticles.color_ramp = load("uid://62lx5adawnod")
+			%CrystalShine.color_ramp = load("uid://dfk5p03f3pgkb")
+			
+			kissed_texture = preload("uid://b535wv5sxe18o")
+			max_stack_color = Color.PALE_GREEN
+			shootPart_res = load("res://Balls/Fighters/Hanate/Particles/StarStormShoot-Halloween.tscn")
+			
+			spell_ready_sfx = "uid://b551gfvy1ix62"
+			$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager".hurt_sfx = "uid://dwy2hkgbh8qrd"
+			$"../Rotater/LazerArea/HitboxDamager".hurt_sfx = "uid://dokkcv78kkegp"
+			lazer_start.stream = load("uid://ha0ob0p31tv4")
+			lazer_loop.stream = load("uid://kwdhp4m3cljj")
+			
+		"Slime":
+			ball.bounce_sfx = "res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav"
+			kissed_texture = preload("uid://c3v8yajr0vyrd")
 	
 	var closest = Global.closest_ball(ball)
 	
 	if closest.name == "01Ball" and closest.skin == "Amber":
 		win_quote.text = "\"Sorry about that! I'll be sure to make it up to you later, promise!\""
-				
+	
 	print("applied cosmetic changes for " + ball.skin + " skin")
