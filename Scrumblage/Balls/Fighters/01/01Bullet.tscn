@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_5ceem"]
 [ext_resource type="Texture2D" uid="uid://nobuwcts7rkf" path="res://Balls/Fighters/01/Textures/Default/01bullet_outline.png" id="3_6i3xo"]
 [ext_resource type="Texture2D" uid="uid://br660tuwj622k" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_bullet_outline.png" id="4_iv7ol"]
+[ext_resource type="Texture2D" uid="uid://b7asa3p2lt45m" path="res://Balls/Fighters/01/Textures/Halloween/01_HWpellet_outline.png" id="5_6i3xo"]
 [ext_resource type="Texture2D" uid="uid://dujrhgqg4xxmd" path="res://Balls/Fighters/01/Textures/Default/01bullet.png" id="5_iw28y"]
 [ext_resource type="Texture2D" uid="uid://r6ymdj81jduj" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_bullet.png" id="6_3nhdo"]
+[ext_resource type="Texture2D" uid="uid://c3b1m0ynk44t3" path="res://Balls/Fighters/01/Textures/Halloween/01_HWpellet.png" id="7_5ceem"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="7_vocvf"]
 [ext_resource type="Script" uid="uid://t5tjdn8au3ys" path="res://Balls/Fighters/01/01_bullet_script.gd" id="8_c1poa"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="9_n632k"]
@@ -56,7 +58,8 @@ visible = false
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("3_6i3xo")
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("4_iv7ol")
+"Amber": ExtResource("4_iv7ol"),
+"Halloween": ExtResource("5_6i3xo")
 })
 
 [node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
@@ -67,7 +70,8 @@ scale = Vector2(1, 1)
 texture = ExtResource("5_iw28y")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
-"Amber": ExtResource("6_3nhdo")
+"Amber": ExtResource("6_3nhdo"),
+"Halloween": ExtResource("7_5ceem")
 })
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]

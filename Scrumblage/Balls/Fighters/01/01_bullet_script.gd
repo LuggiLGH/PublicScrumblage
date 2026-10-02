@@ -15,7 +15,7 @@ var amber_line_gradient : Dictionary = {
 
 var target_ball = null
 
-var homing_lifetime : float = 1.5
+var homing_lifetime : float = 1.0
 
 func _ready():
 	super()
@@ -24,6 +24,7 @@ func _ready():
 	if creator_script.target_marked:
 		i_see_you = true
 	if ball.skin == "Amber":
+		$"../Scaler/BulletHitbox/FireballHitProjectile".damage = 2.0
 		$"../Visuals/Default/Default".offset.x = -24.0
 		$"../Visuals/TeamColor".offset.x = -24.0
 		var gradient : Gradient = Gradient.new()
@@ -31,7 +32,11 @@ func _ready():
 		gradient.colors = amber_line_gradient.values()
 		$"../Node/Trail".default_color = Color("aad4ff")
 		$"../Node/Trail".gradient = gradient
-		
+	if ball.skin == "Halloween":
+		$"../Visuals/BallMovementSync".enabled = false
+		$"../Node/Trail".gradient = null
+		$"../Node/Trail".default_color = Color("FFFFFF")
+	
 	if creator_script.target_marker.target_ball !=null:
 		target_ball = creator_script.target_marker.target_ball
 		
@@ -43,6 +48,10 @@ func bounced():
 var turn_speed=5
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped: return
+	
+	if ball.skin == "Halloween":
+		$"../Visuals/Default/Default".rotation += (30.0 * delta)
+		$"../Visuals/TeamColor".rotation += (30.0 * delta)
 	
 	if i_see_you and %BulletHitbox:
 		%BulletHitbox.anti_dodge = true

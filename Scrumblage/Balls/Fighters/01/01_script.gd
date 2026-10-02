@@ -32,6 +32,7 @@ var target_marked :bool = false
 @onready var win_quote = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description"
 
 @onready var cannon_anim = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/TextureAnims".get_animation("cannon_takeout")
+@onready var gun_anim = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/TextureAnims".get_animation("gun_takeout")
 
 @onready var laser_outer_rect = $"../GunRotater/LazerArea/ColorRect2"
 @onready var laser_inner_rect = $"../GunRotater/LazerArea/ColorRect2/ColorRect3"
@@ -49,13 +50,21 @@ func _ready():
 		$"../Visuals/Default/Lazering".locked_visual = true
 		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon".light_mask = 0
 		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon/TextureProgressBar".visible = false
+		%Punch.texture = load("uid://cpskimwa27s7g")
 		
 		var cannon_scale_track = cannon_anim.find_track("Cannon:scale", 0)
 		var cannon_position_track = cannon_anim.find_track("Cannon:position", 0)
+		
 		cannon_anim.track_set_key_value(cannon_position_track, 1, Vector2(105, -6))
 		cannon_anim.track_set_key_value(cannon_position_track, 2, Vector2(90, -6))
 		cannon_anim.track_set_key_value(cannon_scale_track, 1, Vector2(0.68, 0.68))
 		cannon_anim.track_set_key_value(cannon_scale_track, 2, Vector2(0.65, 0.65))
+		
+		var gun_scale_track = gun_anim.find_track("Gun:scale", 0)
+		
+		gun_anim.track_set_key_value(gun_scale_track, 1, Vector2(0.67,0.67))
+		gun_visual.offset = Vector2(4, 40)
+		
 		ball.set_skin.emit()
 		
 	if ball.skin == "Filler":

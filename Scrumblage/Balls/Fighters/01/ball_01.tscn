@@ -62,7 +62,9 @@
 [ext_resource type="Texture2D" uid="uid://cb80drn4ivfyi" path="res://Balls/Fighters/01/Textures/Default/01TARGET.png" id="41_1knes"]
 [ext_resource type="Texture2D" uid="uid://v7og2f38yvmo" path="res://Balls/Fighters/01/Textures/Halloween/01laserHW.png" id="43_kabny"]
 [ext_resource type="Texture2D" uid="uid://6a88arif6p4m" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_fist1.png" id="45_63vx8"]
+[ext_resource type="Texture2D" uid="uid://bvbfv2n32plni" path="res://Balls/Fighters/01/Textures/Halloween/01_HWfist1.png" id="46_wdyil"]
 [ext_resource type="Texture2D" uid="uid://davu2r8tx8ge8" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_gun.png" id="47_o3gpi"]
+[ext_resource type="Texture2D" uid="uid://d4ehc44aeqr12" path="res://Balls/Fighters/01/Textures/Halloween/01_HWgun.png" id="49_ighlv"]
 [ext_resource type="Texture2D" uid="uid://yqg4gex4dwb0" path="res://Balls/Fighters/01/Textures/Amber/AmberVS.png" id="49_itj6r"]
 [ext_resource type="AudioStream" uid="uid://bsksb7ymqwxl1" path="res://Balls/Fighters/01/Sounds/Default/01_LASERFIRE.wav" id="49_y6lbt"]
 [ext_resource type="Script" uid="uid://bkimrny3hgbml" path="res://Balls/Fighters/01/01_laser_meter.gd" id="50_8skbe"]
@@ -898,6 +900,7 @@ script = ExtResource("25_m7a8o")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
 "Amber": ExtResource("45_63vx8"),
+"Halloween": ExtResource("46_wdyil"),
 "Summer": ExtResource("26_mp1oi")
 })
 
@@ -911,6 +914,7 @@ script = ExtResource("25_m7a8o")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
 "Amber": ExtResource("47_o3gpi"),
+"Halloween": ExtResource("49_ighlv"),
 "Summer": ExtResource("26_mp1oi")
 })
 
