@@ -52,7 +52,7 @@ rotation_rate = 0.0
 normalizer_rate = 4.0
 bounce_spin_boost = 0.0
 aiming = true
-aim_speed = 0.075
+aim_speed = 0.06
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=706607030 node_paths=PackedStringArray("ball")]
 script = ExtResource("8_kkso3")

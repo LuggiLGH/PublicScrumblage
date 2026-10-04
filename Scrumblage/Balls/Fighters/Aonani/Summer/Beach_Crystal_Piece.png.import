@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buc23u1em6er0"
-path="res://.godot/imported/Beach_Flower_3.png-5b7afd295f379000587c569113221d6f.ctex"
+uid="uid://k42jdtbnfyvc"
+path="res://.godot/imported/Beach_Crystal_Piece.png-3285e7f5859216b4e660dfac4b08d172.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Aonani/Beach_Flower_3.png"
-dest_files=["res://.godot/imported/Beach_Flower_3.png-5b7afd295f379000587c569113221d6f.ctex"]
+source_file="res://Balls/Fighters/Aonani/Summer/Beach_Crystal_Piece.png"
+dest_files=["res://.godot/imported/Beach_Crystal_Piece.png-3285e7f5859216b4e660dfac4b08d172.ctex"]
 
 [params]
 

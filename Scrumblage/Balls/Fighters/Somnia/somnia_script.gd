@@ -19,6 +19,7 @@ func _ready():
 	sleep_text()
 	EventManager.status_effected.connect(status_update)
 	ball.team_setted.connect(sleep_check.unbind(1))
+	point_light_2d.energy=energy_base+energy_increase
 
 func status_update(data):
 	sleep_check()
@@ -73,7 +74,8 @@ func update_skin():
 	elif ball.skin == "Halloween":
 		$"../VisionRotater/PointLight2D".texture=load("res://Balls/Fighters/Somnia/VisionConeCrest.png")
 		$"../VisionRotater/PointLight2D".color=Color(0.0, 0.193, 0.22, 1.0)
-
+		energy_base+=1
+		energy_increase+=1
 
 ##Override onhit for hitbox to make sleeping targets get critted.
 func prehit(data_dict):
@@ -90,16 +92,17 @@ func prehit(data_dict):
 	EventManager.hit.emit(data_dict)
 	
 var flashing=0.0
-
+var energy_base=0.6
+var energy_increase=2
 func flash():
 	sleep_amount+=sleep_gain
 	SoundQueue.play("res://Sounds/synthwave-pack-music-box-synth_C_minor.wav",0.85,0.6)
 	if ball.skin == "Halloween":
 		SoundQueue.play("res://Balls/Fighters/Somnia/Halloween/halloween_sleep.ogg", 1.0, 1)
 	slept.clear()
-	point_light_2d.energy=2
+	point_light_2d.energy=energy_base
 	var tween = create_tween()
-	tween.tween_property(point_light_2d,"energy",0.6,0.5)
+	tween.tween_property(point_light_2d,"energy",energy_base,0.5)
 	flashing=0.3
 	sleep_strength=sleep_val()
 	sleep_text()

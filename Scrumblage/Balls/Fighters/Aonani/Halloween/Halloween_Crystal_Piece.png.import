@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjwr7xt57vuh2"
-path="res://.godot/imported/Beach_Hand_2.png-e74e6b203797094c985856edf7562214.ctex"
+uid="uid://cl0p1p5en3jop"
+path="res://.godot/imported/Halloween_Crystal_Piece.png-98a750b2657f9d53097748740982a2b7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Aonani/Beach_Hand_2.png"
-dest_files=["res://.godot/imported/Beach_Hand_2.png-e74e6b203797094c985856edf7562214.ctex"]
+source_file="res://Balls/Fighters/Aonani/Halloween/Halloween_Crystal_Piece.png"
+dest_files=["res://.godot/imported/Halloween_Crystal_Piece.png-98a750b2657f9d53097748740982a2b7.ctex"]
 
 [params]
 

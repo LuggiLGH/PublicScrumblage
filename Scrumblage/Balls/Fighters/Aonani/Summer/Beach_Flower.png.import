@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmyqlaxgce450"
-path="res://.godot/imported/Beach_Flower.png-85b6d0d283cf564bb33f37d405eff65a.ctex"
+path="res://.godot/imported/Beach_Flower.png-f77c1aaf0c7a885a3aa943a0dfa0d5c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Aonani/Beach_Flower.png"
-dest_files=["res://.godot/imported/Beach_Flower.png-85b6d0d283cf564bb33f37d405eff65a.ctex"]
+source_file="res://Balls/Fighters/Aonani/Summer/Beach_Flower.png"
+dest_files=["res://.godot/imported/Beach_Flower.png-f77c1aaf0c7a885a3aa943a0dfa0d5c8.ctex"]
 
 [params]
 

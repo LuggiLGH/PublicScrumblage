@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba6wrjelu3f4i"
-path="res://.godot/imported/Beach_Crystal_Piece_3.png-41f76af823eb3fd8fca39a0851961da3.ctex"
+uid="uid://dlkkh38sf63pe"
+path="res://.godot/imported/Halloween_Queen_Aonani_Entrance_Sprite.png-e3ca43e7a79eb57fad54b72210861e09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Aonani/Beach_Crystal_Piece_3.png"
-dest_files=["res://.godot/imported/Beach_Crystal_Piece_3.png-41f76af823eb3fd8fca39a0851961da3.ctex"]
+source_file="res://Balls/Fighters/Aonani/Halloween/Halloween_Queen_Aonani_Entrance_Sprite.png"
+dest_files=["res://.godot/imported/Halloween_Queen_Aonani_Entrance_Sprite.png-e3ca43e7a79eb57fad54b72210861e09.ctex"]
 
 [params]
 

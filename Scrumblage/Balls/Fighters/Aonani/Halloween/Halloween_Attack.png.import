@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bayvlmrvoy0vd"
-path="res://.godot/imported/Beach_Flower_2.png-84d2fda1935702417f2af346d0eb3c7b.ctex"
+uid="uid://dncbblh2xk7s6"
+path="res://.godot/imported/Halloween_Attack.png-4b98d473b86f4cfe88f24ea0d323ec65.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Aonani/Beach_Flower_2.png"
-dest_files=["res://.godot/imported/Beach_Flower_2.png-84d2fda1935702417f2af346d0eb3c7b.ctex"]
+source_file="res://Balls/Fighters/Aonani/Halloween/Halloween_Attack.png"
+dest_files=["res://.godot/imported/Halloween_Attack.png-4b98d473b86f4cfe88f24ea0d323ec65.ctex"]
 
 [params]
 

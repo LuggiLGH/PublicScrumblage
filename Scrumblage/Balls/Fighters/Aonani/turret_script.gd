@@ -18,10 +18,10 @@ var rand_textures = [
 ]
 
 var rand_textures_summer = [
-	"res://Balls/Fighters/Aonani/Beach_Crystal_Piece.png",
-	"res://Balls/Fighters/Aonani/Beach_Crystal_Piece_2.png",
-	"res://Balls/Fighters/Aonani/Beach_Crystal_Piece_3.png",
-	"res://Balls/Fighters/Aonani/Beach_Crystal_Piece_4.png"
+	"res://Balls/Fighters/Aonani/Summer/Beach_Crystal_Piece.png",
+	"res://Balls/Fighters/Aonani/Summer/Beach_Crystal_Piece_2.png",
+	"res://Balls/Fighters/Aonani/Summer/Beach_Crystal_Piece_3.png",
+	"res://Balls/Fighters/Aonani/Summer/Beach_Crystal_Piece_4.png"
 ]
 
 func _ready():
@@ -30,7 +30,8 @@ func _ready():
 		$"../Visuals/Default/Default".texture = load(rand_textures.pick_random())
 	elif ball.skin=="Summer":
 		$"../Visuals/Default/Default".texture = load(rand_textures_summer.pick_random())
-	
+	elif ball.skin=="Halloween":
+		$"../Visuals/Default/Default".texture = load("res://Balls/Fighters/Aonani/Halloween/Halloween_Crystal_Piece.png")
 	
 
 func lazer_fill():
