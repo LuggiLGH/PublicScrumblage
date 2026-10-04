@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="6_yfbsb"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_0i4tj"]
 [ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="7_drllw"]
+[ext_resource type="Texture2D" uid="uid://dnbhdifqyc8pw" path="res://Balls/Fighters/Okina/Halloween/halloweenOkina_portal_2.png" id="9_14uow"]
 [ext_resource type="Texture2D" uid="uid://wqlgv7qasl3w" path="res://Balls/Fighters/Okina/Beach_Okina_whirlpool_portal.png" id="9_drllw"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="9_fqyuq"]
 
@@ -80,6 +81,7 @@ hurt_switch = false
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("6_r04s6")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("9_14uow"),
 "Summer": ExtResource("9_drllw")
 })
 

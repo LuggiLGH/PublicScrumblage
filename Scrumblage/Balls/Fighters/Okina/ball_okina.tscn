@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://o3r2fxa1p4cu" path="res://Balls/Fighters/Okina/Filler/Mini_Okina_hurt_ball.png" id="14_0bx7a"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_p52be"]
 [ext_resource type="Texture2D" uid="uid://bpausigd8vnbt" path="res://Assets/Star.png" id="15_4mmw7"]
+[ext_resource type="Texture2D" uid="uid://djls0udgvu003" path="res://Balls/Fighters/Okina/Halloween/HalloweenOkina_hurt.png" id="16_0tmvc"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_7b4sf"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="18_3cqef"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_ak8om"]
@@ -34,8 +35,11 @@
 [ext_resource type="Texture2D" uid="uid://ch0e8ij85ugby" path="res://Balls/Fighters/Okina/Beach_Okina_barnacle_particle.png" id="21_xv76a"]
 [ext_resource type="Texture2D" uid="uid://x8kkbv7v4b7s" path="res://Balls/Fighters/Okina/Filler/Mini_Okina_Sword.png" id="22_0bx7a"]
 [ext_resource type="Texture2D" uid="uid://m2mi16f4c6nd" path="res://Balls/Fighters/Okina/Beach_Okina_OCBL_3-1.png" id="24_jiax5"]
+[ext_resource type="Texture2D" uid="uid://der3lv25yi5e6" path="res://Balls/Fighters/Okina/Halloween/HalloweenOkina_sword.png" id="24_n7wob"]
 [ext_resource type="AudioStream" uid="uid://b346lo4f8okxt" path="res://Balls/Fighters/Okina/name_okina.wav" id="30_5ads6"]
+[ext_resource type="Texture2D" uid="uid://dnvqnnxyw480k" path="res://Balls/Fighters/Okina/Halloween/HalloweenOkina_default.png" id="32_llyto"]
 [ext_resource type="Texture2D" uid="uid://cu22x8bd8hv2e" path="res://Balls/Fighters/Okina/Filler/Mini_Okina_Splash.png" id="36_db13k"]
+[ext_resource type="Texture2D" uid="uid://cyihy5itghk5u" path="res://Balls/Fighters/Okina/Halloween/HalloweenOkina_splashart.png" id="36_kl1w8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -174,6 +178,7 @@ ball = NodePath("..")
 texture = ExtResource("5_i1v7n")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("9_31b8q"),
+"Halloween": ExtResource("32_llyto"),
 "Summer": ExtResource("8_gmv1x")
 })
 
@@ -188,6 +193,7 @@ ball = NodePath("../../../..")
 texture = ExtResource("6_medgf")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("14_0bx7a"),
+"Halloween": ExtResource("16_0tmvc"),
 "Summer": ExtResource("10_6kau3")
 })
 
@@ -235,6 +241,7 @@ script = ExtResource("18_3cqef")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("22_0bx7a"),
+"Halloween": ExtResource("24_n7wob"),
 "Summer": ExtResource("19_xv76a")
 })
 
@@ -335,6 +342,7 @@ metadata/_edit_use_anchors_ = true
 texture = ExtResource("5_i1v7n")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("9_31b8q"),
+"Halloween": ExtResource("32_llyto"),
 "Summer": ExtResource("8_gmv1x")
 })
 metadata/_edit_use_anchors_ = true
@@ -357,6 +365,7 @@ name_text = "Okina"
 splasharts = {
 "Default": NodePath("TextureRect"),
 "Filler": NodePath("FillerRect"),
+"Halloween": NodePath("Halloween"),
 "Summer": NodePath("TextureRect2")
 }
 
@@ -380,7 +389,19 @@ texture = ExtResource("24_jiax5")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="FillerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=539940398]
+[node name="Halloween" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=544041492]
+light_mask = 1024
+layout_mode = 0
+offset_left = -496.99997
+offset_top = -276.0
+offset_right = 827.70593
+offset_bottom = 1357.879
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("36_kl1w8")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="FillerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=539940398]
 light_mask = 1024
 layout_mode = 0
 offset_left = -359.99994

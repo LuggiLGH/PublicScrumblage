@@ -84,7 +84,7 @@ func _physics_process(delta):
 	if swing_cd>=cooldown:
 		swing()
 		swing_cd=0
-	cd.value=swing_cd/cooldown
+	cd.value=swing_cd
 
 func swing():
 	rotater.set_a_velocity(-sign(rotater.get_a_velocity())*(swingval))

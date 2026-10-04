@@ -66,6 +66,7 @@ func ability():
 	var rand_dir=ball.global_position.direction_to(Global.center)
 	rand_dir=-rand_dir
 	clone.global_position+=rand_dir*100
+	SoundQueue.play(["res://Balls/Fighters/Katie/Halloween/Turret_turret_deploy_2.wav","res://Balls/Fighters/Katie/Halloween/Turret_turret_autosearch_6.wav","res://Balls/Fighters/Katie/Halloween/Turret_turret_active_2.wav"].pick_random())
 	
 	## Every time we add turret, calle electricity wall to set the lazer conencter between them
 	for i in my_turrets:
@@ -137,3 +138,5 @@ func electricity_wall(turret_a,turret_b):
 	new_wall.toggle(toggle)
 	new_wall.call_deferred("set_wall",turret_a,turret_b)
 	new_wall.attacker = ball
+	if ball.skin=="Halloween":
+		new_wall.get_node("Line2D").default_color=Color(0.82, 0.0, 0.103, 1.0)

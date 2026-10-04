@@ -1,6 +1,6 @@
+Sprite2D
 TextureRect
 Node2D
-Sprite2D
 AnimationPlayer
 AnimationTree
 ColorRect
@@ -12,4 +12,3 @@ Label
 RemoteTransform2D
 AudioStreamPlayer
 CollisionPolygon2D
-AnimatedSprite2D
