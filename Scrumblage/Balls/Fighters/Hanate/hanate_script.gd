@@ -172,6 +172,12 @@ func charge():
 	
 	await delay(0.1)
 	
+	# i hate long lasting stuns sorry not sorry
+	ball.add_to_group("AntiStun")
+	ball.add_to_group("AntiFreeze")
+	ball.add_to_group("AntiChill")
+	ball.add_to_group("AntiSleep")
+	
 	sc.set_base_stat("Ball.velocity",0)
 	%FirePath.emitting = true
 	
@@ -191,6 +197,9 @@ func charge():
 	casting = true
 	charged_at_time = Time.get_ticks_msec()
 	charge_time = 1.2
+	
+	# dude PLEAAAAASE keep this hitbox disabled it will kill her damage otherwise
+	weapon_hitbox.active = false
 	
 	$Afterimager.active=true
 	$"../ContactDamager".contact_damage = roundi((charge_base_damage + scale_hits) / 2)
@@ -266,6 +275,7 @@ func charge_end():
 	
 	sc.set_base_stat("HitProcessor.damage_scale",1)
 	
+	active=false
 	rot_lock=null
 	rotater.aiming=false
 	casting=false
@@ -286,6 +296,13 @@ func charge_end():
 	# so sometimes she takes full damage while charging but not exploded yet and
 	# seting the damage scale a bit after it ends fixes it somehow
 	await delay(0.1)
+	
+	ball.remove_from_group("AntiStun")
+	ball.remove_from_group("AntiFreeze")
+	ball.remove_from_group("AntiChill")
+	ball.remove_from_group("AntiSleep")
+	
+	weapon_hitbox.active = true
 	sc.set_base_stat("Mood.disabled",false)
 	$"../Visuals/Default".set_visual("Default")
 	
