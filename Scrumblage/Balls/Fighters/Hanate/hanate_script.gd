@@ -283,15 +283,12 @@ func charge_end():
 	sc.set_base_stat("Rotater.rotation_rate",base_rotation_rate)
 	sc.set_base_stat("Rotater.bounce_spin_boost",base_bounce_spin_boost)
 	sc.set_base_stat("Ball.velocity",base_velocity)
-	active=false
 	
 	# so sometimes she takes full damage while charging but not exploded yet and
 	# seting the damage scale a bit after it ends fixes it somehow
 	await delay(0.1)
 	sc.set_base_stat("Mood.disabled",false)
 	$"../Visuals/Default".set_visual("Default")
-	await delay(0.3)
-	weapon_hitbox.active = true
 	
 ## Called when out lazer starts
 ## Set out active flag to true to indicate we are shooting
@@ -634,8 +631,8 @@ func hit_process(data):
 		#if victim.has_node("HealthManager"):
 			#if victim.stat_controller.get_stat("HealthManager.health") <= 0:
 				#return
-	## If hit someone with the weapon and dealt at least one damage while also not currently casting spells, scale
-		if dmg >= 0.1 && type == ["WEAPON", "CRYSTAL"] && !casting: 
+	## If hit someone with the weapon and dealt at least one damage, scale
+		if dmg >= 0.1 && type == ["WEAPON", "CRYSTAL"]: 
 			## If the main opponent wasn't hit, only gain partial scaling
 			if meter_scale<1: partial_scale(meter_scale)
 			else: 

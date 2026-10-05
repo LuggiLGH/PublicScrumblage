@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
 [ext_resource type="PackedScene" uid="uid://db48jhwuboowx" path="res://Balls/Fighters/Okina/ball_okina.tscn" id="2_0akiv"]
-[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="3_71ae0"]
+[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="3_0akiv"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
@@ -191,7 +191,7 @@ _data = {
 [node name="Main1v1" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_efxa6")
 ball1_res = ExtResource("2_0akiv")
-ball2_res = ExtResource("3_71ae0")
+ball2_res = ExtResource("3_0akiv")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=174541411]
 script = ExtResource("4_0xn6e")

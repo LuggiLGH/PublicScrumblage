@@ -233,10 +233,10 @@ stretch_mode = 4
 [node name="TextureRect4" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=1240346369]
 light_mask = 33792
 layout_mode = 0
-offset_left = -475.0
-offset_top = -376.0
-offset_right = 466.96173
-offset_bottom = 942.74646
+offset_left = -425.00003
+offset_top = -310.0
+offset_right = 466.96378
+offset_bottom = 942.74915
 scale = Vector2(1.0000407, 1.0000407)
 texture = ExtResource("24_clsf5")
 expand_mode = 4
