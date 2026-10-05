@@ -169,7 +169,6 @@ func charge():
 	%FireGather.emitting=false
 	%GenericGather.emitting=false
 	SoundQueue.play(spell_ready_sfx,1,0.8)
-	weapon_hitbox.active = false
 	
 	await delay(0.1)
 	

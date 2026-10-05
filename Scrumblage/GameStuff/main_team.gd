@@ -296,7 +296,11 @@ func intro_sequence():
 	await get_tree().create_timer(0.2).timeout
 
 	Global.quake_trigger.emit(1.8)
-	SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
+	if Global.skin_mode=="Halloween":
+		SoundQueue.play("res://Sounds/spook_into.wav")
+		$Special/AnimationPlayer.play("IntroSpooky")
+	else:
+		SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
 
 	await get_tree().create_timer(1.16).timeout
 

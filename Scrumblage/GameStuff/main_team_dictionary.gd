@@ -29,7 +29,8 @@ var ballInfo = {
 	"res://Balls/Fighters/Hones/ball_hones.tscn":"HONES",
 	"res://Balls/Fighters/Howa/ball_howa.tscn":"HOWA",
 	"res://Balls/Fighters/Tsumi/ball_tsumi.tscn":"TSUMI",
-	"res://Balls/Fighters/MGG/ball_mgg.tscn":"MGG"
+	"res://Balls/Fighters/MGG/ball_mgg.tscn":"MGG",
+	"res://Balls/Fighters/Annie/ball_annie.tscn":"ANNIE"
 	
 	
 	
@@ -63,6 +64,7 @@ var colorInfo = {
 	"HOWA":Color("00ffaf"),
 	"TSUMI":Color("53bfec"),
 	"MGG":Color("2475bd"),
+	"ANNIE":Color("7a70dc"),
 }
 
 func get_team_data(b1_name,b2_name):
@@ -80,6 +82,20 @@ func get_team_data(b1_name,b2_name):
 
 
 var teamData = {
+	["ANNIE","SOMNIA"]: {
+		"team_name" : "SLEEPING BEAUTY",
+		"team_audio" : "res://Balls/Teams/sleepingbeauty_teamname.wav",
+		"lines": [
+			{
+				"line": "\"They’re hardly awake, it wasn’t even a fight!\"",
+				"color": "SOMNIA"
+			},
+			{
+				"line": "\"Did we do too much?\"",
+				"color": "ANNIE"
+			}
+		]
+	},
 	["MGG","KATIE"]: {
 		"team_name" : "PRACTICAL PROBLEMS",
 		"team_audio" : "res://Balls/Teams/practicalproblems_teamname.wav",
