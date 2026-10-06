@@ -59,6 +59,12 @@ func _ready():
 		%Target.angular_velocity_min = 0
 		%Target.angular_velocity_max = 0
 		
+		shoot_sound = "uid://t8b5rhyntipp"
+		charge_sound = "uid://c1kcgte2e8x72"
+		charge_hit_sound = "uid://cprs7o78jt50e"
+		laser_charge_sound = "uid://cytaus7hn136i"
+		lock_on_sound = "uid://cimjlh6xrvvsx"
+		
 		cannon_anim.track_set_key_value(cannon_position_track, 1, Vector2(105, -6))
 		cannon_anim.track_set_key_value(cannon_position_track, 2, Vector2(90, -6))
 		cannon_anim.track_set_key_value(cannon_scale_track, 1, Vector2(0.68, 0.68))
@@ -193,6 +199,8 @@ func lazer():
 	if ball.skin == "Halloween":
 		var randomVA = laser_va.pick_random()
 		SoundQueue.play(randomVA, 1.0, 0.95)
+		MusicManager.pause_music()
+		$"../LazerMusic".play()
 		
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
@@ -310,6 +318,8 @@ func lazer_end():
 	if ball.skin == "Halloween":
 		%Afterimager.active = false
 		%AfterimagerCannon.active = false
+		$"../LazerMusic".stop()
+		MusicManager.resume_music()
 		
 	punch_toggle(true)
 	cannon_toggle()
@@ -432,6 +442,7 @@ var death_va := [
 ]
 
 var charge_hit_sound := "uid://dxoubdkkskm7n"
+var lock_on_sound := "uid://dw4d5mbf4okl5"
 
 ## Sets all the tag stuff here
 func hit_process(data:Dictionary):
@@ -463,7 +474,7 @@ func hit_process(data:Dictionary):
 				
 				target_marker.apply_tag(victim)
 				target_marked = true
-				SoundQueue.play("uid://dw4d5mbf4okl5", 1.0, 1.2)
+				SoundQueue.play(lock_on_sound, 1.0, 1.2)
 				%Target.restart()
 				var particle_scale = victim.stat_controller.get_stat("Ball.ball_scale")
 				%Target.scale = Vector2(particle_scale, particle_scale)
@@ -491,6 +502,8 @@ func hit_process(data:Dictionary):
 @export var charge_delay = 0.65
 
 var windup_charge=false
+
+var charge_sound := "uid://dd752262hjef6"
 
 var jarona1 := "uid://hpcquxukbjwd"
 var jarona2 := "uid://c3funtvqbiba0"
@@ -552,7 +565,7 @@ func dash_punch():
 	
 	gun_rotater.aiming = false
 	gun_rotater.locked = true
-	SoundQueue.play("uid://dd752262hjef6", 1.0, 0.8)
+	SoundQueue.play(charge_sound, 1.0, 0.8)
 	
 	var charge = gun_rotater.vec_dir()
 	ball.set_velocity(charge*(charge_velocity))
