@@ -160,6 +160,15 @@ func status_lazer(data):
 
 var laser_charge_sound := "uid://cf55saiuqhqqk"
 
+var withyourpowerscombined := "uid://cvnerctyjru6f"
+var lendmeyourpower := "uid://cqkqi4a48x6ph"
+var lastjarobot := "uid://bqt0doe4dfh77"
+
+var laser_va := [
+	withyourpowerscombined,
+	lendmeyourpower,
+	lastjarobot
+]
 ## Called when out lazer starts
 ## Disable out shoot trigger loop
 ## Set out active flag to true to indicate we are shooting
@@ -182,7 +191,8 @@ func lazer():
 	
 	SoundQueue.play(laser_charge_sound, 1.0, 1.08)
 	if ball.skin == "Halloween":
-		SoundQueue.play("uid://cvnerctyjru6f", 1.0, 0.95)
+		var randomVA = laser_va.pick_random()
+		SoundQueue.play(randomVA, 1.0, 0.95)
 		
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
@@ -561,6 +571,8 @@ var grunt2 := "uid://cwwtu2djliuir"
 var trymyflavor := "uid://vkecg4x5h2yp"
 var takethat := "uid://b8aqgk2dhmuas"
 var nonono := "uid://pvlpdbmt7r7l"
+var predictablecreature := "uid://bojhgx2ref5ol"
+var itsmyjarobot := "uid://bdpk4ujvaek55"
 
 var hw_01_grunts := [
 	grunt1,
@@ -570,7 +582,9 @@ var hw_01_grunts := [
 var marked_vas := [
 	trymyflavor,
 	takethat,
-	nonono
+	nonono,
+	predictablecreature,
+	itsmyjarobot
 ]
 
 ## Script for shooting bullets and aiming
