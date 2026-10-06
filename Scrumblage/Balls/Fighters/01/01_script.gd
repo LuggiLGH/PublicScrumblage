@@ -55,6 +55,10 @@ func _ready():
 		var cannon_scale_track = cannon_anim.find_track("Cannon:scale", 0)
 		var cannon_position_track = cannon_anim.find_track("Cannon:position", 0)
 		
+		%Target.texture = load("uid://b0350rgpdctcf")
+		%Target.angular_velocity_min = 0
+		%Target.angular_velocity_max = 0
+		
 		cannon_anim.track_set_key_value(cannon_position_track, 1, Vector2(105, -6))
 		cannon_anim.track_set_key_value(cannon_position_track, 2, Vector2(90, -6))
 		cannon_anim.track_set_key_value(cannon_scale_track, 1, Vector2(0.68, 0.68))
@@ -178,7 +182,7 @@ func lazer():
 	
 	SoundQueue.play(laser_charge_sound, 1.0, 1.08)
 	if ball.skin == "Halloween":
-		SoundQueue.play("uid://c6g7wxu7wbyqd")
+		SoundQueue.play("uid://cvnerctyjru6f", 1.0, 0.95)
 		
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
@@ -465,12 +469,12 @@ func hit_process(data:Dictionary):
 
 var windup_charge=false
 
-var jarona1 = "uid://cfwcu7fb5wpfg"
-var jarona2 = "uid://cmhwe4sgbae5v"
-var jarona3 = "uid://lovh102l3vg"
-var jarona4 = "uid://bmlmsvqe8qtg3"
+var jarona1 := "uid://hpcquxukbjwd"
+var jarona2 := "uid://c3funtvqbiba0"
+var jarona3 := "uid://coyqhu45o1c88"
+var jarona4 := "uid://k4w11kukcgki"
 
-var jaronaVO = [
+var jaronaVO := [
 	jarona1,
 	jarona2,
 	jarona3,
@@ -482,6 +486,7 @@ var dash_down_norm = 90
 ## Punch that tags the enemy if it lands
 func dash_punch():
 	#%HealthManager.add_armor(1)
+	looper.active = false
 	windup_charge=true
 	punch_hitbox.visible = false
 	$"../Visuals/Default".set_visual("Punch")
@@ -550,6 +555,24 @@ func dash_punch():
 ## Time between bullets in a volley in seconds.
 @export var marked_delay :float = 0.1
 
+var grunt1 := "uid://dhd5jfp3ggkfo"
+var grunt2 := "uid://cwwtu2djliuir"
+
+var trymyflavor := "uid://vkecg4x5h2yp"
+var takethat := "uid://b8aqgk2dhmuas"
+var nonono := "uid://pvlpdbmt7r7l"
+
+var hw_01_grunts := [
+	grunt1,
+	grunt2,
+]
+
+var marked_vas := [
+	trymyflavor,
+	takethat,
+	nonono
+]
+
 ## Script for shooting bullets and aiming
 func shoot():
 	
@@ -581,10 +604,16 @@ func shoot():
 			
 	var shoot_amounts = shot_count
 	var delay = shoot_delay
+	
 	if target_marked:
-		if ball.skin == "Halloween": SoundQueue.play("uid://cafyjjrvfwq2v")
+		var randomVA = marked_vas.pick_random()
+		if ball.skin == "Halloween": SoundQueue.play(randomVA, 1.0, 0.75)
 		shoot_amounts=marked_count
 		delay = marked_delay
+	else:
+		var randomVA = hw_01_grunts.pick_random()
+		if ball.skin == "Halloween": SoundQueue.play(randomVA, 1.0, 0.7)
+	
 	for i in range(shoot_amounts):
 		shoot_bullet()
 		await delay(delay)
@@ -610,6 +639,7 @@ func shoot_end():
 	sc.set_base_stat("GunRotater.bounce_spin_boost",base_bounce_spin_boost)
 
 func punch_end():
+	looper.active = true
 	sc.set_base_stat("Ball.normalizer_speed_down", 20.0)
 	charging = false
 	$Looper.active=true
