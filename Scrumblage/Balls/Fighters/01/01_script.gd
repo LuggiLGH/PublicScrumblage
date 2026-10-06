@@ -423,11 +423,20 @@ func bullet_connect(amt:float,bullet):
 
 @onready var anims = $"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/TextureAnims"
 
+var imfalling := "uid://c0pldmw2fhstm"
+var goodbye := "uid://1ib7mnx5sjvp"
+
+var death_va := [
+	imfalling,
+	goodbye
+]
+
 var charge_hit_sound := "uid://dxoubdkkskm7n"
 
 ## Sets all the tag stuff here
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
+	var dmg = data["DAMAGE"]
 	var victim = data["VICTIM"]
 	var id = data["ID"]
 	
@@ -460,6 +469,10 @@ func hit_process(data:Dictionary):
 				%Target.scale = Vector2(particle_scale, particle_scale)
 	
 	if victim == ball:
+		if dmg >= %HealthManager.health:
+			var randomVA = death_va.pick_random()
+			await get_tree().create_timer(0.2).timeout
+			SoundQueue.play(randomVA)
 		if data["TYPE"].has("STATUS_EFFECT"):
 			return
 		if charging:
@@ -573,6 +586,7 @@ var takethat := "uid://b8aqgk2dhmuas"
 var nonono := "uid://pvlpdbmt7r7l"
 var predictablecreature := "uid://bojhgx2ref5ol"
 var itsmyjarobot := "uid://bdpk4ujvaek55"
+var glue := "uid://cvml4jshcadb5"
 
 var hw_01_grunts := [
 	grunt1,
@@ -584,7 +598,8 @@ var marked_vas := [
 	takethat,
 	nonono,
 	predictablecreature,
-	itsmyjarobot
+	itsmyjarobot,
+	glue
 ]
 
 ## Script for shooting bullets and aiming
