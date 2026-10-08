@@ -1292,9 +1292,8 @@ text = "\"Situation handled. Heading back now, Amber.\""
 script = ExtResource("35_2ncb7")
 ball = NodePath("..")
 
-[node name="LazerMusic" type="AudioStreamPlayer2D" parent="." unique_id=63146189]
+[node name="LazerMusic" type="AudioStreamPlayer" parent="." unique_id=1930308025]
 stream = ExtResource("70_eap1t")
-volume_db = 13.0
 bus = &"Music"
 
 [node name="LazerStart" type="AudioStreamPlayer2D" parent="." unique_id=1900402326]

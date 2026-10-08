@@ -52,18 +52,18 @@ func _ready():
 		$"../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon/TextureProgressBar".visible = false
 		%Punch.texture = load("uid://cpskimwa27s7g")
 		
-		var cannon_scale_track = cannon_anim.find_track("Cannon:scale", 0)
-		var cannon_position_track = cannon_anim.find_track("Cannon:position", 0)
-		
-		%Target.texture = load("uid://b0350rgpdctcf")
-		%Target.angular_velocity_min = 0
-		%Target.angular_velocity_max = 0
-		
 		shoot_sound = "uid://t8b5rhyntipp"
 		charge_sound = "uid://c1kcgte2e8x72"
 		charge_hit_sound = "uid://cprs7o78jt50e"
 		laser_charge_sound = "uid://cytaus7hn136i"
 		lock_on_sound = "uid://cimjlh6xrvvsx"
+		
+		%Target.texture = load("uid://b0350rgpdctcf")
+		%Target.angular_velocity_min = 0
+		%Target.angular_velocity_max = 0
+		
+		var cannon_scale_track = cannon_anim.find_track("Cannon:scale", 0)
+		var cannon_position_track = cannon_anim.find_track("Cannon:position", 0)
 		
 		cannon_anim.track_set_key_value(cannon_position_track, 1, Vector2(105, -6))
 		cannon_anim.track_set_key_value(cannon_position_track, 2, Vector2(90, -6))
@@ -461,20 +461,20 @@ func hit_process(data:Dictionary):
 				%Punch.restart()
 			if victim.is_in_group("Main"): 
 				StatusEffectManager.set_effect(ball,victim,"STUNNED",0.2,{"SFXMUTE":true})
-				SoundQueue.play(charge_hit_sound)
+				SoundQueue.play(charge_hit_sound, 1.0, 0.9)
 				Global.quake_trigger.emit(1.2)
 				
 				punch_visual.visible = false
 				mark_hitbox.visible = false
 				sc.set_base_stat("MarkHitbox.active", false)
-				HitstopManager.set_histop(0.3)
+				HitstopManager.set_histop(0.5)
 				%Punch.restart()
 				
 				await %Punch.finished
 				
 				target_marker.apply_tag(victim)
 				target_marked = true
-				SoundQueue.play(lock_on_sound, 1.0, 1.2)
+				SoundQueue.play(lock_on_sound, 1.0, 2.2)
 				%Target.restart()
 				var particle_scale = victim.stat_controller.get_stat("Ball.ball_scale")
 				%Target.scale = Vector2(particle_scale, particle_scale)
