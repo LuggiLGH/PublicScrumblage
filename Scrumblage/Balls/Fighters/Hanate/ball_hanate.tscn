@@ -800,7 +800,6 @@ scale_amount_curve = SubResource("Curve_mbnqn")
 color_ramp = SubResource("Gradient_j8xia")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1282364059]
-position = Vector2(7, 0)
 polygon = PackedVector2Array(-18.04, -77, 8.959999, -2, -16.04, 78, -46.04, 59, -44.04, -65)
 
 [node name="ShieldPart" type="Node2D" parent="." unique_id=89199071]

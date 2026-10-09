@@ -57,6 +57,7 @@ type = "BURN"
 script = ExtResource("3_5xxt3")
 ball = NodePath("..")
 crit_immune = true
+hitstop_scale = 0.2
 mute_numbers = true
 meter_scale = 0.1
 

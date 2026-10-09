@@ -82,6 +82,21 @@ func get_team_data(b1_name,b2_name):
 
 
 var teamData = {
+	["HONG","SOMNIA"]: {
+		"team_name" : "DONUT DEMONS",
+		"team_audio" : "res://Balls/Teams/donutdemons_teamname.wav",
+		"lines": [
+			{
+				"line": "\"mmfmhghhgh fuckk dude these donutsh are fo fhfng good\"",
+				"color": "HONG"
+			},
+			 
+			{
+				"line": "\"yeah lemme get a bite\"",
+				"color": "SOMNIA"
+			}
+		]
+	},
 	["ANNIE","SOMNIA"]: {
 		"team_name" : "SLEEPING BEAUTY",
 		"team_audio" : "res://Balls/Teams/sleepingbeauty_teamname.wav",

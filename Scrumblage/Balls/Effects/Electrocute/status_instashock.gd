@@ -31,7 +31,7 @@ func update(value,data):
 	shock(baller,value)
 	return self
 
-func shock(ball:BallBodyBase,strength:int):
+func shock(ball:BallBodyBase,strength:float):
 	if !is_instance_valid(ball):
 		return
 	

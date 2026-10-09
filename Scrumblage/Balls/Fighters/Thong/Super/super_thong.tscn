@@ -534,6 +534,32 @@ radius = 53.037724
 [sub_resource type="CircleShape2D" id="CircleShape2D_6txa4"]
 radius = 44.0
 
+[sub_resource type="SystemFont" id="SystemFont_nmyaw"]
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_aobsa"]
+font = SubResource("SystemFont_nmyaw")
+font_size = 35
+font_color = Color(0, 0, 0, 1)
+outline_size = 11
+outline_color = Color(0.8233333, 0.95, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_k55ky"]
+line_spacing = -3.0
+font_size = 34
+font_color = Color(0.8987924, 0.9279707, 3.85046e-06, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_xnscd"]
+font_names = PackedStringArray("Calibri")
+font_italic = true
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_pofrs"]
+line_spacing = -3.0
+font = SubResource("SystemFont_xnscd")
+font_size = 34
+font_color = Color(0.86, 0.86, 0.86, 0.78431374)
+
 [node name="ThongBall" type="RigidBody2D" unique_id=1376789563]
 collision_layer = 112
 collision_mask = 17
@@ -786,21 +812,42 @@ offset_right = -61.0
 offset_bottom = 332.0
 metadata/_edit_use_anchors_ = true
 
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="0" unique_id=281327603]
+modulate = Color(0.42352942, 0.3019608, 1, 1)
+
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="1" unique_id=1921250255]
-text = "THONG THE SUCCUBUS"
+text = "TOUCH STARVED THONG"
+label_settings = SubResource("LabelSettings_aobsa")
+
+[node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="2" unique_id=579873522]
+modulate = Color(0.17825592, 0.15835729, 0.45282233, 1)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="3" unique_id=794553254]
-text = "She prods you with her electrified pitchfork, then charges in for the kill.
-Flirting with the demon is strictly prohibited."
+text = "Trident upgrades past 50% meter.
+Ultimate leaves behind storm clouds.
+Kisses now drain life. "
+label_settings = SubResource("LabelSettings_k55ky")
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "TechyTechyy"
+text = "Desperate, Touch Starved, and a Little Crazy"
+label_settings = SubResource("LabelSettings_pofrs")
+
+[node name="BBBack" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="0" unique_id=170438548]
+modulate = Color(0, 0, 0, 1)
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="1" unique_id=368834551]
+tint_under = Color(1, 1, 1, 1)
+tint_progress = Color(0.79607844, 0.91764706, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="2" unique_id=634706039]
 metadata/_edit_use_anchors_ = true
+
+[node name="Overhealth" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" index="2" unique_id=138407658]
+tint_progress = Color(0.99215686, 1, 0.3254902, 1)
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" index="4" unique_id=1875357996]
+tint_progress = Color(0.42352942, 0.3019608, 1, 1)
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_6p0n3")
@@ -808,7 +855,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1948559442, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("25_mn0od")
-name_text = "Thong"
+name_text = "Thong★"
 splasharts = {
 "Default": NodePath("TextureRect")
 }
@@ -823,15 +870,16 @@ texture = null
 [node name="SpecialVS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=2064926473 instance=ExtResource("26_q6578")]
 layout_mode = 0
 offset_left = 411.0
-offset_top = 418.0
+offset_top = 242.00003
 offset_right = 411.0
-offset_bottom = 418.0
+offset_bottom = 242.00003
+scale = Vector2(0.9, 0.9)
 
 [node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
-offset_left = -1136.0
-offset_top = -758.00006
-offset_right = 1164.0
-offset_bottom = 1242.0
+offset_left = -1107.0001
+offset_top = -931.1112
+offset_right = 1192.9999
+offset_bottom = 1468.8888
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("27_6txa4")
 
@@ -839,18 +887,18 @@ texture = ExtResource("27_6txa4")
 visible = false
 
 [node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="1" unique_id=140278074]
-position = Vector2(1152.9846, 1001.4929)
+position = Vector2(1152.9846, 1204.2858)
 
 [node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1574032586]
-offset_left = -479.0
-offset_top = -475.0
-offset_right = 591.0
-offset_bottom = 954.0
+offset_left = -368.8889
+offset_top = -414.44452
+offset_right = 517.77783
+offset_bottom = 1115.5557
 texture = ExtResource("26_dd4da")
 
 [node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
-position = Vector2(16.089233, 243.04498)
-scale = Vector2(0.7, 0.7)
+position = Vector2(45.08911, 271.8889)
+scale = Vector2(0.70000005, 0.70000005)
 texture = ExtResource("27_6txa4")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
@@ -866,7 +914,7 @@ grid_value = Vector2(-0.33793104, 0.69655174)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1948559442, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.5921569, 0.8901961, 0.9647059, 1)
-text = "\"Aw, don't stop! <3\""
+text = "\"No...! Not good enough! I NEED MORE!\""
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1424438275 node_paths=PackedStringArray("ball")]
 script = ExtResource("29_dmvu4")

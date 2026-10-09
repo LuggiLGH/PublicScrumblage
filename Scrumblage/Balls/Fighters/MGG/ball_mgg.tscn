@@ -367,15 +367,15 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.14729333, 0.4387819, 0.7731391, 1)
-grid_value = Vector2(-0.31724137, 0.6827586)
+modulate = Color(0.27742544, 0.21431465, 0.7697097, 1)
+grid_value = Vector2(0.0068965517, 0.6827586)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]
-offset_left = -46.0
+offset_left = 1.0
 offset_top = 99.0
-offset_right = -6.0
+offset_right = 41.0
 offset_bottom = 139.0
-grid_value = Vector2(-0.31724137, 0.6827586)
+grid_value = Vector2(0.0068965517, 0.6827586)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.14117648, 0.45882353, 0.7411765, 1)

@@ -151,7 +151,7 @@ script = ExtResource("2_mopx2")
 [node name="CounterLooper" type="Node" parent="DaveScript" unique_id=701216414]
 script = ExtResource("3_hngbw")
 delay_time = 4.0
-added_rand_time = 5.0
+added_rand_time = 4.0
 
 [node name="AfterImager" type="Node" parent="DaveScript" unique_id=1303757389 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_j0g6e")

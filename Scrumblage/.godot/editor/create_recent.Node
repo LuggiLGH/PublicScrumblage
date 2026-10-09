@@ -1,12 +1,12 @@
+Node2D
+Node
 Sprite2D
 TextureRect
-Node2D
 AnimationPlayer
 AnimationTree
 ColorRect
 CanvasLayer
 GPUParticles2D
-Node
 Marker2D
 Label
 RemoteTransform2D

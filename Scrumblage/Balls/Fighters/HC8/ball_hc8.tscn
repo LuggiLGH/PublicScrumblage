@@ -55,6 +55,7 @@ script = ExtResource("2_p3mtr")
 ball = NodePath("..")
 id = "MAIN_HIT"
 contact_damage = 2.0
+crit_chance = 0.065
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_rc77h")

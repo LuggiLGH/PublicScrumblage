@@ -195,6 +195,7 @@ func charge():
 	## Enable and set Hanate's contact damage
 	charging = true
 	casting = true
+	
 	charged_at_time = Time.get_ticks_msec()
 	charge_time = 1.2
 	
@@ -280,6 +281,7 @@ func charge_end():
 	rotater.aiming=false
 	casting=false
 	charging=false
+	active=false
 	
 	## Disable contact damage
 	$"../ContactDamager".enabled = false
@@ -594,6 +596,9 @@ func _physics_process(delta):
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
+		print(!lazering)
+		print(!casting)
+		print(!rot_lock)
 		## While not shooting lazer, check if meter is full, if it is, cast a random spell
 		if meter_manager.meter==meter_manager.max_meter and !lazering and !casting and rot_lock==null:
 			random_spell()
@@ -619,10 +624,10 @@ var last_atk = -1
 
 func random_spell() -> void:
 	random_atk = randi_range(0,2)
-	#random_atk = 0
 	#if random_atk == last_atk:
 		#random_spell()
 		#return
+	
 	if random_atk == 0:
 		charge()
 	elif random_atk == 1:
@@ -653,6 +658,8 @@ func hit_process(data):
 			if meter_scale<1: partial_scale(meter_scale)
 			else: 
 				scale(meter_scale)
+			if charging:
+				slam_check_ball(victim)
 
 ## Gain meter
 func meter_gain(meter_scale) -> void:

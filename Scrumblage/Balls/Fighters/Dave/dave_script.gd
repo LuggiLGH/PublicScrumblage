@@ -5,7 +5,7 @@ extends BehaviourScript
 var countering=false
 
 var bonus_reduction=0.3
-var bonus_damage=6.0
+var bonus_damage=10.0
 var bonus_speed = 1200
 var bonus_norm = 100
 @onready var after_imager: Node = $AfterImager
@@ -28,9 +28,9 @@ func hit_process(data):
 	if type.has("STATUS_EFFECT"):
 		return
 	if victim==ball:
-		var scaler = 0.6
+		var scaler = 1
 		if countering:
-			scaler = 1.8
+			scaler = 2.5
 			$"../CPUParticles2D".emitting=true
 			SoundQueue.play("res://Balls/Fighters/Dave/skillCharged.wav",0.8+0.2*randf(),0.85)
 		meter_manager.gain_meter((nd+dmg)*scaler)
@@ -42,7 +42,7 @@ func hit_process(data):
 			meter_manager.set_meter(70)
 			
 	elif attacker==ball and data["ID"]=="CONTACT":
-		meter_manager.lose_meter(max(0,dmg-3)*3)
+		meter_manager.lose_meter((max(0,dmg-4)*5))
 
 var max_crit_chance=0.2
 #func shockwave():
@@ -68,9 +68,11 @@ func _physics_process(delta: float) -> void:
 		after_imager.duration =(0.07+0.5*pow(meter_manager.scale_value(),1.2))
 	else:
 		after_imager.active=false
+	$CounterLooper.added_rand_time = lerpf(2,4,meter_manager.scale_value())
+	$CounterLooper.delay_time = lerpf(2,4,meter_manager.scale_value())
 	sc.set_base_stat("Mood.trigger_chance",0.2+0.3*(pow(meter_manager.scale_value(),2)))
 	if !countering:
-		sc.set_base_stat("ContactDamager.contact_damage",2+round(bonus_damage*meter_manager.scale_value()))
+		sc.set_base_stat("ContactDamager.contact_damage",2+round(bonus_damage*pow(meter_manager.scale_value(),1.5)))
 		sc.set_base_stat("Ball.velocity",600 + bonus_speed*meter_manager.scale_value())
 		sc.set_base_stat("HitProcessor.knockback_scale",1.0-(0.35+0.65*(meter_manager.scale_value())))
 		sc.set_base_stat("Ball.normalizer_speed_up",28 + bonus_norm*meter_manager.scale_value())
@@ -82,9 +84,10 @@ func _physics_process(delta: float) -> void:
 		meter_manager.lose_meter(lmr()/2.0*delta)
 
 func lmr():
+	
 	return 0.25+lose_meter_rate * pow(meter_manager.scale_value(),2)
 	
-var lose_meter_rate=2.25
+var lose_meter_rate=0.75
 func counter():
 	if !Global.can_act(ball) or countering:
 		return
@@ -106,7 +109,7 @@ func counter():
 	counter_arms.visible=true
 	ball.add_to_group("AntiStatus")
 	
-	await delay(1+3*pow(randf(),1.75))
+	await delay(1+1.5*pow(randf(),1.75)+1.5*meter_manager.scale_value())
 	ball.remove_from_group("AntiStatus")
 	uncounter()
 	

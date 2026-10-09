@@ -13,9 +13,11 @@ func kiss_check(b:BallBodyBase):
 	return
 
 var kissing=false
+var last_kissed:int=0
 func kiss_ability():
-	if triggered:
+	if triggered or (Time.get_ticks_msec()-last_kissed)<700:
 		return
+	last_kissed=Time.get_ticks_msec()
 	$"../Visuals/Default".set_visual("Kiss")
 	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox".visible=false
 	sc.set_base_stat("Hitbox.collision_disabled",true)
@@ -92,7 +94,7 @@ func _physics_process(delta):
 	
 	%CloudRide.rotation = lerp_angle(%CloudRide.rotation,ball.get_velocity().angle(),0.075)
 	if duo_active==false:
-		if meter_manager.meter>=65:
+		if meter_manager.meter>=50:
 			duo_active=true
 			%SwitchAnim.play("Switch")
 			HitstopManager.set_histop(0.5)

@@ -298,6 +298,7 @@ ball = NodePath("..")
 id = "Contact"
 knockback = 250.0
 self_knockback = 100.0
+crit_chance = 0.065
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

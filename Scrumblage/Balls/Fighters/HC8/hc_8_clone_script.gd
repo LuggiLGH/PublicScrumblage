@@ -67,8 +67,7 @@ func hit_process(data):
 		if victim.is_in_group("AntiInteract"):
 			return
 		if id == "HC8BEAM":
-			tick_count+=1
-			tick_hit.emit(tick_count,victim)
+			tick_hit.emit(victim)
 	
 signal tick_hit
 	

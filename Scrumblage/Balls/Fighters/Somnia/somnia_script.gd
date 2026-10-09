@@ -100,7 +100,7 @@ func flash():
 	if ball.skin == "Halloween":
 		SoundQueue.play("res://Balls/Fighters/Somnia/Halloween/halloween_sleep.ogg", 1.0, 1)
 	slept.clear()
-	point_light_2d.energy=energy_base
+	point_light_2d.energy=energy_base+energy_increase
 	var tween = create_tween()
 	tween.tween_property(point_light_2d,"energy",energy_base,0.5)
 	flashing=0.3

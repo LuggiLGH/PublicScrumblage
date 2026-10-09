@@ -64,7 +64,7 @@ radius = 31.06445
 
 [node name="TCloud" type="RigidBody2D" unique_id=1936899489]
 z_index = -1
-collision_layer = 6
+collision_layer = 2
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_d2ti1")
 gravity_scale = 0.0
@@ -77,7 +77,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_d1giu")
 ball_scale = 1.2
-groups = Array[String](["Projectile", "AntiDeflect"])
+groups = Array[String](["AntiDeflect"])
 velocity = 40.0
 bounce_speed_boost = 0.0
 ball_collide = false

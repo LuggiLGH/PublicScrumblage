@@ -59,6 +59,7 @@ type = "FREEZE"
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_ekirk")
 ball = NodePath("..")
+hitstop_scale = 0.2
 mute_numbers = true
 meter_scale = 0.1
 
