@@ -388,7 +388,7 @@ func _physics_process(delta):
 		if lazering:
 			meter_manager.lose_meter(laser_depletion*delta)
 			
-			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,5,0.4*delta)
+			gun_rotater.aim_speed=lerpf(gun_rotater.aim_speed,8.5,0.3*delta)
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
