@@ -70,8 +70,7 @@
 [ext_resource type="Script" uid="uid://bkimrny3hgbml" path="res://Balls/Fighters/01/01_laser_meter.gd" id="50_8skbe"]
 [ext_resource type="Texture2D" uid="uid://bw0xa3nn4c16t" path="res://Balls/Fighters/01/Textures/Halloween/01_HWVSArt.png" id="50_irrdq"]
 [ext_resource type="Texture2D" uid="uid://uci4i0wuvp51" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_cannon.png" id="50_plun2"]
-[ext_resource type="AudioStream" uid="uid://t8b5rhyntipp" path="res://Balls/Fighters/01/Sounds/Halloween/01_HW_BULLET.ogg" id="70_eap1t"]
-
+[ext_resource type="AudioStream" uid="uid://f34vo4qsbj0d" path="res://Balls/Fighters/01/Sounds/Halloween/01_HW_FLOWERMAN.wav" id="70_eap1t"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0

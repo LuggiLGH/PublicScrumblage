@@ -56,6 +56,7 @@ stun = true
 cooldown = 24
 awake_bump = true
 start_alive = true
+slowdornrate = 10.0
 
 [node name="AfterImager" type="Node" parent="MaceScript" unique_id=1435498525 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("3_w17x5")

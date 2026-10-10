@@ -189,10 +189,11 @@ func thrown() -> void:
 			#sc.set_base_stat("ContactDamager.crit_chance", 1)
 
 var still_delay=0
+@export var slowdornrate=6
 var awoken_duration=0:
 	set(val):
 		awoken_duration=val
-		sc.set_base_stat("Ball.normalizer_speed_down",lerpf(5,100,pow(clampf(awoken_duration/6.0,0.0,1.0),1.45)))
+		sc.set_base_stat("Ball.normalizer_speed_down",lerpf(5,100,pow(clampf(awoken_duration/slowdornrate,0.0,1.0),1.45)))
 		print(ball.normalizer_speed_down)
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped or not is_instance_valid(ball):

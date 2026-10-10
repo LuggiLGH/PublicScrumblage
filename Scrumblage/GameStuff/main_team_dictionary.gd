@@ -30,7 +30,8 @@ var ballInfo = {
 	"res://Balls/Fighters/Howa/ball_howa.tscn":"HOWA",
 	"res://Balls/Fighters/Tsumi/ball_tsumi.tscn":"TSUMI",
 	"res://Balls/Fighters/MGG/ball_mgg.tscn":"MGG",
-	"res://Balls/Fighters/Annie/ball_annie.tscn":"ANNIE"
+	"res://Balls/Fighters/Annie/ball_annie.tscn":"ANNIE",
+	"res://Balls/Fighters/Raylah/ball_raylah.tscn":"RAYLAH"
 	
 	
 	
@@ -65,6 +66,7 @@ var colorInfo = {
 	"TSUMI":Color("53bfec"),
 	"MGG":Color("2475bd"),
 	"ANNIE":Color("7a70dc"),
+	"RAYLAH":Color("de9b40"),
 }
 
 func get_team_data(b1_name,b2_name):
@@ -79,9 +81,37 @@ func get_team_data(b1_name,b2_name):
 	return null
 
 
-
-
 var teamData = {
+	["01","RAYLAH"]: {
+		"team_name" : "ROYAL ARTILLERY",
+		"team_audio" : "res://Balls/Teams/royalartillery_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Looking closer, you're not a human, almost tricked me!\"",
+				"color": "RAYLAH"
+			},
+			 
+			{
+				"line": "\"I apologize. Never thought about how close I was to one, haha.\"",
+				"color": "01"
+			}
+		]
+	},
+	["MGG","THONG"]: {
+		"team_name" : "MACHINE LOVE",
+		"team_audio" : "res://Balls/Teams/machinelove_teamname.wav",
+		"lines": [
+			{
+				"line": "\"mmfmhghhgh fuckk dude these donutsh are fo fhfng good\"",
+				"color": "HONG"
+			},
+			 
+			{
+				"line": "\"yeah lemme get a bite\"",
+				"color": "SOMNIA"
+			}
+		]
+	},
 	["HONG","SOMNIA"]: {
 		"team_name" : "DONUT DEMONS",
 		"team_audio" : "res://Balls/Teams/donutdemons_teamname.wav",

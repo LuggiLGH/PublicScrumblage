@@ -464,8 +464,7 @@ grid_value = Vector2(0.99310344, 0.64827585)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.86872685, 0.6083846, 0.2518702, 1)
-text = "\"I WON! Doc said you
-gotta be my friend now!
+text = "\"I WON! Doc said you gotta be my friend now!
 ...Uh please.\""
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
