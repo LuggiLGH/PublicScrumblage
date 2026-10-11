@@ -189,7 +189,7 @@ func thrown() -> void:
 			#sc.set_base_stat("ContactDamager.crit_chance", 1)
 
 var still_delay=0
-@export var slowdornrate=6
+@export var slowdornrate=7
 var awoken_duration=0:
 	set(val):
 		awoken_duration=val

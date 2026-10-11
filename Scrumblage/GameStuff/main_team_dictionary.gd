@@ -102,13 +102,13 @@ var teamData = {
 		"team_audio" : "res://Balls/Teams/machinelove_teamname.wav",
 		"lines": [
 			{
-				"line": "\"mmfmhghhgh fuckk dude these donutsh are fo fhfng good\"",
-				"color": "HONG"
+				"line": "\"I love your drills!\nCan they also kill people? :3c\"",
+				"color": "MGG"
 			},
 			 
 			{
-				"line": "\"yeah lemme get a bite\"",
-				"color": "SOMNIA"
+				"line": "\"Ah! Ehh...nooo..\"",
+				"color": "THONG"
 			}
 		]
 	},
