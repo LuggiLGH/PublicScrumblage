@@ -11,9 +11,13 @@
 [ext_resource type="Texture2D" uid="uid://c0wrapyopt81l" path="res://Balls/Fighters/Dave/dave_1.png" id="7_mopx2"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_ed3bw"]
 [ext_resource type="Texture2D" uid="uid://d4k6e5yanhjdk" path="res://Balls/Fighters/Dave/dave_2.png" id="8_j0g6e"]
+[ext_resource type="Texture2D" uid="uid://drkyphejdprtf" path="res://Balls/Fighters/Dave/Halloween/daveinatorball1.png" id="11_0aloi"]
+[ext_resource type="Texture2D" uid="uid://d0dxuwm8bjihx" path="res://Balls/Fighters/Dave/Halloween/daveinatorball2.png" id="13_xc3tn"]
 [ext_resource type="Texture2D" uid="uid://kdfu2dnmcm8c" path="res://Balls/Fighters/Dave/VSART_dave.png" id="14_8lb1h"]
 [ext_resource type="AudioStream" uid="uid://bymfyyd3lu4xe" path="res://Balls/Fighters/Dave/dave_name.wav" id="15_dd0my"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_lm3mx"]
+[ext_resource type="Texture2D" uid="uid://dvoef3lv3r5h1" path="res://Balls/Fighters/Dave/Halloween/DAVEINATOR.png" id="17_4h5ev"]
+[ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="17_17gbk"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_cmvu3"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="19_dd0my"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_jysu3"]
@@ -183,15 +187,22 @@ ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("7_mopx2")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_0aloi")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("8_j0g6e")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("13_xc3tn")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
 shape = SubResource("CircleShape2D_0xm2m")
+metadata/_edit_lock_ = true
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_cmvu3")
@@ -214,7 +225,7 @@ text = "DAVE THE DUMMY"
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(2045748137, 624450934) index="3" unique_id=794553254]
 offset_bottom = 362.0
 text = "Stores kinetic energy from attacks, 
-increasing his attack, defense and speed.
+increasing his attack and speed.
 Gains more energy while blocking!"
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
@@ -222,12 +233,26 @@ text = "Faraam"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_mopx2")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_0aloi")
+})
+
+[node name="DamageLabel" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="6" unique_id=53286916]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 220.0
+offset_top = 49.0
+offset_right = 462.0
+offset_bottom = 89.0
+text = "Kinetic Dmg:"
+label_settings = ExtResource("17_17gbk")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(2045748137, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("15_dd0my")
 name_text = "Dave"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("TextureRect2")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -237,20 +262,31 @@ offset_right = 518.0
 offset_bottom = 967.0
 texture = ExtResource("14_8lb1h")
 
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=214148982]
+light_mask = 33792
+layout_mode = 0
+offset_left = -482.0
+offset_top = -433.0
+offset_right = 518.0
+offset_bottom = 967.0
+texture = ExtResource("17_4h5ev")
+expand_mode = 4
+stretch_mode = 4
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.14330259, 0.44433275, 0.7726724, 1)
+modulate = Color(0.5334487, 0.18571822, 0.47932133, 1)
 offset_left = -144.0
 offset_top = -144.0
 offset_right = 146.0
 offset_bottom = 146.0
-grid_value = Vector2(-0.3448276, 0.6827586)
+grid_value = Vector2(0.33793104, 0.33103448)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(2045748137, 1935891313) index="5" unique_id=2127130666]
-offset_left = -50.0
-offset_top = 99.0
-offset_right = -10.0
-offset_bottom = 139.0
-grid_value = Vector2(-0.3448276, 0.6827586)
+offset_left = 49.0
+offset_top = 48.0
+offset_right = 89.0
+offset_bottom = 88.0
+grid_value = Vector2(0.33793104, 0.33103448)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(1, 0.8980392, 0.49803922, 1)
@@ -281,11 +317,13 @@ collision_mask = 32
 script = ExtResource("19_dd0my")
 ball = NodePath("..")
 active = false
+anti_dodge = true
 stat_name = "Hitbox2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1452622492]
 shape = SubResource("CircleShape2D_4h5ev")
 debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
+metadata/_edit_lock_ = true
 
 [node name="HitboxDamager" type="Node" parent="DangerZone" unique_id=343420227 node_paths=PackedStringArray("ball")]
 script = ExtResource("16_lm3mx")

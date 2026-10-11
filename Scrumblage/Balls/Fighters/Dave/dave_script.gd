@@ -15,6 +15,8 @@ var bonus_norm = 100
 
 func _ready():
 	super()
+	if ball.skin=="Halloween":
+		$"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description".text = "Hey guys, I said that I would be back later."
 	counter_arms.visible=false
 	$CounterLooper.trigger.connect(counter)
 	#ball.bounce.connect(shockwave)
@@ -30,7 +32,7 @@ func hit_process(data):
 	if victim==ball:
 		var scaler = 1
 		if countering:
-			scaler = 2.5
+			scaler = 4
 			$"../CPUParticles2D".emitting=true
 			SoundQueue.play("res://Balls/Fighters/Dave/skillCharged.wav",0.8+0.2*randf(),0.85)
 		meter_manager.gain_meter((nd+dmg)*scaler)
@@ -42,7 +44,7 @@ func hit_process(data):
 			meter_manager.set_meter(70)
 			
 	elif attacker==ball and data["ID"]=="CONTACT":
-		meter_manager.lose_meter((max(0,dmg-4)*5))
+		meter_manager.lose_meter((max(0,dmg-3)*5))
 
 var max_crit_chance=0.2
 #func shockwave():
@@ -63,6 +65,9 @@ func _physics_process(delta: float) -> void:
 	#%Shockwave.amount_ratio = meter_manager.scale_value()
 	if HitstopManager.hitstopped:
 		return
+	
+	
+	
 	if meter_manager.scale_value()>0.3:
 		after_imager.active=true
 		after_imager.duration =(0.07+0.5*pow(meter_manager.scale_value(),1.2))
@@ -71,10 +76,11 @@ func _physics_process(delta: float) -> void:
 	$CounterLooper.added_rand_time = lerpf(2,4,meter_manager.scale_value())
 	$CounterLooper.delay_time = lerpf(2,4,meter_manager.scale_value())
 	sc.set_base_stat("Mood.trigger_chance",0.2+0.3*(pow(meter_manager.scale_value(),2)))
+	var dmg_calc=2+round(bonus_damage*pow(meter_manager.scale_value(),1.2))
 	if !countering:
-		sc.set_base_stat("ContactDamager.contact_damage",2+round(bonus_damage*pow(meter_manager.scale_value(),1.5)))
+		sc.set_base_stat("ContactDamager.contact_damage",dmg_calc)
 		sc.set_base_stat("Ball.velocity",600 + bonus_speed*meter_manager.scale_value())
-		sc.set_base_stat("HitProcessor.knockback_scale",1.0-(0.35+0.65*(meter_manager.scale_value())))
+		sc.set_base_stat("HitProcessor.knockback_scale",1.0-(0.99*pow(meter_manager.scale_value(),0.7)))
 		sc.set_base_stat("Ball.normalizer_speed_up",28 + bonus_norm*meter_manager.scale_value())
 		#sc.set_base_stat("HitProcessor.damage_scale",1-bonus_reduction*meter_manager.scale_value())
 		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.25*delta))
@@ -82,7 +88,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		#meter_manager.set_meter( lerpf(meter_manager.meter,0.0,0.125*delta))
 		meter_manager.lose_meter(lmr()/2.0*delta)
-
+	
+	%DamageLabel.text = "Kinetic Dmg: "+str(dmg_calc)
 func lmr():
 	
 	return 0.25+lose_meter_rate * pow(meter_manager.scale_value(),2)
@@ -109,7 +116,7 @@ func counter():
 	counter_arms.visible=true
 	ball.add_to_group("AntiStatus")
 	
-	await delay(1+1.5*pow(randf(),1.75)+1.5*meter_manager.scale_value())
+	await delay(1+2.5*(1.0-meter_manager.scale_value())*pow(randf(),1.75))
 	ball.remove_from_group("AntiStatus")
 	uncounter()
 	
