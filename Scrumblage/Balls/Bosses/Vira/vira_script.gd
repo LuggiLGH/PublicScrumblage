@@ -387,5 +387,8 @@ func end_takeover():
 	yes_weapon()
 
 func reset_face():
-	$"../Visuals/Default".set_visual("Default")
+	if crisis_mode:
+		$"../Visuals/Default".set_visual("P2Default")
+	else:
+		$"../Visuals/Default".set_visual("Default")
 	$"../Visuals/Hurt".set_visual("Hurt")

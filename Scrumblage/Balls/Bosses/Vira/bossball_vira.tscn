@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://bi6gxkbey37df" path="res://Balls/Bosses/Vira/viraIMG/VIRA_POSSESSEYES.png" id="8_gskrr"]
 [ext_resource type="Texture2D" uid="uid://qkp75rbhv1wp" path="res://Balls/Bosses/Vira/viraIMG/VIRA_POSSESSOVERLAY.png" id="8_vx8a7"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="9_3fm54"]
+[ext_resource type="Texture2D" uid="uid://dfp3vrd3xd05r" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_PHASE2_IDLE.png" id="9_bbfhf"]
+[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://GameStuff/animated_skin_swapper.gd" id="9_hv5mg"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="9_xhh05"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="10_nq5nn"]
 [ext_resource type="Texture2D" uid="uid://3mn0d014nsu0" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_4.png" id="10_vx8a7"]
@@ -1352,7 +1354,17 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("7_chlxp")
 
-[node name="Virus" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1617969025]
+[node name="P2Default" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=2051108772 node_paths=PackedStringArray("ball")]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_bbfhf")
+hframes = 4
+vframes = 6
+script = ExtResource("9_hv5mg")
+ball = NodePath("../../..")
+animate_on = 1
+
+[node name="Virus" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=1617969025]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("8_gskrr")
@@ -1379,31 +1391,31 @@ text = "0"
 label_settings = SubResource("LabelSettings_yeiif")
 horizontal_alignment = 1
 
-[node name="Spinning" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=1873645871]
+[node name="Spinning" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="3" unique_id=1873645871]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("10_vx8a7")
 script = ExtResource("9_3fm54")
 
-[node name="Shooting" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="3" unique_id=627007029]
+[node name="Shooting" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="4" unique_id=627007029]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_gskrr")
 script = ExtResource("9_3fm54")
 
-[node name="Charging" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="4" unique_id=161941377]
+[node name="Charging" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="5" unique_id=161941377]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("12_oqiga")
 script = ExtResource("9_3fm54")
 
-[node name="Phase2" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="5" unique_id=1864315270]
+[node name="Phase2" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="6" unique_id=1864315270]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("13_mtan6")
 script = ExtResource("9_3fm54")
 
-[node name="Death" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="6" unique_id=804715196]
+[node name="Death" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="7" unique_id=804715196]
 visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("13_f6d1t")
