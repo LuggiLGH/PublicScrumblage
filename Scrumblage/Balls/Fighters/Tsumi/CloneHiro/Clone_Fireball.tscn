@@ -32,7 +32,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_q5cq8")
-groups = Array[String](["Projectile"])
+groups = Array[String](["Projectile", "TsumiClone"])
 velocity = 820.0
 bounce_speed_boost = 0.0
 

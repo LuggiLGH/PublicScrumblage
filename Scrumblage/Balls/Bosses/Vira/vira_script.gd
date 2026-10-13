@@ -12,6 +12,7 @@ extends BehaviourScript
 signal intro_finished # lets the gamemode know when to start the round
 signal banner_finished
 signal shake_camera(amount : float) # shakes the camera
+signal phase_2
 
 @export var hasIntro : bool = true # the main raid gd checks to see if this variable exists and if it's true or not
 # you can turn this off to skip the intro
@@ -95,6 +96,7 @@ func attack_sequence():
 		%Phase2Eye2.emitting = true
 		EventManager.special_move(ball,null,"res://Balls/Bosses/Vira/viraSFX/VIRA_PHASE2.wav")
 		await HitstopManager.resume
+		phase_2.emit()
 		await delay(0.5)
 		reset_face()
 		return
@@ -334,6 +336,13 @@ func takeover_remove(tv):
 
 
 func _physics_process(_delta):
+	var scale_val=pow(1.0-health_manager.health_scale(),2)
+	
+	%GlitchEffect.material.set_shader_parameter("shake_power",scale_val*0.025)
+	%GlitchEffect.material.set_shader_parameter("shake_rate",scale_val)
+	%GlitchEffect.material.set_shader_parameter("shake_color_rate",scale_val*0.15)
+	%GlitchEffect.material.set_shader_parameter("radius",scale_val*0.4)
+	
 	var decrease_rate:float=1.0
 	if active_takeover and takeover_victim!=null:
 		if EventManager.alive_count(takeover_victim_team)<=1:
@@ -343,8 +352,9 @@ func _physics_process(_delta):
 		takeover_progress.value = takeover_timer
 		
 		if HitstopManager.hitstopped == false:
-			takeover_timer -= 60 * _delta * decrease_rate
-			
+			if !takeover_victim.is_in_group("IsGrappling"):
+				takeover_timer -= 60 * _delta * decrease_rate
+				
 			%SelfSlash.emitting = %SelfDamage.active==true
 	if takeover_timer <= 0 and active_takeover:
 		end_takeover()
@@ -389,6 +399,7 @@ func end_takeover():
 func reset_face():
 	if crisis_mode:
 		$"../Visuals/Default".set_visual("P2Default")
+		$"../Visuals/Hurt".set_visual("P2Default")
 	else:
 		$"../Visuals/Default".set_visual("Default")
-	$"../Visuals/Hurt".set_visual("Hurt")
+		$"../Visuals/Hurt".set_visual("Hurt")

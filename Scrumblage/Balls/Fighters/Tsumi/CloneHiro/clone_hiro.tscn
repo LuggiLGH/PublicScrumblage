@@ -45,7 +45,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_w80lb")
 ball_scale = 0.8
-groups = Array[String](["Minion"])
+groups = Array[String](["Minion", "TsumiClone"])
 bounce_speed_boost = 320.0
 
 [node name="HiroScript" type="Node" parent="." unique_id=802057626]

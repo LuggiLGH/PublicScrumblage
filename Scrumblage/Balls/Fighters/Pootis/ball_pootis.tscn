@@ -14,11 +14,13 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="9_hcq3t"]
 [ext_resource type="Script" uid="uid://dcitm4q0u0fny" path="res://sun_follow.gd" id="9_riju5"]
 [ext_resource type="Texture2D" uid="uid://by3x7qauu2o1p" path="res://Balls/Fighters/Pootis/PootisHurt.png" id="10_h4puv"]
+[ext_resource type="Texture2D" uid="uid://b4sybuyrmenc0" path="res://Balls/Fighters/Pootis/Halloween/image.png" id="10_xgp1h"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="11_e50oj"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="12_huhrs"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="12_sjqdq"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7uh7o"]
 [ext_resource type="Texture2D" uid="uid://dtl8l1j0p42kp" path="res://Balls/Fighters/Pootis/PootisActive.png" id="13_ircr1"]
+[ext_resource type="Texture2D" uid="uid://h5w16h3u0rnt" path="res://Balls/Fighters/Pootis/Halloween/Jpball.png" id="14_r6ucq"]
 [ext_resource type="Texture2D" uid="uid://dnixt7lwcofi2" path="res://Balls/Fighters/Pootis/PootisRage.png" id="14_r8ct7"]
 [ext_resource type="Texture2D" uid="uid://w3xp3yqour4s" path="res://Balls/Fighters/Pootis/PootisVS.png" id="15_lwbnw"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="15_rrlon"]
@@ -51,6 +53,7 @@
 [ext_resource type="AudioStream" uid="uid://c4mfqb7koiaa1" path="res://Sounds/operatic.wav" id="42_tmres"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="43_v8n7y"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="44_083c4"]
+[ext_resource type="Texture2D" uid="uid://q7v83pjypd0o" path="res://Balls/Fighters/Pootis/Halloween/j_p.png" id="51_hgmgn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -218,7 +221,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_c0omo")
 ball_scale = 1.5
-velocity = 200.0
+velocity = 120.0
 bounce_speed_boost = 150.0
 normalizer_speed_down = 30.0
 bounce_sfx = "res://Sounds/heavy_bounce.wav"
@@ -234,7 +237,8 @@ script = ExtResource("2_rrlon")
 [node name="Looper" type="Node" parent="MrPootisScript" unique_id=2033924576]
 unique_name_in_owner = true
 script = ExtResource("3_huhrs")
-delay_time = 6.5
+delay_time = 6.0
+added_rand_time = 1.0
 
 [node name="AfterImager" type="Node" parent="MrPootisScript" unique_id=971896381 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_ircr1")
@@ -257,7 +261,8 @@ meter_manager = NodePath("../../MeterManager")
 [node name="BounceShaker" type="Node" parent="MrPootisScript" unique_id=1133287753]
 script = ExtResource("7_jyixo")
 
-[node name="TextureRect" type="TextureRect" parent="MrPootisScript" unique_id=1030740063]
+[node name="DefaultRect" type="TextureRect" parent="MrPootisScript" unique_id=1030740063]
+unique_name_in_owner = true
 process_mode = 3
 z_index = -9
 anchors_preset = 8
@@ -265,14 +270,35 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -424.44147
-offset_top = -7162.0
-offset_right = 713.0
-offset_bottom = -1447.334
+offset_left = -366.0
+offset_top = -6926.0
+offset_right = 657.697
+offset_bottom = -2297.121
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("8_lmy5w")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("9_riju5")
+
+[node name="HalloweenRect" type="TextureRect" parent="MrPootisScript" unique_id=1180877704]
+unique_name_in_owner = true
+process_mode = 3
+z_index = -9
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -362.0
+offset_top = -7513.0
+offset_right = 672.4968
+offset_bottom = -1619.1929
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("10_xgp1h")
 expand_mode = 1
 stretch_mode = 4
 script = ExtResource("9_riju5")
@@ -284,6 +310,7 @@ ball = NodePath("..")
 scale = Vector2(0.37, 0.37)
 texture = ExtResource("9_dr71p")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("14_r6ucq"),
 "Summer": ExtResource("16_7heit")
 })
 
@@ -293,6 +320,7 @@ texture = ExtResource("13_ircr1")
 script = ExtResource("18_7heit")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("14_r6ucq"),
 "Summer": ExtResource("18_lmy5w")
 })
 
@@ -301,6 +329,9 @@ visible = false
 scale = Vector2(0.37, 0.37)
 texture = ExtResource("14_r8ct7")
 script = ExtResource("18_7heit")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("14_r6ucq")
+})
 
 [node name="Glasses" type="Node2D" parent="Visuals/Default/Grapple" unique_id=1544364902]
 visible = false
@@ -322,12 +353,16 @@ texture = ExtResource("9_dr71p")
 script = ExtResource("18_7heit")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("14_r6ucq"),
 "Summer": ExtResource("16_7heit")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 scale = Vector2(0.37, 0.37)
 texture = ExtResource("10_h4puv")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("14_r6ucq")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -418,7 +453,7 @@ texture = ExtResource("15_rrlon")
 text = "MR. POOTIS THE RED GIANT"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(444730092, 624450934) index="3" unique_id=794553254]
-text = "Hulking giant who can charge through enemies.
+text = "Hulking giant who charges.
 At full meter his next charge triggers his POOTIS BUSTER."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
@@ -435,6 +470,7 @@ value = 200.0
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("9_dr71p")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("14_r6ucq"),
 "Summer": ExtResource("18_lmy5w")
 })
 
@@ -443,6 +479,7 @@ name_sound = ExtResource("35_tmres")
 name_text = "Mr. Pootis"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Halloween": NodePath("Halloween"),
 "Summer": NodePath("Summer")
 }
 
@@ -466,14 +503,26 @@ texture = ExtResource("39_083c4")
 expand_mode = 4
 stretch_mode = 4
 
+[node name="Halloween" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=767805739]
+light_mask = 1024
+layout_mode = 0
+offset_left = -472.0
+offset_top = -272.99997
+offset_right = 320.0
+offset_bottom = 835.7999
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("51_hgmgn")
+expand_mode = 4
+stretch_mode = 4
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.049759, 0.8284559, 0.6471155, 1)
-grid_value = Vector2(-0.6758621, 0)
+modulate = Color(0.12463844, 0.78275746, 0.6294969, 1)
+grid_value = Vector2(-0.3448276, 0)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(444730092, 1935891313) index="5" unique_id=2127130666]
-offset_left = -98.0
-offset_right = -58.0
-grid_value = Vector2(-0.6758621, 0)
+offset_left = -50.0
+offset_right = -10.0
+grid_value = Vector2(-0.3448276, 0)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(444730092, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.7058824, 0.2, 0.15686275, 1)

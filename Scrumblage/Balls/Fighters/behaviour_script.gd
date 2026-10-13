@@ -19,6 +19,8 @@ func _ready():
 	sc.set_base_stat("BehaviourScript.behaviour_active",true)
 	EventManager._successfully_damaged_.connect(hit_process)
 	ball.tree_exiting.connect(clear_list)
+	if ball.is_in_group("TsumiClone"):
+		ball.skin="Default"
 	ball.set_skin.connect(update_skin)
 
 ## GOES THROUGH TREE AND REPLACE ANY TEXTURES WITH A NEW TEXTURE

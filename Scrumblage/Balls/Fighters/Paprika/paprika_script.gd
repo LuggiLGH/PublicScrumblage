@@ -35,7 +35,8 @@ func hit_process(data):
 			$"../Visuals/Default/Default".texture=load("res://Balls/Fighters/Paprika/PaprikaBald.png")
 			$"../Visuals/Hurt/Hurt".texture=load("res://Balls/Fighters/Paprika/PaprikaBaldHurt.png")
 			bald_flag=true
-			$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture=load("res://Balls/Fighters/Paprika/PaprikaBald.png")
+			if ball.is_in_group("Main"):
+				$"../StatsUI/BallStatDisplay/BattleBar/Icon".texture=load("res://Balls/Fighters/Paprika/PaprikaBald.png")
 var bald_flag=false
 
 
@@ -52,7 +53,7 @@ func duplicate_power():
 	clone.bounce_wall.connect(bounce_gain_mini.unbind(1))
 	for i in spawn_list:
 		i.get_node("ContactDamager").ignore_list=spawn_list
-	if ball.skin=="Summer":
+	if ball.skin=="Summer" and ball.is_in_group("Main"):
 		clone.get_node("ContactDamager").hurt_sfx="res://Balls/Fighters/Paprika/Gull.wav"
 	clone.get_node("HealthManager").max_health=(max(1,int(health_manager.health/2.0)))
 	clone.get_node("HealthManager").update_health(max(1,int(health_manager.health/2.0)))
@@ -64,7 +65,7 @@ func duplicate_power():
 	if bald_flag:
 		clone.get_node("Visuals").get_node("Default").get_node("Default").texture = load("res://Balls/Fighters/Paprika/PaprikalingBald.png")
 		clone.get_node("Visuals").get_node("Hurt").get_node("Hurt").texture = load("res://Balls/Fighters/Paprika/PaprikalingBald.png")
-	elif ball.skin=="Summer":
+	elif ball.skin=="Summer" and ball.is_in_group("Main"):
 		clone.get_node("Visuals").get_node("Default").get_node("Default").texture = load("res://Balls/Fighters/Paprika/Seagull_1.png")
 		clone.get_node("Visuals").get_node("Hurt").get_node("Hurt").texture = load("res://Balls/Fighters/Paprika/Seagull_1.png")
 		

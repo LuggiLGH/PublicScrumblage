@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_y5rll"]
 [ext_resource type="Script" uid="uid://b8o1uqxrgnrvd" path="res://Balls/Fighters/Hong/hong_script.gd" id="2_kdp5l"]
 [ext_resource type="AudioStream" uid="uid://drx4c2amwrwb7" path="res://Balls/Fighters/Hong/Swap.wav" id="3_1tf1u"]
-[ext_resource type="Script" uid="uid://dolosxi7fqa6q" path="res://Balls/Components/generic_cpu_particle_skin_swapper.gd" id="3_1w6dt"]
+[ext_resource type="Script" uid="uid://b28gm8hvscttw" path="res://Balls/Components/generic_cpu_particle_skin_swapper.gd" id="3_1w6dt"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_g2d6p"]
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_i5urh"]
 [ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_hs6kp"]

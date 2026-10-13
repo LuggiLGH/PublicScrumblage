@@ -1,6 +1,6 @@
 extends BehaviourScript
 @onready var hitbox = $"../Scaler/BulletHitbox"
-@onready var hit_gain: Node = $HitGain
+@onready var hit_gain: Node = %HitGain
 const VIRA_BULLET_TINY = preload("uid://ba76pwywb270r")
 
 signal connected

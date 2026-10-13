@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_nj33y"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_5ewtr"]
 [ext_resource type="Texture2D" uid="uid://7b12qxsbvuar" path="res://Balls/Fighters/Tsumi/TsumiBattleCircle.png" id="6_5ewtr"]
+[ext_resource type="Texture2D" uid="uid://dahtcaf6l6o0v" path="res://Balls/Fighters/Tsumi/TsumiHalloweenBall.png" id="6_lrx1l"]
 [ext_resource type="Texture2D" uid="uid://vrrep25pbqut" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleSummer.png" id="7_56p7p"]
 [ext_resource type="Texture2D" uid="uid://vo1tnhs6ulho" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleHurt.png" id="7_aqo68"]
 [ext_resource type="Texture2D" uid="uid://b6thlj7obwgqs" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleHurtSummer.png" id="9_niit4"]
@@ -15,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cvxnn2y42r68" path="res://Balls/Fighters/Tsumi/Sketch.png" id="11_n4k4t"]
 [ext_resource type="Texture2D" uid="uid://k6aaroaeggui" path="res://Balls/Fighters/Tsumi/SketchSpawn.png" id="12_aqo68"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_sre75"]
+[ext_resource type="Texture2D" uid="uid://cpc187ki3cset" path="res://Balls/Fighters/Tsumi/TsumiHalloweenBallHurt.png" id="13_1c4er"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_ufsib"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="15_xgtjo"]
 [ext_resource type="Texture2D" uid="uid://0i362808e4l5" path="res://Balls/Fighters/Tsumi/SketchBattleWeapon1Summer.png" id="16_8ngd8"]
@@ -29,6 +31,7 @@
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="22_nj33y"]
 [ext_resource type="AudioStream" uid="uid://clyuv7r4u70tf" path="res://Balls/Fighters/Tsumi/name_tsumi.wav" id="22_pf3nm"]
 [ext_resource type="Texture2D" uid="uid://c2vdw8kc4gxsc" path="res://Balls/Fighters/Tsumi/OCBall_Sketch_Power_Icon.png" id="25_gulf4"]
+[ext_resource type="Texture2D" uid="uid://ja3q2r4yesot" path="res://Balls/Fighters/Tsumi/SketchBattleWeapon2Halloween.png" id="25_xpdl0"]
 [ext_resource type="Texture2D" uid="uid://b68hc8nvvuhru" path="res://Balls/Fighters/Tsumi/VSART_Tsumi_Summer.png" id="28_gulf4"]
 [ext_resource type="Texture2D" uid="uid://d4ctfqkeph6d2" path="res://Balls/Fighters/Tsumi/FillerWeek/VSARTHappyTsum.png" id="29_aagkf"]
 [ext_resource type="Texture2D" uid="uid://pr6vj560o88" path="res://Balls/Fighters/Tsumi/FillerWeek/IMG_0712.jpg" id="32_fmidv"]
@@ -39,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://26wtwihu2t1v" path="res://Balls/Fighters/Tsumi/FillerWeek/HappyTsumi2.png" id="36_l41q5"]
 [ext_resource type="Shader" uid="uid://vgbgglmop75s" path="res://Balls/Fighters/Tsumi/perspective_thing.gdshader" id="36_ygbmq"]
 [ext_resource type="Texture2D" uid="uid://vitnmnufolue" path="res://Balls/Fighters/Paprika/Filler/zergpaprika_default.png" id="37_3fwdv"]
+[ext_resource type="Texture2D" uid="uid://1xccoqn4r15i" path="res://Balls/Fighters/Tsumi/TsumiHalloween.png" id="37_cb4s8"]
 [ext_resource type="AudioStream" uid="uid://rgxopo3wo75m" path="res://Balls/Fighters/Tsumi/FillerWeek/SFX/pap sound 1.mp3" id="38_r2kxh"]
 [ext_resource type="AudioStream" uid="uid://dpp8jlo55ohfd" path="res://Balls/Fighters/Tsumi/FillerWeek/SFX/Drawing Sound Effect.mp3" id="38_wxdrr"]
 [ext_resource type="AudioStream" uid="uid://bs46o0mk3em4r" path="res://Balls/Fighters/Tsumi/FillerWeek/SFX/pap sound 2.mp3" id="39_f3m5a"]
@@ -826,6 +830,7 @@ scale = Vector2(0.235, 0.235)
 texture = ExtResource("6_5ewtr")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("33_dgike"),
+"Halloween": ExtResource("6_lrx1l"),
 "Summer": ExtResource("7_56p7p")
 })
 
@@ -834,6 +839,7 @@ scale = Vector2(0.235, 0.235)
 texture = ExtResource("7_aqo68")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("36_l41q5"),
+"Halloween": ExtResource("13_1c4er"),
 "Summer": ExtResource("9_niit4")
 })
 
@@ -875,6 +881,7 @@ texture = ExtResource("11_n4k4t")
 script = ExtResource("15_xgtjo")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("25_xpdl0"),
 "Summer": ExtResource("16_8ngd8")
 })
 
@@ -889,6 +896,7 @@ script = ExtResource("15_xgtjo")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("34_3te46"),
+"Halloween": ExtResource("25_xpdl0"),
 "Summer": ExtResource("18_8ngd8")
 })
 
@@ -936,7 +944,9 @@ text = "Brodtsumi"
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(824293210, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_5ewtr")
+stretch_mode = 4
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("6_lrx1l"),
 "Summer": ExtResource("7_56p7p")
 })
 
@@ -965,6 +975,7 @@ name_text = "Tsumi"
 splasharts = {
 "Default": NodePath("TextureRect"),
 "Filler": NodePath("FillerRect"),
+"Halloween": NodePath("HalloweenRect"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -996,6 +1007,18 @@ offset_right = 546.0
 offset_bottom = 1001.0
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("29_aagkf")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=217146213]
+light_mask = 1024
+layout_mode = 0
+offset_left = -454.0
+offset_top = -399.0
+offset_right = 546.0
+offset_bottom = 1001.0
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("37_cb4s8")
 expand_mode = 4
 stretch_mode = 4
 
@@ -1032,6 +1055,7 @@ ball = NodePath("..")
 
 [node name="Cutscene" type="CanvasLayer" parent="." unique_id=524747160]
 layer = 0
+visible = false
 
 [node name="Control" type="Control" parent="Cutscene" unique_id=2040994531]
 layout_mode = 3
@@ -1141,7 +1165,7 @@ anchor_bottom = 1.0
 offset_left = -150.0
 offset_top = 586.0
 offset_right = 1410.0
-offset_bottom = 1346.0022
+offset_bottom = 1346.0018
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)

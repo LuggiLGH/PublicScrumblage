@@ -46,16 +46,17 @@ func _ready():
 	
 	var gradient_chosen = default_gradient
 	
-	if ball.skin == "Summer":
-		after_images.texture = hydra_image
-		gradient_chosen = summer_gradient
-	elif ball.skin == "Halloween":
-		after_images.texture = HELLDRAGON_AFTERIMAGE
-		gradient_chosen = halloween_gradient
-	
-	if ball.get_root_creator().is_in_group("Super"):
-		gradient_chosen = default_gradient
-		after_images.texture = DRAGON_LIGHTNING_AFTERIMAGE
+	if ball.creator_ball.is_in_group("Main"):
+		if ball.skin == "Summer":
+			after_images.texture = hydra_image
+			gradient_chosen = summer_gradient
+		elif ball.skin == "Halloween":
+			after_images.texture = HELLDRAGON_AFTERIMAGE
+			gradient_chosen = halloween_gradient
+		
+		if ball.get_root_creator().is_in_group("Super"):
+			gradient_chosen = default_gradient
+			after_images.texture = DRAGON_LIGHTNING_AFTERIMAGE
 	
 	var gradient : Gradient = Gradient.new()
 	gradient.offsets = gradient_chosen.keys()

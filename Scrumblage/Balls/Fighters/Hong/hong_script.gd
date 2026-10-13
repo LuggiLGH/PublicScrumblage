@@ -35,10 +35,9 @@ func update_skin():
 		%Spear.scale = Vector2(-0.491,0.491)
 		%Spear.flip_h = true
 		
-		%Kanobo.rotation_degrees = 245.7
 		%Kanobo.position = Vector2(59.323,-38.365)
 		
-		%RockSpawn.texture=load("")
+		%RockSpawn.texture=load("res://Balls/Fighters/Hong/Halloween/mako_ball.png")
 		%TFlash.texture=load("res://Balls/Fighters/Hong/Halloween/hong_halloween_ball_transform.png")
 		%TFlash2.texture=load("res://Balls/Fighters/Hong/Halloween/hong_halloween_ball_transform.png")
 	elif ball.skin == "Filler":
@@ -296,7 +295,7 @@ func _physics_process(delta):
 	
 	if odachi_timer>0.0:
 		odachiout = -20
-		sc.set_base_stat("Hitbox.tick_wait",lerpf(0.3,0.1,clampf(1.0-odachi_timer/1.0,0.0,1.0)))
+		sc.set_base_stat("Hitbox.tick_wait",lerpf(0.2,0.1,clampf(1.0-odachi_timer/1.0,0.0,1.0)))
 		odachi_timer-=delta
 		%OdachiUnsheathed.visible = true
 		%OdachiIdle.visible = false

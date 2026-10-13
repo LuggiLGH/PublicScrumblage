@@ -6,11 +6,14 @@ extends BehaviourScript
 var charging:bool=false
 
 func _ready() -> void:
-	
 	super()
 	looper.trigger.connect(charge)
 	ball.bounce_wall.connect(slam_check)
 	EventManager.critter.connect(crit_check)
+	if ball.skin=="Halloween":
+		$"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description".text=". . ."
+		%DefaultRect.visible=false
+		%HalloweenRect.visible=true
 
 func crit_check(vall):
 	if vall==ball and charging:
@@ -19,23 +22,22 @@ func crit_check(vall):
 var charge_time:float=0.0
 var can_crit:bool=true
 
-var extra_gain = 0.75
-var bonus_h_gain = 1.2
+var extra_gain = 0.65
+var bonus_h_gain = 0.5
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
 	if !charging:
-		print(%Looper.progress_scale())
-		sc.set_base_stat("HitProcessor.damage_scale",lerpf(1.0,charge_resist,1.0-%HealthManager.health_scale()))
-	%MeterAutogain.gain_rate = 1.5 + extra_gain*(1.0-%HealthManager.health_scale())
-	%GainHurt.multiplier = 1.2 + bonus_h_gain * (1.0-%HealthManager.health_scale())
+		sc.set_base_stat("HitProcessor.damage_scale",lerpf(1.0,0.5,1.0-%HealthManager.health_scale()))
+	%MeterAutogain.gain_rate = 1.3 + extra_gain*(1.0-%HealthManager.health_scale())
+	%GainHurt.multiplier = 1 + bonus_h_gain * (1.0-%HealthManager.health_scale())
 	if charging:
 		sc.set_base_stat("Ball.bounce_speed_boost",ball.get_velocity().length())
 		if !super_charging:
-			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,0.8)))
-			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,0.8)))
+			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1.2)))
+			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.2)))
 			if can_crit:
-				sc.set_base_stat("ContactDamager.crit_chance",lerpf(0.1,crit_rate,pow(ball.get_velocity().length()/charge_velo,2)))
+				sc.set_base_stat("ContactDamager.crit_chance",lerpf(0.1,crit_rate,pow(ball.get_velocity().length()/charge_velo,1.7)))
 			else:
 				sc.set_base_stat("ContactDamager.crit_chance",0)
 		else:
@@ -43,7 +45,7 @@ func _physics_process(delta: float) -> void:
 			sc.set_base_stat("ContactDamager.knockback",1)
 			sc.set_base_stat("ContactDamager.crit_chance",0)
 		charge_time+=delta
-		if ball.get_velocity().length()<80 and charge_time>0.15 or charge_time > 2:
+		if ball.get_velocity().length()<200 and charge_time>0.15 or charge_time > 2:
 			uncharge()
 	else:
 		if boom_value < 1:
@@ -57,11 +59,11 @@ func _physics_process(delta: float) -> void:
 			super_boom.active=false
 var boom_dmg = 8
 var charge_dmg = 10
-var charge_velo = 1800
+var charge_velo = 1700
 var charge_knockback = 600
-var crit_rate = 0.3
+var crit_rate = 0.35
 
-var charge_resist=0.5
+
 func hit_process(data):
 	var attacker=data["ATTACKER"]
 	var victim = data["VICTIM"]
@@ -81,7 +83,6 @@ var grappling
 
 func clear_grapple():
 	super_boom.active=false
-	super_boom.ignore_list.clear()
 	looper.active=true
 	ball.remove_from_group("AntiGrapple")
 	ball.remove_from_group("AntiStatus")
@@ -93,10 +94,14 @@ func clear_grapple():
 	after_imager.active=false
 	sc.set_base_stat("Ball.gravity_scale",0.0)
 	grappling=null
+	
+	ball.remove_from_group("IsGrappling")
 	sc.set_base_stat("Mood.disabled",false)
 	await get_tree().physics_frame
 	
 	await delay(0.12)
+	
+	super_boom.ignore_list.clear()
 	sc.set_base_stat("HitProcessor.immune",false)
 
 @onready var grapple_transform: RemoteTransform2D =$"../GrappleTransform"
@@ -108,7 +113,7 @@ signal grapple_signal
 func grapple(victim):
 	if grappling!=null:
 		return
-	super_boom.ignore_list.append(victim)
+	super_boom.ignore_tick[victim]=2
 	grapple_signal.emit()
 	looper.active=false
 	looper.timer=0.0
@@ -117,6 +122,7 @@ func grapple(victim):
 	ball.add_to_group("AntiStatus")
 	uncharge()
 	
+	ball.add_to_group("IsGrappling")
 	after_imager.active=true
 	grappling=victim
 	grappling.tree_exiting.connect(clear_grapple)
@@ -132,11 +138,12 @@ func grapple(victim):
 	sc.set_base_stat("Ball.mass",999)
 	EventManager.special_move(ball,null,"res://Balls/Fighters/Pootis/muscle power.mp3")
 	pootis_point.start()
+	
+	sc.set_base_stat("Ball.velocity",0)
 	ball.set_velocity(ball.get_velocity().normalized())
 	default.set_visual("GrappleTaunt")
 	
-	$TextureRect.global_position.y = -6512.0 + ball.global_position.y - 450
-	
+
 	
 	await pootis_point.finish
 	ball.set_collision_mask_value(5,false)
@@ -274,7 +281,6 @@ func charge():
 		
 		sc.set_base_stat("HitProcessor.immune",true)
 	else:
-		sc.set_base_stat("HitProcessor.damage_scale",charge_resist)
 		charge_signal.emit()
 		$AfterImager.delay = 0.03
 		$AfterImager.duration = 0.25
@@ -304,7 +310,7 @@ func uncharge():
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Ball.normalizer_speed_down",30)
 	sc.set_base_stat("HitProcessor.knockback_scale",1.0)
-	sc.set_base_stat("Ball.velocity",200)
+	sc.set_base_stat("Ball.velocity",120)
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",150)
 	after_imager.active=false

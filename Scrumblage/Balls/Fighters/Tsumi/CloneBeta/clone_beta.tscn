@@ -42,7 +42,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_dgawn")
 ball_scale = 1.04
-groups = Array[String](["Minion"])
+groups = Array[String](["Minion", "TsumiClone"])
 velocity = 360.0
 
 [node name="ContactDamage" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]

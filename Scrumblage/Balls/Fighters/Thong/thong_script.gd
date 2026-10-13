@@ -38,7 +38,8 @@ func kiss(b:BallBodyBase):
 	kiss_cd=2.0
 	default.set_visual("Kiss")
 	HitstopManager.set_histop(0.2)
-	if ball.skin=="Halloween":
+	
+	if ball.skin=="Halloween" and ball.is_in_group("Main"):
 		SoundQueue.play("res://Balls/Fighters/Thong/Halloween/TetoChuu.wav",1,0.7)
 		
 	else:

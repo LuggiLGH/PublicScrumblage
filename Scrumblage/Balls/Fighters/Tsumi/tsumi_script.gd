@@ -56,6 +56,15 @@ func _ready():
 	else:
 		$"../Cutscene".visible = false
 	
+	await get_tree().process_frame
+	
+	match ball.skin:
+		"Halloween":
+			$"../Visuals/Default/Default".offset.y = -85
+			$"../Visuals/Hurt/Hurt".offset.y = -85
+			$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".position = Vector2(-17.0, -21.0)
+			$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".scale = Vector2(1.08, 1.08)
+	
 	await EventManager.round_start
 	if ball.skin == "Filler" && closest_opponent.name == "PaprikaBall":
 		MusicManager.pause_music()
@@ -122,7 +131,12 @@ func summon_stuff():
 	meter_manager.clear_meter()
 	weapon.visible=false
 	weapon_spawn.visible=true
-	SoundQueue.play("res://Sounds/pencil-writing-fx_B_minor.wav",1,1.5)
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("res://Balls/Fighters/Tsumi/scribblenaut sound.mp3",1,1.5)
+		_: #for context the underscore is the value by default if match doesnt find anything,,, pretty handy yippee!!!!
+			SoundQueue.play("res://Sounds/pencil-writing-fx_B_minor.wav",1,1.5)
+		
 	await delay(1.2)
 	sc.set_base_stat("Ball.velocity",600)
 	sc.set_base_stat("Rotater.locked",false)

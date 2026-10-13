@@ -65,7 +65,6 @@ func ability():
 			#ball.set_collision_mask_value(5,false)
 			#ball.set_collision_layer_value(1,true)
 			ball.bouncable=false
-		SoundQueue.play("res://Balls/Fighters/Beta/Filler/whatsapp.ogg")
 		default.set_visual("Rampage")
 		ball.bounce_sfx = "res://Sounds/heavy_bounce.wav"
 		active=true

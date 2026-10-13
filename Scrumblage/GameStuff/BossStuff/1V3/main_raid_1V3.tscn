@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
 [ext_resource type="PackedScene" uid="uid://8kj8m45juyov" path="res://Balls/Bosses/Vira/bossball_vira.tscn" id="2_0so2k"]
-[ext_resource type="PackedScene" uid="uid://c1brlbs5mrdl0" path="res://Balls/Fighters/Hyla/ball_hyla.tscn" id="3_0so2k"]
-[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="4_jttai"]
+[ext_resource type="PackedScene" uid="uid://b778wxqdi2emx" path="res://Balls/Fighters/Tsumi/ball_tsumi.tscn" id="3_0so2k"]
+[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="4_jttai"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_wcdm5"]
-[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="5_xpk01"]
+[ext_resource type="PackedScene" uid="uid://d22t6qhvrlu8d" path="res://Balls/Fighters/Aonani/ball_aonani.tscn" id="5_xpk01"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_jttai"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_urx6i"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="7_o44fx"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="9_ow7tr"]
 [ext_resource type="Texture2D" uid="uid://dl262cyh6jwor" path="res://Assets/temp/export222.png" id="11_urx6i"]
 [ext_resource type="PackedScene" uid="uid://coks0d6e4j1vb" path="res://GameStuff/BossStuff/1V3/VSRaid.tscn" id="12_sfphy"]
+[ext_resource type="Texture2D" uid="uid://d056ngjy56rf3" path="res://GameStuff/Halloween_Assets/Halloween.png" id="14_jttai"]
 [ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="16_0so2k"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="20_axve2"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="21_umjpw"]
@@ -140,6 +141,15 @@ offset_right = 1547.0
 offset_bottom = 965.0
 texture = ExtResource("11_urx6i")
 expand_mode = 1
+
+[node name="HalloweenBackground3" type="TextureRect" parent="Arena" unique_id=504529632]
+light_mask = 32
+z_index = -5
+offset_left = -773.0
+offset_top = -651.0
+offset_right = 774.0
+offset_bottom = 314.0
+texture = ExtResource("14_jttai")
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
 position = Vector2(-63.25, -1171)

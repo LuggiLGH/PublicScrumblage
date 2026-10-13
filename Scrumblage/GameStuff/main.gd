@@ -175,6 +175,7 @@ func intro_sequence():
 
 func winner_display():
 	
+	
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	if arts[0].alignment_chart:
 		arts[0].alignment_chart.visible=false
@@ -189,6 +190,11 @@ func winner_display():
 	
 	await get_tree().create_timer(0.8).timeout
 	EventManager.win_stinger()
+	
+	var t=create_tween()
+	t.tween_property($Arena/HalloweenBackground3,"modulate:a",0,1)
+	
+	
 	await get_tree().create_timer(2.65).timeout
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)

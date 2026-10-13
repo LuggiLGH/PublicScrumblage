@@ -107,7 +107,7 @@ func _physics_process(delta):
 			sc.set_base_stat("Rotater.bounce_spin_boost", max(0.1,rot_spin*(1.0-scale_val())))
 			sc.set_base_stat("Rotater.rotation_rate", max(0.05,base_rotation*(1.0-scale_val())))
 		meter_manager.lose_meter(1.5*delta)
-		if ball.skin == "Halloween":
+		if ball.skin == "Halloween" and ball.creator_ball.is_in_group("Main"):
 			weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color(1.102, 1.977, 2.173, 1.0),0.75*(meter_manager.meter/meter_manager.max_meter))
 		else:
 			weapon_flipper.modulate=Color(1.0, 1.0, 1.0, 1.0).lerp(Color("fc835b"),0.75*(meter_manager.meter/meter_manager.max_meter))

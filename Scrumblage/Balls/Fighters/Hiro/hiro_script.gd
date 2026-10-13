@@ -17,7 +17,8 @@ var fb_dmg = 4
 
 func _ready():
 	super()
-	$"../StatsUI/BallStatDisplay/Box/DescriptionBox/Description".text = "Levels-up from fighting.\nReaching LV.3 crafts his SAINTLY SWORD!"
+	if ball.skin=="Halloween":
+		$"../StatsUI/BallStatDisplay/Box/DescriptionBox/Description".text = "Levels-up from fighting.\nReaching LV.3 crafts his SAINTLY SWORD!"
 	sc = ball.stat_controller
 	clash_bouncer.clash.connect(mid_gain)
 	$Looper.trigger.connect(fire_ball_cast)
@@ -51,7 +52,7 @@ func fhit(amt: float, fball):
 		meter_manager.gain_meter(amt * level_scaler())
 
 func fire_ball_cast():
-	match Global.skin_mode:
+	match ball.skin:
 		"_":
 			SoundQueue.play("uid://dad3gtp6cruwj",1,1) ##FIREBALL SOUND
 		"Halloween":

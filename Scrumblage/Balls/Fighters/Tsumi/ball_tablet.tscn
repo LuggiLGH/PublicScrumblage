@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_cu6rl"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="3_lrndr"]
 [ext_resource type="Texture2D" uid="uid://cy3pxkt4n8cet" path="res://Balls/Fighters/Tsumi/TabletBattleCircle.png" id="5_imaar"]
+[ext_resource type="Texture2D" uid="uid://cwtw8rkfyuyo6" path="res://Balls/Fighters/Tsumi/TabletBattleCircleHalloween.png" id="5_kkq2m"]
 [ext_resource type="LabelSettings" uid="uid://csb72d6nhvsbf" path="res://Fonts/SketchFont.tres" id="6_kkq2m"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_r56ly"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_l701y"]
@@ -60,11 +61,17 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 scale = Vector2(0.23, 0.23)
-texture = ExtResource("5_imaar")
+texture = ExtResource("5_kkq2m")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("5_kkq2m")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 scale = Vector2(0.23, 0.23)
 texture = ExtResource("5_imaar")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("5_kkq2m")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 label_settings = ExtResource("6_kkq2m")

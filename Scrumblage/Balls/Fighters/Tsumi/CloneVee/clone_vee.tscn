@@ -109,7 +109,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_xaxfc")
 ball_scale = 0.8
-groups = Array[String](["Minion"])
+groups = Array[String](["Minion", "TsumiClone"])
 bounce_speed_boost = 360.0
 
 [node name="VeeScript" type="Node" parent="." unique_id=815719418]

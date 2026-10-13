@@ -76,17 +76,17 @@ func _ready():
 	sigil_b.scale.y = 0.0
 	
 	await delay(0.1)
-	
-	if ball.skin == "Summer" and description:
-		description.text =  "\"Aren't we here to relax...?!\""
-		$"../Visuals/ShadowAfterImage".texture = preload("uid://bemi784pmetxc")
-		selected_sigil_color = skin_sigil_colors[1]
-	elif ball.skin == "Halloween" && description:
-		description.text = "\"Judgement is upon you. (...rad.)\""
-		$"../Visuals/ShadowAfterImage".texture = preload("uid://b1wf51u0ysm2u")
-		selected_sigil_color = skin_sigil_colors[2]
-	elif ball.skin == "Filler":
-		$"../Visuals/ShadowAfterImage".texture = preload("uid://gl4umo7liy26")
+	if ball.is_in_group("Main"):
+		if ball.skin == "Summer" and description:
+			description.text =  "\"Aren't we here to relax...?!\""
+			$"../Visuals/ShadowAfterImage".texture = preload("uid://bemi784pmetxc")
+			selected_sigil_color = skin_sigil_colors[1]
+		elif ball.skin == "Halloween" && description:
+			description.text = "\"Judgement is upon you. (...rad.)\""
+			$"../Visuals/ShadowAfterImage".texture = preload("uid://b1wf51u0ysm2u")
+			selected_sigil_color = skin_sigil_colors[2]
+		elif ball.skin == "Filler":
+			$"../Visuals/ShadowAfterImage".texture = preload("uid://gl4umo7liy26")
 	
 	if ball.is_in_group("Super"):
 		selected_sigil_color = skin_sigil_colors[0]

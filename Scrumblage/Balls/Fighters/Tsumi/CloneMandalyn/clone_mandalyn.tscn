@@ -53,7 +53,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_3ehy6")
 ball_scale = 0.8
-groups = Array[String](["Minion"])
+groups = Array[String](["Minion", "TsumiClone"])
 
 [node name="MandalynScript" type="Node" parent="." unique_id=1366621914]
 script = ExtResource("2_ba551")

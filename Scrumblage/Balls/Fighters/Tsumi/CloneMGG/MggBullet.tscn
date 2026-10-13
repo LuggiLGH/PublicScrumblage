@@ -52,7 +52,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_vsf11")
-groups = Array[String](["Projectile"])
+groups = Array[String](["Projectile", "TsumiClone"])
 velocity = 4000.0
 bounce_speed_boost = 0.0
 normalizer_speed_up = 500.0
@@ -73,7 +73,7 @@ process_material = SubResource("ParticleProcessMaterial_yeiif")
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-type = Array[String](["Projectile"])
+type = ["Projectile"]
 
 [node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_jx15x")

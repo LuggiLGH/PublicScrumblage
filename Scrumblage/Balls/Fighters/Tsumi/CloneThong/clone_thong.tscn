@@ -43,7 +43,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_dabig")
 ball_scale = 0.8
-groups = Array[String](["Minion"])
+groups = Array[String](["Minion", "TsumiClone"])
 velocity = 500.0
 bounce_speed_boost = 240.0
 

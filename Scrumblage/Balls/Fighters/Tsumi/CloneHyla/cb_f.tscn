@@ -27,7 +27,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_tcdc3")
 ball_scale = 0.46
-groups = Array[String](["Minion"])
+groups = Array[String](["Minion", "TsumiClone"])
 auto_cleave = true
 
 [node name="FroggyScript" type="Node" parent="." unique_id=1420519338]

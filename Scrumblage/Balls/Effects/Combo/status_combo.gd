@@ -17,6 +17,7 @@ var resetter :float=40
 var combo_extend=0.0
 var combo_length=0.12
 var max_level=5
+var recent_rank_up:float=0
 
 func _ready() -> void:
 	for i in range(max_level):
@@ -27,8 +28,7 @@ func gain_progress(value):
 	value-=(0.85*value*pow(clamp(current_rank,0,5)/5.0,2))
 	#print(value)
 	
-	print(value)
-	combo_extend=combo_length
+	combo_extend=max(combo_extend,combo_extend+combo_length)
 	progress=min(progress+value,100)
 	var prev_rank=current_rank
 	if current_rank<max_level:
@@ -95,35 +95,34 @@ func update_rank_symbol():
 	match current_rank:
 		1:
 			rank_d.visible=true
-			
 			rank_s.visible=false
 			rank_a.visible=false
 			rank_b.visible=false
 			rank_c.visible=false
 		2:
+			combo_extend=combo_length*1
 			rank_c.visible=true
-			
 			rank_s.visible=false
 			rank_a.visible=false
 			rank_b.visible=false
 			rank_d.visible=false
 		3:
+			combo_extend=combo_length*2
 			rank_b.visible=true
-			
 			rank_s.visible=false
 			rank_a.visible=false
 			rank_c.visible=false
 			rank_d.visible=false
 		4:
+			combo_extend=combo_length*6
 			rank_a.visible=true
-			
 			rank_s.visible=false
 			rank_b.visible=false
 			rank_c.visible=false
 			rank_d.visible=false
 		5:
+			combo_extend=combo_length*10
 			rank_s.visible=true
-			
 			rank_a.visible=false
 			rank_b.visible=false
 			rank_c.visible=false
@@ -160,6 +159,7 @@ func _physics_process(delta):
 		return
 	for i in sound_name_list.keys():
 		sound_name_list[i]+=delta
+	
 	lose_progress((0.5+30*pow(clamp(current_rank,0,5)/5.0,1.8))*delta)
 
 func _process(delta):

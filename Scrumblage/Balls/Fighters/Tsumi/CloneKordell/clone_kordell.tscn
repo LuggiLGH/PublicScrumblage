@@ -34,7 +34,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_i7r8c")
 ball_scale = 0.9
-groups = Array[String](["Minion"])
+groups = Array[String](["Minion", "TsumiClone"])
 velocity = 900.0
 
 [node name="Ability" type="Node" parent="." unique_id=443599600]

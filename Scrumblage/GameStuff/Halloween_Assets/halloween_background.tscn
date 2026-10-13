@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cmnd5u8qapp2m"]
 
-[ext_resource type="Texture2D" uid="uid://d056ngjy56rf3" path="res://GameStuff/Halloween_Assets/Halloween.png" id="1_s0hvb"]
+[ext_resource type="Texture2D" uid="uid://cc4njb44pb6rx" path="res://GameStuff/Halloween_Assets/Halloween2.png" id="1_tdwtx"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="2_fg86n"]
 [ext_resource type="Texture2D" uid="uid://bdvptk7kwo68b" path="res://GameStuff/Halloween_Assets/BatSprites.png" id="3_4be4w"]
 
@@ -22,7 +22,7 @@ offset_left = 40.0
 offset_top = 109.92363
 offset_right = 1160.0
 offset_bottom = 812.92365
-texture = ExtResource("1_s0hvb")
+texture = ExtResource("1_tdwtx")
 script = ExtResource("2_fg86n")
 
 [node name="Bats" type="CPUParticles2D" parent="." unique_id=214396129]
