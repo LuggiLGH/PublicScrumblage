@@ -19,7 +19,9 @@ func sfx1():
 	SoundQueue.play("res://Balls/Fighters/Howa/industrial-drum-thin-plate_G_minor.wav")
 	
 func sfx2():
-	SoundQueue.play("res://Balls/Fighters/Howa/synth-pluck-dark.wav")
+		SoundQueue.play("res://Balls/Fighters/Howa/glove pull.wav")
+		
+		SoundQueue.play("res://Balls/Fighters/Howa/synth-pluck-dark.wav")
 	
 @onready var weapon_hitbox: Hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 @onready var ability_sword: Sprite2D = $"../Rotater/WeaponHolder2/AbilitySword"
@@ -33,7 +35,11 @@ func gravity_grab():
 	
 	if ability_active:
 		return
-	animation_player.play("Pull")
+	if ball.skin=="Halloween":
+		animation_player.play("HalloweenPull")
+	
+	else:
+		animation_player.play("Pull")
 
 func tug_guy():
 	health_manager.add_armor(1)

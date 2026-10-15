@@ -6,10 +6,13 @@ extends VSBase
 @export_category("CHARACTERS")
 @export var b1_extra_lives:int=1
 @export var ball1a_res: Resource
+@export var skin_name_b1: String = ""
 @export var b2_extra_lives:int=1
 @export var ball1b_res: Resource
+@export var skin_name_b2: String = ""
 @export var b3_extra_lives:int=1
 @export var ball1c_res: Resource
+@export var skin_name_b3: String = ""
 
 var raid_team : TeamRaid_1v3
 
@@ -123,6 +126,7 @@ func setup_team():
 	if ball1a_res:
 		var b = ball1a_res.instantiate()
 		b.global_position = spawnpos_1a.global_position
+		b.skin=skin_name_b1 if skin_name_b1!="" else Global.skin_mode
 		add_child(b)
 		b.set_team(1)
 		p1a["BALL"] = b
@@ -139,6 +143,8 @@ func setup_team():
 			b.global_position = spawnpos_1b.global_position
 		else:
 			b.global_position = spawnpos_1a.global_position
+		
+		b.skin=skin_name_b2 if skin_name_b2!="" else Global.skin_mode
 		add_child(b)
 		b.set_team(1)
 		p1b["BALL"] = b
@@ -151,6 +157,7 @@ func setup_team():
 	if ball1c_res:
 		var b = ball1c_res.instantiate()
 		b.global_position = spawnpos_1c.global_position
+		b.skin=skin_name_b3 if skin_name_b3!="" else Global.skin_mode
 		add_child(b)
 		b.set_team(1)
 		p1c["BALL"] = b

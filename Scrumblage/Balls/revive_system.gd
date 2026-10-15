@@ -35,6 +35,7 @@ func _physics_process(delta: float) -> void:
 		respawn_value+=plus * delta * player_assist_rate
 		if respawn_value>=100:
 			ball.revive_function()
+			await get_tree().process_frame
 			queue_free()
 	if respawn_value>=100:
 		$Heart.visible=true

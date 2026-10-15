@@ -1273,8 +1273,6 @@ process_material = SubResource("ParticleProcessMaterial_yeiif")
 
 [node name="ViraScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_oaiha")
-hasIntro = null
-behaviour_active = null
 
 [node name="GainHit" type="Node" parent="ViraScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
 unique_name_in_owner = true
@@ -1591,7 +1589,7 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("16_yv23t")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 500.0
+max_health = 450.0
 
 [node name="CustomDeath" type="Node" parent="HealthManager" unique_id=1929736585]
 script = ExtResource("32_w8oxe")
@@ -2003,6 +2001,7 @@ libraries/ = SubResource("AnimationLibrary_7x6vj")
 
 [node name="ColorRect" type="ColorRect" parent="VIRASpawnAnim" unique_id=1223272776]
 modulate = Color(1, 1, 1, 0)
+z_index = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -13,7 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://di7ewjl3pwb32" path="res://Balls/Fighters/Howa/ring.png" id="9_evulv"]
 [ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="10_gsqmt"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="12_afeb8"]
+[ext_resource type="Texture2D" uid="uid://btfeew64ar4h3" path="res://Balls/Fighters/Howa/Halloween/Illustration.png" id="12_elvox"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="13_17rlk"]
+[ext_resource type="Texture2D" uid="uid://chqsra1h580fu" path="res://Balls/Fighters/Howa/Halloween/4.png" id="13_105rg"]
 [ext_resource type="Texture2D" uid="uid://c4yduhv4n5rn4" path="res://Balls/Fighters/Howa/ultimate.png" id="13_811eu"]
 [ext_resource type="Texture2D" uid="uid://btx23xe8lew8l" path="res://Balls/Fighters/Howa/hurt.png" id="13_cyc52"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="14_4kaog"]
@@ -22,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="15_ljq2u"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="16_njhbm"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="17_15o38"]
+[ext_resource type="Texture2D" uid="uid://cf4g300tbmow4" path="res://Balls/Fighters/Howa/Halloween/1.png" id="17_afeb8"]
 [ext_resource type="Texture2D" uid="uid://ft1qxtmkn25" path="res://Balls/Fighters/Howa/level3.png" id="18_fvcin"]
 [ext_resource type="Texture2D" uid="uid://dxvt0x4e03gf0" path="res://Balls/Fighters/Howa/super_sword.png" id="19_a0u2y"]
 [ext_resource type="Texture2D" uid="uid://c4h6dt6brmp10" path="res://Balls/Fighters/Howa/level2.png" id="19_evulv"]
@@ -37,6 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://dodxag6gj8fdk" path="res://Balls/Fighters/Howa/soul.png" id="34_4kaog"]
 [ext_resource type="Texture2D" uid="uid://d0m52ck0im41a" path="res://Balls/Fighters/Howa/portrait.png" id="34_8uvd5"]
 [ext_resource type="AudioStream" uid="uid://cm5jbrf4arahs" path="res://Balls/Fighters/Howa/name_howa.wav" id="35_811eu"]
+[ext_resource type="Texture2D" uid="uid://dvmmusdp3sacm" path="res://Balls/Fighters/Howa/Halloween/vs.png" id="39_5i2fx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -73,6 +77,64 @@ scale_min = 0.39999998
 scale_max = 0.59999996
 scale_curve = SubResource("CurveTexture_8uvd5")
 color_ramp = SubResource("GradientTexture1D_8uvd5")
+
+[sub_resource type="Animation" id="Animation_17rlk"]
+resource_name = "HalloweenPull"
+length = 1.3333375
+step = 0.041666668
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../HowaScript")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.33333334, 0.5416667, 0.5833333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"sfx1"
+}, {
+"args": [],
+"method": &"sfx2"
+}, {
+"args": [],
+"method": &"tug_guy"
+}]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Visuals/HalloweenArms:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.041666668, 0.08570472, 0.1, -0.12500001, 0, 0.08333331, 1.399422, 0.65431833, -0.16666675, 0.116140574, 0.25, -0.3018228, 0, -0.041666746, 0.14169623, 0.125, -0.045711942),
+"times": PackedFloat32Array(0, 0.33333334, 1, 1.3333334)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../Visuals/HalloweenArms:scale:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.24999997, 0.5311121, 1, -0.12500417, 0.09474063, 0.25, 0),
+"times": PackedFloat32Array(0, 0.33333334, 1.3333375)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Visuals/HalloweenArms:scale:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.24999997, 0.5311121, 1, -0.16667092, 0.100558996, 0.25, 0),
+"times": PackedFloat32Array(0, 0.33333334, 1.3333375)
+}
 
 [sub_resource type="Animation" id="Animation_8uvd5"]
 resource_name = "Pull"
@@ -281,9 +343,43 @@ tracks/7/keys = {
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../../Visuals/HalloweenArms:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../../Visuals/HalloweenArms:scale:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../../Visuals/HalloweenArms:scale:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4kaog"]
 _data = {
+&"HalloweenPull": SubResource("Animation_17rlk"),
 &"Pull": SubResource("Animation_8uvd5"),
 &"RESET": SubResource("Animation_811eu")
 }
@@ -425,12 +521,26 @@ texture = ExtResource("9_cyc52")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_4kaog")]
 ball = NodePath("..")
 
-[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+[node name="HalloweenArms" type="Node2D" parent="Visuals" unique_id=335271363]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/HalloweenArms" unique_id=1814654575]
+position = Vector2(-120, -105)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_elvox")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals/HalloweenArms" unique_id=709157170]
+position = Vector2(120, -98)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("12_elvox")
+
+[node name="TeamColor" parent="Visuals" index="1" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_b6jna")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("13_105rg"),
 "Summer": SubResource("CompressedTexture2D_w1lii")
 })
 
@@ -441,6 +551,7 @@ texture = ExtResource("13_811eu")
 script = ExtResource("14_4kaog")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("17_afeb8"),
 "Summer": SubResource("CompressedTexture2D_w1lii")
 })
 
@@ -450,7 +561,7 @@ dict_skin = Dictionary[String, Texture]({
 "Summer": SubResource("CompressedTexture2D_rby1w")
 })
 
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
 [node name="DangerZone" type="Area2D" parent="Visuals" unique_id=582910824]
@@ -461,6 +572,7 @@ collision_mask = 16
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/DangerZone" unique_id=1303740530]
 shape = SubResource("CircleShape2D_rby1w")
 debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
+metadata/_edit_lock_ = true
 
 [node name="DottedLines" type="Sprite2D" parent="Visuals/DangerZone" unique_id=414923058]
 modulate = Color(1, 1, 1, 0.32941177)
@@ -476,6 +588,7 @@ ball = NodePath("../../../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = SubResource("CircleShape2D_0xm2m")
+metadata/_edit_lock_ = true
 
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_afeb8")
@@ -623,6 +736,7 @@ directional_strength = 0.5
 self_knockback = 0.0
 crit_chance = 0.03
 hitstop_scale = 0.0
+hurt_sfx = "res://Balls/Fighters/Howa/Magic hit.wav"
 stat_name = "HitboxDamagerSoul"
 
 [node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("24_tapha")]
@@ -657,6 +771,7 @@ text = "PinkyBowTie"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_b6jna")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("13_105rg"),
 "Summer": SubResource("CompressedTexture2D_w1lii")
 })
 
@@ -693,7 +808,8 @@ offset_bottom = -26.0
 name_sound = ExtResource("35_811eu")
 name_text = "Howa"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("HalloweenRect")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -703,6 +819,18 @@ offset_right = 583.00006
 offset_bottom = 1140.0588
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("34_8uvd5")
+
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=132844544]
+light_mask = 33792
+layout_mode = 0
+offset_left = -470.99988
+offset_top = -327.0
+offset_right = 629.0001
+offset_bottom = 1140.0588
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("39_5i2fx")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.05224532, 0.8269385, 0.6465305, 1)

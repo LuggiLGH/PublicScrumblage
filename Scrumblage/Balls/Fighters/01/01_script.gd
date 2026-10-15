@@ -481,9 +481,10 @@ func hit_process(data:Dictionary):
 	
 	if victim == ball:
 		if dmg >= %HealthManager.health:
-			var randomVA = death_va.pick_random()
-			await get_tree().create_timer(0.2).timeout
-			SoundQueue.play(randomVA)
+			if ball.skin=="Halloween":
+				var randomVA = death_va.pick_random()
+				await get_tree().create_timer(0.2).timeout
+				SoundQueue.play(randomVA)
 		if data["TYPE"].has("STATUS_EFFECT"):
 			return
 		if charging:

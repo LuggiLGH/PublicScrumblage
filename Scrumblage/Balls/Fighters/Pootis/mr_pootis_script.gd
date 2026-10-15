@@ -32,12 +32,12 @@ func _physics_process(delta: float) -> void:
 	%MeterAutogain.gain_rate = 1.3 + extra_gain*(1.0-%HealthManager.health_scale())
 	%GainHurt.multiplier = 1 + bonus_h_gain * (1.0-%HealthManager.health_scale())
 	if charging:
-		sc.set_base_stat("Ball.bounce_speed_boost",ball.get_velocity().length())
+		sc.set_base_stat("Ball.bounce_speed_boost",0)
 		if !super_charging:
 			sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,1.2)))
 			sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.2)))
 			if can_crit:
-				sc.set_base_stat("ContactDamager.crit_chance",lerpf(0.1,crit_rate,pow(ball.get_velocity().length()/charge_velo,1.7)))
+				sc.set_base_stat("ContactDamager.crit_chance",lerpf(0.2,crit_rate,pow(ball.get_velocity().length()/charge_velo,1.2)))
 			else:
 				sc.set_base_stat("ContactDamager.crit_chance",0)
 		else:
@@ -71,11 +71,10 @@ func hit_process(data):
 	var id = data["ID"]
 	if attacker==ball:
 		if super_charging and grappling==null:
-			if victim is BallBodyBase:
+			if victim is BallBodyBase and victim.is_in_group("Main"):
 				if victim.team!=attacker.team and !victim.is_in_group("AntiGrapple") and !victim.is_in_group("AntiInteract"):
 					grapple(victim)
-					if victim.is_in_group("Main"):
-						meter_manager.clear_meter()
+					meter_manager.clear_meter()
 					return
 		
 var super_charging=false
@@ -291,7 +290,7 @@ func charge():
 	charging=true
 	default.set_visual("Charge")
 	sc.set_base_stat("Ball.mass",9)
-	sc.set_base_stat("Ball.normalizer_speed_down",40)
+	sc.set_base_stat("Ball.normalizer_speed_down",36.5)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	sc.set_base_stat("Ball.velocity",0)
 	after_imager.active=true
@@ -309,7 +308,7 @@ func uncharge():
 	sc.set_base_stat("Ball.mass",4)
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Ball.normalizer_speed_down",30)
-	sc.set_base_stat("HitProcessor.knockback_scale",1.0)
+	sc.set_base_stat("HitProcessor.knockback_scale",0.2)
 	sc.set_base_stat("Ball.velocity",120)
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",150)

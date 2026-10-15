@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bw180v4r2f2xk"
+path="res://.godot/imported/Soul suck.mp3-744bda3004dda3cdf83127232c6f1535.mp3str"
+
+[deps]
+
+source_file="res://Balls/Fighters/Howa/Soul suck.mp3"
+dest_files=["res://.godot/imported/Soul suck.mp3-744bda3004dda3cdf83127232c6f1535.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -415,6 +415,7 @@ crit_multiplier = 1.5
 [node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_huhrs")
 ball = NodePath("..")
+knockback_scale = 0.2
 
 [node name="PootisPoint" type="Node2D" parent="." unique_id=382583132]
 process_mode = 3

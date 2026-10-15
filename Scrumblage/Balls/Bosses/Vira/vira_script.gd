@@ -119,9 +119,11 @@ func takeover_charge():
 	SoundQueue.play("res://Balls/Bosses/Vira/viraSFX/VIRA_CHUCKLE.wav",1,0.7)
 	sc.set_base_stat("HitProcessor.immune",true)
 	sc.add_modifier("Mood.disabled",2,true,"Charging")
+	sc.add_modifier("Ball.mass",2,9,"Charging")
 	sc.add_modifier("Ball.bounce_speed_boost",1,0.0,"Charging")
 	sc.add_modifier("Ball.velocity",1,0.1,"Buildup")
 	sc.add_modifier("Ball.normalizer_speed_down",2,5,"Buildup")
+	
 	await delay(0.7)
 	
 	mid_charge = true
@@ -243,7 +245,7 @@ func shoot_attack():
 func shoot(point_no):
 	SoundQueue.play("res://Balls/Bosses/Vira/viraSFX/VIRA_BULLET.wav",1,0.7)
 	var bullet = spawn_thing(VIRA_BULLET)
-	var dir = Global.dir_closest_ball(bullet)
+	var dir = Global.dir_closest_ball(bullet,Global.get_random_direction())
 	bullet.set_velocity(dir*2000)
 	bullet.global_position=point_no
 
@@ -286,7 +288,11 @@ func possess_check():
 	
 func takeover(my_team,victim_team,victim_ball):
 	EventManager.special_move(ball,null,"res://Balls/Bosses/Vira/viraSFX/VIRA_LAUGH1.wav")
-	takeover_timer = 600
+	if crisis_mode:
+		takeover_timer = 600
+	
+	else:
+		takeover_timer = 600
 	takeover_progress.visible = true
 	team_color.visible = false
 	sc.add_modifier("Mood.disabled",2,true,"Takeover")
@@ -340,8 +346,8 @@ func _physics_process(_delta):
 	
 	%GlitchEffect.material.set_shader_parameter("shake_power",scale_val*0.025)
 	%GlitchEffect.material.set_shader_parameter("shake_rate",scale_val)
-	%GlitchEffect.material.set_shader_parameter("shake_color_rate",scale_val*0.15)
-	%GlitchEffect.material.set_shader_parameter("radius",scale_val*0.4)
+	%GlitchEffect.material.set_shader_parameter("shake_color_rate",scale_val*0.175)
+	%GlitchEffect.material.set_shader_parameter("radius",scale_val*0.5)
 	
 	var decrease_rate:float=1.0
 	if active_takeover and takeover_victim!=null:

@@ -82,6 +82,8 @@ func log_downed(ball:BallBodyBase):
 	## If it equals the number of balls on their team, we delete 
 	var down_count=0
 	for i in downed:
+		if !is_instance_valid(i):
+			down_count+=1
 		if i.team==ball.team:
 			down_count+=1
 			

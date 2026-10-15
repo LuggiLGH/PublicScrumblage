@@ -39,7 +39,7 @@ const SIDEWALK_MAP = preload("uid://b2x8nf3amjf1x")
 		
 func _ready():
 	super()
-	
+	ball.knocked_down.connect(clear_summons)
 	ball.tree_exiting.connect(clear_summons)
 	set_count(12.5)
 	count_label.text=str(health_start)

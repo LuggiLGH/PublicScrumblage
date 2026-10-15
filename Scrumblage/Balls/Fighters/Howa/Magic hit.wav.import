@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dr4u2mwhl0lcb"
+path="res://.godot/imported/Magic hit.wav-3cdf84f2aaaba2015fa46a613c888aa2.sample"
+
+[deps]
+
+source_file="res://Balls/Fighters/Howa/Magic hit.wav"
+dest_files=["res://.godot/imported/Magic hit.wav-3cdf84f2aaaba2015fa46a613c888aa2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

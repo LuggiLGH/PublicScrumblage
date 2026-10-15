@@ -30,7 +30,6 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="21_y6i4m"]
 [ext_resource type="Texture2D" uid="uid://bbhd0dxdfw83w" path="res://Balls/Fighters/MGG/Halloween/mgg_halloween_gun.png" id="22_6raig"]
 [ext_resource type="Texture2D" uid="uid://c7ovn5iocwtbc" path="res://Balls/Fighters/MGG/Halloween/mgg_halloween_vsart.png" id="29_bxflt"]
-[ext_resource type="AudioStream" uid="uid://cmutt4p8s2d02" path="res://Balls/Fighters/MGG/Halloween/OverheatMikuGG.wav" id="31_jngj7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -386,9 +385,6 @@ AHAHAH XD man I'm good.\""
 [node name="AGGRESSIVE" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
 script = ExtResource("21_fgtjy")
 ball = NodePath("..")
-
-[node name="OverheatMikuGG" type="AudioStreamPlayer" parent="." unique_id=1769531392]
-stream = ExtResource("31_jngj7")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
