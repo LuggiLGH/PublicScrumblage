@@ -2,6 +2,12 @@ extends BehaviourScript
 var stacks:int=1
 func _ready():
 	super()
+	if ball.skin=="Default":
+		$"../Visuals2/Default/Default".modulate=Color("FF6665")
+		$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".modulate=Color("FF6665")
+	elif ball.skin=="Halloween":
+		$"../Visuals2/Default/Default".modulate=Color("4677ff")
+		$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".modulate=Color("4677ff")
 
 
 func hit_process(data):
@@ -19,7 +25,7 @@ func increase_stack():
 	stacks+=1
 	
 	sc.set_base_stat("HitboxDamager.damage",stacks)
-	damage_label.text="Damage: "+str(int(stacks))
+	%DamageLabel.text="Damage: "+str(int(stacks))
 	
 	
 	weapon_visual.modulate = Color.WHITE.lerp(Color.RED,min(1.0,stacks/16.0))

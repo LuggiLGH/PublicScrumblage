@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="16_njhbm"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="17_15o38"]
 [ext_resource type="Texture2D" uid="uid://cf4g300tbmow4" path="res://Balls/Fighters/Howa/Halloween/1.png" id="17_afeb8"]
+[ext_resource type="Texture2D" uid="uid://b20tag2ehes2x" path="res://Balls/Fighters/Howa/Halloween/3.png" id="18_afeb8"]
 [ext_resource type="Texture2D" uid="uid://ft1qxtmkn25" path="res://Balls/Fighters/Howa/level3.png" id="18_fvcin"]
 [ext_resource type="Texture2D" uid="uid://dxvt0x4e03gf0" path="res://Balls/Fighters/Howa/super_sword.png" id="19_a0u2y"]
 [ext_resource type="Texture2D" uid="uid://c4h6dt6brmp10" path="res://Balls/Fighters/Howa/level2.png" id="19_evulv"]
@@ -521,20 +522,7 @@ texture = ExtResource("9_cyc52")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_4kaog")]
 ball = NodePath("..")
 
-[node name="HalloweenArms" type="Node2D" parent="Visuals" unique_id=335271363]
-modulate = Color(1, 1, 1, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Visuals/HalloweenArms" unique_id=1814654575]
-position = Vector2(-120, -105)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("12_elvox")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Visuals/HalloweenArms" unique_id=709157170]
-position = Vector2(120, -98)
-scale = Vector2(-0.5, 0.5)
-texture = ExtResource("12_elvox")
-
-[node name="TeamColor" parent="Visuals" index="1" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
@@ -558,11 +546,25 @@ dict_skin = Dictionary[String, Texture]({
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("13_cyc52")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("18_afeb8"),
 "Summer": SubResource("CompressedTexture2D_rby1w")
 })
 
-[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
+
+[node name="HalloweenArms" type="Node2D" parent="Visuals" unique_id=335271363]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/HalloweenArms" unique_id=1814654575]
+position = Vector2(-120, -105)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_elvox")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals/HalloweenArms" unique_id=709157170]
+position = Vector2(120, -98)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("12_elvox")
 
 [node name="DangerZone" type="Area2D" parent="Visuals" unique_id=582910824]
 scale = Vector2(0.7, 0.7)

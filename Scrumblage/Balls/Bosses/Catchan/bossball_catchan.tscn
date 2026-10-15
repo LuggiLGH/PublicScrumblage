@@ -1901,7 +1901,6 @@ visible = false
 position = Vector2(31, 6)
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("11_3g6ac")]
-visible = false
 ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
@@ -2143,7 +2142,6 @@ modulate = Color(1, 0.3062852, 0.44618207, 1)
 text = "\"As if I excpected anything more from YOU.\""
 
 [node name="BossDisplay" parent="StatsUI" unique_id=1893175426 instance=ExtResource("30_itpuc")]
-z_index = -5
 offset_left = 164.0
 offset_top = -548.0
 offset_right = 204.0

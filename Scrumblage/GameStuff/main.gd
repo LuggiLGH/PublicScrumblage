@@ -191,9 +191,6 @@ func winner_display():
 	await get_tree().create_timer(0.8).timeout
 	EventManager.win_stinger()
 	
-	var t=create_tween()
-	t.tween_property($Arena/HalloweenBackground3,"modulate:a",0,1)
-	
 	
 	await get_tree().create_timer(2.65).timeout
 	var nodes = get_tree().get_nodes_in_group("Main")

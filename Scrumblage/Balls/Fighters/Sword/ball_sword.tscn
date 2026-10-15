@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="12_1tr0q"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="13_2lyb1"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="14_7rolf"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="14_g7s0j"]
+[ext_resource type="Texture2D" uid="uid://cnt01oe3qfb02" path="res://Balls/Fighters/Sword/Staffoicon.webp" id="15_16sbe"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="15_u2lt3"]
 [ext_resource type="Texture2D" uid="uid://dek40aae3wh04" path="res://Balls/Fighters/Sword/Swordicon.webp" id="16_2jmrv"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_ir3w0"]
@@ -19,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://da2lsi41brwf3" path="res://Balls/Fighters/Sword/name_sword.wav" id="20_gwubh"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_p21vl"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_km8i7"]
+[ext_resource type="Texture2D" uid="uid://x6iw8rak5plq" path="res://Balls/Fighters/Sword/swordhalloween.png" id="22_noggn"]
 [ext_resource type="Texture2D" uid="uid://dl40dh2o5mxw8" path="res://Balls/Fighters/Sword/Ref.png" id="24_16sbe"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -71,6 +74,7 @@ velocity = 1000.0
 bounce_speed_boost = 0.0
 bounce_sfx = "res://Sounds/earclack_bounce.wav"
 grav_ignore_ceiling = false
+metadata/_edit_vertical_guides_ = [74.0]
 
 [node name="SwordScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_g7s0j")
@@ -150,12 +154,26 @@ hurt_sfx = "res://Balls/Fighters/Sword/sword_stab.wav"
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
 z_index = -1
 position = Vector2(23.96, 2)
 rotation = 0.7858349
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("16_2jmrv")
+script = ExtResource("14_g7s0j")
+skin_name = "Default"
+ball = NodePath("../../../../../..")
+
+[node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1044278183 node_paths=PackedStringArray("ball")]
+visible = false
+z_index = -1
+position = Vector2(23.96, 2)
+rotation = 0.7858349
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("15_16sbe")
+script = ExtResource("14_g7s0j")
+skin_name = "Halloween"
+ball = NodePath("../../../../../..")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_ir3w0")
@@ -172,49 +190,40 @@ offset_top = 143.0
 offset_right = 84.0
 offset_bottom = 183.0
 
-[node name="Folder" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=281327603]
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="0" unique_id=281327603]
 texture = ExtResource("21_km8i7")
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
 text = "SWORD THE WEAPON BALL"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
 text = "
 "
 
-[node name="Credit" parent="StatsUI/BallStatDisplay/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "Earclacks"
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = ""
 
-[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="1" unique_id=368834551]
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="1" unique_id=368834551]
 visible = false
 
-[node name="HealthChaser" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="0" unique_id=656825114]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="2" unique_id=634706039]
 visible = false
 
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar" parent_id_path=PackedInt32Array(750446237, 634706039) index="4" unique_id=1875357996]
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" index="4" unique_id=1875357996]
 texture_progress = null
 
-[node name="HealthLabel" parent="StatsUI/BallStatDisplay/BattleBar/Healthbar/Healthbar" index="0" unique_id=1229604741]
-z_index = 1
-offset_left = -104.0
-offset_top = -2.0
-offset_right = 18.0
-offset_bottom = 78.0
-scale = Vector2(1.03, 1.12)
-theme_override_fonts/font = SubResource("FontVariation_16sbe")
-label_settings = SubResource("LabelSettings_noggn")
-
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_0umjq")
 
-[node name="DamageLabel" type="Label" parent="StatsUI/BallStatDisplay/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=97902787]
+[node name="DamageLabel" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=97902787]
+unique_name_in_owner = true
 z_index = 3
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 4.85
-anchor_top = 1.225
-anchor_right = 6.4
-anchor_bottom = 1.225
+anchor_left = 6.125
+anchor_top = 1.175
+anchor_right = 8.375
+anchor_bottom = 1.175
 offset_left = -57.0
 offset_top = -48.0
 offset_right = 59.0
@@ -229,7 +238,8 @@ metadata/_edit_use_anchors_ = true
 name_sound = ExtResource("20_gwubh")
 name_text = "Sword"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("Halloween")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -241,8 +251,19 @@ scale = Vector2(0.95, 0.95)
 texture = ExtResource("19_gwubh")
 expand_mode = 0
 
+[node name="Halloween" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1458781770]
+light_mask = 33792
+layout_mode = 0
+offset_left = -460.0
+offset_top = -361.00003
+offset_right = 653.0
+offset_bottom = 1039.0
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("22_noggn")
+stretch_mode = 4
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.22660473, 0.4179792, 0.1468078, 1)
+modulate = Color(0.47244555, 0.8596556, 0.33289278, 1)
 grid_value = Vector2(-0.97931033, -0.99310344)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]

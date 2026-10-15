@@ -1513,7 +1513,6 @@ process_material = SubResource("ParticleProcessMaterial_gskrr")
 shape = SubResource("CircleShape2D_0xm2m")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
-visible = false
 script = ExtResource("8_bb1f6")
 ball = NodePath("..")
 bounce_spin_boost = 5.0
@@ -1589,7 +1588,7 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("16_yv23t")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 450.0
+max_health = 500.0
 
 [node name="CustomDeath" type="Node" parent="HealthManager" unique_id=1929736585]
 script = ExtResource("32_w8oxe")
