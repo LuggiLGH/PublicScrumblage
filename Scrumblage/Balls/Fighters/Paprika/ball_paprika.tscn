@@ -363,7 +363,7 @@ gain_rate = 20.0
 [node name="GainHitClone" type="Node" parent="PaprikaScript" unique_id=1996509668 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_8offi")
 id = "CloneHit"
-multiplier = 10.0
+multiplier = 7.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HalloweenManager" type="Node" parent="PaprikaScript" unique_id=388373127 node_paths=PackedStringArray("bscript", "health_manager", "halloween_player", "ball")]

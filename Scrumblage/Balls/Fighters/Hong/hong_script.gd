@@ -180,7 +180,7 @@ func cycle_weapons():
 			sc.set_base_stat("Hitbox5.collision_disabled",true)
 			sc.set_base_stat("Hitbox3.collision_disabled",false)
 
-var odachi_swing_speed=25
+var odachi_swing_speed=27
 var odachi_timer:float=0.0
 func ODACHI_SPECIAL():
 	if odachi_active.visible:

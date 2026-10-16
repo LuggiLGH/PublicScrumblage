@@ -72,6 +72,7 @@ ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_duo83")
+locked_visual = true
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("8_hvmsd"),
 "Summer": ExtResource("6_8khdb")
@@ -87,6 +88,9 @@ ball = NodePath("../../../..")
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_duo83")
 
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
 [node name="HalloweenLaugh" type="CPUParticles2D" parent="Visuals" unique_id=776939956]
 scale = Vector2(0.99999994, 0.99999994)
 emitting = false
@@ -100,9 +104,6 @@ scale_amount_min = 0.8
 scale_amount_max = 0.8
 scale_amount_curve = SubResource("Curve_2rq7d")
 color_ramp = SubResource("Gradient_twlvd")
-
-[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=532061604]
 shape = SubResource("CircleShape2D_duo83")
