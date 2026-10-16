@@ -133,7 +133,7 @@ func setup_quotes():
 
 
 func intro_sequence():
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.1).timeout
 	Global.quake_trigger.emit(1.8)
 	if Global.skin_mode=="Halloween":
 		SoundQueue.play("res://Sounds/spook_into.wav")
@@ -141,7 +141,7 @@ func intro_sequence():
 	else:
 		SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
 
-	await get_tree().create_timer(1.16).timeout
+	await get_tree().create_timer(0.6).timeout
 	
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
@@ -269,17 +269,17 @@ func sound_names():
 	audio_stream_player.stream = p1["SFX_NAME"]
 	audio_stream_player.play()
 
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 	audio_stream_player.stream = VERSUS
 	audio_stream_player.play()
 
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 	audio_stream_player.stream = p2["SFX_NAME"]
 	audio_stream_player.play()
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 
 func _process(delta):

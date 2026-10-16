@@ -90,6 +90,7 @@ ball = NodePath("..")
 [node name="Default" parent="Visuals2/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("6_0umjq")
+locked_visual = true
 
 [node name="Hurt" parent="Visuals2" index="3" unique_id=81481545]
 position = Vector2(0.2154696, -1.1920929e-07)
@@ -145,7 +146,6 @@ cleave = true
 [node name="HitFlipper" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("15_u2lt3")
 ball = NodePath("../../../../..")
-damage = 1
 self_knockback = 0.0
 crit_chance = 0.0
 crit_multiplier = 1.0

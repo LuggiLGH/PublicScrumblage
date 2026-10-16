@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b66v2hf5ajcvm" path="res://Balls/Fighters/Dante/DanteShadow.png" id="3_1xktn"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_6hbod"]
 [ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="5_1xktn"]
+[ext_resource type="Texture2D" uid="uid://bnncgs1p4spab" path="res://Balls/Fighters/Dante/Halloween/spooky_dante_3.PNG" id="5_tjb2k"]
 
 [sub_resource type="Curve" id="Curve_kwvg3"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1509434, 0.07857442), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.024042197, 0.0, 0, 0]
@@ -68,6 +69,12 @@ shape = SubResource("CircleShape2D_o52gh")
 position = Vector2(-1.999999, 2.999999)
 scale = Vector2(0.415, 0.415)
 texture = ExtResource("3_1xktn")
+
+[node name="Hallow" type="Sprite2D" parent="Blackpool/DanteShadow" unique_id=713421389]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(1.31, 1.31)
+texture = ExtResource("5_tjb2k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1864100962]
 

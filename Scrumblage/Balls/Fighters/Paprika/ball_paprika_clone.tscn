@@ -2,20 +2,29 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_8ig4o"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_2rq7d"]
+[ext_resource type="Script" uid="uid://c27g86j7hbp8p" path="res://Balls/Fighters/Paprika/pling_halloweenmanager.gd" id="3_8khdb"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_twlvd"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_ti82t"]
 [ext_resource type="Texture2D" uid="uid://b4wb36x8x8fso" path="res://Balls/Fighters/Paprika/Seagull_1.png" id="6_8khdb"]
 [ext_resource type="Texture2D" uid="uid://c6pmi1ktgp06n" path="res://Balls/Fighters/Paprika/PaprikaClone.png" id="6_duo83"]
-[ext_resource type="Texture2D" uid="uid://cpbue4n1uif3h" path="res://Balls/Fighters/Paprika/Filler/zergpaprikaling.png" id="7_8khdb"]
 [ext_resource type="Texture2D" uid="uid://c1wh66ywuday3" path="res://Balls/Fighters/Paprika/Seagull_wing.png" id="7_hvmsd"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="8_8ig4o"]
+[ext_resource type="Texture2D" uid="uid://kyfqrrp7l80x" path="res://Balls/Fighters/Paprika/PaprikalingPChan.png" id="8_hvmsd"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_1ifyc"]
+[ext_resource type="Texture2D" uid="uid://dvrohfddbl4o7" path="res://Balls/Fighters/Paprika/PaprikalingPChanLow.png" id="11_8ig4o"]
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="11_duo83"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_vgmxk"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylutg"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="Curve" id="Curve_2rq7d"]
+_data = [Vector2(0, 0), 0.0, 2.3627613, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_twlvd"]
+colors = PackedColorArray(1, 1, 1, 0.61960787, 1, 1, 1, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
 radius = 56.0
@@ -45,6 +54,10 @@ id = "CloneHit"
 knockback = 0.1
 hitstop_scale = 0.0
 
+[node name="HalloweenManager" type="Node" parent="ContactDamager" unique_id=1268460961 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_8khdb")
+ball = NodePath("../..")
+
 [node name="HitProcessor" type="Node" parent="." unique_id=1250026638 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_twlvd")
 ball = NodePath("..")
@@ -57,13 +70,10 @@ ball = NodePath("..")
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
-[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
-hurt_switch = false
-
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_duo83")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("7_8khdb"),
+"Halloween": ExtResource("8_hvmsd"),
 "Summer": ExtResource("6_8khdb")
 })
 
@@ -76,11 +86,22 @@ ball = NodePath("../../../..")
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_duo83")
-dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("7_8khdb")
-})
 
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+[node name="HalloweenLaugh" type="CPUParticles2D" parent="Visuals" unique_id=776939956]
+scale = Vector2(0.99999994, 0.99999994)
+emitting = false
+amount = 4
+texture = ExtResource("11_8ig4o")
+one_shot = true
+emission_shape = 1
+emission_sphere_radius = 43.67
+gravity = Vector2(0, 0)
+scale_amount_min = 0.8
+scale_amount_max = 0.8
+scale_amount_curve = SubResource("Curve_2rq7d")
+color_ramp = SubResource("Gradient_twlvd")
+
+[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=532061604]

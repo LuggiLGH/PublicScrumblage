@@ -13,6 +13,15 @@ func _ready():
 	blackpool.scale=0.5*Vector2(1,1)
 	if ball.skin=="Summer":
 		$Blackpool/DanteShadow.texture=load("res://Balls/Fighters/Dante/Summer_DanteShadow.png")
+	elif ball.skin=="Halloween":
+		$"../Blackpool/DanteShadow".texture=null
+		%Hallow.visible=true
+		blackpool.texture = load("res://Balls/Fighters/Dante/Halloween/Summer_DanteMain.png")
+		blackpool.self_modulate=Color(1.0, 1.0, 1.0, 1.0)
+		var tween = create_tween()
+		tween.tween_property(blackpool,"rotation_degrees",360,0.7)
+		tween.tween_property(blackpool,"self_modulate",Color(0.0, 0.0, 0.0, 1.0),0.7)
+		
 	var tween = create_tween()
 	tween.tween_property(blackpool,"scale",Vector2(max_scale,max_scale),0.7)
 	tween.set_ease(Tween.EASE_IN_OUT)

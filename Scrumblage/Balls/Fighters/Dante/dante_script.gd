@@ -14,8 +14,8 @@ func _ready():
 
 func pool_dmg():
 	for i in log_entity:
-		print(i.name)
-		StatusEffectManager.set_effect(ball,i,"SHATTER",1)
+		if is_instance_valid(i):
+			StatusEffectManager.set_effect(ball,i,"SHATTER",1)
 	log_entity.clear()
 	
 func hit_process(data):

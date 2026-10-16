@@ -7,13 +7,13 @@ var clone_resource = load("res://Balls/Fighters/Paprika/ball_paprika_clone.tscn"
 @onready var autogain: Node = $Autogain
 
 func _ready():
+	
 	super()
 	spawn_list.append(ball)
 	ball.bounce.connect(bounce_gain)
 	EventManager.critter.connect(crit_effect)
 	meter_manager.meter_full.connect(duplicate_power)
-	
-	
+
 func bounce_gain():
 	return
 	meter_manager.gain_meter(5)
@@ -56,15 +56,17 @@ func duplicate_power():
 		clone.get_node("ContactDamager").hurt_sfx="res://Balls/Fighters/Paprika/Gull.wav"
 	clone.get_node("HealthManager").max_health=(max(1,int(health_manager.health/2.0)))
 	clone.get_node("HealthManager").update_health(max(1,int(health_manager.health/2.0)))
-	await clone.ready
+	await get_tree().process_frame
+	
 	
 	
 	clone.set_velocity(ball.get_velocity())
-	
 	if bald_flag:
 		clone.get_node("Visuals").get_node("Default").get_node("Default").texture = load("res://Balls/Fighters/Paprika/PaprikalingBald.png")
 		clone.get_node("Visuals").get_node("Hurt").get_node("Hurt").texture = load("res://Balls/Fighters/Paprika/PaprikalingBald.png")
 	elif ball.skin=="Summer":
 		clone.get_node("Visuals").get_node("Default").get_node("Default").texture = load("res://Balls/Fighters/Paprika/Seagull_1.png")
 		clone.get_node("Visuals").get_node("Hurt").get_node("Hurt").texture = load("res://Balls/Fighters/Paprika/Seagull_1.png")
-		
+	elif ball.skin=="Halloween" and $HalloweenManager.triggered:
+		clone.get_node("Visuals").get_node("Default").get_node("Default").texture = load("res://Balls/Fighters/Paprika/PaprikalingPChanLow.png")
+		clone.get_node("Visuals").get_node("Hurt").get_node("Hurt").texture = load("res://Balls/Fighters/Paprika/PaprikalingPChanLowHurt.png")

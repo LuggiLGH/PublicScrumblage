@@ -7,26 +7,325 @@
 [ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_8offi"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_7lxn6"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_f3dx1"]
+[ext_resource type="Script" uid="uid://b7o62sykgf51h" path="res://Balls/Fighters/Paprika/halloween_manager.gd" id="5_wq5iq"]
 [ext_resource type="Texture2D" uid="uid://bcpt2dagutkhm" path="res://Balls/Fighters/Paprika/PaprikaMain.png" id="7_8offi"]
+[ext_resource type="Texture2D" uid="uid://5hmp82fgqm4e" path="res://Balls/Fighters/Paprika/PaprikaKangelTransition.png" id="7_ipt6v"]
 [ext_resource type="Texture2D" uid="uid://dk7gq57t50l71" path="res://Balls/Fighters/Paprika/Paprikaow.png" id="8_7lxn6"]
+[ext_resource type="Texture2D" uid="uid://calkcqkapqnik" path="res://Balls/Fighters/Paprika/PaprikaKangelDefaultLow.png" id="8_7qsj6"]
 [ext_resource type="Texture2D" uid="uid://dxla2gp6f8diu" path="res://Balls/Fighters/Paprika/Default_hat.png" id="9_n51o8"]
+[ext_resource type="Texture2D" uid="uid://c6ff6d4ofdqri" path="res://Balls/Fighters/Paprika/KangelBroken.png" id="10_3tkxr"]
 [ext_resource type="PackedScene" uid="uid://dyawymqvetyyx" path="res://Balls/Moods/mood_silly.tscn" id="11_8offi"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="11_dt8p3"]
-[ext_resource type="Texture2D" uid="uid://vitnmnufolue" path="res://Balls/Fighters/Paprika/Filler/zergpaprika_default.png" id="12_5tvn4"]
+[ext_resource type="Texture2D" uid="uid://dfl1idxq6q2di" path="res://Balls/Fighters/Paprika/PaprikaKangelDefault.png" id="12_gjvhr"]
 [ext_resource type="Texture2D" uid="uid://platcldn43lh" path="res://Balls/Fighters/Paprika/Busting_my_balls.png" id="13_6k15c"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="13_7lxn6"]
 [ext_resource type="Texture2D" uid="uid://bo83ad5bj4i82" path="res://Balls/Fighters/Paprika/Hurt_1.png" id="13_gjvhr"]
+[ext_resource type="Texture2D" uid="uid://cn438753bsq1g" path="res://Balls/Fighters/Paprika/PaprikaKangelAccessoryRibbons.png" id="13_se4tf"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_uh680"]
+[ext_resource type="Texture2D" uid="uid://3dpv3v8s1x3h" path="res://Balls/Fighters/Paprika/PaprikaKangelHands.png" id="14_wq5iq"]
+[ext_resource type="Texture2D" uid="uid://j14js3kxy0jl" path="res://Balls/Fighters/Paprika/PaprikaKangelHurt.png" id="15_5tvn4"]
 [ext_resource type="AudioStream" uid="uid://dfx5smx6uc2g5" path="res://Balls/Fighters/Paprika/name_paprika.wav" id="15_7lxn6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="15_8c18o"]
-[ext_resource type="Texture2D" uid="uid://cc87lyoqsr2m4" path="res://Balls/Fighters/Paprika/Filler/zergpaprika_hurt.png" id="15_cc32w"]
 [ext_resource type="Texture2D" uid="uid://cvq2c2fjmgg2c" path="res://Balls/Fighters/Paprika/Default_1.png" id="15_g83gx"]
 [ext_resource type="Texture2D" uid="uid://54urnjcsg0cm" path="res://Balls/Fighters/Paprika/Busting_my_balls_summer.png" id="15_n4in7"]
-[ext_resource type="Texture2D" uid="uid://bdt6ebdrehg1u" path="res://Balls/Fighters/Paprika/Filler/zergpaprika_splash.png" id="21_gjvhr"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="19_0ya7m"]
+[ext_resource type="Texture2D" uid="uid://ce3v4kqy6p2ks" path="res://Balls/Fighters/Paprika/PaprikaKangelHurtLow.png" id="19_tjr6l"]
+[ext_resource type="Texture2D" uid="uid://cs5f2jlnwhgb5" path="res://Balls/Fighters/Paprika/KangelSpotlight.png" id="24_8dxio"]
+[ext_resource type="Texture2D" uid="uid://8ckhsu43o1ix" path="res://Balls/Fighters/Paprika/HalloweenVsPap.png" id="32_5yirf"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="Animation" id="Animation_0ya7m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../HalloweenDim/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Visuals/Default/Default:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_8offi")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../Visuals/Default/Default/HalloweenHands:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(20, 116.36363)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Visuals/Default/Default/HalloweenHands:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../Visuals/Default/Default/HalloweenRibbons:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("13_se4tf")]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../Visuals/Default/Default/HalloweenRibbons:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.97, 0.97)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Visuals/Default/Default/HalloweenRibbons:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../StatsUI/BallStatDisplay/Box/BattleBar/Icon/HalloweenRibbons:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../../StatsUI/BallStatDisplay/Box/BattleBar/Icon/HalloweenHands:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../../StatsUI/BallStatDisplay/Box/BattleBar/Icon:texture")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_8offi")]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../../Visuals/HalloweenSpotlight:energy")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2]
+}
+
+[sub_resource type="Animation" id="Animation_wq5iq"]
+resource_name = "transition"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../HalloweenDim/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.38039216)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Visuals/Hurt")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["HalloweenKangel"],
+"method": &"set_visual"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../Visuals/Default/Default:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("7_ipt6v"), ExtResource("8_7qsj6")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Visuals/Default/Default/HalloweenHands:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(4.2870927, 1),
+"update": 0,
+"values": [Vector2(20, 116.36363), Vector2(20, 200)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../Visuals/Default/Default/HalloweenHands:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../Visuals/Default/Default/HalloweenRibbons:texture")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("13_se4tf"), ExtResource("10_3tkxr")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Visuals/Default/Default/HalloweenRibbons:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7),
+"transitions": PackedFloat32Array(2.73208, 0.25000006, 1),
+"update": 0,
+"values": [Vector2(0.97, 0.97), Vector2(0.87, 0.87), Vector2(1.5, 1.5)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Visuals/Default/Default/HalloweenRibbons:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../../StatsUI/BallStatDisplay/Box/BattleBar/Icon/HalloweenRibbons:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../../StatsUI/BallStatDisplay/Box/BattleBar/Icon/HalloweenHands:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../../StatsUI/BallStatDisplay/Box/BattleBar/Icon:texture")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_7qsj6")]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../../Visuals/HalloweenSpotlight:energy")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.43333334, 0.5, 0.56666666, 0.7666667),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0),
+"update": 0,
+"values": [0.2, 0.0, 0.2, 0.0, 0.2, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ya7m"]
+_data = {
+&"RESET": SubResource("Animation_0ya7m"),
+&"transition": SubResource("Animation_wq5iq")
+}
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
@@ -46,7 +345,6 @@ angular_damp_mode = 1
 script = ExtResource("1_3yvrn")
 velocity = 580.0
 bounce_speed_boost = 400.0
-skin = "Filler"
 
 [node name="PaprikaScript" type="Node" parent="." unique_id=2124890197]
 script = ExtResource("2_n4in7")
@@ -67,6 +365,26 @@ script = ExtResource("3_8offi")
 id = "CloneHit"
 multiplier = 10.0
 meter_manager = NodePath("../../MeterManager")
+
+[node name="HalloweenManager" type="Node" parent="PaprikaScript" unique_id=388373127 node_paths=PackedStringArray("bscript", "health_manager", "halloween_player", "ball")]
+script = ExtResource("5_wq5iq")
+bscript = NodePath("..")
+health_manager = NodePath("../../HealthManager")
+halloween_player = NodePath("HalloweenPlayer")
+ball = NodePath("../..")
+
+[node name="HalloweenPlayer" type="AnimationPlayer" parent="PaprikaScript/HalloweenManager" unique_id=956911062]
+libraries/ = SubResource("AnimationLibrary_0ya7m")
+
+[node name="HalloweenDim" type="CanvasLayer" parent="PaprikaScript" unique_id=1572093756]
+
+[node name="ColorRect" type="ColorRect" parent="PaprikaScript/HalloweenDim" unique_id=1622795874]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
 
 [node name="ContactDamager" type="Node" parent="." unique_id=1981688970 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_7lxn6")
@@ -89,7 +407,7 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("7_8offi")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("12_5tvn4"),
+"Halloween": ExtResource("12_gjvhr"),
 "Summer": ExtResource("15_g83gx")
 })
 
@@ -99,10 +417,25 @@ texture = ExtResource("9_n51o8")
 script = ExtResource("11_dt8p3")
 ball = NodePath("../../../..")
 
+[node name="HalloweenRibbons" type="Sprite2D" parent="Visuals/Default/Default" index="1" unique_id=2114387975 node_paths=PackedStringArray("ball")]
+position = Vector2(-1.8181816, -29.090908)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("13_se4tf")
+script = ExtResource("11_dt8p3")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
+
+[node name="HalloweenHands" type="Sprite2D" parent="Visuals/Default/Default" index="2" unique_id=625744235 node_paths=PackedStringArray("ball")]
+position = Vector2(20, 116.36363)
+texture = ExtResource("14_wq5iq")
+script = ExtResource("11_dt8p3")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
+
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("8_7lxn6")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("15_cc32w"),
+"Halloween": ExtResource("15_5tvn4"),
 "Summer": ExtResource("13_gjvhr")
 })
 
@@ -113,8 +446,40 @@ texture = ExtResource("9_n51o8")
 script = ExtResource("11_dt8p3")
 ball = NodePath("../../../..")
 
+[node name="HalloweenRibbons" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="1" unique_id=953109477 node_paths=PackedStringArray("ball")]
+position = Vector2(10.90909, -41.81818)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("13_se4tf")
+script = ExtResource("11_dt8p3")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
+
+[node name="HalloweenHands" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="2" unique_id=1749397976 node_paths=PackedStringArray("ball")]
+position = Vector2(20, 116.36363)
+texture = ExtResource("14_wq5iq")
+script = ExtResource("11_dt8p3")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
+
+[node name="HalloweenKangel" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="1" unique_id=1202999083]
+visible = false
+position = Vector2(0.21546958, -1.1920929e-07)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("19_tjr6l")
+script = ExtResource("19_0ya7m")
+
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
+
+[node name="HalloweenSpotlight" type="PointLight2D" parent="Visuals" unique_id=323195867 node_paths=PackedStringArray("ball")]
+top_level = true
+energy = 0.2
+range_item_cull_mask = 32
+texture = ExtResource("24_8dxio")
+offset = Vector2(0, -900)
+script = ExtResource("11_dt8p3")
+skin_name = "Halloween"
+ball = NodePath("../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=268283115]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -137,7 +502,7 @@ script = ExtResource("15_8c18o")
 text = "PAPRIKA THE HIVEMIND"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1675542345, 624450934) index="3" unique_id=794553254]
-text = "Gains meter by dealing damage and bouncing around.
+text = "Gains meter passively and by dealing damage.
 On full meter they summon a clone with half their health."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
@@ -146,16 +511,39 @@ text = "p"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1675542345, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("7_8offi")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("12_5tvn4"),
+"Halloween": ExtResource("12_gjvhr"),
 "Summer": ExtResource("15_g83gx")
 })
+
+[node name="SummerHat" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/Icon" index="0" unique_id=1807186551 node_paths=PackedStringArray("ball")]
+position = Vector2(70, 16)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_n51o8")
+script = ExtResource("11_dt8p3")
+ball = NodePath("../../../../../..")
+
+[node name="HalloweenRibbons" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/Icon" index="1" unique_id=73038174 node_paths=PackedStringArray("ball")]
+position = Vector2(65.52, 48.01999)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("13_se4tf")
+script = ExtResource("11_dt8p3")
+skin_name = "Halloween"
+ball = NodePath("../../../../../..")
+
+[node name="HalloweenHands" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar/Icon" index="2" unique_id=23919814 node_paths=PackedStringArray("ball")]
+position = Vector2(80, 127.000015)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("14_wq5iq")
+script = ExtResource("11_dt8p3")
+skin_name = "Halloween"
+ball = NodePath("../../../../../..")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1675542345, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("15_7lxn6")
 name_text = "Paprika"
 splasharts = {
 "Default": NodePath("TextureRect"),
-"Filler": NodePath("FillerRect"),
+"Halloween": NodePath("HalloweenRect"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -176,14 +564,14 @@ texture = ExtResource("15_n4in7")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="FillerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1484074607]
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=2025963735]
 light_mask = 1024
 layout_mode = 0
-offset_left = -447.0
-offset_top = -412.0
-offset_right = 683.0
-offset_bottom = 988.0
-texture = ExtResource("21_gjvhr")
+offset_left = -451.0
+offset_top = -381.0
+offset_right = 481.0
+offset_bottom = 963.0
+texture = ExtResource("32_5yirf")
 expand_mode = 4
 stretch_mode = 4
 
