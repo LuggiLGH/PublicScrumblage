@@ -25,6 +25,7 @@ func _ready():
 	group_add()
 	if !health_manager:
 		return
+	
 	meter_manager.meter_change.connect(meter_change)
 	health_manager.health_setted.connect(health_setted)
 	health_manager.hitprocessor.set_damage_scale.connect(update_resistance)

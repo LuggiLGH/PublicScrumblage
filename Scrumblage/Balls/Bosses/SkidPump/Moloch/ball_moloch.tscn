@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://c0l4nyu6jiu2j"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_4yl6i"]
+[ext_resource type="Script" uid="uid://bwnlrod7o72qv" path="res://Balls/Bosses/SkidPump/Moloch/moloch_script.gd" id="2_s8ise"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_ave81"]
+[ext_resource type="Script" uid="uid://commphyt280of" path="res://Balls/Components/bounce_shaker.gd" id="7_w7ppx"]
+[ext_resource type="Texture2D" uid="uid://ckh8dursrscum" path="res://Balls/Fighters/Pootis/SkyHeaven.png" id="8_cp0ak"]
+[ext_resource type="Script" uid="uid://dcitm4q0u0fny" path="res://sun_follow.gd" id="9_yyyxy"]
+[ext_resource type="Texture2D" uid="uid://b4sybuyrmenc0" path="res://Balls/Fighters/Pootis/Halloween/image.png" id="10_477wr"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="11_7xrdq"]
+[ext_resource type="Texture2D" uid="uid://c476k0jr582qe" path="res://Balls/Bosses/SkidPump/Moloch/Moloch.png" id="12_1cmjp"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="16_y4y7j"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="26_escow"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="27_al4ft"]
+[ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="43_wdrje"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="44_pt70v"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="53_mja13"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+
+[node name="Moloch" type="RigidBody2D" unique_id=1651906983]
+collision_layer = 112
+collision_mask = 17
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+custom_integrator = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_4yl6i")
+ball_scale = 1.5
+velocity = 120.0
+bounce_speed_boost = 0.0
+normalizer_speed_down = 30.0
+bounce_sfx = "res://Sounds/heavy_bounce.wav"
+
+[node name="GrappleTransform" type="RemoteTransform2D" parent="." unique_id=344061469]
+position = Vector2(0, -153)
+update_rotation = false
+update_scale = false
+
+[node name="MolochScript" type="Node" parent="." unique_id=340361340]
+script = ExtResource("2_s8ise")
+
+[node name="Looper" type="Node" parent="MolochScript" unique_id=2033924576]
+unique_name_in_owner = true
+script = ExtResource("3_ave81")
+delay_time = 3.0
+
+[node name="BounceShaker" type="Node" parent="MolochScript" unique_id=1133287753]
+script = ExtResource("7_w7ppx")
+
+[node name="DefaultRect" type="TextureRect" parent="MolochScript" unique_id=1030740063]
+unique_name_in_owner = true
+process_mode = 3
+z_index = -9
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -366.0
+offset_top = -6926.0
+offset_right = 657.697
+offset_bottom = -2297.121
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("8_cp0ak")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("9_yyyxy")
+
+[node name="HalloweenRect" type="TextureRect" parent="MolochScript" unique_id=1180877704]
+unique_name_in_owner = true
+process_mode = 3
+z_index = -9
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -362.0
+offset_top = -7513.0
+offset_right = 672.4968
+offset_bottom = -1619.1929
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("10_477wr")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("9_yyyxy")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("11_7xrdq")]
+ball = NodePath("..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("12_1cmjp")
+
+[node name="Charge" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1855065474]
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("12_1cmjp")
+script = ExtResource("16_y4y7j")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("12_1cmjp")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="ContactDamager" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]
+script = ExtResource("26_escow")
+enabled = false
+ball = NodePath("..")
+knockback = 400.0
+self_knockback = 0.0
+crit_multiplier = 1.5
+
+[node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
+script = ExtResource("27_al4ft")
+ball = NodePath("..")
+knockback_scale = 0.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
+shape = ExtResource("43_wdrje")
+metadata/_edit_lock_ = true
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
+unique_name_in_owner = true
+script = ExtResource("44_pt70v")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 150.0
+
+[node name="Aggressive" type="Node2D" parent="." unique_id=1625959441 node_paths=PackedStringArray("ball")]
+script = ExtResource("53_mja13")
+ball = NodePath("..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]

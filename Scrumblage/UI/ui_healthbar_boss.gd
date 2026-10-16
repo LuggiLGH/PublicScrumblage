@@ -1,6 +1,6 @@
 extends Control
 @export var ball_stat_display:Node
-var health_manager:HealthManager
+@export var health_manager:HealthManager
 
 var frail_amount: float = 0.0
 @onready var healthbar: TextureProgressBar = $Healthbar
@@ -15,11 +15,13 @@ var original_position: Vector2
 
 func _ready() -> void:
 	await get_tree().process_frame
-	health_manager=ball_stat_display.health_manager
-	health_manager.armor_changed.connect(_update_bars.unbind(1))
-	health_manager.overhealth_changed.connect(_update_bars.unbind(1))
-	health_manager.health_changed.connect(health_changed)
-	health_changed(health_manager.health)
+	if ball_stat_display:
+		health_manager=ball_stat_display.health_manager
+	if health_manager:
+		health_manager.armor_changed.connect(_update_bars.unbind(1))
+		health_manager.overhealth_changed.connect(_update_bars.unbind(1))
+		health_manager.health_changed.connect(health_changed)
+		health_changed(health_manager.health)
 	original_position = health_label.position
 	
 func health_changed(health):
@@ -107,7 +109,8 @@ var max_offset :float= 12.0
 func _process(delta):
 	var target = healthbar.value
 	health_chaser.value = max(target, health_chaser.value - 0.15)
-	
+	if !ball_stat_display:
+		return
 	if ball_stat_display.hit_processor.immune:
 		var hue = fmod(Time.get_ticks_msec() / 300.0 * 0.25, 1.0)
 		healthbar.tint_progress = Color.from_hsv(hue, 0.85, 1.0)

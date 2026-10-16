@@ -385,9 +385,7 @@ func set_team(t_id):
 func speed_bounce_boost():
 	if gravity_scale==0.0:
 		##IF boost is zero, bounce based off velocity
-		if bounce_speed_boost==0.0:
-			set_velocity(get_velocity().normalized() * (get_velocity().length()))
-		else:
+		if bounce_speed_boost!=0.0:
 			set_velocity(get_velocity().normalized() * (velocity+bounce_speed_boost))
 
 ## Function to get velocity of ball.

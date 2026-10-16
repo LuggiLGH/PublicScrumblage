@@ -19,18 +19,24 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="10_i3jd3"]
 [ext_resource type="Texture2D" uid="uid://307d1hs1e6ee" path="res://Balls/Fighters/Axom/Summer_Axom_Hurt.png" id="10_wkkb8"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_gfeb0"]
+[ext_resource type="Texture2D" uid="uid://u7kin83jkttk" path="res://Balls/Fighters/Axom/Halloween/DefaultAxomVenom.png" id="11_nl7hj"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="11_sqjl2"]
 [ext_resource type="Texture2D" uid="uid://ctfl63a8dlnvk" path="res://Balls/Fighters/Axom/Summer_Axom_Bite.png" id="12_gfeb0"]
 [ext_resource type="Texture2D" uid="uid://40a8t3x6cv0d" path="res://Balls/Fighters/Axom/Axom_Tail.png" id="12_paf82"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="14_8c4s6"]
+[ext_resource type="Texture2D" uid="uid://vamppxxuqvgk" path="res://Balls/Fighters/Axom/Halloween/BiteAxomVenom.png" id="15_57bc6"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="15_ljl0p"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="16_ackxd"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="17_t7xax"]
 [ext_resource type="Texture2D" uid="uid://c7w42t6fr7rqe" path="res://Balls/Fighters/Axom/Axom_VS.png" id="19_iwe6b"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="23_nfk7f"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="23_wkkb8"]
+[ext_resource type="Texture2D" uid="uid://dw7visgsqc1g0" path="res://Balls/Fighters/Axom/Halloween/VenomTail.png" id="24_hrtsw"]
 [ext_resource type="AudioStream" uid="uid://br6un8h3pu0hr" path="res://Balls/Fighters/Axom/name_axom.wav" id="24_j7vwv"]
 [ext_resource type="Texture2D" uid="uid://best7133458si" path="res://Balls/Fighters/Axom/TeethMove.png" id="25_j7vwv"]
 [ext_resource type="Texture2D" uid="uid://cgdmcnwapyd8g" path="res://Balls/Fighters/Axom/Axin_VS.png" id="28_s4ovk"]
+[ext_resource type="Texture2D" uid="uid://b2pannyhcxht7" path="res://Balls/Fighters/Axom/Halloween/HurtAxomVenom.png" id="31_3ymjb"]
+[ext_resource type="Texture2D" uid="uid://c18p4u0ti50hn" path="res://Balls/Fighters/Axom/Halloween/AxomVs.png" id="37_k3vmp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -106,6 +112,7 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(1403742806, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_y4s0r")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_nl7hj"),
 "Summer": ExtResource("9_lgjes")
 })
 
@@ -117,12 +124,14 @@ texture = ExtResource("8_y4s0r")
 script = ExtResource("11_gfeb0")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("15_57bc6"),
 "Summer": ExtResource("12_gfeb0")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(1403742806, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_h0gmx")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("31_3ymjb"),
 "Summer": ExtResource("10_wkkb8")
 })
 
@@ -158,16 +167,22 @@ ball = NodePath("../../../..")
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
 position = Vector2(34.96, -14)
 rotation = -1.1640406
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("12_paf82")
+script = ExtResource("23_nfk7f")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("24_hrtsw")
+})
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 position = Vector2(21, 0)
 rotation = 1.5707964
 shape = SubResource("CircleShape2D_j7vwv")
+metadata/_edit_lock_ = true
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_i3jd3")
@@ -218,6 +233,7 @@ text = "Axom"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_y4s0r")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("31_3ymjb"),
 "Summer": ExtResource("9_lgjes")
 })
 
@@ -250,6 +266,7 @@ name_sound = ExtResource("24_j7vwv")
 name_text = "Axom"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Halloween": NodePath("HalloweenTexture"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -268,6 +285,17 @@ offset_top = -105.0
 offset_right = 730.0
 offset_bottom = 1857.0
 texture = ExtResource("28_s4ovk")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="HalloweenTexture" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1785058498]
+light_mask = 1024
+layout_mode = 0
+offset_left = -694.0
+offset_top = -352.0
+offset_right = 797.0
+offset_bottom = 1182.0
+texture = ExtResource("37_k3vmp")
 expand_mode = 4
 stretch_mode = 4
 
@@ -298,6 +326,7 @@ stat_name = "SplashHitbox"
 scale = Vector2(0.8333333, 0.8333333)
 shape = SubResource("CircleShape2D_paf82")
 debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
+metadata/_edit_lock_ = true
 
 [node name="HitboxDamager" type="Node" parent="SplashHitbox" unique_id=1366408759 node_paths=PackedStringArray("ball")]
 script = ExtResource("11_sqjl2")
@@ -312,6 +341,7 @@ z_index = -1
 position = Vector2(1.6666666, 0.4166639)
 scale = Vector2(0.8333333, 0.9130021)
 texture = ExtResource("25_j7vwv")
+metadata/_edit_lock_ = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
