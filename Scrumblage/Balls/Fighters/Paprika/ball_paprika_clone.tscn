@@ -87,6 +87,9 @@ ball = NodePath("../../../..")
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_duo83")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("8_hvmsd")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
