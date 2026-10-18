@@ -61,10 +61,10 @@ offsets = PackedFloat32Array(0, 0.278, 0.738, 0.862, 1)
 colors = PackedColorArray(0.08630923, 0.06407375, 0.31097728, 1, 0.18874645, 0.055663638, 0.28936765, 1, 0.2791279, 0.02282702, 0.38950655, 1, 0.87068605, 0.28035203, 0.17812657, 1, 1, 1, 1, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
-radius = 74.00676
+radius = 85.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ccef2"]
-radius = 468.00427
+radius = 669.21594
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yeiif"]
 shader = ExtResource("11_2535l")

@@ -34,22 +34,22 @@ var spells = {
 	"SEQUENCE":["3"]},
 	#
 	##MAGIC MISSILES STRONG
-	2:{"COST":20,
+	2:{"COST":25,
 	"CALLABLE":magic_missile_big,
 	"SEQUENCE":["3","3","3"]},
 	
 	##Flamethrower
-	3:{"COST":25,
+	3:{"COST":20,
 	"CALLABLE":flamethrower,
 	"SEQUENCE":["1","1","1"]},
 	
 	##Rocket Shoot
-	4:{"COST":35,
+	4:{"COST":30,
 	"CALLABLE":rocket,
 	"SEQUENCE":["2","2","2"]},
 	#
 	##Gun Shoot
-	5:{"COST":35,
+	5:{"COST":25,
 	"CALLABLE":gun,
 	"SEQUENCE":["3","3","3","3"]},
 	
@@ -63,8 +63,7 @@ var spells = {
 	"CALLABLE":energy_sword,
 	"SEQUENCE":["4"]},
 
-	
-	9:{"COST":50,
+	9:{"COST":40,
 	"CALLABLE":black_hole_spell,
 	"SEQUENCE":["2","2","5","5","2","5"]},
 	
@@ -149,12 +148,12 @@ func gun():
 	
 	await delay(0.7 - 0.4 * (1.0-health_manager.health_scale()))
 
-	for i in range(10):
+	for i in range(15):
 		SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.6)
 		var new_bullet = spawn_thing(ORWYN_BULLET)
-		new_bullet.set_velocity(900*Vector2.RIGHT.rotated(rotater_4.global_rotation + randf_range(-0.35,0.35)))
+		new_bullet.set_velocity(900*Vector2.RIGHT.rotated(rotater_4.global_rotation + randf_range(-0.4,0.4)))
 		new_bullet.global_position=$"../Rotater4/WeaponHolder/Marker2D".global_position
-		await delay(0.08)
+		await delay(0.08- 0.06 * (1.0-health_manager.health_scale()))
 	
 	sc.remove_modifier("ORW_GUN")
 	
@@ -261,8 +260,8 @@ func _physics_process(delta):
 	looper.delay_time = 3.5 - 2.85*(1.0-health_manager.health_scale())
 	meter_manager.gain_meter(mana_rate()*delta)
 	lv.text="Cast Delay: "+str(round(looper.delay_time*10)/10)
-	#if meter_manager.meter>=100:
-		#cast_spell(spells[10])
+	if meter_manager.meter>=100:
+		cast_spell(spells[10])
 		
 func mana_rate():
 	return meter_rate + (addition_rate_max-addition_rate_max*(pow(health_manager.health_scale(),3)))

@@ -326,7 +326,15 @@ Taking damage makes her next grapple stronger."
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Ari"
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
+[node name="Backing" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1603643975 node_paths=PackedStringArray("ball")]
+position = Vector2(41, 50)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_jyy4u")
+script = ExtResource("12_uu42g")
+skin_name = "Halloween"
+ball = NodePath("../../../../..")
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="4" unique_id=1728433949]
 texture = ExtResource("6_uvjfo")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("13_kfnld"),

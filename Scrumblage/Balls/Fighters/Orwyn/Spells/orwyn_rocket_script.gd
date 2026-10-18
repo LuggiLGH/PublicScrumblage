@@ -9,13 +9,13 @@ func _ready():
 		
 func hit_process(data):
 	var attacker=data["ATTACKER"]
-	if attacker==ball and data["ID"]!="ROCKETBOOM":
+	if attacker==ball and data["ID"]=="RocketContact":
 		boom()
 
 func boom():
 	if boomed:
 		return
-	sc.set_base_stat("HitboxRocket.active",false)
+	sc.set_base_stat("ContactRocket.active",false)
 	$"../Visuals".visible=false
 	Global.quake_trigger.emit(0.4)
 	boomed=true
@@ -23,5 +23,9 @@ func boom():
 	$"../Boom2/AnimationPlayer".play("Boom")
 	danger_zone.detect_tick()
 	SoundQueue.play("res://Assets/deltarune explosion.mp3",1,0.7)
+	sc.set_base_stat("RocketContact.active",true)
+	await delay(0.3)
+	sc.set_base_stat("RocketContact.active",false)
+	
 	await $"../Boom2/AnimationPlayer".animation_finished
 	ball.queue_free()

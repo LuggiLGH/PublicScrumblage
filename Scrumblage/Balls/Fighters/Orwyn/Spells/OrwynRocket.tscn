@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="10_4304y"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="11_2aklk"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="11_xk85k"]
+[ext_resource type="Script" uid="uid://dgtkgi62jfn6" path="res://Balls/Components/hitstop_aplayer.gd" id="12_sjl7m"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -140,11 +141,12 @@ rotation_strength = 1.75
 collision_layer = 2
 collision_mask = 64
 ball = NodePath("..")
-stat_name = "HitboxRocket"
+stat_name = "ContactRocket"
 
 [node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
 script = ExtResource("6_xk85k")
 ball = NodePath("../..")
+id = "RocketContact"
 damage = 0.0
 knockback = 0.0
 self_knockback = 0.0
@@ -183,7 +185,8 @@ collision_mask = 48
 script = ExtResource("11_2aklk")
 ball = NodePath("..")
 active = false
-stat_name = "Hitbox2"
+tick_wait = 2.0
+stat_name = "RocketContact"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1650788602]
 shape = SubResource("CircleShape2D_2aklk")
@@ -198,6 +201,7 @@ knockback = 240.0
 self_knockback = 0.0
 crit_chance = 1.0
 crit_multiplier = 1.0
+stat_name = "RocketDamager"
 
 [node name="Boom2" type="Node2D" parent="." unique_id=1217712778]
 top_level = true
@@ -212,6 +216,7 @@ frame = 6
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Boom2" unique_id=202491079]
 libraries/ = SubResource("AnimationLibrary_lm7q6")
+script = ExtResource("12_sjl7m")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]

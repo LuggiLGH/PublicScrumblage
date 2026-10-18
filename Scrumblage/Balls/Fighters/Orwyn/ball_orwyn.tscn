@@ -372,7 +372,9 @@ visible = false
 script = ExtResource("9_8khfe")
 ball = NodePath("..")
 aiming = true
-aim_speed = 0.05
+aim_mode = "Closest To Direction"
+aim_method = "Linear"
+aim_speed = 200.0
 stat_name = "Rotater3"
 metadata/_custom_type_script = "uid://bu31ttkgcaxsv"
 
