@@ -9,7 +9,7 @@ func _ready():
 		
 func hit_process(data):
 	var attacker=data["ATTACKER"]
-	if attacker==ball:
+	if attacker==ball and data["ID"]!="ROCKETBOOM":
 		boom()
 
 func boom():
