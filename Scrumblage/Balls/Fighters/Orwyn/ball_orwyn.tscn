@@ -32,11 +32,14 @@
 [ext_resource type="Texture2D" uid="uid://cd7e87mf7b2o4" path="res://Balls/Fighters/Orwyn/OrwynVS.png" id="24_f56fb"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="25_sb0jn"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="27_ph7ku"]
+[ext_resource type="Texture2D" uid="uid://g5jxuru1kjdb" path="res://Balls/Fighters/Orwyn/Halloween/Atastic_Orwyn_Spooky_ouch5.png" id="28_fky0n"]
 [ext_resource type="AudioStream" uid="uid://q1bia7gso3yq" path="res://Balls/Fighters/Orwyn/orwyn_name.wav" id="30_3547o"]
+[ext_resource type="Texture2D" uid="uid://dq87hb24ek312" path="res://Balls/Fighters/Orwyn/Halloween/Atastic_Orwyn_Spooky_Default4.png" id="30_dlcmm"]
 [ext_resource type="FontFile" uid="uid://bvccexgmjev6v" path="res://Balls/Fighters/Orwyn/Spells/tngan.ttf" id="32_3547o"]
 [ext_resource type="Texture2D" uid="uid://dey56akas4wuw" path="res://Balls/Fighters/Orwyn/Spells/bg_snowfall.png" id="33_h3f58"]
 [ext_resource type="Texture2D" uid="uid://bg6571jkd2oxr" path="res://Assets/gradientSquaare.png" id="33_yn3h1"]
 [ext_resource type="Texture2D" uid="uid://p1ig2bs1urgw" path="res://Balls/Fighters/Orwyn/Spells/Deltarune_-_Sprite_-_IceShock.png" id="34_c410k"]
+[ext_resource type="Texture2D" uid="uid://colljfto61ji3" path="res://Balls/Fighters/Orwyn/Halloween/Atastic_Orwyn_Spooky1.png" id="35_0jess"]
 [ext_resource type="Script" uid="uid://pcwkv33d7pfv" path="res://Balls/Fighters/Orwyn/snowgraveparticle.gd" id="35_yn3h1"]
 [ext_resource type="AudioStream" uid="uid://ektq035k4824" path="res://Balls/Fighters/Orwyn/Spells/snowgrave-deltarune.mp3" id="37_v2ejj"]
 
@@ -393,15 +396,22 @@ ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_4bcan")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("30_dlcmm")
+})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_r8h2d")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("28_fky0n")
+})
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1046730069]
 shape = SubResource("CircleShape2D_0xm2m")
+metadata/_edit_lock_ = true
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1079331193 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("20_6fx0d")
@@ -437,6 +447,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_4bcan")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("30_dlcmm")
+})
 metadata/_edit_use_anchors_ = true
 
 [node name="LV" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="4" unique_id=1216948257]
@@ -455,7 +468,8 @@ vertical_alignment = 1
 name_sound = ExtResource("30_3547o")
 name_text = "Orwyn"
 splasharts = {
-"Default": NodePath("TextureRect")
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("TextureRect2")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -465,6 +479,18 @@ offset_right = 733.0
 offset_bottom = 1198.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("24_f56fb")
+
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1215915603]
+light_mask = 33792
+layout_mode = 0
+offset_left = -343.99982
+offset_top = -202.0
+offset_right = 656.0002
+offset_bottom = 1198.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("35_0jess")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.84106743, 0.1545837, 0.13091183, 1)
