@@ -15,7 +15,7 @@ func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped or ball.skin != "Halloween":
 		return
 	
-	$"../../Visuals/HalloweenSpotlight".global_position = lerp($"../../Visuals/HalloweenSpotlight".global_position, ball.global_position, 0.1)
+	$"../../Visuals/HalloweenSpotlight".global_position = lerp($"../../Visuals/HalloweenSpotlight".global_position, ball.global_position+Vector2(0,48), 0.15)
 
 func check_p_health(health):
 	if triggered or ball.skin != "Halloween":
