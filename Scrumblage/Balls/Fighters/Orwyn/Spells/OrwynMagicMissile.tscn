@@ -95,6 +95,7 @@ script = ExtResource("6_no81h")
 ball = NodePath("../..")
 id = "ORWYNMM"
 damage = 2.0
+directional_strength = 0.85
 self_knockback = 0.0
 crit_chance = 0.0
 hitstop_scale = 0.2

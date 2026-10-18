@@ -2,6 +2,7 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 @onready var rotater_2 = $"../Rotater2"
 @onready var rotater_3 = $"../Rotater3"
+@onready var rotater_4 = $"../Rotater4"
 
 @onready var looper = $Looper
 @onready var orwyn_clap = $"../OrwynClap"
@@ -47,25 +48,21 @@ var spells = {
 	"CALLABLE":rocket,
 	"SEQUENCE":["2","2","2"]},
 	#
-	###Bubble
-	#5:{"COST":20,
-	#"CALLABLE":bubble,
-	#"SEQUENCE":["3","3"]},
-	#
+	##Gun Shoot
+	5:{"COST":35,
+	"CALLABLE":gun,
+	"SEQUENCE":["3","3","3","3"]},
+	
 	###FREEZE
 	6:{"COST":70,
 	"CALLABLE":snowgrave,
 	"SEQUENCE":["5","4","1","5","2","2","5","1","5"]},
-	##
+
 	####Sword small
 	7:{"COST":10,
 	"CALLABLE":energy_sword,
 	"SEQUENCE":["4"]},
-	#
-	####Sword big
-	#8:{"COST":30,
-	#"CALLABLE":energy_sword_big,
-	#"SEQUENCE":["4"]},
+
 	
 	9:{"COST":50,
 	"CALLABLE":black_hole_spell,
@@ -117,6 +114,7 @@ func rocket():
 	rotater.visible=false
 	rotater_2.visible=false
 	rotater_3.visible=true
+	rotater_4.visible=false
 	rocket_launcher.visible=true
 	rocket_launcher_2.visible=false
 	
@@ -135,6 +133,35 @@ func rocket():
 	rotater.visible=true
 	rotater_2.visible=true
 	rotater_3.visible=false
+	rotater_4.visible=false
+	
+	spelling=false
+
+const ORWYN_BULLET = preload("uid://dghdusw533v37")
+
+func gun():
+	sc.add_modifier("Ball.velocity",1,0.3,"ORW_GUN")
+	spelling=true
+	rotater.visible=false
+	rotater_2.visible=false
+	rotater_3.visible=false
+	rotater_4.visible=true
+	
+	await delay(0.7 - 0.4 * (1.0-health_manager.health_scale()))
+
+	for i in range(10):
+		SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.6)
+		var new_bullet = spawn_thing(ORWYN_BULLET)
+		new_bullet.set_velocity(900*Vector2.RIGHT.rotated(rotater_4.global_rotation + randf_range(-0.35,0.35)))
+		new_bullet.global_position=$"../Rotater4/WeaponHolder/Marker2D".global_position
+		await delay(0.08)
+	
+	sc.remove_modifier("ORW_GUN")
+	
+	rotater.visible=true
+	rotater_2.visible=true
+	rotater_3.visible=false
+	rotater_4.visible=false
 	
 	spelling=false
 	
@@ -234,8 +261,8 @@ func _physics_process(delta):
 	looper.delay_time = 3.5 - 2.85*(1.0-health_manager.health_scale())
 	meter_manager.gain_meter(mana_rate()*delta)
 	lv.text="Cast Delay: "+str(round(looper.delay_time*10)/10)
-	if meter_manager.meter>=100:
-		cast_spell(spells[10])
+	#if meter_manager.meter>=100:
+		#cast_spell(spells[10])
 		
 func mana_rate():
 	return meter_rate + (addition_rate_max-addition_rate_max*(pow(health_manager.health_scale(),3)))

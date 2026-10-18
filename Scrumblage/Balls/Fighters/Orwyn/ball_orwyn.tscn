@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://dsq3n5cgykyk8" path="res://Balls/Fighters/Orwyn/Spells/RocketLauncher2.png" id="20_ph7ku"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="21_hfasy"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="22_32b8m"]
+[ext_resource type="Texture2D" uid="uid://cl7scmh4r1dii" path="res://Balls/Fighters/Orwyn/Spells/Orwyn_Rifle35.png" id="23_mp268"]
 [ext_resource type="Texture2D" uid="uid://cd7e87mf7b2o4" path="res://Balls/Fighters/Orwyn/OrwynVS.png" id="24_f56fb"]
 [ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="25_sb0jn"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="27_ph7ku"]
@@ -361,6 +362,30 @@ texture = ExtResource("20_ph7ku")
 
 [node name="Marker2D" type="Marker2D" parent="Rotater3/WeaponHolder" unique_id=1971077546]
 position = Vector2(52, -40.000004)
+scale = Vector2(0.7, 0.7)
+
+[node name="Rotater4" type="Node2D" parent="." unique_id=637388929 node_paths=PackedStringArray("ball")]
+visible = false
+script = ExtResource("9_8khfe")
+ball = NodePath("..")
+aiming = true
+aim_speed = 0.05
+stat_name = "Rotater3"
+metadata/_custom_type_script = "uid://bu31ttkgcaxsv"
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater4" unique_id=1274581605 node_paths=PackedStringArray("ball")]
+position = Vector2(144, 0)
+script = ExtResource("13_7mqly")
+ball = NodePath("../..")
+
+[node name="Gun" type="Sprite2D" parent="Rotater4/WeaponHolder" unique_id=1391199747]
+z_index = 1
+position = Vector2(-69, 20)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("23_mp268")
+
+[node name="Marker2D" type="Marker2D" parent="Rotater4/WeaponHolder" unique_id=874575810]
+position = Vector2(113, -3.8146973e-06)
 scale = Vector2(0.7, 0.7)
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_4y0xs")]

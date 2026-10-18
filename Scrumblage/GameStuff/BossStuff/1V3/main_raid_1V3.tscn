@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="9_ow7tr"]
 [ext_resource type="Texture2D" uid="uid://dl262cyh6jwor" path="res://Assets/temp/export222.png" id="11_urx6i"]
 [ext_resource type="PackedScene" uid="uid://coks0d6e4j1vb" path="res://GameStuff/BossStuff/1V3/VSRaid.tscn" id="12_sfphy"]
-[ext_resource type="Texture2D" uid="uid://cc4njb44pb6rx" path="res://GameStuff/Halloween_Assets/Halloween2.png" id="14_jttai"]
+[ext_resource type="Texture2D" uid="uid://d056ngjy56rf3" path="res://GameStuff/Halloween_Assets/Halloween.png" id="12_spedn"]
 [ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="16_0so2k"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="20_axve2"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="21_umjpw"]
@@ -150,7 +150,7 @@ offset_left = -773.0
 offset_top = -651.0
 offset_right = 774.0
 offset_bottom = 314.0
-texture = ExtResource("14_jttai")
+texture = ExtResource("12_spedn")
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
 position = Vector2(-63.25, -1171)

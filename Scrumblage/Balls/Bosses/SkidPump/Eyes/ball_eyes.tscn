@@ -1,0 +1,324 @@
+[gd_scene format=3 uid="uid://be6smvq1jyxcj"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_qqgmk"]
+[ext_resource type="Script" uid="uid://ba3aof7qt8t44" path="res://Balls/Bosses/SkidPump/Eyes/eyesscript.gd" id="2_1rhyb"]
+[ext_resource type="Texture2D" uid="uid://67o0ljhcp1n8" path="res://Balls/Bosses/Catchan/ring3.png" id="2_jbnng"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="2_mnwyw"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_h4fyn"]
+[ext_resource type="Texture2D" uid="uid://dmborotytethp" path="res://Balls/Bosses/SkidPump/Eyes/Eyes.png" id="8_xsdoj"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="10_r87ap"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="11_newci"]
+[ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="12_bypdl"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="13_7ncnv"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="13_mnwyw"]
+[ext_resource type="Texture2D" uid="uid://bhnx6p36e3ivu" path="res://Assets/ringThin.png" id="13_qqgmk"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="14_sslbe"]
+[ext_resource type="Script" uid="uid://dgtkgi62jfn6" path="res://Balls/Components/hitstop_aplayer.gd" id="15_mnwyw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+
+[sub_resource type="Gradient" id="Gradient_mnwyw"]
+offsets = PackedFloat32Array(0, 0.53571427, 1)
+colors = PackedColorArray(0.66898227, 0.8343769, 0.8911982, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qqgmk"]
+gradient = SubResource("Gradient_mnwyw")
+
+[sub_resource type="Curve" id="Curve_yxofa"]
+_data = [Vector2(0, 0.37500006), 0.0, 3.5248017, 0, 0, Vector2(0.29946524, 0.8660715), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_mnwyw"]
+curve = SubResource("Curve_yxofa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 256.0
+gravity = Vector3(0, -90, 0)
+scale_min = 0.099999994
+scale_max = 0.099999994
+scale_curve = SubResource("CurveTexture_mnwyw")
+color = Color(0.56007576, 0.8578613, 0.8259403, 1)
+color_ramp = SubResource("GradientTexture1D_qqgmk")
+
+[sub_resource type="Gradient" id="Gradient_yxofa"]
+offsets = PackedFloat32Array(0, 0.36309522, 0.6692708, 0.9980159)
+colors = PackedColorArray(0.027362091, 0.23670596, 0.40808874, 1, 0, 0.65, 0.62833333, 0.7294118, 0.2263, 0.73, 0.62926, 0.5529412, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_c8gh4"]
+gradient = SubResource("Gradient_yxofa")
+
+[sub_resource type="Curve" id="Curve_x1dww"]
+_data = [Vector2(0, 0), 0.0, 2.426775, 0, 0, Vector2(1, 1), 0.5633004, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_7tn1b"]
+curve = SubResource("Curve_x1dww")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h4fyn"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.84999996
+scale_max = 0.84999996
+scale_curve = SubResource("CurveTexture_7tn1b")
+color_ramp = SubResource("GradientTexture1D_c8gh4")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c8gh4"]
+radius = 360.0028
+
+[sub_resource type="Animation" id="Animation_yxofa"]
+resource_name = "Jump"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualOffsetter:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0, 2, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.03333334, 0, 0, -0.25, 0, 0.17585996, -6.883339, -300, -0.19037183, 82.365685, 0.5425266, -234.72787, 5.054474, -0.05747342, -325.3153, 0.25, 0),
+"times": PackedFloat32Array(0, 0.03333333, 0.5, 1.5666667)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualOffsetter:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-7.450581e-09, 0.03333333, 0.06666666, 0.10000001, 1.5666667, 1.6, 1.6333334, 1.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3.0, -8.0, 12.0, 0.0, 3.0, -8.0, 12.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualOffsetter/Visuals/Shockwave:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EyesScript")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.6333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"land"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_c8gh4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualOffsetter/Visuals:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualOffsetter/Visuals:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualOffsetter/Visuals/Shockwave:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x1dww"]
+_data = {
+&"Jump": SubResource("Animation_yxofa"),
+&"RESET": SubResource("Animation_c8gh4")
+}
+
+[node name="Eyes" type="RigidBody2D" unique_id=1651906983]
+collision_layer = 112
+collision_mask = 17
+mass = 20.0
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+custom_integrator = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_qqgmk")
+ball_scale = 2.0
+velocity = 0.0
+bounce_speed_boost = 0.0
+normalizer_speed_down = 400.0
+bounce_sfx = "res://Sounds/heavy_bounce.wav"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=400334413]
+amount = 20
+texture = ExtResource("2_jbnng")
+process_material = SubResource("ParticleProcessMaterial_yeiif")
+
+[node name="EyesScript" type="Node" parent="." unique_id=340361340]
+script = ExtResource("2_1rhyb")
+
+[node name="ShootLooper" type="Node" parent="EyesScript" unique_id=1353176294]
+unique_name_in_owner = true
+script = ExtResource("2_mnwyw")
+delay_time = 1.5
+
+[node name="Looper" type="Node" parent="EyesScript" unique_id=2033924576]
+unique_name_in_owner = true
+script = ExtResource("2_mnwyw")
+delay_time = 0.1
+
+[node name="JumpLoop" type="Node" parent="EyesScript" unique_id=1843260724]
+unique_name_in_owner = true
+script = ExtResource("2_mnwyw")
+delay_time = 8.0
+
+[node name="VisualOffsetter" type="Node2D" parent="." unique_id=211508141]
+
+[node name="Visuals" parent="VisualOffsetter" unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_h4fyn")]
+ball = NodePath("../..")
+
+[node name="Shockwave" type="GPUParticles2D" parent="VisualOffsetter/Visuals" unique_id=1440114043 groups=["Super"]]
+unique_name_in_owner = true
+process_mode = 3
+z_index = -1
+emitting = false
+amount = 5
+texture = ExtResource("13_qqgmk")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.6
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_h4fyn")
+
+[node name="Default" parent="VisualOffsetter/Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(1, 1)
+texture = ExtResource("8_xsdoj")
+
+[node name="Hurt" parent="VisualOffsetter/Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("8_xsdoj")
+
+[node name="HealthLabel" parent="VisualOffsetter/Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../../HealthManager")
+
+[node name="ContactDamager" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_r87ap")
+enabled = false
+ball = NodePath("..")
+tick_wait = 0.3
+knockback = 400.0
+self_knockback = 0.0
+crit_multiplier = 1.5
+
+[node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
+script = ExtResource("11_newci")
+ball = NodePath("..")
+knockback_scale = 0.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
+shape = ExtResource("12_bypdl")
+metadata/_edit_lock_ = true
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=2047138599 node_paths=PackedStringArray("hitprocessor")]
+unique_name_in_owner = true
+script = ExtResource("13_7ncnv")
+hitprocessor = NodePath("../HitProcessor")
+defeat_when_0 = false
+max_health = 275.0
+
+[node name="Aggressive" type="Node2D" parent="." unique_id=1625959441 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_sslbe")
+ball = NodePath("..")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1086023163 node_paths=PackedStringArray("ball")]
+script = ExtResource("13_mnwyw")
+ball = NodePath("..")
+
+[node name="DangerZone" type="Area2D" parent="Node2D" unique_id=1085582625]
+unique_name_in_owner = true
+scale = Vector2(0.7, 0.7)
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/DangerZone" unique_id=1121023592]
+shape = SubResource("CircleShape2D_c8gh4")
+debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
+metadata/_edit_lock_ = true
+
+[node name="DottedLines" type="Sprite2D" parent="Node2D/DangerZone" unique_id=73673145]
+modulate = Color(0.2124846, 0.6389075, 0.5807207, 0.32941177)
+z_index = -1
+position = Vector2(0, 1)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("13_qqgmk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1090589681]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_x1dww")
+script = ExtResource("15_mnwyw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="VisualOffsetter/Visuals"]

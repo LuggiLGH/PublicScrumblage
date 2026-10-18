@@ -8,11 +8,27 @@ func _ready() -> void:
 	super()
 	looper.trigger.connect(charge)
 	EventManager.critter.connect(crit_check)
+	%HealthManager.zero_health.connect(possess)
 
 func crit_check(vall):
 	if vall==ball and charging:
 		can_crit=false
+var poss=false
 
+func possess():
+	HitstopManager.set_histop(1)
+	poss=true
+	$"../Visuals/TeamColor".visible=false
+	ball.add_to_group("Invisible")
+	sc.set_base_stat("Ball.velocity",0)
+	sc.set_base_stat("HitProcessor.immune",true)
+	sc.set_base_stat("Ball.bounce_speed_boost",0)
+	sc.set_base_stat("Ball.ball_collide",false)
+	sc.set_base_stat("Ball.wall_collide",false)
+	sc.set_base_stat("Ball.collision_disabled",true)
+	sc.set_base_stat("Ball.freeze",true)
+	uncharge()
+	
 var charge_time:float=0.0
 var can_crit:bool=true
 
@@ -20,8 +36,15 @@ var can_crit:bool=true
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
-	%Looper.delay_time=3 - 2.65 * (1.0-%HealthManager.health_scale())
-	sc.set_base_stat("Ball.ball_scale",1.5+0.35*(1.0-%HealthManager.health_scale()))
+	
+	if poss:
+		ball.modulate.a = lerpf(ball.modulate.a,0.15,delta)
+		ball.global_position = lerp(ball.global_position,ball.creator_ball.global_position,delta)
+		if ball.modulate.a<0.2 and ball.global_position.distance_to(ball.creator_ball.global_position)<100:
+			creator_script.possess()
+			ball.queue_free()
+		return
+	%Looper.added_rand_time=2 - 1.5 * pow(1.0-%HealthManager.health_scale(),1.5)
 	if charging:
 		sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,0.5)))
 		sc.set_base_stat("ContactDamager.knockback",max(1,charge_knockback*pow(ball.get_velocity().length()/charge_velo,1.2)))
@@ -36,7 +59,7 @@ func _physics_process(delta: float) -> void:
 
 var boom_dmg = 8
 var charge_dmg = 6
-var charge_velo = 1600
+var charge_velo = 1500
 var charge_knockback = 600
 var crit_rate = 0.01
 
@@ -46,8 +69,8 @@ var crit_rate = 0.01
 signal charge_signal
 
 func charge():
-	if charging:
-		return
+	#if charging:
+		#return
 	charge_time=0.0
 	charge_signal.emit()
 		
@@ -55,6 +78,7 @@ func charge():
 	charging=true
 	default.set_visual("Charge")
 	sc.set_base_stat("Ball.mass",9)
+	sc.set_base_stat("Ball.bounce_speed_boost",0)
 	sc.set_base_stat("Ball.normalizer_speed_down",36.5)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	sc.set_base_stat("Ball.velocity",0)

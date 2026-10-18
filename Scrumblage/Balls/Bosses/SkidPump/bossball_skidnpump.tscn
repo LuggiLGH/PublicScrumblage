@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_tmsxe"]
 [ext_resource type="Script" uid="uid://dgd1hlr00a6dc" path="res://Balls/Bosses/SkidPump/sp_script.gd" id="2_nnh5o"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_r5onm"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_cgte6"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_2xm0e"]
+[ext_resource type="Texture2D" uid="uid://btedh4bhk0tet" path="res://Balls/Bosses/SkidPump/SP_Possese.png" id="7_m1vml"]
 [ext_resource type="Texture2D" uid="uid://cl27qswbvtulo" path="res://Balls/Bosses/SkidPump/SP_Main.png" id="8_nwk58"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_r5onm"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="10_0vjio"]
 [ext_resource type="Texture2D" uid="uid://byt03dtmtv30f" path="res://Balls/Bosses/SkidPump/SP_Hurt.png" id="11_rykqi"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_4lmxv"]
@@ -19,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="19_exv4k"]
 [ext_resource type="PackedScene" uid="uid://6ouldejokie4" path="res://UI/plate_manager.tscn" id="19_hr4lr"]
 [ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="20_m1vml"]
+[ext_resource type="Texture2D" uid="uid://c476k0jr582qe" path="res://Balls/Bosses/SkidPump/Moloch/Moloch.png" id="23_hr4lr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -504,6 +508,32 @@ _data = {
 &"undeploy": SubResource("Animation_gsd51")
 }
 
+[sub_resource type="Gradient" id="Gradient_ko33g"]
+offsets = PackedFloat32Array(0, 0.72606385, 1)
+colors = PackedColorArray(1, 1, 1, 0.6862745, 1, 1, 1, 0.5384335, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_om7lw"]
+gradient = SubResource("Gradient_ko33g")
+
+[sub_resource type="Curve" id="Curve_tndyn"]
+_data = [Vector2(0, 0.25892866), 0.0, 8.682141, 0, 0, Vector2(0.04072398, 0.62500006), 0.0, 0.0, 0, 0, Vector2(0.11764707, 0.3303572), 0.0, 0.0, 0, 0, Vector2(0.1719457, 0.7321429), 0.0, 0.0, 0, 0, Vector2(0.23529412, 0.5267858), 0.04289608, 0.04289608, 0, 0, Vector2(0.3031674, 0.8392858), 0.0, 0.0, 0, 0, Vector2(0.38009048, 0.5982144), 0.6876351, 0.6876351, 0, 0, Vector2(0.4343891, 0.8482144), 1.1627868, 1.1627868, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="CurveTexture" id="CurveTexture_vnn0b"]
+curve = SubResource("Curve_tndyn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, -350, 0)
+scale_min = 0.59999996
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_vnn0b")
+color_ramp = SubResource("GradientTexture1D_om7lw")
+
 [node name="SkidnPump" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 16
 collision_mask = 17
@@ -531,7 +561,22 @@ unique_name_in_owner = true
 script = ExtResource("3_cgte6")
 delay_time = 5.0
 
+[node name="Looper" type="Node" parent="SPScript" unique_id=1795752135]
+unique_name_in_owner = true
+script = ExtResource("3_cgte6")
+delay_time = 0.2
+added_rand_time = 0.5
+
+[node name="ContactDamager" type="Node" parent="." unique_id=470397439 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_r5onm")
+enabled = false
+ball = NodePath("..")
+knockback = 400.0
+self_knockback = 0.0
+crit_multiplier = 1.5
+
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
 script = ExtResource("5_2xm0e")
 ball = NodePath("..")
 
@@ -544,8 +589,20 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_nwk58")
 
+[node name="Possessed" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1616269653]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_m1vml")
+script = ExtResource("8_r5onm")
+
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("11_rykqi")
+
+[node name="Possessed" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="1" unique_id=230519979]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_m1vml")
+script = ExtResource("8_r5onm")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 modulate = Color(1, 1, 1, 0)
@@ -559,9 +616,10 @@ metadata/_edit_lock_ = true
 ball = NodePath("..")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+unique_name_in_owner = true
 script = ExtResource("14_4pbc3")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 500.0
+defeat_when_0 = false
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("15_203hu")
@@ -591,10 +649,10 @@ splasharts = {
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -561.0
-offset_top = -399.0
-offset_right = 954.0
-offset_bottom = 1116.0
+offset_left = -419.0
+offset_top = -363.0
+offset_right = 705.0
+offset_bottom = 761.0
 texture = ExtResource("14_nwk58")
 expand_mode = 2
 
@@ -958,9 +1016,11 @@ offset_left = 48.0
 offset_top = -6.0
 offset_right = 1437.0
 offset_bottom = 13.0
+step = 0.1
 nine_patch_stretch = true
 texture_under = ExtResource("20_m1vml")
 texture_progress = ExtResource("20_m1vml")
+tint_under = Color(0, 0, 0, 1)
 
 [node name="Name" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="8" unique_id=1322474825]
 text = "SKID&PUMP!"
@@ -1150,6 +1210,15 @@ scale = Vector2(1.5, 1.5)
 libraries/ = SubResource("AnimationLibrary_eowit")
 
 [node name="Node" type="Node" parent="." unique_id=1716485308]
+
+[node name="MolochSpirit" type="GPUParticles2D" parent="." unique_id=439760960]
+unique_name_in_owner = true
+emitting = false
+amount = 1
+texture = ExtResource("23_hr4lr")
+lifetime = 2.0
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_yeiif")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 
