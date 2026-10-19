@@ -72,7 +72,7 @@ func steal_prox():
 	for i in %DangerZone.get_overlapping_bodies():
 		if i.team == ball.team:
 			continue
-		var data_dict={"DAMAGE":0.25,
+		var data_dict={"DAMAGE":0.5,
 			"ATTACKER":ball,
 			"VICTIM":i,
 			"SFX":"res://Balls/Fighters/Howa/fire-hi-hat-vol-3-glitchy-hiss.wav",

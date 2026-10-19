@@ -226,7 +226,7 @@ delay_time = 1.5
 [node name="Looper" type="Node" parent="EyesScript" unique_id=2033924576]
 unique_name_in_owner = true
 script = ExtResource("2_mnwyw")
-delay_time = 0.1
+delay_time = 0.25
 
 [node name="JumpLoop" type="Node" parent="EyesScript" unique_id=1843260724]
 unique_name_in_owner = true
@@ -237,6 +237,17 @@ delay_time = 8.0
 
 [node name="Visuals" parent="VisualOffsetter" unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_h4fyn")]
 ball = NodePath("../..")
+
+[node name="Default" parent="VisualOffsetter/Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(1, 1)
+texture = ExtResource("8_xsdoj")
+
+[node name="Hurt" parent="VisualOffsetter/Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("8_xsdoj")
+
+[node name="HealthLabel" parent="VisualOffsetter/Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../../HealthManager")
 
 [node name="Shockwave" type="GPUParticles2D" parent="VisualOffsetter/Visuals" unique_id=1440114043 groups=["Super"]]
 unique_name_in_owner = true
@@ -252,17 +263,6 @@ fixed_fps = 60
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_h4fyn")
 
-[node name="Default" parent="VisualOffsetter/Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-scale = Vector2(1, 1)
-texture = ExtResource("8_xsdoj")
-
-[node name="Hurt" parent="VisualOffsetter/Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-scale = Vector2(0.37, 0.37)
-texture = ExtResource("8_xsdoj")
-
-[node name="HealthLabel" parent="VisualOffsetter/Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../../HealthManager")
-
 [node name="ContactDamager" type="Node" parent="." unique_id=1988262465 node_paths=PackedStringArray("ball")]
 script = ExtResource("10_r87ap")
 enabled = false
@@ -275,7 +275,7 @@ crit_multiplier = 1.5
 [node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
 script = ExtResource("11_newci")
 ball = NodePath("..")
-knockback_scale = 0.2
+knockback_scale = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]
 shape = ExtResource("12_bypdl")
@@ -285,8 +285,7 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 script = ExtResource("13_7ncnv")
 hitprocessor = NodePath("../HitProcessor")
-defeat_when_0 = false
-max_health = 275.0
+max_health = 200.0
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=1625959441 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_sslbe")

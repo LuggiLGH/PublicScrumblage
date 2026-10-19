@@ -80,6 +80,9 @@ texture = ExtResource("5_gy76d")
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("5_gy76d")
 
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
 [node name="DexterDown" type="Sprite2D" parent="Visuals" unique_id=158538839]
 unique_name_in_owner = true
 visible = false
@@ -95,9 +98,6 @@ offset_right = 320.0
 offset_bottom = 282.0
 value = 100.0
 texture_progress = ExtResource("6_nlxfw")
-
-[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../HealthManager")
 
 [node name="MagicCast" type="CPUParticles2D" parent="Visuals" unique_id=528281968]
 material = SubResource("CanvasItemMaterial_jq8tk")
@@ -137,8 +137,8 @@ collision_mask = 32
 ball = NodePath("../../../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(8.959999, 27.000002)
-rotation = 2.5137763
+position = Vector2(64.95999, 9.000002)
+rotation = 1.898098
 shape = SubResource("RectangleShape2D_jifds")
 debug_color = Color(0.98617667, 0.117254026, 0, 0.41960785)
 
@@ -158,8 +158,8 @@ crit_chance = 0.12
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
-position = Vector2(-4.0000153, 0)
-rotation = 1.7825825
+position = Vector2(43.96, -4.0000014)
+rotation = 1.1886092
 scale = Vector2(-0.55, 0.55)
 texture = ExtResource("12_6r8sr")
 script = ExtResource("25_gqo7l")
@@ -168,7 +168,7 @@ ball = NodePath("../../../../../..")
 [node name="Aggressive" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
 script = ExtResource("34_0b4ee")
 ball = NodePath("..")
-trigger_chance = 0.3
+trigger_chance = 0.7
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 unique_name_in_owner = true

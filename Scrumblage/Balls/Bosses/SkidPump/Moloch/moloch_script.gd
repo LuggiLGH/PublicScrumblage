@@ -16,6 +16,7 @@ func crit_check(vall):
 var poss=false
 
 func possess():
+	if poss==true:return
 	HitstopManager.set_histop(1)
 	poss=true
 	$"../Visuals/TeamColor".visible=false

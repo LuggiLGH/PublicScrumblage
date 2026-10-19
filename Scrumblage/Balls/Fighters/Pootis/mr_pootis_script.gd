@@ -100,7 +100,6 @@ func clear_grapple():
 	
 	await delay(0.12)
 	
-	super_boom.ignore_list.clear()
 	sc.set_base_stat("HitProcessor.immune",false)
 
 @onready var grapple_transform: RemoteTransform2D =$"../GrappleTransform"
@@ -112,7 +111,7 @@ signal grapple_signal
 func grapple(victim):
 	if grappling!=null:
 		return
-	super_boom.ignore_tick[victim]=2
+	super_boom.ignore_tick[victim]=5
 	grapple_signal.emit()
 	looper.active=false
 	looper.timer=0.0
@@ -214,7 +213,6 @@ func slam_check(wall):
 		
 		clear_grapple()
 		ball.set_velocity(Global.get_random_direction()*200)
-		StatusEffectManager.set_effect(ball,ball,"INSTAHEAL",10)
 
 var g_dmg=30
 func grapple_damage(victim):
@@ -242,7 +240,6 @@ func boom_aoe():
 	await HitstopManager.resume
 	super_boom.global_position=ball.global_position
 	
-	super_boom.ignore_tick.clear()
 	super_boom.active=true
 	$"../SuperBoom/CPUParticles2D".emitting=true
 

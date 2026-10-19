@@ -5,7 +5,13 @@ const CANDY = preload("uid://bo3ava7xg43lh")
 var maxtime = 150
 var time = maxtime
 # Every 30 seconds, spawn a boss in
-var spawn_order=[preload("res://Balls/Bosses/SkidPump/Eyes/ball_eyes.tscn"),preload("res://Balls/Bosses/SkidPump/Dexter/ball_dexter.tscn"),preload("uid://c0l4nyu6jiu2j")]
+var spawn_order=[
+	preload("uid://c0l4nyu6jiu2j"),
+	preload("res://Balls/Bosses/SkidPump/Eyes/ball_eyes.tscn"),
+	preload("res://Balls/Bosses/SkidPump/Dexter/ball_dexter.tscn"),
+	preload("res://Balls/Bosses/SkidPump/Bob/ball_bob.tscn"),
+	]
+
 var global_timer = 0
 
 func _ready():
@@ -13,10 +19,9 @@ func _ready():
 	%Looper.trigger.connect(charge)
 	%CandyLoop.trigger.connect(throw_candy)
 	%HealthManager.zero_health.connect(unpossess)
-	await delay(5)
-	var dex=spawn_thing(spawn_order[0])
-	%Healthbar5.health_manager = dex.get_node("HealthManager")
-	%Healthbar5._ready()
+	await delay(0.1)
+	$"../StatsUI/BossDisplay/Box/BattleBar/Healthbar".disconnect_health_manager()
+
 	
 func throw_candy():
 	if possessed:return
@@ -24,17 +29,32 @@ func throw_candy():
 	candy.set_velocity(Global.get_random_direction()*900)
 
 	
+var summoned_count=0
 
-var moloch_summoned:bool=false
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:return
 	time-=delta
-	if !moloch_summoned:
-		if time<=maxtime*4/5:
-			moloch_summoned=true
-			var moloch=spawn_thing(spawn_order[1])
-			%Healthbar4.health_manager = moloch.get_node("HealthManager")
+	if summoned_count<3:
+		if time<=maxtime*3/5.0:
+			summoned_count=3
+			var eyes=spawn_thing(spawn_order[2])
+			%Healthbar3.health_manager = eyes.get_node("HealthManager")
+			%Healthbar3._ready()
+			
+			
+	if summoned_count<2:
+		if time<=maxtime*4/5.0:
+			summoned_count=2
+			var eyes=spawn_thing(spawn_order[1])
+			%Healthbar4.health_manager = eyes.get_node("HealthManager")
 			%Healthbar4._ready()
+			
+	if summoned_count<1:
+		if time<=maxtime-5:
+			summoned_count=1
+			var moloch=spawn_thing(spawn_order[3])
+			%Healthbar5.health_manager = moloch.get_node("HealthManager")
+			%Healthbar5._ready()
 	
 	if !possessed:
 		return
@@ -68,10 +88,11 @@ var possessed:bool=false
 func possess():
 	$"../Visuals/Default".set_visual("Possessed")
 	$"../Visuals/Hurt".set_visual("Possessed")
-	%Healthbar4.health_manager = %HealthManager
-	%Healthbar4._ready()
-	possessed=true
 	
+	%Healthbar5.health_manager = %HealthManager
+	%Healthbar5._ready()
+	
+	possessed=true
 	ball.set_collision_layer_value(6,true)
 	ball.set_collision_layer_value(7,true)
 	

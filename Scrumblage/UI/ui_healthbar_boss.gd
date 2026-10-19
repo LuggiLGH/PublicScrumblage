@@ -23,7 +23,14 @@ func _ready() -> void:
 		health_manager.health_changed.connect(health_changed)
 		health_changed(health_manager.health)
 	original_position = health_label.position
+
+func disconnect_health_manager():
+	health_manager.armor_changed.disconnect(_update_bars)
+	health_manager.overhealth_changed.disconnect(_update_bars)
+	health_manager.health_changed.disconnect(health_changed)
+	health_manager=null
 	
+
 func health_changed(health):
 	
 	health = floor(health * 10.0) / 10.0

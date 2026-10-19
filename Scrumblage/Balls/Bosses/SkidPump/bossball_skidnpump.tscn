@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_r5onm"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_cgte6"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_2xm0e"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_ko33g"]
 [ext_resource type="Texture2D" uid="uid://btedh4bhk0tet" path="res://Balls/Bosses/SkidPump/SP_Possese.png" id="7_m1vml"]
 [ext_resource type="Texture2D" uid="uid://cl27qswbvtulo" path="res://Balls/Bosses/SkidPump/SP_Main.png" id="8_nwk58"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_r5onm"]
@@ -586,6 +587,12 @@ ball = NodePath("..")
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
+[node name="TeamColor2" type="Sprite2D" parent="Visuals" unique_id=1384911896]
+modulate = Color(0.7921569, 0, 0.16862746, 1)
+light_mask = 0
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("7_ko33g")
+
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_nwk58")
 
@@ -604,7 +611,7 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("7_m1vml")
 script = ExtResource("8_r5onm")
 
-[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 modulate = Color(1, 1, 1, 0)
 health_component = NodePath("../../HealthManager")
 

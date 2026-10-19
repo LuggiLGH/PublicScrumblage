@@ -13,6 +13,7 @@ var creator_script:BehaviourScript
 
 ## Set base stuff
 func _ready():
+	
 	sc=ball.stat_controller
 	sc.stat_changed.connect(update_stats)
 	sc.add_alias("BehaviourScript.behaviour_active", "BehaviourScript.behaviour_active")
