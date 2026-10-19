@@ -4,19 +4,20 @@ extends BehaviourScript
 @onready var rotater = $"../Rotater"
 var active:bool=false
 var spawn_pool = {
-	"Thong":preload("res://Balls/Fighters/Tsumi/CloneThong/clone_thong.tscn"),
-	"Hyla":preload("res://Balls/Fighters/Tsumi/CloneHyla/clone_hyla.tscn"),
-	"Aonani":preload("res://Balls/Fighters/Tsumi/CloneAonani/clone_aonani.tscn"),
-	"Vee":preload("res://Balls/Fighters/Tsumi/CloneVee/clone_vee.tscn"),
-	"Tablet":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
-	"Mandalyn":preload("res://Balls/Fighters/Tsumi/CloneMandalyn/clone_mandalyn.tscn"),
-	"Hiro":preload("res://Balls/Fighters/Tsumi/CloneHiro/clone_hiro.tscn"),
-	"Beta":preload("res://Balls/Fighters/Tsumi/CloneBeta/clone_beta.tscn"),
-	"Axom":preload("res://Balls/Fighters/Tsumi/CloneAxom/clone_axom.tscn"),
-	"Hones":preload("res://Balls/Fighters/Tsumi/CloneHones/clone_hones.tscn"),
-	"Kordell":preload("res://Balls/Fighters/Tsumi/CloneKordell/clone_kordell.tscn"),
-	"Mgg":preload("res://Balls/Fighters/Tsumi/CloneMGG/clone_mgg.tscn"),
-	"Paprika":preload("res://Balls/Fighters/Tsumi/ClonePaprika/clone_paprika.tscn"),
+	#"Thong":preload("res://Balls/Fighters/Tsumi/CloneThong/clone_thong.tscn"),
+	#"Hyla":preload("res://Balls/Fighters/Tsumi/CloneHyla/clone_hyla.tscn"),
+	#"Aonani":preload("res://Balls/Fighters/Tsumi/CloneAonani/clone_aonani.tscn"),
+	#"Vee":preload("res://Balls/Fighters/Tsumi/CloneVee/clone_vee.tscn"),
+	#"Tablet":preload("res://Balls/Fighters/Tsumi/ball_tablet.tscn"),
+	#"Mandalyn":preload("res://Balls/Fighters/Tsumi/CloneMandalyn/clone_mandalyn.tscn"),
+	#"Hiro":preload("res://Balls/Fighters/Tsumi/CloneHiro/clone_hiro.tscn"),
+	#"Beta":preload("res://Balls/Fighters/Tsumi/CloneBeta/clone_beta.tscn"),
+	#"Axom":preload("res://Balls/Fighters/Tsumi/CloneAxom/clone_axom.tscn"),
+	#"Hones":preload("res://Balls/Fighters/Tsumi/CloneHones/clone_hones.tscn"),
+	#"Kordell":preload("res://Balls/Fighters/Tsumi/CloneKordell/clone_kordell.tscn"),
+	#"Mgg":preload("res://Balls/Fighters/Tsumi/CloneMGG/clone_mgg.tscn"),
+	#"Paprika":preload("res://Balls/Fighters/Tsumi/ClonePaprika/clone_paprika.tscn"),
+	"Pootis":preload("res://Balls/Fighters/Tsumi/ClonePootis/clone_pootis.tscn"),
 }
 ##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
 
