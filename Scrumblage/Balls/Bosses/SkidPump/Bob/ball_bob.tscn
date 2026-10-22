@@ -299,13 +299,7 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_vwklp")]
 ball = NodePath("..")
 
-[node name="Shadow" type="Sprite2D" parent="Visuals" unique_id=171990947]
-modulate = Color(0.1893278, 0.1893278, 0.18932775, 1)
-z_index = -1
-scale = Vector2(0.55, 0.55)
-texture = ExtResource("5_bio0a")
-
-[node name="TeamColor" parent="Visuals" index="1" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
 ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
@@ -328,8 +322,14 @@ locked_visual = true
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("5_bio0a")
 
-[node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
+
+[node name="Shadow" type="Sprite2D" parent="Visuals" unique_id=171990947]
+modulate = Color(0.1893278, 0.1893278, 0.18932775, 1)
+z_index = -1
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_bio0a")
 
 [node name="SharpenAnim" type="Node2D" parent="Visuals" unique_id=1135682445]
 unique_name_in_owner = true

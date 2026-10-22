@@ -79,6 +79,7 @@ crit_multiplier = 1.5
 [node name="HitProcessor" type="Node" parent="." unique_id=137423556 node_paths=PackedStringArray("ball")]
 script = ExtResource("27_al4ft")
 ball = NodePath("..")
+hitstop_scale = 0.211
 knockback_scale = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066642577]

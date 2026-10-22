@@ -24,7 +24,7 @@ var chance=0.08
 func kiss_check(b:BallBodyBase):
 	if !behaviour_active or kiss_cd>0.0:
 		return
-	if kiss_ignore.has(b) or( !b.is_in_group("Main") and !b.is_in_group("Minion")):
+	if b.is_in_group("Unkissable") or kiss_ignore.has(b) or ( !b.is_in_group("Main") and !b.is_in_group("Minion")):
 		return
 	if active:
 		chance*=0.5

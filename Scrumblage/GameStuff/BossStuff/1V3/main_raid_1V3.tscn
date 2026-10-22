@@ -48,11 +48,8 @@ size = Vector2(2290.0764, 241.99992)
 script = ExtResource("1_h2w3j")
 boss_res = ExtResource("2_jttai")
 ball1a_res = ExtResource("3_jttai")
-skin_name_b1 = "Default"
 ball1b_res = ExtResource("4_xpk01")
-skin_name_b2 = "Default"
 ball1c_res = ExtResource("5_jid33")
-skin_name_b3 = "Default"
 space_to_play = true
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1418057878]

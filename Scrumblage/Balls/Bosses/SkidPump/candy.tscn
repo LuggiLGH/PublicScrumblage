@@ -29,6 +29,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_hcjqo")
 ball_scale = 0.5
+groups = Array[String](["Invisible"])
 velocity = 50.0
 
 [node name="CandyScript" type="Node" parent="." unique_id=802057626]

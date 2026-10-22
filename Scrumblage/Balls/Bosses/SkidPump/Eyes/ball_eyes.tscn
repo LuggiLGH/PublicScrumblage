@@ -285,7 +285,7 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 script = ExtResource("13_7ncnv")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 200.0
+max_health = 150.0
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=1625959441 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_sslbe")

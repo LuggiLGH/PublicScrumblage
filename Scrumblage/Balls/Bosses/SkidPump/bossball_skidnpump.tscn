@@ -80,6 +80,12 @@ _data = {
 &"RESET": SubResource("Animation_gj8kt")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_ko33g"]
+font = ExtResource("18_r5onm")
+font_size = 28
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nnh5o"]
 load_path = "res://.godot/imported/CATCHAN_VS.png-9e3fb983c18ec856c1886ecee4ad0e57.ctex"
 
@@ -549,7 +555,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_tmsxe")
-groups = Array[String](["Main", "Invisible"])
+groups = Array[String](["Main", "Invisible", "Unkissable"])
 velocity = 750.0
 bounce_speed_boost = 400.0
 delete_on_defeat = false
@@ -566,7 +572,7 @@ delay_time = 5.0
 unique_name_in_owner = true
 script = ExtResource("3_cgte6")
 delay_time = 0.2
-added_rand_time = 0.5
+added_rand_time = 0.8
 
 [node name="ContactDamager" type="Node" parent="." unique_id=470397439 node_paths=PackedStringArray("ball")]
 script = ExtResource("2_r5onm")
@@ -575,6 +581,7 @@ ball = NodePath("..")
 knockback = 400.0
 self_knockback = 0.0
 crit_multiplier = 1.5
+hitstop_scale = 0.203
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
@@ -585,11 +592,13 @@ ball = NodePath("..")
 ball = NodePath("..")
 
 [node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+z_index = -1
 ball = NodePath("../..")
 
 [node name="TeamColor2" type="Sprite2D" parent="Visuals" unique_id=1384911896]
-modulate = Color(0.7921569, 0, 0.16862746, 1)
+modulate = Color(0.79, 0.79, 0.79, 1)
 light_mask = 0
+z_index = -1
 scale = Vector2(0.62, 0.62)
 texture = ExtResource("7_ko33g")
 
@@ -612,7 +621,7 @@ texture = ExtResource("7_m1vml")
 script = ExtResource("8_r5onm")
 
 [node name="HealthLabel" parent="Visuals" index="5" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
-modulate = Color(1, 1, 1, 0)
+visible = false
 health_component = NodePath("../../HealthManager")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
@@ -627,6 +636,7 @@ unique_name_in_owner = true
 script = ExtResource("14_4pbc3")
 hitprocessor = NodePath("../HitProcessor")
 defeat_when_0 = false
+max_health = 50.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("15_203hu")
@@ -1020,9 +1030,9 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 48.0
-offset_top = -6.0
+offset_top = 7.0
 offset_right = 1437.0
-offset_bottom = 13.0
+offset_bottom = 26.0
 step = 0.1
 nine_patch_stretch = true
 texture_under = ExtResource("20_m1vml")
@@ -1030,7 +1040,11 @@ texture_progress = ExtResource("20_m1vml")
 tint_under = Color(0, 0, 0, 1)
 
 [node name="Name" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="8" unique_id=1322474825]
+offset_top = -64.99999
+offset_right = 662.72974
+offset_bottom = -19.833672
 text = "SKID&PUMP!"
+label_settings = SubResource("LabelSettings_ko33g")
 
 [node name="Icon" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="9" unique_id=735791092]
 texture = ExtResource("8_nwk58")
