@@ -11,12 +11,12 @@ func _ready():
 	ball.bounce.connect(shake)
 	update_scale()
 	
-	EventManager.won.connect(like_whatsapp_beta)
+	##EventManager.won.connect(like_whatsapp_beta)
 
-func like_whatsapp_beta():
-	if ball.skin == "Filler":
-		await delay(0.1)
-		MusicManager.play_music(load("res://Balls/Fighters/Beta/Filler/like_whatsapp_beta.mp3"), 0.5, false, 0.5)
+##func like_whatsapp_beta():
+	##if ball.skin == "Filler":
+		##await delay(0.1)
+		##MusicManager.play_music(load("res://Balls/Fighters/Beta/Filler/like_whatsapp_beta.mp3"), 0.5, false, 0.5)
 
 func shake():
 	if active==false:
