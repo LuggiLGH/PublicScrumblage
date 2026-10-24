@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bn3gmjl7tef61"
+path="res://.godot/imported/the tree has been cut.mp3-07b0a109703c25f8d0362f417de3ad3f.mp3str"
+
+[deps]
+
+source_file="res://Balls/Bosses/SkidPump/the tree has been cut.mp3"
+dest_files=["res://.godot/imported/the tree has been cut.mp3-07b0a109703c25f8d0362f417de3ad3f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -2,13 +2,32 @@ extends BehaviourScript
 var fake:bool=true:
 	set(val):
 		fake=val
-		sc.set_base_stat("HitProcessor.immune",true if fake else false)
-		sc.set_base_stat("HitProcessor.damage_scale",0.1 if fake else 1.5)
+		sc.set_base_stat("HitProcessor.hitstop_scale",0.1 if fake else 1)
+		sc.set_base_stat("HitProcessor.damage_scale",0.1 if fake else 1)
+		
+const CARD_PROJ = preload("uid://8egi7nkwq1rr")
+
+func card_attack():
+	if !fake:return
+	var dir = Global.dir_closest_ball(ball)
+	if dir == Vector2.ZERO:
+		return
+		
+		
+	for i in 4:
+		var copydir=dir
+		
+		var proj = spawn_thing(CARD_PROJ)
+		copydir =deg_to_rad( rad_to_deg(dir.angle()) +15*i - 30)
+	
+		copydir = Vector2.RIGHT.rotated(copydir)
+		proj.set_velocity(copydir*1500)
 
 func _ready():
 	super()
+	%PianoLooper.trigger.connect(piano_attack)
+	%CardLooper.trigger.connect(card_attack)
 	%HealthManager.zero_health.connect(petrify)
-	fake = fake
 	%ShootLooper.trigger.connect(mushspawn)
 	
 	for i in get_tree().get_nodes_in_group("Main"):
@@ -17,6 +36,17 @@ func _ready():
 	unexpose()
 	
 	StatusEffectManager.effect_update.connect(check_shroom)
+	await get_tree().process_frame
+	
+	fake = fake
+
+const PIANO = preload("uid://bt4esedj6ik2s")
+
+func piano_attack():
+	
+	if !fake:return
+	spawn_thing(PIANO).global_position=Global.closest_ball(ball).global_position
+	
 
 func petrify():
 	EventManager.special_move(ball,null,"")
@@ -26,7 +56,7 @@ func petrify():
 	dead=true
 	%ShootLooper.active=false
 	sc.set_base_stat("Ball.velocity",0)
-	sc.set_base_stat("Ball.normalizer_speed_down",10)
+	sc.set_base_stat("Ball.normalizer_speed_down",15)
 	sc.set_base_stat("Ball.mass",999)
 	await delay(4)
 	ball.queue_free()
@@ -51,9 +81,9 @@ func _physics_process(delta: float) -> void:
 	if dead: $"../Visuals".shake_start()
 
 func check_shroom():
-	if fake and StatusEffectManager.get_balls_with_status("MUSHROOM").size() <= 1:
+	if fake and StatusEffectManager.get_balls_with_status("MUSHROOM").size() <= 0:
 		expose()
-	elif expose_time>5 and !fake and StatusEffectManager.get_balls_with_status("MUSHROOM").size() > 1:
+	elif expose_time>5 and !fake and StatusEffectManager.get_balls_with_status("MUSHROOM").size() > 0:
 		unexpose()
 var expose_time:float=0
 

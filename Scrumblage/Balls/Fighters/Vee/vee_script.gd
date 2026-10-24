@@ -117,7 +117,7 @@ func grapple(victim):
 	sc.set_base_stat("Ball.gravity_scale",1.65)
 	sc.set_base_stat("Mood.disabled",true)
 	#ball.set_collision_mask_value(5,false)
-	sc.set_base_stat("Ball.mass",3)
+	sc.set_base_stat("Ball.mass",9)
 	default.set_visual("Grapple")
 	
 	sc.set_base_stat("Hitbox.collision_disabled",false)

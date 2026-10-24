@@ -44,10 +44,21 @@ active = false
 delay_time = 0.05
 added_rand_time = 0.1
 
+[node name="CardLooper" type="Node" parent="AspenScript" unique_id=276471012]
+unique_name_in_owner = true
+script = ExtResource("3_6uaq1")
+delay_time = 0.5
+added_rand_time = 1.5
+
+[node name="PianoLooper" type="Node" parent="AspenScript" unique_id=1090809577]
+unique_name_in_owner = true
+script = ExtResource("3_6uaq1")
+delay_time = 3.0
+added_rand_time = 1.0
+
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_f00xa")
 ball = NodePath("..")
-immune = true
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_66kut")]
 ball = NodePath("..")

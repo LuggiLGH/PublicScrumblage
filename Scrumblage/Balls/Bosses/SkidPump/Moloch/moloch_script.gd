@@ -70,6 +70,7 @@ var crit_rate = 0.01
 signal charge_signal
 
 func charge():
+	if poss:return
 	#if charging:
 		#return
 	charge_time=0.0

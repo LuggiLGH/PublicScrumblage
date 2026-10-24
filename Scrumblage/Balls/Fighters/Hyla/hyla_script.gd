@@ -35,7 +35,6 @@ func got_crit(critted):
 		set_stack(0)
 
 func hit_process(data):
-	
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball and stack==max_stack and victim.is_in_group("Main"):

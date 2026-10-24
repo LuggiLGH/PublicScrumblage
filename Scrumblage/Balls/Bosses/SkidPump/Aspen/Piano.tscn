@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://bt4esedj6ik2s"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ofif7"]
+[ext_resource type="Texture2D" uid="uid://biwcp8goohgig" path="res://Balls/Bosses/SkidPump/Aspen/piano_PNG10871.png" id="2_kbjrk"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="3_coqqo"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="4_ua345"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="5_jy147"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_j7dth"]
+[ext_resource type="Texture2D" uid="uid://nobuwcts7rkf" path="res://Balls/Fighters/01/Textures/Default/01bullet_outline.png" id="8_o6qp4"]
+[ext_resource type="Texture2D" uid="uid://br660tuwj622k" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_bullet_outline.png" id="9_nq6v7"]
+[ext_resource type="Texture2D" uid="uid://b7asa3p2lt45m" path="res://Balls/Fighters/01/Textures/Halloween/01_HWpellet_outline.png" id="10_yh332"]
+[ext_resource type="Script" uid="uid://cwylee3dk4acj" path="res://Balls/Bosses/SkidPump/Aspen/piano_script.gd" id="12_ofif7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 25.019993
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vuiyc"]
+radius = 125.004
+
+[sub_resource type="Animation" id="Animation_1dv26"]
+resource_name = "Fall"
+length = 2.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-500, -0.25, 0, 0.23333333, -1.8358765, -500, -0.100000024, -6.430786, 0.73333335, 17.148743, -3.2210207, -0.06666666, -89.99426, 0.016613066, -19.131811, -3.2210207, -0.100000024, -52.952526, 0.0333333, -12.68977, -3.2210207, -0.13333333, -17.5213, 0.06666672, -1.4161978),
+"times": PackedFloat32Array(0, 0.3, 1.1666667, 1.3333334, 1.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:modulate:r")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(1.3)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.36666656, -0.025557756, 0, -0.0333333, 0.07872571, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 1.5000001, 2)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Default:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.6, -0.25, 0, 0.25, 0, 0.6, -0.25, 0, 0.36666656, -0.025557756, 0, -0.0333333, 0.07872571, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 1.5000001, 2)
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PianoScript")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.1666666),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"piano_damage"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ofif7"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-500, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:modulate:r")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Default:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ls4ew"]
+_data = {
+&"Fall": SubResource("Animation_1dv26"),
+&"RESET": SubResource("Animation_ofif7")
+}
+
+[node name="AspenPiano" type="RigidBody2D" unique_id=1936899489]
+z_index = -1
+collision_layer = 0
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+freeze = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_ofif7")
+groups = Array[String](["Projectile"])
+velocity = 0.0
+bounce_speed_boost = 0.0
+normalizer_speed_down = 40.0
+ball_collide = false
+wall_collide = false
+metadata/_edit_vertical_guides_ = [-449.0]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
+shape = SubResource("CircleShape2D_75wk7")
+disabled = true
+
+[node name="Default" type="Sprite2D" parent="." unique_id=1502648260]
+modulate = Color(0, 0, 0, 0)
+z_index = -1
+scale = Vector2(0.112, 0.112)
+texture = ExtResource("2_kbjrk")
+
+[node name="BulletHitbox" parent="." unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("3_coqqo")]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 64
+ball = NodePath("..")
+active = false
+
+[node name="FireballHitProjectile" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_ua345")
+ball = NodePath("../..")
+knockback = 300.0
+self_knockback = 0.0
+crit_chance = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
+shape = SubResource("CircleShape2D_vuiyc")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="BulletHitbox" unique_id=968759462 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_jy147")
+ball = NodePath("../..")
+ignorable = true
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_j7dth")]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(0, -500)
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+visible = false
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("8_o6qp4")
+dict_skin = Dictionary[String, Texture]({
+"Amber": ExtResource("9_nq6v7"),
+"Halloween": ExtResource("10_yh332")
+})
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(0.112, 0.112)
+texture = ExtResource("2_kbjrk")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1278443466]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_ls4ew")
+
+[node name="PianoScript" type="Node" parent="." unique_id=2042312071]
+script = ExtResource("12_ofif7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="BulletHitbox" to="BulletHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="BulletHitbox" to="BulletHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

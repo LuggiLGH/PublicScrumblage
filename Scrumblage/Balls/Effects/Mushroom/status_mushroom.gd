@@ -56,7 +56,7 @@ func burn(ball):
 		queue_free()
 		return
 	set_counter(counter)
-	await STimer.delay(1)
+	await STimer.delay(1.5)
 	if exploded:
 		return
 	if !is_instance_valid(ball):

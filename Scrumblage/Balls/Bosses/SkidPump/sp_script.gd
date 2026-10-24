@@ -35,9 +35,10 @@ var summoned_count=0
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:return
+	if wonned:return
 	
-	var decrease_rate = 3
-	for i in spawn_list:
+	var decrease_rate = 5
+	for i in summon_list:
 		if i.name!="DexterBall":
 			decrease_rate=min(decrease_rate,1)
 		elif i.stat_controller.get_stat("HealthManager.health") >0:
@@ -45,45 +46,72 @@ func _physics_process(delta: float) -> void:
 			
 			
 	time-=delta * decrease_rate
+	
+	if summoned_count<5:
+		if time<=maxtime*1/5.0:
+			jumpscare()
+			summoned_count=5
+			var aspen=spawn_thing(spawn_order[4])
+			aspen.global_position = Global.center
+			summon_list.append(aspen)
+			aspen.tree_exiting.connect(guy_died.bind(aspen))
+			$"../StatsUI/BossDisplay/Box/BattleBar/Healthbar".health_manager = aspen.get_node("HealthManager")
+			$"../StatsUI/BossDisplay/Box/BattleBar/Healthbar"._ready()
+			
 	if summoned_count<4:
 		if time<=maxtime*2/5.0:
+			jumpscare()
 			summoned_count=4
 			var bob=spawn_thing(spawn_order[3])
+			bob.global_position = Global.center
 			summon_list.append(bob)
-			bob.tree_exiting.connect(func x():summon_list.erase(bob))
+			bob.tree_exiting.connect(guy_died.bind(bob))
 			%Healthbar2.health_manager = bob.get_node("HealthManager")
 			%Healthbar2._ready()
 			
 	if summoned_count<3:
 		if time<=maxtime*3/5.0:
+			jumpscare()
 			summoned_count=3
 			var dex=spawn_thing(spawn_order[2])
+			dex.global_position = Global.center
 			summon_list.append(dex)
-			dex.tree_exiting.connect(func x():summon_list.erase(dex))
+			dex.tree_exiting.connect(guy_died.bind(dex))
 			%Healthbar3.health_manager = dex.get_node("HealthManager")
 			%Healthbar3._ready()
 			
 			
 	if summoned_count<2:
 		if time<=maxtime*4/5.0:
+			jumpscare()
 			summoned_count=2
 			var eyes=spawn_thing(spawn_order[1])
+			eyes.global_position = Global.center
 			summon_list.append(eyes)
-			eyes.tree_exiting.connect(func x():summon_list.erase(eyes))
+			eyes.tree_exiting.connect(guy_died.bind(eyes))
 			%Healthbar4.health_manager = eyes.get_node("HealthManager")
 			%Healthbar4._ready()
 			
 	if summoned_count<1:
 		if time<=maxtime-5:
 			summoned_count=1
-			var moloch=spawn_thing(spawn_order[4])
+			jumpscare()
+			var moloch=spawn_thing(spawn_order[0])
+			moloch.global_position = Global.center
 			summon_list.append(moloch)
-			moloch.tree_exiting.connect(func x():summon_list.erase(moloch))
+			moloch.tree_exiting.connect(guy_died.bind(moloch))
 			%Healthbar5.health_manager = moloch.get_node("HealthManager")
 			%Healthbar5._ready()
 	
 	if !possessed:
+		if summoned_count==5 and summon_list.size()==1:
+			if summon_list[0].stat_controller.get_stat("HealthManager.health") == 0:
+				EventManager.won.emit()
+				summon_list[0].queue_free()
+				wonned=true
+		
 		return
+	
 	
 	if charging:
 		sc.set_base_stat("ContactDamager.contact_damage",1+int(charge_dmg*pow(ball.get_velocity().length()/charge_velo,0.5)))
@@ -92,12 +120,19 @@ func _physics_process(delta: float) -> void:
 		charge_time+=delta
 		if ball.get_velocity().length()<200 and charge_time>0.15 or charge_time > 2:
 			uncharge()
-	
-	
+var wonned=false
+func jumpscare():
+	for i in get_tree().get_nodes_in_group("Main"):
+		if i.team!=ball.team:
+			StatusEffectManager.set_effect(ball,i,"SPOOKED",2)
+	%JumpscarePlayer.play("Jumpscare")
 	
 func _process(delta: float) -> void:
 	%Timebar.value = time/maxtime * 100
 
+func guy_died(guy):
+	summon_list.erase(guy)
+	
 
 
 signal charge_signal
