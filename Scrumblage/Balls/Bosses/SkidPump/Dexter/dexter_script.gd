@@ -5,7 +5,7 @@ func _ready():
 	super()
 	%HealthManager.zero_health.connect(knockdown)
 		
-var revive_time=10
+var revive_time=15
 var _rt=0
 var knocked_down=false
 
@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 
 func revive ():
 	knocked_down=false
-	%HealthManager.update_health(30)
+	%HealthManager.update_health(50)
 	ball.remove_from_group("Invisible")
 	%DexterDown.visible=false
 	sc.set_base_stat("Ball.velocity",850)

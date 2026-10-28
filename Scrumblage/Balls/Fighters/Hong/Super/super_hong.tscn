@@ -277,6 +277,7 @@ rotation_rate = 3.0
 normalizer_rate = 10.0
 bounce_spin_boost = 6.5
 flipper_min = 2.0
+cleave_cap = 40.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=85041874 node_paths=PackedStringArray("ball")]
 script = ExtResource("23_gg1ef")
@@ -400,6 +401,7 @@ rotation = 0.13677461
 scale = Vector2(1.0000001, 1.0000001)
 
 [node name="Spear" type="Sprite2D" parent="Rotater2/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1587217463 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
 position = Vector2(115.862946, -38.615112)
 rotation = 1.3721809
 scale = Vector2(-0.65, 0.65)
@@ -502,6 +504,7 @@ rotation = 0.13677461
 scale = Vector2(1.0000001, 1.0000001)
 
 [node name="Kanobo" type="Sprite2D" parent="Rotater3/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=509714776 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
 position = Vector2(56.214523, -24.27939)
 rotation = 1.1560569
 scale = Vector2(0.326, 0.326)

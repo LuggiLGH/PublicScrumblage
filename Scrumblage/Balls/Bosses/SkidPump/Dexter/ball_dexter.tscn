@@ -58,6 +58,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_sy6ma")
 ball_scale = 0.85
+groups = Array[String](["Main", "Minion"])
 velocity = 850.0
 bounce_speed_boost = 450.0
 
@@ -86,16 +87,16 @@ health_component = NodePath("../../HealthManager")
 [node name="DexterDown" type="Sprite2D" parent="Visuals" unique_id=158538839]
 unique_name_in_owner = true
 visible = false
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("6_nlxfw")
 
 [node name="ReviveProgress" type="TextureProgressBar" parent="Visuals/DexterDown" unique_id=736596407]
 unique_name_in_owner = true
 modulate = Color(0, 0, 0, 0.6627451)
-offset_left = -332.0
-offset_top = -280.0
-offset_right = 320.0
-offset_bottom = 282.0
+offset_left = -129.09091
+offset_top = -127.27273
+offset_right = 126.90909
+offset_bottom = 128.72726
 value = 100.0
 texture_progress = ExtResource("6_nlxfw")
 
@@ -137,7 +138,7 @@ collision_mask = 32
 ball = NodePath("../../../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
-position = Vector2(64.95999, 9.000002)
+position = Vector2(42.95999, 14)
 rotation = 1.898098
 shape = SubResource("RectangleShape2D_jifds")
 debug_color = Color(0.98617667, 0.117254026, 0, 0.41960785)
@@ -145,6 +146,7 @@ debug_color = Color(0.98617667, 0.117254026, 0, 0.41960785)
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("22_gbh14")
 ball = NodePath("../../../../..")
+ignore_clash = true
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
 script = ExtResource("23_tt8lk")
@@ -158,7 +160,7 @@ crit_chance = 0.12
 position = Vector2(-1, 0)
 
 [node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
-position = Vector2(43.96, -4.0000014)
+position = Vector2(19.96, 2.0000005)
 rotation = 1.1886092
 scale = Vector2(-0.55, 0.55)
 texture = ExtResource("12_6r8sr")
@@ -175,7 +177,7 @@ unique_name_in_owner = true
 script = ExtResource("35_nvxwv")
 hitprocessor = NodePath("../HitProcessor")
 defeat_when_0 = false
-max_health = 30.0
+max_health = 50.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("36_c0fup")

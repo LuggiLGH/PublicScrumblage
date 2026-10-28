@@ -17,6 +17,7 @@ var poss=false
 
 func possess():
 	if poss==true:return
+	SoundQueue.play("res://Balls/Bosses/SkidPump/Moloch/tx81z-ghost-1.wav")
 	HitstopManager.set_histop(1)
 	poss=true
 	$"../Visuals/TeamColor".visible=false
@@ -39,9 +40,9 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if poss:
-		ball.modulate.a = lerpf(ball.modulate.a,0.15,delta)
+		ball.modulate.a = lerpf(ball.modulate.a,0.15,delta*0.7)
 		ball.global_position = lerp(ball.global_position,ball.creator_ball.global_position,delta)
-		if ball.modulate.a<0.2 and ball.global_position.distance_to(ball.creator_ball.global_position)<100:
+		if ball.modulate.a<0.16 and ball.global_position.distance_to(ball.creator_ball.global_position)<100:
 			creator_script.possess()
 			ball.queue_free()
 		return
@@ -59,7 +60,7 @@ func _physics_process(delta: float) -> void:
 			uncharge()
 
 var boom_dmg = 8
-var charge_dmg = 6
+var charge_dmg = 5
 var charge_velo = 1500
 var charge_knockback = 600
 var crit_rate = 0.01
@@ -101,4 +102,3 @@ func uncharge():
 	sc.set_base_stat("Ball.velocity",120)
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",150)
-	sc.set_base_stat("HitProcessor.immune",false)

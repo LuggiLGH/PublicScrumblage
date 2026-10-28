@@ -3,7 +3,7 @@ var fake:bool=true:
 	set(val):
 		fake=val
 		sc.set_base_stat("HitProcessor.hitstop_scale",0.1 if fake else 1)
-		sc.set_base_stat("HitProcessor.damage_scale",0.1 if fake else 1)
+		sc.set_base_stat("HitProcessor.immune",true if fake else false)
 		
 const CARD_PROJ = preload("uid://8egi7nkwq1rr")
 
@@ -88,16 +88,26 @@ func check_shroom():
 var expose_time:float=0
 
 func expose():
+	if dead:return
 	fake = false
-	await delay(2)
-	
+	await delay(3)
+	sc.set_base_stat("ContactDamager.enabled",true)
 	sc.set_base_stat("Ball.velocity",650 if fake else 1200)
 	expose_time=0
 	EventManager.special_move(ball,null,"")
 	%ShootLooper.active = !fake
 
 func unexpose():
+	if dead:return
 	fake = true
-	
+	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Ball.velocity",650 if fake else 1200)
 	%ShootLooper.active = !fake
+	
+func hit_process(data:Dictionary):
+	if data.ID!="ContactHit":return
+	if data.ATTACKER.team!=ball.team:return
+	if data.ATTACKER == ball:
+		StatusEffectManager.set_effect(ball.creator_ball,data.VICTIM,"MUSHROOM",3)
+	
+	

@@ -56,7 +56,7 @@ func burn(ball):
 		queue_free()
 		return
 	set_counter(counter)
-	await STimer.delay(1.5)
+	await STimer.delay(1)
 	if exploded:
 		return
 	if !is_instance_valid(ball):
@@ -85,4 +85,4 @@ func scaler():
 	
 func update_slow():
 	baller.stat_controller.remove_modifier("MUSHSLOW")
-	baller.stat_controller.add_modifier("Ball.velocity", 1, 1.0 - (0.7 * scaler()), "MUSHSLOW")
+	baller.stat_controller.add_modifier("Ball.velocity", 1, 1.0 - (0.8 * scaler()), "MUSHSLOW")

@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cj03kjv83sp52" path="res://Balls/Bosses/SkidPump/Bob/bloody-knife-png-23.png" id="6_j5gbb"]
 [ext_resource type="Texture2D" uid="uid://cbyxeolk4layy" path="res://Balls/Bosses/SkidPump/Bob/Sharpener.png" id="7_88xn0"]
 [ext_resource type="Texture2D" uid="uid://bwnhsh5s6u8mi" path="res://Balls/Bosses/SkidPump/Bob/Bob2.png" id="9_tbwvg"]
+[ext_resource type="Texture2D" uid="uid://c53vtw17udxok" path="res://Balls/Bosses/SkidPump/Bob/BobStab.png" id="10_h743c"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="14_353ba"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="15_t1nrl"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_n72ng"]
@@ -270,6 +271,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_t1nrl")
 ball_scale = 1.2
+groups = Array[String](["Main", "Minion"])
 velocity = 320.0
 bounce_speed_boost = 300.0
 normalizer_speed_up = 10.0
@@ -281,7 +283,7 @@ script = ExtResource("2_tbwvg")
 [node name="Looper" type="Node" parent="BobScript" unique_id=1528206481]
 unique_name_in_owner = true
 script = ExtResource("5_j5gbb")
-delay_time = 3.0
+delay_time = 2.5
 
 [node name="AfterImager" type="Node" parent="BobScript" unique_id=648288986 node_paths=PackedStringArray("ball", "visual")]
 unique_name_in_owner = true
@@ -308,14 +310,14 @@ texture = ExtResource("5_bio0a")
 [node name="Stalk" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=972314575]
 modulate = Color(0.24985075, 0.24985075, 0.24985075, 1)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("5_bio0a")
+texture = ExtResource("9_tbwvg")
 script = ExtResource("3_vwklp")
 locked_visual = true
 
 [node name="Crazy" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=802933652]
 modulate = Color(0.24985075, 0.24985075, 0.24985075, 1)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("9_tbwvg")
+texture = ExtResource("10_h743c")
 script = ExtResource("3_vwklp")
 locked_visual = true
 

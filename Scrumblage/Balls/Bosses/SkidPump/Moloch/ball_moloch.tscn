@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_4yl6i"]
 [ext_resource type="Script" uid="uid://bwnlrod7o72qv" path="res://Balls/Bosses/SkidPump/Moloch/moloch_script.gd" id="2_s8ise"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_ave81"]
+[ext_resource type="Texture2D" uid="uid://lr2rdv6qe7ew" path="res://Balls/Bosses/SkidPump/Moloch/Moloch3.png" id="7_nprhp"]
 [ext_resource type="Script" uid="uid://commphyt280of" path="res://Balls/Components/bounce_shaker.gd" id="7_w7ppx"]
+[ext_resource type="Texture2D" uid="uid://c2dgsso7lj6bb" path="res://Balls/Bosses/SkidPump/Moloch/Moloch2.png" id="9_s56wf"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="11_7xrdq"]
 [ext_resource type="Texture2D" uid="uid://c476k0jr582qe" path="res://Balls/Bosses/SkidPump/Moloch/Moloch.png" id="12_1cmjp"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="16_y4y7j"]
@@ -32,6 +34,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_4yl6i")
 ball_scale = 1.5
+groups = Array[String](["Main", "Minion"])
 velocity = 120.0
 bounce_speed_boost = 0.0
 normalizer_speed_down = 30.0
@@ -52,17 +55,16 @@ script = ExtResource("7_w7ppx")
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-scale = Vector2(0.37, 0.37)
 texture = ExtResource("12_1cmjp")
 
 [node name="Charge" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1855065474]
-scale = Vector2(0.37, 0.37)
-texture = ExtResource("12_1cmjp")
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_nprhp")
 script = ExtResource("16_y4y7j")
+locked_visual = true
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-scale = Vector2(0.37, 0.37)
-texture = ExtResource("12_1cmjp")
+texture = ExtResource("9_s56wf")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")

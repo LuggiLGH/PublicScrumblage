@@ -14,6 +14,7 @@ func _ready() -> void:
 	
 func jump():
 	jumping=true
+	SoundQueue.play("res://Balls/Fighters/Pootis/deep_jump.wav",0.5,1)
 	ball.add_to_group("Invisible")
 	sc.set_base_stat("HitProcessor.immune",true)
 	sc.set_base_stat("Ball.ball_collide",false)
@@ -25,10 +26,12 @@ func jump():
 	target_jump_location=Global.get_random_position_in_arena(ball.global_position)
 
 func land():
+	
+	SoundQueue.play("res://Sounds/heavy_bounce.wav",0.5,1.1)
 	for i in %DangerZone.get_overlapping_bodies():
 		if i.team == ball.team:
 			continue
-		var data_dict={"DAMAGE":5,
+		var data_dict={"DAMAGE":12,
 			"ATTACKER":ball,
 			"VICTIM":i,
 			"CRIT_CHANCE":1,

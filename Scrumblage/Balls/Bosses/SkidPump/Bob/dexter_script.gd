@@ -43,18 +43,19 @@ func clear_target():
 func stab_mode():
 	if state!="BASIC":return
 	var rand = randf()
-	var chance = lerpf(0.1,0.7,clampf(stab_count_max/6,0,1))
+	var chance = lerpf(0.1,0.85,clampf(stab_count_max/8,0,1))
 	if stab_target==null:
 		stab_target = Global.closest_ball(ball)
 	if rand>chance or stab_target==null:
 		state="SHARPEN"
 		%SharpPlayer.play("sharpen")
+		SoundQueue.play("res://Balls/Bosses/SkidPump/Bob/Sharpen.wav",1,2.5)
 		await %SharpPlayer.animation_finished
 		stab_count_max*=2
 		state="BASIC"
 	
 	else:
-		%HealthManager.set_overhealth(20)
+		%HealthManager.set_overhealth(10+curr_stab_count*5)
 		stalk_duration=max_stalk_duration
 		EventManager.special_move(ball,null,"")
 		state="STALK"
@@ -67,6 +68,7 @@ func hit_process(data:Dictionary):
 	if !state=="STALK":return
 	if !data.ATTACKER==ball or !data.ID=="STALK_HIT": return
 	if data["VICTIM"]!=stab_target:return
+	if data["VICTIM"].is_in_group("AntiGrapple") or data["VICTIM"].is_in_group("AntiInteract"):return
 	stab_grab(data["ATTACKER"])
 	
 var grapple_status

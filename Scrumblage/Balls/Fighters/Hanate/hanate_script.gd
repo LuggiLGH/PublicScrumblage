@@ -596,9 +596,9 @@ func _physics_process(delta):
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
-		print(!lazering)
-		print(!casting)
-		print(!rot_lock)
+		#print(!lazering)
+		#print(!casting)
+		#print(!rot_lock)
 		## While not shooting lazer, check if meter is full, if it is, cast a random spell
 		if meter_manager.meter==meter_manager.max_meter and !lazering and !casting and rot_lock==null:
 			random_spell()
@@ -810,7 +810,7 @@ func particle_recolorer() -> void:
 			kissed_texture = preload("uid://c3v8yajr0vyrd")
 	
 	var closest = Global.closest_ball(ball)
-	
+	if !closest:return
 	if closest.name == "01Ball" and closest.skin == "Amber":
 		win_quote.text = "\"Sorry about that! I'll be sure to make it up to you later, promise!\""
 	

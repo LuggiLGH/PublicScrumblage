@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://67o0ljhcp1n8" path="res://Balls/Bosses/Catchan/ring3.png" id="2_jbnng"]
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="2_mnwyw"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_h4fyn"]
+[ext_resource type="Texture2D" uid="uid://coonjumgjra7t" path="res://Balls/Bosses/SkidPump/Eyes/Eyes2.png" id="7_mnwyw"]
 [ext_resource type="Texture2D" uid="uid://dmborotytethp" path="res://Balls/Bosses/SkidPump/Eyes/Eyes.png" id="8_xsdoj"]
 [ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="10_r87ap"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="11_newci"]
@@ -205,6 +206,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_qqgmk")
 ball_scale = 2.0
+groups = Array[String](["Main", "Minion"])
 velocity = 0.0
 bounce_speed_boost = 0.0
 normalizer_speed_down = 400.0
@@ -221,7 +223,7 @@ script = ExtResource("2_1rhyb")
 [node name="ShootLooper" type="Node" parent="EyesScript" unique_id=1353176294]
 unique_name_in_owner = true
 script = ExtResource("2_mnwyw")
-delay_time = 1.5
+delay_time = 2.0
 
 [node name="Looper" type="Node" parent="EyesScript" unique_id=2033924576]
 unique_name_in_owner = true
@@ -239,12 +241,10 @@ delay_time = 8.0
 ball = NodePath("../..")
 
 [node name="Default" parent="VisualOffsetter/Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-scale = Vector2(1, 1)
 texture = ExtResource("8_xsdoj")
 
 [node name="Hurt" parent="VisualOffsetter/Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-scale = Vector2(0.37, 0.37)
-texture = ExtResource("8_xsdoj")
+texture = ExtResource("7_mnwyw")
 
 [node name="HealthLabel" parent="VisualOffsetter/Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../../HealthManager")
@@ -285,7 +285,7 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 script = ExtResource("13_7ncnv")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 150.0
+max_health = 175.0
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=1625959441 node_paths=PackedStringArray("ball")]
 script = ExtResource("14_sslbe")

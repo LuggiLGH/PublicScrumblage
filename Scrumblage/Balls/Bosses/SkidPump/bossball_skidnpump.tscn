@@ -6,11 +6,13 @@
 [ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_cgte6"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_2xm0e"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_ko33g"]
-[ext_resource type="Texture2D" uid="uid://btedh4bhk0tet" path="res://Balls/Bosses/SkidPump/SP_Possese.png" id="7_m1vml"]
+[ext_resource type="Texture2D" uid="uid://4x56p3ic73fi" path="res://Balls/Bosses/SkidPump/SP_Possess.png" id="8_cgte6"]
 [ext_resource type="Texture2D" uid="uid://cl27qswbvtulo" path="res://Balls/Bosses/SkidPump/SP_Main.png" id="8_nwk58"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_r5onm"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="10_0vjio"]
 [ext_resource type="Texture2D" uid="uid://byt03dtmtv30f" path="res://Balls/Bosses/SkidPump/SP_Hurt.png" id="11_rykqi"]
+[ext_resource type="Texture2D" uid="uid://qkje24a4ckif" path="res://Balls/Bosses/SkidPump/SP_Possess_Hurt.png" id="11_s6m7p"]
+[ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="13_1y0bp"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_4lmxv"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="14_4pbc3"]
 [ext_resource type="Texture2D" uid="uid://m4fqfh2iay5f" path="res://Balls/Bosses/SkidPump/VSART_SKIDnPUMP.png" id="14_nwk58"]
@@ -535,8 +537,6 @@ spread = 0.0
 initial_velocity_min = 100.0
 initial_velocity_max = 100.0
 gravity = Vector3(0, -350, 0)
-scale_min = 0.59999996
-scale_max = 0.59999996
 scale_curve = SubResource("CurveTexture_vnn0b")
 color_ramp = SubResource("GradientTexture1D_om7lw")
 
@@ -659,7 +659,7 @@ texture = ExtResource("8_nwk58")
 [node name="Possessed" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1616269653]
 visible = false
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("7_m1vml")
+texture = ExtResource("8_cgte6")
 script = ExtResource("8_r5onm")
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
@@ -668,7 +668,7 @@ texture = ExtResource("11_rykqi")
 [node name="Possessed" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="1" unique_id=230519979]
 visible = false
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("7_m1vml")
+texture = ExtResource("11_s6m7p")
 script = ExtResource("8_r5onm")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
@@ -687,6 +687,7 @@ shape = SubResource("CircleShape2D_0xm2m")
 metadata/_edit_lock_ = true
 
 [node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("13_4lmxv")]
+script = ExtResource("13_1y0bp")
 ball = NodePath("..")
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
@@ -764,11 +765,91 @@ text = "Its about that time of year!
 Skid & Pump hands out candies which heal "
 
 [node name="Healthbar" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="2" unique_id=1023262185]
+visible = false
 offset_left = 43.0
 offset_right = 1501.0
 scale = Vector2(0.185, 0.85)
 
-[node name="Healthbar2" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="3" unique_id=1151870308]
+[node name="Healthbar1" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="3" unique_id=1657409649]
+unique_name_in_owner = true
+light_mask = 0
+layout_mode = 0
+offset_left = 38.0
+offset_top = -87.0
+offset_right = 1496.0
+offset_bottom = -9.0
+scale = Vector2(0.185, 0.85)
+script = ExtResource("16_k1lsl")
+
+[node name="HealthChaser" type="TextureProgressBar" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1" unique_id=1325295909]
+light_mask = 0
+layout_mode = 2
+step = 0.01
+value = 100.0
+texture_under = ExtResource("17_m1vml")
+texture_progress = ExtResource("17_m1vml")
+tint_under = Color(0.13870001, 0.18145, 0.19, 1)
+tint_progress = Color(0.76, 0.1368, 0.33414662, 1)
+
+[node name="Weapons" type="Node2D" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1/HealthChaser" unique_id=1537770010]
+light_mask = 0
+position = Vector2(5.0000005, 4.0000005)
+rotation = 0.13677461
+
+[node name="Frail" type="TextureProgressBar" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1" unique_id=320241932]
+light_mask = 0
+layout_mode = 2
+value = 100.0
+texture_progress = ExtResource("17_m1vml")
+tint_progress = Color(0.62630665, 0.33210567, 0.89301276, 1)
+
+[node name="Overhealth" type="TextureProgressBar" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1" unique_id=902985103]
+light_mask = 0
+layout_mode = 2
+value = 100.0
+texture_progress = ExtResource("17_m1vml")
+tint_progress = Color(0, 0.69803923, 0.7254902, 1)
+
+[node name="Armor" type="TextureProgressBar" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1" unique_id=456314451]
+light_mask = 0
+layout_mode = 2
+value = 100.0
+texture_progress = ExtResource("17_m1vml")
+tint_progress = Color(0.90658665, 0.4826057, 0.20829412, 1)
+
+[node name="Healthbar" type="TextureProgressBar" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1" unique_id=2003515163]
+light_mask = 0
+layout_mode = 2
+value = 100.0
+texture_progress = ExtResource("17_m1vml")
+tint_progress = Color(0, 0.72, 0.54, 1)
+
+[node name="HealthThing" type="Node2D" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1/Healthbar" unique_id=545039341]
+visible = false
+position = Vector2(1178, 2)
+skew = 0.7853982
+
+[node name="HealthLabel" type="Label" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1/Healthbar/HealthThing" unique_id=34285836]
+light_mask = 0
+offset_left = -53.999985
+offset_top = 1.66893e-05
+offset_right = 255.00002
+offset_bottom = 98.000015
+text = "500"
+label_settings = SubResource("LabelSettings_gj8kt")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1/Healthbar/HealthThing" unique_id=1644625778]
+root_node = NodePath("../HealthLabel")
+libraries/ = SubResource("AnimationLibrary_06dbq")
+
+[node name="PlateManager" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar1" unique_id=1327555538 instance=ExtResource("19_hr4lr")]
+visible = false
+light_mask = 0
+layout_mode = 2
+
+[node name="Healthbar2" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="4" unique_id=1151870308]
 unique_name_in_owner = true
 light_mask = 0
 layout_mode = 0
@@ -842,12 +923,12 @@ vertical_alignment = 1
 root_node = NodePath("../HealthLabel")
 libraries/ = SubResource("AnimationLibrary_06dbq")
 
-[node name="PlateManager" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar2" unique_id=1327555538 instance=ExtResource("19_hr4lr")]
+[node name="PlateManager" parent="StatsUI/BossDisplay/Box/BattleBar/Healthbar2" unique_id=1168617688 instance=ExtResource("19_hr4lr")]
 visible = false
 light_mask = 0
 layout_mode = 2
 
-[node name="Healthbar3" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="4" unique_id=299248874]
+[node name="Healthbar3" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="5" unique_id=299248874]
 unique_name_in_owner = true
 light_mask = 0
 layout_mode = 0
@@ -926,7 +1007,7 @@ visible = false
 light_mask = 0
 layout_mode = 2
 
-[node name="Healthbar4" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="5" unique_id=1071562764]
+[node name="Healthbar4" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="6" unique_id=1071562764]
 unique_name_in_owner = true
 light_mask = 0
 layout_mode = 0
@@ -1005,7 +1086,7 @@ visible = false
 light_mask = 0
 layout_mode = 2
 
-[node name="Healthbar5" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="6" unique_id=1880203312]
+[node name="Healthbar5" type="MarginContainer" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="7" unique_id=1880203312]
 unique_name_in_owner = true
 light_mask = 0
 layout_mode = 0
@@ -1084,7 +1165,7 @@ visible = false
 light_mask = 0
 layout_mode = 2
 
-[node name="Timebar" type="TextureProgressBar" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="7" unique_id=188282820]
+[node name="Timebar" type="TextureProgressBar" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="8" unique_id=188282820]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 48.0
@@ -1097,14 +1178,14 @@ texture_under = ExtResource("20_m1vml")
 texture_progress = ExtResource("20_m1vml")
 tint_under = Color(0, 0, 0, 1)
 
-[node name="Name" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="8" unique_id=1322474825]
+[node name="Name" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="9" unique_id=1322474825]
 offset_top = -64.99999
 offset_right = 662.72974
 offset_bottom = -19.833672
 text = "SKID&PUMP!"
 label_settings = SubResource("LabelSettings_ko33g")
 
-[node name="Icon" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="9" unique_id=735791092]
+[node name="Icon" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="10" unique_id=735791092]
 texture = ExtResource("8_nwk58")
 
 [node name="BANNER" type="CanvasLayer" parent="." unique_id=784695440]

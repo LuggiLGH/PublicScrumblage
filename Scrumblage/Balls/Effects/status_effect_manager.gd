@@ -102,6 +102,10 @@ func _create_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary
 	add_delay(effect,ball,strength,data)
 	return effect
 
+func clear_effects_from(_ball:BallBodyBase):
+	for i in effected.get(_ball,{}).keys():
+		remove_status(_ball,i)
+
 func add_delay(effect,ball,strength,data):
 	await effect.ready
 	effect.set_target(ball,strength,data)

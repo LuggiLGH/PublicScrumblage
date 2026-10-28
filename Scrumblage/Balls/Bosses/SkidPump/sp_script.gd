@@ -21,12 +21,27 @@ func _ready():
 	%Looper.trigger.connect(charge)
 	%CandyLoop.trigger.connect(throw_candy)
 	%HealthManager.zero_health.connect(unpossess)
-	await delay(0.1)
-	$"../StatsUI/BossDisplay/Box/BattleBar/Healthbar".disconnect_health_manager()
-
+	await get_tree().process_frame
+	await get_tree().process_frame
+	$"../Visuals/HealthLabel".visible=false
+	
+	sc.set_base_stat("HitProcessor.immune",true)
+	
 	
 func throw_candy():
 	if possessed:return
+	var count:float=0
+	for i in get_tree().get_nodes_in_group("Main"):
+		if i.team==1:
+			
+			count+=clampf(i.stat_controller.get_stat("HealthManager.health")/100.0,0,1)
+			count+=EventManager.extra_lives.get(i,0)
+		
+	var scaler = (clampf(summoned_count/5.0,0,1) + 2*clampf(count/6.0,0,1))/3.0
+	#print(count)
+	#print(summoned_count)
+	%CandyLoop.delay_time = 2 + 10*scaler
+	print(%CandyLoop.delay_time)
 	var candy = spawn_thing(CANDY)
 	candy.set_velocity(Global.get_random_direction()*900)
 
@@ -37,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:return
 	if wonned:return
 	
-	var decrease_rate = 5
+	var decrease_rate = 5 if summoned_count>0 else 1
 	for i in summon_list:
 		if i.name!="DexterBall":
 			decrease_rate=min(decrease_rate,1)
@@ -55,8 +70,8 @@ func _physics_process(delta: float) -> void:
 			aspen.global_position = Global.center
 			summon_list.append(aspen)
 			aspen.tree_exiting.connect(guy_died.bind(aspen))
-			$"../StatsUI/BossDisplay/Box/BattleBar/Healthbar".health_manager = aspen.get_node("HealthManager")
-			$"../StatsUI/BossDisplay/Box/BattleBar/Healthbar"._ready()
+			%Healthbar1.health_manager = aspen.get_node("HealthManager")
+			%Healthbar1._ready()
 			
 	if summoned_count<4:
 		if time<=maxtime*2/5.0:
@@ -125,6 +140,8 @@ func jumpscare():
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
 			StatusEffectManager.set_effect(ball,i,"SPOOKED",2)
+	SoundQueue.play("res://Balls/Bosses/SkidPump/horror-scream_D_minor.wav",1,1)
+	HitstopManager.set_histop(1)
 	%JumpscarePlayer.play("Jumpscare")
 	
 func _process(delta: float) -> void:
@@ -144,6 +161,7 @@ var charging=false
 var possessed:bool=false
 
 func possess():
+	SoundQueue.play("res://Balls/Bosses/SkidPump/Moloch/chuckle_growl.wav")
 	EventManager.special_move(ball,null,"")
 	$"../Visuals/HealthLabel".visible=true
 	$"../Visuals/Default".set_visual("Possessed")
@@ -155,6 +173,8 @@ func possess():
 	ball.set_collision_layer_value(6,true)
 	ball.set_collision_layer_value(7,true)
 	
+	sc.set_base_stat("HitProcessor.immune",false)
+	
 func unpossess():
 	if !possessed:return
 	EventManager.special_move(ball,null,"")
@@ -165,7 +185,7 @@ func unpossess():
 	$"../Visuals/Hurt".set_visual("Default")
 	HitstopManager.set_histop(1)
 	possessed=false
-	%HitProcessor.immune=true
+	sc.set_base_stat("HitProcessor.immune",true)
 	ball.set_collision_layer_value(6,false)
 	ball.set_collision_layer_value(7,false)
 	sc.set_base_stat("ContactDamager.enabled",false)
@@ -198,4 +218,3 @@ func uncharge():
 	sc.set_base_stat("Ball.velocity",750)
 	
 	sc.set_base_stat("Ball.bounce_speed_boost",400)
-	sc.set_base_stat("HitProcessor.immune",false)
