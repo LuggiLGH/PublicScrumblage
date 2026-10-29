@@ -164,7 +164,7 @@ disabled = true
 [node name="Default" type="Sprite2D" parent="." unique_id=1502648260]
 modulate = Color(0, 0, 0, 0)
 z_index = -1
-scale = Vector2(0.112, 0.112)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("2_kbjrk")
 
 [node name="BulletHitbox" parent="." unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("3_coqqo")]
@@ -209,7 +209,6 @@ dict_skin = Dictionary[String, Texture]({
 hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-scale = Vector2(0.112, 0.112)
 texture = ExtResource("2_kbjrk")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]

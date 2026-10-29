@@ -15,10 +15,18 @@ resonance = 1.0
 
 [sub_resource type="AudioEffectEQ" id="AudioEffectEQ_j3pel"]
 resource_name = "EQ"
-band_db/100_hz = -7.3
-band_db/320_hz = -14.2
+band_db/320_hz = -7.9
 band_db/1000_hz = -13.3
-band_db/3200_hz = -5.3
+band_db/3200_hz = -9.8
+band_db/10000_hz = -5.7
+
+[sub_resource type="AudioEffectEQ" id="AudioEffectEQ_g28q7"]
+resource_name = "EQ"
+band_db/32_hz = -10.8
+band_db/100_hz = -6.0
+band_db/320_hz = -1.3
+band_db/3200_hz = -4.5
+band_db/10000_hz = -10.6
 
 [resource]
 bus/0/volume_db = -2.074747
@@ -40,3 +48,5 @@ bus/2/mute = false
 bus/2/bypass_fx = false
 bus/2/volume_db = 0.0
 bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectEQ_g28q7")
+bus/2/effect/0/enabled = true

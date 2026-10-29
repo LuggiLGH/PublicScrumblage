@@ -98,6 +98,7 @@ offset_top = -127.27273
 offset_right = 126.90909
 offset_bottom = 128.72726
 value = 100.0
+fill_mode = 4
 texture_progress = ExtResource("6_nlxfw")
 
 [node name="MagicCast" type="CPUParticles2D" parent="Visuals" unique_id=528281968]

@@ -270,7 +270,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_t1nrl")
-ball_scale = 1.2
+ball_scale = 1.3
 groups = Array[String](["Main", "Minion"])
 velocity = 320.0
 bounce_speed_boost = 300.0
@@ -283,7 +283,7 @@ script = ExtResource("2_tbwvg")
 [node name="Looper" type="Node" parent="BobScript" unique_id=1528206481]
 unique_name_in_owner = true
 script = ExtResource("5_j5gbb")
-delay_time = 2.5
+delay_time = 2.25
 
 [node name="AfterImager" type="Node" parent="BobScript" unique_id=648288986 node_paths=PackedStringArray("ball", "visual")]
 unique_name_in_owner = true
@@ -308,14 +308,12 @@ ball = NodePath("../..")
 texture = ExtResource("5_bio0a")
 
 [node name="Stalk" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=972314575]
-modulate = Color(0.24985075, 0.24985075, 0.24985075, 1)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("9_tbwvg")
 script = ExtResource("3_vwklp")
 locked_visual = true
 
 [node name="Crazy" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=802933652]
-modulate = Color(0.24985075, 0.24985075, 0.24985075, 1)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("10_h743c")
 script = ExtResource("3_vwklp")
@@ -328,7 +326,6 @@ texture = ExtResource("5_bio0a")
 health_component = NodePath("../../HealthManager")
 
 [node name="Shadow" type="Sprite2D" parent="Visuals" unique_id=171990947]
-modulate = Color(0.1893278, 0.1893278, 0.18932775, 1)
 z_index = -1
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("5_bio0a")
@@ -347,8 +344,8 @@ position = Vector2(-57, 88)
 
 [node name="Weapon" type="Sprite2D" parent="Visuals/SharpenAnim/Hand1" unique_id=1953553484]
 position = Vector2(78, -32)
-rotation = -2.7373106
-scale = Vector2(0.8304364, -0.8304364)
+rotation = -0.38527083
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_j5gbb")
 
 [node name="Hand2" type="Marker2D" parent="Visuals/SharpenAnim" unique_id=477837342]
@@ -357,7 +354,7 @@ position = Vector2(73, 80)
 [node name="Weapon2" type="Sprite2D" parent="Visuals/SharpenAnim/Hand2" unique_id=1967784217]
 position = Vector2(-61, -29.000002)
 rotation = -2.7373106
-scale = Vector2(1.0077024, -1.0077024)
+scale = Vector2(0.5, -0.5)
 texture = ExtResource("7_88xn0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
@@ -390,8 +387,7 @@ rotation = 0.18439518
 
 [node name="Weapon" type="Sprite2D" parent="StabAttack/Node2D" unique_id=1834959055 node_paths=PackedStringArray("ball")]
 position = Vector2(-195.99998, -7.000023)
-rotation = 2.253362
-scale = Vector2(0.83, 0.83)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_j5gbb")
 script = ExtResource("14_353ba")
 ball = NodePath("../../..")

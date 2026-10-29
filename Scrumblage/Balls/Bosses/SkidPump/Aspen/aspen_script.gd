@@ -3,7 +3,7 @@ var fake:bool=true:
 	set(val):
 		fake=val
 		sc.set_base_stat("HitProcessor.hitstop_scale",0.1 if fake else 1)
-		sc.set_base_stat("HitProcessor.immune",true if fake else false)
+		sc.set_base_stat("HitProcessor.damage_scale",0.1 if fake else 1)
 		
 const CARD_PROJ = preload("uid://8egi7nkwq1rr")
 
@@ -31,7 +31,7 @@ func _ready():
 	%ShootLooper.trigger.connect(mushspawn)
 	
 	for i in get_tree().get_nodes_in_group("Main"):
-		if i.team != ball.team:
+		if i.team ==1:
 			StatusEffectManager.set_effect(ball,i,"MUSHROOM",10)
 	unexpose()
 	
@@ -90,6 +90,8 @@ var expose_time:float=0
 func expose():
 	if dead:return
 	fake = false
+	
+	sc.set_base_stat("Ball.velocity",0)
 	await delay(3)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	sc.set_base_stat("Ball.velocity",650 if fake else 1200)

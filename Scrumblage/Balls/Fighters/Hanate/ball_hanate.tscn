@@ -1002,11 +1002,10 @@ libraries/ = SubResource("AnimationLibrary_flx30")
 
 [node name="LazerStart" type="AudioStreamPlayer2D" parent="." unique_id=1900402326]
 stream = ExtResource("59_ti0dl")
-volume_db = 5.026
+volume_db = 3.0
 
 [node name="LazerLoop" type="AudioStreamPlayer2D" parent="." unique_id=199009865]
 stream = ExtResource("60_1andk")
-volume_db = 4.351
 pitch_scale = 1.02
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

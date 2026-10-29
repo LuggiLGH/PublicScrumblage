@@ -43,7 +43,7 @@ func clear_target():
 func stab_mode():
 	if state!="BASIC":return
 	var rand = randf()
-	var chance = lerpf(0.1,0.85,clampf(stab_count_max/8,0,1))
+	var chance = lerpf(0.1,0.95,clampf(stab_count_max/8,0,1))
 	if stab_target==null:
 		stab_target = Global.closest_ball(ball)
 	if rand>chance or stab_target==null:
@@ -55,7 +55,7 @@ func stab_mode():
 		state="BASIC"
 	
 	else:
-		%HealthManager.set_overhealth(10+curr_stab_count*5)
+		%HealthManager.set_overhealth(max(stab_count_max*5,20))
 		stalk_duration=max_stalk_duration
 		EventManager.special_move(ball,null,"")
 		state="STALK"
@@ -131,5 +131,5 @@ func _physics_process(delta: float) -> void:
 		var dir = ball.global_position.direction_to(stab_target.global_position)
 		var target_angle = dir.angle()
 		%StabAttack.rotation = target_angle
-		ball.add_velocity(dir*(10+stalk_duration*2.5))
+		ball.add_velocity(dir*(15+stalk_duration*2.5))
 	

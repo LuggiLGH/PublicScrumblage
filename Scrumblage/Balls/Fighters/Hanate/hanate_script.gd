@@ -157,7 +157,7 @@ func charge():
 	
 	match ball.skin:
 		"Halloween":
-			SoundQueue.play("uid://dto5hmu4s8odn",1, 0.8)
+			SoundQueue.play("uid://dto5hmu4s8odn",1, 0.6)
 		_:
 			SoundQueue.play("uid://bsqrxc238b11a",1,0.7)
 			
@@ -183,7 +183,7 @@ func charge():
 	
 	match ball.skin:
 		"Halloween":
-			SoundQueue.play("uid://j0i3ke0jv6da")
+			SoundQueue.play("uid://j0i3ke0jv6da",1,0.5)
 		_:
 			SoundQueue.play("uid://bpc1kcybd8mhr",0.9,0.5)
 	
@@ -232,7 +232,7 @@ func explosion():
 	Global.quake_trigger.emit(2.2)
 	match ball.skin:
 		"Halloween":
-			SoundQueue.play("uid://dh1lis5l6joig",1,1.1)
+			SoundQueue.play("uid://dh1lis5l6joig",1,1)
 		_:
 			SoundQueue.play("uid://bg3c6abvkejm0",1,0.5)
 	var bodies = danger_zone.get_overlapping_bodies()
@@ -341,7 +341,7 @@ func lazer():
 	
 	match ball.skin:
 		"Halloween":
-			SoundQueue.play("uid://dskwu46keeatv", 1.0)
+			SoundQueue.play("uid://dskwu46keeatv", 0.8)
 		_:
 			SoundQueue.play("uid://ud5tbqj4o0h0",1.25,0.8)
 	
@@ -464,9 +464,9 @@ func starstorm():
 	
 	match ball.skin:
 		"Halloween":
-			SoundQueue.play("uid://bhv4e7ty2nmfb", 1.0, 0.95)
+			SoundQueue.play("uid://bhv4e7ty2nmfb", 1.0, 0.6)
 		_:
-			SoundQueue.play("uid://8q62vhaxketb")
+			SoundQueue.play("uid://8q62vhaxketb",1,0.8)
 	
 	await delay(0.5)
 	
@@ -510,7 +510,7 @@ var shootPart_res = preload("res://Balls/Fighters/Hanate/Particles/StarStormShoo
 func shoot_star():
 	match ball.skin:
 		"Halloween":
-			SoundQueue.play("uid://d4ggoice6wv7", 1.0, 0.9)
+			SoundQueue.play("uid://d4ggoice6wv7", 1.0, 0.5)
 		_:
 			SoundQueue.play("uid://d2l7fdjl003uj", 1.0, 0.5)
 	
@@ -737,7 +737,7 @@ func scale(meter_scale: float) -> void:
 		
 		match ball.skin:
 			"Halloween":
-				SoundQueue.play("uid://buoijdtjgxvxw", 1, 1.1)
+				SoundQueue.play("uid://buoijdtjgxvxw", 1, 0.8)
 				SoundQueue.play("uid://b551gfvy1ix62", 1, 0.7)
 			_:
 				SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)

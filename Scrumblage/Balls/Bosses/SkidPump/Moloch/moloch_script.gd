@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	
 	if poss:
 		ball.modulate.a = lerpf(ball.modulate.a,0.15,delta*0.7)
-		ball.global_position = lerp(ball.global_position,ball.creator_ball.global_position,delta)
+		ball.global_position = lerp(ball.global_position,ball.creator_ball.global_position,delta*0.6)
 		if ball.modulate.a<0.16 and ball.global_position.distance_to(ball.creator_ball.global_position)<100:
 			creator_script.possess()
 			ball.queue_free()
@@ -56,6 +56,9 @@ func _physics_process(delta: float) -> void:
 			sc.set_base_stat("ContactDamager.crit_chance",0)
 		
 		charge_time+=delta
+		if ball.get_velocity().length()<700 and charge_time>0.15:
+			
+			default.set_visual("Default")
 		if ball.get_velocity().length()<200 and charge_time>0.15 or charge_time > 2:
 			uncharge()
 
@@ -94,7 +97,6 @@ var charge_slowdown=40
 func uncharge():
 	
 	charging=false
-	default.set_visual("Default")
 	sc.set_base_stat("Ball.mass",4)
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Ball.normalizer_speed_down",30)

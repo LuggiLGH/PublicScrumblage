@@ -26,8 +26,12 @@
 [ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="19_exv4k"]
 [ext_resource type="PackedScene" uid="uid://6ouldejokie4" path="res://UI/plate_manager.tscn" id="19_hr4lr"]
 [ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="20_m1vml"]
+[ext_resource type="Texture2D" uid="uid://dmborotytethp" path="res://Balls/Bosses/SkidPump/Eyes/Eyes.png" id="22_s6m7p"]
 [ext_resource type="Texture2D" uid="uid://c476k0jr582qe" path="res://Balls/Bosses/SkidPump/Moloch/Moloch.png" id="23_hr4lr"]
-[ext_resource type="Texture2D" uid="uid://ctm4wjyqolqng" path="res://Balls/Bosses/SkidPump/sddefault.jpg" id="24_tndyn"]
+[ext_resource type="Texture2D" uid="uid://i366omoyod2e" path="res://Balls/Bosses/SkidPump/Dexter/Dexter.png" id="23_nvhos"]
+[ext_resource type="Texture2D" uid="uid://bspydrwpxn3qy" path="res://Balls/Bosses/SkidPump/Bob/Bob.png" id="24_1uj3u"]
+[ext_resource type="Texture2D" uid="uid://culaqageqrk7a" path="res://Balls/Bosses/SkidPump/Aspen/Aspen.png" id="25_1uj3u"]
+[ext_resource type="Texture2D" uid="uid://dpeds4pw5cwjh" path="res://Balls/Bosses/SkidPump/scrumblage_SM_OOGA.png" id="32_1uj3u"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -35,6 +39,18 @@ bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
+
+[sub_resource type="SystemFont" id="SystemFont_cgte6"]
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_s6m7p"]
+font = SubResource("SystemFont_cgte6")
+font_size = 40
+font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
+outline_size = 1
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="LabelSettings" id="LabelSettings_gj8kt"]
 font = ExtResource("18_r5onm")
@@ -676,6 +692,7 @@ visible = false
 health_component = NodePath("../../HealthManager")
 
 [node name="TeamColor2" type="Sprite2D" parent="Visuals" unique_id=1384911896]
+unique_name_in_owner = true
 modulate = Color(0.79, 0.79, 0.79, 1)
 light_mask = 0
 z_index = -1
@@ -758,11 +775,274 @@ offset_bottom = -508.0
 custom_music_override = ExtResource("18_tmsxe")
 custom_music_override_ender = "res://Balls/Bosses/SkidPump/the tree has been cut.mp3"
 
-[node name="Description" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="1" unique_id=1737318353]
-offset_top = 14.0
-offset_bottom = 447.0
-text = "Its about that time of year!
-Skid & Pump hands out candies which heal "
+[node name="Icon1" type="TextureRect" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="1" unique_id=548533011]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 589.0
+offset_top = -41.0
+offset_right = 757.0
+offset_bottom = 127.0
+texture = ExtResource("8_nwk58")
+expand_mode = 1
+
+[node name="Icon2" type="TextureRect" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="2" unique_id=2049183028]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 589.0
+offset_top = -41.0
+offset_right = 757.0
+offset_bottom = 127.0
+texture = ExtResource("23_hr4lr")
+expand_mode = 1
+
+[node name="Icon3" type="TextureRect" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="3" unique_id=558296687]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 589.0
+offset_top = -41.0
+offset_right = 757.0
+offset_bottom = 127.0
+texture = ExtResource("22_s6m7p")
+expand_mode = 1
+
+[node name="Icon4" type="TextureRect" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="4" unique_id=1296447188]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 589.0
+offset_top = -41.0
+offset_right = 757.0
+offset_bottom = 127.0
+texture = ExtResource("23_nvhos")
+expand_mode = 1
+
+[node name="Icon5" type="TextureRect" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="5" unique_id=252673344]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 589.0
+offset_top = -41.0
+offset_right = 757.0
+offset_bottom = 127.0
+texture = ExtResource("24_1uj3u")
+expand_mode = 1
+
+[node name="Icon6" type="TextureRect" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="6" unique_id=2051761871]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 589.0
+offset_top = -41.0
+offset_right = 757.0
+offset_bottom = 127.0
+texture = ExtResource("25_1uj3u")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="7" unique_id=1410600191]
+unique_name_in_owner = true
+light_mask = 32768
+layout_mode = 0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 629.0
+offset_bottom = 67.0
+scale = Vector2(0.95, 1)
+text = "SKID&PUMP THE NAIVE"
+label_settings = SubResource("LabelSettings_s6m7p")
+vertical_alignment = 1
+
+[node name="Name2" type="Label" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="8" unique_id=2101335651]
+unique_name_in_owner = true
+visible = false
+light_mask = 32768
+layout_mode = 0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 629.0
+offset_bottom = 67.0
+scale = Vector2(0.95, 1)
+text = "MOLOCH THE OVEN"
+label_settings = SubResource("LabelSettings_s6m7p")
+vertical_alignment = 1
+
+[node name="Name3" type="Label" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="9" unique_id=1593624496]
+unique_name_in_owner = true
+visible = false
+light_mask = 32768
+layout_mode = 0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 629.0
+offset_bottom = 67.0
+scale = Vector2(0.95, 1)
+text = "EYES THE STARS"
+label_settings = SubResource("LabelSettings_s6m7p")
+vertical_alignment = 1
+
+[node name="Name4" type="Label" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="10" unique_id=1260668818]
+unique_name_in_owner = true
+visible = false
+light_mask = 32768
+layout_mode = 0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 629.0
+offset_bottom = 67.0
+scale = Vector2(0.95, 1)
+text = "DEXTER THE VESSEL"
+label_settings = SubResource("LabelSettings_s6m7p")
+vertical_alignment = 1
+
+[node name="Name5" type="Label" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="11" unique_id=1981598090]
+unique_name_in_owner = true
+visible = false
+light_mask = 32768
+layout_mode = 0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 629.0
+offset_bottom = 67.0
+scale = Vector2(0.95, 1)
+text = "BOB THE BUTCHER"
+label_settings = SubResource("LabelSettings_s6m7p")
+vertical_alignment = 1
+
+[node name="Name6" type="Label" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="12" unique_id=742307085]
+unique_name_in_owner = true
+visible = false
+light_mask = 32768
+layout_mode = 0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 629.0
+offset_bottom = 67.0
+scale = Vector2(0.95, 1)
+text = "ASPEN THE TREE"
+label_settings = SubResource("LabelSettings_s6m7p")
+vertical_alignment = 1
+
+[node name="Description" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="13" unique_id=1737318353]
+offset_top = 69.0
+offset_bottom = 452.0
+text = "Its about that time of year again!
+
+Fight alongside Skid and Pump to defeat all the monsters that stalk the streets at night!
+
+Pick-up their candies to gain health and survive the spooky boss rush!"
+
+[node name="Description2" type="RichTextLabel" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="14" unique_id=1922146928]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+layout_mode = 0
+offset_left = 16.0
+offset_top = 69.0
+offset_right = 761.0
+offset_bottom = 452.0
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "Angry demon filled with rage!
+
+Furiously charges through enemies,
+getting faster and faster as his health decreases!
+
+Beware, he has tricks up his sleeves..."
+
+[node name="Description3" type="RichTextLabel" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="15" unique_id=401387644]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+layout_mode = 0
+offset_left = 16.0
+offset_top = 69.0
+offset_right = 761.0
+offset_bottom = 452.0
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "This see-er of all emits psychic
+energy, damaging nearby enemies.
+
+Despite his size he is also capably of jumping on top of you and stomping you death.
+
+So that sucks don’t let that happen."
+
+[node name="Description4" type="RichTextLabel" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="16" unique_id=1829783495]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+layout_mode = 0
+offset_left = 16.0
+offset_top = 69.0
+offset_right = 761.0
+offset_bottom = 452.0
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "This fellow looks a little too happy...
+
+Knock this sentient doll down and he’ll just get back up, knives a swingin!
+
+Best to knock him out quickly before he does too much damage!"
+
+[node name="Description5" type="RichTextLabel" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="17" unique_id=319706940]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+layout_mode = 0
+offset_left = 16.0
+offset_top = 69.0
+offset_right = 761.0
+offset_bottom = 452.0
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "Stalks a target + sharpens his knife,
+doubling his potential damage.
+
+He then goes in for the kill converting the damage into a frenzy of stabs.
+
+Your only hope is to interrupt his chase."
+
+[node name="Description6" type="RichTextLabel" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="18" unique_id=189452269]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+layout_mode = 0
+offset_left = 16.0
+offset_top = 69.0
+offset_right = 761.0
+offset_bottom = 452.0
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "Fungal fumes bring you into her
+dreamland where she can land
+powerful attacks.
+
+Only when her true form is revealed can she be defeated."
+
+[node name="HBoxContainer" parent="StatsUI/BossDisplay/Box/DescriptionBox/StatusDisplayer" parent_id_path=PackedInt32Array(1893175426, 1807674758) index="0" unique_id=1943492850]
+offset_left = 52.0
+offset_right = 563.0
 
 [node name="Healthbar" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="2" unique_id=1023262185]
 visible = false
@@ -1319,8 +1599,8 @@ stream = SubResource("AudioStreamWAV_alogr")
 [node name="Sprite2D" type="Sprite2D" parent="BANNER" unique_id=1007949565]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(602.00006, 658)
-scale = Vector2(2.6973958, 2.8041666)
-texture = ExtResource("24_tndyn")
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("32_1uj3u")
 
 [node name="SpawnAnimAssets" type="Node" parent="." unique_id=887690350]
 

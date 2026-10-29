@@ -37,11 +37,10 @@ func throw_candy():
 			count+=clampf(i.stat_controller.get_stat("HealthManager.health")/100.0,0,1)
 			count+=EventManager.extra_lives.get(i,0)
 		
-	var scaler = (clampf(summoned_count/5.0,0,1) + 2*clampf(count/6.0,0,1))/3.0
-	#print(count)
-	#print(summoned_count)
-	%CandyLoop.delay_time = 2 + 10*scaler
-	print(%CandyLoop.delay_time)
+	var scaler = clampf(count/5.0,0,1)
+
+	%CandyLoop.delay_time = 3 + 5* pow(scaler,0.5)
+	
 	var candy = spawn_thing(CANDY)
 	candy.set_velocity(Global.get_random_direction()*900)
 
@@ -64,6 +63,13 @@ func _physics_process(delta: float) -> void:
 	
 	if summoned_count<5:
 		if time<=maxtime*1/5.0:
+			%Icon5.visible=false
+			%Icon6.visible=true
+			%Name5.visible=false
+			%Name6.visible=true
+			%Description5.visible=false
+			%Description6.visible=true
+			
 			jumpscare()
 			summoned_count=5
 			var aspen=spawn_thing(spawn_order[4])
@@ -75,6 +81,13 @@ func _physics_process(delta: float) -> void:
 			
 	if summoned_count<4:
 		if time<=maxtime*2/5.0:
+			%Icon4.visible=false
+			%Icon5.visible=true
+			%Name4.visible=false
+			%Name5.visible=true
+			%Description4.visible=false
+			%Description5.visible=true
+			
 			jumpscare()
 			summoned_count=4
 			var bob=spawn_thing(spawn_order[3])
@@ -86,6 +99,13 @@ func _physics_process(delta: float) -> void:
 			
 	if summoned_count<3:
 		if time<=maxtime*3/5.0:
+			%Icon3.visible=false
+			%Icon4.visible=true
+			%Name3.visible=false
+			%Name4.visible=true
+			%Description3.visible=false
+			%Description4.visible=true
+			
 			jumpscare()
 			summoned_count=3
 			var dex=spawn_thing(spawn_order[2])
@@ -98,6 +118,13 @@ func _physics_process(delta: float) -> void:
 			
 	if summoned_count<2:
 		if time<=maxtime*4/5.0:
+			%Icon2.visible=false
+			%Icon3.visible=true
+			%Name2.visible=false
+			%Name3.visible=true
+			%Description2.visible=false
+			%Description3.visible=true
+			
 			jumpscare()
 			summoned_count=2
 			var eyes=spawn_thing(spawn_order[1])
@@ -109,6 +136,13 @@ func _physics_process(delta: float) -> void:
 			
 	if summoned_count<1:
 		if time<=maxtime-5:
+			%Icon1.visible=false
+			%Icon2.visible=true
+			%Name.visible=false
+			%Name2.visible=true
+			$"../StatsUI/BossDisplay/Box/DescriptionBox/Description".visible=false
+			%Description2.visible=true
+			
 			summoned_count=1
 			jumpscare()
 			var moloch=spawn_thing(spawn_order[0])
@@ -161,6 +195,7 @@ var charging=false
 var possessed:bool=false
 
 func possess():
+	%TeamColor2.visible=false
 	SoundQueue.play("res://Balls/Bosses/SkidPump/Moloch/chuckle_growl.wav")
 	EventManager.special_move(ball,null,"")
 	$"../Visuals/HealthLabel".visible=true
@@ -177,6 +212,7 @@ func possess():
 	
 func unpossess():
 	if !possessed:return
+	%TeamColor2.visible=true
 	EventManager.special_move(ball,null,"")
 	ball.add_to_group("Invisible")
 	$"../Visuals/HealthLabel".visible=false

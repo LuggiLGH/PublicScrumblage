@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_hcjqo"]
 [ext_resource type="Script" uid="uid://dn283rp7mi3pf" path="res://Balls/Bosses/SkidPump/candy_script.gd" id="2_0cd75"]
+[ext_resource type="Texture2D" uid="uid://bou583a5rucr2" path="res://Balls/Bosses/SkidPump/Candy.png" id="4_2b8jo"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_v8qbd"]
-[ext_resource type="Texture2D" uid="uid://y0v01fj2nks3" path="res://Balls/Bosses/SkidPump/Candy.webp" id="5_0cd75"]
 [ext_resource type="Texture2D" uid="uid://i366omoyod2e" path="res://Balls/Bosses/SkidPump/Dexter/Dexter.png" id="5_8w05v"]
 [ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="6_bf3op"]
 
@@ -12,10 +12,10 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
-radius = 70.0
+radius = 96.13012
 
 [node name="Candy" type="RigidBody2D" unique_id=1629520744]
-collision_layer = 112
+collision_layer = 16
 collision_mask = 17
 mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
@@ -43,7 +43,8 @@ visible = false
 ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("5_0cd75")
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("4_2b8jo")
 
 [node name="RotNode" type="Node2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1496253884 node_paths=PackedStringArray("other_target", "ball")]
 unique_name_in_owner = true
