@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://br660tuwj622k" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_bullet_outline.png" id="10_52oj5"]
 [ext_resource type="Texture2D" uid="uid://b7asa3p2lt45m" path="res://Balls/Fighters/01/Textures/Halloween/01_HWpellet_outline.png" id="11_qu2rc"]
 [ext_resource type="Texture2D" uid="uid://x6dej2p8k5w8" path="res://Balls/Bosses/SkidPump/Aspen/Card.png" id="12_34vc8"]
+[ext_resource type="Script" uid="uid://ca2qkyp465hpc" path="res://Balls/Bosses/SkidPump/Aspen/card_behaviour.gd" id="13_34vc8"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="13_nysl8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -25,7 +26,7 @@ radius = 30.0
 [sub_resource type="Gradient" id="Gradient_34vc8"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.38175675, 0.7466216)
-colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0.9999997, 0.29399803, 0.79831386, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_iso34"]
 gradient = SubResource("Gradient_34vc8")
@@ -129,7 +130,7 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 rotation = 1.5707964
-scale = Vector2(0.08457957, 0.08457957)
+scale = Vector2(1, 1)
 texture = ExtResource("12_34vc8")
 
 [node name="Node" type="Node" parent="Visuals/Default/Default" index="0" unique_id=1365101174 node_paths=PackedStringArray("ball")]
@@ -138,6 +139,9 @@ ball = NodePath("../../../..")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
 visible = false
+
+[node name="CardBehaviour" type="Node" parent="." unique_id=1227789105]
+script = ExtResource("13_34vc8")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Scaler/BulletHitbox" to="Scaler/BulletHitbox" method="_on_area_entered"]

@@ -39,7 +39,7 @@ func throw_candy():
 		
 	var scaler = clampf(count/5.0,0,1)
 
-	%CandyLoop.delay_time = 6 + 5* pow(scaler,0.7)
+	%CandyLoop.delay_time = 8 + 4* pow(scaler,0.7)
 	
 	var candy = spawn_thing(CANDY)
 	candy.set_velocity(Global.get_random_direction()*900)
@@ -145,7 +145,7 @@ func _physics_process(delta: float) -> void:
 			
 			summoned_count=1
 			jumpscare()
-			var moloch=spawn_thing(spawn_order[0])
+			var moloch=spawn_thing(spawn_order[3])
 			moloch.global_position = Global.center
 			summon_list.append(moloch)
 			moloch.tree_exiting.connect(guy_died.bind(moloch))
@@ -158,6 +158,7 @@ func _physics_process(delta: float) -> void:
 				EventManager.won.emit()
 				summon_list[0].queue_free()
 				wonned=true
+				MusicManager.stop_music()
 		
 		return
 	
@@ -174,7 +175,8 @@ func jumpscare():
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
 			StatusEffectManager.set_effect(ball,i,"SPOOKED",2)
-	SoundQueue.play("res://Balls/Bosses/SkidPump/horror-scream_D_minor.wav",1,1.4)
+	SoundQueue.play("res://Balls/Bosses/SkidPump/OOGA BOOGA.mp3",1,1)
+	#SoundQueue.play("res://Balls/Bosses/SkidPump/horror-scream_D_minor.wav",1,0.8)
 	HitstopManager.set_histop(1)
 	%JumpscarePlayer.play("Jumpscare")
 	

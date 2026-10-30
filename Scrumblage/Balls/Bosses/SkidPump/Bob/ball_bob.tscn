@@ -283,8 +283,7 @@ script = ExtResource("2_tbwvg")
 [node name="Looper" type="Node" parent="BobScript" unique_id=1528206481]
 unique_name_in_owner = true
 script = ExtResource("5_j5gbb")
-delay_time = 2.5
-added_rand_time = 0.5
+delay_time = 3.0
 
 [node name="AfterImager" type="Node" parent="BobScript" unique_id=648288986 node_paths=PackedStringArray("ball", "visual")]
 unique_name_in_owner = true

@@ -84,7 +84,7 @@ func charge():
 	charge_signal.emit()
 	
 	if _last_roar+1000+1000*randf()<Time.get_ticks_msec():
-		SoundQueue.play("res://Balls/Bosses/SkidPump/Moloch/wolf-roar-low-fx-with-growl.wav" if randf()>0.5 else "res://Balls/Bosses/SkidPump/Moloch/wolf-roar-low-fx-with-growl_2.wav",0.9-randf()*0.3,0.7+randf()*0.2)
+		SoundQueue.play("res://Balls/Bosses/SkidPump/Moloch/wolf-roar-low-fx-with-growl.wav" if randf()>0.5 else "res://Balls/Bosses/SkidPump/Moloch/wolf-roar-low-fx-with-growl_2.wav",0.7-randf()*0.3,0.7+randf()*0.2)
 		_last_roar=Time.get_ticks_msec()
 	
 	charging=true

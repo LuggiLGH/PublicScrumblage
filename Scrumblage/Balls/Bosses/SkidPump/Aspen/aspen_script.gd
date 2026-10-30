@@ -6,6 +6,7 @@ var fake:bool=true:
 		sc.set_base_stat("HitProcessor.damage_scale",0.1 if fake else 1)
 		
 const CARD_PROJ = preload("uid://8egi7nkwq1rr")
+const PIE_PROJ = preload("uid://b7ly10d62yko3")
 
 func card_attack():
 	if !fake:return
@@ -23,10 +24,22 @@ func card_attack():
 		copydir = Vector2.RIGHT.rotated(copydir)
 		proj.set_velocity(copydir*1500)
 
+func pie_attack():
+	if !fake:return
+	var dir = Global.dir_closest_ball(ball)
+	if dir == Vector2.ZERO:
+		return
+		
+		
+	var proj = spawn_thing(PIE_PROJ)
+	
+	proj.set_velocity(dir*1200)
+
 func _ready():
 	super()
 	%PianoLooper.trigger.connect(piano_attack)
 	%CardLooper.trigger.connect(card_attack)
+	%PieLooper.trigger.connect(pie_attack)
 	%HealthManager.zero_health.connect(petrify)
 	%ShootLooper.trigger.connect(mushspawn)
 	
@@ -50,6 +63,7 @@ func piano_attack():
 
 func petrify():
 	SoundQueue.play("res://Balls/Bosses/SkidPump/Aspen/solidify.wav",1,1.5)
+	SoundQueue.play("res://Balls/Bosses/SkidPump/Aspen/spooky.wav",1,1.5)
 	EventManager.special_move(ball,null,"")
 	StatusEffectManager.effect_update.disconnect(check_shroom)
 	fake=false
@@ -59,7 +73,7 @@ func petrify():
 	sc.set_base_stat("Ball.velocity",0)
 	sc.set_base_stat("Ball.normalizer_speed_down",15)
 	sc.set_base_stat("Ball.mass",999)
-	await delay(4)
+	await delay(3)
 	ball.queue_free()
 	
 var dead=false
@@ -79,12 +93,18 @@ func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:return
 	if fake==false:
 		expose_time+=delta
-	if dead: $"../Visuals".shake_start()
 
 func check_shroom():
-	if fake and StatusEffectManager.get_balls_with_status("MUSHROOM").size() <= 0:
+	if dead:return
+	var shroom_count = 0
+	for i in StatusEffectManager.get_balls_with_status("MUSHROOM"):
+		var eff=StatusEffectManager.effected[i].get("MUSHROOM",null)
+		if eff!=null:
+			shroom_count+=eff.counter
+			
+	if fake and shroom_count <= 0:
 		expose()
-	elif expose_time>5 and !fake and StatusEffectManager.get_balls_with_status("MUSHROOM").size() > 0:
+	elif expose_time>5 and !fake and shroom_count>=10:
 		unexpose()
 var expose_time:float=0
 
@@ -104,6 +124,7 @@ func expose():
 func unexpose():
 	if dead:return
 	fake = true
+	SoundQueue.play("res://Balls/Bosses/SkidPump/Aspen/metal-wind-chimes-magic-spell_107bpm_F_minor.wav")
 	sc.set_base_stat("ContactDamager.enabled",false)
 	sc.set_base_stat("Ball.velocity",650 if fake else 1200)
 	%ShootLooper.active = !fake

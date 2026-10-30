@@ -105,13 +105,13 @@ func status_affected(data):
 				%BeamParticles.visible=false
 				lazer_area.visible=false
 				sc.set_base_stat("LazerHitbox.collision_disabled",true)
-				lazer_loop.volume_db=-80
+				#lazer_loop.volume_db=-80
 		else:
 			if sc.get_stat("BehaviourScript.behaviour_active")==true:
 				%BeamParticles.visible=lazering
 				lazer_area.visible=lazering
 				sc.set_base_stat("LazerHitbox.collision_disabled",!lazering)
-				lazer_loop.volume_db=2
+				lazer_loop.volume_db=0
 
 @onready var autogain: Node = $Autogain
 

@@ -43,7 +43,7 @@ func clear_target():
 func stab_mode():
 	if state!="BASIC":return
 	var rand = randf()
-	var chance = lerpf(0.1,0.95,clampf(stab_count_max/8,0,1))
+	var chance = lerpf(0.2,0.95,pow(clampf(stab_count_max/8,0,1),0.7))
 	if stab_target==null:
 		stab_target = Global.closest_ball(ball)
 	if rand>chance or stab_target==null:
@@ -56,7 +56,7 @@ func stab_mode():
 	
 	else:
 		SoundQueue.play("res://Balls/Bosses/SkidPump/Bob/dubstep-violin-shot.wav")
-		%HealthManager.set_overhealth(max(stab_count_max*5,20))
+		%HealthManager.set_overhealth(max(stab_count_max*5,10))
 		stalk_duration=max_stalk_duration
 		EventManager.special_move(ball,null,"")
 		state="STALK"
@@ -125,12 +125,13 @@ func _physics_process(delta: float) -> void:
 	%StabAnim.speed_scale = 1 + (stab_count_max/4.0)
 	
 	if state=="STALK" and stab_target!=null:
-		if %HealthManager.overhealth<=0:
-			stabstate_end()
-			return
+		
 		stalk_duration+=delta
 		var dir = ball.global_position.direction_to(stab_target.global_position)
 		var target_angle = dir.angle()
 		%StabAttack.rotation = target_angle
 		ball.add_velocity(dir*(15+stalk_duration*2.5))
+		if %HealthManager.overhealth<=0:
+			stabstate_end()
+			return
 	

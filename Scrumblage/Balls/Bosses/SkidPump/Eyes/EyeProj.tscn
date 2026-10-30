@@ -2,14 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xyisb"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_4shsv"]
+[ext_resource type="Script" uid="uid://c035p2yy103w7" path="res://Balls/Bosses/SkidPump/Eyes/eyebal_script.gd" id="2_rcdef"]
 [ext_resource type="Texture2D" uid="uid://nobuwcts7rkf" path="res://Balls/Fighters/01/Textures/Default/01bullet_outline.png" id="3_14pix"]
 [ext_resource type="Texture2D" uid="uid://br660tuwj622k" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_bullet_outline.png" id="4_uwewc"]
 [ext_resource type="Texture2D" uid="uid://b7asa3p2lt45m" path="res://Balls/Fighters/01/Textures/Halloween/01_HWpellet_outline.png" id="5_os4kq"]
 [ext_resource type="Texture2D" uid="uid://67o0ljhcp1n8" path="res://Balls/Bosses/Catchan/ring3.png" id="7_x4srq"]
-[ext_resource type="Script" uid="uid://t5tjdn8au3ys" path="res://Balls/Fighters/01/01_bullet_script.gd" id="10_q32k2"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="11_papx1"]
+[ext_resource type="Texture2D" uid="uid://mm5smtmk7686" path="res://Balls/Bosses/SkidPump/Eyes/Eyes_Projectile.png" id="12_rcdef"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_sw44l"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_5ejgf"]
+[ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="13_x4srq"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="14_phtly"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
@@ -64,7 +66,7 @@ bounce_speed_boost = 0.0
 ball_collide = false
 
 [node name="BulletScript" type="Node" parent="." unique_id=12117130]
-script = ExtResource("10_q32k2")
+script = ExtResource("2_rcdef")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
 shape = SubResource("CircleShape2D_75wk7")
@@ -122,7 +124,14 @@ hurt_switch = false
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 modulate = Color(0.3364665, 0.8861274, 0.8313462, 1)
 scale = Vector2(0.25, 0.25)
+texture = ExtResource("12_rcdef")
 locked_visual = true
+
+[node name="Node" type="Node2D" parent="Visuals/Default/Default" index="0" unique_id=130103137 node_paths=PackedStringArray("other_target", "ball")]
+script = ExtResource("13_x4srq")
+other_target = NodePath("..")
+ball = NodePath("../../../..")
+rotation_rate = 720.0
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
 visible = false

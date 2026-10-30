@@ -3,7 +3,10 @@ extends BehaviourScript
 var lifetime:float=2.4
 var _lifetime:float=lifetime
 
-
+func _ready():
+	super()
+	if randf()>0.5:
+		$"../Visuals/Default/Default".texture = load("res://Balls/Bosses/SkidPump/Aspen/Shrooms2.png")
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:return
 	_lifetime-=delta
