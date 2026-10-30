@@ -312,7 +312,7 @@ func winner_display():
 		
 		
 		
-		SoundQueue.play(boss_music_end,1,0.7)
+		SoundQueue.play(boss_music_end,1,0.7,"Music")
 		
 		
 		

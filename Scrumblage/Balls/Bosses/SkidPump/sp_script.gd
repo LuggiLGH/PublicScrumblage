@@ -145,7 +145,7 @@ func _physics_process(delta: float) -> void:
 			
 			summoned_count=1
 			jumpscare()
-			var moloch=spawn_thing(spawn_order[3])
+			var moloch=spawn_thing(spawn_order[0])
 			moloch.global_position = Global.center
 			summon_list.append(moloch)
 			moloch.tree_exiting.connect(guy_died.bind(moloch))

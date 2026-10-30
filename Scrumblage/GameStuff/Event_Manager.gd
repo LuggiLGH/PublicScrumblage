@@ -154,15 +154,15 @@ func start_music():
 func win_stinger():
 	MusicManager.stop_music()
 	if super_battle:
-		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.5)
+		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.5,"Music")
 		return
 	match Global.skin_mode:
 		"Summer":
-			SoundQueue.play("res://Music/Beach Where OCs Go to WIN.mp3", 1.0, 0.25)
+			SoundQueue.play("res://Music/Beach Where OCs Go to WIN.mp3", 1.0, 0.25,"Music")
 		"Halloween":
-			SoundQueue.play(("res://GameStuff/Halloween_Assets/hit it spooky win.mp3"), 1.0, true)
+			SoundQueue.play(("res://GameStuff/Halloween_Assets/hit it spooky win.mp3"), 1.0, true,"Music")
 		_:
-			SoundQueue.play("res://Music/hit it win.mp3",1,0.7)
+			SoundQueue.play("res://Music/hit it win.mp3",1,0.7,"Music")
 		
 
 ## Calls a special move effect to happen

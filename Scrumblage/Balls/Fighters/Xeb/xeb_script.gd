@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
 	sc.set_base_stat("Hitbox.active",throwing==false and ammo_count>0)
-	%ThrowAnim.speed_scale=1.0+pow(clampf(ammo_count/10.0,0,1),1.5)*2.5
+	%ThrowAnim.speed_scale=1.0+pow(clampf(ammo_count/8.0,0,1),1.2)*2.5
 	if throw_target==null:
 		if ammo_count==0:
 			return

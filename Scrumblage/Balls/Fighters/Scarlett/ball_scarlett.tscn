@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://di0at2olqrti8" path="res://Balls/Fighters/Scarlett/scarlett_script.gd" id="2_2knyt"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_l55ne"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_e2i7e"]
-[ext_resource type="Texture2D" uid="uid://d4fwg12t1fm78" path="res://Balls/Fighters/Scarlett/Scarlett.png" id="5_e2i7e"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_ng3fm"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_vobwg"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_xxi8r"]
@@ -54,12 +53,6 @@ ball = NodePath("..")
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_e2i7e")]
 ball = NodePath("..")
 
-[node name="Default" parent="Visuals" index="2" unique_id=550018196]
-texture = ExtResource("5_e2i7e")
-
-[node name="Hurt" parent="Visuals" index="3" unique_id=1323781346]
-texture = ExtResource("5_e2i7e")
-
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
@@ -84,7 +77,6 @@ rotater = NodePath("../..")
 position = Vector2(51.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
-id = "SKNIFE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
 position = Vector2(20.96, -1.0927846e-07)
@@ -96,6 +88,7 @@ script = ExtResource("13_fgbku")
 ball = NodePath("../../../../..")
 
 [node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
 script = ExtResource("14_0ffai")
 ball = NodePath("../../../../..")
 crit_chance = 0.0
@@ -133,33 +126,28 @@ offset_right = -83.0
 offset_bottom = 141.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Folder" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="0" unique_id=281327603]
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="0" unique_id=281327603]
 texture = ExtResource("20_nr3od")
 
-[node name="Name" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="1" unique_id=1921250255]
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="1" unique_id=1921250255]
 offset_left = 9.0
 offset_top = 0.0
 offset_right = 536.0
 offset_bottom = 53.0
 text = "NIGHTINGALE THE DAYDREAMER"
 
-[node name="Description" parent="StatsUI/BallStatDisplay/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="3" unique_id=794553254]
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(508223044, 624450934) index="3" unique_id=794553254]
 text = "Skilled assassin that quick-swaps between a gun and knife.
 Their bullets open up foes to the next strike of their blade."
 
-[node name="BattleBar" parent="StatsUI/BallStatDisplay" index="1" unique_id=846234039]
-offset_top = 65.0
-offset_bottom = 105.0
+[node name="BattleBar" parent="StatsUI/BallStatDisplay/Box" parent_id_path=PackedInt32Array(508223044, 709431705) index="1" unique_id=846234039]
+offset_top = 4.0
+offset_bottom = 44.0
 
-[node name="Meterbar" parent="StatsUI/BallStatDisplay/BattleBar" index="1" unique_id=368834551]
-metadata/_edit_use_anchors_ = true
-
-[node name="Healthbar" parent="StatsUI/BallStatDisplay/BattleBar" index="2" unique_id=634706039]
-metadata/_edit_use_anchors_ = true
-
-[node name="Icon" parent="StatsUI/BallStatDisplay/BattleBar" index="3" unique_id=1728433949]
-texture = ExtResource("5_e2i7e")
-metadata/_edit_use_anchors_ = true
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(508223044, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+splasharts = {
+"Default": NodePath("TextureRect")
+}
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

@@ -161,7 +161,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_41sbi")
 ball_scale = 1.1
-velocity = 600.0
+velocity = 500.0
 
 [node name="MusicNoteOrbiter" type="Node2D" parent="." unique_id=402871621]
 unique_name_in_owner = true

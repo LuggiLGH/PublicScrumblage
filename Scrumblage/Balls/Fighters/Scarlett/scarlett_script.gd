@@ -81,13 +81,13 @@ func dash():
 	ball.set_velocity(dir*(1500))
 	
 	sc.set_base_stat("HitboxDamager.damage",6)
-	weapon_hitbox.id="SCARSTAB"
+	%HitboxDamager.id="SCARSTAB"
 	dashing=true
 	await delay(0.4)
 	dashing=false
 	
 	sc.set_base_stat("HitboxDamager.damage",4)
-	weapon_hitbox.id=""
+	%HitboxDamager.id=""
 	sc.set_base_stat("Rotater.locked",false)
 	
 	
@@ -127,7 +127,7 @@ func shoot():
 func knife_mode():
 	$"../Sneaky".aggress=true
 	mode="KNIFE"
-	weapon_hitbox.id=""
+	%HitboxDamager.id=""
 	knife_sprite.visible=true
 	gun_sprite.visible=false
 	sc.set_base_stat("HitboxDamager.damage",4)
@@ -138,7 +138,7 @@ func knife_mode():
 
 func gun_mode():
 	$"../Sneaky".aggress=false
-	weapon_hitbox.id=""
+	%HitboxDamager.id=""
 	mode="GUN"
 	knife_sprite.visible=false
 	gun_sprite.visible=true

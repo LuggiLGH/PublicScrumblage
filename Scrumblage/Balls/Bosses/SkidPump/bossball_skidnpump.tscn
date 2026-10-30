@@ -1060,7 +1060,7 @@ text = "Fungal fumes bring you into her
 dreamland where she can land
 powerful attacks.
 
-Only when her true form is revealed can she be defeated."
+Becomes exposed once her poison wears off!"
 
 [node name="HBoxContainer" parent="StatsUI/BossDisplay/Box/DescriptionBox/StatusDisplayer" parent_id_path=PackedInt32Array(1893175426, 1807674758) index="0" unique_id=1943492850]
 offset_left = 52.0
