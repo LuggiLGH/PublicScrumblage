@@ -193,7 +193,7 @@ _data = {
 [node name="Eyes" type="RigidBody2D" unique_id=1651906983]
 collision_layer = 112
 collision_mask = 17
-mass = 20.0
+mass = 999.0
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
 gravity_scale = 0.0
 can_sleep = false

@@ -485,8 +485,13 @@ func _on_body_entered(body):
 		bounce.emit()
 		bounce_sound()
 
+
+var bounce_sound_cd:=100
+var _last_sounded=0
 ## Play bounce noise
 func bounce_sound():
+	if bounce_sound_cd+_last_sounded>Time.get_ticks_msec():return
+	_last_sounded=Time.get_ticks_msec()
 	if bounce_sfx!="":
 		SoundQueue.play(bounce_sfx,1.0,0.35)
 		

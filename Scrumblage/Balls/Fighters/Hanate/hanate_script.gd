@@ -111,7 +111,7 @@ func status_affected(data):
 				%BeamParticles.visible=lazering
 				lazer_area.visible=lazering
 				sc.set_base_stat("LazerHitbox.collision_disabled",!lazering)
-				lazer_loop.volume_db=5
+				lazer_loop.volume_db=2
 
 @onready var autogain: Node = $Autogain
 
@@ -674,7 +674,7 @@ func partial_scale(meter_scale: float = 0.5) -> void:
 	partial_scale_hits+=meter_scale
 	
 	if partial_scale_hits < 1:
-		SoundQueue.play("uid://djkl8sbadet4j",1,0.2)
+		SoundQueue.play("uid://djkl8sbadet4j",1,0.3)
 		%EnergyGather.emitting = true
 		%GatherShine.emitting = true
 	
@@ -692,7 +692,7 @@ var max_stack_color: Color = Color.AQUA
 func scale(meter_scale: float) -> void:
 	meter_gain(meter_scale)
 	
-	SoundQueue.play("uid://djkl8sbadet4j",randf_range(1.14, 1.22),0.2)
+	SoundQueue.play("uid://djkl8sbadet4j",randf_range(1.14, 1.22),0.3)
 	%EnergyGather.emitting = true
 	%GatherShine.emitting = true
 	

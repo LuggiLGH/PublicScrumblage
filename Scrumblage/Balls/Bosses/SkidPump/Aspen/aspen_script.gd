@@ -49,6 +49,7 @@ func piano_attack():
 	
 
 func petrify():
+	SoundQueue.play("res://Balls/Bosses/SkidPump/Aspen/solidify.wav",1,1.5)
 	EventManager.special_move(ball,null,"")
 	StatusEffectManager.effect_update.disconnect(check_shroom)
 	fake=false
@@ -91,10 +92,11 @@ func expose():
 	if dead:return
 	fake = false
 	
-	sc.set_base_stat("Ball.velocity",0)
-	await delay(3)
+	sc.set_base_stat("Ball.velocity",150)
+	await delay(2.4)
 	sc.set_base_stat("ContactDamager.enabled",true)
 	sc.set_base_stat("Ball.velocity",650 if fake else 1200)
+	SoundQueue.play("res://Balls/Bosses/SkidPump/Aspen/spooky.wav",1,1.5)
 	expose_time=0
 	EventManager.special_move(ball,null,"")
 	%ShootLooper.active = !fake

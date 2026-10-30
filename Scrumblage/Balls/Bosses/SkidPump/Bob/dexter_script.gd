@@ -55,6 +55,7 @@ func stab_mode():
 		state="BASIC"
 	
 	else:
+		SoundQueue.play("res://Balls/Bosses/SkidPump/Bob/dubstep-violin-shot.wav")
 		%HealthManager.set_overhealth(max(stab_count_max*5,20))
 		stalk_duration=max_stalk_duration
 		EventManager.special_move(ball,null,"")
@@ -73,7 +74,7 @@ func hit_process(data:Dictionary):
 	
 var grapple_status
 func stab_grab(_ball):
-	%HealthManager.set_overhealth(0)
+	#%HealthManager.set_overhealth(0)
 	curr_stab_count=stab_count_max
 	grapple_status = StatusEffectManager.set_effect(ball,stab_target,"GRAPPLED",1,{"GRAPPLER":ball})
 	%RemoteTransform2D.remote_path = stab_target.get_path()

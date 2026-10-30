@@ -58,8 +58,16 @@ ball = NodePath("..")
 texture = ExtResource("12_1cmjp")
 
 [node name="Charge" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1855065474]
+visible = false
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("7_nprhp")
+script = ExtResource("16_y4y7j")
+locked_visual = true
+
+[node name="Poss" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=879240153]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_s56wf")
 script = ExtResource("16_y4y7j")
 locked_visual = true
 

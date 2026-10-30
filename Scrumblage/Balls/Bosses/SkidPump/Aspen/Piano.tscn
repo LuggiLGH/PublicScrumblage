@@ -18,7 +18,7 @@ friction = 0.0
 radius = 25.019993
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vuiyc"]
-radius = 125.004
+radius = 169.00296
 
 [sub_resource type="Animation" id="Animation_1dv26"]
 resource_name = "Fall"
@@ -81,6 +81,28 @@ tracks/4/keys = {
 "method": &"piano_damage"
 }]
 }
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Default:scale:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.55, -0.25, 0, 0.05089687, -0.0025889874, 0.6, -0.003266871, -0.0007766485, 0.25, 0),
+"times": PackedFloat32Array(0.0017230809, 0.3)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Default:scale:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.55, -0.25, 0, 0.036792554, -0.005873263, 0.6, -0.019541085, -0.013913751, 0.25, 0),
+"times": PackedFloat32Array(0.0017230809, 0.3)
+}
 
 [sub_resource type="Animation" id="Animation_ofif7"]
 length = 0.001
@@ -126,6 +148,28 @@ tracks/3/loop_wrap = true
 tracks/3/keys = {
 "handle_modes": PackedInt32Array(0),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Default:scale:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.55, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Default:scale:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.55, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 
@@ -209,6 +253,7 @@ dict_skin = Dictionary[String, Texture]({
 hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_kbjrk")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]

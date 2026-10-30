@@ -39,7 +39,7 @@ func throw_candy():
 		
 	var scaler = clampf(count/5.0,0,1)
 
-	%CandyLoop.delay_time = 3 + 5* pow(scaler,0.5)
+	%CandyLoop.delay_time = 6 + 5* pow(scaler,0.7)
 	
 	var candy = spawn_thing(CANDY)
 	candy.set_velocity(Global.get_random_direction()*900)
@@ -174,7 +174,7 @@ func jumpscare():
 	for i in get_tree().get_nodes_in_group("Main"):
 		if i.team!=ball.team:
 			StatusEffectManager.set_effect(ball,i,"SPOOKED",2)
-	SoundQueue.play("res://Balls/Bosses/SkidPump/horror-scream_D_minor.wav",1,1)
+	SoundQueue.play("res://Balls/Bosses/SkidPump/horror-scream_D_minor.wav",1,1.4)
 	HitstopManager.set_histop(1)
 	%JumpscarePlayer.play("Jumpscare")
 	
@@ -212,13 +212,14 @@ func possess():
 	
 func unpossess():
 	if !possessed:return
+	SoundQueue.play("res://Balls/Bosses/SkidPump/Moloch/tx81z-ghost-1.wav")
 	%TeamColor2.visible=true
+	$"../Visuals/Default".set_visual("Default")
+	$"../Visuals/Hurt".set_visual("Default")
 	EventManager.special_move(ball,null,"")
 	ball.add_to_group("Invisible")
 	$"../Visuals/HealthLabel".visible=false
 	%MolochSpirit.emitting=true
-	$"../Visuals/Default".set_visual("Default")
-	$"../Visuals/Hurt".set_visual("Default")
 	HitstopManager.set_histop(1)
 	possessed=false
 	sc.set_base_stat("HitProcessor.immune",true)

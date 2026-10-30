@@ -17,6 +17,7 @@ var poss=false
 
 func possess():
 	if poss==true:return
+	default.set_visual("Poss")
 	SoundQueue.play("res://Balls/Bosses/SkidPump/Moloch/tx81z-ghost-1.wav")
 	HitstopManager.set_histop(1)
 	poss=true
@@ -30,6 +31,7 @@ func possess():
 	sc.set_base_stat("Ball.collision_disabled",true)
 	sc.set_base_stat("Ball.freeze",true)
 	uncharge()
+	ball.z_index=1
 	
 var charge_time:float=0.0
 var can_crit:bool=true
@@ -40,10 +42,11 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if poss:
-		ball.modulate.a = lerpf(ball.modulate.a,0.15,delta*0.7)
-		ball.global_position = lerp(ball.global_position,ball.creator_ball.global_position,delta*0.6)
-		if ball.modulate.a<0.16 and ball.global_position.distance_to(ball.creator_ball.global_position)<100:
+		ball.modulate.a = lerpf(ball.modulate.a,0.15,delta*0.8)
+		ball.global_position = lerp(ball.global_position,ball.creator_ball.global_position,delta*0.65)
+		if ball.modulate.a<0.16 and ball.global_position.distance_to(ball.creator_ball.global_position)<150:
 			creator_script.possess()
+			
 			ball.queue_free()
 		return
 	%Looper.added_rand_time=2 - 1.5 * pow(1.0-%HealthManager.health_scale(),1.5)
@@ -72,15 +75,18 @@ var crit_rate = 0.01
 @onready var default: Node2D = $"../Visuals/Default"
 
 signal charge_signal
-
+var _last_roar=0
 func charge():
 	if poss:return
 	#if charging:
 		#return
 	charge_time=0.0
 	charge_signal.emit()
-		
-		
+	
+	if _last_roar+1000+1000*randf()<Time.get_ticks_msec():
+		SoundQueue.play("res://Balls/Bosses/SkidPump/Moloch/wolf-roar-low-fx-with-growl.wav" if randf()>0.5 else "res://Balls/Bosses/SkidPump/Moloch/wolf-roar-low-fx-with-growl_2.wav",0.9-randf()*0.3,0.7+randf()*0.2)
+		_last_roar=Time.get_ticks_msec()
+	
 	charging=true
 	default.set_visual("Charge")
 	sc.set_base_stat("Ball.mass",9)

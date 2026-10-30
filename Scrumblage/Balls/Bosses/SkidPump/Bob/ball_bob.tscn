@@ -270,10 +270,10 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_t1nrl")
-ball_scale = 1.3
+ball_scale = 1.4
 groups = Array[String](["Main", "Minion"])
 velocity = 320.0
-bounce_speed_boost = 300.0
+bounce_speed_boost = 230.0
 normalizer_speed_up = 10.0
 normalizer_speed_down = 30.0
 
@@ -283,7 +283,8 @@ script = ExtResource("2_tbwvg")
 [node name="Looper" type="Node" parent="BobScript" unique_id=1528206481]
 unique_name_in_owner = true
 script = ExtResource("5_j5gbb")
-delay_time = 2.25
+delay_time = 2.5
+added_rand_time = 0.5
 
 [node name="AfterImager" type="Node" parent="BobScript" unique_id=648288986 node_paths=PackedStringArray("ball", "visual")]
 unique_name_in_owner = true
@@ -345,7 +346,7 @@ position = Vector2(-57, 88)
 [node name="Weapon" type="Sprite2D" parent="Visuals/SharpenAnim/Hand1" unique_id=1953553484]
 position = Vector2(78, -32)
 rotation = -0.38527083
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_j5gbb")
 
 [node name="Hand2" type="Marker2D" parent="Visuals/SharpenAnim" unique_id=477837342]
@@ -354,7 +355,7 @@ position = Vector2(73, 80)
 [node name="Weapon2" type="Sprite2D" parent="Visuals/SharpenAnim/Hand2" unique_id=1967784217]
 position = Vector2(-61, -29.000002)
 rotation = -2.7373106
-scale = Vector2(0.5, -0.5)
+scale = Vector2(0.35, -0.35)
 texture = ExtResource("7_88xn0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
@@ -387,14 +388,14 @@ rotation = 0.18439518
 
 [node name="Weapon" type="Sprite2D" parent="StabAttack/Node2D" unique_id=1834959055 node_paths=PackedStringArray("ball")]
 position = Vector2(-195.99998, -7.000023)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_j5gbb")
 script = ExtResource("14_353ba")
 ball = NodePath("../../..")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="StabAttack" unique_id=1168546380]
 unique_name_in_owner = true
-position = Vector2(165, 0)
+position = Vector2(122, 0)
 update_rotation = false
 update_scale = false
 
@@ -414,9 +415,10 @@ top_level = true
 z_index = 3
 
 [node name="Weapon" type="Sprite2D" parent="DeathMark" unique_id=720926784]
-position = Vector2(-11.000006, -118)
+modulate = Color(0.6484881, 0.6484881, 0.64848804, 0.7411765)
+position = Vector2(-4, -113)
 rotation = 2.7771068
-scale = Vector2(0.4321406, 0.4321406)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_j5gbb")
 
 [node name="StabCount" type="Label" parent="DeathMark" unique_id=1696514749]
@@ -432,7 +434,9 @@ horizontal_alignment = 1
 [node name="DirectionalLight2D" type="PointLight2D" parent="DeathMark" unique_id=1366648552]
 z_index = -1
 color = Color(1, 0, 0, 1)
+energy = 1.5
 texture = ExtResource("17_t1nrl")
+metadata/_edit_lock_ = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

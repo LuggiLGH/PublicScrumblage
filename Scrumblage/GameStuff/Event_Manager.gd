@@ -152,6 +152,7 @@ func start_music():
 			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
 		
 func win_stinger():
+	MusicManager.stop_music()
 	if super_battle:
 		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.5)
 		return

@@ -156,6 +156,7 @@ id = "Sword"
 directional_strength = 0.582
 self_knockback = 0.0
 crit_chance = 0.12
+hurt_sfx = "res://Balls/Bosses/SkidPump/Bob/Stab.wav"
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
 position = Vector2(-1, 0)
@@ -171,14 +172,14 @@ ball = NodePath("../../../../../..")
 [node name="Aggressive" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
 script = ExtResource("34_0b4ee")
 ball = NodePath("..")
-trigger_chance = 0.7
+trigger_chance = 0.8
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 unique_name_in_owner = true
 script = ExtResource("35_nvxwv")
 hitprocessor = NodePath("../HitProcessor")
 defeat_when_0 = false
-max_health = 50.0
+max_health = 75.0
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("36_c0fup")

@@ -4,6 +4,7 @@ extends BehaviourScript
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
+	SoundQueue.play("res://Balls/Bosses/SkidPump/Aspen/pianosmash.wav")
 	%AnimationPlayer.play("Fall")
 	await %AnimationPlayer.animation_finished
 	ball.queue_free()
