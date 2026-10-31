@@ -26,7 +26,13 @@ var ballInfo = {
 	"res://Balls/Fighters/Paprika/ball_paprika.tscn":"PAPRIKA",
 	"res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn":"MANDALYN",
 	"res://Balls/Fighters/Hanate/ball_hanate.tscn":"HANATE",
-	"res://Balls/Fighters/Hones/ball_hones.tscn":"HONES"
+	"res://Balls/Fighters/Hones/ball_hones.tscn":"HONES",
+	"res://Balls/Fighters/Howa/ball_howa.tscn":"HOWA",
+	"res://Balls/Fighters/Tsumi/ball_tsumi.tscn":"TSUMI",
+	"res://Balls/Fighters/MGG/ball_mgg.tscn":"MGG",
+	"res://Balls/Fighters/Annie/ball_annie.tscn":"ANNIE",
+	"res://Balls/Fighters/Raylah/ball_raylah.tscn":"RAYLAH"
+	
 	
 	
 }
@@ -55,7 +61,12 @@ var colorInfo = {
 	"HONES":Color("009971"),
 	"PHIL":Color("eac0f8"),
 	"SHIRT":Color("8339bd"),
-	"KATIE":Color("7ce6c1")
+	"KATIE":Color("7ce6c1"),
+	"HOWA":Color("00ffaf"),
+	"TSUMI":Color("53bfec"),
+	"MGG":Color("2475bd"),
+	"ANNIE":Color("7a70dc"),
+	"RAYLAH":Color("de9b40"),
 }
 
 func get_team_data(b1_name,b2_name):
@@ -70,9 +81,120 @@ func get_team_data(b1_name,b2_name):
 	return null
 
 
-
-
 var teamData = {
+	["01","RAYLAH"]: {
+		"team_name" : "ROYAL ARTILLERY",
+		"team_audio" : "res://Balls/Teams/royalartillery_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Looking closer, you're not a human, almost tricked me!\"",
+				"color": "RAYLAH"
+			},
+			 
+			{
+				"line": "\"I apologize. Never thought about how close I was to one, haha.\"",
+				"color": "01"
+			}
+		]
+	},
+	["MGG","THONG"]: {
+		"team_name" : "MACHINE LOVE",
+		"team_audio" : "res://Balls/Teams/machinelove_teamname.wav",
+		"lines": [
+			{
+				"line": "\"I love your drills!\nCan they also kill people? :3c\"",
+				"color": "MGG"
+			},
+			 
+			{
+				"line": "\"Ah! Ehh...nooo..\"",
+				"color": "THONG"
+			}
+		]
+	},
+	["HONG","SOMNIA"]: {
+		"team_name" : "DONUT DEMONS",
+		"team_audio" : "res://Balls/Teams/donutdemons_teamname.wav",
+		"lines": [
+			{
+				"line": "\"mmfmhghhgh fuckk dude these donutsh are fo fhfng good\"",
+				"color": "HONG"
+			},
+			 
+			{
+				"line": "\"yeah lemme get a bite\"",
+				"color": "SOMNIA"
+			}
+		]
+	},
+	["ANNIE","SOMNIA"]: {
+		"team_name" : "SLEEPING BEAUTY",
+		"team_audio" : "res://Balls/Teams/sleepingbeauty_teamname.wav",
+		"lines": [
+			{
+				"line": "\"They’re hardly awake, it wasn’t even a fight!\"",
+				"color": "SOMNIA"
+			},
+			{
+				"line": "\"Did we do too much?\"",
+				"color": "ANNIE"
+			}
+		]
+	},
+	["MGG","KATIE"]: {
+		"team_name" : "PRACTICAL PROBLEMS",
+		"team_audio" : "res://Balls/Teams/practicalproblems_teamname.wav",
+		"lines": [
+			{
+				"line": "\"OH OH!1 THINK YOU CAN UPGRADE MY GUNS FOR FREE!? >:D\"",
+				"color": "MGG"
+			},
+			{
+				"line": "\"I’ll do it for a tangerine!\"",
+				"color": "KATIE"
+			},
+			{
+				"line": "\"IS THAT LIKE A GRENADE OR SOM3THING? :v\"",
+				"color": "MGG"
+			},
+		]
+	},
+	["HONES","TSUMI"]: {
+		"team_name" : "CARPAL TUNNEL",
+		"team_audio" : "res://Balls/Teams/carpal_tunnel_teamname.wav",
+		"lines": [
+			{
+				"line": "\"So... we're chill right?\"",
+				"color": "TSUMI"
+			},
+			{
+				"line": "\"Why wouldn't we be?\"",
+				"color": "HONES"
+			},
+			{
+				"line": "\"Aren't you an assassin?\"",
+				"color": "TSUMI"
+			},
+			{
+				"line": "\"Not anymore.\nBesides these fights.\"",
+				"color": "HONES"
+			},
+		]
+	},
+	["HOWA","HIRO"]: {
+		"team_name" : "OBSIDIANBLADE",
+		"team_audio" : "res://Balls/Teams/obsidianblade_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Can't beat the mage and warrior duo!\"",
+				"color": "HIRO"
+			},
+			{
+				"line": "\"It IS tried and true for a reason!\"",
+				"color": "HANATE"
+			},
+		]
+	},
 	["HANATE","HIRO"]: {
 		"team_name" : "STARFURY",
 		"team_audio" : "res://Balls/Teams/starfury_teamname.wav",
@@ -358,42 +480,39 @@ var teamData = {
 			},
 		]
 	},
-	
+	["AXOM","KORDELL"]: {
+		"team_name" : "WHY ARE YOU BLUE",
+		"team_audio" : "res://Balls/Teams/team_whyareyoublue.wav",
+		"lines": [
+			{
+				"line": "\"AXOM WHY THE FUCK ARE YOU BLUE\"",
+				"color": "KORDELL"
+			},
+			{
+				"line": "\"shhhh.... it's okay...\"",
+				"color": "AXOM"
+			},
+			{
+				"line": "\"hue shifted\"",
+				"color": "AXOM"
+			},
+		]
+	},
 }
 
 ## TEMPLATES ##
 # for anything more than 3 lines you can just add onto it and change line_amount to the appropiate amount
-	#"2LINETEAM": {
-	#"p1_text_color": Color("000000ff"), # CHAR 1
-	#"p2_text_color": Color("000000ff"), # CHAR 2
-		#"line_amount": 2, 
+	#["CHAR1","CHAR2"]: {
+		#"team_name" : "TEAM_NAME",
+		#"team_audio" : "TEAMAUDIO",
 		#"lines": [
 			#{
-				#"line": "\"TEXT\"",
-				#"color": "p1_text_color"
+				#"line": "\"LINE_HERE\"",
+				#"color": "CHARNAME"
 			#},
 			#{
-				#"line": "\"TEXT\"",
-				#"color": "p2_text_color"
-			#},
-		#]
-	#},
-#"3LINETEAM": {
-	#"p1_text_color": Color("000000ff"), # CHAR 1
-	#"p2_text_color": Color("000000ff"), # CHAR 2
-		#"line_amount": 3, 
-		#"lines": [
-			#{
-				#"line": "\"TEXT\"",
-				#"color": "p1_text_color"
-			#},
-			#{
-				#"line": "\"TEXT\"",
-				#"color": "p2_text_color"
-			#},
-			#{
-				#"line": "\"TEXT\"",
-				#"color": "p1_text_color"
+				#"line": "\"LINE_2_HERE\"",
+				#"color": "CHARNAME"
 			#},
 		#]
 	#},

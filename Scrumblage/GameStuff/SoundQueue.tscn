@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cr0y5rdpsktct"]
-
-[ext_resource type="Script" uid="uid://ju4darvvhsxf" path="res://GameStuff/sound_queue.gd" id="1_uttlo"]
-
-[node name="SoundQueue" type="Node2D" unique_id=1418582963]
-script = ExtResource("1_uttlo")

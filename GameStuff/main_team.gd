@@ -4,13 +4,17 @@ extends VSBase
 var team1_name: String = "Team Red"
 var team1_audio : String
 @export var ball1a_res: Resource
+@export var skin_name_1a: String = ""
 @export var ball1b_res: Resource
+@export var skin_name_1b: String = ""
 
 @export_category("Team 2")
 var team2_name: String = "Team Blue"
 var team2_audio : String
 @export var ball2a_res: Resource
+@export var skin_name_2a: String = ""
 @export var ball2b_res: Resource
+@export var skin_name_2b: String = ""
 
 var p1a: Dictionary = {}
 var p1b: Dictionary = {}
@@ -35,10 +39,10 @@ const WIN_BUBBLE_TEAM = preload("uid://bg42ux7vs0uyj")
 
 # Returns true if a team has only one character
 func team1_is_solo() -> bool:
-	return (ball1a_res != null and ball1b_res == null) or (ball1a_res == null and ball1b_res != null)
+	return ball1a_res != null and ball1b_res == null
 
 func team2_is_solo() -> bool:
-	return (ball2a_res != null and ball2b_res == null) or (ball2a_res == null and ball2b_res != null)
+	return ball2a_res != null and ball2b_res == null
 
 
 func _ready():
@@ -70,6 +74,7 @@ func _ready():
 func setup_players():
 	if ball1a_res:
 		var b = ball1a_res.instantiate()
+		b.skin=skin_name_1a
 		b.global_position = spawnpos_1a.global_position
 		add_child(b)
 		b.set_team(1)
@@ -79,6 +84,7 @@ func setup_players():
 
 	if ball1b_res:
 		var b = ball1b_res.instantiate()
+		b.skin=skin_name_1b
 		b.global_position = spawnpos_1b.global_position
 		add_child(b)
 		b.set_team(1)
@@ -88,6 +94,7 @@ func setup_players():
 
 	if ball2a_res:
 		var b = ball2a_res.instantiate()
+		b.skin=skin_name_2a
 		b.global_position = spawnpos_2a.global_position
 		add_child(b)
 		b.set_team(2)
@@ -97,6 +104,7 @@ func setup_players():
 
 	if ball2b_res:
 		var b = ball2b_res.instantiate()
+		b.skin=skin_name_2b
 		b.global_position = spawnpos_2b.global_position
 		add_child(b)
 		b.set_team(2)
@@ -288,7 +296,11 @@ func intro_sequence():
 	await get_tree().create_timer(0.2).timeout
 
 	Global.quake_trigger.emit(1.8)
-	SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
+	if Global.skin_mode=="Halloween":
+		SoundQueue.play("res://Sounds/spook_into.wav")
+		$Special/AnimationPlayer.play("IntroSpooky")
+	else:
+		SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
 
 	await get_tree().create_timer(1.16).timeout
 
@@ -458,7 +470,7 @@ func winner_display():
 
 
 func is_p1_winner(winner):
-	return (winner == p1a.get("BALL") or (not team1_is_solo() and winner == p1b.get("BALL"))) or winner == p1b.get("BALL")
+	return winner == p1a.get("BALL") or (not team1_is_solo() and winner == p1b.get("BALL"))
 
 func is_p2_winner(winner):
-	return (winner == p2a.get("BALL") or (not team2_is_solo() and winner == p2b.get("BALL"))) or winner == p2b.get("BALL")
+	return winner == p2a.get("BALL") or (not team2_is_solo() and winner == p2b.get("BALL"))

@@ -53,6 +53,7 @@ var downed:Array = []
 
 signal update_extra_lives
 
+var super_battle: bool = false
 func set_extra_lives(ball:BallBodyBase,count:int):
 	extra_lives[ball]=count
 	update_extra_lives.emit(ball,count)
@@ -60,6 +61,10 @@ func set_extra_lives(ball:BallBodyBase,count:int):
 func _ready() -> void:
 	await get_tree().process_frame
 	round_set.emit()
+	if get_tree().get_nodes_in_group("Super").size()>0:
+		super_battle = true
+		await get_tree().create_timer(1.58).timeout
+		SoundQueue.play("res://Sounds/Transforms.wav",1.0, 1.2)
 
 func log_revived(ball:BallBodyBase):
 	downed.erase(ball)
@@ -77,6 +82,8 @@ func log_downed(ball:BallBodyBase):
 	## If it equals the number of balls on their team, we delete 
 	var down_count=0
 	for i in downed:
+		if !is_instance_valid(i):
+			down_count+=1
 		if i.team==ball.team:
 			down_count+=1
 			
@@ -85,6 +92,22 @@ func log_downed(ball:BallBodyBase):
 		for i in downed:
 			if i.team==id:
 				i.queue_free()
+
+func downed_count(team_id):
+	var count=0
+	for i in EventManager.team_check_dict.get(team_id,[]):
+		if i.reviving:
+			count+=1
+		
+	return count
+
+func alive_count(team_id):
+	var count=0
+	for i in EventManager.team_check_dict.get(team_id,[]):
+		if !i.reviving:
+			count+=1
+		
+	return count
 
 func check_downeds():
 	var team_checker:Dictionary = {}
@@ -112,28 +135,34 @@ func process_death(ball:BallBodyBase):
 		ball.queue_free()
 		await get_tree().process_frame
 		check_downeds()
+		
 signal deleting_node
 
 func start_music():
-	if get_tree().get_nodes_in_group("Super").size()>0:
-		MusicManager.play_music(load("res://Music/superballsbattle.mp3"), 1.0, true)
+	if super_battle:
+		await get_tree().create_timer(1.65).timeout
+		MusicManager.play_music(load("res://Music/superballsbattle.mp3"), 0.0, true)
 		return
-		
 	match Global.skin_mode:
 		"Summer":
 			MusicManager.play_music(load("res://Music/Beach Where OCs Go to Ball Lab.mp3"), 1.0, true)
+		"Halloween":
+			MusicManager.play_music(load("res://GameStuff/Halloween_Assets/hit it spooky.mp3"), 1.0, true)
 		_:
 			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
 		
 func win_stinger():
-	if get_tree().get_nodes_in_group("Super").size()>0:
-		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.4)
+	MusicManager.stop_music()
+	if super_battle:
+		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.5,"Music")
 		return
 	match Global.skin_mode:
 		"Summer":
-			SoundQueue.play("res://Music/Beach Where OCs Go to WIN.mp3", 1.0, 0.25)
+			SoundQueue.play("res://Music/Beach Where OCs Go to WIN.mp3", 1.0, 0.25,"Music")
+		"Halloween":
+			SoundQueue.play(("res://GameStuff/Halloween_Assets/hit it spooky win.mp3"), 1.0, true,"Music")
 		_:
-			SoundQueue.play("res://Music/hit it win.mp3",1,0.7)
+			SoundQueue.play("res://Music/hit it win.mp3",1,0.7,"Music")
 		
 
 ## Calls a special move effect to happen

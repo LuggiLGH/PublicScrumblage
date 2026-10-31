@@ -16,7 +16,7 @@ signal art_showcase
 
 var game_mode:GAME_MODES = GAME_MODES.ONEVONE
 
-var skin_mode = "Default"
+var skin_mode = "Halloween"
 enum GAME_MODES {ONEVONE,DUO,FFA}
 
 var hitstop:float=0.15

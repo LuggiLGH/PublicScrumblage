@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
+[ext_resource type="PackedScene" uid="uid://buxerww0fpka" path="res://Balls/Fighters/MGG/ball_mgg.tscn" id="2_my8ll"]
+[ext_resource type="PackedScene" uid="uid://bjvxlu2n7cbvi" path="res://Balls/Fighters/Thong/ball_thong.tscn" id="3_a642d"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
+[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="4_a642d"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="5_j00ph"]
+[ext_resource type="PackedScene" uid="uid://b778wxqdi2emx" path="res://Balls/Fighters/Tsumi/ball_tsumi.tscn" id="5_kh6mq"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_knh28"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="6_y6bsw"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="7_0p25n"]
@@ -14,11 +18,14 @@
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_sc88k"]
 [ext_resource type="PackedScene" uid="uid://cvin3yvd1wxv" path="res://GameStuff/VSTeam.tscn" id="11_8sfp1"]
 [ext_resource type="Script" uid="uid://c1uymxce1klyb" path="res://GameStuff/arena_shrinker.gd" id="11_knh28"]
+[ext_resource type="PackedScene" uid="uid://cmnd5u8qapp2m" path="res://GameStuff/Halloween_Assets/halloween_background.tscn" id="13_my8ll"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="13_n8fu3"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="14_6x1u1"]
+[ext_resource type="Texture2D" uid="uid://d056ngjy56rf3" path="res://GameStuff/Halloween_Assets/Halloween.png" id="14_a642d"]
 [ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="15_7pt0g"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="16_lbak1"]
 [ext_resource type="Script" uid="uid://c80vue5u641fv" path="res://GameStuff/main_team_dictionary.gd" id="22_knh28"]
+[ext_resource type="PackedScene" uid="uid://be65muxp33jf7" path="res://GameStuff/Halloween_Assets/special.tscn" id="25_a642d"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -48,6 +55,11 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_ohrpx")
+ball1a_res = ExtResource("2_my8ll")
+ball1b_res = ExtResource("3_a642d")
+skin_name_1b = "Default"
+ball2a_res = ExtResource("4_a642d")
+ball2b_res = ExtResource("5_kh6mq")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1102797375]
 script = ExtResource("6_knh28")
@@ -130,6 +142,14 @@ offset_bottom = 426.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("4_ohrpx")
 
+[node name="HalloweenBackground2" parent="Arena" unique_id=1390674956 instance=ExtResource("13_my8ll")]
+offset_left = -698.0
+offset_top = -446.0
+offset_right = 697.0
+offset_bottom = 426.0
+texture = ExtResource("14_a642d")
+skin_name = "Halloween"
+
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
 position = Vector2(12.25, -917)
 rotation = -1.5707964
@@ -206,7 +226,7 @@ position = Vector2(759.9999, 1608)
 shape = SubResource("RectangleShape2D_efxa6")
 debug_color = Color(0.9212087, 0.21967295, 0.441304, 0)
 
-[node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("10_dxr5s")]
+[node name="SummerBackground" parent="Arena" unique_id=7143167 instance=ExtResource("10_dxr5s")]
 visible = false
 clip_children = 2
 offset_left = -698.0
@@ -218,7 +238,7 @@ offset_bottom = 426.0
 position = Vector2(619, 459.00006)
 scale = Vector2(2.65, 2.65)
 
-[node name="Waves" parent="Arena/SummerBackground/WavesEffect" parent_id_path=PackedInt32Array(1390674956, 1818812613) index="0" unique_id=608350187]
+[node name="Waves" parent="Arena/SummerBackground/WavesEffect" parent_id_path=PackedInt32Array(7143167, 1818812613) index="0" unique_id=608350187]
 position = Vector2(269, -1.3)
 scale = Vector2(1, 2)
 
@@ -235,7 +255,7 @@ vertical_alignment = 1
 script = ExtResource("7_0p25n")
 
 [node name="Logo" parent="Arena" unique_id=203095243 instance=ExtResource("5_j00ph")]
-position = Vector2(5, -496.00012)
+position = Vector2(5, -502)
 
 [node name="BStatMarker" type="Marker2D" parent="Arena" unique_id=1111609774]
 unique_name_in_owner = true
@@ -274,8 +294,11 @@ position = Vector2(1038, 295)
 position = Vector2(1038, 659)
 
 [node name="VS" parent="." unique_id=17376053 instance=ExtResource("11_8sfp1")]
+visible = false
 offset = Vector2(650, 650)
-transform = Transform2D(1, 0, 0, 1, 650, 650)
+scale = Vector2(1.1, 1.1)
+transform = Transform2D(1.1, 0, 0, 1.1, 650, 650)
+follow_viewport_enabled = true
 
 [node name="SplashName" parent="VS/Left" parent_id_path=PackedInt32Array(17376053, 227121065) index="1" unique_id=135383489]
 text = "TEAMONE"
@@ -323,6 +346,8 @@ position = Vector2(508, -768)
 
 [node name="TeamDictionary" type="Node" parent="." unique_id=1981144823]
 script = ExtResource("22_knh28")
+
+[node name="Special" parent="." unique_id=1280914568 instance=ExtResource("25_a642d")]
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

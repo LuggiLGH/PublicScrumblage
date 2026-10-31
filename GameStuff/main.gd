@@ -3,8 +3,11 @@ extends Node2D
 ## IF TRUE, PAUSES GAME FROM RUNNING AUTOMATICALLY
 ## TOOL TO HELP WITH RECORDING STUFF
 @export var space_to_play:bool=false
+
 @export var ball1_res: Resource
+@export var skin_name: String = ""
 @export var ball2_res: Resource
+@export var skin_name_2: String = ""
 
 @onready var spawnpos_1 = $Spawnpos1
 @onready var spawnpos_2 = $Spawnpos2
@@ -48,7 +51,7 @@ func _ready():
 
 	setup_players()
 	setup_stats()
-	
+	await get_tree().process_frame
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	setup_splash_arts(arts)
 	setup_names(arts)
@@ -66,6 +69,7 @@ func setup_players():
 	if ball1_res:
 		var b1 = ball1_res.instantiate()
 		b1.global_position = spawnpos_1.global_position
+		b1.skin=skin_name if skin_name!="" else Global.skin_mode
 		add_child(b1)
 		b1.set_team(1)
 		p1["BALL"] = b1
@@ -73,6 +77,8 @@ func setup_players():
 	if ball2_res:
 		var b2 = ball2_res.instantiate()
 		b2.global_position = spawnpos_2.global_position
+		
+		b2.skin=skin_name_2 if skin_name_2!="" else Global.skin_mode
 		add_child(b2)
 		b2.set_team(2)
 		p2["BALL"] = b2
@@ -127,12 +133,16 @@ func setup_quotes():
 
 
 func intro_sequence():
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.1).timeout
 	Global.quake_trigger.emit(1.8)
-	SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
+	if Global.skin_mode=="Halloween":
+		SoundQueue.play("res://Sounds/spook_into.wav")
+		$Special/AnimationPlayer.play("IntroSpooky")
+	else:
+		SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
 
-	await get_tree().create_timer(1.16).timeout
-
+	await get_tree().create_timer(0.6).timeout
+	
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	
@@ -165,6 +175,7 @@ func intro_sequence():
 
 func winner_display():
 	
+	
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	if arts[0].alignment_chart:
 		arts[0].alignment_chart.visible=false
@@ -179,6 +190,8 @@ func winner_display():
 	
 	await get_tree().create_timer(0.8).timeout
 	EventManager.win_stinger()
+	
+	
 	await get_tree().create_timer(2.65).timeout
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
@@ -190,8 +203,10 @@ func winner_display():
 	
 	
 	if winner == null:
+		await get_tree().create_timer(1).timeout
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
+		await get_tree().create_timer(1).timeout
 
 	elif is_p1_winner(winner):
 		$VS/Left.visible = true
@@ -254,17 +269,17 @@ func sound_names():
 	audio_stream_player.stream = p1["SFX_NAME"]
 	audio_stream_player.play()
 
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 	audio_stream_player.stream = VERSUS
 	audio_stream_player.play()
 
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 	audio_stream_player.stream = p2["SFX_NAME"]
 	audio_stream_player.play()
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 
 func _process(delta):
