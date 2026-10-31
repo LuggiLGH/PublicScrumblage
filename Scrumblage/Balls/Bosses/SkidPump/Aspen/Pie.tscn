@@ -21,7 +21,7 @@ friction = 0.0
 radius = 25.019993
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eoa6e"]
-size = Vector2(30, 140)
+size = Vector2(50, 200)
 
 [sub_resource type="Gradient" id="Gradient_34vc8"]
 offsets = PackedFloat32Array(0, 0.23684211, 0.48449612, 0.68604654, 1)
@@ -68,7 +68,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_peevu")
 groups = Array[String](["Projectile"])
-velocity = 350.0
+velocity = 400.0
 bounce_speed_boost = 0.0
 normalizer_speed_down = 60.0
 ball_collide = false
@@ -125,7 +125,7 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 rotation = 1.5707964
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.65, 0.65)
 texture = ExtResource("11_peevu")
 
 [node name="Node" type="Node" parent="Visuals/Default/Default" index="0" unique_id=1365101174 node_paths=PackedStringArray("ball")]
