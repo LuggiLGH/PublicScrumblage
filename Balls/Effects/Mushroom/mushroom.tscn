@@ -14,7 +14,7 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 script = ExtResource("1_6arhw")
 gpu_particles_2d = NodePath("CPUParticles2D")
 have_icon = true
-icon_effect = "res://Balls/Effects/Burning/StatusIconBurning.png"
+icon_effect = "res://Balls/Effects/Mushroom/StatusIconBurning.png"
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=135574960]
 modulate = Color(1, 0.32478753, 0.818512, 1)
