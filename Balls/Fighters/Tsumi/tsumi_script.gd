@@ -219,6 +219,7 @@ func summon_thing():
 		return
 	print(key)
 	var clone:BallBodyBase = spawn_thing(spawn_pool[key],false)
+	clone.skin="Default"
 	clone.global_position=$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual".global_position
 	clone.get_node("HealthManager").max_health = floor(health_start)
 	set_hstart(health_start+5)

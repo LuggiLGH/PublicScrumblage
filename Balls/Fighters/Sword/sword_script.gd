@@ -9,6 +9,8 @@ func _ready():
 		$"../Visuals2/Default/Default".modulate=Color("4677ff")
 		$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".modulate=Color("4677ff")
 
+func _process(delta: float) -> void:
+	$"../Visuals2/HealthLabel2".text=$"../Visuals2/HealthLabel".text
 
 func hit_process(data):
 	var attacker=data["ATTACKER"]

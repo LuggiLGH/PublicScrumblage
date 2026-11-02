@@ -27,7 +27,7 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_qulqa"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_d5bkh"]
 [ext_resource type="Texture2D" uid="uid://bjm8ws8cpek1w" path="res://Balls/Fighters/Tsumi/VSART_Tsumi.png" id="20_aqo68"]
-[ext_resource type="Texture2D" uid="uid://bmf8ugsqdco6d" path="res://Balls/Fighters/Tsumi/SketchBattleWeapon1HalloweenBoss.png" id="20_cb4s8"]
+[ext_resource type="Texture2D" uid="uid://bcsvlkdx1not4" path="res://Balls/Fighters/Tsumi/SketchBattleWeapon1Halloween.png" id="20_cb4s8"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_pf3nm"]
 [ext_resource type="LabelSettings" uid="uid://c364speyalldk" path="res://Fonts/win_quote_font.tres" id="22_nj33y"]
 [ext_resource type="AudioStream" uid="uid://clyuv7r4u70tf" path="res://Balls/Fighters/Tsumi/name_tsumi.wav" id="22_pf3nm"]

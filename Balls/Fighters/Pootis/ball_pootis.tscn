@@ -264,6 +264,7 @@ script = ExtResource("7_jyixo")
 [node name="DefaultRect" type="TextureRect" parent="MrPootisScript" unique_id=1030740063]
 unique_name_in_owner = true
 process_mode = 3
+visible = false
 z_index = -9
 anchors_preset = 8
 anchor_left = 0.5
@@ -285,6 +286,7 @@ script = ExtResource("9_riju5")
 [node name="HalloweenRect" type="TextureRect" parent="MrPootisScript" unique_id=1180877704]
 unique_name_in_owner = true
 process_mode = 3
+visible = false
 z_index = -9
 anchors_preset = 8
 anchor_left = 0.5

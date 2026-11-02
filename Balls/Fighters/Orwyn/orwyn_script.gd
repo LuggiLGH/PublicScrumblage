@@ -148,7 +148,7 @@ func gun():
 	
 	await delay(0.7 - 0.4 * (1.0-health_manager.health_scale()))
 
-	for i in range(15):
+	for i in range(12):
 		SoundQueue.play("res://Sounds/layered-gunshot-7_A_minor.wav",1,0.6)
 		var new_bullet = spawn_thing(ORWYN_BULLET)
 		new_bullet.set_velocity(900*Vector2.RIGHT.rotated(rotater_4.global_rotation + randf_range(-0.4,0.4)))

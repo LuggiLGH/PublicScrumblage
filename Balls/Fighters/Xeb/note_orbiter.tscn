@@ -65,6 +65,8 @@ id = "Deflect"
 damage = 0.0
 self_knockback = 0.0
 crit_chance = 0.0
+hitstop_scale = 0.604
+hurt_sfx = "res://Balls/Fighters/Xeb/minecraft-harp_C.wav"
 mute_numbers = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337829247]
@@ -96,7 +98,6 @@ visible = false
 [node name="HitProcessor" type="Node" parent="." unique_id=974142638 node_paths=PackedStringArray("ball")]
 script = ExtResource("7_lm06x")
 ball = NodePath("..")
-immune = true
 crit_immune = true
 hitstop_scale = 0.0
 

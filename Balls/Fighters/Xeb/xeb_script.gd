@@ -12,18 +12,32 @@ func _ready():
 func ability():
 	%MeterManager.clear_meter()
 	collect_trident()
-	var count=3
+	HitstopManager.set_histop(0.5)
+	$"../Visuals/Default".set_visual("Song")
+	%GPUParticles2D.emitting=true
+	var sfx = "res://Balls/Fighters/Xeb/Xeb_Sing_1.wav"
+	var val =randf()
+	if val>0.6:
+		sfx = "res://Balls/Fighters/Xeb/Xeb_Sing_2.wav"
+	elif val>0.3:
+		sfx = "res://Balls/Fighters/Xeb/Xeb_Sing_3.wav"
+	SoundQueue.play(sfx)
+	await HitstopManager.resume
+	$"../Visuals/Default".set_visual("Default")
+	var count=ammo_count
 	while count>0:
 		count-=1
 		var note=spawn_thing(load("res://Balls/Fighters/Xeb/note_orbiter.tscn"),false)
 		%MusicNoteOrbiter.add_orbit_thing(note)
+	
+	
 	
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
 		return
 	sc.set_base_stat("Hitbox.active",throwing==false and ammo_count>0)
-	%ThrowAnim.speed_scale=1.0+pow(clampf(ammo_count/8.0,0,1),1.2)*2.5
+	%ThrowAnim.speed_scale=1.0+pow(clampf(ammo_count/6.0,0,1),1.5)*2.5
 	if throw_target==null:
 		if ammo_count==0:
 			return
@@ -87,8 +101,8 @@ var throwing=false
 var ammo_count=1:
 	set(val):
 		ammo_count = val
-		%CustomMood.trigger_chance= 0.5 if ammo_count==0 else 0.2
-			
+		#%CustomMood.trigger_chance= 0.5 if ammo_count==0 else 0.2
+			#
 
 func collect_trident():
 	ammo_count+=1
@@ -104,11 +118,12 @@ func trident_thrown():
 		vision_list.clear()
 		return
 	var tri=spawn_thing(load("res://Balls/Fighters/Xeb/XebTrdnt.tscn"))
-	tri.set_velocity(4000*%WeaponRotater.vec_dir())
+	tri.set_velocity(3500*%WeaponRotater.vec_dir())
 	tri.global_position=%ThrowMark.global_position
 	tri.get_node("Visuals").rotation = %WeaponRotater.rotation
 	ball.add_velocity(-%WeaponRotater.vec_dir()*500)
 	ammo_count-=1
+	SoundQueue.play("res://Balls/Fighters/Xeb/trident.wav",1,3)
 	
 	%TCount.text=str(ammo_count)
 	if ammo_count<=0:

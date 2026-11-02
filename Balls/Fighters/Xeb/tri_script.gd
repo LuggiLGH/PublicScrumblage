@@ -4,9 +4,9 @@ var halted=false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
-	await delay(0.1)
-	ball.bounce_wall.connect(halt.unbind(1))
-
+	
+	ball.bounce.connect(halt)
+	
 
 func halt():
 	if halted==true:
@@ -17,6 +17,7 @@ func halt():
 	sc.set_base_stat("Hitbox.active",false)
 	$"../Visuals/BallMovementSync".enabled=false
 	halted=true
+	
 var returning=false
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:

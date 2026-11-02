@@ -56,8 +56,8 @@ func bounce_awaken(_ball) -> void:
 	if not awoken:
 		return
 	if _ball.team == ball.team and creator_script == _ball.behaviour_script.creator_script:
-		#if not awake_bump:
-			#sleep()
+		if not awake_bump:
+			sleep()
 
 		_ball.behaviour_script.unsleep()
 		_ball.behaviour_script.thrown()

@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c3sc5u1d0joxf"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_hb85c"]
+[ext_resource type="Script" uid="uid://baev26r0imydj" path="res://Balls/Fighters/SkidPump/skid_script.gd" id="2_4mb7f"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_stbp4"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_m1lr0"]
+[ext_resource type="PackedScene" uid="uid://cdey3sswgqp7x" path="res://Balls/Components/animation_player.tscn" id="5_od5up"]
+[ext_resource type="Texture2D" uid="uid://cl27qswbvtulo" path="res://Balls/Fighters/SkidPump/SP_Main.png" id="6_obv8v"]
+[ext_resource type="Texture2D" uid="uid://byt03dtmtv30f" path="res://Balls/Fighters/SkidPump/SP_Hurt.png" id="7_3td6b"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="8_qhhrn"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="11_vr0g2"]
+[ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="16_ccxlx"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="17_41lh4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[node name="SkidBall" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_hb85c")
+velocity = 800.0
+bounce_speed_boost = 550.0
+
+[node name="SkidScript" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_4mb7f")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_stbp4")
+ball = NodePath("..")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1128721751]
+script = ExtResource("4_m1lr0")
+
+[node name="AnimationPlayer" parent="Visuals" unique_id=1782506521 node_paths=PackedStringArray("ball") instance=ExtResource("5_od5up")]
+ball = NodePath("../..")
+
+[node name="Default" type="Sprite2D" parent="Visuals" unique_id=819371168]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_obv8v")
+
+[node name="Hurt" type="Sprite2D" parent="Visuals" unique_id=2042561764]
+visible = false
+position = Vector2(1.2154696, 0.9999999)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_3td6b")
+
+[node name="HealthLabel" parent="Visuals" unique_id=317208716 node_paths=PackedStringArray("health_component") instance=ExtResource("8_qhhrn")]
+offset_left = -43.0
+offset_top = 43.0
+offset_right = 43.0
+offset_bottom = 112.0
+health_component = NodePath("../../HealthManager")
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Silly" type="Node2D" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball")]
+script = ExtResource("16_ccxlx")
+ball = NodePath("..")
+trigger_chance = 0.5
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("17_41lh4")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 50
+
+[node name="Area2D" type="Area2D" parent="." unique_id=315276499]
+collision_layer = 0
+collision_mask = 2048
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1953062903]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="ContactDamager" type="Node" parent="." unique_id=1825523190 node_paths=PackedStringArray("ball")]
+script = ExtResource("11_vr0g2")
+ball = NodePath("..")
+crit_chance = 0.065
+crit_multiplier = 5.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="SkidScript" method="_on_area_2d_body_entered"]

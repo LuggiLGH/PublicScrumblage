@@ -20,6 +20,8 @@ func _ready():
 	hit_processor.damaged.connect(halt)
 	$GainHurt.gained.connect(update_scale.unbind(1))
 	update_scale()
+	if ball.skin == "Halloween":
+		$"../StatsUI/BallStatDisplay/Box/BattleBar/Icon".scale = Vector2.ONE * 1.7
 	
 	
 func powerup_boost(data):
@@ -35,10 +37,13 @@ func got_crit(critted):
 		set_stack(0)
 
 func hit_process(data):
+	
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	if attacker==ball and stack==max_stack and victim.is_in_group("Main"):
 		set_stack(0)
+		if ball.skin == "Halloween":
+			$"../Visuals/HalloweenKaioken/KaiokenPlayer".play("kaioken_leave")
 
 func halt(dmg,critted):
 	await get_tree().process_frame
@@ -52,7 +57,6 @@ func gain_speed():
 	
 	SoundQueue.play("res://Sounds/bounce-cartoon-boing-spring-sound-short_E.wav",0.85+0.5*scale_val(),0.25)
 	
-	
 
 func set_stack(val):
 	
@@ -60,10 +64,14 @@ func set_stack(val):
 	var was_below = stack<max_stack
 	stack=max(min(max_stack,val),0)
 	if was_below and stack==max_stack:
-		SoundQueue.play("res://Balls/Fighters/Hyla/HylaWoo.wav",1,1.15)
+		if ball.skin == "Halloween":
+			SoundQueue.play("res://Balls/Fighters/Hyla/kaioken hyla final.wav", 1.0, 0.7)
+			$"../Visuals/HalloweenKaioken/KaiokenPlayer".play("kaioken")
+		else:
+			SoundQueue.play("res://Balls/Fighters/Hyla/HylaWoo.wav",1,1.15)
 	update_scale()
 	
-@onready var blabel = $"../StatsUI/BallStatDisplay/BLABEL"
+@onready var blabel = $"../StatsUI/BallStatDisplay/Box/BattleBar/BLABEL"
 func update_scale():
 	if stack==max_stack:
 		if blabel:

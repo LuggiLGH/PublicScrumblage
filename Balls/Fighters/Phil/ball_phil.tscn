@@ -321,7 +321,7 @@ grid_value = Vector2(0.97931033, -0.6827586)
 modulate = Color(0.91764706, 0.7529412, 0.972549, 1)
 offset_top = -70.0
 offset_bottom = 7.0
-text = "\"See Shirt, I told you it'd work!\""
+text = "\"YUO DONT LIKE BALL LAB... YET YOU EXIST!\""
 
 [node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="2" unique_id=253387577]
 modulate = Color(0.51553327, 0.22200002, 0.74, 1)
@@ -329,7 +329,7 @@ offset_left = -192.0
 offset_top = 4.0
 offset_right = 214.0
 offset_bottom = 81.0
-text = "\"It shouldn't have!\""
+text = "\"HC-8 PHISH TANK BOTTOM TEXXT 100 BILLION COINNS DOWN\""
 label_settings = ExtResource("17_d1dow")
 horizontal_alignment = 1
 vertical_alignment = 1

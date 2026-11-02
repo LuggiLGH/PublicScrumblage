@@ -20,24 +20,30 @@ func _ready():
 
 var kiss_ignore = []
 
+var chance=0.08
 func kiss_check(b:BallBodyBase):
 	if !behaviour_active or kiss_cd>0.0:
 		return
 	if kiss_ignore.has(b) or( !b.is_in_group("Main") and !b.is_in_group("Minion")):
 		return
-	var chance=0.05
 	if active:
-		chance*=2
+		chance*=0.5
 	if randf()<chance:
 		kiss(b)
 
 @onready var default: Node2D = $"../Visuals/Default"
 
 func kiss(b:BallBodyBase):
+	chance/=2.0
 	kiss_cd=2.0
 	default.set_visual("Kiss")
 	HitstopManager.set_histop(0.2)
-	SoundQueue.play("res://Sounds/kiss-sfx.wav")
+	
+	if ball.skin=="Halloween" and ball.is_in_group("Main"):
+		SoundQueue.play("res://Balls/Fighters/Thong/Halloween/TetoChuu.wav",1,0.7)
+		
+	else:
+		SoundQueue.play("res://Sounds/kiss-sfx.wav")
 	
 	var kiss_sprite=Sprite2D.new()
 	

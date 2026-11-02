@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_16sbe"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_gwubh"]
 [ext_resource type="Texture2D" uid="uid://dumy4fvnorqsa" path="res://Balls/Fighters/Sword/Sword.png" id="6_0umjq"]
+[ext_resource type="PackedScene" uid="uid://b3gp46qjxq4s8" path="res://Balls/health_label.tscn" id="6_16sbe"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="6_iri5v"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="10_d3edf"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="11_fn01n"]
@@ -100,6 +101,8 @@ scale = Vector2(0.16, 0.16)
 texture = ExtResource("6_0umjq")
 
 [node name="HealthLabel" parent="Visuals2" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+visible = false
+modulate = Color(1, 1, 1, 0)
 offset_left = -49.000004
 offset_top = -43.0
 offset_right = 36.999996
@@ -108,6 +111,18 @@ scale = Vector2(1.15, 1.25)
 theme_override_fonts/font = SubResource("FontVariation_16sbe")
 label_settings = SubResource("LabelSettings_noggn")
 health_component = NodePath("../../HealthManager")
+
+[node name="HealthLabel2" parent="Visuals2" unique_id=467195688 instance=ExtResource("6_16sbe")]
+light_mask = 0
+offset_left = -49.000004
+offset_top = -43.0
+offset_right = 36.999996
+offset_bottom = 29.0
+scale = Vector2(1.15, 1.25)
+theme_override_fonts/font = SubResource("FontVariation_16sbe")
+label_settings = SubResource("LabelSettings_noggn")
+script = null
+metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
 shape = ExtResource("6_iri5v")
@@ -275,7 +290,7 @@ grid_value = Vector2(-0.97931033, -0.99310344)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.99215686, 0.29411766, 0.29411766, 1)
-text = "\"Sword...\""
+text = "\"Staff...\""
 
 [node name="Ref" type="Sprite2D" parent="." unique_id=371536538]
 visible = false

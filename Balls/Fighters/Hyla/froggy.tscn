@@ -36,13 +36,11 @@ script = ExtResource("2_bmes6")
 [node name="ContactDamager" type="Node" parent="." unique_id=1887788345 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_yskqx")
 ball = NodePath("..")
-hitstop_override = 0.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1376479016 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_nvxre")
 ball = NodePath("..")
 immune = true
-hitstop = 0.0
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_umj0i")]
 ball = NodePath("..")

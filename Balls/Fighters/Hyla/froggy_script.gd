@@ -12,12 +12,20 @@ var summer_sprite_list = [
 	load("res://Balls/Fighters/Hyla/summerfrog2.png"),
 	load("res://Balls/Fighters/Hyla/summerfrog3.png")
 ]
+
+var halloween_sprite_list = [
+	preload("res://Balls/Fighters/Hyla/hylaHW_frog1.png"),
+	preload("res://Balls/Fighters/Hyla/hylaHW_frog2.png"),
+	preload("res://Balls/Fighters/Hyla/hylaHW_frog3.png"),
+]
 func _ready():
 	super()
 	ball.tree_exiting.connect(drop_powerup)
 	var resource = sprite_list.pick_random()
 	if ball.skin=="Summer":
 		resource = summer_sprite_list.pick_random()
+	if ball.skin == "Halloween":
+		resource = halloween_sprite_list.pick_random()
 		
 	$"../Visuals/Default/Default".texture=resource
 	$"../Visuals/Hurt/Hurt".texture=resource

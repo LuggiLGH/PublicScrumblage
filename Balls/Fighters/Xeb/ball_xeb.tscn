@@ -8,7 +8,9 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_a0wqs"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_8ul2c"]
 [ext_resource type="Texture2D" uid="uid://b5hgd4tb7g0fg" path="res://Balls/Fighters/Xeb/Xeb_Clack_Default.png" id="8_66xkb"]
+[ext_resource type="Texture2D" uid="uid://c4a72gi04k6c4" path="res://Balls/Fighters/Xeb/Xeb_Clack_Sing.png" id="9_avn3p"]
 [ext_resource type="Texture2D" uid="uid://c5vwsnyo760f4" path="res://Balls/Fighters/Xeb/Xeb_Clack_Hurt.png" id="9_h7fu7"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="10_sidqr"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="13_2y8sk"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="14_xkg3k"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="15_0m20d"]
@@ -17,17 +19,17 @@
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="17_o5ul5"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="18_jvte0"]
 [ext_resource type="Texture2D" uid="uid://cn1y4yf2qa8gm" path="res://Balls/Fighters/Xeb/trident.png" id="19_j0hr6"]
-[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="20_eja6x"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="20_r0kmx"]
 [ext_resource type="Texture2D" uid="uid://4ssrqpubcx52" path="res://Balls/Fighters/Xeb/Xeb_Lantern.png" id="22_h7fu7"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="22_llics"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="23_qhuyp"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="24_qn244"]
-[ext_resource type="AudioStream" uid="uid://d3kateltm07qr" path="res://Balls/Fighters/Xeb/name_thong.wav" id="25_3ghnh"]
+[ext_resource type="AudioStream" uid="uid://d3kateltm07qr" path="res://Balls/Fighters/Xeb/name_xeb.wav" id="25_3ghnh"]
 [ext_resource type="Texture2D" uid="uid://f66pjp260lmd" path="res://Balls/Fighters/Xeb/Xeb_VSART.png" id="25_h7fu7"]
 [ext_resource type="Texture2D" uid="uid://bg6571jkd2oxr" path="res://Assets/gradientSquaare.png" id="26_emfkn"]
-[ext_resource type="Script" uid="uid://b3w3v0t7pqy56" path="res://Balls/Fighters/Xeb/trident.gd" id="26_h7fu7"]
 [ext_resource type="Script" uid="uid://dvdup3e2ioids" path="res://Balls/Components/AntiRotate.gd" id="27_66xkb"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="28_avn3p"]
+[ext_resource type="Texture2D" uid="uid://soxvrhbfl0iu" path="res://Balls/Fighters/Xeb/Xeb_Note.png" id="31_u1i6x"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -138,6 +140,11 @@ radius = 53.037724
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_66xkb"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_7cjex"]
+font_size = 48
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yeiif"]
 size = Vector2(709, 60)
 
@@ -145,6 +152,32 @@ size = Vector2(709, 60)
 font_size = 20
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_wkixd"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.12135922, 0.2669903, 0.39320388, 0.52589, 0.6585761, 0.7718447, 0.88834953, 1)
+colors = PackedColorArray(1, 0, 0, 1, 0.21370503, 0.3455381, 0.9999822, 1, 0.85109454, 0.00083631993, 0.89338696, 1, 0.5866668, 0.19999999, 1, 1, 0.27600008, 0.72, 0, 1, 0, 0.74, 0.6783332, 1, 0.88, 0.8506667, 0, 1, 0.9999997, 0.54060596, 0.05448994, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2cfhm"]
+gradient = SubResource("Gradient_wkixd")
+
+[sub_resource type="Curve" id="Curve_psqib"]
+_data = [Vector2(0, 0), 0.0, 3.524376, 0, 0, Vector2(0.6754386, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -7.0344715, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_om7lw"]
+curve = SubResource("Curve_psqib")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vnn0b"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 300.0
+initial_velocity_max = 500.0
+orbit_velocity_min = 1.0000001
+orbit_velocity_max = 1.0000001
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_om7lw")
+color_initial_ramp = SubResource("GradientTexture1D_2cfhm")
 
 [node name="XebBall" type="RigidBody2D" unique_id=1376789563]
 collision_layer = 112
@@ -166,29 +199,24 @@ velocity = 500.0
 [node name="MusicNoteOrbiter" type="Node2D" parent="." unique_id=402871621]
 unique_name_in_owner = true
 script = ExtResource("2_yk5h3")
-orbit_radius = 140.0
-rotation_speed = 4.5
+orbit_radius = 160.0
+rotation_speed = 5.75
 
 [node name="XebScript" type="Node" parent="." unique_id=436679222]
 unique_name_in_owner = true
 script = ExtResource("2_wtopp")
 
-[node name="GainHitMelee" type="Node" parent="XebScript" unique_id=2010941842 node_paths=PackedStringArray("meter_manager")]
-script = ExtResource("3_0i8al")
-id = "Trident"
-multiplier = 3.0
-meter_manager = NodePath("../../MeterManager")
-
 [node name="GainHitRange" type="Node" parent="XebScript" unique_id=776041140 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_0i8al")
+enabled = false
 id = "TridentThrown"
-multiplier = 3.0
+multiplier = 0.5
 meter_manager = NodePath("../../MeterManager")
 
 [node name="Autogain" type="Node" parent="XebScript" unique_id=819299250 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_382i5")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 3.0
+gain_rate = 12.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1359034977 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_a0wqs")
@@ -199,6 +227,13 @@ ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_66xkb")
+
+[node name="Song" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1382769619]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_avn3p")
+script = ExtResource("10_sidqr")
+locked_visual = true
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("9_h7fu7")
@@ -323,14 +358,14 @@ offset_bottom = 332.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="1" unique_id=1921250255]
-text = "THONG THE SUCCUBUS"
+text = "XEBRA THE STRAY"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="3" unique_id=794553254]
-text = "She prods you with her electrified pitchfork, then charges in for the kill.
-Flirting with the demon is strictly prohibited."
+text = "Locks on enemies to throw tridents.
+Sings on full meter, gaining a trident and music notes equal to their holding count."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
-text = "TechyTechyy"
+text = "Xebrax (Mineclacks)"
 
 [node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1948559442, 846234039) index="1" unique_id=368834551]
 metadata/_edit_use_anchors_ = true
@@ -362,13 +397,13 @@ offset_top = 44.0
 offset_right = 610.0
 offset_bottom = 113.0
 text = "1"
-label_settings = ExtResource("20_eja6x")
+label_settings = SubResource("LabelSettings_7cjex")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1948559442, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_sound = ExtResource("25_3ghnh")
-name_text = "Thong"
+name_text = "Xebrax"
 splasharts = {
 "Default": NodePath("TextureRect")
 }
@@ -381,23 +416,23 @@ offset_bottom = 909.6
 texture = ExtResource("25_h7fu7")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.20568669, 0.6808829, 0.6340762, 1)
-grid_value = Vector2(-0.33793104, 0.0068965517)
+modulate = Color(0.48056653, 0.7783804, 0.38766563, 1)
+grid_value = Vector2(-0.32413793, -0.3034483)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1948559442, 1935891313) index="5" unique_id=2127130666]
-offset_left = -49.0
-offset_top = 1.0
-offset_right = -9.0
-offset_bottom = 41.0
-grid_value = Vector2(-0.33793104, 0.0068965517)
+offset_left = -47.0
+offset_top = -44.0
+offset_right = -7.0
+offset_bottom = -4.0
+grid_value = Vector2(-0.32413793, -0.3034483)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1948559442, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.5921569, 0.8901961, 0.9647059, 1)
-text = "\"Aw, don't stop! <3\""
+text = "\"\""
 
-[node name="CustomMood" type="Node2D" parent="." unique_id=1424438275 node_paths=PackedStringArray("ball")]
+[node name="Centered" type="Node2D" parent="." unique_id=1424438275 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
-script = ExtResource("26_h7fu7")
+script = ExtResource("28_avn3p")
 ball = NodePath("..")
 
 [node name="VRotater" type="Node2D" parent="." unique_id=252997773]
@@ -418,6 +453,7 @@ debug_color = Color(0.94, 0.21620002, 0.2765168, 0.0627451)
 [node name="AimVFX" type="TextureRect" parent="VRotater/Vision" unique_id=1147477242]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0.73000604, 0.5619701, 7.70092e-07, 1)
 z_index = -1
 offset_left = 155.37325
 offset_top = -29.999998
@@ -442,6 +478,16 @@ label_settings = SubResource("LabelSettings_yeiif")
 horizontal_alignment = 1
 script = ExtResource("27_66xkb")
 target = NodePath("..")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1028617803]
+unique_name_in_owner = true
+emitting = false
+amount = 5
+texture = ExtResource("31_u1i6x")
+one_shot = true
+speed_scale = 1.5
+explosiveness = 0.81
+process_material = SubResource("ParticleProcessMaterial_vnn0b")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="WeaponRotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

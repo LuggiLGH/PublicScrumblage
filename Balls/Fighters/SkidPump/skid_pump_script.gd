@@ -1,0 +1,107 @@
+extends BehaviourScript
+const BALL_GINGY = preload("uid://dj8vatfn6fvpx")
+
+var candy_res = preload("uid://tkc8pbh00p7g")
+@onready var clash_bouncer = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer"
+
+@onready var rotater = $"../Rotater"
+var magnistrength:float=0.0
+@onready var health_manager = $"../HealthManager"
+var health:int=20
+@onready var meter_manager = $"../MeterManager"
+
+@export var candygram :Area2D
+var counter:float=0.0
+
+
+func _ready():
+	super()
+	health=health_manager.health
+	await get_tree().process_frame
+	candygram.reparent(ball.get_parent())
+	candygram.collected.connect(check_spawn)
+	clash_bouncer.clash.connect(parry_candy)
+
+func check_spawn(val):
+	if val>=100.0:
+		spawn_monster()
+		
+func spawn_monster():
+	var gingy = spawn_thing(BALL_GINGY)
+	
+	var dir =Global.get_random_direction()
+	gingy.global_position=candygram.global_position
+	
+	
+	gingy.prefreeze_l_velocity=1400*dir
+
+	gingy.tree_exiting.connect(clear_thing.bind(gingy))
+	gingy.hitstop_effect(ball.freezed)
+	await gingy.ready
+	gingy.set_velocity(1400*dir)
+	candygram.queue_free()
+	
+	
+func clear_thing(property_name:String):
+	set(property_name, null)
+	
+func hit_process(data):
+	var victim = data["VICTIM"]
+	var attacker = data["ATTACKER"]
+	var crit = data["CRIT"]
+	
+	if victim.is_in_group("AntiInteract"):
+		return
+	if ball == attacker:
+		spawn_candy()
+		if victim.is_in_group("Main"):
+			spawn_candy()
+		if crit:
+			spawn_candy()
+
+func parry_candy():
+	spawn_candy()
+@onready var texture_rect = $"../TextureRect"
+
+func jumpscare_flash():
+	SoundQueue.play("res://Sounds/rave-stab_C#_minor.wav")
+	meter_manager.clear_meter()
+	
+	var list = get_tree().get_nodes_in_group("Main")
+	list.append_array(get_tree().get_nodes_in_group("Minion"))
+	list = Global.array_unique(list)
+	
+	for i in list:
+		if i.team!=ball.team:
+			StatusEffectManager.set_effect(ball,i,"SPOOKED",3.5)
+	texture_rect.modulate.a = 1.0
+	await delay(0.15)
+	var tween = create_tween()
+	tween.tween_property(texture_rect, "modulate:a", 0.0, 0.1)
+	
+	
+func spawn_candy():
+	#var pos = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon/Marker2D".global_position
+	var pos = ball.global_position
+	var clone:BallBodyBase = spawn_thing(candy_res)
+	
+	clone.set_team(ball.team)
+	var dir = ball.global_position.direction_to(pos)
+	dir = (Global.get_random_direction()).normalized()
+	clone.set_velocity(1400*dir)
+	await ball.ready
+	clone.hitstop_effect(ball.freezed)
+
+
+	
+func _physics_process(delta):
+	if HitstopManager.hitstopped:
+		return
+	counter+=delta
+	if counter>3.2:
+		spawn_candy()
+		counter=0.0
+	
+	
+	if meter_manager.is_full():
+		jumpscare_flash()

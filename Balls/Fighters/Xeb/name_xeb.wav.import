@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://d3kateltm07qr"
-path="res://.godot/imported/name_thong.wav-bdee8b34a89d84f9057a8d86a794bcfd.sample"
+path="res://.godot/imported/name_xeb.wav-ef6fa27c38d0e1557407ed44990ff18b.sample"
 
 [deps]
 
-source_file="res://Balls/Fighters/Xeb/name_thong.wav"
-dest_files=["res://.godot/imported/name_thong.wav-bdee8b34a89d84f9057a8d86a794bcfd.sample"]
+source_file="res://Balls/Fighters/Xeb/name_xeb.wav"
+dest_files=["res://.godot/imported/name_xeb.wav-ef6fa27c38d0e1557407ed44990ff18b.sample"]
 
 [params]
 
