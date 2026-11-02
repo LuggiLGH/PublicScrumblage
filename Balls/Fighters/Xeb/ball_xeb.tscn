@@ -216,7 +216,7 @@ meter_manager = NodePath("../../MeterManager")
 [node name="Autogain" type="Node" parent="XebScript" unique_id=819299250 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("4_382i5")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 12.0
+gain_rate = 11.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1359034977 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_a0wqs")
@@ -358,7 +358,7 @@ offset_bottom = 332.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="1" unique_id=1921250255]
-text = "XEBRA THE STRAY"
+text = "XEBRAX THE STRAY"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1948559442, 624450934) index="3" unique_id=794553254]
 text = "Locks on enemies to throw tridents.
@@ -427,8 +427,8 @@ offset_bottom = -4.0
 grid_value = Vector2(-0.32413793, -0.3034483)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1948559442, 347726285) index="1" unique_id=316822069]
-modulate = Color(0.5921569, 0.8901961, 0.9647059, 1)
-text = "\"\""
+modulate = Color(0.5882353, 0.4, 0.29803923, 1)
+text = "\"Back to mines I clack....\""
 
 [node name="Centered" type="Node2D" parent="." unique_id=1424438275 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
