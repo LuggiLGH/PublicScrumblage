@@ -71,9 +71,10 @@ func hit_process(data):
 
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
+	var id = data["ID"]
 	if victim.is_in_group("AntiInteract"):
 		return
-	if attacker == ball:
+	if attacker == ball && id == "HONES_SERPENT":
 		#print(attacker)
 		StatusEffectManager.set_effect(ball,victim,"BURNING", dl_dmg, {"SOURCE":attacker})
 		connected.emit(meter_gain*victim.get_value_scale(), victim)
