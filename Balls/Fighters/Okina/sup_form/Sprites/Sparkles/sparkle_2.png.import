@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oi7k574a7587"
-path="res://.godot/imported/Oryx_Upper_cut.png-d0a475bd79f4dac0ad2bb78664d5fde9.ctex"
+uid="uid://2nas0on14im4"
+path="res://.godot/imported/sparkle_2.png-a311bfd77d5fca14886cfbd0a9872d8d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Oryx/Oryx_Upper_cut.png"
-dest_files=["res://.godot/imported/Oryx_Upper_cut.png-d0a475bd79f4dac0ad2bb78664d5fde9.ctex"]
+source_file="res://Balls/Fighters/Okina/sup_form/Sprites/Sparkles/sparkle_2.png"
+dest_files=["res://.godot/imported/sparkle_2.png-a311bfd77d5fca14886cfbd0a9872d8d.ctex"]
 
 [params]
 

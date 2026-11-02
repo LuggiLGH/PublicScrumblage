@@ -26,7 +26,7 @@ func teleport(thing):
 		exit.behaviour_script.deactivate(75)
 	await get_tree().physics_frame
 	thing.global_position=exit.global_position
-	SoundQueue.play("res://Sounds/video-game-fx-shot-portal-crossing-4.wav",0.7,0.6)
+	SoundQueue.play("res://Balls/Fighters/Okina/sup_form/SFX/portal_pass.wav",0.7,0.6)
 	
 func activate():
 	super()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk6trqgp5d5sd"
-path="res://.godot/imported/Icon_Dash_Kick.png-55b696a92e14f719a93a36c0ecb37725.ctex"
+uid="uid://dgqwm37gdsglb"
+path="res://.godot/imported/sparkle_1.png-a28673c97479493f0a2199145909cdac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Oryx/Icon_Dash_Kick.png"
-dest_files=["res://.godot/imported/Icon_Dash_Kick.png-55b696a92e14f719a93a36c0ecb37725.ctex"]
+source_file="res://Balls/Fighters/Okina/sup_form/Sprites/Sparkles/sparkle_1.png"
+dest_files=["res://.godot/imported/sparkle_1.png-a28673c97479493f0a2199145909cdac.ctex"]
 
 [params]
 

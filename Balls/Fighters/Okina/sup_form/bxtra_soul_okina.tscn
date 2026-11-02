@@ -23,7 +23,11 @@
 [ext_resource type="Texture2D" uid="uid://bpausigd8vnbt" path="res://Assets/Star.png" id="21_3wq1i"]
 [ext_resource type="Texture2D" uid="uid://ch0e8ij85ugby" path="res://Balls/Fighters/Okina/Beach_Okina_barnacle_particle.png" id="22_2pqt7"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="23_hduvv"]
+[ext_resource type="Texture2D" uid="uid://2nas0on14im4" path="res://Balls/Fighters/Okina/sup_form/Sprites/Sparkles/sparkle_2.png" id="24_7eb2o"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="24_vxhdq"]
+[ext_resource type="Texture2D" uid="uid://dgqwm37gdsglb" path="res://Balls/Fighters/Okina/sup_form/Sprites/Sparkles/sparkle_1.png" id="25_sqamk"]
+[ext_resource type="Texture2D" uid="uid://kamdfryd5gw3" path="res://Balls/Fighters/Okina/sup_form/Sprites/afterimage_spritesheet.png" id="26_sjguf"]
+[ext_resource type="Texture2D" uid="uid://b481mdnw0po64" path="res://Balls/Fighters/Okina/sup_form/afterimage_vanishsheet.png" id="27_32shs"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="27_dx4u2"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="29_fpq8t"]
 
@@ -134,6 +138,194 @@ angular_velocity_max = 359.99997
 gravity = Vector3(0, 98, 0)
 scale_curve = SubResource("CurveTexture_qqvq3")
 
+[sub_resource type="Curve" id="Curve_ynnts"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.17553192, 1), 0.0, 0.0, 0, 0, Vector2(0.24468085, 0.52808994), 0.0, 0.0, 0, 0, Vector2(0.31914896, 0.8651686), 0.0, 0.0, 0, 0, Vector2(0.41489363, 0.44943827), 0.0, 0.0, 0, 0, Vector2(0.4893617, 0.7415731), 0.0, 0.0, 0, 0, Vector2(0.58510643, 0.32584274), 0.0, 0.0, 0, 0, Vector2(0.712766, 0.5617978), 0.0, 0.0, 0, 0, Vector2(0.77127665, 0.1685394), 0.0, 0.0, 0, 0, Vector2(0.8882979, 0.50561804), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 11
+
+[sub_resource type="Gradient" id="Gradient_dcl55"]
+colors = PackedColorArray(0.13333334, 0.40784314, 0.34901962, 1, 0.94509804, 1, 0.83137256, 1)
+
+[sub_resource type="Curve" id="Curve_n7iit"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.19148937, 1), 0.0, 0.0, 0, 0, Vector2(0.3989362, 0.29213488), 0.0, 0.0, 0, 0, Vector2(0.606383, 0.73033714), 0.0, 0.0, 0, 0, Vector2(0.82446814, 0.19101131), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pj4v"]
+atlas = ExtResource("26_sjguf")
+region = Rect2(0, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfv83"]
+atlas = ExtResource("26_sjguf")
+region = Rect2(214, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85dom"]
+atlas = ExtResource("26_sjguf")
+region = Rect2(428, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnfnt"]
+atlas = ExtResource("26_sjguf")
+region = Rect2(642, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_buyjo"]
+atlas = ExtResource("26_sjguf")
+region = Rect2(0, 491, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqwf6"]
+atlas = ExtResource("26_sjguf")
+region = Rect2(214, 491, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ln2hu"]
+atlas = ExtResource("27_32shs")
+region = Rect2(0, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mo0v3"]
+atlas = ExtResource("27_32shs")
+region = Rect2(642, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yt5g6"]
+atlas = ExtResource("27_32shs")
+region = Rect2(1284, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wd2qd"]
+atlas = ExtResource("27_32shs")
+region = Rect2(1926, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag51p"]
+atlas = ExtResource("27_32shs")
+region = Rect2(2568, 0, 214, 491)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip6mm"]
+atlas = ExtResource("27_32shs")
+region = Rect2(2996, 0, 214, 491)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lg58q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pj4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfv83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85dom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnfnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_buyjo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqwf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ln2hu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mo0v3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yt5g6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wd2qd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag51p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ip6mm")
+}],
+"loop": 0,
+"name": &"glimmer",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_r7dd1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"glimmer"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../../../../../OkinaScript/AfterImagerZwei:active")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_7pj4v"]
+resource_name = "smear"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"glimmer"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.27060175, 0.40393507, 0.53333336, 0.66242033, 0.8, 0.93333334, 1.0709131, 1.2, 1.3375797, 1.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../../../../../OkinaScript/AfterImagerZwei:active")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ptfip"]
+_data = {
+&"RESET": SubResource("Animation_r7dd1"),
+&"smear": SubResource("Animation_7pj4v")
+}
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_iuxvh"]
 radius = 88.02273
 
@@ -150,7 +342,7 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_s7667")
 ball_scale = 0.9
-groups = Array[String](["Main", "AntiPortal"])
+groups = Array[String](["Main", "AntiPortal", "Invisible"])
 velocity = 300.0
 bounce_speed_boost = 260.0
 ball_collide = false
@@ -167,7 +359,22 @@ gain_rate = 25.0
 script = ExtResource("4_6p6yr")
 delay_time = 0.1
 
-[node name="AfterImagerSB" parent="OkinaScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("5_xy03g")]
+[node name="AfterImagerZwei" parent="OkinaScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("5_xy03g")]
+active = false
+ball = NodePath("../..")
+visual = NodePath("../../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/AfterImage")
+delay = 0.0
+shrink_scale = 1.0
+duration = 0.3
+
+[node name="SubAfterImagerZwei" parent="OkinaScript" unique_id=1963332552 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("5_xy03g")]
+ball = NodePath("../..")
+visual = NodePath("../../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Weapon2")
+delay = 0.0
+shrink_scale = 1.0
+duration = 0.1
+
+[node name="AfterImagerSB" parent="OkinaScript" unique_id=1793260997 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("5_xy03g")]
 ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 
@@ -176,6 +383,9 @@ shape = SubResource("CircleShape2D_0xm2m")
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_6payg")]
 ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("7_samgg")
@@ -324,6 +534,65 @@ lifetime = 0.2
 one_shot = true
 explosiveness = 0.16
 process_material = SubResource("ParticleProcessMaterial_5ads6")
+
+[node name="Stars1" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=850105628]
+position = Vector2(165, 0)
+emitting = false
+amount = 10
+texture = ExtResource("24_7eb2o")
+one_shot = true
+explosiveness = 0.66
+emission_shape = 3
+emission_rect_extents = Vector2(250, 100)
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_max = 217.82
+scale_amount_curve = SubResource("Curve_ynnts")
+color_ramp = SubResource("Gradient_dcl55")
+
+[node name="Stars2" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1700483605]
+position = Vector2(210, -3)
+emitting = false
+amount = 10
+texture = ExtResource("25_sqamk")
+one_shot = true
+explosiveness = 0.66
+emission_shape = 3
+emission_rect_extents = Vector2(250, 100)
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_max = 217.82
+scale_amount_curve = SubResource("Curve_ynnts")
+color_ramp = SubResource("Gradient_dcl55")
+
+[node name="ScrapeSparkles" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=2079868307]
+position = Vector2(227, -25)
+emitting = false
+texture = ExtResource("24_7eb2o")
+lifetime = 0.5
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(150, 20)
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_max = 217.82
+scale_amount_min = 0.5
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_n7iit")
+color_ramp = SubResource("Gradient_dcl55")
+
+[node name="AfterImage" type="AnimatedSprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1222312022]
+z_index = -1
+position = Vector2(177, 0)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_lg58q")
+animation = &"glimmer"
+frame = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/AfterImage" unique_id=1592489550]
+libraries/ = SubResource("AnimationLibrary_ptfip")
 
 [node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
 script = ExtResource("23_hduvv")

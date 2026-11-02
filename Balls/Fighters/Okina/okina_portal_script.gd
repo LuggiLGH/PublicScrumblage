@@ -8,11 +8,12 @@ var enabled=false
 
 func _ready():
 	super()
-	if ball.skin == "Filler":
-		sc.set_base_stat("Ball.ball_scale", 0.5)
-	elif ball.skin == "Halloween":
-		$"../Visuals/Default/Default".texture = load("res://Balls/Fighters/Okina/Halloween/halloweenOkina_portal_2.png")
-		$"../Visuals/Default/Default/SimpleRotate".enabled=false
+	if !ball.is_in_group("Super"):
+		if ball.skin == "Filler":
+			sc.set_base_stat("Ball.ball_scale", 0.5)
+		elif ball.skin == "Halloween":
+			$"../Visuals/Default/Default".texture = load("res://Balls/Fighters/Okina/Halloween/halloweenOkina_portal_2.png")
+			$"../Visuals/Default/Default/SimpleRotate".enabled=false
 	meter_manager.meter_full.connect(activate)
 	meter_manager.meter=98
 @onready var cd: TextureProgressBar = $"../Visuals/CD"
@@ -70,7 +71,7 @@ func activate():
 	if !full or enabled or portals_valid().size()<=1:
 		return
 	enabled=true
-	if ball.skin == "Halloween":
+	if ball.skin == "Halloween" and !ball.is_in_group("Super"):
 		$"../Visuals/Default/Default".texture = load("res://Balls/Fighters/Okina/Halloween/halloweenOkina_portal_4.png")
 	else:
 		$"../Visuals/Default/Default/SimpleRotate".enabled=true
@@ -95,7 +96,7 @@ func deactivate_visual():
 	
 	full=meter_manager.meter==100
 	enabled=false
-	if ball.skin == "Halloween":
+	if ball.skin == "Halloween" and !ball.is_in_group("Super"):
 		$"../Visuals/Default/Default".texture = load("res://Balls/Fighters/Okina/Halloween/halloweenOkina_portal_2.png")
 	else:
 		$"../Visuals/Default/Default/SimpleRotate".enabled=false

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwdbwp7xrw248"
-path="res://.godot/imported/oryx_left_horn.png-6b67ef39158db9597eef9bf06478c97b.ctex"
+uid="uid://kamdfryd5gw3"
+path="res://.godot/imported/afterimage_spritesheet.png-cf68d101c0ffe4c76b62eb601a36dce0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Oryx/oryx_left_horn.png"
-dest_files=["res://.godot/imported/oryx_left_horn.png-6b67ef39158db9597eef9bf06478c97b.ctex"]
+source_file="res://Balls/Fighters/Okina/sup_form/Sprites/afterimage_spritesheet.png"
+dest_files=["res://.godot/imported/afterimage_spritesheet.png-cf68d101c0ffe4c76b62eb601a36dce0.ctex"]
 
 [params]
 

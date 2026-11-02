@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://it7w6syt217"
-path="res://.godot/imported/Oryx_v2_case_art.png-464033a13ff5f8ce65f32d485802e386.ctex"
+uid="uid://b481mdnw0po64"
+path="res://.godot/imported/afterimage_vanishsheet.png-04cc4850ea25628e08ea32d93ce4dd27.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Balls/Fighters/Oryx/Oryx_v2_case_art.png"
-dest_files=["res://.godot/imported/Oryx_v2_case_art.png-464033a13ff5f8ce65f32d485802e386.ctex"]
+source_file="res://Balls/Fighters/Okina/sup_form/afterimage_vanishsheet.png"
+dest_files=["res://.godot/imported/afterimage_vanishsheet.png-04cc4850ea25628e08ea32d93ce4dd27.ctex"]
 
 [params]
 
