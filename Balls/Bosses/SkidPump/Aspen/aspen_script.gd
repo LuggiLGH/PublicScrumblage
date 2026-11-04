@@ -58,7 +58,12 @@ const PIANO = preload("uid://bt4esedj6ik2s")
 func piano_attack():
 	
 	if !fake:return
-	spawn_thing(PIANO).global_position=Global.closest_ball(ball).global_position
+	var target=Global.closest_ball(ball)
+	if target==null:
+		target=Global.get_random_position_in_arena(ball.global_position)
+	else:
+		target=target.global_position
+	spawn_thing(PIANO).global_position=target
 	
 
 func petrify():

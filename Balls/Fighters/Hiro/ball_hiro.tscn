@@ -323,32 +323,15 @@ offset_right = 393.0
 texture = ExtResource("22_g66e7")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.4734795, 0.8283057, 0.355465, 1)
-grid_value = Vector2(-0.6689655, -0.64827585)
-
-[node name="STABILITY" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="1" unique_id=1411069510]
-text = "S
-T
-A
-B
-L
-E"
-
-[node name="CHAOS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="2" unique_id=831338025]
-text = "C
-H
-A
-O
-T
-I
-C"
+modulate = Color(0.42946702, 0.84607357, 0.37257427, 1)
+grid_value = Vector2(-1.0137931, -0.6758621)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
-offset_left = -97.0
-offset_top = -94.0
-offset_right = -57.0
-offset_bottom = -54.0
-grid_value = Vector2(-0.6689655, -0.64827585)
+offset_left = -147.0
+offset_top = -98.0
+offset_right = -107.0
+offset_bottom = -58.0
+grid_value = Vector2(-1.0137931, -0.6758621)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.7882353, 0.18039216, 0.28235295, 1)

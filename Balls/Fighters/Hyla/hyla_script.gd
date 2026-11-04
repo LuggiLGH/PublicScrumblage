@@ -9,7 +9,7 @@ extends BehaviourScript
 
 var froggy_resource = load("res://Balls/Fighters/Hyla/froggy.tscn")
 var stack:float=0
-var max_stack=20
+var max_stack=50
 var time:float=0.0
 
 func _ready():
@@ -17,7 +17,7 @@ func _ready():
 	ball.data_transfer.connect(powerup_boost)
 	EventManager.critted.connect(got_crit)
 	ball.bounce.connect(gain_speed)
-	hit_processor.damaged.connect(halt)
+	health_manager.damaged.connect(halt)
 	$GainHurt.gained.connect(update_scale.unbind(1))
 	update_scale()
 	if ball.skin == "Halloween":
@@ -27,7 +27,7 @@ func _ready():
 func powerup_boost(data):
 	var id = data["ID"]
 	if id=="HYLAPOWER":
-		set_stack(stack+8)
+		set_stack(stack+15)
 		ball.speed_bounce_boost()
 	return
 
@@ -45,10 +45,9 @@ func hit_process(data):
 		if ball.skin == "Halloween":
 			$"../Visuals/HalloweenKaioken/KaiokenPlayer".play("kaioken_leave")
 
-func halt(dmg,critted):
-	await get_tree().process_frame
+func halt(dmg):
 	if stack!=max_stack:
-		set_stack(stack-dmg*1.5)
+		set_stack(stack-dmg)
 
 func gain_speed():
 	set_stack(stack+1)
@@ -85,7 +84,7 @@ func update_scale():
 		if blabel !=null:
 			blabel.text=str(int(scale_val()*100))+"%"
 		sc.set_base_stat("ContactDamager.crit_chance",0.0)
-		sc.set_base_stat("ContactDamager.contact_damage",2+4*pow(scale_val(),1.5))
+		sc.set_base_stat("ContactDamager.contact_damage",2+6*pow(scale_val(),2))
 		after_imager.delay = 0.045
 	sc.set_base_stat("Ball.normalizer_speed_up",25+155*scale_val())
 	sc.set_base_stat("ContactDamager.knockback",0.5+400*scale_val())
@@ -96,7 +95,7 @@ func update_scale():
 func scale_val():
 	return (float(stack)/float(max_stack) )
 
-var ball_spawn_count=2
+var ball_spawn_count=1
 
 func activate():
 	update_scale()
@@ -131,7 +130,7 @@ func remove_clone(clone):
 @onready var after_imager: Node = $AfterImager
 
 func _physics_process(delta):
-	after_imager.active=stack>7
+	after_imager.active=stack>15
 	
 	if meter_manager.is_full():
 		activate()

@@ -41,9 +41,9 @@ func slow_down(dmg):
 	if dmg<=0:
 		return
 	if thrustering:
-		meter_manager.lose_meter(max(dmg,1)*20)
+		meter_manager.lose_meter(max(dmg,1)*18)
 	else:
-		meter_manager.lose_meter(dmg*6.5)
+		meter_manager.lose_meter(dmg*3)
 	
 	
 func scale_val():
@@ -61,7 +61,7 @@ func windup_scaling():
 		
 	if meter_manager.meter==100.0:
 		sc.set_base_stat("HitboxDamager.self_knockback",250)
-		sc.set_base_stat("HitProcessor.damage_scale",0.75)
+		sc.set_base_stat("HitProcessor.damage_scale",0.5)
 		sc.set_base_stat("ClashBouncer.cleave",true)
 		if EventManager.round_ongoing:
 			if ball.skin=="Default":
@@ -92,7 +92,7 @@ func windup_scaling():
 				summer_particles.emitting=false
 		
 @onready var rocket_loop = $"../RocketLoop"
-var gain_rate=12.5
+var gain_rate=15
 var thrust_speed=40
 
 var thrust_count=3
@@ -172,6 +172,9 @@ func hit_process(data):
 	if attacker==ball:
 		if thrustering==false:
 			meter_manager.gain_meter(gain_punch*victim.get_value_scale())
+		else:
+			meter_manager.lose_meter(100)
+			
 		if crit:
 			if ball.skin=="Halloween":
 				SoundQueue.play(["res://Balls/Fighters/T7/Halloween/jn_1.wav","res://Balls/Fighters/T7/Halloween/jn_2.wav","res://Balls/Fighters/T7/Halloween/jn_3.wav","res://Balls/Fighters/T7/Halloween/jn_4.wav"].pick_random())

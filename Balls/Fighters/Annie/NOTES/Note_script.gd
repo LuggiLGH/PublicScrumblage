@@ -30,12 +30,12 @@ func _ready():
 var bounce_count=5
 
 func bounced():
-	bounce_count-=1
+	bounce_count=max(0,bounce_count-1)
 	%BounceCount.text = str(bounce_count)
 	#print(bounce_count)
 	if bounce_count <= 0:
 		sc.set_base_stat("HitboxDamagerNote.crit_chance", 1.0)
-		sc.set_base_stat("HitboxDamagerNote.crit_multiplier", 2.0)
+		sc.set_base_stat("HitboxDamagerNote.crit_multiplier", 1.0)
 		# When the counter reaches 0, it Echoes.
 		echo()
 	
@@ -43,7 +43,9 @@ var echoing:bool=false
 func echo():
 	if echoing:
 		return
+		
 	echoing=true
+	await delay(0.15)
 	%NoteHitbox.ignore_tick.clear()
 	%BounceCount.visible=false
 	#It freezes in place while the animation plays. After the animation is finished, delete.
@@ -59,13 +61,13 @@ func hit_process(data):
 	var victim = data["VICTIM"]
 	var id = data["ID"]
 	if attacker==ball:
-		print(id)
 		if bounce_count != 0:
 			SoundQueue.play("res://Balls/Fighters/Annie/SFX/peghit_low.ogg",1.0 , 0.3)
 		bounced()
 		if data["CRIT"] and echoing:
 			creator_script.echo_hit(victim.get_value_scale())
-			StatusEffectManager.set_effect(ball.creator_ball,victim,"SLEEPING",1.7)
+			StatusEffectManager.set_effect(ball.creator_ball,victim,"SLEEPING",1.2)
+	
 		
 
 func delete():

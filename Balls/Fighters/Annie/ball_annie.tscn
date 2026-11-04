@@ -19,8 +19,8 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_w0nh8"]
 [ext_resource type="Texture2D" uid="uid://bsicw1efn3jdp" path="res://Balls/Fighters/Annie/OFFICE/annie_vs_office.png" id="18_jempe"]
 [ext_resource type="Texture2D" uid="uid://bkx28dncxmcy7" path="res://Balls/Fighters/Annie/annie_vs3.png" id="18_jof38"]
+[ext_resource type="Texture2D" uid="uid://7i1f75gqgxou" path="res://Balls/Fighters/Annie/LEVI/levwip.png" id="18_ojohg"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_wkfms"]
-[ext_resource type="Texture2D" uid="uid://4to2chtdk7bt" path="res://Balls/Fighters/Annie/NOTES/musicnote1.png" id="20_clsf5"]
 [ext_resource type="AudioStream" uid="uid://0d377ppyhv7e" path="res://Balls/Fighters/Annie/name_annie.wav" id="20_gni4i"]
 [ext_resource type="Texture2D" uid="uid://1yvhghwdbfjn" path="res://Balls/Fighters/Annie/FILLER/musicnote2_Filler.png" id="21_fxow1"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="21_ojohg"]
@@ -62,7 +62,7 @@ date = "AUGUST/20/2026"
 unique_name_in_owner = true
 script = ExtResource("3_mfco2")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 5.0
+gain_rate = 12.5
 
 [node name="Looper" type="Node" parent="AnnieScript" unique_id=1717433084]
 script = ExtResource("4_mxp1g")
@@ -169,8 +169,9 @@ offset = Vector2(-4.145935, -89.13794)
 
 [node name="Musicnote1" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="6" unique_id=262341958 node_paths=PackedStringArray("ball")]
 position = Vector2(561, 68.00001)
-scale = Vector2(0.3846152, 0.3846152)
-texture = ExtResource("20_clsf5")
+rotation = 1.1245047
+scale = Vector2(0.07062485, 0.07062485)
+texture = ExtResource("18_ojohg")
 script = ExtResource("21_ojohg")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
@@ -185,7 +186,7 @@ offset_left = 508.0
 offset_top = 34.0
 offset_right = 615.0
 offset_bottom = 117.0
-text = "0"
+text = "1"
 label_settings = ExtResource("21_wlrtg")
 horizontal_alignment = 1
 
@@ -261,32 +262,15 @@ offset_right = -414.0
 offset_bottom = 794.0
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" index="0" unique_id=858608945]
-modulate = Color(0.16952875, 0.48897168, 0.739137, 1)
-grid_value = Vector2(-0.33103448, 0.3862069)
-
-[node name="STABILITY" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" index="1" unique_id=1411069510]
-text = "S
-T
-A
-B
-L
-E"
-
-[node name="CHAOS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" index="2" unique_id=831338025]
-text = "C
-H
-A
-O
-T
-I
-C"
+modulate = Color(0.5240638, 0.8434092, 0.30941644, 1)
+grid_value = Vector2(-0.6275862, -0.9862069)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" index="5" unique_id=2127130666]
-offset_left = -48.0
-offset_top = 56.0
-offset_right = -8.0
-offset_bottom = 96.0
-grid_value = Vector2(-0.33103448, 0.3862069)
+offset_left = -91.0
+offset_top = -143.0
+offset_right = -51.0
+offset_bottom = -103.0
+grid_value = Vector2(-0.6275862, -0.9862069)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.4774459, 0.43943632, 0.863506, 1)

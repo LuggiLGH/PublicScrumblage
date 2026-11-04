@@ -36,11 +36,13 @@ script = ExtResource("2_bmes6")
 [node name="ContactDamager" type="Node" parent="." unique_id=1887788345 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_yskqx")
 ball = NodePath("..")
+hitstop_scale = 0.0
 
 [node name="HitProcessor" type="Node" parent="." unique_id=1376479016 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_nvxre")
 ball = NodePath("..")
 immune = true
+hitstop_scale = 0.0
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_umj0i")]
 ball = NodePath("..")
@@ -59,7 +61,7 @@ shape = ExtResource("7_jf40c")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1622740145 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_kd0fk")
 hitprocessor = NodePath("../HitProcessor")
-max_health = 5.0
+max_health = 10.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 

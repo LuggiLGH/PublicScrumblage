@@ -214,7 +214,6 @@ func slam_check(wall):
 		
 		clear_grapple()
 		ball.set_velocity(Global.get_random_direction()*200)
-		StatusEffectManager.set_effect(ball,ball,"INSTAHEAL",10)
 
 var g_dmg=30
 func grapple_damage(victim):

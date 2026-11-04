@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://483esp0tdsa2" path="res://Balls/Fighters/Xeb/ball_xeb.tscn" id="2_0akiv"]
-[ext_resource type="PackedScene" uid="uid://k1xn4ny38p37" path="res://Balls/Fighters/Beta/ball_beta.tscn" id="3_0akiv"]
+[ext_resource type="PackedScene" uid="uid://c1brlbs5mrdl0" path="res://Balls/Fighters/Hyla/ball_hyla.tscn" id="2_0akiv"]
+[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="3_0akiv"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
@@ -185,6 +185,7 @@ offset_bottom = 178.0
 texture = ExtResource("1_4c57u")
 
 [node name="HalloweenBackground2" parent="Arena" unique_id=1390674956 instance=ExtResource("11_0akiv")]
+visible = false
 offset_left = -560.0
 offset_top = -525.0
 offset_right = 560.0
@@ -192,6 +193,7 @@ offset_bottom = 178.0
 skin_name = "Halloween"
 
 [node name="HalloweenBackground3" type="TextureRect" parent="Arena" unique_id=657588932]
+visible = false
 light_mask = 32
 z_index = -5
 offset_left = -560.0
@@ -365,6 +367,7 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("21_es2f0")
 
 [node name="Special" parent="." unique_id=1280914568 instance=ExtResource("24_uhj3k")]
+visible = false
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

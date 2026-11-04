@@ -32,7 +32,7 @@ func hit_process(data):
 	if victim==ball:
 		var scaler = 1
 		if countering:
-			scaler = 4
+			scaler = 3
 			$"../CPUParticles2D".emitting=true
 			SoundQueue.play("res://Balls/Fighters/Dave/skillCharged.wav",0.8+0.2*randf(),0.85)
 		meter_manager.gain_meter((nd+dmg)*scaler)
@@ -44,7 +44,7 @@ func hit_process(data):
 			meter_manager.set_meter(70)
 			
 	elif attacker==ball and data["ID"]=="CONTACT":
-		meter_manager.lose_meter((max(0,dmg-3)*5))
+		meter_manager.lose_meter(dmg*2)
 
 var max_crit_chance=0.2
 #func shockwave():
@@ -91,10 +91,9 @@ func _physics_process(delta: float) -> void:
 	
 	%DamageLabel.text = "Kinetic Dmg: "+str(dmg_calc)
 func lmr():
+	return 1+lose_meter_rate * pow(meter_manager.scale_value(),2)
 	
-	return 0.25+lose_meter_rate * pow(meter_manager.scale_value(),2)
-	
-var lose_meter_rate=0.75
+var lose_meter_rate=3
 func counter():
 	if !Global.can_act(ball) or countering:
 		return

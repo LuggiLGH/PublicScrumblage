@@ -43,7 +43,7 @@ script = ExtResource("2_stqhv")
 
 [node name="GainHurt" type="Node" parent="CloneHylaScript" unique_id=2014349175 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_stqhv")
-multiplier = 2.75
+multiplier = 7.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="AfterImager" type="Node" parent="CloneHylaScript" unique_id=237357676 node_paths=PackedStringArray("ball", "visual")]

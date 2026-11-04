@@ -10,16 +10,17 @@ extends BehaviourScript
 @export_category("<> Ball Current Version <>")
 @export var version:String = "V" ## The current version of this ball.
 @export var date:String = "MONTH/DAY/YEAR" ## The date of release for this version.
-
-var echo_hit_count:float=0:
+var levi_charges:int=1
+var leviathan_level:int=1:
 	set(val):
-		echo_hit_count=val
-		%EchoCount.text = str(int(floor(echo_hit_count)))
+		leviathan_level=val
+		%EchoCount.text = str(int(floor(leviathan_level)))
 		
 
 ## [READY FUNCTION] //////////////////////////////////////////////////////////
 func _ready():
 	super()
+	leviathan_level=1
 	check_the_fit()
 	looper_levi.active = false
 	sc = ball.stat_controller
@@ -62,7 +63,7 @@ func fire_ball():
 	
 
 func echo_hit(value):
-	echo_hit_count+=value
+	meter_manager.gain_meter(7.5*value)
 	
 func fireball_2():
 	var rand_sound2 = noteSoundList.pick_random()
@@ -101,13 +102,11 @@ var voiceList = [
 
 
 func summon_him_now():
-	if echo_hit_count==0:
-		return
 	if !summoned_him and meter_manager.meter >= 100:
 		# Summons Leviathan
 		summoned_him = true
 		var rand_voice = voiceList.pick_random()
-		
+		levi_charges = leviathan_level
 		SoundQueue.play(rand_voice, 1.0, 0.8)
 		EventManager.special_move(ball,null,"")
 		
@@ -139,7 +138,7 @@ var pointList = [
 ]
 
 func here_he_comes():
-	
+	levi_charges-=1
 	looper_levi.active = false
 	print("Here he comes!")
 	randAngle = randf_range(0.0,360.0)
@@ -153,15 +152,14 @@ func here_he_comes():
 	
 	leviScript.animation.play("attack")
 	
-	echo_hit_count-=1
 	
 	await leviScript.animation.animation_finished
 	leviScript.delete()
-	if (echo_hit_count<1):
+	if (levi_charges<1):
 		meter_manager.clear_meter()
 		looper_levi.active = false
 		summoned_him=false
-		
+		leviathan_level+=1
 	else:
 		looper_levi.active = true
 

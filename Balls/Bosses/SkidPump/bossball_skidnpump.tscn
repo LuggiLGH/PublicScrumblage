@@ -7,10 +7,8 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_2xm0e"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_ko33g"]
 [ext_resource type="Texture2D" uid="uid://4x56p3ic73fi" path="res://Balls/Bosses/SkidPump/SP_Possess.png" id="8_cgte6"]
-[ext_resource type="Texture2D" uid="uid://cl27qswbvtulo" path="res://Balls/Bosses/SkidPump/SP_Main.png" id="8_nwk58"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_r5onm"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="10_0vjio"]
-[ext_resource type="Texture2D" uid="uid://byt03dtmtv30f" path="res://Balls/Bosses/SkidPump/SP_Hurt.png" id="11_rykqi"]
 [ext_resource type="Texture2D" uid="uid://qkje24a4ckif" path="res://Balls/Bosses/SkidPump/SP_Possess_Hurt.png" id="11_s6m7p"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="13_1y0bp"]
 [ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="13_4lmxv"]
@@ -37,6 +35,12 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nvhos"]
+load_path = "res://.godot/imported/SP_Main.png-12582df3ddb5ea4bbb635465c53fe0c4.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1uj3u"]
+load_path = "res://.godot/imported/SP_Hurt.png-06c8be64211efabd04940166af3497c3.ctex"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
@@ -668,7 +672,7 @@ z_index = -1
 ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("8_nwk58")
+texture = SubResource("CompressedTexture2D_nvhos")
 
 [node name="Possessed" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1616269653]
 visible = false
@@ -677,7 +681,7 @@ texture = ExtResource("8_cgte6")
 script = ExtResource("8_r5onm")
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-texture = ExtResource("11_rykqi")
+texture = SubResource("CompressedTexture2D_1uj3u")
 
 [node name="Possessed" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="1" unique_id=230519979]
 visible = false
@@ -731,7 +735,7 @@ text = "Shoots missiles and charges towards opponents.
 Claws will attmpt to grab, or leave \"prizes\"."
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
-texture = ExtResource("8_nwk58")
+texture = SubResource("CompressedTexture2D_nvhos")
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
 name_text = "SMACKY"
@@ -801,7 +805,7 @@ offset_left = 589.0
 offset_top = -41.0
 offset_right = 757.0
 offset_bottom = 127.0
-texture = ExtResource("8_nwk58")
+texture = SubResource("CompressedTexture2D_nvhos")
 expand_mode = 1
 
 [node name="Icon2" type="TextureRect" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="2" unique_id=2049183028]
@@ -1063,7 +1067,7 @@ Becomes exposed once her poison wears off!"
 offset_left = 52.0
 offset_right = 563.0
 
-[node name="Healthbar" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="2" unique_id=634706039]
+[node name="Healthbar" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="2" unique_id=1023262185]
 visible = false
 offset_left = 43.0
 offset_right = 1501.0
@@ -1485,7 +1489,7 @@ text = "SKID&PUMP!"
 label_settings = SubResource("LabelSettings_ko33g")
 
 [node name="Icon" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="10" unique_id=735791092]
-texture = ExtResource("8_nwk58")
+texture = SubResource("CompressedTexture2D_nvhos")
 
 [node name="BANNER" type="CanvasLayer" parent="." unique_id=784695440]
 layer = 2
