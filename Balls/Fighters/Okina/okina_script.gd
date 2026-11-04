@@ -38,7 +38,8 @@ func _ready():
 @onready var summer_base: GPUParticles2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BarnacleBase"
 
 func sfx_scrape():
-	SoundQueue.play("res://Sounds/metallic-spark-fast-attack-hi-hats.wav",0.4+0.07*randf()+0.1*swing_scale(),0.1+0.3*swing_scale())
+	if !ball.is_in_group("Super"):
+		SoundQueue.play("res://Sounds/metallic-spark-fast-attack-hi-hats.wav",0.4+0.07*randf()+0.1*swing_scale(),0.1+0.3*swing_scale())
 	
 	if ball.skin=="Default":
 		cpu_particles_2d.amount_ratio=swing_scale()*0.5+0.5

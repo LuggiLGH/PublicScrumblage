@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://clryy6j7p40sd"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_runum"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_r3x47"]
+[ext_resource type="Texture2D" uid="uid://bjirn52nnx5hl" path="res://Balls/Fighters/Tsumi/CloneXeb/trident.png" id="3_runum"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="4_u058t"]
+[ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="5_pt47x"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="6_oufga"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="7_d7dsk"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="8_l2lxr"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="9_l7qjm"]
+[ext_resource type="Script" uid="uid://c4wttiqmdwbkk" path="res://Balls/Fighters/Xeb/tri_script.gd" id="10_pdyro"]
+[ext_resource type="Texture2D" uid="uid://bhkq1bxfs0g5u" path="res://Balls/Fighters/Tsumi/CloneXeb/Xeb_Lantern.png" id="11_r3x47"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yeiif"]
+size = Vector2(264, 56)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0mkl"]
+radius = 50.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71ae0"]
+size = Vector2(80, 80)
+
+[node name="XebTrident" type="RigidBody2D" unique_id=1936899489]
+z_index = -1
+collision_layer = 6
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 11
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_runum")
+groups = Array[String](["Projectile"])
+velocity = 900.0
+bounce_speed_boost = 0.1
+normalizer_speed_down = 100.0
+ball_collide = false
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_r3x47")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+scale = Vector2(0.3, 0.3)
+texture = null
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(1, 1)
+texture = null
+
+[node name="ThrownWeapon" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=455583155 node_paths=PackedStringArray("ball")]
+position = Vector2(-70.00001, -1)
+rotation = 0.7853982
+texture = ExtResource("3_runum")
+script = ExtResource("4_u058t")
+ball = NodePath("../../../..")
+
+[node name="BallMovementSync" type="Node" parent="Visuals" unique_id=1114349206 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_pt47x")
+ball = NodePath("../..")
+
+[node name="Scaler" type="Node2D" parent="Visuals" unique_id=81419993 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_oufga")
+ball = NodePath("../..")
+
+[node name="PickupArea" parent="Visuals/Scaler" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("7_d7dsk")]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 64
+ball = NodePath("../../..")
+sync_stats = false
+stat_name = "PickupArea"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/Scaler/PickupArea" unique_id=92434820]
+position = Vector2(-73, -0.5)
+shape = SubResource("RectangleShape2D_yeiif")
+debug_color = Color(0, 0.63, 0.43050003, 0.21960784)
+
+[node name="BulletHitbox" parent="Visuals/Scaler" unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("7_d7dsk")]
+collision_layer = 2
+collision_mask = 64
+ball = NodePath("../../..")
+
+[node name="FireballHitProjectile" type="Node" parent="Visuals/Scaler/BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
+script = ExtResource("8_l2lxr")
+ball = NodePath("../../../..")
+id = "TridentThrown"
+damage = 7.0
+knockback = 900.0
+self_knockback = 0.0
+crit_chance = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/Scaler/BulletHitbox" unique_id=806267003]
+shape = SubResource("CircleShape2D_d0mkl")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="Visuals/Scaler/BulletHitbox" unique_id=968759462 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_l7qjm")
+ball = NodePath("../../../..")
+cleave = true
+ignore_clash = true
+ignorable = true
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Visuals" unique_id=737604655]
+position = Vector2(-193, 0)
+remote_path = NodePath("../../Lantern")
+update_rotation = false
+update_scale = false
+
+[node name="BulletScript" type="Node" parent="." unique_id=12117130]
+script = ExtResource("10_pdyro")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
+shape = SubResource("RectangleShape2D_71ae0")
+
+[node name="Lantern" type="Sprite2D" parent="." unique_id=1832251705]
+position = Vector2(-193, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("11_r3x47")
+offset = Vector2(0, 70)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Visuals/Scaler/PickupArea" to="Visuals/Scaler/PickupArea" method="_on_area_entered"]
+[connection signal="body_entered" from="Visuals/Scaler/PickupArea" to="Visuals/Scaler/PickupArea" method="_on_body_entered"]
+[connection signal="body_exited" from="Visuals/Scaler/PickupArea" to="Visuals/Scaler/PickupArea" method="_on_body_exited"]
+[connection signal="area_entered" from="Visuals/Scaler/BulletHitbox" to="Visuals/Scaler/BulletHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Visuals/Scaler/BulletHitbox" to="Visuals/Scaler/BulletHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Visuals/Scaler/BulletHitbox" to="Visuals/Scaler/BulletHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

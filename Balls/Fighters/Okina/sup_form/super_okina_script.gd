@@ -27,8 +27,19 @@ func take_dmg(data):
 				"SFX":""}
 	EventManager.hit.emit(data_dict)
 
+func sfx_scrape():
+	super()
+	SoundQueue.play("res://Balls/Fighters/Okina/sup_form/SFX/zwei_click.ogg",0.4+0.07*randf()+0.1*swing_scale(),0.1+0.3*swing_scale())
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/ScrapeSparkles".restart()
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/ScrapeSparkles".emitting = true
+
 func swing():
 	super()
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Stars1".emitting = true
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Stars2".emitting = true
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/AfterImage/AnimationPlayer".play("RESET")
+	await $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/AfterImage/AnimationPlayer".animation_finished
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/AfterImage/AnimationPlayer".play("smear")
 	weapon_2.modulate.a = 1.0
 	await delay(0.5)
 	trigger_soul_swing.emit()
@@ -52,7 +63,7 @@ func portal():
 		if !soulkina_spawned:
 			await get_tree().physics_frame
 			soulkina_spawned = true
-			EventManager.special_move(ball, null, "res://Balls/Fighters/Okina/sup_form/SFX/soulkina_spawn.ogg")
+			EventManager.special_move(ball, null, "res://Balls/Fighters/Okina/sup_form/SFX/okinadouble_spawn.wav")
 			thing = spawn_thing(BXTRA_SOUL_OKINA)
 			#var SO_hit = thing.get_node("HitProcessor")
 			#SO_hit.hit_data_extend.connect(take_dmg)

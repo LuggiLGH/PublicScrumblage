@@ -86,6 +86,7 @@ type = ["PROJECTILE"]
 
 [node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=22879360]
 script = ExtResource("10_qbfdj")
+id = "HONES_SERPENT"
 damage = 0.0
 knockback_logic = "VELOCITY_BASED"
 self_knockback = 0.0

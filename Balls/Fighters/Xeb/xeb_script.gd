@@ -29,9 +29,6 @@ func ability():
 		count-=1
 		var note=spawn_thing(load("res://Balls/Fighters/Xeb/note_orbiter.tscn"),false)
 		%MusicNoteOrbiter.add_orbit_thing(note)
-	
-	
-	
 
 func _physics_process(delta: float) -> void:
 	if HitstopManager.hitstopped:
@@ -44,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		throwing=false
 		var vlist=%Vision.get_overlapping_bodies()
 		for i in vlist:
-			if !i is BallBodyBase or i.team==ball.team or !i.is_in_group("Main"):
+			if !i is BallBodyBase or i.team==ball.team or !i.is_in_group("Main") or i.is_in_group("Invisible") or i.is_in_group("Petrified"):
 				continue
 			if !vision_list.has(i):
 				vision_list[i]=delta*gain_rate

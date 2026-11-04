@@ -19,6 +19,8 @@ var spawn_pool = {
 	"Paprika":preload("res://Balls/Fighters/Tsumi/ClonePaprika/clone_paprika.tscn"),
 	"Pootis":preload("res://Balls/Fighters/Tsumi/ClonePootis/clone_pootis.tscn"),
 	"Hanate":preload("res://Balls/Fighters/Tsumi/CloneHanate/clone_hanate.tscn"),
+	"Xeb":preload("res://Balls/Fighters/Tsumi/CloneXeb/clone_xeb.tscn"),
+	#"Sword":preload("res://Balls/Fighters/Tsumi/CloneSword/clone_sword.tscn"),
 }
 ##("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn"):{"SIZE":3,"CHANCE":20,"RES":preload("res://Balls/Fighters/Tsumi/ball_mandalyn_clone.tscn")},
 

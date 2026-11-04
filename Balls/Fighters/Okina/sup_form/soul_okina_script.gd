@@ -38,7 +38,9 @@ func _ready():
 @onready var summer_base: GPUParticles2D = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BarnacleBase"
 
 func sfx_scrape():
-	SoundQueue.play("res://Sounds/metallic-spark-fast-attack-hi-hats.wav",0.4+0.07*randf()+0.1*swing_scale(),0.1+0.3*swing_scale())
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/ScrapeSparkles".restart()
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/ScrapeSparkles".emitting = true
+	SoundQueue.play("res://Balls/Fighters/Okina/sup_form/SFX/zwei_click.ogg",0.4+0.07*randf()+0.1*swing_scale(),0.1+0.3*swing_scale())
 	
 	if ball.skin=="Default":
 		cpu_particles_2d.amount_ratio=swing_scale()*0.5+0.5
@@ -93,7 +95,11 @@ func swing():
 	rotater.set_a_velocity(-sign(rotater.get_a_velocity())*(swingval))
 	weapon_2.modulate.a = 1.0
 	default_2.modulate.a = 1.0
-	
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Stars1".emitting = true
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/Stars2".emitting = true
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/AfterImage/AnimationPlayer".play("RESET")
+	await $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/AfterImage/AnimationPlayer".animation_finished
+	$"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/AfterImage/AnimationPlayer".play("smear")
 	#ball.set_velocity(ball.get_velocity().normalized()*(ball.get_velocity().length()+525))
 	sc.set_base_stat("Ball.bounce_speed_boost",0.0)
 	await delay(0.7)
