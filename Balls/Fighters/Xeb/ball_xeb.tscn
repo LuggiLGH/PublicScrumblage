@@ -251,7 +251,7 @@ ball = NodePath("..")
 rotation_rate = 3.0
 normalizer_rate = 7.0
 bounce_spin_boost = 3.0
-flipper_min = 10.0
+flipper_min = 7.0
 
 [node name="WeaponHolder" type="Node2D" parent="WeaponRotater" unique_id=1504887870 node_paths=PackedStringArray("ball")]
 position = Vector2(76, 0)

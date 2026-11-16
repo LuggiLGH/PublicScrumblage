@@ -496,6 +496,7 @@ process_material = SubResource("ParticleProcessMaterial_dt5u4")
 unique_name_in_owner = true
 z_index = -1
 material = SubResource("CanvasItemMaterial_314jq")
+emitting = false
 amount = 5
 texture = ExtResource("36_314jq")
 lifetime = 0.7

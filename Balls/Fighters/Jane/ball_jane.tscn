@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="12_w4mf4"]
 [ext_resource type="Texture2D" uid="uid://yhqr0avuv600" path="res://Balls/Fighters/Jane/Halloween/Bandana.png" id="13_681cf"]
 [ext_resource type="Script" uid="uid://cuf3rfnp8u3ld" path="res://Balls/Components/traildrawer.gd" id="13_qlbid"]
-[ext_resource type="Texture2D" uid="uid://bjj4u5jc78otq" path="res://Assets/jane_knife.png" id="13_sv1jp"]
+[ext_resource type="Texture2D" uid="uid://bjj4u5jc78otq" path="res://Balls/Fighters/Jane/jane_knife.png" id="13_sv1jp"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="15_bpdr3"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_6arsi"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_md3bx"]
@@ -147,6 +147,8 @@ target = NodePath("../B1")
 MAX_LENGTH = 10
 
 [node name="B1" type="Marker2D" parent="CollisionShape2D" unique_id=881056074]
+unique_name_in_owner = true
+visible = false
 position = Vector2(0, -23)
 
 [node name="Bandana2" type="Line2D" parent="CollisionShape2D" unique_id=360748714 node_paths=PackedStringArray("target")]
@@ -165,6 +167,8 @@ target = NodePath("../B2")
 MAX_LENGTH = 10
 
 [node name="B2" type="Marker2D" parent="CollisionShape2D" unique_id=538529557]
+unique_name_in_owner = true
+visible = false
 position = Vector2(0, 23)
 
 [node name="Rotater" type="Node2D" parent="." unique_id=1569215835 node_paths=PackedStringArray("ball")]
@@ -300,23 +304,6 @@ stretch_mode = 4
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.43241397, 0.13660714, 0.5845557, 1)
 grid_value = Vector2(0.32413793, 0.9862069)
-
-[node name="STABILITY" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="1" unique_id=1411069510]
-text = "S
-T
-A
-B
-L
-E"
-
-[node name="CHAOS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="2" unique_id=831338025]
-text = "C
-H
-A
-O
-T
-I
-C"
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(859076928, 1935891313) index="5" unique_id=2127130666]
 offset_left = 47.0

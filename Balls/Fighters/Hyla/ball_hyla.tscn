@@ -276,7 +276,6 @@ delay = 0.04
 [node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_mijve")
 ball = NodePath("..")
-contact_damage = 3
 knockback = 35.0
 self_knockback = 25.0
 

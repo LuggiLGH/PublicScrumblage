@@ -19,7 +19,8 @@ func _ready():
 	sleep_text()
 	EventManager.status_effected.connect(status_update)
 	ball.team_setted.connect(sleep_check.unbind(1))
-	point_light_2d.energy=energy_base+energy_increase
+	await get_tree().process_frame
+	point_light_2d.energy=energy_base
 
 func status_update(data):
 	sleep_check()
@@ -92,7 +93,7 @@ func prehit(data_dict):
 	EventManager.hit.emit(data_dict)
 	
 var flashing=0.0
-var energy_base=0.6
+var energy_base=0.5
 var energy_increase=2
 func flash():
 	sleep_amount+=sleep_gain
@@ -102,7 +103,7 @@ func flash():
 	slept.clear()
 	point_light_2d.energy=energy_base+energy_increase
 	var tween = create_tween()
-	tween.tween_property(point_light_2d,"energy",energy_base,0.5)
+	tween.tween_property(point_light_2d,"energy",energy_base,0.7)
 	flashing=0.3
 	sleep_strength=sleep_val()
 	sleep_text()

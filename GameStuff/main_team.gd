@@ -79,6 +79,7 @@ func setup_players():
 		add_child(b)
 		b.set_team(1)
 		p1a["BALL"] = b
+		EventManager.set_extra_lives(b,1)
 		if !ball1b_res:
 			b.global_position =(spawnpos_1a.global_position+spawnpos_1b.global_position)/2.0
 
@@ -89,6 +90,7 @@ func setup_players():
 		add_child(b)
 		b.set_team(1)
 		p1b["BALL"] = b
+		EventManager.set_extra_lives(b,1)
 		if !ball1a_res:
 			b.global_position =(spawnpos_1a.global_position+spawnpos_1b.global_position)/2.0
 
@@ -99,6 +101,7 @@ func setup_players():
 		add_child(b)
 		b.set_team(2)
 		p2a["BALL"] = b
+		EventManager.set_extra_lives(b,1)
 		if !ball2b_res:
 			b.global_position =(spawnpos_2a.global_position+spawnpos_2b.global_position)/2.0
 
@@ -109,6 +112,7 @@ func setup_players():
 		add_child(b)
 		b.set_team(2)
 		p2b["BALL"] = b
+		EventManager.set_extra_lives(b,1)
 		if !ball2a_res:
 			b.global_position =(spawnpos_2a.global_position+spawnpos_2b.global_position)/2.0
 

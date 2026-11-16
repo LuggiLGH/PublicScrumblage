@@ -4,7 +4,7 @@ extends Node2D
 @export var ball:BallBodyBase
 
 var respawn_value:float = 0.0
-var default_gain_rate:float=3.5
+var default_gain_rate:float=5
 var player_assist_rate:float = 40
 
 var gain=0.0

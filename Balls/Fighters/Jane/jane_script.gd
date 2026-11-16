@@ -13,8 +13,8 @@ func _ready():
 	meter_manager.meter_empty.connect(stealth_end)
 	EventManager.status_effected.connect(status)
 	if ball.skin == "Halloween":
-		%Bandana.visible = true
-		%Bandana2.visible = true
+		%B1.visible = true
+		%B2.visible = true
 		ball.pre_defeated.connect(janejanejaaane)
 
 ## While we shoot lazer, if we are afflicted by status effects that disable our behaviour script

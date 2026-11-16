@@ -408,12 +408,16 @@ func add_velocity(val):
 
 signal revive
 func revive_function():
-	stat_controller.set_base_stat("HealthManager.health",stat_controller.get_stat("HealthManager.max_health"))
+	var amt=stat_controller.get_stat("HealthManager.max_health")
+	if Global.GAME_MODES.DUO:
+		amt*=0.25
+	stat_controller.set_base_stat("HealthManager.health",amt)
 	reviving=false
-	stat_controller.set_base_stat("Global.Enabled",true)
 	EventManager.log_revived(self)
 	revive.emit()
 	SoundQueue.play("res://Sounds/power-up_F_major.wav")
+	await get_tree().process_frame
+	stat_controller.set_base_stat("Global.Enabled",true)
 
 ## Function called every physics frame
 ## Uses normalizer rate to make the physics velocity match velocity variable

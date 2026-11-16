@@ -51,7 +51,6 @@
 [ext_resource type="Texture2D" uid="uid://ck804pl8pd5xr" path="res://Balls/Fighters/Hong/cool_awesome_swap_star.png" id="28_oltda"]
 [ext_resource type="Texture2D" uid="uid://dso5wxiaj3ges" path="res://Balls/Fighters/Hong/summer_hong_naginata.png" id="28_wtyap"]
 [ext_resource type="Texture2D" uid="uid://bskxj3h5jpg01" path="res://Balls/Fighters/Hong/summer_HongKanobo.png" id="30_wtyap"]
-[ext_resource type="Texture2D" uid="uid://bcpkxm6scquic" path="res://Balls/Fighters/Hong/HONG_VSART.png" id="31_511fm"]
 [ext_resource type="Texture2D" uid="uid://dd42tg2akwwwx" path="res://Balls/Fighters/Hong/hong_lifeguard_vsart.png" id="31_jf8dn"]
 [ext_resource type="Texture2D" uid="uid://bxm4k0m4adheq" path="res://Balls/Fighters/Hong/Halloween/scissor_blade_odachi.png" id="35_cnyhu"]
 [ext_resource type="Texture2D" uid="uid://0b1qnb0ynk1b" path="res://Balls/Fighters/Hong/Halloween/odachy_halloween.png" id="37_wcg35"]
@@ -63,6 +62,7 @@
 [ext_resource type="Texture2D" uid="uid://cvl84nn30tgp4" path="res://Balls/Fighters/Hong/HongKanobo.png" id="49_r7ldh"]
 [ext_resource type="Texture2D" uid="uid://bc5v3immkeust" path="res://Balls/Fighters/Hong/Butcher/FillerKanobo.png" id="51_ldeww"]
 [ext_resource type="Texture2D" uid="uid://ctdwvt4w73403" path="res://Balls/Fighters/Hong/Halloween/hong_halloween_ryuko.png" id="52_oc4ko"]
+[ext_resource type="Texture2D" uid="uid://bjxywp5pd8gva" path="res://Balls/Fighters/Hong/hong_vsart_v2.png" id="60_c6f16"]
 [ext_resource type="Texture2D" uid="uid://drjdbvvr3121q" path="res://Balls/Fighters/Hong/Butcher/hong_yi_xi_vs_art.png" id="61_qwe7u"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -667,14 +667,15 @@ splasharts = {
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
-offset_left = -456.0
-offset_top = -488.00003
-offset_right = 544.0
-offset_bottom = 912.0
+offset_left = -458.0
+offset_top = -443.00003
+offset_right = 403.7392
+offset_bottom = 908.6649
 scale = Vector2(1.15, 1.15)
-texture = ExtResource("31_511fm")
+texture = ExtResource("60_c6f16")
 
 [node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=358986828]
+visible = false
 light_mask = 1024
 layout_mode = 0
 offset_left = -484.0
@@ -687,6 +688,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="TextureRect3" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1878003258]
+visible = false
 light_mask = 1024
 layout_mode = 0
 offset_left = -455.0
@@ -699,6 +701,7 @@ expand_mode = 4
 stretch_mode = 4
 
 [node name="TextureRect4" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=1631382627]
+visible = false
 light_mask = 1024
 layout_mode = 0
 offset_left = -556.0

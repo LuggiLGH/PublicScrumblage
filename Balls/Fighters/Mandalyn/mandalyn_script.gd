@@ -40,7 +40,7 @@ func _ready():
 		$"../FistBall/FistBall/Scaler/WeaponHitbox/HitboxDamager".hurt_sfx = "res://Balls/Fighters/Mandalyn/Halloween/cartoon-bonk-sound.wav"
 		$"../FistBall/FistBall".bounce_sfx="res://Balls/Fighters/Mandalyn/Halloween/drum-boing_83bpm_B_minor.wav"
 		$"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description".text="Play my big drum!\nDont know where it come from!"
-
+		%Digital.emitting=true
 func shake():
 	Global.quake_trigger.emit(0.25)
 #
