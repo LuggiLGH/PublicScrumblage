@@ -4,6 +4,10 @@ extends Node2D
 ## TOOL TO HELP WITH RECORDING STUFF
 @export var space_to_play:bool=false
 
+## BEST OF 2s OR 4s ROUND UP TO THEIR HIGHER EQUIVALENT (Bo3 | Bo5)
+## ANY NUMBER ABOVE 9 WILL DEFAULT BACK TO BEST OF 9
+@export var best_of : int = 1
+
 @export var ball1_res: Resource
 @export var skin_name: String = ""
 @export var ball2_res: Resource

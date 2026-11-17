@@ -35,6 +35,8 @@ STimer="*res://GameStuff/timer.gd"
 MusicManager="*uid://dredwfi8xo1s1"
 ParticleSpawner="*uid://b26ujq4sev6i0"
 TeamDictionary="*uid://c80vue5u641fv"
+Transition="*uid://bp3l3kyit7qtq"
+RoundSystem="*uid://b1q1168ihsw2w"
 
 [display]
 
