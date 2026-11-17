@@ -27,7 +27,7 @@ band_db/100_hz = -5.0
 band_db/320_hz = -2.0
 
 [resource]
-bus/0/volume_db = -2.9584615
+bus/0/volume_db = -10.24935
 bus/0/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
 bus/0/effect/0/enabled = true
 bus/0/effect/1/effect = SubResource("AudioEffectLowPassFilter_j3pel")

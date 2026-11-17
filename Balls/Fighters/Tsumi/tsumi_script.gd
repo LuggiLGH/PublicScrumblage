@@ -43,7 +43,7 @@ const SIDEWALK_MAP = preload("uid://b2x8nf3amjf1x")
 		
 func _ready():
 	super()
-	ball.knocked_down.connect(clear_summons)
+	ball.knocked_down.connect(down_clear)
 	ball.tree_exiting.connect(clear_summons)
 	set_count(12.5)
 	count_label.text=str(health_start)
@@ -118,6 +118,10 @@ func _physics_process(delta):
 	#if timer>summon_cd:
 		#summon_stuff()
 		#timer=0.0
+
+func down_clear():
+	if Global.game_mode!=Global.GAME_MODES.RAID:return
+	clear_summons()
 func clear_summons():
 	for i in my_stuff.keys():
 		if my_stuff.get(i,null)!=null:

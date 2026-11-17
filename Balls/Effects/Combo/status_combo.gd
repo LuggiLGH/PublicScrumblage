@@ -92,6 +92,7 @@ func rank_up_sound():
 			PopUpManager.pop_text("SACRILEGIOUS!!!",baller.global_position)
 			
 func update_rank_symbol():
+	if !rank_s or !rank_a or !rank_b or !rank_c or !rank_d:return
 	match current_rank:
 		1:
 			rank_d.visible=true
