@@ -70,7 +70,7 @@ func _ready():
 
 	ball.data_transfer.connect(kiss_check)
 	
-	if Global.skin_mode == "Filler":
+	if ball.skin == "Filler":
 		ball.skin = "Slime"
 		ball.set_skin.emit()
 	
@@ -596,9 +596,9 @@ func _physics_process(delta):
 			if meter_manager.meter<=0:
 				lazer_end()
 	else:
-		print(!lazering)
-		print(!casting)
-		print(!rot_lock)
+		#print(!lazering)
+		#print(!casting)
+		#print(!rot_lock)
 		## While not shooting lazer, check if meter is full, if it is, cast a random spell
 		if meter_manager.meter==meter_manager.max_meter and !lazering and !casting and rot_lock==null:
 			random_spell()

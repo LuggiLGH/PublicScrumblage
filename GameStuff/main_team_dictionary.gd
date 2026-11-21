@@ -31,9 +31,10 @@ var ballInfo = {
 	"res://Balls/Fighters/Tsumi/ball_tsumi.tscn":"TSUMI",
 	"res://Balls/Fighters/MGG/ball_mgg.tscn":"MGG",
 	"res://Balls/Fighters/Annie/ball_annie.tscn":"ANNIE",
-	"res://Balls/Fighters/Raylah/ball_raylah.tscn":"RAYLAH"
-	
-	
+	"res://Balls/Fighters/Raylah/ball_raylah.tscn":"RAYLAH",
+	"res://Balls/Fighters/Orwyn/ball_orwyn.tscn":"ORWYN",
+	"res://Balls/Fighters/Dave/ball_dave.tscn":"DAVE",
+	"res://Balls/Fighters/MAI/ball_mai.tscn":"MAI"
 	
 }
 
@@ -67,6 +68,9 @@ var colorInfo = {
 	"MGG":Color("2475bd"),
 	"ANNIE":Color("7a70dc"),
 	"RAYLAH":Color("de9b40"),
+	"ORWYN":Color("874d6d"),
+	"DAVE":Color("ffe57f"),
+	"MAI":Color("e8271c"),
 }
 
 func get_team_data(b1_name,b2_name):
@@ -495,6 +499,62 @@ var teamData = {
 			{
 				"line": "\"hue shifted\"",
 				"color": "AXOM"
+			},
+		]
+	},
+	["HOWA","ORWYN"]: {
+		"team_name" : "SHADOW GOD GANG",
+		"team_audio" : "res://Balls/Teams/shadowgodgang_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Well then. Nice job pal, I'm off now.\"",
+				"color": "HOWA"
+			},
+			{
+				"line": "\"ΜΑΓΟΣ\"",
+				"color": "ORWYN"
+			},
+		]
+	},
+	["DAVE","MAI"]: {
+		"team_name" : "BLADE WARNING",
+		"team_audio" : "res://Balls/Teams/bladewarning_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Now that's dealt with, want to join me for practice?\"",
+				"color": "MAI"
+			},
+			{
+				"line": "\"As a Backup Dancer? Hell yeah!\"",
+				"color": "DAVE"
+			},
+		]
+	},
+	["HONG","HIRO"]: {
+		"team_name" : "DEVIL MAY KNIGHT",
+		"team_audio" : "res://Balls/Teams/devilmayknight_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Jackpot!\"",
+				"color": "HONG"
+			},
+		]
+	},
+	["HONES","RAYLAH"]: {
+		"team_name" : "DEATH METAL",
+		"team_audio" : "res://Balls/Teams/deathmetal_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Do these friends of yours last forever? That blade I made recently is still mucking about in my forge.\"",
+				"color": "HONES"
+			},
+			{
+				"line": "\"Maybe he's bored!! Have you given him anything to do?\"",
+				"color": "RAYLAH"
+			},
+			{
+				"line": "\"...you think that's why?\"",
+				"color": "HONES"
 			},
 		]
 	},

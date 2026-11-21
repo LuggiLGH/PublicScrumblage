@@ -93,7 +93,8 @@ dict_skin = Dictionary[String, Texture]({
 texture = ExtResource("7_1v6kp")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("11_bjfhv"),
-"Kordell": ExtResource("9_if688")
+"Kordell": ExtResource("9_if688"),
+"Summer": ExtResource("9_if688")
 })
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]

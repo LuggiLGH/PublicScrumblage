@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gho44"]
 [ext_resource type="Script" uid="uid://doxq8rso6rydx" path="res://Balls/Fighters/Hong/hrock_script.gd" id="2_ngio3"]
-[ext_resource type="Script" uid="uid://dolosxi7fqa6q" path="res://Balls/Components/generic_cpu_particle_skin_swapper.gd" id="3_f8tca"]
+[ext_resource type="Script" uid="uid://b28gm8hvscttw" path="res://Balls/Components/generic_cpu_particle_skin_swapper.gd" id="3_f8tca"]
 [ext_resource type="Texture2D" uid="uid://b1867n1i212l7" path="res://Balls/Fighters/Hong/Butcher/FillerRock.png" id="4_058sl"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_g870x"]
 [ext_resource type="Texture2D" uid="uid://dq8iva06pm6jx" path="res://Balls/Fighters/Hong/RockOutline.png" id="5_ngio3"]
@@ -174,7 +174,9 @@ color_ramp = SubResource("Gradient_anmf2")
 script = ExtResource("3_f8tca")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("4_058sl")
+"Filler": ExtResource("4_058sl"),
+"Halloween": ExtResource("11_kuiil"),
+"Summer": ExtResource("9_pkqrw")
 })
 
 [node name="RockScript" type="Node" parent="." unique_id=1793087243]

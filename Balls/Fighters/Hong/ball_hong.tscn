@@ -60,7 +60,10 @@
 [ext_resource type="Texture2D" uid="uid://bsvk51okbn45e" path="res://Balls/Fighters/Hong/Halloween/scissor_blade_kanabo.png" id="42_lsabo"]
 [ext_resource type="Texture2D" uid="uid://mpgpdpukjcat" path="res://Balls/Fighters/Hong/Butcher/FIllerNaginata.png" id="47_kw8k7"]
 [ext_resource type="Texture2D" uid="uid://cvl84nn30tgp4" path="res://Balls/Fighters/Hong/HongKanobo.png" id="49_r7ldh"]
+[ext_resource type="Texture2D" uid="uid://b1867n1i212l7" path="res://Balls/Fighters/Hong/Butcher/FillerRock.png" id="50_ldeww"]
+[ext_resource type="Texture2D" uid="uid://3c80lkc45jrw" path="res://Balls/Fighters/Hong/summer_Rock.png" id="51_imq72"]
 [ext_resource type="Texture2D" uid="uid://bc5v3immkeust" path="res://Balls/Fighters/Hong/Butcher/FillerKanobo.png" id="51_ldeww"]
+[ext_resource type="Texture2D" uid="uid://c2ct7t8qu1dbc" path="res://Balls/Fighters/Hong/Halloween/mako_ball.png" id="52_eaesg"]
 [ext_resource type="Texture2D" uid="uid://ctdwvt4w73403" path="res://Balls/Fighters/Hong/Halloween/hong_halloween_ryuko.png" id="52_oc4ko"]
 [ext_resource type="Texture2D" uid="uid://bjxywp5pd8gva" path="res://Balls/Fighters/Hong/hong_vsart_v2.png" id="60_c6f16"]
 [ext_resource type="Texture2D" uid="uid://drjdbvvr3121q" path="res://Balls/Fighters/Hong/Butcher/hong_yi_xi_vs_art.png" id="61_qwe7u"]
@@ -540,7 +543,9 @@ color_ramp = SubResource("Gradient_68erk")
 script = ExtResource("3_1w6dt")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
-"Filler": null
+"Filler": ExtResource("50_ldeww"),
+"Halloween": ExtResource("52_eaesg"),
+"Summer": ExtResource("51_imq72")
 })
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater3" unique_id=1147448704 node_paths=PackedStringArray("ball")]

@@ -132,7 +132,7 @@ scale_max = 0.35
 scale_curve = SubResource("CurveTexture_vnn0b")
 color_ramp = SubResource("GradientTexture1D_om7lw")
 
-[node name="SuperHongBall" type="RigidBody2D" unique_id=1629520744]
+[node name="SuperHongBall" type="RigidBody2D" unique_id=1629520744 groups=["Super"]]
 collision_layer = 112
 collision_mask = 17
 mass = 2.0

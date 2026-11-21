@@ -5,6 +5,12 @@ extends BehaviourScript
 signal pondering_icon
 signal finished_pondering
 
+# UI
+@onready var bowling: TextureRect = $"../StatsUI/BallStatDisplay/Box/BattleBar/Bowling"
+@onready var bleach: TextureRect = $"../StatsUI/BallStatDisplay/Box/BattleBar/Bleach"
+@onready var shield: TextureRect = $"../StatsUI/BallStatDisplay/Box/BattleBar/Shield"
+@onready var traffic: TextureRect = $"../StatsUI/BallStatDisplay/Box/BattleBar/Traffic"
+
 var item_pool = [
 	{"ID":"BOWLING","ICON":load("res://Balls/Fighters/Phil/bowling.png"),
 	"RESOURCE":load("res://Balls/Fighters/Phil/ball_phil_bowling.tscn"),
@@ -38,10 +44,10 @@ func _ready():
 	if ball.skin=="Default":
 		ball.data_transfer.connect(kiss_check)
 	elif ball.skin == "Summer":
-		$"../StatsUI/BallStatDisplay/Box/Bowling".texture = load("res://Balls/Fighters/Phil/summerbowlingball.png")
-		$"../StatsUI/BallStatDisplay/Box/Bleach".texture = load("res://Balls/Fighters/Phil/summerdetergent.png")
-		$"../StatsUI/BallStatDisplay/Box/Shield".texture = load("res://Balls/Fighters/Phil/summershield.png")
-		$"../StatsUI/BallStatDisplay/Box/Traffic".texture = load("res://Balls/Fighters/Phil/summerroadcone.png")
+		bowling.texture = load("res://Balls/Fighters/Phil/summerbowlingball.png")
+		bleach.texture = load("res://Balls/Fighters/Phil/summerdetergent.png")
+		shield.texture = load("res://Balls/Fighters/Phil/summershield.png")
+		traffic.texture = load("res://Balls/Fighters/Phil/summerroadcone.png")
 
 func kiss_check(data):
 	if data.get("ID","")=="KISSED":
