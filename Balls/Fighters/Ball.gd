@@ -284,6 +284,8 @@ func get_value_scale():
 
 var time_spawned=0
 func _ready():
+	if is_in_group("Super"):
+		skin = "Default"
 	time_spawned=Time.get_ticks_msec()
 	max_contacts_reported=10
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)

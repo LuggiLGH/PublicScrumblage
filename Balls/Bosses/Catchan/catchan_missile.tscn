@@ -12,8 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="7_ajf1i"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="8_8xldf"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="9_h228i"]
-[ext_resource type="Script" uid="uid://wo0goqu3m1j8" path="res://Balls/Bosses/Vira/trail.gd" id="10_7avwa"]
 [ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="13_oq8a1"]
+[ext_resource type="Script" uid="uid://cuf3rfnp8u3ld" path="res://Balls/Bosses/Catchan/traildrawer.gd" id="14_8f2ma"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -195,12 +195,13 @@ ignorable = true
 
 [node name="Node" type="Node" parent="." unique_id=299027933]
 
-[node name="Trail" type="Line2D" parent="Node" unique_id=1770877874]
+[node name="Trail" type="Line2D" parent="Node" unique_id=1770877874 node_paths=PackedStringArray("target")]
 z_index = -5
 width = 40.0
 width_curve = SubResource("Curve_1paqm")
 default_color = Color(1, 0.20784314, 0.6039216, 1)
-script = ExtResource("10_7avwa")
+script = ExtResource("14_8f2ma")
+target = NodePath("../../Marker")
 MAX_LENGTH = 20
 
 [node name="Blinky" type="AnimationPlayer" parent="." unique_id=895077291]

@@ -3,10 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-
-[ext_resource type="PackedScene" uid="uid://483esp0tdsa2" path="res://Balls/Fighters/Xeb/ball_xeb.tscn" id="2_0akiv"]
-[ext_resource type="PackedScene" uid="uid://crxvq66nfve50" path="res://Balls/Fighters/Okina/sup_form/super_okina.tscn" id="3_0akiv"]
-
+[ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="2_0akiv"]
+[ext_resource type="PackedScene" uid="uid://tj13j3eyhsg6" path="res://Balls/Fighters/Kordell/Super/super_kordell.tscn" id="3_71ae0"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
@@ -16,8 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://dg2dcbdi6lnbm" path="res://GameStuff/scoreboard.tscn" id="7_074og"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_dnuga"]
-[ext_resource type="PackedScene" uid="uid://cmnd5u8qapp2m" path="res://GameStuff/Halloween_Assets/halloween_background.tscn" id="11_0akiv"]
 [ext_resource type="Texture2D" uid="uid://d056ngjy56rf3" path="res://GameStuff/Halloween_Assets/Halloween.png" id="13_0akiv"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="13_71ae0"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="13_es2f0"]
 [ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="14_es2f0"]
 [ext_resource type="PackedScene" uid="uid://g0mkg3jdl6rv" path="res://GameStuff/VSSolo.tscn" id="15_82xsv"]
@@ -107,7 +105,7 @@ _data = {
 [node name="Main1v1" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_efxa6")
 ball1_res = ExtResource("2_0akiv")
-ball2_res = ExtResource("3_0akiv")
+ball2_res = ExtResource("3_71ae0")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=174541411]
 script = ExtResource("4_0xn6e")
@@ -186,14 +184,6 @@ offset_right = 560.0
 offset_bottom = 178.0
 texture = ExtResource("1_4c57u")
 
-[node name="HalloweenBackground2" parent="Arena" unique_id=1390674956 instance=ExtResource("11_0akiv")]
-visible = false
-offset_left = -560.0
-offset_top = -525.0
-offset_right = 560.0
-offset_bottom = 178.0
-skin_name = "Halloween"
-
 [node name="HalloweenBackground3" type="TextureRect" parent="Arena" unique_id=657588932]
 visible = false
 light_mask = 32
@@ -203,6 +193,8 @@ offset_top = -525.0
 offset_right = 560.0
 offset_bottom = 178.0
 texture = ExtResource("13_0akiv")
+script = ExtResource("13_71ae0")
+skin_name = "Halloween"
 
 [node name="SummerBackground" parent="Arena" unique_id=44359202 instance=ExtResource("13_es2f0")]
 visible = false
@@ -369,7 +361,6 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("21_es2f0")
 
 [node name="Special" parent="." unique_id=1280914568 instance=ExtResource("24_uhj3k")]
-visible = false
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

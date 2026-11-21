@@ -85,6 +85,8 @@ initial_velocity_max = 80.0
 angular_velocity_min = -80.000015
 angular_velocity_max = 79.999985
 gravity = Vector3(0, -65, 0)
+scale_min = 0.59999996
+scale_max = 0.79999995
 scale_curve = SubResource("CurveTexture_m7y2l")
 color_ramp = SubResource("GradientTexture1D_7j21e")
 
@@ -475,6 +477,7 @@ immune = true
 crit_immune = true
 
 [node name="Flowers" type="GPUParticles2D" parent="FistBall/FistBall" unique_id=1591724156 node_paths=PackedStringArray("bscript")]
+unique_name_in_owner = true
 visible = false
 z_index = -1
 amount = 10
@@ -485,7 +488,7 @@ script = ExtResource("29_m7y2l")
 bscript = NodePath("../../../MandalynScript")
 
 [node name="Grass" type="GPUParticles2D" parent="FistBall/FistBall/Flowers" unique_id=878014627]
-visible = false
+unique_name_in_owner = true
 z_index = -1
 amount = 12
 texture = ExtResource("29_7j21e")

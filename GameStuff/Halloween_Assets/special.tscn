@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://be65muxp33jf7"]
 
+[ext_resource type="Script" uid="uid://c1hgmt0ixqb35" path="res://GameStuff/Halloween_Assets/special.gd" id="1_03yty"]
 [ext_resource type="Texture2D" uid="uid://bdvptk7kwo68b" path="res://GameStuff/Halloween_Assets/BatSprites.png" id="1_6mncd"]
 [ext_resource type="Texture2D" uid="uid://c6ehxdbpbb76i" path="res://GameStuff/Halloween_Assets/vig.png" id="2_03yty"]
 
@@ -91,6 +92,8 @@ _data = {
 
 [node name="Special" type="CanvasLayer" unique_id=1280914568]
 layer = 9
+visible = false
+script = ExtResource("1_03yty")
 
 [node name="SpookyParticles" type="GPUParticles2D" parent="." unique_id=1255719621]
 unique_name_in_owner = true

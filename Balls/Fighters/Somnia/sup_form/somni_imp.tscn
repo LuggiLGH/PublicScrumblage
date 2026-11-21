@@ -4,8 +4,6 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_fd5qq"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_cr7aj"]
 [ext_resource type="Texture2D" uid="uid://ccb1kjgfjftbd" path="res://Balls/Fighters/Somnia/sup_form/scrumblage_imp2.png" id="5_apvve"]
-[ext_resource type="Texture2D" uid="uid://c6pmi1ktgp06n" path="res://Balls/Fighters/Paprika/PaprikaClone.png" id="5_oe0gj"]
-[ext_resource type="Texture2D" uid="uid://b4wb36x8x8fso" path="res://Balls/Fighters/Paprika/Seagull_1.png" id="6_kpkp5"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="8_e8c5n"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="9_c6xf1"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="9_qml6q"]
@@ -63,12 +61,9 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("5_apvve")
-dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("6_kpkp5")
-})
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-texture = ExtResource("5_oe0gj")
+texture = ExtResource("5_apvve")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
