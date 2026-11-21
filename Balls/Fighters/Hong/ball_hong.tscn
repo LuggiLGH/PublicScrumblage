@@ -62,7 +62,7 @@
 [ext_resource type="Texture2D" uid="uid://cvl84nn30tgp4" path="res://Balls/Fighters/Hong/HongKanobo.png" id="49_r7ldh"]
 [ext_resource type="Texture2D" uid="uid://bc5v3immkeust" path="res://Balls/Fighters/Hong/Butcher/FillerKanobo.png" id="51_ldeww"]
 [ext_resource type="Texture2D" uid="uid://ctdwvt4w73403" path="res://Balls/Fighters/Hong/Halloween/hong_halloween_ryuko.png" id="52_oc4ko"]
-[ext_resource type="Texture2D" uid="uid://bcpkxm6scquic" path="res://Balls/Fighters/Hong/HONG_VSART.png" id="60_c6f16"]
+[ext_resource type="Texture2D" uid="uid://bjxywp5pd8gva" path="res://Balls/Fighters/Hong/hong_vsart_v2.png" id="60_c6f16"]
 [ext_resource type="Texture2D" uid="uid://drjdbvvr3121q" path="res://Balls/Fighters/Hong/Butcher/hong_yi_xi_vs_art.png" id="61_qwe7u"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
