@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dg2dcbdi6lnbm" path="res://GameStuff/scoreboard.tscn" id="7_074og"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://ptcircgnl36g" path="res://GameStuff/best_of_tracker.tscn" id="9_71ae0"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_dnuga"]
 [ext_resource type="Texture2D" uid="uid://d056ngjy56rf3" path="res://GameStuff/Halloween_Assets/Halloween.png" id="13_0akiv"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="13_71ae0"]
@@ -135,6 +136,8 @@ scale = Vector2(-1, 1)
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
 position = Vector2(650, 650)
 script = ExtResource("10_dnuga")
+
+[node name="BestOfTracker" parent="Arena" unique_id=1419738436 instance=ExtResource("9_71ae0")]
 
 [node name="Background" type="ColorRect" parent="Arena" unique_id=285512867]
 light_mask = 0

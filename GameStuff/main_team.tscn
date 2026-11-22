@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_knh28"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="6_y6bsw"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="7_0p25n"]
+[ext_resource type="PackedScene" uid="uid://ptcircgnl36g" path="res://GameStuff/best_of_tracker.tscn" id="9_kh6mq"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="10_dxr5s"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_sc88k"]
 [ext_resource type="PackedScene" uid="uid://cvin3yvd1wxv" path="res://GameStuff/VSTeam.tscn" id="11_8sfp1"]
@@ -59,6 +60,7 @@ ball1a_res = ExtResource("2_a642d")
 ball1b_res = ExtResource("3_kh6mq")
 ball2a_res = ExtResource("4_vrmpd")
 ball2b_res = ExtResource("5_8al8y")
+best_of = 3
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1102797375]
 script = ExtResource("6_knh28")
@@ -71,6 +73,10 @@ loop_count = 3
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
 position = Vector2(650, 487)
 script = ExtResource("10_sc88k")
+
+[node name="BestOfTracker" parent="Arena" unique_id=1419738436 instance=ExtResource("9_kh6mq")]
+offset_top = -508.0
+offset_bottom = -468.0
 
 [node name="ArenaShrinker" type="Node" parent="Arena" unique_id=1436835336]
 script = ExtResource("11_knh28")

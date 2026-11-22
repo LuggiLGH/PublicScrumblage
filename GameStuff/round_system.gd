@@ -3,9 +3,15 @@ extends Node
 var best_of : int = 1
 var wins_needed : int = 1
 
-var team_1_score : int = 0
-var team_2_score : int = 0
-
+var team_1_score : int = 0:
+	set(val):
+		team_1_score=val
+		score_updated.emit()
+var team_2_score : int = 0:
+	set(val):
+		team_2_score=val
+		score_updated.emit()
+signal score_updated
 var p1 : Dictionary = {
 	"BALL": null,
 	"PATH": "",

@@ -66,8 +66,14 @@ func _ready():
 	setup_splash_arts(arts)
 	setup_quotes()
 	setup_names(arts)
+	if RoundSystem.best_of>1 and RoundSystem.team_1_score>0 or RoundSystem.team_2_score>0:
+		$VS/Left.global_position  += Vector2(-offsetter, 0)
+		$VS/Right.global_position += Vector2(offsetter,  0)
 
-	await intro_sequence()
+		await get_tree().create_timer(1.6).timeout
+		EventManager.start_music()
+	else:
+		await intro_sequence()
 	EventManager.start_round()
 
 
@@ -115,6 +121,23 @@ func setup_players():
 		EventManager.set_extra_lives(b,1)
 		if !ball2a_res:
 			b.global_position =(spawnpos_2a.global_position+spawnpos_2b.global_position)/2.0
+		
+	
+	var arts = get_tree().get_nodes_in_group("SplashArt")
+	p1a["SFX_NAME"] = arts[0].name_sound
+	if not team1_is_solo():
+		p1b["SFX_NAME"] = arts[1].name_sound
+
+	var t2_offset = 1 if team1_is_solo() else 2
+	p2a["SFX_NAME"] = arts[t2_offset].name_sound
+	if not team2_is_solo():
+		p2b["SFX_NAME"] = arts[t2_offset + 1].name_sound
+
+	# Also mirror solo name sound into p1/p2 dicts so VSBase winner_audio path works
+	if team1_is_solo():
+		p1["SFX_NAME"] = p1a["SFX_NAME"]
+	if team2_is_solo():
+		p2["SFX_NAME"] = p2a["SFX_NAME"]
 
 
 
@@ -308,24 +331,10 @@ func intro_sequence():
 
 	await get_tree().create_timer(1.16).timeout
 
-	var arts = get_tree().get_nodes_in_group("SplashArt")
-	p1a["SFX_NAME"] = arts[0].name_sound
-	if not team1_is_solo():
-		p1b["SFX_NAME"] = arts[1].name_sound
-
-	var t2_offset = 1 if team1_is_solo() else 2
-	p2a["SFX_NAME"] = arts[t2_offset].name_sound
-	if not team2_is_solo():
-		p2b["SFX_NAME"] = arts[t2_offset + 1].name_sound
-
-	# Also mirror solo name sound into p1/p2 dicts so VSBase winner_audio path works
-	if team1_is_solo():
-		p1["SFX_NAME"] = p1a["SFX_NAME"]
-	if team2_is_solo():
-		p2["SFX_NAME"] = p2a["SFX_NAME"]
-
 	await sound_names()
+	await slide_sequence()
 
+func slide_sequence():
 	slide_out_and_back($VS/Left,  $VS/Left.global_position  + Vector2(-offsetter, 0))
 	slide_out_and_back($VS/Right, $VS/Right.global_position + Vector2(offsetter,  0))
 
