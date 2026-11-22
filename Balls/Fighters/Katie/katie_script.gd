@@ -19,7 +19,7 @@ func _ready():
 	weapon_hitbox.hit_ball.connect(hit_turret)
 
 var heal_amount=8
-var ally_heal_cd=10
+var ally_heal_cd=6
 var ally_heal_tick=0
 ## When we hit a turret, check it's type and tea,
 ## If valid target, we heal it
@@ -35,6 +35,7 @@ func hit_turret(target:BallBodyBase):
 		if target.stat_controller.get_stat("HealthManager.health")< target.stat_controller.get_stat("HealthManager.max_health"):
 			StatusEffectManager.set_effect(ball.get_root_creator(),target,"INSTAHEAL",h_amount)
 			rotater.flipper()
+			ally_heal_tick=0
 			#var dir = (target.global_position.direction_to(ball.global_position)).normalized()
 
 			#ball.set_velocity(dir*ball.get_velocity().length())

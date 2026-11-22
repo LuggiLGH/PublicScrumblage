@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_y2mx3"]
 [ext_resource type="PackedScene" uid="uid://c36lao2k2h12j" path="res://Balls/Fighters/HC8/hc8_electrowall.tscn" id="2_m2qsp"]
-[ext_resource type="Texture2D" uid="uid://n4vrkp6b1j03" path="res://Balls/Fighters/HC8/Halloween/tentacle.png" id="3_ekirk"]
 [ext_resource type="Script" uid="uid://duo78cghh722l" path="res://Balls/Fighters/HC8/hc_8_clone_script.gd" id="3_kgw34"]
 [ext_resource type="Script" uid="uid://c6nruyxmqkoa" path="res://Balls/Fighters/HC8/elemental_stun.gd" id="4_rqt10"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_ekirk"]
@@ -46,7 +45,6 @@ damage_id = "HC8BEAM"
 [node name="Line2D" parent="Area2D" index="0" unique_id=301426990]
 texture_repeat = 2
 default_color = Color(0.17122558, 0.8709781, 0.9863208, 1)
-texture = ExtResource("3_ekirk")
 texture_mode = 1
 
 [node name="HC8Script" type="Node" parent="." unique_id=802057626]

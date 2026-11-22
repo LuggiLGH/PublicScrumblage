@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_30qay"]
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_nj33y"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_5ewtr"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="4_6yfve"]
 [ext_resource type="Texture2D" uid="uid://7b12qxsbvuar" path="res://Balls/Fighters/Tsumi/TsumiBattleCircle.png" id="6_5ewtr"]
 [ext_resource type="Texture2D" uid="uid://dahtcaf6l6o0v" path="res://Balls/Fighters/Tsumi/TsumiHalloweenBall.png" id="6_lrx1l"]
 [ext_resource type="Texture2D" uid="uid://vrrep25pbqut" path="res://Balls/Fighters/Tsumi/TsumiBattleCircleSummer.png" id="7_56p7p"]
@@ -814,6 +815,12 @@ script = ExtResource("2_n4k4t")
 
 [node name="AutoGain" type="Node" parent="TsumiScript" unique_id=1995248267 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_nj33y")
+meter_manager = NodePath("../../MeterManager")
+
+[node name="Node" type="Node" parent="TsumiScript" unique_id=1196144900 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_6yfve")
+id = "Sketch"
+multiplier = 5.0
 meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=200061557 node_paths=PackedStringArray("ball")]

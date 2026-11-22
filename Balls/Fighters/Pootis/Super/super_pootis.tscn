@@ -684,7 +684,7 @@ visual = NodePath("../../Visuals")
 unique_name_in_owner = true
 script = ExtResource("5_nfnqc")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 1.5
+gain_rate = 100.0
 
 [node name="GainHurt" type="Node" parent="MrPootisScript" unique_id=1343625610 node_paths=PackedStringArray("meter_manager")]
 unique_name_in_owner = true

@@ -13,8 +13,12 @@ var magnistrength = 0.01
 func upd():
 	fist_ball.stat_controller.set_base_stat("Ball.ball_scale",ball.ball_scale)
 
+func knockout():
+	deactivate_fist()
+	
 func _ready():
 	super()
+	ball.knocked_down.connect(knockout)
 	fist_ball.creator_ball=ball
 	ball.update_scale.connect(upd)
 	ball.team_setted.connect(fist_ball.set_team)
