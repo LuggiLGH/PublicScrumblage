@@ -179,6 +179,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_du5mb")
+groups = Array[String](["Main", "Robot"])
 
 [node name="MAIScript" type="Node" parent="." unique_id=802057626]
 script = ExtResource("2_857xc")
