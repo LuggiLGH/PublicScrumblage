@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://cwgebjckfedpe" path="res://Balls/Fighters/Pootis/Super/super_pootis.tscn" id="2_0akiv"]
-[ext_resource type="PackedScene" uid="uid://tj13j3eyhsg6" path="res://Balls/Fighters/Kordell/Super/super_kordell.tscn" id="3_71ae0"]
+[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="2_71ae0"]
+[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="3_71ae0"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
@@ -105,7 +105,7 @@ _data = {
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_0akiv")
+ball1_res = ExtResource("2_71ae0")
 ball2_res = ExtResource("3_71ae0")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=174541411]
@@ -138,6 +138,8 @@ position = Vector2(650, 650)
 script = ExtResource("10_dnuga")
 
 [node name="BestOfTracker" parent="Arena" unique_id=1419738436 instance=ExtResource("9_71ae0")]
+offset_top = -577.0
+offset_bottom = -537.0
 
 [node name="Background" type="ColorRect" parent="Arena" unique_id=285512867]
 light_mask = 0
@@ -311,9 +313,7 @@ position = Vector2(953, 576)
 [node name="VS" parent="." unique_id=1286987048 instance=ExtResource("15_82xsv")]
 visible = false
 
-[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("16_82xsv")]
-offset_top = 697.0
-offset_bottom = 851.0
+[node name="Winner" parent="." unique_id=271725556 instance=ExtResource("16_82xsv")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12

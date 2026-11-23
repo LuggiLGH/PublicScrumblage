@@ -25,8 +25,21 @@
 [ext_resource type="Texture2D" uid="uid://d056ngjy56rf3" path="res://GameStuff/Halloween_Assets/Halloween.png" id="14_a642d"]
 [ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="15_7pt0g"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="16_lbak1"]
+[ext_resource type="Texture2D" uid="uid://daqxclh567frd" path="res://GameStuff/Tourney/stage.png" id="16_vrmpd"]
 [ext_resource type="Script" uid="uid://c80vue5u641fv" path="res://GameStuff/main_team_dictionary.gd" id="22_knh28"]
 [ext_resource type="PackedScene" uid="uid://be65muxp33jf7" path="res://GameStuff/Halloween_Assets/special.tscn" id="25_a642d"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kh6mq"]
+font_size = 84
+font_color = Color(0.95, 0, 0.06333327, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vrmpd"]
+font_size = 84
+font_color = Color(0.23360571, 0.45955205, 1, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
 friction = 0.0
@@ -75,8 +88,14 @@ position = Vector2(650, 487)
 script = ExtResource("10_sc88k")
 
 [node name="BestOfTracker" parent="Arena" unique_id=1419738436 instance=ExtResource("9_kh6mq")]
-offset_top = -508.0
-offset_bottom = -468.0
+offset_top = -512.0
+offset_bottom = -472.0
+
+[node name="Team1Wins" parent="Arena/BestOfTracker" index="0" unique_id=336130860]
+label_settings = SubResource("LabelSettings_kh6mq")
+
+[node name="Team2Wins" parent="Arena/BestOfTracker" index="1" unique_id=757844973]
+label_settings = SubResource("LabelSettings_vrmpd")
 
 [node name="ArenaShrinker" type="Node" parent="Arena" unique_id=1436835336]
 script = ExtResource("11_knh28")
@@ -127,6 +146,16 @@ offset_right = 721.0
 offset_bottom = 469.99994
 color = Color(0.7817457, 0.88292295, 0.86553365, 1)
 
+[node name="TourneyBorder" type="ColorRect" parent="Arena" unique_id=721118704]
+visible = false
+light_mask = 0
+z_index = -5
+offset_left = -722.0
+offset_top = -559.07623
+offset_right = 721.0
+offset_bottom = 469.99994
+color = Color(0.87783545, 0.89098686, 0.78128046, 1)
+
 [node name="StageBorder3" type="ColorRect" parent="Arena" unique_id=1936453163]
 visible = false
 light_mask = 0
@@ -154,6 +183,15 @@ offset_right = 697.0
 offset_bottom = 426.0
 texture = ExtResource("14_a642d")
 skin_name = "Halloween"
+
+[node name="Tourney" type="TextureRect" parent="Arena" unique_id=1494373993]
+light_mask = 32
+z_index = -5
+offset_left = -698.0
+offset_top = -446.0
+offset_right = 697.0
+offset_bottom = 426.0
+texture = ExtResource("16_vrmpd")
 
 [node name="Ciel" type="StaticBody2D" parent="Arena" unique_id=59287100]
 position = Vector2(12.25, -917)
@@ -314,14 +352,6 @@ text = "TEAMTWO"
 [node name="AudioStreamPlayer" parent="VS" index="6" unique_id=1908030039]
 volume_db = 12.0
 
-[node name="CommunityArt" parent="VS" index="8" unique_id=1879221597]
-visible = false
-
-[node name="Winner" parent="VS" index="9" unique_id=219818636]
-offset_left = -745.4545
-offset_right = 775.5455
-scale = Vector2(1, 1)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12
 position = Vector2(649.5, 650)
@@ -357,5 +387,6 @@ script = ExtResource("22_knh28")
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
 
+[editable path="Arena/BestOfTracker"]
 [editable path="Arena/SummerBackground"]
 [editable path="VS"]

@@ -43,11 +43,11 @@ func slow_down(dmg):
 	if thrustering:
 		meter_manager.lose_meter(max(dmg,1)*18)
 	else:
-		meter_manager.lose_meter(dmg*3)
+		meter_manager.lose_meter(dmg*2.75)
 	
 	
 func scale_val():
-	return pow(min(1.0,float(meter_manager.meter)/float(100.0)),1.65)
+	return pow(min(1.0,float(meter_manager.meter)/float(100.0)),1.85)
 
 func windup_scaling():
 	#sc.set_base_stat("Ball.velocity",700+300.0*scale_val())
@@ -104,7 +104,7 @@ func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
 	
-	meter_manager.gain_meter(12.5*delta)
+	meter_manager.gain_meter(gain_rate*delta)
 	
 	windup_scaling()
 	if crushed:

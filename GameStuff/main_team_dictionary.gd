@@ -64,7 +64,8 @@ var colorInfo = {
 	"SHIRT":Color("8339bd"),
 	"KATIE":Color("7ce6c1"),
 	"HOWA":Color("00ffaf"),
-	"TSUMI":Color("53bfec"),
+	"TSUMI":Color("ff5248ff"),
+	"SKETCH":Color("53bfec"),
 	"MGG":Color("2475bd"),
 	"ANNIE":Color("7a70dc"),
 	"RAYLAH":Color("de9b40"),
@@ -86,6 +87,40 @@ func get_team_data(b1_name,b2_name):
 
 
 var teamData = {
+	["TSUMI","KORDELL"]: {
+		"team_name" : "SPEEDPAINT",
+		"team_audio" : "res://Balls/Teams/speedpaint_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Haha! See wasnt that a blast dude? We were so in there!\"",
+				"color": "KORDELL"
+			},
+			 
+			{
+				"line": "\"Yeah! Bring on the Speed Pain(T)!\"",
+				"color": "SKETCH"
+			},
+			{
+				"line": "\"Alright, I'll give you guys that one\"",
+				"color": "TSUMI"
+			}
+		]
+	},
+	["AXOM","MANDALYN"]: {
+		"team_name" : "FISH STICKS",
+		"team_audio" : "res://Balls/Teams/fishstickz_teamname.wav",
+		"lines": [
+			{
+				"line": "\"Well that was that,\n let‘s go eat.\"",
+				"color": "MANDALYN"
+			},
+			 
+			{
+				"line": "\"YES MA‘AM!\"",
+				"color": "AXOM"
+			}
+		]
+	},
 	["01","RAYLAH"]: {
 		"team_name" : "ROYAL ARTILLERY",
 		"team_audio" : "res://Balls/Teams/royalartillery_teamname.wav",

@@ -513,7 +513,7 @@ ball = NodePath("..")
 [node name="WeaponHitbox" parent="FistBall/FistBall/Scaler" unique_id=1111210933 node_paths=PackedStringArray("ball") instance=ExtResource("11_vto5e")]
 collision_mask = 32
 ball = NodePath("../..")
-tick_wait = 1.0
+tick_wait = 0.65
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FistBall/FistBall/Scaler/WeaponHitbox" unique_id=992023905]
 rotation = 1.5707964

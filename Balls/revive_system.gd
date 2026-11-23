@@ -4,8 +4,8 @@ extends Node2D
 @export var ball:BallBodyBase
 
 var respawn_value:float = 0.0
-var default_gain_rate:float=5
-var player_assist_rate:float = 50
+var default_gain_rate:float=3.5
+var player_assist_rate:float = 35
 
 var gain=0.0
 
@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		if i.global_position.distance_to(ball.global_position)<300.0:
 			plus+=1
-			gain=20
+			gain=15
 	
 	if plus==0:
 		var value = max(0.0,min(max(0.0,gain-delta*player_assist_rate),delta*player_assist_rate))

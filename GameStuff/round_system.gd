@@ -37,7 +37,6 @@ var main : VSBase = null
 var team_battle : bool = false
 var raid_mode : bool = false
 
-var community_art 
 
 func _ready() -> void:
 	await get_tree().physics_frame
@@ -58,8 +57,7 @@ func setup_variables():
 		setup_players(main)
 		set_rounds(main)
 	
-	community_art = main.get_node("VS/CommunityArt")
-	community_art.active = false
+	CommunityArtShowcase.active = false
 	
 	print("BEST OF... ", best_of)
 	print("CURRENT SCORE IS... ", team_1_score, " | ", team_2_score)
@@ -94,7 +92,6 @@ func check_score():
 		return
 	checked = true
 	# runs on the won signal
-	await get_tree().create_timer(8).timeout
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = null
 	for b in nodes:
@@ -120,15 +117,20 @@ func check_score():
 		print("PLAYER 2 / TEAM 2 | WINS")
 		team_2_score += 1
 
+	CreditScroller.visible=win_con_met()
+	await get_tree().create_timer(8).timeout
 	if team_1_score == wins_needed:
 		print("TEAM 1 WINS")
-		community_art.active = true
-		community_art.display()
+		CommunityArtShowcase.art.texture = load("res://Assets/ArtShowcase.png")
+		CommunityArtShowcase.active = true
+		CommunityArtShowcase.display()
 	elif team_2_score == wins_needed:
 		print("TEAM 2 WINS")
-		community_art.active = true
-		community_art.display()
+		CommunityArtShowcase.art.texture = load("res://Assets/ArtShowcase2.png")
+		CommunityArtShowcase.active = true
+		CommunityArtShowcase.display()
 	else:
+		
 		print("NEITHER TEAM HAS WON YET... TRANSITIONING...")
 		HitstopManager.clear_hitstop()
 		HitstopManager.hitstopped=true
@@ -142,6 +144,9 @@ func check_score():
 		checked = false
 		await get_tree().create_timer(0.2).timeout
 		EventManager.round_set.emit()
+
+func win_con_met():
+	return team_1_score == wins_needed or team_2_score == wins_needed
 
 func set_rounds(main_scene : VSBase):
 	best_of = main_scene.best_of

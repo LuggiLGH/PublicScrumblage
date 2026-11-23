@@ -13,6 +13,7 @@ var round_remaining:int=0
 signal quake_trigger
 signal credit_scroller
 signal art_showcase
+signal winner_bar
 
 var game_mode:GAME_MODES = GAME_MODES.ONEVONE
 

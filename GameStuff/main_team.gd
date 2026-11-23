@@ -70,8 +70,8 @@ func _ready():
 		$VS/Left.global_position  += Vector2(-offsetter, 0)
 		$VS/Right.global_position += Vector2(offsetter,  0)
 
-		await get_tree().create_timer(1.6).timeout
 		EventManager.start_music()
+		await get_tree().create_timer(1.6).timeout
 	else:
 		await intro_sequence()
 	EventManager.start_round()
@@ -442,8 +442,8 @@ func winner_display():
 	var nodes  = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
 	var delay  = 0.85
-
-	vs.winner_display(winner)
+	
+	Global.winner_bar.emit(winner)
 
 	if winner == null:
 		audio_stream_player.stream = TIE
@@ -451,9 +451,11 @@ func winner_display():
 	
 	elif is_p1_winner(winner):
 		$VS/Left.visible = true
-
-		if quotes.get(0)!=null:
-			quotes[0].fade_in()
+		
+		if RoundSystem.win_con_met():
+			
+			if quotes.get(0)!=null:
+				quotes[0].fade_in()
 
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
@@ -466,8 +468,9 @@ func winner_display():
 	elif is_p2_winner(winner):
 		$VS/Right.visible = true
 
-		if quotes.get(1)!=null:
-			quotes[1].fade_in()
+		if RoundSystem.win_con_met():
+			if quotes.get(1)!=null:
+				quotes[1].fade_in()
 	
 
 		var tween = get_tree().create_tween()

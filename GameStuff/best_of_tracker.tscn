@@ -15,6 +15,7 @@ outline_size = 14
 outline_color = Color(0, 0, 0, 1)
 
 [node name="BestOfTracker" type="Control" unique_id=1419738436]
+z_index = -1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 5.0
@@ -25,20 +26,20 @@ script = ExtResource("1_onrvp")
 
 [node name="Team1Wins" type="Label" parent="." unique_id=336130860]
 layout_mode = 0
-offset_left = -277.0
+offset_left = -307.0
 offset_top = -48.0
-offset_right = -197.0
-offset_bottom = 48.0
+offset_right = -227.0
+offset_bottom = 57.0
 text = "1"
 label_settings = SubResource("LabelSettings_nfg4c")
 horizontal_alignment = 1
 
 [node name="Team2Wins" type="Label" parent="." unique_id=757844973]
 layout_mode = 0
-offset_left = 191.0
+offset_left = 213.0
 offset_top = -48.0
-offset_right = 271.0
-offset_bottom = 48.0
+offset_right = 293.0
+offset_bottom = 57.0
 text = "1"
 label_settings = SubResource("LabelSettings_yoaeh")
 horizontal_alignment = 1

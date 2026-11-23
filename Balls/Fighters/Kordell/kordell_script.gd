@@ -24,7 +24,7 @@ var zip_data = {
 	"HITSTOP_SCALE":0.45
 }
 
-var blitz_count: int = 4
+var blitz_count: int = 5
 var in_a_row = 0
 var hit_confirm = false
 
@@ -123,8 +123,7 @@ func pre_calc_path():
 	point_paths.clear()
 	zip_targets.clear()
 	hit_confirm = false
-	
-	calc_loop(ball.global_position, ball.get_velocity().normalized(), max(4, blitz_count))
+	calc_loop(ball.global_position, ball.get_velocity().normalized(), max(3, blitz_count-in_a_row))
 	
 	line.clear_points()
 	for p in point_paths:
