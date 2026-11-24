@@ -132,7 +132,7 @@ func process_death(ball:BallBodyBase):
 	else:
 		#print("DELETE")
 		deleting_node.emit(ball)
-		await get_tree().process_frame
+		#await get_tree().process_frame
 		ball.queue_free()
 		await get_tree().process_frame
 		check_downeds()
@@ -225,7 +225,8 @@ func something_died():
 		won.emit()
 		lock_health.emit()
 		winners.emit(get_tree().get_nodes_in_group("Main"))
-		MusicManager.stop_music()
+		if RoundSystem.win_con_met():
+			MusicManager.stop_music()
 		round_ongoing=false
 	
 func _process(delta):
