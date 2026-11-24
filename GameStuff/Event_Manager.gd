@@ -132,6 +132,7 @@ func process_death(ball:BallBodyBase):
 	else:
 		#print("DELETE")
 		deleting_node.emit(ball)
+		await get_tree().process_frame
 		ball.queue_free()
 		await get_tree().process_frame
 		check_downeds()
@@ -149,9 +150,12 @@ func start_music():
 		"Halloween":
 			MusicManager.play_music(load("res://GameStuff/Halloween_Assets/hit it spooky.mp3"), 1.0, true)
 		_:
-			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
+			#MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
+			MusicManager.play_music(load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"), 1.0, true)
 		
 func win_stinger():
+	if !RoundSystem.win_con_met():
+		return
 	MusicManager.stop_music()
 	if super_battle:
 		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.5,"Music")
@@ -162,7 +166,8 @@ func win_stinger():
 		"Halloween":
 			SoundQueue.play(("res://GameStuff/Halloween_Assets/hit it spooky win.mp3"), 1.0, true,"Music")
 		_:
-			SoundQueue.play("res://Music/hit it win.mp3",1,0.7,"Music")
+			#SoundQueue.play("res://Music/hit it win.mp3",1,0.7,"Music")
+			SoundQueue.play("res://GameStuff/Tourney/Longing_An_Ultimate_(Tournament)_WIN.mp3",1,0.7,"Music")
 		
 
 ## Calls a special move effect to happen

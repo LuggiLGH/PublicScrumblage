@@ -121,14 +121,14 @@ func check_score():
 	await get_tree().create_timer(8).timeout
 	if team_1_score == wins_needed:
 		print("TEAM 1 WINS")
-		CommunityArtShowcase.art.texture = load("res://Assets/ArtShowcase.png")
-		CommunityArtShowcase.active = true
-		CommunityArtShowcase.display()
+		#CommunityArtShowcase.art.texture = load("res://Assets/ArtShowcase.png")
+		#CommunityArtShowcase.active = true
+		#CommunityArtShowcase.display()
 	elif team_2_score == wins_needed:
 		print("TEAM 2 WINS")
-		CommunityArtShowcase.art.texture = load("res://Assets/ArtShowcase2.png")
-		CommunityArtShowcase.active = true
-		CommunityArtShowcase.display()
+		#CommunityArtShowcase.art.texture = load("res://Assets/ArtShowcase2.png")
+		#CommunityArtShowcase.active = true
+		#CommunityArtShowcase.display()
 	else:
 		
 		print("NEITHER TEAM HAS WON YET... TRANSITIONING...")

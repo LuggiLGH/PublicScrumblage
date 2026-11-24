@@ -111,7 +111,7 @@ var teamData = {
 		"team_audio" : "res://Balls/Teams/fishstickz_teamname.wav",
 		"lines": [
 			{
-				"line": "\"Well that was that,\n let‘s go eat.\"",
+				"line": "\"Let‘s go eat.\"",
 				"color": "MANDALYN"
 			},
 			 

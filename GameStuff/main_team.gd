@@ -409,6 +409,7 @@ func team2_name_sfx():
 
 
 func winner_audio(p):
+	if !RoundSystem.win_con_met():return
 	if p == 1:
 		if team1_is_solo():
 			# VSBase path: play name then "wins"
@@ -452,10 +453,10 @@ func winner_display():
 	elif is_p1_winner(winner):
 		$VS/Left.visible = true
 		
-		if RoundSystem.win_con_met():
+		#if RoundSystem.win_con_met():
 			
-			if quotes.get(0)!=null:
-				quotes[0].fade_in()
+		if quotes.get(0)!=null:
+			quotes[0].fade_in()
 
 		var tween = get_tree().create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC).tween_property($VS/Left, "global_position", $VS/Left.global_position + Vector2(offsetter, 0), delay)
@@ -468,9 +469,9 @@ func winner_display():
 	elif is_p2_winner(winner):
 		$VS/Right.visible = true
 
-		if RoundSystem.win_con_met():
-			if quotes.get(1)!=null:
-				quotes[1].fade_in()
+		#if RoundSystem.win_con_met():
+		if quotes.get(1)!=null:
+			quotes[1].fade_in()
 	
 
 		var tween = get_tree().create_tween()

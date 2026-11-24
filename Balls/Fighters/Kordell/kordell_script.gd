@@ -123,6 +123,7 @@ func pre_calc_path():
 	point_paths.clear()
 	zip_targets.clear()
 	hit_confirm = false
+	print(max(3, blitz_count-in_a_row))
 	calc_loop(ball.global_position, ball.get_velocity().normalized(), max(3, blitz_count-in_a_row))
 	
 	line.clear_points()
