@@ -44,6 +44,7 @@
 [ext_resource type="AudioStream" uid="uid://br3fu3hfitkiv" path="res://Balls/Fighters/Hong/name_hong.wav" id="41_05bae"]
 [ext_resource type="Texture2D" uid="uid://b7kqn1p0e401" path="res://Balls/Fighters/Hong/Super/hong super art 2.png" id="44_kvlg7"]
 [ext_resource type="Texture2D" uid="uid://ck804pl8pd5xr" path="res://Balls/Fighters/Hong/cool_awesome_swap_star.png" id="44_ygxwu"]
+[ext_resource type="Texture2D" uid="uid://bjxywp5pd8gva" path="res://Balls/Fighters/Hong/hong_vsart_v2.png" id="45_6jfhw"]
 [ext_resource type="Texture2D" uid="uid://bpausigd8vnbt" path="res://Assets/Star.png" id="45_spjst"]
 [ext_resource type="Texture2D" uid="uid://biixungrjn6xe" path="res://Balls/Fighters/Hong/Super/fire_5.png" id="46_asykc"]
 
@@ -693,7 +694,7 @@ offset_top = -264.17392
 offset_right = 244.80756
 offset_bottom = 1172.5651
 scale = Vector2(0.94582784, 0.94582784)
-texture = ExtResource("44_kvlg7")
+texture = ExtResource("45_6jfhw")
 expand_mode = 3
 
 [node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]

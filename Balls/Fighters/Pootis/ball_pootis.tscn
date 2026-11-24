@@ -317,6 +317,7 @@ dict_skin = Dictionary[String, Texture]({
 })
 
 [node name="Charge" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1855065474]
+visible = false
 scale = Vector2(0.37, 0.37)
 texture = ExtResource("13_ircr1")
 script = ExtResource("18_7heit")
