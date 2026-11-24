@@ -593,6 +593,120 @@ var teamData = {
 			},
 		]
 	},
+	["HIRO","T7"]: {
+		"team_name" : "BRAVE&BOLD",
+		"team_audio" : "res://GameStuff/brave&bold.wav",
+		"lines": [
+			{
+				"line": "\"All heroes have to pack some firepower!\"",
+				"color": "T7"
+			},
+			{
+				"line": "\"...And a great pose to end it all!\"",
+				"color": "HIRO"
+			},
+			{
+				"line": "\"Yeah! You get it, little guy!\"",
+				"color": "T7"
+			},
+		]
+	},
+	["PHIL","ORWYN"]: {
+		"team_name" : "WARDROBE WIZARDS",
+		"team_audio" : "res://wardrobe wizards.wav",
+		"lines": [
+			{
+				"line": "\"ᛋᚢᛗ ᛒᚢᛚᛚᛋᚺᛁᛏ ᚹᛟᚹ ᛚᛟᛟᚴ ᚨᛏ ᛗᛖ ᛏᚨᛚᚴᛁᚾᚷ ᚹᛟᛟᚺᛟᛟ\"",
+				"color": "ORWYN"
+			},
+			{
+				"line": "\"Yeah, what the old guy said!\"",
+				"color": "PHIL"
+			},
+			{
+				"line": "\"I refused to believe you know what he said...\"",
+				"color": "SHIRT"
+			},
+		]
+	},
+	["SOMNIA","AONANI"]: {
+		"team_name" : "DEMON QUEEN",
+		"team_audio" : "res://Sounds/demon queen.wav",
+		"lines": [
+			{
+				"line": "\"Pathetic to even THINK you’re at our level!\"",
+				"color": "AONANI"
+			},
+			{
+				"line": "\"After all, we have height and looks on our side ~~<3\"",
+				"color": "SOMNIA"
+			},
+		]
+	},
+	["PAPRIKA","BETA"]: {
+		"team_name" : "PEBBLES",
+		"team_audio" : "res://Sounds/pebbles.wav",
+		"lines": [
+			{
+				"line": "\"McDonalds! McDonalds! We want McDonalds!\"",
+				"color": "PAPRIKA"
+			},
+			{
+				"line": "\"...Oh dear.\"",
+				"color": "BETA"
+			},
+		]
+	},
+	["HANATE","ANNIE"]: {
+		"team_name" : "SPELLSONG",
+		"team_audio" : "res://Sounds/spellsong.wav",
+		"lines": [
+			{
+				"line": "\"You think Leviathan would like my cooking?\"",
+				"color": "HANATE"
+			},
+			{
+				"line": "\"He likes apples! You could make an apple pie.\"",
+				"color": "ANNIE"
+			},
+						{
+				"line": "\"Oh sweet, pies for all then!\"",
+				"color": "HANATE"
+			},
+		]
+	},
+	["POOTIS","MGG"]: {
+		"team_name" : "HEAVY METTLE",
+		"team_audio" : "res://Balls/Fighters/Paprika/heavy mettle.wav",
+		"lines": [
+			{
+				"line": "\"Fire me.\"",
+				"color": "MGG"
+			},
+			{
+				"line": "\"...Uh\"",
+				"color": "POOTIS"
+			},
+		]
+	},
+	["HYLA","RAYLAH"]: {
+		"team_name" : "PRINCESS FROG",
+		"team_audio" : "res://Sounds/princess frog.wav",
+		"lines": [
+			{
+				"line": "\"So uh...you think your frog friends would be fine with me?\"",
+				"color": "RAYLAH"
+			},
+			{
+				"line": "\"Yeah! You're chill!\"",
+				"color": "HYLA"
+			},
+			{
+				"line": "\"HAhahHA uh you are cold too!\"",
+				"color": "RAYLAH"
+			},
+		]
+	},
 }
 
 ## TEMPLATES ##
