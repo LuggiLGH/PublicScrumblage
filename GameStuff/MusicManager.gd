@@ -29,6 +29,7 @@ func _ready():
 	active_player = player_a
 	inactive_player = player_b
 
+var adaptive:bool = false
 func play_music(track: AudioStream, fade_time: float = 1.0, loop: bool = true, volume_db: float = 1.0):
 	if track == null:
 		return
@@ -43,7 +44,8 @@ func play_music(track: AudioStream, fade_time: float = 1.0, loop: bool = true, v
 	inactive_player.play()
 
 	inactive_player.stream_paused = false
-	#inactive_player.stream.loop = loop
+	if !adaptive:
+		inactive_player.stream.loop = loop
 
 	if fade_tween != null:
 		fade_tween.kill()
@@ -94,6 +96,7 @@ var layer_tween: Tween = null
 var adaptive_paths: Array[String] = []
 
 func add_adaptive(layers: Array[AudioStream], start_layer: int = -1, loop: bool = true):
+	adaptive = true
 	var paths: Array[String] = []
 	for i in layers:
 		paths.append(i.resource_path)
