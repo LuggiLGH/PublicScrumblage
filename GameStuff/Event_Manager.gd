@@ -139,8 +139,8 @@ func process_death(ball:BallBodyBase):
 		
 signal deleting_node
 var adaptive_music: Array[AudioStream] = [
-	load("res://Music/wonderland (Drumless).mp3"),
-	load("res://Music/wonderland (Drum).mp3")
+	load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition)(NoDrums).mp3"),
+	load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition)(Drums+SynthOnly).mp3")
 ]
 func start_music():
 	if super_battle:
@@ -157,7 +157,7 @@ func start_music():
 			#MusicManager.play_music(load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"), 1.0, true)
 			
 			var stream = MusicManager.add_adaptive(adaptive_music)
-			MusicManager.play_music(stream, 0, true)
+			MusicManager.play_music(stream, 1.0, true)
 		
 func win_stinger():
 	if !RoundSystem.win_con_met():

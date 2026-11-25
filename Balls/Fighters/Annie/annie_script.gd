@@ -107,7 +107,7 @@ func summon_him_now():
 		summoned_him = true
 		var rand_voice = voiceList.pick_random()
 		levi_charges = leviathan_level
-		SoundQueue.play(rand_voice, 1.0, 0.8)
+		SoundQueue.play(rand_voice, 1.0, 1.3)
 		EventManager.special_move(ball,null,"")
 		
 		await delay(0.1)
