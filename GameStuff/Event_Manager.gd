@@ -138,7 +138,10 @@ func process_death(ball:BallBodyBase):
 		check_downeds()
 		
 signal deleting_node
-
+var adaptive_music: Array[AudioStream] = [
+	load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition)(NoDrums).mp3"),
+	load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition)(Drums+SynthOnly).mp3")
+]
 func start_music():
 	if super_battle:
 		await get_tree().create_timer(1.65).timeout
@@ -151,7 +154,10 @@ func start_music():
 			MusicManager.play_music(load("res://GameStuff/Halloween_Assets/hit it spooky.mp3"), 1.0, true)
 		_:
 			#MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
-			MusicManager.play_music(load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"), 1.0, true)
+			#MusicManager.play_music(load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"), 1.0, true)
+			
+			var stream = MusicManager.add_adaptive(adaptive_music)
+			MusicManager.play_music(stream, 1.0, true)
 		
 func win_stinger():
 	if !RoundSystem.win_con_met():
@@ -159,7 +165,7 @@ func win_stinger():
 	MusicManager.stop_music()
 	if super_battle:
 		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.5,"Music")
-		return
+		return		
 	match Global.skin_mode:
 		"Summer":
 			SoundQueue.play("res://Music/Beach Where OCs Go to WIN.mp3", 1.0, 0.25,"Music")
@@ -227,6 +233,8 @@ func something_died():
 		winners.emit(get_tree().get_nodes_in_group("Main"))
 		if RoundSystem.win_con_met():
 			MusicManager.stop_music()
+		else:
+			MusicManager.set_adaptive_layer(1, 2)
 		round_ongoing=false
 	
 func _process(delta):
