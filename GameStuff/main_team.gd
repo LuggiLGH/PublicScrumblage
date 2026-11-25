@@ -71,6 +71,7 @@ func _ready():
 		$VS/Right.global_position += Vector2(offsetter,  0)
 
 		EventManager.start_music()
+		MusicManager.play_all_layers(1.5)
 		await get_tree().create_timer(1.6).timeout
 	else:
 		await intro_sequence()
