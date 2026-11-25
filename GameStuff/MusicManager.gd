@@ -143,7 +143,8 @@ func play_all_layers(fade_time:float):
 		return
 	if layer_tween != null:
 		layer_tween.kill()
-
+	
+	adaptive_layer = -1
 	layer_tween = create_tween().set_parallel(true)
 
 	for i in player_c.stream_count:
