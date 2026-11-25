@@ -105,7 +105,7 @@ collision_layer = 0
 collision_mask = 48
 ball = NodePath("../..")
 active = false
-tick_wait = 0.1
+tick_wait = 0.125
 type = ["PROJECTILE"]
 
 [node name="HitboxDamager" type="Node" parent="Scaler/Hitbox" unique_id=1980972544 node_paths=PackedStringArray("ball")]
