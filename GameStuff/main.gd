@@ -50,9 +50,9 @@ func _ready():
 	Global.game_mode=Global.GAME_MODES.ONEVONE
 	$VS.visible = true
 	$Winner.visible = false
-
+	
 	EventManager.won.connect(winner_display)
-
+	
 	setup_players()
 	setup_stats()
 	await get_tree().process_frame
@@ -60,10 +60,16 @@ func _ready():
 	setup_splash_arts(arts)
 	setup_names(arts)
 	setup_quotes()
-	
-
-	await intro_sequence()
-
+	if RoundSystem.best_of>1 and RoundSystem.team_1_score>0 or RoundSystem.team_2_score>0:
+		$VS/Left.global_position  += Vector2(-offsetter, 0)
+		$VS/Right.global_position += Vector2(offsetter,  0)
+		
+		EventManager.start_music()
+		MusicManager.play_all_layers(1.5)
+		await get_tree().create_timer(1.6).timeout
+	else:
+		await intro_sequence()
+		%AnimationPlayer.play("move")
 	EventManager.start_round()
 	
 
@@ -301,3 +307,4 @@ func slide_out_and_back(node, target: Vector2):
 	tween.set_trans(Tween.TRANS_EXPO)
 	tween.tween_property(node, "global_position", target, 0.65)
 	tween.tween_callback(func(): node.visible = false)
+	
