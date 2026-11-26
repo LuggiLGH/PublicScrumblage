@@ -24,7 +24,7 @@ radius = 21.095022
 [node name="KTBullet" type="RigidBody2D" unique_id=738814232]
 z_index = -1
 collision_layer = 2
-collision_mask = 4
+collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_d2ti1")
 gravity_scale = 0.0
 can_sleep = false
