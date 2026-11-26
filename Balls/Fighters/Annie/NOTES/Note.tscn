@@ -15,17 +15,15 @@
 [ext_resource type="Texture2D" uid="uid://cmujs2ap8h5p2" path="res://Balls/Fighters/Annie/FILLER/particle2_Filler.png" id="8_md8bi"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="8_p42u0"]
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="9_i3w52"]
-[ext_resource type="Texture2D" uid="uid://dlxu3taocbhdq" path="res://Balls/Fighters/Annie/HALLOWEEN/particle1_halloween.png" id="10_0jiop"]
-[ext_resource type="Texture2D" uid="uid://cxgl5ve6q6v5c" path="res://Balls/Fighters/Annie/FILLER/particle1_Filler.png" id="11_afwr7"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="11_gl1dj"]
 [ext_resource type="Texture2D" uid="uid://4to2chtdk7bt" path="res://Balls/Fighters/Annie/NOTES/musicnote1.png" id="12_qo4jv"]
 [ext_resource type="Texture2D" uid="uid://rdhxe1ljbwsi" path="res://Balls/Fighters/Annie/NOTES/echo.png" id="14_qm834"]
 [ext_resource type="Texture2D" uid="uid://bh2m8s3bs5y43" path="res://Balls/Fighters/Annie/NOTES/musicnote2.png" id="19_1mbo8"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="20_nsgl8"]
 [ext_resource type="Texture2D" uid="uid://bisd2vnajvtd" path="res://Balls/Fighters/Annie/HALLOWEEN/musicnote2_halloween.png" id="21_5w2x1"]
+[ext_resource type="Texture2D" uid="uid://buekclpqj7u70" path="res://Balls/Fighters/Annie/SUMMER/BeachBall1.png" id="21_p5hse"]
 [ext_resource type="Texture2D" uid="uid://2p55t4ymgmjr" path="res://Balls/Fighters/Annie/FILLER/musicnote1_Filler.png" id="22_ay51g"]
-[ext_resource type="Texture2D" uid="uid://cf6qj2ygx0igs" path="res://Balls/Fighters/Annie/HALLOWEEN/musicnote1_halloween.png" id="24_nd0di"]
-[ext_resource type="Texture2D" uid="uid://1yvhghwdbfjn" path="res://Balls/Fighters/Annie/FILLER/musicnote2_Filler.png" id="25_xkvpp"]
+[ext_resource type="Texture2D" uid="uid://cs8uwwgdl2bf5" path="res://Balls/Fighters/Annie/SUMMER/BeachBall2.png" id="23_xjb5n"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -377,7 +375,8 @@ script = ExtResource("3_ymvi4")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("5_iwhil"),
-"Halloween": ExtResource("4_li7in")
+"Halloween": ExtResource("4_li7in"),
+"Summer": null
 })
 
 [node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=1859715084 node_paths=PackedStringArray("ball")]
@@ -404,7 +403,8 @@ script = ExtResource("3_ymvi4")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("8_md8bi"),
-"Halloween": ExtResource("7_2jmr0")
+"Halloween": ExtResource("7_2jmr0"),
+"Summer": null
 })
 
 [node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=1555596646 node_paths=PackedStringArray("ball")]
@@ -429,8 +429,9 @@ scale_amount_curve = SubResource("Curve_xjb5n")
 script = ExtResource("3_ymvi4")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("11_afwr7"),
-"Halloween": ExtResource("10_0jiop")
+"Filler": ExtResource("8_md8bi"),
+"Halloween": ExtResource("7_2jmr0"),
+"Summer": null
 })
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1345994385]
@@ -478,7 +479,8 @@ script = ExtResource("20_nsgl8")
 ball = NodePath("../../..")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("22_ay51g"),
-"Halloween": ExtResource("21_5w2x1")
+"Halloween": ExtResource("21_5w2x1"),
+"Summer": ExtResource("21_p5hse")
 })
 
 [node name="Note2" type="Sprite2D" parent="Scaler/NoteHitbox" unique_id=1348324416 node_paths=PackedStringArray("ball")]
@@ -489,8 +491,9 @@ texture = ExtResource("12_qo4jv")
 script = ExtResource("20_nsgl8")
 ball = NodePath("../../..")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("25_xkvpp"),
-"Halloween": ExtResource("24_nd0di")
+"Filler": ExtResource("22_ay51g"),
+"Halloween": ExtResource("21_5w2x1"),
+"Summer": ExtResource("23_xjb5n")
 })
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/NoteHitbox" unique_id=188002948]

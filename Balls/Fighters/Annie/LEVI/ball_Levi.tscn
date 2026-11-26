@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://d2uvyt0x1qij2" path="res://Balls/Fighters/Annie/HALLOWEEN/levactual_halloween.png" id="9_cn85a"]
 [ext_resource type="Texture2D" uid="uid://cpsrifrq7gwcp" path="res://Balls/Fighters/Annie/FILLER/levactual_Filler.png" id="10_l8jtv"]
 [ext_resource type="AudioStream" uid="uid://dyko63dpi2acu" path="res://Sounds/fast-woosh.wav" id="10_pamjf"]
+[ext_resource type="Texture2D" uid="uid://be5q7mkvwa65c" path="res://Balls/Fighters/Annie/SUMMER/levactualSummer.png" id="11_l8jtv"]
 [ext_resource type="Texture2D" uid="uid://nfsqugajo84a" path="res://Balls/Moods/Cautious.png" id="11_pamjf"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_u4bvd"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_ypm3c"]
@@ -191,7 +192,8 @@ script = ExtResource("8_08lhw")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
 "Filler": ExtResource("10_l8jtv"),
-"Halloween": ExtResource("9_cn85a")
+"Halloween": ExtResource("9_cn85a"),
+"Summer": ExtResource("11_l8jtv")
 })
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeviHitbox" unique_id=320938512]

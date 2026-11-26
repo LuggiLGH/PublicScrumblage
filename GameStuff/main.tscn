@@ -28,7 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="22_dnuga"]
 [ext_resource type="PackedScene" uid="uid://be65muxp33jf7" path="res://GameStuff/Halloween_Assets/special.tscn" id="24_uhj3k"]
 
-[sub_resource type="Animation" id="Animation_vrmpd"]
+[sub_resource type="Animation" id="Animation_yoaeh"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -57,29 +57,17 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath(".:size")
+tracks/2/path = NodePath(".:horizontal_alignment")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1500, 350)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath(".:horizontal_alignment")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [1]
 }
 
-[sub_resource type="Animation" id="Animation_8al8y"]
+[sub_resource type="Animation" id="Animation_nfg4c"]
 resource_name = "move"
 length = 1.1333333
 tracks/0/type = "value"
@@ -131,51 +119,10 @@ tracks/3/keys = {
 "values": [1, 1, 0]
 }
 
-[sub_resource type="Animation" id="Animation_b71ns"]
-resource_name = "move"
-length = 1.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3732058, 1.2),
-"transitions": PackedFloat32Array(1, 0.2588164, 1),
-"update": 0,
-"values": [Vector2(0.70797646, 0.70797646), Vector2(0.70797646, 0.70797646), Vector2(0.26, 0.26)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3732058, 1.2),
-"transitions": PackedFloat32Array(1, 0.27739242, 1),
-"update": 0,
-"values": [Vector2(-532, 372), Vector2(-532, 372), Vector2(-709, -32)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:size")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1500, 350)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_nfg4c"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yoaeh"]
 _data = {
-&"RESET": SubResource("Animation_vrmpd"),
-&"move": SubResource("Animation_8al8y"),
-&"move_final": SubResource("Animation_b71ns")
+&"RESET": SubResource("Animation_yoaeh"),
+&"move": SubResource("Animation_nfg4c")
 }
 
 [sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
@@ -299,7 +246,7 @@ layout_mode = 0
 offset_left = -755.0
 offset_top = 228.99997
 offset_right = 745.0
-offset_bottom = 579.0
+offset_bottom = 578.99994
 scale = Vector2(0.6, 0.6)
 pivot_offset = Vector2(750, 175)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -311,9 +258,9 @@ text = "round x"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Arena/BestOfTracker/Round" unique_id=1569161281]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arena/BestOfTracker/Round" unique_id=913961051]
 unique_name_in_owner = true
-libraries/ = SubResource("AnimationLibrary_nfg4c")
+libraries/ = SubResource("AnimationLibrary_yoaeh")
 
 [node name="Background" type="ColorRect" parent="Arena" unique_id=285512867]
 light_mask = 0
