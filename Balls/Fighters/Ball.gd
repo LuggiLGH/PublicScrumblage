@@ -213,6 +213,7 @@ var reviving=false
 signal knocked_down
 
 func revive_sequence():
+	StatusEffectManager.clear_effects_from(self)
 	knocked_down.emit()
 	stat_controller.set_base_stat("Global.Enabled",false)
 	reviving=true
