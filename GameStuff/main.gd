@@ -38,7 +38,8 @@ var p1: Dictionary = {}
 var p2: Dictionary = {}
 
 func loop_pause():
-	if space_to_play:
+	var round = find_child("BestOfTracker").round
+	if space_to_play and round == 1:
 		var loop = true
 		while loop:
 			await get_tree().create_timer(0.1).timeout

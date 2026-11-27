@@ -6,6 +6,8 @@ extends Control
 @onready var round_tracker:RichTextLabel = $Round
 @onready var animation:AnimationPlayer = $Round/AnimationPlayer
 @export var scene: VSBase
+var round = RoundSystem.team_1_score+RoundSystem.team_2_score+1
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visible=main.best_of!=1
@@ -17,7 +19,6 @@ func score_update():
 	team_2_wins.text = str(RoundSystem.team_2_score)
 	
 	await EventManager.round_set
-	var round = RoundSystem.team_1_score+RoundSystem.team_2_score+1
 	if round != scene.best_of:
 		round_tracker.text = "[wave]ROUND "+str(RoundSystem.team_1_score+RoundSystem.team_2_score+1)+"[/wave]"
 	else:
