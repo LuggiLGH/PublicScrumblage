@@ -56,7 +56,7 @@ func _ready():
 	Global.team_fight = true
 
 	$VS.visible = true
-
+	
 	EventManager.won.connect(winner_display)
 
 	setup_players()
@@ -69,12 +69,13 @@ func _ready():
 	if RoundSystem.best_of>1 and RoundSystem.team_1_score>0 or RoundSystem.team_2_score>0:
 		$VS/Left.global_position  += Vector2(-offsetter, 0)
 		$VS/Right.global_position += Vector2(offsetter,  0)
-
+		
 		EventManager.start_music()
 		MusicManager.play_all_layers(1.5)
 		await get_tree().create_timer(1.6).timeout
 	else:
 		await intro_sequence()
+		%AnimationPlayer.play("move")
 	EventManager.start_round()
 
 
