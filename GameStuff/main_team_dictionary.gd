@@ -19,7 +19,7 @@ var ballInfo = {
 	"res://Balls/Fighters/T7/ball_t7.tscn" : "T7",
 	"res://Balls/Fighters/Phil/ball_phil.tscn" : "PHIL",
 	"res://Balls/Fighters/Katie/ball_katie.tscn" : "KATIE",
-	"res://Balls/Fighters/Pootis/ball_pootis.tscn" : "MR.POOTIS",
+	"res://Balls/Fighters/Pootis/ball_pootis.tscn" : "POOTIS",
 	"res://Balls/Fighters/HC8/ball_hc8.tscn" : "HC8",
 	"res://Balls/Fighters/01/ball_01.tscn":"01",
 	"res://Balls/Fighters/Hyla/ball_hyla.tscn":"HYLA",
@@ -34,7 +34,10 @@ var ballInfo = {
 	"res://Balls/Fighters/Raylah/ball_raylah.tscn":"RAYLAH",
 	"res://Balls/Fighters/Orwyn/ball_orwyn.tscn":"ORWYN",
 	"res://Balls/Fighters/Dave/ball_dave.tscn":"DAVE",
-	"res://Balls/Fighters/MAI/ball_mai.tscn":"MAI"
+	"res://Balls/Fighters/MAI/ball_mai.tscn":"MAI",
+	"res://Balls/Fighters/Aonani/ball_aonani.tscn":"AONANI",
+	"res://Balls/Fighters/Xeb/ball_xeb.tscn":"XEBRAX",
+	"res://Balls/Fighters/Dante/ball_dante.tscn":"DANTE",
 	
 }
 
@@ -53,7 +56,7 @@ var colorInfo = {
 	"HIRO":Color("cc2f49ff"),
 	"BETA":Color("619153"),
 	"T7":Color("75ff99"),
-	"MR.POOTIS":Color("980e1aff"),
+	"POOTIS":Color("980e1aff"),
 	"HC8":Color("878787"),
 	"01":Color("6e967d"),
 	"HYLA":Color("75ee84ff"),
@@ -72,6 +75,9 @@ var colorInfo = {
 	"ORWYN":Color("874d6d"),
 	"DAVE":Color("ffe57f"),
 	"MAI":Color("e8271c"),
+	"AONANI":Color("d7b1eb"),
+	"XEBRAX":Color("96664c"),
+	"DANTE":Color("744f9c"),
 }
 
 func get_team_data(b1_name,b2_name):
@@ -629,7 +635,7 @@ var teamData = {
 			},
 		]
 	},
-	["SOMNIA","AONANI"]: {
+	["AONANI","SOMNIA"]: {
 		"team_name" : "DEMON QUEEN",
 		"team_audio" : "res://Sounds/demon queen.wav",
 		"lines": [
@@ -677,7 +683,7 @@ var teamData = {
 	},
 	["POOTIS","MGG"]: {
 		"team_name" : "HEAVY METTLE",
-		"team_audio" : "res://Balls/Fighters/Paprika/heavy mettle.wav",
+		"team_audio" : "res://Sounds/heavy mettle.wav",
 		"lines": [
 			{
 				"line": "\"Fire me.\"",
@@ -704,6 +710,106 @@ var teamData = {
 			{
 				"line": "\"HAhahHA uh you are cold too!\"",
 				"color": "RAYLAH"
+			},
+		]
+	},
+	["MAI","01"]: {
+		"team_name" : "TWO-SHOT",
+		"team_audio" : "res://Sounds/two shot.wav",
+		"lines": [
+			{
+				"line": "\"Want to do a laser show at my next concert?\"",
+				"color": "MAI"
+			},
+			{
+				"line": "\"Don't think that'd be entirely safe...\"",
+				"color": "01"
+			},
+		]
+	},
+	["DAVE","JANE"]: {
+		"team_name" : "RAZORBACK",
+		"team_audio" : "res://Sounds/TeamAudio/razorback.wav",
+		"lines": [
+			{
+				"line": "\"Sick Moves! Let's do it again!\"",
+				"color": "DAVE"
+			},
+			{
+				"line": "\"I think that's enough for me...\"",
+				"color": "JANE"
+			},
+		]
+	},
+	["DANTE","HONES"]: {
+		"team_name" : "VOIDWALKERS",
+		"team_audio" : "res://Sounds/TeamAudio/voidwalkers.wav",
+		"lines": [
+			{
+				"line": "\"The void... do you ever use it to go from place to place, Dante?\"",
+				"color": "HONES"
+			},
+			{
+				"line": "\"Only if I want to get to some places discreetly.\"",
+				"color": "DANTE"
+			},
+			{
+				"line": "\"If you wouldn't mind, I'd like to see if my gem would function in there.\"",
+				"color": "HONES"
+			},
+		]
+	},
+	["HC8","VEE"]: {
+		"team_name" : "RETINA BURNERS",
+		"team_audio" : "res://Sounds/TeamAudio/retina burners.wav",
+		"lines": [
+			{
+				"line": "\"Burn that into your memories!\"",
+				"color": "VEE"
+			},
+			{
+				"line": "\"Committing battle replay to memory...\"",
+				"color": "HC8"
+			},
+			{
+				"line": "\"Not you.\"",
+				"color": "VEE"
+			},
+						{
+				"line": "\"Too late.\"",
+				"color": "HC8"
+			},
+		]
+	},
+	["HOWA","OKINA"]: {
+		"team_name" : "SOULBOUND BLADE",
+		"team_audio" : "res://Sounds/TeamAudio/soulbound blade.wav",
+		"lines": [
+			{
+				"line": "\"Woo! That was a close one.\"",
+				"color": "OKINA"
+			},
+			{
+				"line": "\"Good thing you had help from your 'friend' for this\"",
+				"color": "HOWA"
+			},
+			{
+				"line": "\"Does it matter how we won?\"",
+				"color": "OKINA"
+			},
+		]
+	},
+	["XEBRAX","KATIE"]: {
+		"team_name" : "REDSTONE",
+		"team_audio" : "res://Sounds/TeamAudio/redstone.wav",
+		"lines": [
+			{
+				"line": "\"I mine, you clack!\"",
+				"color": "KATIE"
+			},
+			{
+				"line": "\"Let's Mineclack.\"",
+				"color": "XEBRAX"
 			},
 		]
 	},

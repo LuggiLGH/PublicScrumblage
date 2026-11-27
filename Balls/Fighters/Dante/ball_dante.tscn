@@ -241,7 +241,7 @@ offset_bottom = -103.0
 grid_value = Vector2(0.33103448, -0.9862069)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
-modulate = Color(0.4555684, 0.3111, 0.61, 1)
+modulate = Color(0.45490196, 0.30980393, 0.6117647, 1)
 offset_top = -39.0
 offset_bottom = 38.0
 text = "“Into nothing.”"
