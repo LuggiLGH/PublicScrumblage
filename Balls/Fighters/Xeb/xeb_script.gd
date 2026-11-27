@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		throwing=false
 		var vlist=%Vision.get_overlapping_bodies()
 		for i in vlist:
-			if !i is BallBodyBase or i.team==ball.team or !i.is_in_group("Main") or i.is_in_group("Invisible") or i.is_in_group("Petrified"):
+			if invalid(i):
 				continue
 			if !vision_list.has(i):
 				vision_list[i]=delta*gain_rate
@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 				vision_list[i]+=delta*gain_rate
 		
 		for i in vision_list:
-			if !is_instance_valid(i):
+			if !is_instance_valid(i) or invalid(i):
 				vision_list.erase(i)
 
 				continue
@@ -68,6 +68,8 @@ func _physics_process(delta: float) -> void:
 			var highest=null
 			var highest_val=0
 			for i in vision_list:
+				if invalid(i):
+					continue
 				if vision_list[i]>highest_val:
 					
 					
@@ -86,7 +88,8 @@ func _physics_process(delta: float) -> void:
 		if throwing==false:
 			if ammo_count>0:
 				throw_trident()
-	
+func invalid(i):
+	return !i is BallBodyBase or i.team==ball.team or !i.is_in_group("Main") or i.is_in_group("Invisible") or i.is_in_group("Petrified")
 		
 func throw_trident():
 	%ThrowAnim.play("Throw")
