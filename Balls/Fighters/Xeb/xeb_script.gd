@@ -80,6 +80,9 @@ func _physics_process(delta: float) -> void:
 			var target_dir=ball.global_position.direction_to(highest.global_position).angle()
 			%VRotater.rotation=lerp_angle(%VRotater.rotation,target_dir,(3+10*pow(clampf(highest_val/100.0,0,1),2))*delta)
 	else:
+		if invalid(throw_target):
+			throwing=false
+			return
 		%AimVFX.modulate.a = 0
 		#%VRotater.visible=false
 		var target_dir=ball.global_position.direction_to(throw_target.global_position).angle()
@@ -89,6 +92,8 @@ func _physics_process(delta: float) -> void:
 			if ammo_count>0:
 				throw_trident()
 func invalid(i):
+	if !is_instance_valid(i):
+		return true
 	return !i is BallBodyBase or i.team==ball.team or !i.is_in_group("Main") or i.is_in_group("Invisible") or i.is_in_group("Petrified")
 		
 func throw_trident():
