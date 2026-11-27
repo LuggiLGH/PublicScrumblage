@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cqw467od6pyjl" path="res://Balls/Fighters/Phil/bowling.png" id="6_hfot8"]
 [ext_resource type="Texture2D" uid="uid://b2m0hch4e501u" path="res://Balls/Fighters/Phil/summerbowlingball.png" id="6_sou6i"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_layac"]
+[ext_resource type="Texture2D" uid="uid://b1y2fkggo8sh5" path="res://Balls/Fighters/Phil/Sketch/BowlingBall.png" id="7_sou6i"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="8_layac"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_cyi4i"]
 
@@ -41,7 +42,6 @@ self_knockback = 25.0
 [node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
 script = ExtResource("5_7cwv8")
 ball = NodePath("..")
-hitstop = 0.05
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_ymfyx")]
 ball = NodePath("..")
@@ -55,6 +55,7 @@ hurt_switch = false
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_hfot8")
 dict_skin = Dictionary[String, Texture]({
+"Sketch": ExtResource("7_sou6i"),
 "Summer": ExtResource("6_sou6i")
 })
 

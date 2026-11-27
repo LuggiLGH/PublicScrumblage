@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_trsip"]
 [ext_resource type="Texture2D" uid="uid://btmsrrfvlng30" path="res://Balls/Fighters/Phil/Halloween/halloweenIdle.png" id="11_wls71"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="12_orr1p"]
+[ext_resource type="Texture2D" uid="uid://fe1k63nnbyup" path="res://Balls/Fighters/Phil/Sketch/Phil.png" id="12_yifq8"]
 [ext_resource type="Texture2D" uid="uid://d3embqrkiq4qd" path="res://Balls/Fighters/Phil/summerthink.png" id="13_f2aqs"]
 [ext_resource type="Texture2D" uid="uid://cqw467od6pyjl" path="res://Balls/Fighters/Phil/bowling.png" id="15_rem26"]
 [ext_resource type="Texture2D" uid="uid://cdh1rvqc03uhu" path="res://Balls/Fighters/Phil/Halloween/halloweenthink.png" id="15_yifq8"]
@@ -106,6 +107,7 @@ ball = NodePath("..")
 texture = ExtResource("6_orr1p")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("11_wls71"),
+"Sketch": ExtResource("12_yifq8"),
 "Summer": ExtResource("10_gop1c")
 })
 
@@ -117,6 +119,7 @@ texture = ExtResource("11_meupe")
 script = ExtResource("11_trsip")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("15_yifq8"),
+"Sketch": ExtResource("12_yifq8"),
 "Summer": ExtResource("13_f2aqs")
 })
 
@@ -127,13 +130,15 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_d1dow")
 script = ExtResource("11_trsip")
 dict_skin = Dictionary[String, Texture]({
-"Halloween": ExtResource("17_x8fqv")
+"Halloween": ExtResource("17_x8fqv"),
+"Sketch": ExtResource("12_yifq8")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("10_jnfyr")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("17_x8fqv"),
+"Sketch": ExtResource("12_yifq8"),
 "Summer": ExtResource("16_f2aqs")
 })
 

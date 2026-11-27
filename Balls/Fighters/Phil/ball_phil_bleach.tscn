@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://o08t61x8je3g" path="res://Balls/Fighters/Phil/bleach.png" id="5_jivgf"]
 [ext_resource type="Texture2D" uid="uid://tmv78p6y025b" path="res://Balls/Fighters/Phil/summerdetergent.png" id="6_icwem"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="6_jivgf"]
+[ext_resource type="Texture2D" uid="uid://va864wwwhpqp" path="res://Balls/Fighters/Phil/Sketch/Bleach.png" id="8_rvr8t"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -52,6 +53,7 @@ position = Vector2(5.900009, -9.350006)
 [node name="Default" parent="Visuals2/Default" index="0" unique_id=550018196]
 texture = ExtResource("5_jivgf")
 dict_skin = Dictionary[String, Texture]({
+"Sketch": ExtResource("8_rvr8t"),
 "Summer": ExtResource("6_icwem")
 })
 

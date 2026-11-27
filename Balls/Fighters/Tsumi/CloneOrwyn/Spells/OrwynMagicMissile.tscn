@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://78wtvvudspqk"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_hop43"]
+[ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="2_w2ueq"]
+[ext_resource type="Script" uid="uid://bfo5nobpb8uge" path="res://Balls/Fighters/Tsumi/CloneOrwyn/Spells/mm_script.gd" id="3_aix4y"]
+[ext_resource type="Script" uid="uid://ci237dq3f71h3" path="res://Balls/Components/movement_seek.gd" id="4_4ynir"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_romdo"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_8iju5"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="7_lsduh"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="Curve" id="Curve_jdf4s"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1.1767339), 0.0, 0.0, 0, 0, Vector2(0.3043478, 0.53243864), 0.0, 0.0, 0, 0, Vector2(0.65217394, 0.78299785), 0.0, 0.0, 0, 0, Vector2(1, 0), -5.882922, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_rbbwg"]
+offsets = PackedFloat32Array(0, 0.26953125, 0.55078125, 0.80859375, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.69264066, 0.32691446, 0.7618388, 0.8235294, 0.8086041, 0.5041384, 0.81123143, 0.7099769, 0.88572663, 0.70646536, 0.8864837, 0.65234375, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_o3jgx"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1.4272932), 0.0, 0.0, 0, 0, Vector2(0.310559, 0.7293066), 0.0, 0.0, 0, 0, Vector2(0.6335404, 1.1230426), 0.0, 0.0, 0, 0, Vector2(1, 0), -5.882922, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_o3jgx"]
+offsets = PackedFloat32Array(0, 0.47265625, 0.80078125, 1)
+colors = PackedColorArray(0.9402084, 0.8696611, 0.9390519, 1, 1, 1, 1, 0.8973721, 1, 1, 1, 0.66796875, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0mkl"]
+radius = 21.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 22.022715
+
+[node name="OrwynMM" type="RigidBody2D" unique_id=1936899489]
+z_index = -1
+collision_layer = 6
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_hop43")
+groups = Array[String](["Projectile"])
+velocity = 550.0
+bounce_speed_boost = 0.0
+ball_collide = false
+wall_collide = false
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=561384601]
+texture = ExtResource("2_w2ueq")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 35.0
+scale_amount_min = 0.08
+scale_amount_max = 0.11
+scale_amount_curve = SubResource("Curve_jdf4s")
+color_ramp = SubResource("Gradient_rbbwg")
+
+[node name="CpuMain" type="CPUParticles2D" parent="." unique_id=1669506489]
+amount = 5
+texture = ExtResource("2_w2ueq")
+lifetime = 0.3
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 50.0
+scale_amount_min = 0.08
+scale_amount_max = 0.11
+scale_amount_curve = SubResource("Curve_o3jgx")
+color_ramp = SubResource("Gradient_o3jgx")
+
+[node name="MMScript" type="Node" parent="." unique_id=12117130]
+script = ExtResource("3_aix4y")
+
+[node name="AutoAimer" type="Node" parent="MMScript" unique_id=578231984]
+script = ExtResource("4_4ynir")
+enabled = true
+
+[node name="BulletHitbox" parent="." unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("5_romdo")]
+collision_layer = 2
+collision_mask = 64
+ball = NodePath("..")
+
+[node name="FireballHitProjectile" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_8iju5")
+ball = NodePath("../..")
+id = "ORWYNMM"
+damage = 2.0
+directional_strength = 0.85
+self_knockback = 0.0
+crit_chance = 0.0
+hitstop_scale = 0.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
+shape = SubResource("CircleShape2D_d0mkl")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="BulletHitbox" unique_id=968759462 node_paths=PackedStringArray("ball")]
+script = ExtResource("7_lsduh")
+ball = NodePath("../..")
+ignore_clash = true
+ignorable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
+shape = SubResource("CircleShape2D_75wk7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="BulletHitbox" to="BulletHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="BulletHitbox" to="BulletHitbox" method="_on_body_exited"]
