@@ -688,6 +688,7 @@ text = "DexterKW"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("8_awuvj")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("15_f2ek0"),
 "Filler": ExtResource("13_qwe7u"),
 "Halloween": ExtResource("11_omp0v")
 })
