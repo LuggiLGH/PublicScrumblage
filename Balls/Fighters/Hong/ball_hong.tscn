@@ -79,7 +79,7 @@
 [ext_resource type="Texture2D" uid="uid://6wxr3sx102a" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/KNIGHT BAT.png" id="64_oo462"]
 [ext_resource type="Texture2D" uid="uid://cs62t6tkva3pc" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/HONG KNIGHT THEORY.png" id="67_imq72"]
 [ext_resource type="PackedScene" uid="uid://bswgwnt11dnq2" path="res://Balls/Components/VSAfter.tscn" id="72_hvugw"]
-[ext_resource type="Script" uid="uid://d1k4qwsia8nrh" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/win_quote_swapper.gd" id="72_xmg7b"]
+[ext_resource type="Script" uid="uid://d1k4qwsia8nrh" path="res://Balls/Components/win_quote_swapper.gd" id="79_xqlpb"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -814,7 +814,7 @@ grid_value = Vector2(0, 1.0068965)
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069 node_paths=PackedStringArray("ball")]
 self_modulate = Color(0.8901961, 0.12156863, 0.23921569, 1)
 text = "“Come get s’more once you’ve trained a little, punk!”"
-script = ExtResource("72_xmg7b")
+script = ExtResource("79_xqlpb")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, String]({
 "Christmas": "\"ALL YOUR THEORIES ARE WRONG\""

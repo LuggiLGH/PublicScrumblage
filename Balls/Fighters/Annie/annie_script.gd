@@ -16,6 +16,7 @@ var leviathan_level:int=1:
 		leviathan_level=val
 		%EchoCount.text = str(int(floor(leviathan_level)))
 		
+@onready var quote: Label = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description"
 
 ## [READY FUNCTION] //////////////////////////////////////////////////////////
 func _ready():
@@ -27,6 +28,7 @@ func _ready():
 	looper.trigger.connect(fire_ball)
 	%MeterAutogain.meter_full.connect(summon_him_now)
 	looper_levi.trigger.connect(here_he_comes)
+	quote.add_special_quote("Christmas", "HongBall", "\"Dude, I can't believe you're the Knight.\"")
 
 ## [SUMMON MUSICAL NOTES] //////////////////////////////////////////////////////////
 
