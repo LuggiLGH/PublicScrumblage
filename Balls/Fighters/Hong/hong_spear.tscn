@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://ber3eknudy7x8" path="res://Balls/Fighters/Hong/spears.png" id="5_c8ewy"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_4ultx"]
 [ext_resource type="Texture2D" uid="uid://pvglxjfvbd8i" path="res://Balls/Fighters/Hong/summer_spears.png" id="9_orh73"]
-[ext_resource type="Texture2D" uid="uid://bj8a7f0s7lbjj" path="res://Balls/Fighters/Hong/Butcher/Fillerspears.png" id="10_orh73"]
+[ext_resource type="Texture2D" uid="uid://b4vkd3t7kxlsu" path="res://Balls/Fighters/Hong/Butcher/Fillerspears.png" id="10_orh73"]
+[ext_resource type="Texture2D" uid="uid://dxhdchprdegsh" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/KNIGHT SWORDS.png" id="11_k81s6"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -102,6 +103,7 @@ texture = ExtResource("5_c8ewy")
 script = ExtResource("8_4ultx")
 ball = NodePath("../../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("11_k81s6"),
 "Filler": ExtResource("10_orh73"),
 "Summer": ExtResource("9_orh73")
 })

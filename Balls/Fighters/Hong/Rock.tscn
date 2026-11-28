@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_g870x"]
 [ext_resource type="Texture2D" uid="uid://dq8iva06pm6jx" path="res://Balls/Fighters/Hong/RockOutline.png" id="5_ngio3"]
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="7_18mf3"]
+[ext_resource type="Texture2D" uid="uid://bls6q0h16v1n" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/papThrown.png" id="7_dsa5w"]
 [ext_resource type="Texture2D" uid="uid://cau4dc5ghxobd" path="res://Balls/Fighters/Hong/Rock.png" id="7_f0rrs"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_anmf2"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="8_nudhc"]
@@ -174,6 +175,7 @@ color_ramp = SubResource("Gradient_anmf2")
 script = ExtResource("3_f8tca")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("7_dsa5w"),
 "Filler": ExtResource("4_058sl"),
 "Halloween": ExtResource("11_kuiil"),
 "Summer": ExtResource("9_pkqrw")
@@ -207,6 +209,7 @@ texture = ExtResource("7_f0rrs")
 script = ExtResource("8_anmf2")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("7_dsa5w"),
 "Filler": ExtResource("4_058sl"),
 "Halloween": ExtResource("11_kuiil"),
 "Summer": ExtResource("9_pkqrw")

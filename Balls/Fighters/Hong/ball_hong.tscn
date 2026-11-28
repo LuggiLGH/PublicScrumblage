@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://es2ijuohuw84" path="res://Balls/Fighters/Hong/Butcher/hong_fillerball.png" id="13_qwe7u"]
 [ext_resource type="Texture2D" uid="uid://c4e6e0ifrmt45" path="res://Balls/Fighters/Hong/hong_summer_assetts_3_3.png" id="15_54wu0"]
 [ext_resource type="Texture2D" uid="uid://ftqutwl5roq6" path="res://Balls/Fighters/Hong/Halloween/hong_halloween_ball_hair_highlight1.png" id="15_cec7l"]
+[ext_resource type="Texture2D" uid="uid://cm7xso7awgm44" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/HONG KNIGHT THEORY BALL.png" id="15_f2ek0"]
 [ext_resource type="Texture2D" uid="uid://qkcjnyrsnhq0" path="res://Balls/Fighters/Hong/odachy.png" id="16_cgni5"]
 [ext_resource type="Texture2D" uid="uid://sfyggw05kwf7" path="res://Balls/Fighters/Hong/hong_summer_assetts_2_3.png" id="16_rg7b5"]
 [ext_resource type="Texture2D" uid="uid://c0ui5q8o8th23" path="res://Balls/Fighters/Hong/hong_summer_assetts_3_4.png" id="17_rg7b5"]
@@ -37,11 +38,13 @@
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_6emqi"]
 [ext_resource type="Texture2D" uid="uid://cw44ysaaqv6od" path="res://Balls/Fighters/Hong/Halloween/hong_halloween_ball_hurt.png" id="20_45k1n"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="20_ro0go"]
+[ext_resource type="Texture2D" uid="uid://bqb6rm8vaifp6" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/HONG KNIGHT HORNS.png" id="20_xmg7b"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="21_1tf1u"]
 [ext_resource type="AudioStream" uid="uid://br3fu3hfitkiv" path="res://Balls/Fighters/Hong/name_hong.wav" id="21_iacc6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="22_511fm"]
 [ext_resource type="Texture2D" uid="uid://cau4dc5ghxobd" path="res://Balls/Fighters/Hong/Rock.png" id="22_jf8dn"]
 [ext_resource type="Texture2D" uid="uid://4hg1rqm3xxq" path="res://Balls/Fighters/Hong/Halloween/hong_halloween_ball_hair_highlight2.png" id="23_cnyhu"]
+[ext_resource type="Texture2D" uid="uid://y3dhacokfdsr" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/HONG KNIGHT THEORY BALL ROARING.png" id="24_hvugw"]
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="24_kggl3"]
 [ext_resource type="Texture2D" uid="uid://dpgo03r5qh3p5" path="res://Balls/Fighters/Hong/Butcher/hong_fillerball_install.png" id="25_r7ldh"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="26_1tf1u"]
@@ -50,6 +53,7 @@
 [ext_resource type="Texture2D" uid="uid://v5gj3shhm8o4" path="res://Balls/Fighters/Hong/summer_odachiunsheathed.png" id="26_fuv3a"]
 [ext_resource type="Texture2D" uid="uid://ck804pl8pd5xr" path="res://Balls/Fighters/Hong/cool_awesome_swap_star.png" id="28_oltda"]
 [ext_resource type="Texture2D" uid="uid://dso5wxiaj3ges" path="res://Balls/Fighters/Hong/summer_hong_naginata.png" id="28_wtyap"]
+[ext_resource type="Texture2D" uid="uid://di40ivpj1ild4" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/HONG KNIGHT THEORY BALL HURT.png" id="30_i4rah"]
 [ext_resource type="Texture2D" uid="uid://bskxj3h5jpg01" path="res://Balls/Fighters/Hong/summer_HongKanobo.png" id="30_wtyap"]
 [ext_resource type="Texture2D" uid="uid://dd42tg2akwwwx" path="res://Balls/Fighters/Hong/hong_lifeguard_vsart.png" id="31_jf8dn"]
 [ext_resource type="Texture2D" uid="uid://bxm4k0m4adheq" path="res://Balls/Fighters/Hong/Halloween/scissor_blade_odachi.png" id="35_cnyhu"]
@@ -58,15 +62,23 @@
 [ext_resource type="Texture2D" uid="uid://bsv14gse4y5mp" path="res://Balls/Fighters/Hong/Butcher/Fillerodachisheathed.png" id="39_c6f16"]
 [ext_resource type="Texture2D" uid="uid://cbpkk15nedh2w" path="res://Balls/Fighters/Hong/Butcher/Fillerodachy.png" id="42_gav6a"]
 [ext_resource type="Texture2D" uid="uid://bsvk51okbn45e" path="res://Balls/Fighters/Hong/Halloween/scissor_blade_kanabo.png" id="42_lsabo"]
+[ext_resource type="Texture2D" uid="uid://w3ft2xo3ed66" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/BLACK KNIFE.png" id="45_vpyll"]
 [ext_resource type="Texture2D" uid="uid://mpgpdpukjcat" path="res://Balls/Fighters/Hong/Butcher/FIllerNaginata.png" id="47_kw8k7"]
+[ext_resource type="Texture2D" uid="uid://4pev15wemvd6" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/BLACK KNIFE SPIN.png" id="49_qb0w2"]
 [ext_resource type="Texture2D" uid="uid://cvl84nn30tgp4" path="res://Balls/Fighters/Hong/HongKanobo.png" id="49_r7ldh"]
 [ext_resource type="Texture2D" uid="uid://b1867n1i212l7" path="res://Balls/Fighters/Hong/Butcher/FillerRock.png" id="50_ldeww"]
 [ext_resource type="Texture2D" uid="uid://3c80lkc45jrw" path="res://Balls/Fighters/Hong/summer_Rock.png" id="51_imq72"]
 [ext_resource type="Texture2D" uid="uid://bc5v3immkeust" path="res://Balls/Fighters/Hong/Butcher/FillerKanobo.png" id="51_ldeww"]
 [ext_resource type="Texture2D" uid="uid://c2ct7t8qu1dbc" path="res://Balls/Fighters/Hong/Halloween/mako_ball.png" id="52_eaesg"]
 [ext_resource type="Texture2D" uid="uid://ctdwvt4w73403" path="res://Balls/Fighters/Hong/Halloween/hong_halloween_ryuko.png" id="52_oc4ko"]
+[ext_resource type="Texture2D" uid="uid://bcprxxaojxssk" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/KNIGHT NAGINATA.png" id="55_xqlpb"]
 [ext_resource type="Texture2D" uid="uid://bjxywp5pd8gva" path="res://Balls/Fighters/Hong/hong_vsart_v2.png" id="60_c6f16"]
+[ext_resource type="Texture2D" uid="uid://cxm6yrdqe5ybe" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/PAPYRUS KNIGHT THEORY.png" id="60_qb0w2"]
 [ext_resource type="Texture2D" uid="uid://drjdbvvr3121q" path="res://Balls/Fighters/Hong/Butcher/hong_yi_xi_vs_art.png" id="61_qwe7u"]
+[ext_resource type="Texture2D" uid="uid://6wxr3sx102a" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/KNIGHT BAT.png" id="64_oo462"]
+[ext_resource type="Texture2D" uid="uid://cs62t6tkva3pc" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/HONG KNIGHT THEORY.png" id="67_imq72"]
+[ext_resource type="PackedScene" uid="uid://bswgwnt11dnq2" path="res://Balls/Components/VSAfter.tscn" id="72_hvugw"]
+[ext_resource type="Script" uid="uid://d1k4qwsia8nrh" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/win_quote_swapper.gd" id="72_xmg7b"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -213,6 +225,7 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("8_awuvj")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("15_f2ek0"),
 "Filler": ExtResource("13_qwe7u"),
 "Halloween": ExtResource("11_omp0v"),
 "Summer": ExtResource("10_fowvx")
@@ -240,6 +253,16 @@ script = ExtResource("11_e1ktj")
 skin_name = "Halloween"
 ball = NodePath("../../../..")
 
+[node name="Horns" type="Sprite2D" parent="Visuals/Default/Default" index="3" unique_id=1373229711 node_paths=PackedStringArray("ball")]
+visible = false
+light_mask = 2
+visibility_layer = 2
+position = Vector2(0, -1.8181818)
+texture = ExtResource("20_xmg7b")
+script = ExtResource("11_e1ktj")
+skin_name = "Christmas"
+ball = NodePath("../../../..")
+
 [node name="Install" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=178354306]
 unique_name_in_owner = true
 visible = false
@@ -248,6 +271,7 @@ texture = ExtResource("8_4b6f1")
 script = ExtResource("10_jf8dn")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("24_hvugw"),
 "Filler": ExtResource("25_r7ldh"),
 "Halloween": ExtResource("18_45k1n"),
 "Summer": ExtResource("11_qgf6t")
@@ -261,9 +285,20 @@ script = ExtResource("11_e1ktj")
 skin_name = "Halloween"
 ball = NodePath("../../../..")
 
+[node name="Horns2" type="Sprite2D" parent="Visuals/Default/Install" unique_id=1074070794 node_paths=PackedStringArray("ball")]
+visible = false
+light_mask = 2
+visibility_layer = 2
+position = Vector2(0, -1.8181818)
+texture = ExtResource("20_xmg7b")
+script = ExtResource("11_e1ktj")
+skin_name = "Christmas"
+ball = NodePath("../../../..")
+
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("12_4b6f1")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("30_i4rah"),
 "Filler": ExtResource("26_c6f16"),
 "Halloween": ExtResource("20_45k1n"),
 "Summer": ExtResource("16_rg7b5")
@@ -291,6 +326,16 @@ script = ExtResource("11_e1ktj")
 skin_name = "Halloween"
 ball = NodePath("../../../..")
 
+[node name="Horns3" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="3" unique_id=1476894632 node_paths=PackedStringArray("ball")]
+visible = false
+light_mask = 2
+visibility_layer = 2
+position = Vector2(-0.39176285, -1.8181815)
+texture = ExtResource("20_xmg7b")
+script = ExtResource("11_e1ktj")
+skin_name = "Christmas"
+ball = NodePath("../../../..")
+
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
 
@@ -304,6 +349,7 @@ texture = ExtResource("6_ph3u6")
 script = ExtResource("26_e1ktj")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": null,
 "Filler": null,
 "Halloween": null
 })
@@ -317,6 +363,7 @@ texture = ExtResource("11_511fm")
 script = ExtResource("26_e1ktj")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": null,
 "Filler": null,
 "Halloween": null
 })
@@ -372,6 +419,7 @@ texture = ExtResource("6_ph3u6")
 script = ExtResource("26_e1ktj")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("45_vpyll"),
 "Filler": ExtResource("39_c6f16"),
 "Halloween": ExtResource("35_cnyhu")
 })
@@ -411,6 +459,7 @@ texture = ExtResource("16_cgni5")
 script = ExtResource("26_e1ktj")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("49_qb0w2"),
 "Filler": ExtResource("42_gav6a"),
 "Halloween": ExtResource("37_wcg35"),
 "Summer": null
@@ -477,6 +526,7 @@ texture = ExtResource("7_511fm")
 script = ExtResource("26_e1ktj")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("55_xqlpb"),
 "Filler": ExtResource("47_kw8k7"),
 "Halloween": ExtResource("38_lsabo"),
 "Summer": ExtResource("28_wtyap")
@@ -543,6 +593,7 @@ color_ramp = SubResource("Gradient_68erk")
 script = ExtResource("3_1w6dt")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("60_qb0w2"),
 "Filler": ExtResource("50_ldeww"),
 "Halloween": ExtResource("52_eaesg"),
 "Summer": ExtResource("51_imq72")
@@ -589,6 +640,7 @@ texture = ExtResource("49_r7ldh")
 script = ExtResource("26_e1ktj")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("64_oo462"),
 "Filler": ExtResource("51_ldeww"),
 "Halloween": ExtResource("42_lsabo"),
 "Summer": ExtResource("30_wtyap")
@@ -665,6 +717,7 @@ offset_bottom = 5.0
 name_sound = ExtResource("21_iacc6")
 name_text = "Hong"
 splasharts = {
+"Christmas": NodePath("TextureRect5"),
 "Default": NodePath("TextureRect"),
 "Filler": NodePath("TextureRect4"),
 "Halloween": NodePath("TextureRect3"),
@@ -718,6 +771,25 @@ texture = ExtResource("61_qwe7u")
 expand_mode = 4
 stretch_mode = 4
 
+[node name="TextureRect5" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="4" unique_id=732633223]
+visible = false
+light_mask = 1024
+layout_mode = 0
+offset_left = -458.0
+offset_top = -441.0
+offset_right = 423.06714
+offset_bottom = 857.26245
+scale = Vector2(1.1225024, 1.1225024)
+texture = ExtResource("67_imq72")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect5" unique_id=561303567 instance=ExtResource("72_hvugw")]
+position = Vector2(440.979, 617.37067)
+scale = Vector2(0.8790844, 0.8790844)
+amount = 4
+texture = ExtResource("67_imq72")
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.12156862, 0.12156862, 0.92941177, 1)
 grid_value = Vector2(0, 1.0068965)
@@ -727,9 +799,17 @@ offset_top = 146.0
 offset_bottom = 186.0
 grid_value = Vector2(0, 1.0068965)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069 node_paths=PackedStringArray("ball")]
 self_modulate = Color(0.8901961, 0.12156863, 0.23921569, 1)
 text = "“Come get s’more once you’ve trained a little, punk!”"
+script = ExtResource("72_xmg7b")
+ball = NodePath("../../../../..")
+dict_skin = Dictionary[String, String]({
+"Christmas": "\"ALL YOUR THEORIES ARE WRONG\""
+})
+skin_override = Dictionary[String, bool]({
+"Christmas": false
+})
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2077704234]
 emitting = false
