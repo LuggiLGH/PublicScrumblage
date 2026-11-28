@@ -56,9 +56,15 @@ func kiss(b:BallBodyBase):
 		kiss_sprite.position=offset
 		kiss_sprite.rotation = deg_to_rad(randf_range(-25, 25))
 	
+	## PHIL
 	if b.scene_file_path=="res://Balls/Fighters/Phil/ball_phil.tscn":
 		b.data_transfer.emit({"ID":"KISSED"})
 		kiss_sprite.position=Vector2(50,40)
+	
+	## HANATE
+	if b.scene_file_path=="res://Balls/Fighters/Hanate/ball_hanate.tscn":
+		b.data_transfer.emit({"ID":"KISSED"})
+	
 	await HitstopManager.resume
 	
 	default.set_visual("Default")

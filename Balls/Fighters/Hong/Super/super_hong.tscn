@@ -702,11 +702,14 @@ position = Vector2(-277.73975, 405.97952)
 scale = Vector2(0.9956522, 0.9956522)
 texture = ExtResource("44_kvlg7")
 
-[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
+[node name="AlignmentChart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1935891313]
+visible = false
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" index="0" unique_id=858608945]
 modulate = Color(0.24140316, 0.18259214, 0.8050261, 1)
 grid_value = Vector2(0.0068965517, 0.9862069)
 
-[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" index="5" unique_id=2127130666]
 offset_left = 1.0
 offset_top = 143.0
 offset_right = 41.0

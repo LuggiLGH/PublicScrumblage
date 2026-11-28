@@ -68,7 +68,6 @@ func hit_process(data):
 			creator_script.echo_hit(victim.get_value_scale())
 			StatusEffectManager.set_effect(ball.creator_ball,victim,"SLEEPING",1.2)
 	
-		
 
 func delete():
 	ball.queue_free()

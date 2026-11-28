@@ -9,21 +9,19 @@
 [ext_resource type="Texture2D" uid="uid://tdvgsv7ud0tb" path="res://Balls/Fighters/Annie/FILLER/particle3_Filler.png" id="5_iwhil"]
 [ext_resource type="Script" uid="uid://dojwd71lh75nh" path="res://Balls/Fighters/Annie/NOTES/Note_script.gd" id="5_q0kau"]
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_dveci"]
-[ext_resource type="Texture2D" uid="uid://balcxc7bl01mq" path="res://Balls/Fighters/Annie/HALLOWEEN/particle2_halloween.png" id="7_2jmr0"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="7_3h8cn"]
 [ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="8_ls6xt"]
-[ext_resource type="Texture2D" uid="uid://cmujs2ap8h5p2" path="res://Balls/Fighters/Annie/FILLER/particle2_Filler.png" id="8_md8bi"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="8_p42u0"]
 [ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="9_i3w52"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="11_gl1dj"]
 [ext_resource type="Texture2D" uid="uid://4to2chtdk7bt" path="res://Balls/Fighters/Annie/NOTES/musicnote1.png" id="12_qo4jv"]
 [ext_resource type="Texture2D" uid="uid://rdhxe1ljbwsi" path="res://Balls/Fighters/Annie/NOTES/echo.png" id="14_qm834"]
 [ext_resource type="Texture2D" uid="uid://bh2m8s3bs5y43" path="res://Balls/Fighters/Annie/NOTES/musicnote2.png" id="19_1mbo8"]
+[ext_resource type="Texture2D" uid="uid://cb5kuaw5r3y3t" path="res://Balls/Fighters/Annie/CHRISTMAS/maus.png" id="20_gl1dj"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="20_nsgl8"]
 [ext_resource type="Texture2D" uid="uid://bisd2vnajvtd" path="res://Balls/Fighters/Annie/HALLOWEEN/musicnote2_halloween.png" id="21_5w2x1"]
 [ext_resource type="Texture2D" uid="uid://buekclpqj7u70" path="res://Balls/Fighters/Annie/SUMMER/BeachBall1.png" id="21_p5hse"]
 [ext_resource type="Texture2D" uid="uid://2p55t4ymgmjr" path="res://Balls/Fighters/Annie/FILLER/musicnote1_Filler.png" id="22_ay51g"]
-[ext_resource type="Texture2D" uid="uid://cs8uwwgdl2bf5" path="res://Balls/Fighters/Annie/SUMMER/BeachBall2.png" id="23_xjb5n"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -162,7 +160,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Scaler/NoteHitbox/Note2:rotation")
+tracks/10/path = NodePath("Scaler/NoteHitbox:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -298,15 +296,16 @@ tracks/9/keys = {
 
 [sub_resource type="Animation" id="Animation_ls6xt"]
 resource_name = "spinn"
+length = 2.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Scaler/NoteHitbox/Note2:rotation")
+tracks/0/path = NodePath("Scaler/NoteHitbox:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 6.283185307179586]
@@ -374,6 +373,7 @@ scale_amount_curve = SubResource("Curve_xjb5n")
 script = ExtResource("3_ymvi4")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": null,
 "Filler": ExtResource("5_iwhil"),
 "Halloween": ExtResource("4_li7in"),
 "Summer": null
@@ -402,8 +402,9 @@ scale_amount_curve = SubResource("Curve_xjb5n")
 script = ExtResource("3_ymvi4")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("8_md8bi"),
-"Halloween": ExtResource("7_2jmr0"),
+"Christmas": null,
+"Filler": ExtResource("5_iwhil"),
+"Halloween": ExtResource("4_li7in"),
 "Summer": null
 })
 
@@ -429,13 +430,15 @@ scale_amount_curve = SubResource("Curve_xjb5n")
 script = ExtResource("3_ymvi4")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
-"Filler": ExtResource("8_md8bi"),
-"Halloween": ExtResource("7_2jmr0"),
+"Christmas": null,
+"Filler": ExtResource("5_iwhil"),
+"Halloween": ExtResource("4_li7in"),
 "Summer": null
 })
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1345994385]
 libraries/ = SubResource("AnimationLibrary_q0kau")
+autoplay = &"spinn"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=562534566]
 scale = Vector2(0.09431729, 0.095325604)
@@ -478,6 +481,7 @@ texture = ExtResource("19_1mbo8")
 script = ExtResource("20_nsgl8")
 ball = NodePath("../../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("20_gl1dj"),
 "Filler": ExtResource("22_ay51g"),
 "Halloween": ExtResource("21_5w2x1"),
 "Summer": ExtResource("21_p5hse")
@@ -486,14 +490,16 @@ dict_skin = Dictionary[String, Texture]({
 [node name="Note2" type="Sprite2D" parent="Scaler/NoteHitbox" unique_id=1348324416 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
 visible = false
+rotation = 5.842948
 scale = Vector2(0.476, 0.476)
 texture = ExtResource("12_qo4jv")
 script = ExtResource("20_nsgl8")
 ball = NodePath("../../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("20_gl1dj"),
 "Filler": ExtResource("22_ay51g"),
 "Halloween": ExtResource("21_5w2x1"),
-"Summer": ExtResource("23_xjb5n")
+"Summer": ExtResource("21_p5hse")
 })
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/NoteHitbox" unique_id=188002948]

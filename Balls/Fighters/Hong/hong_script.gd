@@ -51,6 +51,7 @@ func clashed(area):
 var install_sfx="res://Balls/Fighters/Hong/RADIO.mp3"
 var life_liber_sfx ="res://Balls/Fighters/Hong/Halloween/LIFE FIBER SYNCHRONIZE!.mp3"
 var vanity_sfx = "res://Balls/Fighters/Hong/Butcher/fillervanity.wav"
+var knight_sfx = "res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/snd_knightroar.wav"
 
 func check_s(data):
 	if data.get("ID","")!="UPDATE_COMBO":
@@ -64,6 +65,9 @@ func check_s(data):
 			elif ball.skin == "Filler":
 				EventManager.special_move(ball,load("res://Balls/Fighters/Hong/Butcher/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
 				SoundQueue.play(vanity_sfx,1.0,1.0)
+			elif ball.skin == "Christmas":
+				EventManager.special_move(ball,load("res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/ALL YOUR THEORIES ARE WRONG.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
+				SoundQueue.play(knight_sfx,1.0,1.5)
 			else:
 				EventManager.special_move(ball,load("res://Balls/Fighters/Hong/DAEMON_INSTALL.png"),"res://Sounds/roblox-game-type-rocket-sound-fx_A#_minor.wav")
 				SoundQueue.play(install_sfx,1.0,0.6)

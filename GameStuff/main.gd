@@ -67,6 +67,7 @@ func _ready():
 		
 		EventManager.start_music()
 		MusicManager.play_all_layers(1.5)
+		
 		await get_tree().create_timer(1.6).timeout
 	else:
 		await intro_sequence()
@@ -130,6 +131,9 @@ func setup_names(arts):
 
 	$VS/Left/SplashName.text = arts[0].name_text.to_upper()
 	$VS/Right/SplashName.text = arts[1].name_text.to_upper()
+	
+	p1["SFX_NAME"] = arts[0].name_sound
+	p2["SFX_NAME"] = arts[1].name_sound
 
 
 func setup_quotes():
@@ -163,8 +167,6 @@ func intro_sequence():
 		arts[1].alignment_chart.visual_effect()
 		
 	if arts.size() >= 2:
-		p1["SFX_NAME"] = arts[0].name_sound
-		p2["SFX_NAME"] = arts[1].name_sound
 		await sound_names()
 
 
@@ -266,7 +268,8 @@ func is_p2_winner(winner):
 
 
 func winner_audio(p):
-	
+	if !RoundSystem.win_con_met():
+		return
 	audio_stream_player.stream = p["SFX_NAME"]
 	audio_stream_player.play()
 
