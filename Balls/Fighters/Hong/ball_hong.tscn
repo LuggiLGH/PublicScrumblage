@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_511fm"]
 [ext_resource type="Texture2D" uid="uid://dk8l3jksx36p4" path="res://Balls/Fighters/Hong/Hong.png" id="8_awuvj"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_n0d36"]
+[ext_resource type="Script" uid="uid://bu6qodykm7i7h" path="res://Balls/Components/generic_after_imager_hider.gd" id="9_xqlpb"]
 [ext_resource type="Texture2D" uid="uid://cjlbvpq65uo4w" path="res://Balls/Fighters/Hong/hong_summer_assetts_3_2.png" id="10_ek1x4"]
 [ext_resource type="Texture2D" uid="uid://coqi11kj6uqx1" path="res://Balls/Fighters/Hong/hong_summer_assetts_2_2.png" id="10_fowvx"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="10_jf8dn"]
@@ -162,6 +163,7 @@ color_ramp = SubResource("Gradient_1tf1u")
 script = ExtResource("3_1w6dt")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("24_hvugw"),
 "Filler": ExtResource("25_r7ldh")
 })
 
@@ -184,6 +186,7 @@ color_ramp = SubResource("Gradient_1tf1u")
 script = ExtResource("3_1w6dt")
 ball = NodePath("..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("24_hvugw"),
 "Filler": ExtResource("25_r7ldh")
 })
 
@@ -211,6 +214,14 @@ active = false
 ball = NodePath("../..")
 visual = NodePath("../../Visuals")
 delay = 0.01
+
+[node name="AfterImagerHider" type="Node" parent="HongScript" unique_id=159493190 node_paths=PackedStringArray("ball", "visual")]
+script = ExtResource("9_xqlpb")
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
+delay = 0.05
+shrink_scale = 0.9
+starting_a = 0.5
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_g2d6p")

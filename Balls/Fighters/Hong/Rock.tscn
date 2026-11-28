@@ -197,6 +197,7 @@ texture = ExtResource("5_ngio3")
 script = ExtResource("7_18mf3")
 ball = NodePath("../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("8_nudhc"),
 "Filler": ExtResource("11_dsa5w"),
 "Halloween": ExtResource("8_nudhc"),
 "Summer": ExtResource("8_pkqrw")
