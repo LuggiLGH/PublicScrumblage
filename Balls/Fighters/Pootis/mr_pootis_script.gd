@@ -14,6 +14,9 @@ func _ready() -> void:
 		$"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description".text=". . ."
 		%DefaultRect.visible=false
 		%HalloweenRect.visible=true
+	else:
+		%DefaultRect.visible=false
+		%ChristmasRect.visible=true
 
 func crit_check(vall):
 	if vall==ball and charging:

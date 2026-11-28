@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://be5qgaqkjdrja" path="res://Balls/Fighters/Pootis/PootisMain.png" id="9_dr71p"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="9_hcq3t"]
 [ext_resource type="Script" uid="uid://dcitm4q0u0fny" path="res://sun_follow.gd" id="9_riju5"]
+[ext_resource type="Texture2D" uid="uid://blqf4qlfbr5vn" path="res://Balls/Fighters/Pootis/Christmas/SkyHeavenchristmas.png" id="10_g056j"]
 [ext_resource type="Texture2D" uid="uid://by3x7qauu2o1p" path="res://Balls/Fighters/Pootis/PootisHurt.png" id="10_h4puv"]
 [ext_resource type="Texture2D" uid="uid://b4sybuyrmenc0" path="res://Balls/Fighters/Pootis/Halloween/image.png" id="10_xgp1h"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="11_e50oj"]
@@ -27,23 +28,30 @@
 [ext_resource type="Texture2D" uid="uid://ddtu85at8spsb" path="res://Balls/Fighters/Pootis/pball4summer1.png" id="15_v8n7y"]
 [ext_resource type="Texture2D" uid="uid://duw4llql5ha0c" path="res://Balls/Fighters/Pootis/PootisMainSummer.png" id="16_7heit"]
 [ext_resource type="Texture2D" uid="uid://78qwb6k0vbgv" path="res://Balls/Fighters/Pootis/pball4summer2.png" id="16_083c4"]
+[ext_resource type="Texture2D" uid="uid://dl37s6r44tk62" path="res://Balls/Fighters/Pootis/Christmas/pball1christmas.png" id="16_pc4mp"]
+[ext_resource type="Texture2D" uid="uid://cdydkdkj4dhfs" path="res://Balls/Fighters/Pootis/Christmas/pballhatchristmas.png" id="17_6a56b"]
 [ext_resource type="Script" uid="uid://dv56f1bnu8vuy" path="res://Balls/Fighters/Pootis/PootisPoint.gd" id="17_xggih"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="18_7heit"]
 [ext_resource type="Texture2D" uid="uid://bqe0jnunhpwsr" path="res://Balls/Fighters/Pootis/pbust/2.png" id="18_hcq3t"]
 [ext_resource type="Texture2D" uid="uid://bpx581mtlri6c" path="res://Balls/Fighters/Pootis/PootisActiveSummer.png" id="18_lmy5w"]
 [ext_resource type="Texture2D" uid="uid://d3bvvniayd0oa" path="res://Balls/Fighters/Pootis/pbust/3.png" id="19_jyixo"]
+[ext_resource type="Texture2D" uid="uid://ci5k4unvscll7" path="res://Balls/Fighters/Pootis/Christmas/pball2christmas.png" id="20_0dmia"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="20_riju5"]
 [ext_resource type="Texture2D" uid="uid://bq3myog375lrl" path="res://Balls/Fighters/Pootis/pbust/4.png" id="20_tmres"]
 [ext_resource type="Texture2D" uid="uid://cbv6wxdh1auu4" path="res://Balls/Fighters/Pootis/pbust/5.png" id="21_fjk8j"]
+[ext_resource type="Texture2D" uid="uid://fj0ms2oo3j0b" path="res://Balls/Fighters/Pootis/Christmas/pball4christmas.png" id="22_nvavj"]
 [ext_resource type="Texture2D" uid="uid://b5prxlcalomyl" path="res://Balls/Fighters/Pootis/pbust/6.png" id="22_v8n7y"]
 [ext_resource type="Texture2D" uid="uid://e0exsysqb747" path="res://Balls/Fighters/Pootis/pbust/7.png" id="23_083c4"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="23_r8ct7"]
+[ext_resource type="Texture2D" uid="uid://glf0bokkhif4" path="res://Balls/Fighters/Pootis/Christmas/pballhat2christmas.png" id="23_xpjij"]
 [ext_resource type="Texture2D" uid="uid://bnh4hkbbysf56" path="res://Balls/Fighters/Pootis/pbust/8.png" id="24_x18y3"]
 [ext_resource type="Texture2D" uid="uid://byb56cb0tvvdu" path="res://Balls/Fighters/Pootis/pbust/9.png" id="25_jg4a8"]
 [ext_resource type="Texture2D" uid="uid://dee02wk44lhmp" path="res://Balls/Fighters/Pootis/pbust/10.png" id="26_3qw7m"]
 [ext_resource type="Texture2D" uid="uid://demckr514akn3" path="res://Balls/Fighters/Pootis/pbust/12.png" id="27_tmkr7"]
 [ext_resource type="Texture2D" uid="uid://dfomu4f61drw6" path="res://Balls/Fighters/Pootis/pbust/13.png" id="28_7heit"]
+[ext_resource type="Texture2D" uid="uid://cbnekbl0rfqju" path="res://Balls/Fighters/Pootis/Christmas/pballhat4christmas.png" id="28_dqult"]
 [ext_resource type="Texture2D" uid="uid://f47n13o4hc47" path="res://Balls/Fighters/Pootis/pbust/14.png" id="29_lmy5w"]
+[ext_resource type="Texture2D" uid="uid://bypim8qhncpir" path="res://Balls/Fighters/Pootis/Christmas/pball3christmas.png" id="30_jwctx"]
 [ext_resource type="Texture2D" uid="uid://debl14ud0ffj1" path="res://Balls/Fighters/Pootis/pbust/15.png" id="30_riju5"]
 [ext_resource type="Texture2D" uid="uid://dke041jkhkbor" path="res://Balls/Fighters/Pootis/pbust/16.png" id="31_nsl7r"]
 [ext_resource type="AudioStream" uid="uid://u5m6o2v33j7a" path="res://Balls/Fighters/Pootis/name_pootis.wav" id="35_tmres"]
@@ -53,6 +61,7 @@
 [ext_resource type="AudioStream" uid="uid://c4mfqb7koiaa1" path="res://Sounds/operatic.wav" id="42_tmres"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="43_v8n7y"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="44_083c4"]
+[ext_resource type="Texture2D" uid="uid://4whx3y62x77l" path="res://Balls/Fighters/Pootis/Christmas/VSPootischristmas.png" id="50_r6ucq"]
 [ext_resource type="Texture2D" uid="uid://q7v83pjypd0o" path="res://Balls/Fighters/Pootis/Halloween/j_p.png" id="51_hgmgn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -264,7 +273,6 @@ script = ExtResource("7_jyixo")
 [node name="DefaultRect" type="TextureRect" parent="MrPootisScript" unique_id=1030740063]
 unique_name_in_owner = true
 process_mode = 3
-visible = false
 z_index = -9
 anchors_preset = 8
 anchor_left = 0.5
@@ -272,13 +280,34 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -366.0
-offset_top = -6926.0
+offset_top = -7124.0
 offset_right = 657.697
-offset_bottom = -2297.121
+offset_bottom = -2495.121
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("8_lmy5w")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("9_riju5")
+
+[node name="ChristmasRect" type="TextureRect" parent="MrPootisScript" unique_id=290760794]
+unique_name_in_owner = true
+process_mode = 3
+z_index = -9
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -366.0
+offset_top = -7122.0
+offset_right = 657.697
+offset_bottom = -2493.121
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("10_g056j")
 expand_mode = 1
 stretch_mode = 4
 script = ExtResource("9_riju5")
@@ -312,9 +341,18 @@ ball = NodePath("..")
 scale = Vector2(0.37, 0.37)
 texture = ExtResource("9_dr71p")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("16_pc4mp"),
 "Halloween": ExtResource("14_r6ucq"),
 "Summer": ExtResource("16_7heit")
 })
+
+[node name="ChristmasBear" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=2085749595 node_paths=PackedStringArray("ball")]
+visible = false
+position = Vector2(-8.108108, -156.75676)
+texture = ExtResource("17_6a56b")
+script = ExtResource("20_riju5")
+skin_name = "Christmas"
+ball = NodePath("../../../..")
 
 [node name="Charge" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1855065474]
 visible = false
@@ -323,9 +361,18 @@ texture = ExtResource("13_ircr1")
 script = ExtResource("18_7heit")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("20_0dmia"),
 "Halloween": ExtResource("14_r6ucq"),
 "Summer": ExtResource("18_lmy5w")
 })
+
+[node name="ChristmasBear2" type="Sprite2D" parent="Visuals/Default/Charge" unique_id=1092105111 node_paths=PackedStringArray("ball")]
+visible = false
+position = Vector2(10.810811, -178.37837)
+texture = ExtResource("23_xpjij")
+script = ExtResource("20_riju5")
+skin_name = "Christmas"
+ball = NodePath("../../../..")
 
 [node name="Grapple" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=1987892849]
 visible = false
@@ -333,6 +380,7 @@ scale = Vector2(0.37, 0.37)
 texture = ExtResource("14_r8ct7")
 script = ExtResource("18_7heit")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("22_nvavj"),
 "Halloween": ExtResource("14_r6ucq")
 })
 
@@ -349,6 +397,13 @@ texture = ExtResource("15_v8n7y")
 position = Vector2(117.33333, -154.66667)
 texture = ExtResource("16_083c4")
 
+[node name="ChristmasBear2" type="Sprite2D" parent="Visuals/Default/Grapple" unique_id=1195880001 node_paths=PackedStringArray("ball")]
+position = Vector2(-24.324326, -178.37839)
+texture = ExtResource("28_dqult")
+script = ExtResource("20_riju5")
+skin_name = "Christmas"
+ball = NodePath("../../../..")
+
 [node name="GrappleTaunt" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="3" unique_id=880428581]
 visible = false
 scale = Vector2(0.37, 0.37)
@@ -356,6 +411,7 @@ texture = ExtResource("9_dr71p")
 script = ExtResource("18_7heit")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("16_pc4mp"),
 "Halloween": ExtResource("14_r6ucq"),
 "Summer": ExtResource("16_7heit")
 })
@@ -364,8 +420,17 @@ dict_skin = Dictionary[String, Texture]({
 scale = Vector2(0.37, 0.37)
 texture = ExtResource("10_h4puv")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("30_jwctx"),
 "Halloween": ExtResource("14_r6ucq")
 })
+
+[node name="ChristmasBear" type="Sprite2D" parent="Visuals/Hurt/Hurt" index="0" unique_id=790620519 node_paths=PackedStringArray("ball")]
+visible = false
+position = Vector2(-8.108108, -156.75676)
+texture = ExtResource("17_6a56b")
+script = ExtResource("20_riju5")
+skin_name = "Christmas"
+ball = NodePath("../../../..")
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
@@ -474,6 +539,7 @@ value = 200.0
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(444730092, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("9_dr71p")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("16_pc4mp"),
 "Halloween": ExtResource("14_r6ucq"),
 "Summer": ExtResource("18_lmy5w")
 })
@@ -482,6 +548,7 @@ dict_skin = Dictionary[String, Texture]({
 name_sound = ExtResource("35_tmres")
 name_text = "Mr. Pootis"
 splasharts = {
+"Christmas": NodePath("Christmas"),
 "Default": NodePath("TextureRect"),
 "Halloween": NodePath("Halloween"),
 "Summer": NodePath("Summer")
@@ -495,7 +562,20 @@ offset_bottom = 835.7999
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("15_lwbnw")
 
-[node name="Summer" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=959540526]
+[node name="Christmas" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1706310084]
+light_mask = 33792
+layout_mode = 0
+offset_left = -472.0
+offset_top = -272.99997
+offset_right = 320.0
+offset_bottom = 835.7999
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("50_r6ucq")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Summer" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=959540526]
+visible = false
 light_mask = 1024
 layout_mode = 0
 offset_left = -472.0
@@ -507,7 +587,8 @@ texture = ExtResource("39_083c4")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Halloween" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=767805739]
+[node name="Halloween" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=767805739]
+visible = false
 light_mask = 1024
 layout_mode = 0
 offset_left = -472.0
