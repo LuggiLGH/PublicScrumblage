@@ -3,9 +3,14 @@
 [ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_1ix7k"]
 [ext_resource type="Texture2D" uid="uid://62ly8a37x1j3" path="res://Balls/Fighters/Annie/NOTES/particle1.png" id="2_sv15a"]
 [ext_resource type="Script" uid="uid://dmrmnmju7uyd" path="res://Balls/Fighters/Annie/LEVI/leviAnim.gd" id="3_n4lg2"]
-[ext_resource type="Texture2D" uid="uid://7i1f75gqgxou" path="res://Balls/Fighters/Annie/LEVI/levwip.png" id="4_mbsp0"]
+[ext_resource type="Texture2D" uid="uid://br42o2tdsfex5" path="res://Balls/Fighters/Annie/LEVI/levactual.png" id="4_pvdns"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="5_8hcut"]
 [ext_resource type="Texture2D" uid="uid://dob32gykgmdhw" path="res://Balls/Fighters/Annie/LEVI/Fade.png" id="5_mbsp0"]
 [ext_resource type="AudioStream" uid="uid://pcidwgahrise" path="res://Balls/Fighters/Annie/SFX/leviSummoned.ogg" id="6_pvdns"]
+[ext_resource type="Texture2D" uid="uid://be5q7mkvwa65c" path="res://Balls/Fighters/Annie/SUMMER/levactualSummer.png" id="6_vj24f"]
+[ext_resource type="Texture2D" uid="uid://d2uvyt0x1qij2" path="res://Balls/Fighters/Annie/HALLOWEEN/levactual_halloween.png" id="7_f4nf2"]
+[ext_resource type="Texture2D" uid="uid://t4rmcuxdqxy5" path="res://Balls/Fighters/Annie/CHRISTMAS/levactual_christmas.png" id="8_ueh2b"]
+[ext_resource type="Texture2D" uid="uid://cpsrifrq7gwcp" path="res://Balls/Fighters/Annie/FILLER/levactual_Filler.png" id="9_ueh2b"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
 friction = 0.0
@@ -178,15 +183,23 @@ disabled = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1710548881]
 libraries/ = SubResource("AnimationLibrary_8hcut")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1480762983]
-modulate = Color(1, 1, 1, 0.6509804)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1480762983 node_paths=PackedStringArray("ball")]
+modulate = Color(0, 0, 0, 0.45490196)
 top_level = true
 z_index = 5
 material = SubResource("CanvasItemMaterial_n4lg2")
 position = Vector2(-3468, 0)
 rotation = -1.5707964
 scale = Vector2(0.74857277, 0.7485728)
-texture = ExtResource("4_mbsp0")
+texture = ExtResource("4_pvdns")
+script = ExtResource("5_8hcut")
+ball = NodePath("..")
+dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("8_ueh2b"),
+"Filler": ExtResource("9_ueh2b"),
+"Halloween": ExtResource("7_f4nf2"),
+"Summer": ExtResource("6_vj24f")
+})
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=189976014]
 modulate = Color(1, 1, 1, 0)
