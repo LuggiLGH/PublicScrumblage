@@ -62,7 +62,7 @@ func kiss(b:BallBodyBase):
 		kiss_sprite.position=Vector2(50,40)
 	
 	## HANATE
-	if b.scene_file_path=="uid://bxx3mk6sbs75x":
+	if b.scene_file_path=="res://Balls/Fighters/Hanate/ball_hanate.tscn":
 		b.data_transfer.emit({"ID":"KISSED"})
 	
 	await HitstopManager.resume
