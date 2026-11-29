@@ -47,7 +47,7 @@ func hit_process(data):
 
 func halt(dmg):
 	if stack!=max_stack:
-		set_stack(stack-dmg)
+		set_stack(stack-dmg*1.3)
 
 func gain_speed():
 	set_stack(stack+1)
@@ -84,7 +84,7 @@ func update_scale():
 		if blabel !=null:
 			blabel.text=str(int(scale_val()*100))+"%"
 		sc.set_base_stat("ContactDamager.crit_chance",0.0)
-		sc.set_base_stat("ContactDamager.contact_damage",2+6*pow(scale_val(),2))
+		sc.set_base_stat("ContactDamager.contact_damage",2+4*pow(scale_val(),2))
 		after_imager.delay = 0.045
 	sc.set_base_stat("Ball.normalizer_speed_up",25+155*scale_val())
 	sc.set_base_stat("ContactDamager.knockback",0.5+400*scale_val())
