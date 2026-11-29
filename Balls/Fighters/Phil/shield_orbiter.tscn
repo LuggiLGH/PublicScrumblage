@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="9_ou1vn"]
 [ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="9_sdush"]
 [ext_resource type="Texture2D" uid="uid://dxua7vpwpknhx" path="res://Balls/Fighters/Phil/summershield.png" id="11_it6ho"]
+[ext_resource type="Texture2D" uid="uid://l6blcbo46qhl" path="res://Balls/Fighters/Phil/Sketch/Shield.png" id="13_irdia"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mv40s"]
 friction = 0.0
@@ -117,6 +118,7 @@ hurt_switch = false
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("3_it6ho")
 dict_skin = Dictionary[String, Texture]({
+"Sketch": ExtResource("13_irdia"),
 "Summer": ExtResource("11_it6ho")
 })
 

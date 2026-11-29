@@ -164,7 +164,7 @@ func win_stinger():
 		return
 	MusicManager.stop_music()
 	if super_battle:
-		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 0.5,"Music")
+		SoundQueue.play("res://Music/superballsbattleWIN.mp3", 1.0, 1,"Music")
 		return		
 	match Global.skin_mode:
 		"Summer":

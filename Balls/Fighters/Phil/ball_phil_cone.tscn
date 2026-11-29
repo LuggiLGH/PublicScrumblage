@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dumjjh6jhrygs" path="res://Balls/Fighters/Phil/summerroadconewhite.png" id="6_fluvl"]
 [ext_resource type="Texture2D" uid="uid://drvtvpdny03dv" path="res://Balls/Fighters/Phil/summerroadcone.png" id="8_fluvl"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="8_i8o0h"]
+[ext_resource type="Texture2D" uid="uid://d1xbpr3ekulpf" path="res://Balls/Fighters/Phil/Sketch/Cone.png" id="9_rgeji"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -71,6 +72,7 @@ position = Vector2(0, -6)
 [node name="Default" parent="Visuals/Default" index="0" unique_id=550018196]
 texture = ExtResource("6_4xk15")
 dict_skin = Dictionary[String, Texture]({
+"Sketch": ExtResource("9_rgeji"),
 "Summer": ExtResource("8_fluvl")
 })
 

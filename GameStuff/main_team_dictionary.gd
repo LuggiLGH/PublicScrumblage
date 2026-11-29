@@ -619,7 +619,7 @@ var teamData = {
 	},
 	["PHIL","ORWYN"]: {
 		"team_name" : "WARDROBE WIZARDS",
-		"team_audio" : "res://wardrobe wizards.wav",
+		"team_audio" : "res://Sounds/wardrobe wizards.wav",
 		"lines": [
 			{
 				"line": "\"ᛋᚢᛗ ᛒᚢᛚᛚᛋᚺᛁᛏ ᚹᛟᚹ ᛚᛟᛟᚴ ᚨᛏ ᛗᛖ ᛏᚨᛚᚴᛁᚾᚷ ᚹᛟᛟᚺᛟᛟ\"",

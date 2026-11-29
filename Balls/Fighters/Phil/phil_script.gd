@@ -237,10 +237,11 @@ func mirror_spawns():
 		
 	
 func update_numbers():
-	bleachlabel.text=str(item_pool[2]["STR"])
-	trafficlabel.text=str(item_pool[1]["STR"])
-	bowlinglabel.text=str(item_pool[0]["STR"])
-	shieldlabel.text=str(item_pool[3]["STR"])
+	if bleachlabel:
+		bleachlabel.text=str(item_pool[2]["STR"])
+		trafficlabel.text=str(item_pool[1]["STR"])
+		bowlinglabel.text=str(item_pool[0]["STR"])
+		shieldlabel.text=str(item_pool[3]["STR"])
 
 @onready var bowlinglabel: Label = $"../StatsUI/BallStatDisplay/Box/BattleBar/Bowling/Label"
 @onready var bleachlabel: Label = $"../StatsUI/BallStatDisplay/Box/BattleBar/Bleach/Label"

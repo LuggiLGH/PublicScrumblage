@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://bcd4rm1q2ahgk"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ln2oj"]
+[ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="2_bxuov"]
+[ext_resource type="Script" uid="uid://dqr6tro1eml73" path="res://Balls/Fighters/Tsumi/CloneOrwyn/Spells/orwyn_rocket_script.gd" id="3_qa154"]
+[ext_resource type="Script" uid="uid://ci237dq3f71h3" path="res://Balls/Components/movement_seek.gd" id="4_j8iq7"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_6fpo6"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_41gkc"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_cfkgb"]
+[ext_resource type="Texture2D" uid="uid://c3cuv7fdkyw2f" path="res://Balls/Fighters/Tsumi/CloneOrwyn/Spells/RocketHead.png" id="8_7fsp3"]
+[ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="9_tsl0b"]
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="10_sidkx"]
+[ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="11_7n8x2"]
+[ext_resource type="Script" uid="uid://dgtkgi62jfn6" path="res://Balls/Components/hitstop_aplayer.gd" id="12_2wm4o"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="Curve" id="Curve_jdf4s"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.91666675), 0.0, 0.0, 0, 0, Vector2(0.16216215, 0.76190484), 0.0, 0.0, 0, 0, Vector2(0.3723724, 1.4285715), 1.4750832, 1.4750832, 0, 0, Vector2(1, 0), -12.88394, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_rbbwg"]
+offsets = PackedFloat32Array(0, 0.13833334, 0.44166666, 0.80859375, 1)
+colors = PackedColorArray(0.31937775, 0.13414374, 0.1528059, 1, 0.10416081, 0.045518205, 0.051247396, 1, 0.09166419, 0.039505497, 0.041492693, 0.8235294, 0.41203976, 0.3235698, 0.3889134, 0.41960785, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0mkl"]
+radius = 52.46904
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 29.017237
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2aklk"]
+radius = 251.03188
+
+[sub_resource type="Animation" id="Animation_j7bam"]
+resource_name = "Boom"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-5.9604645e-08, 0.041666627, 0.08333328, 0.12499994, 0.16666663, 0.20833331, 0.24999994, 0.29166663, 0.3333333, 0.375, 0.41666663, 0.4583333, 0.5, 0.5416667, 0.5833333, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15, 16, 0, 1, 2, 3, 4, 5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_n7cwa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lm7q6"]
+_data = {
+&"Boom": SubResource("Animation_j7bam"),
+&"RESET": SubResource("Animation_n7cwa")
+}
+
+[node name="OrwynRocket" type="RigidBody2D" unique_id=1936899489]
+z_index = -1
+collision_layer = 6
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_ln2oj")
+groups = Array[String](["Projectile"])
+velocity = 500.0
+bounce_speed_boost = 0.0
+ball_collide = false
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=561384601]
+position = Vector2(1, -1)
+amount = 18
+texture = ExtResource("2_bxuov")
+lifetime = 1.2
+spread = 180.0
+gravity = Vector2(0, -125)
+initial_velocity_max = 35.0
+angular_velocity_min = -80.0
+angular_velocity_max = -40.0
+scale_amount_min = 0.12
+scale_amount_max = 0.15
+scale_amount_curve = SubResource("Curve_jdf4s")
+color_ramp = SubResource("Gradient_rbbwg")
+
+[node name="OrwynRocketScript" type="Node" parent="." unique_id=12117130]
+script = ExtResource("3_qa154")
+
+[node name="AutoAimer" type="Node" parent="OrwynRocketScript" unique_id=578231984]
+script = ExtResource("4_j8iq7")
+enabled = true
+rotation_strength = 1.75
+
+[node name="BulletHitbox" parent="." unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("5_6fpo6")]
+collision_layer = 2
+collision_mask = 64
+ball = NodePath("..")
+stat_name = "ContactRocket"
+
+[node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_41gkc")
+ball = NodePath("../..")
+id = "RocketContact"
+damage = 0.0
+knockback = 0.0
+self_knockback = 0.0
+crit_chance = 0.0
+stat_name = "HitboxDamager0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=806267003]
+shape = SubResource("CircleShape2D_d0mkl")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_cfkgb")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+scale = Vector2(0.45, 0.45)
+
+[node name="Default" parent="Visuals" index="2" unique_id=809842482]
+scale = Vector2(1.4, 1.4)
+
+[node name="Default" parent="Visuals/Default" index="0" unique_id=550018196]
+texture = ExtResource("8_7fsp3")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+
+[node name="MR" type="Node" parent="Visuals" unique_id=2035914786 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_tsl0b")
+ball = NodePath("../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
+shape = SubResource("CircleShape2D_75wk7")
+
+[node name="DangerZone" type="Area2D" parent="." unique_id=2053304842 node_paths=PackedStringArray("ball")]
+collision_layer = 0
+collision_mask = 48
+script = ExtResource("10_sidkx")
+ball = NodePath("..")
+active = false
+tick_wait = 2.0
+stat_name = "RocketContact"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1650788602]
+shape = SubResource("CircleShape2D_2aklk")
+debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
+
+[node name="HitboxDamager" type="Node" parent="DangerZone" unique_id=1653228151 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_41gkc")
+ball = NodePath("../..")
+id = "ROCKETBOOM"
+damage = 15.0
+knockback = 240.0
+self_knockback = 0.0
+crit_chance = 1.0
+crit_multiplier = 1.0
+stat_name = "RocketDamager"
+
+[node name="Boom2" type="Node2D" parent="." unique_id=1217712778]
+top_level = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Boom2" unique_id=1489568337]
+visible = false
+scale = Vector2(2.8, 2.8)
+texture = ExtResource("11_7n8x2")
+hframes = 9
+vframes = 2
+frame = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Boom2" unique_id=202491079]
+libraries/ = SubResource("AnimationLibrary_lm7q6")
+script = ExtResource("12_2wm4o")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="BulletHitbox" to="BulletHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="BulletHitbox" to="BulletHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]
