@@ -20,8 +20,10 @@ extends Label
 var dict_special:Dictionary[String, Dictionary]={}
 
 func _ready():
+	await get_tree().physics_frame
 	EventManager.round_set.connect(set_quote)
-
+	set_quote()
+	
 func set_quote():
 	var parent = ball.get_parent()
 	var victim
@@ -35,7 +37,7 @@ func set_quote():
 	var ignore: bool
 	for i in dict_skin.keys():
 		if ball.skin == i:
-			print("Found ", i)
+			#print("Found ", i)
 			text = dict_skin[i]
 			ignore = skin_override[i]
 			break
@@ -43,7 +45,7 @@ func set_quote():
 	if !ignore:
 		for i in dict_against.keys():
 			if victim.name == i:
-				print("Found ", i)
+				#print("Found ", i)
 				text = dict_against[i]
 				break
 	
@@ -51,7 +53,7 @@ func set_quote():
 		if ball.skin == i:
 			for j in dict_special[i].keys():
 				if victim.name == j:
-					print("Found ", victim, " + ", ball.skin)
+					#print("Found ", victim, " + ", ball.skin)
 					text = dict_special[i][j]
 					break
 
@@ -62,7 +64,7 @@ func override_quote(win_quote: String):
 ## Dynamically adds the quote according to the skin and opposing ball.
 ## Call this method at _ready().
 func add_special_quote(skin: String, victim: String, quote: String):
-	await EventManager.round_set
+	#await EventManager.round_set
 	var dict_special_inner:Dictionary[String,String] = ({victim: quote})
 	var skin_exists:bool = false
 	
