@@ -17,6 +17,7 @@ func _ready() -> void:
 	else:
 		%DefaultRect.visible=false
 		%ChristmasRect.visible=true
+		
 
 func crit_check(vall):
 	if vall==ball and charging:

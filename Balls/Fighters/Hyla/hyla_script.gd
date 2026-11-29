@@ -89,6 +89,7 @@ func update_scale():
 	sc.set_base_stat("Ball.normalizer_speed_up",25+155*scale_val())
 	sc.set_base_stat("ContactDamager.knockback",0.5+400*scale_val())
 	
+	sc.set_base_stat("Ball.mass",1-0.9*scale_val())
 	sc.set_base_stat("Ball.bounce_speed_boost",400+1600*scale_val())
 	sc.set_base_stat("ContactDamager.hitstop_override",0.15+0.2*scale_val())
 
