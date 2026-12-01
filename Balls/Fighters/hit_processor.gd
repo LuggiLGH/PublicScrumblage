@@ -215,8 +215,10 @@ func hit_reg(data):
 		
 		val_hitstop *= hitstop_scale
 		
-		val_hitstop *= attacker.get_meta("HITSTOP_SCALE_GLOBAL",1)
-		val_hitstop *= victim.get_meta("HITSTOP_SCALE_GLOBAL",1)
+		if is_instance_valid(attacker):
+			val_hitstop *= attacker.get_meta("HITSTOP_SCALE_GLOBAL",1)
+		if is_instance_valid(victim):
+			val_hitstop *= victim.get_meta("HITSTOP_SCALE_GLOBAL",1)
 			
 			
 		HitstopManager.set_histop(val_hitstop)

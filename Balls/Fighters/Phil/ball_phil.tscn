@@ -35,6 +35,8 @@
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_yndsc"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ykrum"]
 [ext_resource type="Texture2D" uid="uid://o6pfo0j3txv3" path="res://Balls/Fighters/Phil/Halloween/VSARThalloween.png" id="32_chjdp"]
+[ext_resource type="Texture2D" uid="uid://dxk4dxhv0j8ly" path="res://Balls/Fighters/Phil/phil_eye.png" id="32_lch7w"]
+[ext_resource type="Script" uid="uid://d2a8odkfsqsy0" path="res://GameStuff/MainModified1v1/eye_glow.gd" id="33_muyxd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -286,6 +288,14 @@ offset_right = 585.99994
 offset_bottom = 1044.0
 scale = Vector2(0.91, 0.91)
 texture = ExtResource("18_d1dow")
+
+[node name="Eye" type="Sprite2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=137916811]
+visible = false
+modulate = Color(2.1168277, 2.1168277, 2.1168277, 1)
+position = Vector2(495.60446, 559.3406)
+scale = Vector2(0.91261196, 0.8986987)
+texture = ExtResource("32_lch7w")
+script = ExtResource("33_muyxd")
 
 [node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=857511237]
 light_mask = 1024

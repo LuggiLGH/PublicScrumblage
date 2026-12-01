@@ -77,6 +77,11 @@ func update_skin():
 		$"../VisionRotater/PointLight2D".color=Color(0.0, 0.193, 0.22, 1.0)
 		energy_base+=1
 		energy_increase+=1
+	elif ball.skin == "Christmas":
+		$"../VisionRotater/PointLight2D".texture=load("res://Balls/Fighters/Somnia/VisionConeSnow.png")
+		$"../VisionRotater/PointLight2D".color=Color(0.267, 0.116, 0.195, 1.0)
+		energy_base+=1
+		energy_increase+=1
 
 ##Override onhit for hitbox to make sleeping targets get critted.
 func prehit(data_dict):

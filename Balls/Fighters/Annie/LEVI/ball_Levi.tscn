@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_rbhg8"]
 [ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="5_31atc"]
 [ext_resource type="Texture2D" uid="uid://dob32gykgmdhw" path="res://Balls/Fighters/Annie/LEVI/Fade.png" id="5_qd528"]
+[ext_resource type="Texture2D" uid="uid://btvypd420rpjr" path="res://Balls/Fighters/Annie/LEVI/arrowEnd.png" id="6_vefkj"]
 [ext_resource type="Texture2D" uid="uid://t4rmcuxdqxy5" path="res://Balls/Fighters/Annie/CHRISTMAS/levactual_christmas.png" id="7_l8jtv"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_08lhw"]
 [ext_resource type="Texture2D" uid="uid://br42o2tdsfex5" path="res://Balls/Fighters/Annie/LEVI/levactual.png" id="8_vefkj"]
@@ -71,6 +72,18 @@ tracks/3/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -9.536743e-07)]
+}
 
 [sub_resource type="Animation" id="Animation_r0qeh"]
 resource_name = "attack"
@@ -118,10 +131,22 @@ tracks/3/path = NodePath("Sprite2D2:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.6, 0.81000006),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0.03333333, 0.6, 0.81000006),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(6.9081635, 6.9081635, 6.9081635, 0.4509804), Color(6.9081635, 6.9081635, 6.9081635, 0.4509804), Color(6.908, 6.908, 6.908, 0)]
+"values": [Color(6.9081635, 6.9081635, 6.9081635, 0.4509804), Color(6.9081635, 6.9081635, 6.9081635, 0.4509804), Color(6.908, 6.908, 6.908, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.53333336),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -3800), Vector2(0, 500)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qd528"]
@@ -174,8 +199,13 @@ libraries/ = SubResource("AnimationLibrary_qd528")
 modulate = Color(1, 1, 1, 0)
 z_index = -2
 position = Vector2(0, -9.536743e-07)
-scale = Vector2(0.25, 5.575)
+scale = Vector2(0.28209937, 5.575)
 texture = ExtResource("5_qd528")
+
+[node name="ArrowEnd" type="Sprite2D" parent="Sprite2D2" unique_id=865132694]
+position = Vector2(0.149, 379.18665)
+scale = Vector2(0.910704, 0.0660913)
+texture = ExtResource("6_vefkj")
 
 [node name="LeviHitbox" type="Area2D" parent="." unique_id=1497701227 node_paths=PackedStringArray("ball")]
 position = Vector2(0, -2819)

@@ -326,6 +326,12 @@ modulate = Color(0.4774459, 0.43943632, 0.863506, 1)
 text = "\"I'm sorry that it had to be this way, truly...\""
 script = ExtResource("40_3p6lh")
 ball = NodePath("../../../../..")
+dict_skin = Dictionary[String, String]({
+"Christmas": "\"Wow... You changed!\""
+})
+skin_override = Dictionary[String, bool]({
+"Christmas": false
+})
 
 [node name="ContactDamager" type="Node" parent="." unique_id=1777122637 node_paths=PackedStringArray("ball")]
 script = ExtResource("27_wlrtg")

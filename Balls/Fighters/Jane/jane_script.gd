@@ -42,7 +42,8 @@ func stealth_activate():
 		sc.set_base_stat("Mood.trigger_chance",0.25)
 		if ball.skin == "Halloween":
 			%Box.visible = true
-		
+		elif ball.skin == "Christmas":
+			%SmissmasBox.visible = true
 
 var unstealth_delay=0.5
 func stealth_end():
@@ -51,7 +52,6 @@ func stealth_end():
 			%Box.visible = false
 			%BoxUnstealth.emitting = true
 			SoundQueue.play("res://Balls/Fighters/Jane/Halloween/metal gear solid alert.mp3", 1,0.7)
-			
 			var parent = ball.get_parent()
 			var victim
 			
@@ -61,7 +61,10 @@ func stealth_end():
 						for mood in child.get_children():
 							if mood is Mood:
 								PopUpManager.emote_effect(child, load("res://Balls/Fighters/Jane/Halloween/jane_halloween_alert.png"), mood.effect_offset*1.2)
-			
+		elif ball.skin == "Christmas":
+			%SmissmasBox.visible = false
+			%SmissmasBoxUnstealth.emitting = true
+			SoundQueue.play("res://Balls/Fighters/Jane/Christmas/HOHOHO MERRY CHRISTMAS.wav", 1,1.3)
 		else:
 			SoundQueue.play("res://Balls/Fighters/Jane/Spy_uncloak.wav",1,0.5)
 		stealthed=false
@@ -93,11 +96,18 @@ func _physics_process(delta):
 	if meter_manager.is_full():
 		stealth_activate()
 	stealth_check()
-	
+
+var skin_blacklist = [
+	"Default",
+	"Summer"
+]
+
 func stealth_check():
 	if ball.dodge_rate==1.0:
-		if ball.skin != "Halloween":
-			ball.set_modulate(Color("ffffff7e"))
+		for i in skin_blacklist:
+			if ball.skin == i:
+				ball.set_modulate(Color("ffffff7e"))
+				break
 	else:
 		ball.set_modulate(Color("ffffffff"))
 		

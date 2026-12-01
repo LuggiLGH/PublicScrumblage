@@ -94,7 +94,7 @@ func capsule_function():
 const FIREBALL = preload("uid://d331qnf2pl7b6")
 const BOWLING = preload("uid://c3qmmmbwp52be")
 const CONE = preload("uid://3fsjxhwuyvve")
-const PAPLING = preload("uid://da7gplxkpjj0x")
+const PAPLING = preload("uid://bgn5xccv5trxv")
 const ICE_BOMB = preload("uid://dl63u52w76dd1")
 const JANE_SAPPER = preload("uid://d2p6udvyv7elk")
 const ROCK = preload("uid://ch5qgkujeyu5c")

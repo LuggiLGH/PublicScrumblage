@@ -171,12 +171,8 @@ func charge():
 	SoundQueue.play(spell_ready_sfx,1,0.8)
 	
 	await delay(0.1)
-	
-	# i hate long lasting stuns sorry not sorry
-	ball.add_to_group("AntiStun")
-	ball.add_to_group("AntiFreeze")
-	ball.add_to_group("AntiChill")
-	ball.add_to_group("AntiSleep")
+
+	ball.add_to_group("AntiCC")
 	
 	sc.set_base_stat("Ball.velocity",0)
 	%FirePath.emitting = true
@@ -299,10 +295,7 @@ func charge_end():
 	# seting the damage scale a bit after it ends fixes it somehow
 	await delay(0.1)
 	
-	ball.remove_from_group("AntiStun")
-	ball.remove_from_group("AntiFreeze")
-	ball.remove_from_group("AntiChill")
-	ball.remove_from_group("AntiSleep")
+	ball.remove_from_group("AntiCC")
 	
 	weapon_hitbox.active = true
 	sc.set_base_stat("Mood.disabled",false)
@@ -729,7 +722,7 @@ func scale(meter_scale: float) -> void:
 	if scale_hits == max_stacks:
 		scale_label.self_modulate = max_stack_color
 		maxed = true
-
+		
 		autogain.gain_rate = 25
 		actual_gain_rate = 25
 		
@@ -742,6 +735,8 @@ func scale(meter_scale: float) -> void:
 			_:
 				SoundQueue.play("uid://c5x5vh7qcsxym", 1, 0.75)
 				SoundQueue.play("uid://cwxtxy1fuqo1f", 1.1, 0.8)
+				
+		EventManager.special_move(ball,null,"")
 		
 		base_width += 0.8
 		%BeamCircle.scale_amount_min += 0.35
@@ -755,6 +750,9 @@ func scale(meter_scale: float) -> void:
 		
 		lazer_area.tick_wait = 0.08
 		star_count += 1
+		
+		await get_tree().create_timer(0.5)
+		SoundQueue.play("uid://bkl2pj23tdxrt", 1.0, 0.55)
 
 @onready var win_quote = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description"
 

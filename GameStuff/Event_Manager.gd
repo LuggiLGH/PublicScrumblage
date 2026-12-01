@@ -153,9 +153,9 @@ func start_music():
 		"Halloween":
 			MusicManager.play_music(load("res://GameStuff/Halloween_Assets/hit it spooky.mp3"), 1.0, true)
 		_:
-			#MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
-			#MusicManager.play_music(load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"), 1.0, true)
-			
+			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
+			MusicManager.play_music(load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"), 1.0, true)
+			return
 			var stream = MusicManager.add_adaptive(adaptive_music)
 			MusicManager.play_music(stream, 1.0, true)
 		

@@ -58,6 +58,8 @@
 [ext_resource type="Texture2D" uid="uid://ct5h6k8rhk0jv" path="res://Balls/Fighters/Hanate/Textures/Halloween/HanateVS-Halloween.png" id="47_ovyra"]
 [ext_resource type="Texture2D" uid="uid://b7thfki7t4k33" path="res://Balls/Fighters/Hanate/Textures/Slime/HanateMain-Slime.png" id="49_76hq8"]
 [ext_resource type="Texture2D" uid="uid://c4n24biytw7c0" path="res://Balls/Fighters/Hanate/Textures/Slime/HanateVS-Slime.png" id="53_vn51a"]
+[ext_resource type="Texture2D" uid="uid://cn8dk8xpyy1r6" path="res://Balls/Fighters/Hanate/Textures/Default/HanateEye.png" id="54_rgl58"]
+[ext_resource type="Script" uid="uid://d2a8odkfsqsy0" path="res://GameStuff/MainModified1v1/eye_glow.gd" id="55_ae5pl"]
 [ext_resource type="AudioStream" uid="uid://cku5keh4epjx2" path="res://Balls/Fighters/Hanate/Sounds/hanate_beam_fire_alt.wav" id="59_ti0dl"]
 [ext_resource type="AudioStream" uid="uid://bn4koycp3t6u3" path="res://Balls/Fighters/Hanate/Sounds/hanate_beam_loop_alt.wav" id="60_1andk"]
 
@@ -927,6 +929,14 @@ offset_bottom = 1161.0
 scale = Vector2(0.885, 0.885)
 texture = ExtResource("26_m8fic")
 expand_mode = 3
+
+[node name="Eye" type="Sprite2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=1310575711]
+visible = false
+modulate = Color(2.1168277, 2.1168277, 2.1168277, 1)
+position = Vector2(618.07904, 550.28253)
+scale = Vector2(1.0766392, 1.0766392)
+texture = ExtResource("54_rgl58")
+script = ExtResource("55_ae5pl")
 
 [node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2070622741]
 light_mask = 1024
